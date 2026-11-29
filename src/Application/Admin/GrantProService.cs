@@ -38,13 +38,18 @@ public class GrantProService(ITraleDbContext db, ILoggerFactory loggerFactory)
 
         var now = DateTime.UtcNow;
         var wasAlreadyPro = user.IsPro;
+        var keptPlan = KeptPlan(user, plan, now);
         user.IsPro = true;
-        user.SubscriptionPlan = plan;
+        user.SubscriptionPlan = keptPlan;
         if (!user.ProPurchasedAtUtc.HasValue) user.ProPurchasedAtUtc = now;
 
         if (plan == SubscriptionPlan.Lifetime)
         {
             user.SubscribedUntil = null;
+        }
+        else if (keptPlan == SubscriptionPlan.Lifetime)
+        {
+            // Already Pro for good: a gift of days changes nothing.
         }
         else if (planInfo.DurationDays.HasValue)
         {
@@ -62,6 +67,19 @@ public class GrantProService(ITraleDbContext db, ILoggerFactory loggerFactory)
             plan, telegramId, user.SubscribedUntil?.ToString("u") ?? "lifetime");
 
         return GrantProResult.Success;
+    }
+
+    /// <summary>
+    /// The plan the person keeps after a gift: a gift on top of an active longer plan only adds days —
+    /// someone who paid for a year and got a month in thanks still has «1 год», not «1 месяц».
+    /// Lifetime stays Lifetime. Without an active subscription the gifted plan is the plan.
+    /// </summary>
+    public static SubscriptionPlan KeptPlan(Domain.Entities.User user, SubscriptionPlan granted, DateTime nowUtc)
+    {
+        if (!user.IsPro || user.SubscriptionPlan is not { } current) return granted;
+        if (current == SubscriptionPlan.Lifetime) return current;
+        var active = user.SubscribedUntil is { } until && until > nowUtc;
+        return active && current > granted ? current : granted;
     }
 }
 
