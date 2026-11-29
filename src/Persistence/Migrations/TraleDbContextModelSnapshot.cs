@@ -215,6 +215,74 @@ namespace Persistence.Migrations
                     b.ToTable("BroadcastDeliveries");
                 });
 
+            modelBuilder.Entity("Domain.Entities.CardPaymentRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<long>("AmountKopecks")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DecidedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DisplayName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<int?>("OwnerMessageId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("OwnerRemindedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Plan")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PriceRub")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ReceiptFileId")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<DateTime?>("ReceiptUploadedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("TelegramUsername")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("UsesOldPrices")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AmountKopecks")
+                        .IsUnique()
+                        .HasDatabaseName("IX_CardPaymentRequests_AmountKopecks_Pending")
+                        .HasFilter("\"Status\" = 0");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_CardPaymentRequests_UserId_Pending")
+                        .HasFilter("\"Status\" = 0");
+
+                    b.HasIndex("UserId", "CreatedAtUtc");
+
+                    b.ToTable("CardPaymentRequests", (string)null);
+                });
+
             modelBuilder.Entity("Domain.Entities.DailyTaskState", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1607,6 +1675,17 @@ namespace Persistence.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Entities.CardPaymentRequest", b =>
+                {
+                    b.HasOne("Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Domain.Entities.DailyTaskState", b =>

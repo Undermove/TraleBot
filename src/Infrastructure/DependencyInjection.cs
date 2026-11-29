@@ -32,6 +32,9 @@ namespace Infrastructure;
 
 public static class DependencyInjection
 {
+    /// <summary>The owner when <c>BotConfiguration:OwnerTelegramId</c> is not set — the same fallback the admin uses.</summary>
+    private const long DefaultOwnerTelegramId = 309149393;
+
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddScoped<ITraleDbContext>(provider => provider.GetService<TraleDbContext>() ?? throw new InvalidOperationException());
@@ -69,6 +72,12 @@ public static class DependencyInjection
             throw new ConfigurationException(nameof(BotConfiguration));
         }
         services.AddSingleton(botConfig);
+        // Paying for Pro by a bank transfer on the site (tralebot.com/pay); the owner approves in the bot.
+        services.AddSingleton(configuration.GetSection(Application.CardPayments.CardPaymentOptions.Section)
+            .Get<Application.CardPayments.CardPaymentOptions>() ?? new Application.CardPayments.CardPaymentOptions());
+        services.AddSingleton(provider => new Application.CardPayments.CardPaymentOwner(
+            provider.GetRequiredService<BotConfiguration>().OwnerTelegramId is var owner and not 0 ? owner : DefaultOwnerTelegramId));
+        services.AddScoped<Application.CardPayments.ICardPaymentMessenger, TelegramCardPaymentMessenger>();
         // After the secrets above are registered: every log record is masked before it reaches a provider.
         services.AddLogSecretRedaction();
         // The Bot API URL carries the bot token, so this client must not use the default HttpClient
@@ -100,6 +109,7 @@ public static class DependencyInjection
         services.AddScoped<IBotCommand, StopCommand>();
         // Before everything that reads the text as a word or a quiz answer: a button press is never one.
         services.AddScoped<IBotCommand, SurveyAnswerCommand>();
+        services.AddScoped<IBotCommand, CardPaymentDecisionCommand>();
         services.AddScoped<IBotCommand, HelpCommand>();
         services.AddScoped<IBotCommand, HowToCommand>();
         services.AddScoped<IBotCommand, MenuCommand>();

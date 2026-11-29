@@ -41,7 +41,8 @@ public class RefundProStars : IRequest<RefundProStarsResult>
             else
             {
                 payment = await dbContext.Payments
-                    .Where(p => p.UserId == user.Id && p.RefundedAtUtc == null)
+                    // Stars only: a card payment (RUB) is not refunded through Telegram.
+                    .Where(p => p.UserId == user.Id && p.RefundedAtUtc == null && p.Currency == "XTR")
                     .OrderByDescending(p => p.PurchasedAtUtc)
                     .FirstOrDefaultAsync(ct);
             }

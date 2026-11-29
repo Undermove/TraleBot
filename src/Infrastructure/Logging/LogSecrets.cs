@@ -26,7 +26,8 @@ public static class LogSecrets
         BotConfiguration? bot,
         OpenAiConfig? openAi,
         GoogleApiConfig? google,
-        IEnumerable<string?> connectionStrings)
+        IEnumerable<string?> connectionStrings,
+        Application.CardPayments.CardPaymentOptions? cardPayment = null)
     {
         var secrets = new List<LogSecret>();
 
@@ -38,6 +39,9 @@ public static class LogSecrets
         Add(secrets, openAi?.ApiKey, "openai-key");
         Add(secrets, google?.ApiKeyBase64, "google-credentials");
         Add(secrets, GooglePrivateKey(google?.ApiKeyBase64), "google-private-key");
+        // Transfer details of card payments (tralebot.com/pay): shown to a logged-in payer, never written to logs.
+        Add(secrets, cardPayment?.SbpPhone, "card-sbp-phone");
+        Add(secrets, cardPayment?.RecipientName, "card-recipient");
         foreach (var connectionString in connectionStrings)
         {
             Add(secrets, PasswordOf(connectionString), "db-password");

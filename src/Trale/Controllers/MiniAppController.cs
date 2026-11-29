@@ -363,6 +363,7 @@ public class MiniAppController : Controller
 
             _logger.LogInformation("Stars invoice link created for user {UserId} plan {Plan}",
                 user.Id, plan.Plan);
+            await RecordStarsInvoiceAsync(user.Id, plan.Plan, ct);
 
             return Ok(new { ok = true, invoiceLink = link });
         }
@@ -371,6 +372,30 @@ public class MiniAppController : Controller
             _metrics.PurchaseFailed.Add(1, new KeyValuePair<string, object?>("stage", "invoice_create"));
             _logger.LogError(ex, "Failed to create Stars invoice link for user {UserId}", user.Id);
             return StatusCode(500, new { error = "invoice_failed" });
+        }
+    }
+
+    /// <summary>
+    /// A try to buy with Stars, for the card page: whoever tried before the rise keeps the old prices there
+    /// (<see cref="PriceSchedule.StarsInvoiceEvent"/>). Never fails the purchase.
+    /// </summary>
+    private async Task RecordStarsInvoiceAsync(Guid userId, SubscriptionPlan plan, CancellationToken ct)
+    {
+        try
+        {
+            _dbContext.AppEvents.Add(new AppEvent
+            {
+                Id = Guid.NewGuid(),
+                UserId = userId,
+                Event = PriceSchedule.StarsInvoiceEvent,
+                Target = plan.ToString().ToLowerInvariant(),
+                CreatedAtUtc = DateTime.UtcNow
+            });
+            await _dbContext.SaveChangesAsync(ct);
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            _logger.LogWarning(e, "Could not record the Stars invoice of user {UserId}", userId);
         }
     }
 

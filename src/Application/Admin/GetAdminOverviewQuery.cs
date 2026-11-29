@@ -23,7 +23,7 @@ public class GetAdminOverviewQuery(ITraleDbContext db, FeedbackReplyService repl
         var lastActive = await UserActivity.LoadLastAsync(db, ct);
         var payments = await db.Payments.AsNoTracking()
             .Where(p => p.RefundedAtUtc == null && p.PurchasedAtUtc >= now.AddDays(-30))
-            .Select(p => p.Amount).ToListAsync(ct);
+            .Select(p => new { p.Amount, p.Currency }).ToListAsync(ct);
 
         // Sent to people (not a trial to oneself) and not sent to everyone picked.
         var unfinished = await db.BroadcastCampaigns.AsNoTracking()
@@ -38,7 +38,8 @@ public class GetAdminOverviewQuery(ITraleDbContext db, FeedbackReplyService repl
             StudiedToday = lastActive.Values.Count(at => at >= now.AddDays(-1)),
             Studied7d = lastActive.Values.Count(at => at >= now.AddDays(-7)),
             Payments30d = payments.Count,
-            Stars30d = payments.Sum(a => (long)a),
+            // Stars only: a card payment (RUB, tralebot.com/pay) counts as a payment, not as stars.
+            Stars30d = payments.Where(p => p.Currency == "XTR").Sum(p => (long)p.Amount),
             ActiveSubscriptions = users.Count(u => u.HasActivePro(now)),
             OnTrial = users.Count(u => u.HasActiveTrial(now)),
             UnansweredMessages = await replies.CountUnansweredAsync(ct),

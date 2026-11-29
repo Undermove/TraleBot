@@ -31,7 +31,8 @@ public static class LogRedactionRegistration
                 provider.GetService<BotConfiguration>(),
                 provider.GetService<IOptions<OpenAiConfig>>()?.Value,
                 provider.GetService<IOptions<GoogleApiConfig>>()?.Value,
-                provider.GetService<IConfiguration>()?.GetSection("ConnectionStrings").GetChildren().Select(c => c.Value) ?? []));
+                provider.GetService<IConfiguration>()?.GetSection("ConnectionStrings").GetChildren().Select(c => c.Value) ?? [],
+                provider.GetService<Application.CardPayments.CardPaymentOptions>()));
 
             return redactor.HasSecrets ? new RedactingLoggerFactory(factory, redactor) : factory;
         }));

@@ -39,6 +39,13 @@ export function ago(iso: string | null | undefined, now = Date.now()): string {
 
 export const fmt = (n: number) => n.toLocaleString('ru-RU')
 
+/** Сумма платежа: звёзды — «849 зв.», оплата картой (RUB, в копейках) — «1 490,37 ₽». */
+export function paymentAmount(amount: number, currency: string): string {
+  if (currency === 'XTR') return `${fmt(amount)} зв.`
+  if (currency === 'RUB') return `${(amount / 100).toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₽`
+  return `${fmt(amount)} ${currency}`
+}
+
 /** Откуда человек пришёл — словами: ref_… — по приглашению, seo_… — с сайта, остальное — метка как есть. */
 export function sourceName(source: string | null | undefined): string {
   if (!source) return 'неизвестно'

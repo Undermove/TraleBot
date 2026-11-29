@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import AdminPage, { Empty, Figure, NavTile, phaseOf, type AdminPhase } from '../components/admin/AdminPage'
 import { api, type AdminUserAccess, type AdminUserDetail } from '../api'
-import { ACCESS, PLAN, ago, dayYear, fmt, sourceName, when } from '../admin/words'
+import { ACCESS, PLAN, ago, dayYear, fmt, paymentAmount, sourceName, when } from '../admin/words'
 import { adminBack } from '../admin/adminNav'
 import type { Screen } from '../types'
 
@@ -84,7 +84,7 @@ export default function AdminUserScreen({ telegramId, navigate }: Props) {
                   <div key={p.chargeId} className={row}>
                     <span className="tabular-nums">{dayYear(p.purchasedAtUtc)} · {PLAN[p.plan] ?? p.plan}</span>
                     <span className={`tabular-nums shrink-0 ${p.refundedAtUtc ? 'line-through text-jewelInk-mid' : 'font-extrabold'}`}>
-                      {p.amount} {p.currency === 'XTR' ? 'зв.' : p.currency}{p.refundedAtUtc ? ' · возврат' : ''}
+                      {paymentAmount(p.amount, p.currency)}{p.refundedAtUtc ? ' · возврат' : ''}
                     </span>
                   </div>
                 ))}

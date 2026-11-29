@@ -91,11 +91,16 @@ const lab = new URLSearchParams(window.location.search).has('alphabet-lab')
 // ?intro-lab — стенд сцен «Знакомства» (intro/IntroLab.tsx).
 const IntroLab = React.lazy(() => import('./intro/IntroLab'))
 const introLab = new URLSearchParams(window.location.search).has('intro-lab')
+// tralebot.com/pay — paying by a Russian card, a plain web page only (screens/PayScreen.tsx). Inside Telegram
+// the app is drawn as usual: there Pro is sold for Stars only.
+const PayScreen = React.lazy(() => import('./screens/PayScreen'))
+const payPage = /^\/pay\/?$/.test(window.location.pathname) && !((window as any).Telegram?.WebApp?.initData)
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     {lab ? <React.Suspense fallback={null}><AlphabetLab /></React.Suspense>
       : introLab ? <React.Suspense fallback={null}><IntroLab /></React.Suspense>
+      : payPage ? <React.Suspense fallback={null}><PayScreen /></React.Suspense>
       : <App />}
   </React.StrictMode>
 )

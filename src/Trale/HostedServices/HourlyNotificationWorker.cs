@@ -86,6 +86,7 @@ public class HourlyNotificationWorker(
         await DispatchSafelyAsync<IFirstOpenReminderService>(sp, "FirstOpenReminder", ct);
         await DispatchSafelyAsync<IFirstWeekNudgeService>(sp, "FirstWeekNudge", ct);
         await DispatchSafelyAsync<Application.DailyTask.IDailyTaskReminderService>(sp, "DailyTaskReminder", ct);
+        await DispatchSafelyAsync<Application.CardPayments.ICardPaymentReminderService>(sp, "CardPaymentReminder", ct);
     }
 
     private async Task DispatchSafelyAsync<TService>(IServiceProvider sp, string contextName, CancellationToken ct)
@@ -128,6 +129,7 @@ public class HourlyNotificationWorker(
             IFirstOpenReminderService f => f.DispatchAsync(ct),
             IFirstWeekNudgeService w => w.DispatchAsync(ct),
             Application.DailyTask.IDailyTaskReminderService d => d.DispatchAsync(ct),
+            Application.CardPayments.ICardPaymentReminderService p => p.DispatchAsync(ct),
             _ => throw new InvalidOperationException(
                 $"Unsupported dispatcher type {typeof(TService).FullName}"),
         };

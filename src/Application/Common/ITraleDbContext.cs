@@ -39,6 +39,7 @@ public interface ITraleDbContext
     DbSet<QueuedTranslation> QueuedTranslations { get; }
     DbSet<UserFeedback> UserFeedback { get; }
     DbSet<FeedbackReply> FeedbackReplies { get; }
+    DbSet<CardPaymentRequest> CardPaymentRequests { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
     EntityEntry Entry(object entity);
@@ -93,6 +94,19 @@ public interface ITraleDbContext
     /// "not asked yet" or "still under the limit".
     /// </summary>
     Task LockUserFeedbackAsync(Guid userId, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Atomically moves a pending card payment request to <paramref name="status"/>. Returns <c>true</c>
+    /// only for the one caller that made the move — a second press of the owner's button, or the same
+    /// press on two replicas, gets <c>false</c> and must not grant access or write to the person again.
+    /// </summary>
+    Task<bool> TryDecideCardPaymentAsync(Guid requestId, CardPaymentStatus status, DateTime decidedAtUtc, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Atomically marks that the owner was reminded of this request. Returns <c>true</c> only for the
+    /// caller that made the mark — so the reminder goes once, whatever replicas or ticks overlap.
+    /// </summary>
+    Task<bool> TryMarkCardPaymentRemindedAsync(Guid requestId, DateTime remindedAtUtc, CancellationToken cancellationToken);
 
     /// <summary>
     /// Records, once, that a survey's recipient opened its form in the mini-app (or, with

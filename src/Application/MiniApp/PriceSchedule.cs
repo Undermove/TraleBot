@@ -35,6 +35,13 @@ public class PriceSchedule
         return madeAt is { } at && at + OfferLasts > nowUtc ? at + OfferLasts : null;
     }
 
+    /// <summary>
+    /// App event written when a Stars invoice link is made for a person (<c>Target</c> — the plan). A try
+    /// before the rise keeps the old prices on the card page (<c>tralebot.com/pay</c>): the person wanted to
+    /// buy in time but Stars refused their card.
+    /// </summary>
+    public const string StarsInvoiceEvent = "stars_invoice";
+
     /// <summary>A payment before the rise that was not refunded — the old prices stay for this person.</summary>
     public Task<bool> KeepsOldPricesAsync(ITraleDbContext db, Guid userId, CancellationToken ct) =>
         db.Payments.AnyAsync(p => p.UserId == userId && p.RefundedAtUtc == null && p.PurchasedAtUtc < RiseAtUtc, ct);

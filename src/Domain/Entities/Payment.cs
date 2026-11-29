@@ -2,8 +2,9 @@
 namespace Domain.Entities;
 
 /// <summary>
-/// Record of a completed Telegram Stars payment.
-/// Used for refunds (via TelegramPaymentChargeId) and analytics.
+/// Record of a completed payment: Telegram Stars (XTR), or a bank transfer approved by the owner
+/// (RUB, <c>tralebot.com/pay</c>, charge id <c>card:&lt;request id&gt;</c>).
+/// Used for refunds (via TelegramPaymentChargeId, Stars only) and analytics.
 /// </summary>
 public class Payment
 {
@@ -19,10 +20,10 @@ public class Payment
 
     public SubscriptionPlan Plan { get; set; }
 
-    /// <summary>Amount in the payment currency (for XTR — stars count).</summary>
+    /// <summary>Amount in the smallest units of the currency, as Telegram counts them: for XTR — stars, for RUB — kopecks.</summary>
     public int Amount { get; set; }
 
-    /// <summary>Payment currency code ("XTR" for Telegram Stars).</summary>
+    /// <summary>Payment currency code ("XTR" for Telegram Stars, "RUB" for a card payment on the site).</summary>
     public string Currency { get; set; }
 
     public DateTime PurchasedAtUtc { get; set; }

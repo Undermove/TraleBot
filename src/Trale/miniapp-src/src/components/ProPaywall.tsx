@@ -457,6 +457,21 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Prop
           >
             {state === 'waiting-payment' ? 'Закрыть' : 'Нет, пока нет'}
           </button>
+
+          {/* Neutral help line: no other way to pay is named inside Telegram (Telegram ToS). */}
+          <a
+            href="https://t.me/TraleBotSupport"
+            onClick={(e) => {
+              const tg = (window as any).Telegram?.WebApp
+              if (tg?.openTelegramLink) {
+                e.preventDefault()
+                tg.openTelegramLink('https://t.me/TraleBotSupport')
+              }
+            }}
+            className="font-sans text-[12px] text-jewelInk-hint text-center w-full flex items-center justify-center min-h-[44px] underline"
+          >
+            Не получается оплатить? Напишите в поддержку
+          </a>
           </>
           )}
         </div>
