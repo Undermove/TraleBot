@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import AdminPage, { Empty, Figure, More, phaseOf, type AdminPhase } from '../components/admin/AdminPage'
 import { adminSections, type AdminPaymentRowDto, type AdminPaymentsDto } from '../api'
-import { PLAN, dayYear, fmt } from '../admin/words'
+import { PLAN, dayYear, fmt, paymentAmount } from '../admin/words'
 import { adminBack } from '../admin/adminNav'
 import type { Screen } from '../types'
 
@@ -69,7 +69,7 @@ export default function AdminPaymentsScreen({ navigate }: { navigate: (s: Screen
                       <span className="block font-sans text-[12px] text-jewelInk-mid tabular-nums">{dayYear(p.purchasedAtUtc)} · {PLAN[p.plan] ?? p.plan}</span>
                     </span>
                     <span className={`tabular-nums shrink-0 text-right ${p.refundedAtUtc ? 'line-through text-jewelInk-mid' : 'font-extrabold'}`}>
-                      {fmt(p.amount)} {p.currency === 'XTR' ? 'зв.' : p.currency}{p.refundedAtUtc ? ' · возврат' : ''}
+                      {paymentAmount(p.amount, p.currency)}{p.refundedAtUtc ? ' · возврат' : ''}
                     </span>
                   </button>
                 ))}

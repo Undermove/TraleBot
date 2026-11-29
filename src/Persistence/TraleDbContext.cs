@@ -48,6 +48,7 @@ public class TraleDbContext : DbContext, ITraleDbContext
     public DbSet<QueuedTranslation> QueuedTranslations { get; set; } = null!;
     public DbSet<UserFeedback> UserFeedback { get; set; } = null!;
     public DbSet<FeedbackReply> FeedbackReplies { get; set; } = null!;
+    public DbSet<CardPaymentRequest> CardPaymentRequests { get; set; } = null!;
 
     public async Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
     {
@@ -60,6 +61,48 @@ public class TraleDbContext : DbContext, ITraleDbContext
         if (!Database.IsNpgsql()) return;
         await Database.ExecuteSqlInterpolatedAsync(
             $"SELECT pg_advisory_xact_lock(hashtextextended({"user-feedback:" + userId}, 0))", cancellationToken);
+    }
+
+    public async Task<bool> TryDecideCardPaymentAsync(
+        Guid requestId, CardPaymentStatus status, DateTime decidedAtUtc, CancellationToken cancellationToken)
+    {
+        if (Database.IsNpgsql())
+        {
+            var affected = await Database.ExecuteSqlInterpolatedAsync($"""
+                UPDATE "CardPaymentRequests"
+                SET "Status" = {(int)status}, "DecidedAtUtc" = {decidedAtUtc}
+                WHERE "Id" = {requestId} AND "Status" = {(int)CardPaymentStatus.Pending}
+                """, cancellationToken);
+            return affected == 1;
+        }
+
+        // Non-relational providers (EF in-memory unit tests): single-threaded, no atomicity needed.
+        var request = await CardPaymentRequests.FirstOrDefaultAsync(r => r.Id == requestId, cancellationToken);
+        if (request is not { Status: CardPaymentStatus.Pending }) return false;
+        request.Status = status;
+        request.DecidedAtUtc = decidedAtUtc;
+        await SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
+    public async Task<bool> TryMarkCardPaymentRemindedAsync(
+        Guid requestId, DateTime remindedAtUtc, CancellationToken cancellationToken)
+    {
+        if (Database.IsNpgsql())
+        {
+            var affected = await Database.ExecuteSqlInterpolatedAsync($"""
+                UPDATE "CardPaymentRequests"
+                SET "OwnerRemindedAtUtc" = {remindedAtUtc}
+                WHERE "Id" = {requestId} AND "OwnerRemindedAtUtc" IS NULL
+                """, cancellationToken);
+            return affected == 1;
+        }
+
+        var request = await CardPaymentRequests.FirstOrDefaultAsync(r => r.Id == requestId, cancellationToken);
+        if (request is not { OwnerRemindedAtUtc: null }) return false;
+        request.OwnerRemindedAtUtc = remindedAtUtc;
+        await SaveChangesAsync(cancellationToken);
+        return true;
     }
 
     public async Task MarkSurveyStepAsync(Guid deliveryId, bool finished, DateTime atUtc, CancellationToken cancellationToken)
@@ -249,6 +292,7 @@ public class TraleDbContext : DbContext, ITraleDbContext
         modelBuilder.ApplyConfiguration(new UserFeedbackConfiguration());
         modelBuilder.ApplyConfiguration(new FeedbackReplyConfiguration());
         modelBuilder.ApplyConfiguration(new WaitlistEntryConfiguration());
+        modelBuilder.ApplyConfiguration(new CardPaymentRequestConfiguration());
     }
     
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

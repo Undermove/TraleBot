@@ -148,6 +148,34 @@ spec:
             # but no menu buttons are set in Telegram for users.
             - name: BotConfiguration__MiniAppEnabled
               value: "true"
+            # Paying for Pro by a bank transfer on tralebot.com/pay. On, but the page says «временно
+            # недоступна» until all three transfer details below are set (GitHub secrets, see the workflow).
+            - name: CardPayment__Enabled
+              value: "true"
+            - name: CardPayment__SbpPhone
+              valueFrom:
+                secretKeyRef:
+                  name: tralebot-secrets
+                  key: TRALEBOT_CARD_SBP_PHONE
+                  optional: true
+            - name: CardPayment__BankName
+              valueFrom:
+                secretKeyRef:
+                  name: tralebot-secrets
+                  key: TRALEBOT_CARD_BANK_NAME
+                  optional: true
+            - name: CardPayment__RecipientName
+              valueFrom:
+                secretKeyRef:
+                  name: tralebot-secrets
+                  key: TRALEBOT_CARD_RECIPIENT_NAME
+                  optional: true
+            - name: CardPayment__KeepOldPricesTelegramIds
+              valueFrom:
+                secretKeyRef:
+                  name: tralebot-secrets
+                  key: TRALEBOT_CARD_KEEP_OLD_PRICES_IDS
+                  optional: true
 
 ---
 
@@ -157,6 +185,8 @@ metadata:
   name: tralebot-ingress
   annotations:
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    # Receipts of card payments (tralebot.com/pay) are up to 10 MB; nginx takes 1 MB by default.
+    nginx.ingress.kubernetes.io/proxy-body-size: "12m"
 spec:
   tls:
     - hosts:
@@ -189,6 +219,11 @@ data:
   TRALEBOT_OPENAI_TOKEN: $TRALEBOT_OPENAI_TOKEN
   TRALEBOT_GOOGLE_TRANSLATE_TOKEN: $TRALEBOT_GOOGLE_TRANSLATE_TOKEN
   TRALEBOT_SERVER_HOST: $TRALEBOT_SERVER_HOST
+  # Card payments (tralebot.com/pay): quoted, so an unset GitHub secret is an empty value, not a broken manifest.
+  TRALEBOT_CARD_SBP_PHONE: "$TRALEBOT_CARD_SBP_PHONE"
+  TRALEBOT_CARD_BANK_NAME: "$TRALEBOT_CARD_BANK_NAME"
+  TRALEBOT_CARD_RECIPIENT_NAME: "$TRALEBOT_CARD_RECIPIENT_NAME"
+  TRALEBOT_CARD_KEEP_OLD_PRICES_IDS: "$TRALEBOT_CARD_KEEP_OLD_PRICES_IDS"
 
 ---
 

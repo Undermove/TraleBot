@@ -1,0 +1,411 @@
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+
+// tralebot.com/pay — paying for Pro by a bank transfer (СБП), for people whose card Telegram Stars refuse.
+// A plain web page only: main.tsx draws it on /pay when the page is NOT opened inside Telegram. Steps:
+// log in with the Telegram Login Widget → pick a plan → transfer the exact sum → upload the receipt.
+// The owner approves in the bot; the person gets a message there. Backend: PayController (/api/pay/*).
+
+export interface PayPlan {
+  plan: string
+  title: string
+  priceRub: number
+  regularPriceRub: number
+}
+
+export interface PayState {
+  available: boolean
+  botUsername?: string
+  plans: PayPlan[]
+  oldPrices: boolean
+  session: { name?: string | null; username?: string | null } | null
+  knownUser: boolean
+  request: {
+    id: string
+    plan: string
+    planTitle: string
+    amount: string
+    status: 'pending' | 'approved' | 'rejected'
+    receiptSent: boolean
+  } | null
+  transfer: { phone: string; bank: string; recipient: string } | null
+  proUntilUtc?: string | null
+  isLifetime: boolean
+}
+
+const SUPPORT = 'https://t.me/TraleBotSupport'
+const MAX_BYTES = 10 * 1024 * 1024
+const ACCEPT = 'image/jpeg,image/png,image/webp,application/pdf'
+
+const ERRORS: Record<string, string> = {
+  bad_login: 'Не получилось войти. Попробуйте ещё раз.',
+  no_session: 'Сессия закончилась — войдите ещё раз.',
+  unavailable: 'Оплата картой временно недоступна.',
+  unknown_user: 'Сначала откройте бота в Telegram.',
+  unknown_plan: 'Такого тарифа нет.',
+  already_lifetime: 'У вас уже Pro навсегда.',
+  no_file: 'Выберите файл с чеком.',
+  too_large: 'Файл больше 10 МБ.',
+  bad_type: 'Нужен чек в JPG, PNG, WEBP или PDF.',
+  no_request: 'Сначала выберите тариф.',
+}
+
+async function call(path: string, init?: RequestInit): Promise<PayState> {
+  const res = await fetch(path, { credentials: 'same-origin', ...init })
+  let body: any = null
+  try { body = await res.json() } catch {}
+  if (!res.ok) throw new Error(ERRORS[body?.error] ?? 'Что-то пошло не так. Попробуйте ещё раз.')
+  return body as PayState
+}
+
+const postJson = (path: string, data: unknown) =>
+  call(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+
+function rub(n: number) {
+  return n.toLocaleString('ru-RU').replace(/ /g, ' ')
+}
+
+function ddmmyyyy(iso: string) {
+  // Tbilisi time (UTC+4), as in the bot's messages.
+  const d = new Date(new Date(iso).getTime() + 4 * 3600_000)
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${p(d.getUTCDate())}.${p(d.getUTCMonth() + 1)}.${d.getUTCFullYear()}`
+}
+
+export default function PayScreen() {
+  const [state, setState] = useState<PayState | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [choosing, setChoosing] = useState(false)
+
+  const run = useCallback(async (action: () => Promise<PayState>) => {
+    setBusy(true)
+    setError(null)
+    try {
+      setState(await action())
+      setChoosing(false)
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    document.title = 'Оплата картой — TraleBot'
+    run(() => call('/api/pay/state'))
+  }, [run])
+
+  return (
+    <div className="min-h-screen bg-cream flex flex-col">
+      <div className="mn-kilim-full" />
+      <main className="w-full max-w-[440px] mx-auto px-4 pt-8 pb-12 flex-1">
+        <a href="/" className="mn-eyebrow text-navy">TraleBot · ისწავლე ქართული</a>
+        <h1 className="font-sans text-[28px] font-extrabold text-jewelInk leading-tight mt-2 mb-5">
+          Оплата российской картой
+        </h1>
+
+        {error && (
+          <div role="alert" className="mb-4 rounded-xl border-[1.5px] border-ruby bg-ruby-wash px-4 py-3 font-sans text-[14px] text-ruby-deep">
+            {error}
+          </div>
+        )}
+
+        {!state ? (
+          <p className="font-sans text-[14px] text-jewelInk-mid">Загружаем…</p>
+        ) : (
+          <Body state={state} busy={busy} run={run} choosing={choosing} setChoosing={setChoosing} setError={setError} />
+        )}
+      </main>
+      <footer className="w-full max-w-[440px] mx-auto px-4 pb-8 font-sans text-[13px] text-jewelInk-hint">
+        Вопросы об оплате — <a className="underline text-navy" href={SUPPORT} target="_blank" rel="noopener noreferrer">поддержка в Telegram</a>
+      </footer>
+    </div>
+  )
+}
+
+interface BodyProps {
+  state: PayState
+  busy: boolean
+  run: (action: () => Promise<PayState>) => Promise<void>
+  choosing: boolean
+  setChoosing: (v: boolean) => void
+  setError: (v: string | null) => void
+}
+
+function Body({ state, busy, run, choosing, setChoosing, setError }: BodyProps) {
+  const bot = state.botUsername || 'trale_bot'
+  const botLink = `https://t.me/${bot}`
+
+  if (!state.available) {
+    return (
+      <Card>
+        <Title>Оплата картой временно недоступна</Title>
+        <Text>Оплатить Pro можно звёздами прямо в боте или напишите в поддержку — подскажем.</Text>
+        <a className="jewel-btn jewel-btn-navy w-full mt-4" href={botLink}>Открыть @{bot}</a>
+      </Card>
+    )
+  }
+
+  if (!state.session) return <Login bot={bot} run={run} />
+
+  const logout = (
+    <button
+      type="button"
+      onClick={() => run(() => call('/api/pay/logout', { method: 'POST' }))}
+      className="font-sans text-[13px] text-jewelInk-hint underline min-h-[44px]"
+    >
+      Выйти{state.session.username ? ` (@${state.session.username})` : ''}
+    </button>
+  )
+
+  if (!state.knownUser) {
+    return (
+      <>
+        <Card>
+          <Title>Сначала откройте @{bot}</Title>
+          <Text>Мы не нашли вас среди учеников. Откройте бота в Telegram, нажмите «Старт» — и возвращайтесь сюда.</Text>
+          <a className="jewel-btn jewel-btn-navy w-full mt-4" href={`${botLink}?start=pay`}>Открыть @{bot}</a>
+        </Card>
+        {logout}
+      </>
+    )
+  }
+
+  if (state.isLifetime) {
+    return (
+      <>
+        <Card>
+          <Title>У вас уже Pro навсегда</Title>
+          <Text>Платить больше не нужно — всё открыто в боте.</Text>
+        </Card>
+        {logout}
+      </>
+    )
+  }
+
+  const r = state.request
+  if (r && r.status === 'pending' && r.receiptSent) {
+    return (
+      <>
+        <Card>
+          <Title>Чек получен</Title>
+          <Text>Включим доступ в течение нескольких часов — сообщение придёт в бот.</Text>
+          <Text muted>{r.planTitle} · {r.amount} ₽</Text>
+        </Card>
+        {logout}
+      </>
+    )
+  }
+
+  if (r && r.status === 'pending' && !choosing && state.transfer) {
+    return (
+      <>
+        <Transfer state={state} busy={busy} run={run} setError={setError} onChangePlan={() => setChoosing(true)} />
+        {logout}
+      </>
+    )
+  }
+
+  return (
+    <>
+      {r?.status === 'approved' && !choosing && (
+        <Card>
+          <Title>Pro включён</Title>
+          <Text>{state.proUntilUtc ? `Доступ открыт до ${ddmmyyyy(state.proUntilUtc)}.` : 'Доступ открыт.'} Продлить можно здесь же.</Text>
+        </Card>
+      )}
+      {r?.status === 'rejected' && !choosing && (
+        <Card>
+          <Title>Не нашли перевод</Title>
+          <Text>
+            Напишите в <a className="underline text-navy" href={SUPPORT} target="_blank" rel="noopener noreferrer">поддержку</a> — разберёмся. Или оформите оплату заново.
+          </Text>
+        </Card>
+      )}
+      <Plans state={state} busy={busy} run={run} />
+      {r?.status === 'pending' && (
+        <button type="button" onClick={() => setChoosing(false)} className="font-sans text-[14px] text-navy underline min-h-[44px] mr-4">
+          Назад к оплате
+        </button>
+      )}
+      {logout}
+    </>
+  )
+}
+
+function Login({ bot, run }: { bot: string; run: BodyProps['run'] }) {
+  const box = useRef<HTMLDivElement>(null)
+  const local = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+
+  useEffect(() => {
+    ;(window as any).onTelegramAuth = (user: Record<string, unknown>) => {
+      const fields = Object.fromEntries(Object.entries(user).map(([k, v]) => [k, String(v)]))
+      run(() => postJson('/api/pay/login', fields))
+    }
+    const el = box.current
+    if (!el) return
+    const s = document.createElement('script')
+    s.async = true
+    s.src = 'https://telegram.org/js/telegram-widget.js?22'
+    s.setAttribute('data-telegram-login', bot)
+    s.setAttribute('data-size', 'large')
+    s.setAttribute('data-radius', '12')
+    s.setAttribute('data-userpic', 'false')
+    s.setAttribute('data-request-access', 'write')
+    s.setAttribute('data-onauth', 'onTelegramAuth(user)')
+    el.appendChild(s)
+    return () => { el.innerHTML = '' }
+  }, [bot, run])
+
+  return (
+    <Card>
+      <Title>Войти через Telegram</Title>
+      <Text>Чтобы мы знали, кому включить Pro. Войдите тем же аккаунтом, в котором занимаетесь в @{bot}.</Text>
+      <div ref={box} className="mt-4 min-h-[48px] flex justify-center" data-testid="tg-login" />
+      {local && (
+        <button
+          type="button"
+          className="jewel-btn jewel-btn-cream w-full mt-4"
+          onClick={() => {
+            const id = Number(prompt('Telegram id для входа на стенде') || 0)
+            if (id) run(() => postJson('/api/pay/dev-login', { telegramId: id, name: 'Тест', username: 'stand' }))
+          }}
+        >
+          Войти на стенде
+        </button>
+      )}
+    </Card>
+  )
+}
+
+function Plans({ state, busy, run }: Pick<BodyProps, 'state' | 'busy' | 'run'>) {
+  const [picked, setPicked] = useState(state.request?.plan ?? state.plans.find((p) => p.plan === 'Year')?.plan ?? state.plans[0]?.plan)
+  return (
+    <Card>
+      <Title>Выберите тариф</Title>
+      <div className="flex flex-col gap-2 mt-3" role="radiogroup">
+        {state.plans.map((p) => {
+          const active = p.plan === picked
+          const cheaper = p.priceRub < p.regularPriceRub
+          return (
+            <button
+              key={p.plan}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => setPicked(p.plan)}
+              className={`flex items-center justify-between rounded-xl border-[1.5px] px-4 min-h-[56px] text-left ${active ? 'border-jewelInk bg-gold-wash' : 'border-cream-edge bg-cream-tile'}`}
+            >
+              <span className="font-sans text-[15px] font-extrabold text-jewelInk">{p.title}</span>
+              <span className="font-sans text-[16px] font-extrabold text-jewelInk whitespace-nowrap">
+                {cheaper && <s className="text-[13px] font-bold text-jewelInk-hint mr-2">{rub(p.regularPriceRub)} ₽</s>}
+                {rub(p.priceRub)} ₽
+              </span>
+            </button>
+          )
+        })}
+      </div>
+      {state.oldPrices && state.plans.some((p) => p.priceRub < p.regularPriceRub) && (
+        <Text muted>Для вас — старые цены.</Text>
+      )}
+      <button
+        type="button"
+        disabled={busy || !picked}
+        onClick={() => run(() => postJson('/api/pay/request', { plan: picked }))}
+        className="jewel-btn jewel-btn-gold w-full mt-4"
+      >
+        Дальше
+      </button>
+    </Card>
+  )
+}
+
+function Transfer({ state, busy, run, setError, onChangePlan }: Pick<BodyProps, 'state' | 'busy' | 'run' | 'setError'> & { onChangePlan: () => void }) {
+  const r = state.request!
+  const t = state.transfer!
+  const file = useRef<HTMLInputElement>(null)
+
+  const upload = (f: File | undefined) => {
+    if (!f) return
+    if (f.size > MAX_BYTES) { setError(ERRORS.too_large); return }
+    const form = new FormData()
+    form.append('file', f)
+    run(() => call('/api/pay/receipt', { method: 'POST', body: form }))
+  }
+
+  return (
+    <Card>
+      <div className="mn-eyebrow text-jewelInk-mid">{r.planTitle}</div>
+      <p className="font-sans text-[17px] font-extrabold text-jewelInk leading-snug mt-1">
+        Переведите {r.amount} ₽ по СБП на номер {t.phone} (банк {t.bank}, получатель {t.recipient})
+      </p>
+      <Text muted>Сумма с копейками — именно по ней мы найдём ваш перевод.</Text>
+
+      <div className="flex flex-col gap-2 mt-4">
+        <CopyRow label="Сумма" value={`${r.amount} ₽`} copy={r.amount} />
+        <CopyRow label="Телефон" value={t.phone} copy={t.phone.replace(/[^\d+]/g, '')} />
+        <Row label="Банк" value={t.bank} />
+        <Row label="Получатель" value={t.recipient} />
+      </div>
+
+      <div className="font-sans text-[15px] font-extrabold text-jewelInk mt-5">После перевода загрузите чек</div>
+      <Text muted>Скриншот или PDF из банка, до 10 МБ.</Text>
+      <input
+        ref={file}
+        type="file"
+        accept={ACCEPT}
+        className="hidden"
+        data-testid="receipt-input"
+        onChange={(e) => upload(e.target.files?.[0])}
+      />
+      <button type="button" disabled={busy} onClick={() => file.current?.click()} className="jewel-btn jewel-btn-navy w-full mt-3">
+        {busy ? 'Отправляем…' : 'Загрузить чек'}
+      </button>
+      <button type="button" onClick={onChangePlan} className="font-sans text-[14px] text-navy underline min-h-[44px] mt-2">
+        Сменить тариф
+      </button>
+    </Card>
+  )
+}
+
+function CopyRow({ label, value, copy }: { label: string; value: string; copy: string }) {
+  const [done, setDone] = useState(false)
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-xl bg-cream-deep px-3 min-h-[52px]">
+      <div className="min-w-0">
+        <div className="font-sans text-[11px] text-jewelInk-hint">{label}</div>
+        <div className="font-sans text-[16px] font-extrabold text-jewelInk truncate">{value}</div>
+      </div>
+      <button
+        type="button"
+        onClick={async () => {
+          try { await navigator.clipboard.writeText(copy); setDone(true); setTimeout(() => setDone(false), 1500) } catch {}
+        }}
+        className="shrink-0 rounded-lg border-[1.5px] border-jewelInk bg-cream-tile px-3 min-h-[44px] font-sans text-[13px] font-bold text-jewelInk"
+      >
+        {done ? 'Скопировано' : 'Скопировать'}
+      </button>
+    </div>
+  )
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-xl bg-cream-deep px-3 py-2">
+      <div className="font-sans text-[11px] text-jewelInk-hint">{label}</div>
+      <div className="font-sans text-[15px] font-bold text-jewelInk">{value}</div>
+    </div>
+  )
+}
+
+function Card({ children }: { children: ReactNode }) {
+  return <section className="jewel-tile px-4 py-5 mb-4">{children}</section>
+}
+
+function Title({ children }: { children: ReactNode }) {
+  return <h2 className="font-sans text-[20px] font-extrabold text-jewelInk leading-tight">{children}</h2>
+}
+
+function Text({ children, muted }: { children: ReactNode; muted?: boolean }) {
+  return <p className={`font-sans text-[14px] leading-snug mt-2 ${muted ? 'text-jewelInk-hint' : 'text-jewelInk-soft'}`}>{children}</p>
+}

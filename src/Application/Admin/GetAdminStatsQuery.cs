@@ -36,11 +36,12 @@ public class GetAdminStatsQuery(ITraleDbContext db)
         var newMonth = await users.CountAsync(u => u.RegisteredAtUtc >= d30, ct);
 
         // Payments / revenue
+        // Revenue in stars; card payments (RUB) count among purchases, not in the stars sum.
         var totalRevenue = await db.Payments
-            .Where(p => p.RefundedAtUtc == null)
+            .Where(p => p.RefundedAtUtc == null && p.Currency == "XTR")
             .SumAsync(p => (long)p.Amount, ct);
         var revenueWeek = await db.Payments
-            .Where(p => p.RefundedAtUtc == null && p.PurchasedAtUtc >= d7)
+            .Where(p => p.RefundedAtUtc == null && p.Currency == "XTR" && p.PurchasedAtUtc >= d7)
             .SumAsync(p => (long)p.Amount, ct);
         var purchases = await db.Payments.CountAsync(p => p.RefundedAtUtc == null, ct);
         var refunds = await db.Payments.CountAsync(p => p.RefundedAtUtc != null, ct);

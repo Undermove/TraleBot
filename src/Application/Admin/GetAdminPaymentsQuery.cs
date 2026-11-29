@@ -41,7 +41,7 @@ public class GetAdminPaymentsQuery(ITraleDbContext db)
         {
             Total = await payments.CountAsync(ct),
             Payments = page.OrderByDescending(p => p.PurchasedAtUtc).ToList(),
-            StarsTotal = await payments.Where(p => p.RefundedAtUtc == null).SumAsync(p => (long)p.Amount, ct),
+            StarsTotal = await payments.Where(p => p.RefundedAtUtc == null && p.Currency == "XTR").SumAsync(p => (long)p.Amount, ct),
             Refunds = await payments.CountAsync(p => p.RefundedAtUtc != null, ct),
             EndingSoon = subscribers.Where(s => s.UntilUtc > now).OrderBy(s => s.UntilUtc).ToList(),
             EndedLately = subscribers.Where(s => s.UntilUtc <= now).OrderByDescending(s => s.UntilUtc).ToList()

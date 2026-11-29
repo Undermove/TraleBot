@@ -64,6 +64,10 @@ jobs:
           TRALEBOT_OPENAI_TOKEN: ${{ secrets.KUBE_TRALEBOT_OPENAI_TOKEN_BASE64 }}
           TRALEBOT_GOOGLE_TRANSLATE_TOKEN: ${{ secrets.KUBE_TRALEBOT_GOOGLE_TRANSLATE_TOKEN_BASE64 }}
           TRALEBOT_SERVER_HOST: ${{ secrets.KUBE_TRALEBOT_SERVER_HOST_BASE64 }}
+          TRALEBOT_CARD_SBP_PHONE: ${{ secrets.KUBE_TRALEBOT_CARD_SBP_PHONE_BASE64 }}
+          TRALEBOT_CARD_BANK_NAME: ${{ secrets.KUBE_TRALEBOT_CARD_BANK_NAME_BASE64 }}
+          TRALEBOT_CARD_RECIPIENT_NAME: ${{ secrets.KUBE_TRALEBOT_CARD_RECIPIENT_NAME_BASE64 }}
+          TRALEBOT_CARD_KEEP_OLD_PRICES_IDS: ${{ secrets.KUBE_TRALEBOT_CARD_KEEP_OLD_PRICES_IDS_BASE64 }}
           RUN_NUMBER: ${{ github.run_number }}
 
       # Search engines: Yandex and Bing are told about the pages right after a rollout that changed the

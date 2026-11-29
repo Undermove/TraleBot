@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Mascot from '../components/Mascot'
 
 interface Props {
@@ -136,6 +136,12 @@ const FAQ_ITEMS = [
 // ── Main screen ──────────────────────────────────────────────────────────────
 
 export default function LandingScreen({ botUsername }: Props) {
+  // The link to paying by a Russian card (tralebot.com/pay) — on the plain web page only: not in the
+  // build-time HTML (index.html is also what Telegram opens), not inside Telegram.
+  const [showCardLink, setShowCardLink] = useState(false)
+  useEffect(() => {
+    setShowCardLink(!(window as any).Telegram?.WebApp?.initData)
+  }, [])
   // ?start=site tags everyone who opens the bot from this landing, so acquisition
   // analytics can tell site visitors apart from channel/post/direct traffic.
   const tgLink = `https://t.me/${botUsername ?? 'trale_bot'}?start=site`
@@ -426,6 +432,13 @@ export default function LandingScreen({ botUsername }: Props) {
           Все цены в Telegram Stars (⭐). Платёж проходит внутри Telegram, карта не нужна.
           Возврат — 21 день, без вопросов.
         </div>
+        {showCardLink && (
+          <div className="text-center mt-2">
+            <a href="/pay" className="font-sans text-[12px] text-navy underline inline-flex items-center min-h-[44px]">
+              Оплатить российской картой
+            </a>
+          </div>
+        )}
       </section>
 
       {/* ══ FAQ ══ */}
