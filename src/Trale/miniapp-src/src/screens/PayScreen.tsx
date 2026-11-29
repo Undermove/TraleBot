@@ -1,20 +1,25 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
-// tralebot.com/pay — paying for Pro by a bank transfer (СБП), for people whose card Telegram Stars refuse.
-// A plain web page only: main.tsx draws it on /pay when the page is NOT opened inside Telegram. Steps:
-// log in with the Telegram Login Widget → pick a plan → transfer the exact sum → upload the receipt.
+// tralebot.com/pay — paying for Pro by a bank transfer, for people whose card Telegram Stars refuse:
+// a Russian card (rubles by СБП) or a Georgian one (lari by IBAN). A plain web page only: main.tsx draws it
+// on /pay when the page is NOT opened inside Telegram. Steps: log in with the Telegram Login Widget → pick
+// the card and a plan → transfer the exact sum → upload the receipt. `?card=ge` opens on the Georgian card.
 // The owner approves in the bot; the person gets a message there. Backend: PayController (/api/pay/*).
+
+export type Currency = 'RUB' | 'GEL'
 
 export interface PayPlan {
   plan: string
   title: string
-  priceRub: number
-  regularPriceRub: number
+  currency: Currency
+  price: number
+  regularPrice: number
 }
 
 export interface PayState {
   available: boolean
   botUsername?: string
+  currencies: Currency[]
   plans: PayPlan[]
   oldPrices: boolean
   session: { name?: string | null; username?: string | null } | null
@@ -23,11 +28,13 @@ export interface PayState {
     id: string
     plan: string
     planTitle: string
+    currency: Currency
     amount: string
     status: 'pending' | 'approved' | 'rejected'
     receiptSent: boolean
   } | null
   transfer: { phone: string; bank: string; recipient: string } | null
+  transferGel: { iban: string; bank: string; recipient: string } | null
   proUntilUtc?: string | null
   isLifetime: boolean
 }
@@ -75,6 +82,18 @@ const ERRORS: Record<string, string> = {
   pdf_too_large: 'PDF больше 1 МБ. Пришлите вместо него скриншот чека — картинку мы сожмём сами.',
   bad_type: 'Нужен чек в JPG, PNG, WEBP или PDF.',
   no_request: 'Сначала выберите тариф.',
+  unknown_currency: 'Такой способ оплаты не поддерживается.',
+}
+
+const SYMBOL: Record<Currency, string> = { RUB: '₽', GEL: '₾' }
+const CARD_TITLE: Record<Currency, string> = { RUB: 'Российская карта (СБП)', GEL: 'Грузинская карта (₾)' }
+
+/** The card picked at first: the pending request's, else `?card=ge` for lari, else rubles — of those on offer. */
+function initialCurrency(state: PayState): Currency {
+  const offered = state.currencies ?? []
+  if (state.request?.status === 'pending' && offered.includes(state.request.currency)) return state.request.currency
+  const wanted: Currency = /^(ge|gel|ka)$/i.test(new URLSearchParams(window.location.search).get('card') ?? '') ? 'GEL' : 'RUB'
+  return offered.includes(wanted) ? wanted : offered[0] ?? 'RUB'
 }
 
 async function call(path: string, init?: RequestInit): Promise<PayState> {
@@ -88,7 +107,7 @@ async function call(path: string, init?: RequestInit): Promise<PayState> {
 const postJson = (path: string, data: unknown) =>
   call(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
 
-function rub(n: number) {
+function money(n: number) {
   return n.toLocaleString('ru-RU').replace(/ /g, ' ')
 }
 
@@ -129,7 +148,7 @@ export default function PayScreen() {
       <main className="w-full max-w-[440px] mx-auto px-4 pt-8 pb-12 flex-1">
         <a href="/" className="mn-eyebrow text-navy">TraleBot · ისწავლე ქართული</a>
         <h1 className="font-sans text-[28px] font-extrabold text-jewelInk leading-tight mt-2 mb-5">
-          Оплата российской картой
+          Оплата картой
         </h1>
 
         {error && (
@@ -218,14 +237,14 @@ function Body({ state, busy, run, choosing, setChoosing, setError }: BodyProps) 
         <Card>
           <Title>Чек получен</Title>
           <Text>Включим доступ в течение нескольких часов — сообщение придёт в бот.</Text>
-          <Text muted>{r.planTitle} · {r.amount} ₽</Text>
+          <Text muted>{r.planTitle} · {r.amount} {SYMBOL[r.currency] ?? '₽'}</Text>
         </Card>
         {logout}
       </>
     )
   }
 
-  if (r && r.status === 'pending' && !choosing && state.transfer) {
+  if (r && r.status === 'pending' && !choosing && (r.currency === 'GEL' ? state.transferGel : state.transfer)) {
     return (
       <>
         <Transfer state={state} busy={busy} run={run} setError={setError} onChangePlan={() => setChoosing(true)} />
@@ -307,14 +326,36 @@ function Login({ bot, run }: { bot: string; run: BodyProps['run'] }) {
 }
 
 function Plans({ state, busy, run }: Pick<BodyProps, 'state' | 'busy' | 'run'>) {
-  const [picked, setPicked] = useState(state.request?.plan ?? state.plans.find((p) => p.plan === 'Year')?.plan ?? state.plans[0]?.plan)
+  const [currency, setCurrency] = useState<Currency>(() => initialCurrency(state))
+  const plans = state.plans.filter((p) => p.currency === currency)
+  const [picked, setPicked] = useState(state.request?.plan ?? plans.find((p) => p.plan === 'Year')?.plan ?? plans[0]?.plan)
+  const offered = state.currencies ?? []
   return (
     <Card>
+      {offered.length > 1 && (
+        <>
+          <Title>Какой картой платите</Title>
+          <div className="flex flex-col gap-2 mt-3 mb-5" role="radiogroup" aria-label="Карта">
+            {offered.map((c) => (
+              <button
+                key={c}
+                type="button"
+                role="radio"
+                aria-checked={c === currency}
+                onClick={() => setCurrency(c)}
+                className={`rounded-xl border-[1.5px] px-4 min-h-[52px] text-left font-sans text-[15px] font-extrabold text-jewelInk ${c === currency ? 'border-jewelInk bg-gold-wash' : 'border-cream-edge bg-cream-tile'}`}
+              >
+                {CARD_TITLE[c]}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
       <Title>Выберите тариф</Title>
-      <div className="flex flex-col gap-2 mt-3" role="radiogroup">
-        {state.plans.map((p) => {
+      <div className="flex flex-col gap-2 mt-3" role="radiogroup" aria-label="Тариф">
+        {plans.map((p) => {
           const active = p.plan === picked
-          const cheaper = p.priceRub < p.regularPriceRub
+          const cheaper = p.price < p.regularPrice
           return (
             <button
               key={p.plan}
@@ -326,20 +367,20 @@ function Plans({ state, busy, run }: Pick<BodyProps, 'state' | 'busy' | 'run'>) 
             >
               <span className="font-sans text-[15px] font-extrabold text-jewelInk">{p.title}</span>
               <span className="font-sans text-[16px] font-extrabold text-jewelInk whitespace-nowrap">
-                {cheaper && <s className="text-[13px] font-bold text-jewelInk-hint mr-2">{rub(p.regularPriceRub)} ₽</s>}
-                {rub(p.priceRub)} ₽
+                {cheaper && <s className="text-[13px] font-bold text-jewelInk-hint mr-2">{money(p.regularPrice)} {SYMBOL[currency]}</s>}
+                {money(p.price)} {SYMBOL[currency]}
               </span>
             </button>
           )
         })}
       </div>
-      {state.oldPrices && state.plans.some((p) => p.priceRub < p.regularPriceRub) && (
+      {state.oldPrices && plans.some((p) => p.price < p.regularPrice) && (
         <Text muted>Для вас — старые цены.</Text>
       )}
       <button
         type="button"
         disabled={busy || !picked}
-        onClick={() => run(() => postJson('/api/pay/request', { plan: picked }))}
+        onClick={() => run(() => postJson('/api/pay/request', { plan: picked, currency }))}
         className="jewel-btn jewel-btn-gold w-full mt-4"
       >
         Дальше
@@ -350,7 +391,6 @@ function Plans({ state, busy, run }: Pick<BodyProps, 'state' | 'busy' | 'run'>) 
 
 function Transfer({ state, busy, run, setError, onChangePlan }: Pick<BodyProps, 'state' | 'busy' | 'run' | 'setError'> & { onChangePlan: () => void }) {
   const r = state.request!
-  const t = state.transfer!
   const file = useRef<HTMLInputElement>(null)
 
   const upload = (picked: File | undefined) => {
@@ -368,17 +408,33 @@ function Transfer({ state, busy, run, setError, onChangePlan }: Pick<BodyProps, 
   return (
     <Card>
       <div className="mn-eyebrow text-jewelInk-mid">{r.planTitle}</div>
-      <p className="font-sans text-[17px] font-extrabold text-jewelInk leading-snug mt-1">
-        Переведите {r.amount} ₽ по СБП на номер {t.phone} (банк {t.bank}, получатель {t.recipient})
-      </p>
-      <Text muted>Сумма с копейками — именно по ней мы найдём ваш перевод.</Text>
-
-      <div className="flex flex-col gap-2 mt-4">
-        <CopyRow label="Сумма" value={`${r.amount} ₽`} copy={r.amount} />
-        <CopyRow label="Телефон" value={t.phone} copy={t.phone.replace(/[^\d+]/g, '')} />
-        <Row label="Банк" value={t.bank} />
-        <Row label="Получатель" value={t.recipient} />
-      </div>
+      {r.currency === 'GEL' && state.transferGel ? (
+        <>
+          <p className="font-sans text-[17px] font-extrabold text-jewelInk leading-snug mt-1">
+            Переведите {r.amount} ₾ на счёт {state.transferGel.iban} (банк {state.transferGel.bank}, получатель {state.transferGel.recipient})
+          </p>
+          <Text muted>Перевод по IBAN — из приложения любого грузинского банка. Сумма с тетри — именно по ней мы найдём ваш перевод.</Text>
+          <div className="flex flex-col gap-2 mt-4">
+            <CopyRow label="Сумма" value={`${r.amount} ₾`} copy={r.amount.replace(',', '.')} />
+            <CopyRow label="IBAN" value={state.transferGel.iban} copy={state.transferGel.iban.replace(/\s/g, '')} />
+            <CopyRow label="Получатель" value={state.transferGel.recipient} copy={state.transferGel.recipient} />
+            <Row label="Банк" value={state.transferGel.bank} />
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="font-sans text-[17px] font-extrabold text-jewelInk leading-snug mt-1">
+            Переведите {r.amount} ₽ по СБП на номер {state.transfer!.phone} (банк {state.transfer!.bank}, получатель {state.transfer!.recipient})
+          </p>
+          <Text muted>Сумма с копейками — именно по ней мы найдём ваш перевод.</Text>
+          <div className="flex flex-col gap-2 mt-4">
+            <CopyRow label="Сумма" value={`${r.amount} ₽`} copy={r.amount} />
+            <CopyRow label="Телефон" value={state.transfer!.phone} copy={state.transfer!.phone.replace(/[^\d+]/g, '')} />
+            <Row label="Банк" value={state.transfer!.bank} />
+            <Row label="Получатель" value={state.transfer!.recipient} />
+          </div>
+        </>
+      )}
 
       <div className="font-sans text-[15px] font-extrabold text-jewelInk mt-5">После перевода загрузите чек</div>
       <Text muted>Подойдёт скриншот из приложения банка. Большую картинку мы сожмём сами. PDF — до 1 МБ.</Text>
@@ -394,7 +450,7 @@ function Transfer({ state, busy, run, setError, onChangePlan }: Pick<BodyProps, 
         {busy ? 'Отправляем…' : 'Загрузить чек'}
       </button>
       <button type="button" onClick={onChangePlan} className="font-sans text-[14px] text-navy underline min-h-[44px] mt-2">
-        Сменить тариф
+        {(state.currencies ?? []).length > 1 ? 'Сменить тариф или карту' : 'Сменить тариф'}
       </button>
     </Card>
   )

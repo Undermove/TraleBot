@@ -149,7 +149,7 @@ spec:
             - name: BotConfiguration__MiniAppEnabled
               value: "true"
             # Paying for Pro by a bank transfer on tralebot.com/pay. On, but the page says «временно
-            # недоступна» until all three transfer details below are set (GitHub secrets, see the workflow).
+            # недоступна» until the three transfer details of rubles (or of lari) below are set (GitHub secrets, see the workflow).
             - name: CardPayment__Enabled
               value: "true"
             - name: CardPayment__SbpPhone
@@ -169,6 +169,25 @@ spec:
                 secretKeyRef:
                   name: tralebot-secrets
                   key: TRALEBOT_CARD_RECIPIENT_NAME
+                  optional: true
+            # Lari from a Georgian card, by IBAN: shown next to the rubles once all three are set.
+            - name: CardPayment__GelIban
+              valueFrom:
+                secretKeyRef:
+                  name: tralebot-secrets
+                  key: TRALEBOT_CARD_GEL_IBAN
+                  optional: true
+            - name: CardPayment__GelBankName
+              valueFrom:
+                secretKeyRef:
+                  name: tralebot-secrets
+                  key: TRALEBOT_CARD_GEL_BANK_NAME
+                  optional: true
+            - name: CardPayment__GelRecipientName
+              valueFrom:
+                secretKeyRef:
+                  name: tralebot-secrets
+                  key: TRALEBOT_CARD_GEL_RECIPIENT_NAME
                   optional: true
             - name: CardPayment__KeepOldPricesTelegramIds
               valueFrom:
@@ -224,6 +243,9 @@ data:
   TRALEBOT_CARD_BANK_NAME: "$TRALEBOT_CARD_BANK_NAME"
   TRALEBOT_CARD_RECIPIENT_NAME: "$TRALEBOT_CARD_RECIPIENT_NAME"
   TRALEBOT_CARD_KEEP_OLD_PRICES_IDS: "$TRALEBOT_CARD_KEEP_OLD_PRICES_IDS"
+  TRALEBOT_CARD_GEL_IBAN: "$TRALEBOT_CARD_GEL_IBAN"
+  TRALEBOT_CARD_GEL_BANK_NAME: "$TRALEBOT_CARD_GEL_BANK_NAME"
+  TRALEBOT_CARD_GEL_RECIPIENT_NAME: "$TRALEBOT_CARD_GEL_RECIPIENT_NAME"
 
 ---
 

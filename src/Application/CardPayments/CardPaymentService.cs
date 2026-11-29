@@ -7,7 +7,8 @@ using Microsoft.Extensions.Logging;
 
 namespace Application.CardPayments;
 
-public record CardPaymentPlan(SubscriptionPlan Plan, string Title, int PriceRub, int RegularPriceRub);
+/// <summary>A plan as sold for <paramref name="Currency"/>: prices in its whole units.</summary>
+public record CardPaymentPlan(SubscriptionPlan Plan, string Title, int PriceRub, int RegularPriceRub, string Currency = CardCurrency.Rub);
 
 public enum CreateCardPaymentOutcome { Created, Existing, Unavailable, UnknownUser, UnknownPlan, ReceiptAlreadySent, AlreadyLifetime }
 
@@ -19,8 +20,9 @@ public enum CardPaymentDecision { Done, NotAllowed, NotFound, AlreadyDecided }
 
 /// <summary>
 /// Paying for Pro by a bank transfer: the request with its unique sum, the receipt to the owner, the owner's
-/// decision. Approving grants the plan the same way a gift from the admin does and records a payment in RUB
-/// dated by the request, so the admin's payment list and counts see it and the old prices stay for whoever
+/// decision. Two currencies: rubles by СБП and lari by IBAN (<see cref="CardCurrency"/>), each with its own
+/// prices and unique sums. Approving grants the plan the same way a gift from the admin does and records a
+/// payment in the request's currency dated by the request, so the admin's payment list and counts see it and the old prices stay for whoever
 /// asked before the rise. Prices follow the same rules as Stars in the mini-app (<see cref="PriceSchedule"/>).
 /// </summary>
 public class CardPaymentService(
@@ -32,7 +34,8 @@ public class CardPaymentService(
     ICardPaymentMessenger messenger,
     ILoggerFactory loggerFactory)
 {
-    public const string Currency = "RUB";
+    /// <summary>The currency of a payment made before lari were taken.</summary>
+    public const string Currency = CardCurrency.Rub;
     public const string ApprovedText = "Pro включён до {0}. Спасибо!";
     public const string ApprovedForeverText = "Pro включён навсегда. Спасибо!";
     public const string RejectedText = "Не нашли перевод. Напишите в поддержку: t.me/TraleBotSupport";
@@ -47,18 +50,23 @@ public class CardPaymentService(
 
     private readonly ILogger _logger = loggerFactory.CreateLogger<CardPaymentService>();
 
-    public bool IsAvailable => options.IsComplete && Plans(oldPrices: false).Count > 0;
+    public bool IsAvailable => Currencies.Count > 0;
+
+    /// <summary>The currencies one can pay in now: their transfer details are set and some plan has a price.</summary>
+    public IReadOnlyList<string> Currencies =>
+        options.Currencies().Where(c => Plans(oldPrices: false, c).Count > 0).ToList();
 
     public CardPaymentOptions Options => options;
 
     public PriceSchedule Schedule => schedule;
 
-    /// <summary>The plans with their ruble prices — the old ones when <paramref name="oldPrices"/>.</summary>
-    public IReadOnlyList<CardPaymentPlan> Plans(bool oldPrices) =>
+    /// <summary>The plans with their prices in <paramref name="currency"/> — the old ones when <paramref name="oldPrices"/>.</summary>
+    public IReadOnlyList<CardPaymentPlan> Plans(bool oldPrices, string currency = CardCurrency.Rub) =>
         Order
-            .Select(p => (Plan: p, Info: SubscriptionPlans.ByPlan(p), Price: options.PriceRub(p, oldPrices)))
+            .Select(p => (Plan: p, Info: SubscriptionPlans.ByPlan(p), Price: options.Price(currency, p, oldPrices)))
             .Where(p => p.Info != null && p.Price > 0)
-            .Select(p => new CardPaymentPlan(p.Plan, p.Info!.Title, p.Price, options.PriceRub(p.Plan, oldPrices: false)))
+            .Select(p => new CardPaymentPlan(p.Plan, p.Info!.Title, p.Price,
+                options.Price(currency, p.Plan, oldPrices: false), currency))
             .ToList();
 
     /// <summary>
@@ -92,16 +100,21 @@ public class CardPaymentService(
                ?? requests.FirstOrDefault(r => r.DecidedAtUtc >= nowUtc.AddDays(-7));
     }
 
+    /// <summary>A pending request for the plan, in rubles.</summary>
+    public Task<CreateCardPaymentResult> CreateAsync(long telegramId, SubscriptionPlan plan, string? displayName,
+        string? username, DateTime nowUtc, Random random, CancellationToken ct) =>
+        CreateAsync(telegramId, plan, CardCurrency.Rub, displayName, username, nowUtc, random, ct);
+
     /// <summary>
-    /// A pending request for the plan. One per person: while no receipt is sent the plan may still be changed
-    /// (the sum changes with it, at the prices decided when the request was made); after the receipt the
-    /// request stays as it is until the owner decides.
+    /// A pending request for the plan in the currency. One per person: while no receipt is sent the plan and
+    /// the currency may still be changed (the sum changes with them, at the prices decided when the request
+    /// was made); after the receipt the request stays as it is until the owner decides.
     /// </summary>
-    public async Task<CreateCardPaymentResult> CreateAsync(long telegramId, SubscriptionPlan plan, string? displayName,
-        string? username, DateTime nowUtc, Random random, CancellationToken ct)
+    public async Task<CreateCardPaymentResult> CreateAsync(long telegramId, SubscriptionPlan plan, string currency,
+        string? displayName, string? username, DateTime nowUtc, Random random, CancellationToken ct)
     {
-        if (!IsAvailable) return new(CreateCardPaymentOutcome.Unavailable);
-        if (!Order.Contains(plan) || options.PriceRub(plan, oldPrices: false) <= 0) return new(CreateCardPaymentOutcome.UnknownPlan);
+        if (!IsAvailable || !Currencies.Contains(currency)) return new(CreateCardPaymentOutcome.Unavailable);
+        if (!Order.Contains(plan) || options.Price(currency, plan, oldPrices: false) <= 0) return new(CreateCardPaymentOutcome.UnknownPlan);
 
         var user = await FindUserAsync(telegramId, ct);
         if (user == null) return new(CreateCardPaymentOutcome.UnknownUser);
@@ -112,18 +125,18 @@ public class CardPaymentService(
         if (pending != null)
         {
             if (pending.ReceiptUploadedAtUtc != null) return new(CreateCardPaymentOutcome.ReceiptAlreadySent, pending);
-            if (pending.Plan == plan) return new(CreateCardPaymentOutcome.Existing, pending);
+            if (pending.Plan == plan && pending.Currency == currency) return new(CreateCardPaymentOutcome.Existing, pending);
         }
 
-        // Fixed when the request is first made: changing the plan later keeps the person's prices and the date.
+        // Fixed when the request is first made: changing the plan or the currency later keeps the person's prices and the date.
         var oldPrices = pending?.UsesOldPrices ?? await UsesOldPricesAsync(user, nowUtc, ct);
-        var price = options.PriceRub(plan, oldPrices);
+        var price = options.Price(currency, plan, oldPrices);
         if (price <= 0) return new(CreateCardPaymentOutcome.UnknownPlan);
 
         for (var attempt = 0; ; attempt++)
         {
             var taken = await db.CardPaymentRequests
-                .Where(r => r.Status == CardPaymentStatus.Pending && r.UserId != user.Id)
+                .Where(r => r.Status == CardPaymentStatus.Pending && r.UserId != user.Id && r.Currency == currency)
                 .Select(r => r.AmountKopecks)
                 .ToListAsync(ct);
             var amount = CardPaymentAmounts.Pick(price, taken, random);
@@ -137,6 +150,7 @@ public class CardPaymentService(
                 UsesOldPrices = oldPrices,
             };
             request.Plan = plan;
+            request.Currency = currency;
             request.PriceRub = price;
             request.AmountKopecks = amount;
             request.DisplayName = Trim(displayName, 256);
@@ -147,8 +161,8 @@ public class CardPaymentService(
             {
                 await db.SaveChangesAsync(ct);
                 _logger.LogInformation(
-                    "Card payment request {RequestId} for user {TelegramId}: {Plan}, {Amount} kopecks, old prices: {OldPrices}",
-                    request.Id, telegramId, plan, amount, oldPrices);
+                    "Card payment request {RequestId} for user {TelegramId}: {Plan}, {Amount} hundredths of {Currency}, old prices: {OldPrices}",
+                    request.Id, telegramId, plan, amount, currency, oldPrices);
                 return new(CreateCardPaymentOutcome.Created, request);
             }
             catch (DbUpdateException e) when (attempt < 3)
@@ -160,7 +174,7 @@ public class CardPaymentService(
                     .FirstOrDefaultAsync(r => r.UserId == user.Id && r.Status == CardPaymentStatus.Pending, ct);
                 if (pending != null) await db.Entry(pending).ReloadAsync(ct);
                 if (pending?.ReceiptUploadedAtUtc != null) return new(CreateCardPaymentOutcome.ReceiptAlreadySent, pending);
-                if (pending?.Plan == plan) return new(CreateCardPaymentOutcome.Existing, pending);
+                if (pending?.Plan == plan && pending.Currency == currency) return new(CreateCardPaymentOutcome.Existing, pending);
             }
         }
     }
@@ -201,7 +215,7 @@ public class CardPaymentService(
             PayloadId = $"Card_Pro_{request.Plan}",
             Plan = request.Plan,
             Amount = checked((int)request.AmountKopecks),
-            Currency = Currency,
+            Currency = request.Currency,
             PurchasedAtUtc = request.CreatedAtUtc,
         });
         var granted = await grantPro.ExecuteAsync(user.TelegramId, request.Plan.ToString(), ct);
@@ -253,7 +267,7 @@ public class CardPaymentService(
         return sent;
     }
 
-    /// <summary>«Имя @username · 1 год · 1490,37 ₽», plus «по старой цене» when the old price is kept after the rise.</summary>
+    /// <summary>«Имя @username · 1 год · 1490,37 ₽» (or «50,37 ₾ IBAN» for lari), plus «по старой цене» when the old price is kept after the rise.</summary>
     public string OwnerCaption(CardPaymentRequest request)
     {
         var who = string.Join(' ', new[]
@@ -263,14 +277,16 @@ public class CardPaymentService(
         }.Where(s => s != null));
         if (who.Length == 0) who = $"id {request.User?.TelegramId}";
         var plan = SubscriptionPlans.ByPlan(request.Plan)?.Title ?? request.Plan.ToString();
-        var caption = $"{who} · {plan} · {CardPaymentAmounts.Format(request.AmountKopecks)} ₽";
+        var sum = $"{CardPaymentAmounts.Format(request.AmountKopecks)} {CardCurrency.Symbol(request.Currency)}";
+        if (request.Currency == CardCurrency.Gel) sum += " (лари, IBAN)";
+        var caption = $"{who} · {plan} · {sum}";
         return AtOldPrice(request) ? caption + " · по старой цене" : caption;
     }
 
     /// <summary>Made after the rise at a price below the raised one — the owner sees why the sum is lower.</summary>
     public bool AtOldPrice(CardPaymentRequest request) =>
         request.UsesOldPrices && schedule.HasRisen(request.CreatedAtUtc)
-                              && request.PriceRub < options.PriceRub(request.Plan, oldPrices: false);
+                              && request.PriceRub < options.Price(request.Currency, request.Plan, oldPrices: false);
 
     private static string ApprovedMessage(User user) =>
         user.SubscriptionPlan == SubscriptionPlan.Lifetime || user.SubscribedUntil == null

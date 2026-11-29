@@ -4,10 +4,11 @@ namespace Domain.Entities;
 
 /// <summary>
 /// A request to pay for Pro by a bank transfer, made on the site (<c>tralebot.com/pay</c>) by someone
-/// whose card Telegram Stars refuse. The person transfers <see cref="AmountKopecks"/> by СБП and uploads
+/// whose card Telegram Stars refuse. The person transfers <see cref="AmountKopecks"/> (by СБП in rubles, or
+/// by IBAN in lari from a Georgian bank) and uploads
 /// the receipt; the owner sees it in the bot and approves or rejects it. Only one request of a person is
-/// <see cref="CardPaymentStatus.Pending"/> at a time, and no two pending requests share an amount — the
-/// kopecks are how the owner matches a transfer in the bank app to a request.
+/// <see cref="CardPaymentStatus.Pending"/> at a time, and no two pending requests share an amount in the same
+/// currency — the kopecks (tetri) are how the owner matches a transfer in the bank app to a request.
 /// </summary>
 public class CardPaymentRequest
 {
@@ -17,11 +18,17 @@ public class CardPaymentRequest
 
     public SubscriptionPlan Plan { get; set; }
 
-    /// <summary>The exact sum to transfer, in kopecks: 149037 is 1490,37 ₽.</summary>
+    /// <summary>
+    /// "RUB" (СБП) or "GEL" (IBAN, a Georgian bank). <see cref="PriceRub"/> and <see cref="AmountKopecks"/>
+    /// are in this currency: whole units and hundredths (rubles/kopecks, lari/tetri).
+    /// </summary>
+    public string Currency { get; set; } = "RUB";
+
+    /// <summary>The exact sum to transfer, in hundredths of <see cref="Currency"/>: 149037 is 1490,37 ₽, 5037 is 50,37 ₾.</summary>
     public long AmountKopecks { get; set; }
 
     /// <summary>
-    /// The plan's price in whole rubles, fixed when the request was made — the sum is
+    /// The plan's price in whole units of <see cref="Currency"/> (named so from when only rubles were taken), fixed when the request was made — the sum is
     /// <see cref="PriceRub"/> plus the kopecks of <see cref="AmountKopecks"/>.
     /// </summary>
     public int PriceRub { get; set; }

@@ -42,6 +42,8 @@ public static class LogSecrets
         // Transfer details of card payments (tralebot.com/pay): shown to a logged-in payer, never written to logs.
         Add(secrets, cardPayment?.SbpPhone, "card-sbp-phone");
         Add(secrets, cardPayment?.RecipientName, "card-recipient");
+        Add(secrets, cardPayment?.GelIban, "card-gel-iban");
+        Add(secrets, cardPayment?.GelRecipientName, "card-recipient");
         foreach (var connectionString in connectionStrings)
         {
             Add(secrets, PasswordOf(connectionString), "db-password");

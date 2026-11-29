@@ -18,8 +18,8 @@ namespace Trale.Controllers;
 /// <summary>
 /// <c>tralebot.com/pay</c> — paying for Pro by a bank transfer, for people whose card Telegram Stars refuse.
 /// The page itself is the mini-app's build (it draws <c>PayScreen</c> on this path); the steps go through
-/// <c>/api/pay/*</c>: log in with the Telegram Login Widget, pick a plan, transfer the exact sum by СБП,
-/// upload the receipt. The owner approves in the bot (<c>CardPaymentDecisionCommand</c>). Nothing of this
+/// <c>/api/pay/*</c>: log in with the Telegram Login Widget, pick the card (Russian — rubles by СБП, Georgian —
+/// lari by IBAN) and a plan, transfer the exact sum, upload the receipt. The owner approves in the bot (<c>CardPaymentDecisionCommand</c>). Nothing of this
 /// is shown inside Telegram: there Pro is sold for Stars only.
 /// </summary>
 public class PayController(CardPaymentService payments, BotConfiguration bot, IWebHostEnvironment env) : Controller
@@ -68,7 +68,8 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
         return Ok(await BuildStateAsync(null, ct));
     }
 
-    public record CreateRequest(string Plan);
+    /// <summary><paramref name="Currency"/>: "RUB" or "GEL"; empty — rubles (the page before lari).</summary>
+    public record CreateRequest(string Plan, string? Currency = null);
 
     [HttpPost("/api/pay/request")]
     public async Task<IActionResult> Create([FromBody] CreateRequest body, CancellationToken ct)
@@ -76,8 +77,11 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
         var session = ReadSession();
         if (session == null) return Unauthorized(new { error = "no_session" });
         if (!Enum.TryParse<SubscriptionPlan>(body.Plan, true, out var plan)) return BadRequest(new { error = "unknown_plan" });
+        var currency = CardCurrency.Rub;
+        if (!string.IsNullOrWhiteSpace(body.Currency) && !CardCurrency.TryParse(body.Currency, out currency))
+            return BadRequest(new { error = "unknown_currency" });
 
-        var result = await payments.CreateAsync(session.TelegramId, plan, session.Name, session.Username,
+        var result = await payments.CreateAsync(session.TelegramId, plan, currency, session.Name, session.Username,
             DateTime.UtcNow, Random.Shared, ct);
         return result.Outcome switch
         {
@@ -147,19 +151,22 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
             : user != null
                 ? await payments.UsesOldPricesAsync(user, now, ct)
                 : !payments.Schedule.HasRisen(now);
-        var plans = available ? payments.Plans(oldPrices) : [];
+        var currencies = available ? payments.Currencies : [];
+        var plans = currencies.SelectMany(c => payments.Plans(oldPrices, c)).ToList();
 
         return new
         {
             available,
             botUsername = bot.BotName,
+            currencies,
             plans = plans.Select(p => new
             {
                 plan = p.Plan.ToString(),
                 title = p.Title,
-                priceRub = p.PriceRub,
+                currency = p.Currency,
+                price = p.PriceRub,
                 // The price for everyone after the rise — shown crossed out when this person pays less.
-                regularPriceRub = p.RegularPriceRub,
+                regularPrice = p.RegularPriceRub,
             }),
             oldPrices,
             session = session == null ? null : new { name = session.Name, username = session.Username },
@@ -171,6 +178,7 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
                     id = request.Id,
                     plan = request.Plan.ToString(),
                     planTitle = SubscriptionPlans.ByPlan(request.Plan)?.Title ?? request.Plan.ToString(),
+                    currency = request.Currency,
                     amount = CardPaymentAmounts.Format(request.AmountKopecks),
                     status = request.Status.ToString().ToLowerInvariant(),
                     receiptSent = request.ReceiptUploadedAtUtc != null,
@@ -178,8 +186,11 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
                     decidedAtUtc = request.DecidedAtUtc,
                 },
             // The transfer details only to someone logged in, and only while paying by card is on.
-            transfer = available && user != null
+            transfer = available && user != null && currencies.Contains(CardCurrency.Rub)
                 ? new { phone = options.SbpPhone, bank = options.BankName, recipient = options.RecipientName }
+                : null,
+            transferGel = available && user != null && currencies.Contains(CardCurrency.Gel)
+                ? new { iban = options.GelIban, bank = options.GelBankName, recipient = options.GelRecipient }
                 : null,
             proUntilUtc = user?.SubscribedUntil,
             isLifetime = user?.IsLifetime ?? false,

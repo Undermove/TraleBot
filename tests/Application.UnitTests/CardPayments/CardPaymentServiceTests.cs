@@ -43,6 +43,9 @@ public class CardPaymentServiceTests : CommandTestsBase
         SbpPhone = "+7 900 000-00-00",
         BankName = "Т-Банк",
         RecipientName = "Дмитрий А.",
+        GelIban = "GE29TB0000000000000001",
+        GelBankName = "TBC Bank",
+        GelRecipientName = "Dmitrii A.",
         KeepOldPricesTelegramIds = keepOld,
     };
 
@@ -281,6 +284,95 @@ public class CardPaymentServiceTests : CommandTestsBase
 
         amounts.Distinct().Count().ShouldBe(30);
         amounts.ShouldAllBe(a => a / 100 == 199 && a % 100 != 0);
+    }
+
+    // ── Lari ─────────────────────────────────────────────────────────────────
+
+    private async Task<CardPaymentRequest> RequestGel(User user, SubscriptionPlan plan, DateTime at, CardPaymentService? sut = null)
+    {
+        var result = await (sut ?? Service()).CreateAsync(user.TelegramId, plan, CardCurrency.Gel, "Анна", "anna", at,
+            new Random(1), CancellationToken.None);
+        result.Outcome.ShouldBe(CreateCardPaymentOutcome.Created);
+        return result.Request!;
+    }
+
+    [Test]
+    public async Task Lari_follow_the_same_old_and_raised_prices()
+    {
+        var before = await RequestGel(await Learner(), SubscriptionPlan.Year, BeforeRise);
+        var after = await RequestGel(await Learner(), SubscriptionPlan.Year, AfterRise);
+
+        before.Currency.ShouldBe("GEL");
+        before.PriceRub.ShouldBe(50);
+        (before.AmountKopecks / 100).ShouldBe(50);
+        after.PriceRub.ShouldBe(75);
+    }
+
+    [Test]
+    public async Task Lari_are_not_offered_without_their_details()
+    {
+        _options = new CardPaymentOptions { Enabled = true, SbpPhone = "+7 900 000-00-00", BankName = "Т-Банк", RecipientName = "Дмитрий А." };
+        var sut = Service();
+
+        sut.Currencies.ShouldBe(["RUB"]);
+        (await sut.CreateAsync((await Learner()).TelegramId, SubscriptionPlan.Year, CardCurrency.Gel, null, null, BeforeRise,
+            new Random(1), CancellationToken.None)).Outcome.ShouldBe(CreateCardPaymentOutcome.Unavailable);
+    }
+
+    [Test]
+    public async Task Only_lari_details_make_the_page_available_in_lari_only()
+    {
+        _options = new CardPaymentOptions { Enabled = true, GelIban = "GE29TB0000000000000001", GelBankName = "TBC Bank", RecipientName = "Dmitrii A." };
+        var sut = Service();
+
+        sut.IsAvailable.ShouldBeTrue();
+        sut.Currencies.ShouldBe(["GEL"]);
+        (await sut.CreateAsync((await Learner()).TelegramId, SubscriptionPlan.Year, null, null, BeforeRise, new Random(1),
+            CancellationToken.None)).Outcome.ShouldBe(CreateCardPaymentOutcome.Unavailable);
+    }
+
+    [Test]
+    public async Task Switching_to_lari_before_the_receipt_keeps_the_request_and_its_old_prices()
+    {
+        var user = await Learner();
+        var rub = await Request(user, SubscriptionPlan.Year, BeforeRise);
+
+        var gel = await RequestGel(user, SubscriptionPlan.Year, AfterRise);
+
+        gel.Id.ShouldBe(rub.Id);
+        gel.Currency.ShouldBe("GEL");
+        gel.PriceRub.ShouldBe(50);
+        gel.CreatedAtUtc.ShouldBe(BeforeRise);
+    }
+
+    [Test]
+    public async Task Pending_sums_are_unique_per_currency()
+    {
+        var amounts = new List<long>();
+        for (var i = 0; i < 20; i++)
+        {
+            amounts.Add((await RequestGel(await Learner(), SubscriptionPlan.Month, BeforeRise)).AmountKopecks);
+        }
+
+        amounts.Distinct().Count().ShouldBe(20);
+        amounts.ShouldAllBe(a => a / 100 == 7 && a % 100 != 0);
+    }
+
+    [Test]
+    public async Task Approving_lari_records_a_payment_in_lari()
+    {
+        var user = await Learner();
+        var sut = Service();
+        var request = await RequestGel(user, SubscriptionPlan.Year, BeforeRise, sut);
+        (await sut.AttachReceiptAsync(user.TelegramId, new MemoryStream([1]), "r.jpg", ReceiptKind.Photo, BeforeRise.AddMinutes(5),
+            CancellationToken.None)).ShouldBe(ReceiptOutcome.Sent);
+        _receiptCaptions.Single().ShouldEndWith($"{CardPaymentAmounts.Format(request.AmountKopecks)} ₾ (лари, IBAN)");
+
+        (await sut.ApproveAsync(request.Id, Owner, BeforeRise.AddHours(1), CancellationToken.None)).ShouldBe(CardPaymentDecision.Done);
+
+        var payment = await Context.Payments.SingleAsync(p => p.UserId == user.Id);
+        payment.Currency.ShouldBe("GEL");
+        payment.Amount.ShouldBe((int)request.AmountKopecks);
     }
 
     // ── Receipt, approval, rejection, reminder ───────────────────────────────

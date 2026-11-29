@@ -227,6 +227,13 @@ namespace Persistence.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasDefaultValue("RUB");
+
                     b.Property<DateTime?>("DecidedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
@@ -268,14 +275,14 @@ namespace Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AmountKopecks")
-                        .IsUnique()
-                        .HasDatabaseName("IX_CardPaymentRequests_AmountKopecks_Pending")
-                        .HasFilter("\"Status\" = 0");
-
                     b.HasIndex("UserId")
                         .IsUnique()
                         .HasDatabaseName("IX_CardPaymentRequests_UserId_Pending")
+                        .HasFilter("\"Status\" = 0");
+
+                    b.HasIndex("Currency", "AmountKopecks")
+                        .IsUnique()
+                        .HasDatabaseName("IX_CardPaymentRequests_Currency_AmountKopecks_Pending")
                         .HasFilter("\"Status\" = 0");
 
                     b.HasIndex("UserId", "CreatedAtUtc");

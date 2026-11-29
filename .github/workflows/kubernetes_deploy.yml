@@ -68,6 +68,9 @@ jobs:
           TRALEBOT_CARD_BANK_NAME: ${{ secrets.KUBE_TRALEBOT_CARD_BANK_NAME_BASE64 }}
           TRALEBOT_CARD_RECIPIENT_NAME: ${{ secrets.KUBE_TRALEBOT_CARD_RECIPIENT_NAME_BASE64 }}
           TRALEBOT_CARD_KEEP_OLD_PRICES_IDS: ${{ secrets.KUBE_TRALEBOT_CARD_KEEP_OLD_PRICES_IDS_BASE64 }}
+          TRALEBOT_CARD_GEL_IBAN: ${{ secrets.KUBE_TRALEBOT_CARD_GEL_IBAN_BASE64 }}
+          TRALEBOT_CARD_GEL_BANK_NAME: ${{ secrets.KUBE_TRALEBOT_CARD_GEL_BANK_NAME_BASE64 }}
+          TRALEBOT_CARD_GEL_RECIPIENT_NAME: ${{ secrets.KUBE_TRALEBOT_CARD_GEL_RECIPIENT_NAME_BASE64 }}
           RUN_NUMBER: ${{ github.run_number }}
 
       # Search engines: Yandex and Bing are told about the pages right after a rollout that changed the
