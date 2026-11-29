@@ -99,13 +99,38 @@ test('pick a plan, transfer the exact sum, upload the receipt', async ({ page })
   await shot(page, '4-receipt-sent')
 })
 
-test('a receipt over 10 MB is refused before upload', async ({ page }) => {
+test('a PDF over 1 MB is refused before upload, with a hint to send a screenshot', async ({ page }) => {
   let uploaded = false
   await mock(page, pending, { '/api/pay/receipt': () => { uploaded = true; return pending } })
   await page.goto('/pay')
-  await page.getByTestId('receipt-input').setInputFiles({ name: 'big.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(10 * 1024 * 1024 + 1) })
-  await expect(page.getByRole('alert')).toHaveText('Файл больше 10 МБ.')
+  await page.getByTestId('receipt-input').setInputFiles({ name: 'big.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(1024 * 1024) })
+  await expect(page.getByRole('alert')).toContainText('скриншот')
   expect(uploaded).toBe(false)
+})
+
+test('a big screenshot is shrunk below 1 MB before upload', async ({ page }) => {
+  await mock(page, pending, { '/api/pay/receipt': () => pending })
+  let sentBytes = -1
+  await page.route('**/api/pay/receipt', async (route) => {
+    sentBytes = route.request().postDataBuffer()?.length ?? -1
+    await route.fulfill({ json: pending })
+  })
+  await page.goto('/pay')
+  // A noisy 2400×4000 PNG — several MB, like a phone screenshot of a long receipt.
+  await page.evaluate(async () => {
+    const c = document.createElement('canvas'); c.width = 2400; c.height = 4000
+    const ctx = c.getContext('2d')!
+    const img = ctx.createImageData(c.width, c.height)
+    for (let i = 0; i < img.data.length; i++) img.data[i] = (i % 4 === 3) ? 255 : (Math.random() * 255) | 0
+    ctx.putImageData(img, 0, 0)
+    const blob: Blob = await new Promise((r) => c.toBlob((b) => r(b!), 'image/png'))
+    const input = document.querySelector('[data-testid="receipt-input"]') as HTMLInputElement
+    const dt = new DataTransfer(); dt.items.add(new File([blob], 'shot.png', { type: 'image/png' }))
+    input.files = dt.files
+    input.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  await expect.poll(() => sentBytes, { timeout: 15000 }).toBeGreaterThan(0)
+  expect(sentBytes).toBeLessThan(1024 * 1024)
 })
 
 test('inside Telegram /pay is the app, not the card page', async ({ page }) => {

@@ -34,6 +34,33 @@ export interface PayState {
 
 const SUPPORT = 'https://t.me/TraleBotSupport'
 const MAX_BYTES = 10 * 1024 * 1024
+// The server takes up to 10 MB, but anything over ~1 MB may be cut off on the way, so pictures are shrunk here first.
+const SAFE_BYTES = 900 * 1024
+
+function canvasBlob(canvas: HTMLCanvasElement, quality: number): Promise<Blob | null> {
+  return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality))
+}
+
+/** Shrinks a receipt photo/screenshot to a small JPEG; leaves small files and PDFs as they are. */
+export async function shrinkReceipt(f: File): Promise<File> {
+  if (!f.type.startsWith('image/') || f.size <= SAFE_BYTES) return f
+  let bitmap: ImageBitmap
+  try { bitmap = await createImageBitmap(f) } catch { return f }
+  for (const [side, quality] of [[1800, 0.82], [1400, 0.7], [1100, 0.6]] as const) {
+    const k = Math.min(1, side / Math.max(bitmap.width, bitmap.height))
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.round(bitmap.width * k)
+    canvas.height = Math.round(bitmap.height * k)
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return f
+    ctx.fillStyle = '#fff'
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    const blob = await canvasBlob(canvas, quality)
+    if (blob && blob.size <= SAFE_BYTES) return new File([blob], 'receipt.jpg', { type: 'image/jpeg' })
+  }
+  return f
+}
 const ACCEPT = 'image/jpeg,image/png,image/webp,application/pdf'
 
 const ERRORS: Record<string, string> = {
@@ -44,7 +71,8 @@ const ERRORS: Record<string, string> = {
   unknown_plan: 'Такого тарифа нет.',
   already_lifetime: 'У вас уже Pro навсегда.',
   no_file: 'Выберите файл с чеком.',
-  too_large: 'Файл больше 10 МБ.',
+  too_large: 'Файл слишком большой. Пришлите скриншот чека — картинку мы сожмём сами.',
+  pdf_too_large: 'PDF больше 1 МБ. Пришлите вместо него скриншот чека — картинку мы сожмём сами.',
   bad_type: 'Нужен чек в JPG, PNG, WEBP или PDF.',
   no_request: 'Сначала выберите тариф.',
 }
@@ -325,12 +353,16 @@ function Transfer({ state, busy, run, setError, onChangePlan }: Pick<BodyProps, 
   const t = state.transfer!
   const file = useRef<HTMLInputElement>(null)
 
-  const upload = (f: File | undefined) => {
-    if (!f) return
-    if (f.size > MAX_BYTES) { setError(ERRORS.too_large); return }
-    const form = new FormData()
-    form.append('file', f)
-    run(() => call('/api/pay/receipt', { method: 'POST', body: form }))
+  const upload = (picked: File | undefined) => {
+    if (!picked) return
+    if (picked.type === 'application/pdf' && picked.size > SAFE_BYTES) { setError(ERRORS.pdf_too_large); return }
+    run(async () => {
+      const f = await shrinkReceipt(picked)
+      if (f.size > SAFE_BYTES || f.size > MAX_BYTES) throw new Error(ERRORS.too_large)
+      const form = new FormData()
+      form.append('file', f)
+      return call('/api/pay/receipt', { method: 'POST', body: form })
+    })
   }
 
   return (
@@ -349,7 +381,7 @@ function Transfer({ state, busy, run, setError, onChangePlan }: Pick<BodyProps, 
       </div>
 
       <div className="font-sans text-[15px] font-extrabold text-jewelInk mt-5">После перевода загрузите чек</div>
-      <Text muted>Скриншот или PDF из банка, до 10 МБ.</Text>
+      <Text muted>Подойдёт скриншот из приложения банка. Большую картинку мы сожмём сами. PDF — до 1 МБ.</Text>
       <input
         ref={file}
         type="file"
