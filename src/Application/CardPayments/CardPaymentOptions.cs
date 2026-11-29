@@ -23,7 +23,7 @@ public class CardPaymentOptions
     /// <summary>The recipient as the bank app shows them: "Дмитрий А.".</summary>
     public string RecipientName { get; init; } = "";
 
-    /// <summary>The old prices: whole rubles per plan name (Month, Quarter, HalfYear, Year, Lifetime). 0 — not sold by card.</summary>
+    /// <summary>The old prices: whole rubles per plan name (Month, Quarter, HalfYear, Year; Lifetime is not sold). 0 — not sold by card.</summary>
     public Dictionary<string, int> PricesRub { get; init; } = new();
 
     /// <summary>The prices after the rise, same shape as <see cref="PricesRub"/>.</summary>
@@ -41,17 +41,14 @@ public class CardPaymentOptions
         [SubscriptionPlan.Quarter] = 449,
         [SubscriptionPlan.HalfYear] = 799,
         [SubscriptionPlan.Year] = 1490,
-        [SubscriptionPlan.Lifetime] = 1990,
     };
 
-    /// <summary>Lifetime does not rise, as with Stars.</summary>
     public static readonly IReadOnlyDictionary<SubscriptionPlan, int> DefaultRaisedPricesRub = new Dictionary<SubscriptionPlan, int>
     {
         [SubscriptionPlan.Month] = 299,
         [SubscriptionPlan.Quarter] = 649,
         [SubscriptionPlan.HalfYear] = 1190,
         [SubscriptionPlan.Year] = 2190,
-        [SubscriptionPlan.Lifetime] = 1990,
     };
 
     /// <summary>Price of the plan in whole rubles: from config, else the default; 0 — not sold by card.</summary>

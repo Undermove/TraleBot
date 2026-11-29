@@ -113,11 +113,13 @@ public class CardPaymentServiceTests : CommandTestsBase
     }
 
     [Test]
-    public async Task Lifetime_does_not_rise()
+    public async Task Lifetime_is_not_sold_by_card()
     {
-        var request = await Request(await Learner(), SubscriptionPlan.Lifetime, AfterRise);
+        var learner = await Learner();
 
-        request.PriceRub.ShouldBe(1990);
+        var result = await Service().CreateAsync(learner.TelegramId, SubscriptionPlan.Lifetime, null, null, AfterRise, new Random(1), CancellationToken.None);
+
+        result.Outcome.ShouldBe(CreateCardPaymentOutcome.UnknownPlan);
     }
 
     [Test]

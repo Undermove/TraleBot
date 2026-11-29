@@ -41,7 +41,7 @@ public class CardPaymentService(
     public static readonly TimeSpan ReminderAfter = TimeSpan.FromHours(6);
 
     private static readonly SubscriptionPlan[] Order =
-        [SubscriptionPlan.Month, SubscriptionPlan.Quarter, SubscriptionPlan.HalfYear, SubscriptionPlan.Year, SubscriptionPlan.Lifetime];
+        [SubscriptionPlan.Month, SubscriptionPlan.Quarter, SubscriptionPlan.HalfYear, SubscriptionPlan.Year];
 
     private static readonly TimeSpan Tbilisi = TimeSpan.FromHours(4);
 

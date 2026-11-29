@@ -8,7 +8,6 @@ const plans = [
   { plan: 'Quarter', title: '3 месяца', priceRub: 449, regularPriceRub: 649 },
   { plan: 'HalfYear', title: '6 месяцев', priceRub: 799, regularPriceRub: 1190 },
   { plan: 'Year', title: '1 год', priceRub: 1490, regularPriceRub: 2190 },
-  { plan: 'Lifetime', title: 'Навсегда', priceRub: 1990, regularPriceRub: 1990 },
 ]
 
 const base = {
