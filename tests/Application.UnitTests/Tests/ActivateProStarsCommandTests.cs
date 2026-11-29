@@ -159,4 +159,71 @@ public class ActivateProStarsCommandTests : CommandTestsBase
 
         result.ShouldBe(ActivateProStarsResult.UserNotFound);
     }
+
+    [Test]
+    public async Task ShouldKeepYearPlan_WhenActiveYearUserBuysMonth()
+    {
+        var user = await CreateFreeUser();
+        user.IsPro = true;
+        user.SubscriptionPlan = SubscriptionPlan.Year;
+        var expiry = DateTime.UtcNow.AddDays(200);
+        user.SubscribedUntil = expiry;
+        await Context.SaveChangesAsync();
+
+        await _sut.Handle(new ActivateProStars { UserId = user.Id, Payload = "Stars_Pro_Month" }, CancellationToken.None);
+
+        var updated = Context.Users.First(u => u.Id == user.Id);
+        updated.SubscriptionPlan.ShouldBe(SubscriptionPlan.Year);
+        updated.SubscribedUntil.ShouldBe(expiry.AddDays(30));
+    }
+
+    [Test]
+    public async Task ShouldTakeYearPlan_WhenActiveMonthUserBuysYear()
+    {
+        var user = await CreateFreeUser();
+        user.IsPro = true;
+        user.SubscriptionPlan = SubscriptionPlan.Month;
+        var expiry = DateTime.UtcNow.AddDays(10);
+        user.SubscribedUntil = expiry;
+        await Context.SaveChangesAsync();
+
+        await _sut.Handle(new ActivateProStars { UserId = user.Id, Payload = "Stars_Pro_Year" }, CancellationToken.None);
+
+        var updated = Context.Users.First(u => u.Id == user.Id);
+        updated.SubscriptionPlan.ShouldBe(SubscriptionPlan.Year);
+        updated.SubscribedUntil.ShouldBe(expiry.AddDays(365));
+    }
+
+    [Test]
+    public async Task ShouldTakeBoughtPlan_WhenLongerPlanAlreadyExpired()
+    {
+        var user = await CreateFreeUser();
+        user.RegisteredAtUtc = DateTime.UtcNow.AddDays(-400);
+        user.IsPro = true;
+        user.SubscriptionPlan = SubscriptionPlan.Year;
+        user.SubscribedUntil = DateTime.UtcNow.AddDays(-3);
+        user.TrialBonusDays = 0;
+        await Context.SaveChangesAsync();
+
+        await _sut.Handle(new ActivateProStars { UserId = user.Id, Payload = "Stars_Pro_Month" }, CancellationToken.None);
+
+        var updated = Context.Users.First(u => u.Id == user.Id);
+        updated.SubscriptionPlan.ShouldBe(SubscriptionPlan.Month);
+    }
+
+    [Test]
+    public async Task ShouldStayLifetime_WhenLifetimeUserBuysMonth()
+    {
+        var user = await CreateFreeUser();
+        user.IsPro = true;
+        user.SubscriptionPlan = SubscriptionPlan.Lifetime;
+        user.SubscribedUntil = null;
+        await Context.SaveChangesAsync();
+
+        await _sut.Handle(new ActivateProStars { UserId = user.Id, Payload = "Stars_Pro_Month" }, CancellationToken.None);
+
+        var updated = Context.Users.First(u => u.Id == user.Id);
+        updated.SubscriptionPlan.ShouldBe(SubscriptionPlan.Lifetime);
+        updated.SubscribedUntil.ShouldBeNull();
+    }
 }

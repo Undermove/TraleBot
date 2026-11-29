@@ -13,6 +13,19 @@ public record SubscriptionPlanInfo(
 public static class SubscriptionPlans
 {
     /// <summary>
+    /// The plan the person keeps after a purchase or a gift: on top of an active longer plan the new one
+    /// only adds days — someone who has a year and buys or gets a month still has «1 год», not «1 месяц».
+    /// Lifetime stays Lifetime. Without an active subscription the new plan is the plan.
+    /// </summary>
+    public static SubscriptionPlan KeptPlan(User user, SubscriptionPlan added, DateTime nowUtc)
+    {
+        if (!user.IsPro || user.SubscriptionPlan is not { } current) return added;
+        if (current == SubscriptionPlan.Lifetime) return current;
+        var active = user.SubscribedUntil is { } until && until > nowUtc;
+        return active && current > added ? current : added;
+    }
+
+    /// <summary>
     /// Plans available for purchase by end users — exposed via /api/miniapp/plans.
     /// Lifetime is intentionally excluded: legal/operational complexity if the
     /// service shuts down. The enum value still exists so historical grants /
