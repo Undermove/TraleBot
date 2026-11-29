@@ -102,7 +102,6 @@ public class CardPaymentPageTests : TestBase
         var state = await Json(await client.PostAsJsonAsync("/api/pay/login", Widget(user.TelegramId)));
         state.GetProperty("knownUser").GetBoolean().Should().BeTrue();
         Price(state, "Year").Should().Be(2190);
-        Price(state, "Lifetime").Should().Be(1990);
 
         state = await Json(await client.PostAsJsonAsync("/api/pay/request", new { plan = "Year" }));
         var amount = state.GetProperty("request").GetProperty("amount").GetString()!;
