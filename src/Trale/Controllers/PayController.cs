@@ -29,7 +29,6 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
 
     /// <summary>The page: the same index.html as the root; the app sees the path and draws the payment page.</summary>
     [HttpGet("/pay")]
-    [HttpGet("/pay/")]
     public IActionResult Page()
     {
         var index = Path.Combine(env.WebRootPath ?? "", "index.html");
