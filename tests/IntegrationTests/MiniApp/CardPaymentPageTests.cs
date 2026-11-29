@@ -125,6 +125,19 @@ public class CardPaymentPageTests : TestBase
     }
 
     [Test]
+    public async Task The_pay_page_opens_with_and_without_a_trailing_slash()
+    {
+        await using var app = App(DateTime.UtcNow.AddDays(-1));
+        using var client = app.CreateClient();
+
+        foreach (var path in new[] { "/pay", "/pay/" })
+        {
+            var response = await client.GetAsync(path);
+            response.StatusCode.Should().NotBe(HttpStatusCode.InternalServerError, path);
+        }
+    }
+
+    [Test]
     public async Task A_file_that_is_not_a_receipt_is_refused()
     {
         await using var app = App(DateTime.UtcNow.AddDays(-1));
