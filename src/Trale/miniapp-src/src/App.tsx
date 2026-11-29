@@ -46,6 +46,7 @@ import AdminMoreScreen from './screens/AdminMoreScreen'
 import SurveyBuilderScreen from './screens/SurveyBuilderScreen'
 import AdminFeedbackScreen from './screens/AdminFeedbackScreen'
 import { parseVerbsSectionLink } from './verbs/section/link'
+import { parseInviteLink } from './referralLink'
 import { campaignKeyFromUrl, campaignOpenSettled, lateCampaignOpen } from './campaignOpen'
 import { appEvents } from './analytics/appEvents'
 import { needsPurchase } from './paidGate'
@@ -184,6 +185,11 @@ export default function App() {
         const sectionLink = verbLink ? null : parseVerbsSectionLink(
           new URLSearchParams(window.location.search), (window as any).Telegram?.WebApp?.initDataUnsafe?.start_param)
         if (sectionLink && !hasLevel) setAfterOnboarding(sectionLink)
+        // ?screen=invite или startapp=invite[_…] — профиль, прокрученный к «Позови друга» (referralLink.ts). Кто ещё не
+        // выбрал уровень, сначала проходит знакомство, а потом попадает туда же.
+        const inviteLink = verbLink || sectionLink ? null : parseInviteLink(
+          new URLSearchParams(window.location.search), (window as any).Telegram?.WebApp?.initDataUnsafe?.start_param)
+        if (inviteLink && !hasLevel && meData?.authenticated) setAfterOnboarding(inviteLink)
         // ?screen=verb-review[&verb=<лемма>] — проверка глаголов от нейросети; экран сам ничего не покажет не владельцу.
         const query = new URLSearchParams(window.location.search)
         const reviewLink: Screen | null = hasLevel && query.get('screen') === 'verb-review'
@@ -202,7 +208,7 @@ export default function App() {
         // ?screen=admin-… — экран админки; кто не владелец, тому сервер ничего не отдаст, и экран скажет «Нет доступа».
         const adminScreen = meData?.authenticated ? parseAdminLink(query) : null
         if (adminScreen && isAdminScreen(adminScreen)) enterAdmin(adminScreen)
-        const deepLink = verbLink?.screen ?? reviewLink ?? adminScreen ?? feedbackLink ?? surveyLink ?? (hasLevel ? sectionLink ?? parseDeepLink(catalogData) : null)
+        const deepLink = verbLink?.screen ?? reviewLink ?? adminScreen ?? feedbackLink ?? surveyLink ?? (hasLevel ? sectionLink ?? inviteLink ?? parseDeepLink(catalogData) : null)
         if (deepLink) {
           // Consume the params so a later refresh/back doesn't re-force the deep-link.
           // Адрес экрана админки остаётся в строке — его можно скопировать и открыть снова.
@@ -615,6 +621,7 @@ export default function App() {
           <>
             {proSuccessToast}
             <Profile
+              focus={screen.focus}
               catalog={catalog}
               progress={progress}
               setProgress={setProgress}

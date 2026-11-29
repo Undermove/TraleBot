@@ -21,6 +21,8 @@ interface Props {
   telegramId?: number | null
   onPurchaseSuccess: () => void
   navigate: (s: Screen) => void
+  /** 'invite' — пришли по ссылке на «Позови друга»: карточка сама прокрутится в вид и раскроется. */
+  focus?: 'invite'
 }
 
 function pickEncouragement(streak: number, totalLessons: number): string {
@@ -32,7 +34,7 @@ function pickEncouragement(streak: number, totalLessons: number): string {
   return `Ты уже знаешь много. Бомбора гордится.`
 }
 
-export default function Profile({ catalog, progress, isPro, isOwner = false, telegramId, onPurchaseSuccess, navigate }: Props) {
+export default function Profile({ catalog, progress, isPro, isOwner = false, telegramId, onPurchaseSuccess, navigate, focus }: Props) {
   const [showPaywall, setShowPaywall] = useState(false)
   const [activityDates, setActivityDates] = useState<Set<string>>(new Set())
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null)
@@ -164,7 +166,7 @@ export default function Profile({ catalog, progress, isPro, isOwner = false, tel
         </div>
 
         {/* Referral — invite friends, get bonus */}
-        <ReferralCard />
+        <ReferralCard focus={focus === 'invite'} />
 
         {/* Streak heatmap — last 35 days (5 weeks × 7) */}
         <div className="mn-eyebrow mb-2">активность · 35 дней</div>
