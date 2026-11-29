@@ -38,20 +38,20 @@ export function referralOffer(state: OfferState, counts: { invited?: number; act
   }
 }
 
-export async function openProfileApp(page: Page, opts: { firstName?: string | null; offer?: object; shares?: string[] } = {}) {
+export async function openProfileApp(page: Page, opts: { firstName?: string | null; offer?: object; shares?: string[]; startParam?: string; query?: string; stayOnEntry?: boolean } = {}) {
   await setup(page)
   await page.route('**/api/miniapp/content', (route) => route.fulfill({ json: catalog }))
   await page.route('**/api/miniapp/referral', (route) => route.fulfill({ json: opts.offer ?? referralOffer('trial') }))
   // Настоящий скрипт Telegram заменил бы подставленного пользователя пустым.
   await page.route('https://telegram.org/**', (route) => route.abort())
-  await page.addInitScript((name) => {
+  await page.addInitScript(([name, startParam]) => {
     const app = (window as any).Telegram.WebApp
-    app.initDataUnsafe = { user: name ? { id: 123456, first_name: name } : { id: 123456 } }
+    app.initDataUnsafe = { user: name ? { id: 123456, first_name: name } : { id: 123456 }, ...(startParam ? { start_param: startParam } : {}) }
     ;(window as any).__shares = []
     app.openTelegramLink = (url: string) => (window as any).__shares.push(url)
-  }, opts.firstName ?? null)
-  await page.goto('/?playwright=1')
-  await openProfile(page)
+  }, [opts.firstName ?? null, opts.startParam ?? null] as const)
+  await page.goto('/?playwright=1' + (opts.query ?? ''))
+  if (!opts.stayOnEntry) await openProfile(page)
 }
 export const openProfile = (page: Page) => page.getByRole('button', { name: 'Профиль', exact: true }).click()
 export const backToDashboard = (page: Page) => page.getByRole('button', { name: 'Назад' }).click()

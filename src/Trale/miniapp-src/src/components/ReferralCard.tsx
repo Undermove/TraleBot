@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Mascot from './Mascot'
 import { api } from '../api'
 import { shareReferral } from '../referralShare'
@@ -109,8 +109,10 @@ const prefersReducedMotion = () => {
  * заниматься; бледная — пришёл по ссылке, но ещё не начал. Что кому положено, решает сервер
  * (/api/miniapp/referral) — здесь только его слова и цифры.
  * Тем, кто исчерпал годовой лимит, карточка не показывается.
+ * focus — профиль открыт ссылкой на приглашение (referralLink.ts): как только карточка появится, она
+ * раскрывается, прокручивается в вид и коротко подсвечивается. Карточки нет (лимит) — остаётся просто профиль.
  */
-export default function ReferralCard() {
+export default function ReferralCard({ focus = false }: { focus?: boolean } = {}) {
   const [offer, setOffer] = useState<Offer | null>(null)
   const [open, setOpen] = useState(false)
   const [everOpened, setEverOpened] = useState(wasReferralOpened)
@@ -118,6 +120,9 @@ export default function ReferralCard() {
   const [shared, setShared] = useState(false)
   const [rulesOpen, setRulesOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [highlight, setHighlight] = useState(false)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const focused = useRef(false)
 
   useEffect(() => {
     let cancelled = false
@@ -127,6 +132,25 @@ export default function ReferralCard() {
       .catch(() => {})
     return () => { cancelled = true }
   }, [])
+
+  const visible = Boolean(offer && !offer.capReached)
+
+  // Пришли по ссылке на приглашение: раскрыть карточку, когда сервер её отдал, и показать — один раз.
+  useEffect(() => {
+    if (!focus || !visible || focused.current) return
+    focused.current = true
+    if (!wasReferralOpened()) rememberReferralOpened()
+    setEverOpened(true)
+    setOpen(true)
+    setHighlight(true)
+    const scroll = setTimeout(() => {
+      try {
+        cardRef.current?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' })
+      } catch {}
+    }, 50)
+    const fade = setTimeout(() => setHighlight(false), 2400)
+    return () => { clearTimeout(scroll); clearTimeout(fade) }
+  }, [focus, visible, calm])
 
   if (!offer || offer.capReached) return null
 
@@ -178,8 +202,10 @@ export default function ReferralCard() {
 
   return (
     <div
-      className="jewel-tile mb-5"
+      ref={cardRef}
+      className={`jewel-tile mb-5${highlight ? ' referral-focus' : ''}`}
       data-testid="referral-card"
+      data-focus={highlight}
       data-state={offer.state}
       data-open={open}
       data-attract={attract}
@@ -345,7 +371,14 @@ export default function ReferralCard() {
           animation: referralShine 4s ease-in-out infinite;
           pointer-events: none;
         }
+        /* Пришли по ссылке на приглашение: карточка коротко светится золотым. */
+        @keyframes referralFocus {
+          0%, 100% { box-shadow: 3px 3px 0 #15100A, 0 0 0 0 rgba(245, 184, 32, 0); }
+          25%, 60% { box-shadow: 3px 3px 0 #15100A, 0 0 0 4px rgba(245, 184, 32, 0.9); }
+        }
+        .referral-focus { animation: referralFocus 2.2s ease-in-out 1; }
         @media (prefers-reduced-motion: reduce) {
+          .referral-focus { animation: none; box-shadow: 3px 3px 0 #15100A, 0 0 0 3px rgba(245, 184, 32, 0.9); }
           .referral-paw-pulse, .referral-paw-call, .referral-shine::after { animation: none; }
           .referral-shine::after { display: none; }
         }
