@@ -1,24 +1,33 @@
 import { test, expect, type Page, type Route } from '@playwright/test'
 
-// tralebot.com/pay — paying by a Russian card on the plain web (screens/PayScreen.tsx, backend PayController).
+// tralebot.com/pay — paying by a Russian (rubles, СБП) or a Georgian (lari, IBAN) card on the plain web (screens/PayScreen.tsx, backend PayController).
 // The /api/pay/* surface is mocked; the Telegram Login Widget script is blocked (it only works on tralebot.com).
 
 const plans = [
-  { plan: 'Month', title: '1 месяц', priceRub: 199, regularPriceRub: 299 },
-  { plan: 'Quarter', title: '3 месяца', priceRub: 449, regularPriceRub: 649 },
-  { plan: 'HalfYear', title: '6 месяцев', priceRub: 799, regularPriceRub: 1190 },
-  { plan: 'Year', title: '1 год', priceRub: 1490, regularPriceRub: 2190 },
+  { plan: 'Month', title: '1 месяц', currency: 'RUB', price: 199, regularPrice: 299 },
+  { plan: 'Quarter', title: '3 месяца', currency: 'RUB', price: 449, regularPrice: 649 },
+  { plan: 'HalfYear', title: '6 месяцев', currency: 'RUB', price: 799, regularPrice: 1190 },
+  { plan: 'Year', title: '1 год', currency: 'RUB', price: 1490, regularPrice: 2190 },
+]
+
+const gelPlans = [
+  { plan: 'Month', title: '1 месяц', currency: 'GEL', price: 7, regularPrice: 10 },
+  { plan: 'Quarter', title: '3 месяца', currency: 'GEL', price: 15, regularPrice: 22 },
+  { plan: 'HalfYear', title: '6 месяцев', currency: 'GEL', price: 27, regularPrice: 40 },
+  { plan: 'Year', title: '1 год', currency: 'GEL', price: 50, regularPrice: 75 },
 ]
 
 const base = {
   available: true,
   botUsername: 'trale_bot',
+  currencies: ['RUB'],
   plans,
   oldPrices: true,
   session: null,
   knownUser: false,
   request: null,
   transfer: null,
+  transferGel: null,
   proUntilUtc: null,
   isLifetime: false,
 }
@@ -28,7 +37,16 @@ const transfer = { phone: '+7 900 000-00-00', bank: 'Т-Банк', recipient: '�
 const pending = {
   ...loggedIn,
   transfer,
-  request: { id: 'r1', plan: 'Year', planTitle: '1 год', amount: '1490,37', status: 'pending', receiptSent: false },
+  request: { id: 'r1', plan: 'Year', planTitle: '1 год', currency: 'RUB', amount: '1490,37', status: 'pending', receiptSent: false },
+}
+
+const transferGel = { iban: 'GE29TB0000000000000001', bank: 'TBC Bank', recipient: 'Dmitrii A.' }
+const both = { ...loggedIn, currencies: ['RUB', 'GEL'], plans: [...plans, ...gelPlans] }
+const pendingGel = {
+  ...both,
+  transfer,
+  transferGel,
+  request: { id: 'r2', plan: 'Year', planTitle: '1 год', currency: 'GEL', amount: '50,37', status: 'pending', receiptSent: false },
 }
 
 const shots = process.env.PAY_SHOTS_DIR
@@ -86,7 +104,7 @@ test('pick a plan, transfer the exact sum, upload the receipt', async ({ page })
 
   await page.getByRole('radio', { name: /1 год/ }).click()
   await page.getByRole('button', { name: 'Дальше' }).click()
-  expect(requested).toEqual({ plan: 'Year' })
+  expect(requested).toEqual({ plan: 'Year', currency: 'RUB' })
 
   await expect(page.getByText('Переведите 1490,37 ₽ по СБП на номер +7 900 000-00-00 (банк Т-Банк, получатель Дмитрий А.)')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Скопировать' })).toHaveCount(2)
@@ -144,6 +162,51 @@ test('inside Telegram /pay is the app, not the card page', async ({ page }) => {
   await page.route('**/api/pay/**', (r) => { payCalled = true; return r.fulfill({ json: base }) })
   await page.goto('/pay')
   await page.waitForTimeout(500)
-  await expect(page.getByText('Оплата российской картой')).toHaveCount(0)
+  await expect(page.getByText('Оплата картой')).toHaveCount(0)
   expect(payCalled).toBe(false)
+})
+
+test('only rubles on — no choice of card, plans in rubles', async ({ page }) => {
+  await mock(page, loggedIn)
+  await page.goto('/pay')
+  await expect(page.getByRole('heading', { name: 'Выберите тариф' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Какой картой платите' })).toHaveCount(0)
+  await expect(page.getByRole('radio', { name: /1 год/ })).toContainText('1 490 ₽')
+})
+
+test('a Georgian card: pick lari, transfer by IBAN, upload the receipt', async ({ page }) => {
+  let requested: unknown = null
+  await mock(page, both, {
+    '/api/pay/request': (route) => { requested = route.request().postDataJSON(); return pendingGel },
+    '/api/pay/receipt': () => ({ ...pendingGel, request: { ...pendingGel.request, receiptSent: true } }),
+  })
+  await page.goto('/pay')
+
+  await expect(page.getByRole('heading', { name: 'Какой картой платите' })).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Российская карта (СБП)' })).toHaveAttribute('aria-checked', 'true')
+  await page.getByRole('radio', { name: 'Грузинская карта (₾)' }).click()
+  await expect(page.getByRole('radio', { name: /1 год/ })).toContainText('75 ₾')
+  await expect(page.getByRole('radio', { name: /1 год/ })).toContainText('50 ₾')
+  await shot(page, '5-gel-plans')
+
+  await page.getByRole('radio', { name: /1 год/ }).click()
+  await page.getByRole('button', { name: 'Дальше' }).click()
+  expect(requested).toEqual({ plan: 'Year', currency: 'GEL' })
+
+  await expect(page.getByText('Переведите 50,37 ₾ на счёт GE29TB0000000000000001 (банк TBC Bank, получатель Dmitrii A.)')).toBeVisible()
+  await expect(page.getByText(/Сумма с тетри/)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Скопировать' })).toHaveCount(3)
+  await expect(page.getByRole('button', { name: 'Сменить тариф или карту' })).toBeVisible()
+  await shot(page, '6-gel-transfer')
+
+  await page.getByTestId('receipt-input').setInputFiles({ name: 'receipt.png', mimeType: 'image/png', buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47]) })
+  await expect(page.getByRole('heading', { name: 'Чек получен' })).toBeVisible()
+  await expect(page.getByText('1 год · 50,37 ₾')).toBeVisible()
+})
+
+test('?card=ge opens on the Georgian card', async ({ page }) => {
+  await mock(page, both)
+  await page.goto('/pay?card=ge')
+  await expect(page.getByRole('radio', { name: 'Грузинская карта (₾)' })).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByRole('radio', { name: /1 месяц/ })).toContainText('7 ₾')
 })

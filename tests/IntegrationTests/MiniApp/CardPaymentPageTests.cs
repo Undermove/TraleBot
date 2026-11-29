@@ -42,14 +42,16 @@ public class CardPaymentPageTests : TestBase
 
     private readonly RecordingMessenger _messenger = new();
 
-    private TraleTestApplication App(DateTime riseAtUtc, bool enabled = true) => _testServer.WithSignedLogin(Owner, services =>
+    private TraleTestApplication App(DateTime riseAtUtc, bool enabled = true, bool lari = false) => _testServer.WithSignedLogin(Owner, services =>
     {
         services.RemoveAll<PriceSchedule>();
         services.AddSingleton(new PriceSchedule { RiseAtUtc = riseAtUtc });
         services.RemoveAll<CardPaymentOptions>();
         services.AddSingleton(new CardPaymentOptions
         {
-            Enabled = enabled, SbpPhone = "+7 900 000-00-00", BankName = "Т-Банк", RecipientName = "Дмитрий А."
+            Enabled = enabled, SbpPhone = "+7 900 000-00-00", BankName = "Т-Банк", RecipientName = "Дмитрий А.",
+            GelIban = lari ? "GE29TB0000000000000001" : "", GelBankName = lari ? "TBC Bank" : "",
+            GelRecipientName = lari ? "Dmitrii A." : "",
         });
         services.RemoveAll<ICardPaymentMessenger>();
         services.AddSingleton<ICardPaymentMessenger>(_messenger);
@@ -85,8 +87,10 @@ public class CardPaymentPageTests : TestBase
         return await response.Content.ReadFromJsonAsync<JsonElement>();
     }
 
-    private static int Price(JsonElement state, string plan) =>
-        state.GetProperty("plans").EnumerateArray().Single(p => p.GetProperty("plan").GetString() == plan).GetProperty("priceRub").GetInt32();
+    private static int Price(JsonElement state, string plan, string currency = "RUB") =>
+        state.GetProperty("plans").EnumerateArray()
+            .Single(p => p.GetProperty("plan").GetString() == plan && p.GetProperty("currency").GetString() == currency)
+            .GetProperty("price").GetInt32();
 
     [Test]
     public async Task A_learner_logs_in_picks_a_plan_and_sends_the_receipt_to_the_owner()
@@ -122,6 +126,56 @@ public class CardPaymentPageTests : TestBase
         var saved = await db.CardPaymentRequests.SingleAsync(r => r.UserId == user.Id);
         saved.ReceiptFileId.Should().StartWith("file-");
         saved.PriceRub.Should().Be(2190);
+        saved.Currency.Should().Be("RUB");
+    }
+
+    [Test]
+    public async Task Without_the_lari_details_only_rubles_are_offered()
+    {
+        await using var app = App(DateTime.UtcNow.AddDays(-1));
+        var user = await NewUser(app);
+        using var client = app.CreateClient();
+
+        var state = await Json(await client.PostAsJsonAsync("/api/pay/login", Widget(user.TelegramId)));
+
+        state.GetProperty("currencies").EnumerateArray().Select(c => c.GetString()).Should().Equal("RUB");
+        state.GetProperty("transferGel").ValueKind.Should().Be(JsonValueKind.Null);
+        (await client.PostAsJsonAsync("/api/pay/request", new { plan = "Year", currency = "GEL" })).StatusCode
+            .Should().Be(HttpStatusCode.Conflict);
+    }
+
+    [Test]
+    public async Task A_georgian_card_pays_in_lari_by_iban_and_the_owner_sees_lari()
+    {
+        await using var app = App(DateTime.UtcNow.AddDays(-1), lari: true);
+        var user = await NewUser(app);
+        using var client = app.CreateClient();
+
+        var state = await Json(await client.PostAsJsonAsync("/api/pay/login", Widget(user.TelegramId)));
+        state.GetProperty("currencies").EnumerateArray().Select(c => c.GetString()).Should().Equal("RUB", "GEL");
+        Price(state, "Year", "GEL").Should().Be(75);
+        Price(state, "Year").Should().Be(2190);
+
+        state = await Json(await client.PostAsJsonAsync("/api/pay/request", new { plan = "Year", currency = "GEL" }));
+        var request = state.GetProperty("request");
+        request.GetProperty("currency").GetString().Should().Be("GEL");
+        var amount = request.GetProperty("amount").GetString()!;
+        amount.Should().MatchRegex(@"^75,(0[1-9]|[1-9]\d)$");
+        state.GetProperty("transferGel").GetProperty("iban").GetString().Should().Be("GE29TB0000000000000001");
+        state.GetProperty("transferGel").GetProperty("recipient").GetString().Should().Be("Dmitrii A.");
+
+        using var form = new MultipartFormDataContent();
+        var png = new ByteArrayContent([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0]);
+        png.Headers.ContentType = new MediaTypeHeaderValue("image/png");
+        form.Add(png, "file", "receipt.png");
+        await Json(await client.PostAsync("/api/pay/receipt", form));
+
+        _messenger.Receipts.Should().ContainSingle(r => r.EndsWith($"Анна @anna · 1 год · {amount} ₾ (лари, IBAN)"));
+        await using var scope = app.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<ITraleDbContext>();
+        var saved = await db.CardPaymentRequests.SingleAsync(r => r.UserId == user.Id);
+        saved.Currency.Should().Be("GEL");
+        saved.PriceRub.Should().Be(75);
     }
 
     [Test]
