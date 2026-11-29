@@ -49,11 +49,17 @@ public class ActivateProStars : IRequest<ActivateProStarsResult>
 
             if (planInfo != null)
             {
-                user.SubscriptionPlan = planInfo.Plan;
+                // A shorter plan bought on top of an active longer one only adds days (SubscriptionPlans.KeptPlan).
+                var keptPlan = SubscriptionPlans.KeptPlan(user, planInfo.Plan, now);
+                user.SubscriptionPlan = keptPlan;
 
                 if (planInfo.Plan == SubscriptionPlan.Lifetime)
                 {
                     user.SubscribedUntil = null; // null = no expiration for lifetime
+                }
+                else if (keptPlan == SubscriptionPlan.Lifetime)
+                {
+                    // Already Pro for good: days bought on top change nothing.
                 }
                 else if (planInfo.DurationDays.HasValue)
                 {
