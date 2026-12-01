@@ -7,6 +7,7 @@ import AlphabetGrid from '../components/AlphabetGrid'
 import LetterPopover from '../components/LetterPopover'
 import BomboraSays from '../components/BomboraSays'
 import ReferralCard from '../components/ReferralCard'
+import { Snowflake } from '../components/Snowflake'
 import { resetSaysMemory } from '../bomboraSays'
 import { AlphabetLetterDto, CatalogDto, ProgressState, Screen } from '../types'
 import { api } from '../api'
@@ -37,6 +38,8 @@ function pickEncouragement(streak: number, totalLessons: number): string {
 export default function Profile({ catalog, progress, isPro, isOwner = false, telegramId, onPurchaseSuccess, navigate, focus }: Props) {
   const [showPaywall, setShowPaywall] = useState(false)
   const [activityDates, setActivityDates] = useState<Set<string>>(new Set())
+  const [frozenDates, setFrozenDates] = useState<Set<string>>(new Set())
+  const [freezesLeft, setFreezesLeft] = useState<number | null>(null)
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null)
   const [showReveal, setShowReveal] = useState(false)
   const [stampFadingOut, setStampFadingOut] = useState(false)
@@ -123,6 +126,9 @@ export default function Profile({ catalog, progress, isPro, isOwner = false, tel
           local.add(localDateKey(d))
         }
         setActivityDates(local)
+        // Дни, которые закрыла заморозка, — календарные даты (UTC) как есть.
+        setFrozenDates(new Set((r.frozenDays ?? []).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))))
+        if (typeof r.streakFreezes === 'number') setFreezesLeft(r.streakFreezes)
       })
       .catch(() => {})
     return () => {
@@ -172,21 +178,32 @@ export default function Profile({ catalog, progress, isPro, isOwner = false, tel
         <div className="mn-eyebrow mb-2">активность · 35 дней</div>
         <div className="jewel-tile px-4 py-4 mb-5">
           <div className="relative z-[1]">
-            <StreakHeatmap activityDates={activityDates} days={35} />
-            <div className="font-sans text-[11px] text-jewelInk-mid text-center mt-2">
-              {(() => {
-                const activeCount = activeDaysInWindow(activityDates, 35)
-                return activeCount > 0
-                  ? `${activeCount} ${plural(activeCount, 'день', 'дня', 'дней')} с активностью`
-                  : 'Сделай первый шаг — добавь слово или пройди урок'
-              })()}
+            <StreakHeatmap activityDates={activityDates} frozenDates={frozenDates} days={35} />
+            <div className="font-sans text-[11px] text-jewelInk-mid text-center mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+              <span>
+                {(() => {
+                  const activeCount = activeDaysInWindow(activityDates, 35)
+                  return activeCount > 0
+                    ? `${activeCount} ${plural(activeCount, 'день', 'дня', 'дней')} с активностью`
+                    : 'Сделай первый шаг — добавь слово или пройди урок'
+                })()}
+              </span>
+              {frozenInWindow(activityDates, frozenDates, 35) > 0 && (
+                <span className="inline-flex items-center gap-1" data-testid="heatmap-legend-frozen">
+                  <span className="inline-flex w-3.5 h-3.5 items-center justify-center rounded-[3px] border border-jewelInk" style={{ background: FROZEN_BG }}>
+                    <Snowflake size={9} />
+                  </span>
+                  заморозка
+                </span>
+              )}
             </div>
           </div>
         </div>
 
         {/* Quick stats row */}
-        <div className="grid grid-cols-3 gap-2 mb-5">
+        <div className="grid grid-cols-4 gap-1 mb-5">
           <StatCard label="стрик" value={`${progress.streak}`} unit="дн" accent="ruby" />
+          <StatCard label="заморозки" value={`${freezesLeft ?? progress.streakFreezes ?? 0}`} unit="из 5" accent="ice" testId="stat-freezes" />
           <StatCard label="опыт" value={`${Math.max(0, progress.xp - progress.xpSpent)}`} unit="xp" accent="navy" />
           <StatCard label="всего" value={`${totalDone}`} unit="ур" accent="gold" />
         </div>
@@ -471,6 +488,23 @@ export function mondayFirstColumn(d: Date): number {
   return (d.getDay() + 6) % 7
 }
 
+// Ледяной фон дня, который закрыла заморозка серии (как у приза «Заморозка» в подарке дня).
+const FROZEN_BG = '#D6ECFA'
+
+// Frozen days inside the window that are not also active (an active day wins the cell).
+export function frozenInWindow(activityDates: Set<string>, frozenDates: Set<string>, days: number): number {
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  let n = 0
+  for (let i = 0; i < days; i++) {
+    const d = new Date(today)
+    d.setDate(today.getDate() - i)
+    const k = localDateKey(d)
+    if (frozenDates.has(k) && !activityDates.has(k)) n++
+  }
+  return n
+}
+
 // Count of distinct local days with activity inside the last `days` window.
 // Drives the caption so the number always matches the lit cells the user sees.
 export function activeDaysInWindow(activityDates: Set<string>, days: number): number {
@@ -485,14 +519,14 @@ export function activeDaysInWindow(activityDates: Set<string>, days: number): nu
   return n
 }
 
-export function StreakHeatmap({ activityDates, days }: { activityDates: Set<string>; days: number }) {
+export function StreakHeatmap({ activityDates, frozenDates = new Set(), days }: { activityDates: Set<string>; frozenDates?: Set<string>; days: number }) {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
   const todayColumnIndex = mondayFirstColumn(today)
 
   // The `days` calendar days ending today.
-  const dayCells: { date: string; active: boolean; isToday: boolean }[] = []
+  const dayCells: { date: string; active: boolean; frozen: boolean; isToday: boolean }[] = []
   for (let i = days - 1; i >= 0; i--) {
     const d = new Date(today)
     d.setDate(today.getDate() - i)
@@ -500,6 +534,7 @@ export function StreakHeatmap({ activityDates, days }: { activityDates: Set<stri
     dayCells.push({
       date: key,
       active: activityDates.has(key),
+      frozen: !activityDates.has(key) && frozenDates.has(key),
       isToday: i === 0
     })
   }
@@ -513,7 +548,7 @@ export function StreakHeatmap({ activityDates, days }: { activityDates: Set<stri
   const leading = mondayFirstColumn(firstDay)
   const trailing = 6 - todayColumnIndex
 
-  type Cell = { date: string; active: boolean; isToday: boolean } | null
+  type Cell = { date: string; active: boolean; frozen: boolean; isToday: boolean } | null
   const cells: Cell[] = [
     ...Array.from<unknown, Cell>({ length: leading }, () => null),
     ...dayCells,
@@ -551,14 +586,17 @@ export function StreakHeatmap({ activityDates, days }: { activityDates: Set<stri
             ) : (
               <div
                 key={c.date}
-                title={c.date}
-                className="w-6 h-6 rounded border-[1.5px] border-jewelInk"
+                title={c.frozen ? `${c.date} · заморозка` : c.date}
+                data-frozen={c.frozen ? 'true' : undefined}
+                className="w-6 h-6 rounded border-[1.5px] border-jewelInk flex items-center justify-center"
                 style={{
-                  background: c.active ? '#1B5FB0' : 'rgba(21,16,10,0.06)',
+                  background: c.active ? '#1B5FB0' : c.frozen ? FROZEN_BG : 'rgba(21,16,10,0.06)',
                   outline: c.isToday ? '2px solid #F5B820' : 'none',
                   outlineOffset: c.isToday ? '1px' : undefined
                 }}
-              />
+              >
+                {c.frozen && <Snowflake size={15} />}
+              </div>
             )
           )}
         </div>
@@ -634,19 +672,22 @@ function StatCard({
   label,
   value,
   unit,
-  accent
+  accent,
+  testId
 }: {
   label: string
   value: string
   unit: string
-  accent: 'navy' | 'ruby' | 'gold'
+  accent: 'navy' | 'ruby' | 'gold' | 'ice'
+  testId?: string
 }) {
   const accentText =
-    accent === 'navy' ? 'text-navy' : accent === 'ruby' ? 'text-ruby' : 'text-gold-deep'
+    accent === 'navy' ? 'text-navy' : accent === 'ruby' ? 'text-ruby' : accent === 'ice' ? 'text-[#1B5FB0]' : 'text-gold-deep'
   return (
-    <div className="jewel-tile px-3 py-3 text-center">
+    <div className="jewel-tile px-0.5 py-3 text-center min-w-0" data-testid={testId}>
       <div className="relative z-[1]">
-        <div className="mn-eyebrow text-jewelInk-mid mb-1">{label}</div>
+        {/* Четыре карточки в ряд: подпись ужимается на узком экране (320 px), чтобы «заморозки» влезли. */}
+        <div className="mn-eyebrow text-jewelInk-mid mb-1 whitespace-nowrap" data-stat-label style={{ fontSize: 'clamp(8px, 2.7vw, 10px)', letterSpacing: '0.02em' }}>{label}</div>
         <div className={`font-sans text-[22px] font-extrabold tabular-nums leading-none ${accentText}`}>
           {value}
         </div>

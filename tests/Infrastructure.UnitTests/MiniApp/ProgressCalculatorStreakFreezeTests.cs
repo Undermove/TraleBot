@@ -1,4 +1,5 @@
 using System;
+using Application.MiniApp;
 using Domain.Entities;
 using NUnit.Framework;
 using Shouldly;
@@ -50,5 +51,43 @@ public class ProgressCalculatorStreakFreezeTests
 
         progress.Streak.ShouldBe(6);
         progress.StreakFreezes.ShouldBe(1);
+    }
+
+    [Test]
+    public void The_days_a_freeze_covered_are_recorded()
+    {
+        var progress = Played(daysAgo: 3, streak: 5, freezes: 2);
+
+        new ProgressCalculator().CreditPractice(progress, 10);
+
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        FrozenDays.Parse(progress.FrozenDaysJson).ShouldBe([today.AddDays(-2), today.AddDays(-1)]);
+        progress.StreakFreezes.ShouldBe(0);
+    }
+
+    [Test]
+    public void No_freeze_used_nothing_recorded()
+    {
+        var yesterday = Played(daysAgo: 1, streak: 5, freezes: 1);
+        var broken = Played(daysAgo: 4, streak: 5, freezes: 1);
+
+        new ProgressCalculator().CreditPractice(yesterday, 10);
+        new ProgressCalculator().CreditPractice(broken, 10);
+
+        yesterday.FrozenDaysJson.ShouldBeNull();
+        broken.FrozenDaysJson.ShouldBeNull();
+    }
+
+    [Test]
+    public void Progress_tells_the_freezes_left_and_the_last_frozen_day()
+    {
+        var progress = Played(daysAgo: 2, streak: 5, freezes: 2);
+        var calculator = new ProgressCalculator();
+        calculator.CreditPractice(progress, 10);
+
+        var json = System.Text.Json.JsonSerializer.Serialize(calculator.SerializeProgress(progress));
+
+        json.ShouldContain("\"streakFreezes\":1");
+        json.ShouldContain($"\"lastFrozenDay\":\"{DateTime.UtcNow.Date.AddDays(-1):yyyy-MM-dd}\"");
     }
 }

@@ -13,6 +13,7 @@ import FeedingAnimation from '../components/FeedingAnimation'
 import { CatalogDto, ModuleDto, ProgressState, Screen, PRO_MODULE_IDS } from '../types'
 import { UserLevel } from './Onboarding'
 import TodayCard from '../daily/TodayCard'
+import StreakFreezeNote from '../today/StreakFreezeNote'
 import Header from '../components/Header'
 import { appEvents } from '../analytics/appEvents'
 
@@ -235,6 +236,9 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
         onNavigateProfile={() => navigate({ kind: 'profile' })}
         onOpenTreatShop={() => setTreatShopOpen(true)}
       />
+
+      {/* ══ Заморозка спасла серию — одна строка, один раз ══ */}
+      <StreakFreezeNote lastFrozenDay={progress.lastFrozenDay} freezesLeft={progress.streakFreezes ?? 0} />
 
       {/* ══ Contextual onboarding spotlight (one at a time, time-spread by the backend).
             Highlights the real element to tap so the user learns the actual gesture. ══ */}

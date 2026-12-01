@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { render } from '@testing-library/react'
-import { StreakHeatmap, mondayFirstColumn, activeDaysInWindow } from '../Profile'
+import { StreakHeatmap, mondayFirstColumn, activeDaysInWindow, frozenInWindow } from '../Profile'
 
 // Mirror of Profile's localDateKey (not exported) — yyyy-MM-dd in local time.
 function key(d: Date): string {
@@ -65,5 +65,40 @@ describe('StreakHeatmap weekday alignment', () => {
     // header + at least 5 week rows, each exactly 7 cells wide
     expect(flexRows.length).toBeGreaterThanOrEqual(6)
     flexRows.forEach((r) => expect(r.children.length).toBe(7))
+  })
+})
+
+describe('StreakHeatmap frozen days', () => {
+  function daysAgo(n: number): string {
+    const d = new Date()
+    d.setHours(0, 0, 0, 0)
+    d.setDate(d.getDate() - n)
+    return key(d)
+  }
+
+  it('paints a day a freeze covered as frozen, with a drawn snowflake (no emoji)', () => {
+    const frozen = daysAgo(1)
+    const { container } = render(
+      <StreakHeatmap activityDates={new Set([daysAgo(0), daysAgo(2)])} frozenDates={new Set([frozen])} days={35} />
+    )
+    const cell = container.querySelector('[data-frozen="true"]') as HTMLElement
+    expect(cell).not.toBeNull()
+    expect(cell.title).toBe(`${frozen} · заморозка`)
+    expect(cell.querySelector('svg')).not.toBeNull()
+    expect(cell.textContent).toBe('')
+    expect(container.querySelectorAll('[data-frozen="true"]').length).toBe(1)
+  })
+
+  it('an active day wins over a frozen one', () => {
+    const day = daysAgo(3)
+    const { container } = render(
+      <StreakHeatmap activityDates={new Set([day])} frozenDates={new Set([day])} days={35} />
+    )
+    expect(container.querySelector('[data-frozen="true"]')).toBeNull()
+    expect(frozenInWindow(new Set([day]), new Set([day]), 35)).toBe(0)
+  })
+
+  it('counts frozen days only inside the window', () => {
+    expect(frozenInWindow(new Set(), new Set([daysAgo(1), daysAgo(80)]), 35)).toBe(1)
   })
 })

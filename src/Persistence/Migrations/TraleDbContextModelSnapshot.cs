@@ -533,6 +533,9 @@ namespace Persistence.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("FrozenDaysJson")
+                        .HasColumnType("text");
+
                     b.Property<DateTime?>("GiftDaysAtUtc")
                         .HasColumnType("timestamp with time zone");
 

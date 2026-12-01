@@ -81,6 +81,12 @@ public class MiniAppUserProgress
     /// <summary>Streak freezes from the gift of the day: each one covers a missed day so the streak goes on.</summary>
     public int StreakFreezes { get; set; }
 
+    /// <summary>
+    /// JSON array of UTC dates ("yyyy-MM-dd") a streak freeze covered: the days the user missed
+    /// and the streak went on anyway. Shown on the profile heatmap. Null until the first freeze is used.
+    /// </summary>
+    public string? FrozenDaysJson { get; set; }
+
     /// <summary>The day (UTC) the task of the day and its extra rounds give double XP — a prize of the gift of the day.</summary>
     public DateOnly? XpBoostDay { get; set; }
 
