@@ -202,6 +202,8 @@ export function progressPatch(progress: unknown): Partial<ProgressState> | null 
   if (typeof p.totalTreatsGiven === 'number') patch.totalTreatsGiven = p.totalTreatsGiven
   if ('lastFedAtUtc' in p) patch.lastFedAtUtc = p.lastFedAtUtc ?? null
   if ('lastTreatIndex' in p) patch.lastTreatIndex = p.lastTreatIndex ?? null
+  if (typeof p.streakFreezes === 'number') patch.streakFreezes = p.streakFreezes
+  if ('lastFrozenDay' in p) patch.lastFrozenDay = p.lastFrozenDay ?? null
   return patch
 }
 

@@ -21,7 +21,9 @@ export function progressFromDto(dto: ProgressDto): ProgressState {
     xpSpent: dto.xpSpent ?? 0,
     totalTreatsGiven: dto.totalTreatsGiven ?? 0,
     lastFedAtUtc: dto.lastFedAtUtc ?? null,
-    lastTreatIndex: dto.lastTreatIndex ?? null
+    lastTreatIndex: dto.lastTreatIndex ?? null,
+    streakFreezes: dto.streakFreezes ?? 0,
+    lastFrozenDay: dto.lastFrozenDay ?? null
   }
 }
 

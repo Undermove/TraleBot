@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.Json;
 using Application.Common;
 using Application.Common.Interfaces.MiniApp;
+using Application.MiniApp;
 using Domain.Entities;
 
 namespace Trale.MiniApp;
@@ -119,6 +120,13 @@ public class ProgressCalculator : IProgressCalculator
                 {
                     progress.StreakFreezes -= missed;
                     progress.Streak += 1;
+                    if (missed > 0)
+                    {
+                        var lastDay = DateOnly.FromDateTime(last);
+                        FrozenDays.Record(progress,
+                            Enumerable.Range(1, missed).Select(lastDay.AddDays),
+                            DateOnly.FromDateTime(todayUtc));
+                    }
                 }
                 else
                 {
@@ -142,7 +150,10 @@ public class ProgressCalculator : IProgressCalculator
             xpSpent = progress.XpSpent,
             totalTreatsGiven = progress.TotalTreatsGiven,
             lastFedAtUtc = progress.LastFedAtUtc,
-            lastTreatIndex = progress.LastTreatIndex
+            lastTreatIndex = progress.LastTreatIndex,
+            streakFreezes = progress.StreakFreezes,
+            // The latest UTC day a freeze covered — the mini-app says once that a freeze saved the streak.
+            lastFrozenDay = FrozenDays.Of(progress).Select(d => d.ToString("yyyy-MM-dd")).LastOrDefault()
         };
     }
 

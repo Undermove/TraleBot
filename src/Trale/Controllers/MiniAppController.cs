@@ -884,8 +884,8 @@ public class MiniAppController : Controller
             return Unauthorized(new { error = "not_authenticated" });
         }
 
-        var dates = await query.ExecuteAsync(user.Id, days <= 0 ? 35 : days, ct);
-        return Ok(new { dates });
+        var result = await query.ExecuteAsync(user.Id, days <= 0 ? 35 : days, ct);
+        return Ok(new { dates = result.Dates, frozenDays = result.FrozenDays, streakFreezes = result.StreakFreezes });
     }
 
     [HttpGet("vocabulary")]

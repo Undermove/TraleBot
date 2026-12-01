@@ -53,6 +53,8 @@ export interface ProgressDto {
   totalTreatsGiven?: number
   lastFedAtUtc?: string | null
   lastTreatIndex?: number | null
+  streakFreezes?: number
+  lastFrozenDay?: string | null
 }
 
 export interface MeResponse {
@@ -282,7 +284,7 @@ export const api = {
     }),
 
   activityDays: (days = 35) =>
-    request<{ dates: string[] }>(`/api/miniapp/activity-days?days=${days}`),
+    request<{ dates: string[]; frozenDays?: string[]; streakFreezes?: number }>(`/api/miniapp/activity-days?days=${days}`),
 
   referral: () =>
     request<{

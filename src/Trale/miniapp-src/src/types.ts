@@ -96,6 +96,10 @@ export interface ProgressState {
   totalTreatsGiven: number
   lastFedAtUtc: string | null
   lastTreatIndex: number | null
+  /** Заморозки серии в запасе (приз подарка дня). */
+  streakFreezes?: number
+  /** Последний день (UTC, yyyy-MM-dd), который закрыла заморозка; null — не было. */
+  lastFrozenDay?: string | null
 }
 
 // Catalog — comes from /api/miniapp/content

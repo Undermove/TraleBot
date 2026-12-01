@@ -262,6 +262,11 @@ public class DailyTaskService(
             progress.XpBoostDay = progress.XpBoostDay?.AddDays(-days);
             var activity = JsonSerializer.Deserialize<List<DateTime>>(progress.ActivityDaysJson ?? "[]") ?? [];
             progress.ActivityDaysJson = JsonSerializer.Serialize(activity.Select(d => d - shift));
+            if (progress.FrozenDaysJson != null)
+            {
+                progress.FrozenDaysJson = FrozenDays.Serialize(
+                    FrozenDays.Parse(progress.FrozenDaysJson).Select(d => d.AddDays(-days)));
+            }
         }
 
         var state = await dbContext.DailyTaskStates.FirstOrDefaultAsync(s => s.UserId == userId, ct);
