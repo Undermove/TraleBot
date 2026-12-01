@@ -34,6 +34,7 @@ public class LessonTheoryQuestionCoverageTests : TestBase
     {
         "intro",
         "city",
+        "city-food",
         "adjectives",
         "cases",
         "conditionals",

@@ -10,9 +10,11 @@ import './city.css'
 // и зовёт sceneDone/finish.
 
 export const CITY_MODULE = 'city'
+/** Вторая часть «Города»: кафе, рынок, прогулка с Нино — тот же движок. */
+export const CITY_FOOD_MODULE = 'city-food'
 
 export const isCityLesson = (moduleId: string, lessonId: number) =>
-  moduleId === CITY_MODULE && lessonId >= 1 && lessonId <= CITY_LESSONS
+  (moduleId === CITY_MODULE || moduleId === CITY_FOOD_MODULE) && lessonId >= 1 && lessonId <= CITY_LESSONS
 
 type Result = Extract<Screen, { kind: 'result' }>
 
@@ -36,7 +38,8 @@ export function useCityLesson(moduleId: string, lessonId: number, questions: Qui
   }
 }
 
-export default function CityInterlude({ lessonId, onExit, onDone }: {
+export default function CityInterlude({ moduleId = CITY_MODULE, lessonId, onExit, onDone }: {
+  moduleId?: string
   lessonId: number
   onExit: () => void
   onDone: () => void
@@ -48,9 +51,10 @@ export default function CityInterlude({ lessonId, onExit, onDone }: {
   useEffect(() => {
     if (!host.current) return
     return mountCity(host.current, lessonId - 1, {
+      module: moduleId,
       onExit: () => cb.current.onExit(),
       onDone: () => cb.current.onDone()
     })
-  }, [lessonId])
+  }, [moduleId, lessonId])
   return <div className="md city"><div className="md-col" ref={host} /></div>
 }

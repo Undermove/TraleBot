@@ -114,3 +114,45 @@
 @media (max-height: 600px) { .md.city .arena { height: 270px; } }
 @media (max-height: 620px) { .md.city .reel .pup { width: 84px; } }
 @media (max-height: 580px) { .md.city .reel { height: 154px; } .md.city .reel .pup { width: 76px; } }
+
+/* ── «Кафе и рынок»: стойка, витрина, прилавки, чтение ── */
+.md .ctray { min-height: 64px; border-radius: 18px; border: 2.5px dashed var(--edge); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 8px; }
+.md .ctray .ph { font-size: 12px; font-weight: 700; color: var(--ink-hint); }
+.md .ctray .tgood { border: 0; background: none; padding: 0; } .md .ctray .tgood svg { width: 48px; height: 48px; }
+.md .counter { flex: 1 1 auto !important; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: center; }
+.md .counter .good { position: relative; aspect-ratio: 1.3; max-height: 100%; border-radius: 16px; background: var(--surface); border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); display: grid; place-items: center; }
+.md .counter button.good:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.md .counter .good svg { width: 60%; height: 60%; max-width: 58px; max-height: 58px; }
+.md .counter.prices { flex: none !important; }
+.md .counter.prices .good { box-shadow: none; border-width: 1.5px; aspect-ratio: 1.6; }
+.md .counter.prices .good.ask { background: var(--gold-wash); border-color: var(--gold); }
+.md .counter .price { position: absolute; right: 6px; top: 4px; font: 800 13px var(--f-ui); background: var(--gold-wash); border-radius: 8px; padding: 1px 6px; }
+.md .serve { flex: none; }
+.md .opts { display: flex; flex-direction: column; gap: 8px; }
+.md .opt { min-height: 54px; border-radius: 16px; background: var(--surface); border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.md .opt b { font: 800 19px var(--f-ka); }
+.md .opt.right { background: var(--leaf-wash); border-color: var(--leaf); }
+.md .say-card .it svg { width: 56px; height: 56px; }
+.md .stalls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.md .stall { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 6px 10px; border-radius: 20px; background: var(--surface); border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+.md .stall svg { width: 64px; height: 64px; }
+.md .stall b { font: 800 18px var(--f-ka); }
+.md .stall .sbub { position: absolute; top: -14px; right: 6px; padding: 4px 10px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; font-style: normal; animation: md-pop .3s ease both; }
+.md .stall .sbub b { font-size: 15px; }
+.md .ntext { flex: 1 1 auto !important; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 20px; background: var(--surface); border: 1.5px solid var(--edge); }
+.md .nline { display: flex; flex-direction: column; text-align: left; padding: 4px 6px; border: 0; background: none; border-radius: 10px; }
+.md .nline b { font: 800 16px/1.25 var(--f-ka); }
+.md .nline .ru { font-size: 12px; font-weight: 700; color: var(--navy); }
+.md .tq { display: flex; flex-direction: column; gap: 8px; }
+.md .tqs { text-align: center; font-weight: 800; font-size: 16px; }
+.md .qnote { margin-top: 4px; font-size: 12px; font-weight: 800; color: var(--gold); }
+@media (max-height: 620px) {
+  .md .stall { padding: 10px 6px 8px; } .md .stall svg { width: 48px; height: 48px; }
+  .md .opt { min-height: 46px; } .md .nline b { font-size: 15px; }
+}
+.md .stall .shout { position: absolute; top: -14px; right: 6px; padding: 4px 10px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; font-style: normal; animation: md-pop .3s ease both; }
+.md .stall .shout b { font-size: 15px; }
+/* прилавок ужимается по высоте экрана: ряды делят место поровну, кнопки не наезжают на «Подать» */
+.md .counter:not(.prices) { grid-auto-rows: minmax(0, 1fr); }
+.md .counter:not(.prices) .good { aspect-ratio: auto; height: 100%; max-height: 96px; min-height: 0; }
+@media (max-height: 600px) { .md .counter.prices .good { aspect-ratio: 2.2; } .md .opt { min-height: 42px; } }

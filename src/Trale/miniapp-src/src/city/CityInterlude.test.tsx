@@ -43,3 +43,24 @@ describe('city lesson list shows the parts of the module', () => {
     expect(MODULE_SECTIONS.city.map(s => s.from)).toEqual([1, 6, 11])
   })
 })
+
+describe('«Кафе и рынок» — второй модуль на том же движке', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve())
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: false })))
+    api.lessonQuestions.mockResolvedValue(questions as never)
+  })
+
+  it('opens its own first lesson as a game', async () => {
+    const { container } = render(<Practice moduleId="city-food" lessonId={1} progress={defaultProgress} setProgress={() => {}} authenticated navigate={() => {}} />)
+    await waitFor(() => expect(container.querySelector('.md .lvl')).toBeTruthy())
+    expect(container.querySelector('.md .top .eyebrow')?.textContent).toContain('Кафе')
+    expect(screen.queryByText('Вопрос 1')).toBeNull()
+  })
+
+  it('has three parts in the lesson list', async () => {
+    const { MODULE_SECTIONS } = await import('./acts')
+    expect(MODULE_SECTIONS['city-food'].map(s => s.title)).toEqual(['Кафе', 'Рынок и магазин', 'Прогулка с Нино'])
+  })
+})

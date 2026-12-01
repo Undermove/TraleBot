@@ -55,4 +55,9 @@ export const CITY_ICON: Record<string, string> = {
   milk: svg(`<path class="f-paper" d="M20 22l4-10h16l4 10v32q0 4-4 4H24q-4 0-4-4z"/><path class="f-navy" d="M20 32h24v12H20z"/><path d="M24 12V6h16v6"/>`),
   coin: svg(`<circle class="f-gold" cx="32" cy="32" r="22"/><path d="M26 22v20q0 6 6 6h8M34 20v18M30 26v12"/>`),
   phone: svg(`<rect class="f-navy" x="18" y="6" width="28" height="52" rx="6"/><rect class="f-glass" x="22" y="12" width="20" height="36" rx="2"/><circle cx="32" cy="53" r="2"/><path d="M50 14q4 4 0 8M54 10q8 8 0 16" stroke-width="2.2"/>`),
+  // спасибо: улыбка; дорого — стопка монет; дёшево — одна монетка; вкусно — тарелка со звёздочкой
+  thanks: svg(`<circle class="f-gold" cx="32" cy="32" r="22"/><circle class="f-ink ns" cx="24" cy="27" r="2.6"/><circle class="f-ink ns" cx="40" cy="27" r="2.6"/><path d="M22 37q10 10 20 0"/>`),
+  pricey: svg(`<ellipse class="f-gold" cx="32" cy="52" rx="16" ry="5"/><path class="f-gold" d="M16 52v-8h32v8"/><ellipse class="f-gold" cx="32" cy="44" rx="16" ry="5"/><path class="f-gold" d="M16 44v-8h32v8"/><ellipse class="f-gold" cx="32" cy="36" rx="16" ry="5"/><path class="f-gold" d="M16 36v-8h32v8"/><ellipse class="f-gold" cx="32" cy="28" rx="16" ry="5"/><path d="M48 12l6-6M48 6h6v6" stroke-width="3"/>`),
+  cheap: svg(`<ellipse class="f-gold" cx="32" cy="50" rx="16" ry="5"/><path class="f-gold" d="M16 50v-6h32v6"/><ellipse class="f-gold" cx="32" cy="44" rx="16" ry="5"/><path d="M48 14l6 6M48 20h6v-6" stroke-width="3"/>`),
+  tasty: svg(`<ellipse class="f-paper" cx="32" cy="46" rx="24" ry="8"/><path class="f-dough" d="M16 44q16-18 32 0z"/><path class="f-gold" d="M32 6l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>`),
 }

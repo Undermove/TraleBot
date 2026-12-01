@@ -228,6 +228,7 @@ export default function Practice({
   if (cityFlow.scene) {
     return (
       <CityInterlude
+        moduleId={moduleId}
         lessonId={lessonId}
         onExit={() => navigate({ kind: 'module', moduleId })}
         onDone={() => cityFlow.sceneDone()}

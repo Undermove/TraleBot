@@ -113,6 +113,9 @@
       <Content Update="Lessons\GeorgianCity\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
+      <Content Update="Lessons\GeorgianCityFood\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
       <Content Update="Lessons\GeorgianPostpositions\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>

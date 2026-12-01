@@ -1,0 +1,92 @@
+{
+  "lesson_id": "city-food-6",
+  "title": "Рынок — ქალაქი",
+  "lexicon": [
+    {
+      "lemma": "პური",
+      "ru": "хлеб"
+    },
+    {
+      "lemma": "ყველი",
+      "ru": "сыр"
+    },
+    {
+      "lemma": "ხილი",
+      "ru": "фрукты"
+    },
+    {
+      "lemma": "რძე",
+      "ru": "молоко"
+    }
+  ],
+  "questions": [
+    {
+      "id": "cityfood6_q01",
+      "lemma": "პური",
+      "question": "Как сказать «хлеб»?",
+      "options": [
+        "პური",
+        "ხილი",
+        "ყველი",
+        "რძე"
+      ],
+      "answer_index": 0,
+      "explanation": "«პური» (п’ури) — хлеб.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "cityfood6_q02",
+      "lemma": "ყველი",
+      "question": "Что значит «ყველი»?",
+      "options": [
+        "хлеб",
+        "сыр",
+        "молоко",
+        "фрукты"
+      ],
+      "answer_index": 1,
+      "explanation": "«ყველი» (къвэли) — сыр.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "cityfood6_q03",
+      "lemma": "ხილი",
+      "question": "Как сказать «фрукты»?",
+      "options": [
+        "რძე",
+        "პური",
+        "ყველი",
+        "ხილი"
+      ],
+      "answer_index": 3,
+      "explanation": "«ხილი» (хили) — фрукты.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "cityfood6_q04",
+      "lemma": "რძე",
+      "question": "Что значит «რძე»?",
+      "options": [
+        "сыр",
+        "молоко",
+        "фрукты",
+        "хлеб"
+      ],
+      "answer_index": 1,
+      "explanation": "«რძე» (рдзэ) — молоко.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

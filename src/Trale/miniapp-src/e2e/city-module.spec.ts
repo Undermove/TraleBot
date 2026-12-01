@@ -24,6 +24,7 @@ const catalog = {
   modules: [
     { id: 'alphabet-progressive', title: 'Алфавит', emoji: '', description: 'Грузинский алфавит', lessons: [lesson(1)] },
     { id: 'city', title: 'По городу', emoji: '', description: 'такси, маршрутка', lessons: Array.from({ length: 15 }, (_, i) => lesson(i + 1)) },
+    { id: 'city-food', title: 'Кафе и рынок', emoji: '', description: 'кафе, рынок', lessons: Array.from({ length: 15 }, (_, i) => lesson(i + 1)) },
   ],
 }
 const paid = {
@@ -36,7 +37,7 @@ async function setupApi(page: Page) {
   await page.route('**/api/miniapp/content', (route) => route.fulfill({ json: catalog }))
   await page.route('**/api/miniapp/me', (route) => route.fulfill({ json: paid }))
   await page.route('**/api/miniapp/activity-days*', (route) => route.fulfill({ json: { dates: [] } }))
-  await page.route('**/api/miniapp/modules/city/lessons/*/questions', (route) => route.fulfill({ json: questions }))
+  await page.route('**/api/miniapp/modules/city*/lessons/*/questions', (route) => route.fulfill({ json: questions }))
 }
 
 test('city: the lesson list is split into three parts', async ({ page }) => {
@@ -61,4 +62,13 @@ test('city: a lesson opens straight into the game, on one screen', async ({ page
   await expect(page.locator('.md.city .steps i')).toHaveCount(4)
   const over = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
   expect(over).toBeLessThanOrEqual(1)
+})
+
+test('city-food: own parts and a lesson that opens as a game', async ({ page }) => {
+  await setupApi(page)
+  await page.goto('/?playwright=1&moduleId=city-food')
+  await expect(page.getByTestId('module-part-1')).toContainText('Кафе')
+  await expect(page.getByTestId('module-part-3')).toContainText('Прогулка с Нино')
+  await page.getByTestId('lesson-btn-1').click()
+  await expect(page.locator('.md.city .top .eyebrow')).toContainText('Кафе')
 })

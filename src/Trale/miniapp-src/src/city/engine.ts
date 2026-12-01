@@ -772,7 +772,8 @@ function route(sx, sy, sh, tx, ty) {
 }
 // mode: 'auto' — машина едет сама, пассажир проговаривает повороты; 'play' — рулишь сам.
 // ru — перевод в облачке; ear — без текста, только на слух; fuse — сколько мс на поворот (меньше — быстрее смена)
-function taxiLevel(stage, { rides, mode = 'play', ru = false, ear = false, fuse = 4000, hand = false, lbl }, done) {
+// mute — только текст, без звука (дорога «по переписке»)
+function taxiLevel(stage, { rides, mode = 'play', ru = false, ear = false, mute = false, fuse = 4000, hand = false, lbl }, done) {
   taxiPlaces ??= shuffle(TAXI_PL)
   let n = 0, tips = 0
   const start = async () => {
@@ -802,7 +803,7 @@ function taxiLevel(stage, { rides, mode = 'play', ru = false, ear = false, fuse 
     }
     map.dataset.pick = pick
     const P = taxiPlaces[pick], phrase = 'წამიყვანეთ ' + WORD[P + 'L'].ka, phraseRu = 'отвезите ' + WORD[P + 'L'].ru
-    who.set(phrase, ru ? phraseRu : '', 'take_' + P, { hide: ear })
+    who.set(phrase, ru ? phraseRu : '', mute ? null : 'take_' + P, { hide: ear })
     if (hand) { ghost(blk[pick]); tip(map, 'Куда просят? Нажми на это место', 'above') } else if (n === 0 && !ear) tip(map, 'Куда просят? Нажми на место', 'above')
     await new Promise(res => blk.forEach((b, i) => b.onclick = () => {
       if (i === pick) { untip(); unghost(); fx.ok(); b.classList.add('dest'); blk.forEach(x => x.onclick = null); if (ear) who.reveal(phrase); res() }
@@ -815,7 +816,7 @@ function taxiLevel(stage, { rides, mode = 'play', ru = false, ear = false, fuse 
     const fi = fz.firstElementChild
     const ask = async (want, key) => {
       const w = WORD[key]
-      who.set(w.ka, ru ? w.ru : '', key, { hide: ear }); pad.dataset.want = String(want)
+      who.set(w.ka, ru ? w.ru : '', mute ? null : key, { hide: ear }); pad.dataset.want = String(want)
       if (mode === 'auto') { const b = pad.querySelector(`[data-d="${want}"]`); b.classList.add('good'); await wait(1300); b.classList.remove('good'); return }
       const t0 = performance.now()
       fi.style.transition = 'none'; fi.style.transform = 'scaleX(1)'; void fi.offsetWidth
@@ -1251,6 +1252,342 @@ const finalGame = () => talkGame({ title: 'Где я и куда еду', sub: '
   ] })
 
 /* ───────── Разбор ответов правилами: ში/ზე, დან и მდე, «я», «туда — оттуда» ───────── */
+/* ═════════ Модуль «Кафе и рынок» (city-food): акты IV–VI плана «Города» и финал «Встреча в центре» ═════════
+   Формы — из плана (уроки Cafe/Shopping/Numbers, verbs.json, корпуса). Составные фразы без источника целиком — ⚑. */
+// Еда и цены на витрине (лари). Ключ f_* — картинка из «Моего дня» или «Города»
+const FOOD = { f_coffee: ['ყავა', 'кофе', 5, 'coffee'], f_tea: ['ჩაი', 'чай', 3, 'tea'], f_water: ['წყალი', 'вода', 2, 'water'], f_wine: ['ღვინო', 'вино', 8, 'wine'],
+  f_khach: ['ხაჭაპური', 'хачапури', 9, 'khach'], f_khinkali: ['ხინკალი', 'хинкали', 1, 'khinkali'], f_beer: ['ლუდი', 'пиво', 4, 'beer'] }
+const MARKET = { f_bread: ['პური', 'хлеб', 2, 'bread'], f_cheese: ['ყველი', 'сыр', 7, 'cheese'], f_fruit: ['ხილი', 'фрукты', 4, 'fruit'], f_milk: ['რძე', 'молоко', 3, 'milk'] }
+const PRICE = {}
+for (const [k, [ka, ru, p, ic]] of Object.entries({ ...FOOD, ...MARKET })) { WORD[k] = { ka, ru, ic }; PRICE[k] = p }
+// Что покупаешь — с ს (პურს ვყიდულობ): формы из уроков Shopping и корпуса
+const ACC = { f_bread: 'პურს', f_cheese: 'ყველს', f_fruit: 'ხილს', f_milk: 'რძეს' }
+Object.assign(WORD, {
+  f_menu: { ka: 'მენიუ', ru: 'меню', ic: 'menu' }, f_bill: { ka: 'ანგარიში', ru: 'счёт', ic: 'bill' }, f_thanks: { ka: 'მადლობა', ru: 'спасибо', ic: 'thanks' },
+  f_pricey: { ka: 'ძვირია', ru: 'дорого', ic: 'pricey' }, f_cheap: { ka: 'იაფია', ru: 'дёшево', ic: 'cheap' }, f_tasty: { ka: 'გემრიელია', ru: 'вкусно', ic: 'tasty' },
+  // разминки из «Моего дня» — его записи
+  md_coffee: { ka: 'ყავას ვსვამ', ru: 'пью кофе', ic: 'coffee', a: 'md:coffee' }, md_tea: { ka: 'ჩაის ვსვამ', ru: 'пью чай', ic: 'tea', a: 'md:tea' },
+  md_water: { ka: 'წყალს ვსვამ', ru: 'пью воду', ic: 'water', a: 'md:water' }, md_khach: { ka: 'ხაჭაპურს ვჭამ', ru: 'ем хачапури', ic: 'khach', a: 'md:khach' },
+})
+const FOODS = Object.keys(FOOD), GOODS = Object.keys(MARKET), CAFE4 = ['f_coffee', 'f_khach', 'f_khinkali', 'f_beer']
+// Числа 1–20 — из модуля «Числа»
+const NUM = { 1: 'ერთი', 2: 'ორი', 3: 'სამი', 4: 'ოთხი', 5: 'ხუთი', 6: 'ექვსი', 7: 'შვიდი', 8: 'რვა', 9: 'ცხრა', 10: 'ათი', 11: 'თერთმეტი', 12: 'თორმეტი', 13: 'ცამეტი', 14: 'თოთხმეტი',
+  15: 'თხუთმეტი', 16: 'თექვსმეტი', 17: 'ჩვიდმეტი', 18: 'თვრამეტი', 19: 'ცხრამეტი', 20: 'ოცი' }
+const lari = n => `${NUM[n]} ლარი`
+for (const n of Object.keys(NUM)) WORD['lari_' + n] = { ka: lari(n), ru: `${n} лари`, ic: 'coin' }
+// После მინდა — как есть, с ვყიდულობ — с ს (для разбора ответов)
+const WANT_FIX = { 'ყავას': 'ყავა', 'ჩაის': 'ჩაი', 'წყალს': 'წყალი', 'ხაჭაპურს': 'ხაჭაპური', 'ღვინოს': 'ღვინო', 'პურს': 'პური', 'ყველს': 'ყველი', 'ხილს': 'ხილი', 'რძეს': 'რძე' }
+const BUY_FIX = { 'პური': 'პურს', 'ყველი': 'ყველს', 'ხილი': 'ხილს', 'რძე': 'რძეს' }
+
+/* ───────── Кафе-стойка (и прилавок рынка): гость заказывает, кладёшь на поднос и подаёшь, пока горит фитиль ───────── */
+// orders — [{ items, ka, ru, audio }]; goods — что на прилавке; fuse — мс на заказ (меньше — час пик)
+function counterLevel(stage, { orders, goods = FOODS, fuse = 14000, ru = true, who = 1, lbl }, done) {
+  let n = 0, tips = 0
+  const round = () => {
+    stage.replaceChildren(); fill(stage)
+    const o = orders[n], head = $(`<div class="round">${lbl ? lbl() : `Гость ${n + 1} из ${orders.length}`}${tips ? ` · чаевые ${tips} ₾` : ''}</div>`)
+    const g = speaker(who + n), fz = $(`<div class="fuse"><i></i></div>`)
+    const tray = $(`<div class="ctray" data-want="${o.items.join(',')}"><span class="ph">поднос пуст — нажимай на еду</span></div>`)
+    const cnt = $(`<div class="counter">${goods.map(k => `<button class="good" data-k="${k}" aria-label="${WORD[k].ru}">${IC(k)}</button>`).join('')}</div>`)
+    const serve = $(`<button class="cta serve" disabled>Подать</button>`)
+    stage.append(head, g.el, fz, tray, cnt, serve)
+    g.set(o.ka, ru ? o.ru : '', o.audio)
+    const fi = fz.firstElementChild, t0 = performance.now()
+    fi.style.transition = 'none'; void fi.offsetWidth; fi.style.transition = `transform ${fuse}ms linear`; fi.style.transform = 'scaleX(0)'
+    const got = []
+    const draw = () => {
+      tray.replaceChildren(...(got.length ? got.map((k, i) => { const b = $(`<button class="tgood" aria-label="убрать">${IC(k)}</button>`); b.onclick = () => { fx.pick(); got.splice(i, 1); draw() }; return b }) : [$(`<span class="ph">поднос пуст — нажимай на еду</span>`)]))
+      serve.disabled = !got.length
+    }
+    cnt.querySelectorAll('.good').forEach(b => b.onclick = () => { if (got.length >= 3) return; untip(); unghost(); fx.pick(); got.push(b.dataset.k); draw(); if (n === 0 && !lbl && got.length === o.items.length) ghost(serve) })
+    serve.onclick = () => {
+      unghost()
+      const ok = [...got].sort().join() === [...o.items].sort().join()
+      if (ok) {
+        const fast = performance.now() - t0 < fuse; if (fast) tips++
+        fx.ok(); burst(tray); serve.disabled = true; g.set('მადლობა!', fast ? 'спасибо! + чаевые' : 'спасибо!', null)
+        n++; later(n < orders.length ? round : () => { unfill(stage); done() }, 1100)
+      } else {
+        fx.bad(); shake(tray); g.ru(o.items.map(k => WORD[k].ru).join(' и '))
+        tip(tray, `Просили: ${o.items.map(k => `<b lang="ka">${WORD[k].ka}</b>`).join(' + ')}`, 'below'); got.length = 0; draw()
+      }
+    }
+    if (n === 0 && !lbl) later(() => { ghost(cnt.querySelector(`[data-k="${o.items[0]}"]`)); tip(cnt, 'Слушай заказ, клади на поднос и жми «Подать»', 'above') }, 500)
+  }
+  round()
+}
+const order = (items, two) => {
+  const names = items.map(k => WORD[k].ka)
+  const ka = two ? `ორი ${names[0]}, გთხოვთ` : `${names.join(' და ')}, გთხოვთ`
+  return { items: two ? [items[0], items[0]] : items, ka, ru: (two ? `два ${WORD[items[0]].ru}` : items.map(k => WORD[k].ru).join(' и ')) + ', пожалуйста', audio: 'ord_' + (two ? '2' : '') + items.join('_') }
+}
+const buy = k => ({ items: [k], ka: `მომეცით ${WORD[k].ka}, გთხოვთ`, ru: `дайте ${WORD[k].ru}, пожалуйста`, audio: 'give_' + k })
+
+/* ───────── Витрина: «сколько стоит?» — ответ ценой по-грузински, потом сумма двух ───────── */
+function priceLevel(stage, { rounds, lbl }, done) {
+  let r = 0
+  const round = () => {
+    stage.replaceChildren()
+    const items = rounds[r], sum = items.reduce((s, k) => s + PRICE[k], 0)
+    const g = speaker(r + 2)
+    const show = $(`<div class="counter prices">${[...FOODS, ...GOODS].filter(k => items.includes(k) || Math.random() < 0.35).slice(0, 6).map(k => `<div class="good${items.includes(k) ? ' ask' : ''}">${IC(k)}<span class="price">${PRICE[k]} ₾</span></div>`).join('')}</div>`)
+    const wrong = shuffle([sum - 2, sum - 1, sum + 1, sum + 2, sum + 3].filter(v => v > 0 && v <= 20 && v !== sum)).slice(0, 2)
+    const opts = $(`<div class="opts" data-ans="${sum}">${shuffle([sum, ...wrong]).map(v => `<button class="opt" data-v="${v}"><b lang="ka">${lari(v)}</b><span class="tr">${cyr(lari(v))}</span></button>`).join('')}</div>`)
+    stage.append($(`<div class="round">${lbl ? lbl() : `Вопрос ${r + 1} из ${rounds.length}`} · ${items.length > 1 ? 'сложи цены' : 'посмотри цену'}</div>`), g.el, show, opts)
+    const ka = items.length > 1 ? `${items.map(k => WORD[k].ka).join(' და ')} რამდენი ღირს?` : `${WORD[items[0]].ka} რამდენი ღირს?`
+    g.set(ka, r === 0 ? `сколько стоит ${items.map(k => WORD[k].ru).join(' и ')}?` : '', items.length > 1 ? 'ramdeni' : 'cost_' + items[0])
+    let over = false
+    opts.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      if (over) return
+      if (+b.dataset.v === sum) { over = true; fx.ok(); b.classList.add('right'); burst(b); untip(); say('lari_' + sum); r++; later(r < rounds.length ? round : done, 1300) }
+      else { fx.bad(); shake(b); tip(opts, items.length > 1 ? `${items.map(k => PRICE[k]).join(' + ')} = ${sum}` : `На витрине: ${PRICE[items[0]]} ₾`, 'above') }
+    })
+    if (r === 0) later(() => tip(show, 'Цены — на витрине. Ответь по-грузински', 'below'), 500)
+  }
+  round()
+}
+
+/* ───────── Где дешевле: два прилавка, цены словами — выбери дешёвый ───────── */
+function cheapLevel(stage, { rounds, lbl }, done) {
+  let r = 0
+  const next = deck([...GOODS, 'f_khach', 'f_wine'])
+  const round = () => {
+    stage.replaceChildren()
+    const k = next(), a = 3 + Math.floor(Math.random() * 15)
+    let b; do { b = 2 + Math.floor(Math.random() * 19) } while (Math.abs(b - a) < 2)
+    const cheap = a < b ? 0 : 1
+    const card = $(`<div class="say-card"><div class="say"><b lang="ka">${WORD[k].ka}</b><span class="tr">${cyr(WORD[k].ka)} — где дешевле?</span></div><span class="it">${IC(k)}</span></div>`)
+    const stalls = $(`<div class="stalls" data-cheap="${cheap}">${[a, b].map((v, i) => `<button class="stall" data-i="${i}">${IC('bazaar')}<b lang="ka">${lari(v)}</b><span class="tr">${cyr(lari(v))}</span><i class="shout" hidden></i></button>`).join('')}</div>`)
+    stage.append($(`<div class="round">${lbl ? lbl() : `Покупка ${r + 1} из ${rounds}`}</div>`), card, stalls)
+    let over = false
+    stalls.querySelectorAll('.stall').forEach(s => s.onclick = () => {
+      if (over) return
+      const bub = s.querySelector('.shout'); bub.hidden = false
+      if (+s.dataset.i === cheap) { over = true; bub.innerHTML = '<b lang="ka">იაფია!</b>'; fx.ok(); burst(s); untip(); say('f_cheap'); r++; later(r < rounds ? round : done, 1400) }
+      else { bub.innerHTML = '<b lang="ka">ძვირია!</b>'; fx.bad(); shake(s); tip(stalls, '<b lang="ka">ძვირია</b> — дорого. Ищи, где дешевле — <b lang="ka">იაფია</b>', 'above') }
+    })
+    if (r === 0) later(() => tip(stalls, 'Цены сказаны словами. Нажми на прилавок, где дешевле', 'above'), 500)
+  }
+  round()
+}
+
+/* ───────── Чтение «Нино в городе»: короткий текст, потом «правда или нет» ───────── */
+// Предложения ⚑ — составлены из форм модуля и «Моего дня», целиком в текстах не найдены
+const NINO_TEXT = [
+  ['ნინო სახლიდან ცენტრამდე ავტობუსით მიდის.', 'Нино едет из дома до центра на автобусе.'],
+  ['ცენტრიდან ბაზარში მიდის.', 'Из центра идёт на рынок.'],
+  ['ბაზარში პურს და ყველს ყიდულობს.', 'На рынке покупает хлеб и сыр.'],
+  ['ყველი ძვირია, პური იაფია.', 'Сыр дорогой, хлеб дешёвый.'],
+  ['საღამოს ტაქსით სახლში მიდის.', 'Вечером едет домой на такси.'],
+]
+const NINO_QS = [['Нино едет в центр на автобусе', true], ['На рынке Нино покупает молоко', false], ['Сыр дешёвый', false], ['Домой Нино едет на такси', true], ['Из центра Нино идёт в кафе', false]]
+function readLevel(stage, { lbl }, done) {
+  stage.replaceChildren(); fill(stage)
+  const text = $(`<div class="ntext">${NINO_TEXT.map(([ka, ru], i) => `<button class="nline" data-i="${i}"><b lang="ka">${ka}</b><span class="tr">${cyr(ka)}</span><span class="ru" hidden>${ru}</span></button>`).join('')}</div>`)
+  const q = $(`<div class="tq"></div>`)
+  stage.append($(`<div class="round">Нино в городе · прочитай</div>`), text, q)
+  text.querySelectorAll('.nline').forEach(l => l.onclick = () => { fx.pick(); l.querySelector('.ru').hidden = false; say('read_' + l.dataset.i) })
+  let r = 0
+  const ask = () => {
+    const [st, truth] = NINO_QS[r]
+    q.innerHTML = `<p class="tqs">${st}?</p><div class="cta-row" data-ans="${truth ? 'yes' : 'no'}"><button class="cta ghost no">Нет</button><button class="cta yes">Правда</button></div>`
+    let over = false
+    const answer = yes => {
+      if (over) return
+      if (yes === truth) { over = true; fx.ok(); burst(q); untip(); r++; later(r < NINO_QS.length ? ask : () => { unfill(stage); done() }, 900) }
+      else { fx.bad(); shake(q); tip(text, 'Перечитай: нажми на строчку — появится перевод', 'below') }
+    }
+    q.querySelector('.no').onclick = () => answer(false); q.querySelector('.yes').onclick = () => answer(true)
+  }
+  ask()
+  later(() => tip(text, 'Прочитай. Не понял строчку — нажми на неё', 'below'), 500)
+}
+
+/* ───────── Мультики: «хочу» без ს и «покупаю» с ს ───────── */
+// ყავას ვსვამ (Моё утро) → ყავა მინდა (Lessons/Cafe): после მინდა ს отпадает, как после მიყვარს
+const EP_WANT = { title: 'Бомбора хочет кофе', scene: 'street', cat: { x: 86 }, props: [
+  { id: 'cafe', ic: 'cafe', x: 60, y: 24, w: 80 }, { id: 'cup', ic: 'coffee', x: 36, y: 6, w: 40 },
+], run: async a => {
+  a.word('ყავას ვსვამ', 'пью кофе', 'md:coffee'); await a.move(8)
+  await a.drag('cup', 'pup', 'Бомбора пьёт кофе — дай ему чашку')
+  a.gone('cup'); a.mood('cheer'); a.say('ყავას ვსვამ'); await a.wait(1600); a.hush()
+  a.note('Пьёшь — <b lang="ka">ყავას</b>, с <b lang="ka">ს</b>. Это ты знаешь.'); await a.wait(2000); a.unnote()
+  a.mood('hungry'); a.word('ყავას', 'кофе', null, true); await a.wait(600)
+  await a.tap('cafe', 'Чашка пустая. Нажми на кафе — пусть закажет ещё')
+  await a.move(28)
+  await a.morph({ add: '\u00a0მინდა', to: 'ყავა\u00a0მინდა', toRu: 'хочу кофе', toA: 'want_f_coffee' })
+  a.say('ყავა მინდა!'); a.cat('happy', 'tilt')
+  a.note('Хочешь — <b lang="ka">ყავა მინდა</b>: <b lang="ka">ს</b> отпала, как после <b lang="ka">მიყვარს</b>.'); await a.wait(3200)
+} }
+// პური მინდა → პურს ვყიდულობ (ვყიდულობ — verbs.json): покупаешь — ს возвращается
+const EP_BUY = { title: 'Хочу и покупаю', scene: 'street', props: [
+  { id: 'bazaar', ic: 'bazaar', x: 70, y: 24, w: 84 }, { id: 'coin', ic: 'coin', x: 30, y: 8, w: 36 },
+], run: async a => {
+  a.word('პური მინდა', 'хочу хлеб', 'want_f_bread'); await a.move(6); a.mood('hungry'); a.say('პური მინდა!'); await a.wait(1600); a.hush()
+  a.note('Хочу — <b lang="ka">პური</b>, как есть.'); await a.wait(1800); a.unnote()
+  await a.drag('coin', 'bazaar', 'Бомбора покупает. Отнеси монетку на рынок')
+  a.gone('coin'); a.mood('cheer'); await a.move(50); a.word('პური', 'хлеб', null)
+  await a.morph({ add: 'ს', to: 'პურს', toRu: 'хлеб (покупаю)', toA: 'acc_f_bread', drag: 'Покупает — прилепи <b lang="ka">ს</b>' })
+  a.say('პურს ვყიდულობ!', 'buy_f_bread'); a.pose('wave')
+  a.note('<b lang="ka">პურს ვყიდულობ</b> — покупаю хлеб: <b lang="ka">ს</b> вернулась, как у <b lang="ka">ყავას ვსვამ</b>.'); await a.wait(3400)
+} }
+
+/* ───────── Гость: Бомбора-официант спрашивает, ты отвечаешь плитками ───────── */
+const waiterChat = () => $(`<div class="chat"><div class="chat-top"><div class="ava" lang="ka">ბ</div><div class="who">Бомбора<small>официант в кафе</small></div></div></div>`)
+const ASK_WANT = ['რა გინდათ?', 'что вы хотите?', 'q_want']
+const wantStep = (k, alt) => ({ pics: [WORD[k].ic], slots: ['what', 'want'], need: [WORD[k].ka, 'მინდა'], ask: ASK_WANT, reply: ['კარგი!', 'хорошо!'],
+  tiles: [[WORD[k].ka, 'what'], [WANT_FIX_R[k] ?? WORD[alt].ka, 'what'], ['მინდა', 'want'], ['ვსვამ', 'want']], audio: 'want_' + k, ru: `хочу ${WORD[k].ru}`,
+  bad: { [WANT_FIX_R[k] ?? WORD[alt].ka]: `После <b lang="ka">მინდა</b> — без <b lang="ka">ს</b>: <b lang="ka">${WORD[k].ka} მინდა</b>`, 'ვსვამ': '«Пью» — это про то, что делаешь. Хочу — <b lang="ka">მინდა</b>' } })
+const WANT_FIX_R = Object.fromEntries(Object.entries({ f_coffee: 'ყავას', f_tea: 'ჩაის', f_water: 'წყალს', f_khach: 'ხაჭაპურს', f_wine: 'ღვინოს', f_bread: 'პურს', f_cheese: 'ყველს' }))
+const BILL = { pics: ['bill'], slots: ['what', 'pol'], need: ['ანგარიში', 'გთხოვთ'], ask: ['კიდევ რამე?', 'что-нибудь ещё?', 'q_more'], reply: ['აი, ინებეთ!', 'вот, пожалуйста!'],
+  tiles: [['ანგარიში', 'what'], ['მენიუ', 'what'], ['გთხოვთ', 'pol'], ['მადლობა', 'pol']], audio: 'bill_please', ru: 'счёт, пожалуйста',
+  bad: { 'მენიუ': 'Это «меню». Уходишь — проси счёт: <b lang="ka">ანგარიში</b>', 'მადლობა': '«Спасибо» — потом. Попроси: <b lang="ka">გთხოვთ</b>' } }
+const buyStep = (k, alt) => ({ pics: [WORD[k].ic], slots: ['what', 'do'], need: [ACC[k], 'ვყიდულობ'], cue: 'что покупаешь?',
+  tiles: [[ACC[k], 'what'], [WORD[k].ka, 'what'], ['ვყიდულობ', 'do'], ['მინდა', 'do']], audio: 'buy_' + k, ru: `покупаю ${WORD[k].ru}`,
+  bad: { [WORD[k].ka]: `Покупаешь — с <b lang="ka">ს</b>: <b lang="ka">${ACC[k]}</b>`, 'მინდა': 'Это «хочу». Покупаю — <b lang="ka">ვყიდულობ</b>' } })
+const WB_ZONES = { l: { cap: 'хочу', ka: 'მინდა' }, r: { cap: 'покупаю', ka: 'ვყიდულობ' } }
+const wbCards = n => { const d = deck(GOODS); return Array.from({ length: n }, () => { const k = d(), acc = Math.random() < 0.5
+  return { ic: WORD[k].ic, frame: `${acc ? ACC[k] : WORD[k].ka} <span class="gap"></span>`, ru: WORD[k].ru, side: acc ? 'r' : 'l', audio: acc ? 'buy_' + k : 'want_' + k,
+    why: acc ? `С <b lang="ka">ს</b> — покупаю: <b lang="ka">${ACC[k]} ვყიდულობ</b>` : `Без <b lang="ka">ს</b> — хочу: <b lang="ka">${WORD[k].ka} მინდა</b>` } }) }
+
+/* ───────── Кирпичики для смесей ───────── */
+const K = o => (s, lbl, d) => counterLevel(s, { ...o, lbl }, d)
+const P = rounds => (s, lbl, d) => priceLevel(s, { rounds, lbl }, d)
+
+/* ───────── Уроки модуля «Кафе и рынок» ───────── */
+const LESSONS2 = [
+  // Акт IV. «Кафе»
+  () => ({ act: 3, title: 'Кафе: заказы', sub: '…, გთხოვთ', levels: [
+    { review: true, name: 'Из «Моего дня»: в облачко', run: (s, d) => bubbleRounds(s, { pool: ['md_coffee', 'md_tea', 'md_water', 'md_khach'], n: 2, rounds: 3, hint: false, intro: 'Перетащи нужную картинку в облачко' }, d) },
+    { name: 'Что есть в кафе', run: (s, d) => learnRow(s, CAFE4, d, 'Нажми — услышишь') },
+    { name: 'За стойкой', run: (s, d) => counterLevel(s, { orders: ['f_coffee', 'f_khinkali', 'f_beer', 'f_khach'].map(k => order([k])) }, d) },
+    { name: 'Найди пары', run: (s, d) => pairsLevel(s, ['f_khinkali', 'f_beer', 'f_wine', 'f_water'], d) },
+  ], end: { big: 'кафе открыто', text: 'Заказ — название и გთხოვთ: ყავა, გთხოვთ — кофе, пожалуйста.', items: items(['f_khinkali', 'f_beer']).concat([['ord_f_coffee', 'ყავა, გთხოვთ', 'кофе, пожалуйста', 'coffee']]) } }),
+
+  () => { const chat = waiterChat(); return { act: 3, title: 'Хочу кофе', sub: 'მინდა', levels: [
+    { review: true, name: 'Два гостя', run: (s, d) => counterLevel(s, { orders: [order(['f_tea']), order(['f_water'])] }, d) },
+    { name: 'Мультик: хочу', run: (s, d) => episode(s, EP_WANT, d) },
+    { name: 'Ты — гость', run: ninoStep({ ...wantStep('f_coffee'), guide: true }, chat) },
+    { name: 'Подпиши картинки', run: (s, d) => labelLevel(s, CAFE4, d) },
+    { name: 'Ещё заказ', run: ninoStep(wantStep('f_khach'), chat) },
+  ], end: { big: 'заказываешь сам', text: 'Хочу — მინდა, и вещь без ს: ყავა მინდა.', chat, items: [['want_f_coffee', 'ყავა მინდა', 'хочу кофе', 'coffee'], ['want_f_khach', 'ხაჭაპური მინდა', 'хочу хачапури', 'khach']] } } },
+
+  () => { const chat = waiterChat(); return { act: 3, title: 'Меню и счёт', sub: 'მენიუ, ანგარიში', levels: [
+    { review: true, name: 'Ты — гость', run: ninoStep(plain(wantStep('f_water')), chat) },
+    { name: 'Меню, счёт, спасибо', run: (s, d) => learnRow(s, ['f_menu', 'f_bill', 'f_thanks'], d, 'Новые — послушай') },
+    { name: 'Два блюда', run: (s, d) => counterLevel(s, { orders: [order(['f_khach', 'f_wine']), order(['f_water', 'f_khinkali']), order(['f_coffee'], true)], fuse: 12000 }, d) },
+    { name: 'Попроси счёт', run: ninoStep({ ...BILL, intro: 'Уходишь — попроси счёт' }, chat) },
+  ], end: { big: 'счёт, пожалуйста', text: 'და — «и»: ხაჭაპური და ღვინო. Счёт — ანგარიში, გთხოვთ.', chat, items: items(['f_menu', 'f_bill', 'f_thanks']).concat([['bill_please', 'ანგარიში, გთხოვთ', 'счёт, пожалуйста', 'bill']]) } } },
+
+  () => ({ act: 3, title: 'Сколько стоит', sub: 'რამდენი ღირს?', levels: [
+    { review: true, name: 'Поймай', run: (s, d) => catchLevel(s, { pool: FOODS, rounds: 4 }, d) },
+    { name: 'Витрина', run: (s, d) => priceLevel(s, { rounds: [['f_coffee'], ['f_khach'], ['f_tea']] }, d) },
+    { name: 'Найди пары', run: (s, d) => pairsLevel(s, ['f_coffee', 'f_khach', 'f_tea', 'f_wine'], d) },
+    { name: 'Сложи две цены', run: (s, d) => priceLevel(s, { rounds: [['f_tea', 'f_water'], ['f_coffee', 'f_khach']] }, d) },
+  ], end: { big: 'считаешь лари', text: 'რამდენი ღირს? — сколько стоит? Ответ: ხუთი ლარი — пять лари.', items: [['ramdeni', 'რამდენი ღირს?', 'сколько стоит?', 'coin'], ['lari_5', 'ხუთი ლარი', '5 лари', 'coin']] } }),
+
+  () => { const chat = waiterChat(); return { act: 3, title: 'Час пик', sub: 'всё в кафе, быстрее', levels: [
+    { review: true, name: 'Витрина', run: (s, d) => priceLevel(s, { rounds: [['f_wine'], ['f_beer', 'f_khinkali']] }, d) },
+    { name: 'Дорого, дёшево, вкусно', run: (s, d) => learnRow(s, ['f_pricey', 'f_cheap', 'f_tasty'], d, 'Новые — послушай') },
+    { name: 'Час пик', run: mix([K({ orders: [order(['f_beer', 'f_khach'])], fuse: 8000 }), P([['f_khinkali', 'f_beer']]), N(plain(wantStep('f_tea')), chat), K({ orders: [order(['f_wine'], true)], fuse: 7000 })]) },
+  ], end: { big: 'час пик позади', text: 'ძვირია — дорого, იაფია — дёшево, გემრიელია — вкусно.', chat, items: items(['f_pricey', 'f_cheap', 'f_tasty']) } } },
+
+  // Акт V. «Рынок и магазин»
+  () => { const chat = waiterChat(); return { act: 4, title: 'Рынок', sub: 'მომეცით…', levels: [
+    { review: true, name: 'Ты — гость', run: ninoStep(plain(wantStep('f_coffee')), chat) },
+    { name: 'Хлеб, сыр, фрукты, молоко', run: (s, d) => learnRow(s, GOODS, d, 'Новые — послушай') },
+    { name: 'За прилавком', run: (s, d) => counterLevel(s, { orders: GOODS.map(buy), goods: GOODS }, d) },
+    { name: 'Поймай', run: (s, d) => catchLevel(s, { pool: [...GOODS, 'f_khach', 'f_coffee'], rounds: 5 }, d) },
+  ], end: { big: 'рынок', text: 'მომეცით პური, გთხოვთ — дайте хлеб, пожалуйста.', items: items(GOODS).concat([['give_f_bread', 'მომეცით პური, გთხოვთ', 'дайте хлеб, пожалуйста', 'bread']]) } } },
+
+  () => { const chat = ninoChat('спрашивает, что ты покупаешь'); return { act: 4, title: 'Покупаю', sub: 'პურს ვყიდულობ', levels: [
+    { review: true, name: 'За прилавком', run: (s, d) => counterLevel(s, { orders: [buy('f_cheese'), buy('f_milk')], goods: GOODS }, d) },
+    { name: 'Мультик: хочу и покупаю', run: (s, d) => episode(s, EP_BUY, d) },
+    { name: 'Хочу или покупаю?', run: (s, d) => sortRounds(s, { cards: wbCards(6), zones: WB_ZONES, intro: 'Без ს — хочу, влево. С ს — покупаю, вправо' }, d) },
+    { name: 'Нино спрашивает', run: mix([N({ ...buyStep('f_bread'), intro: 'Покупаешь — с ს' }, chat), N(plain(buyStep('f_cheese')), chat)]) },
+  ], end: { big: 'хочу и покупаю', text: 'Хочу — პური მინდა. Покупаю — პურს ვყიდულობ: ს вернулась.', chat, items: [['buy_f_bread', 'პურს ვყიდულობ', 'покупаю хлеб', 'bread'], ['want_f_bread', 'პური მინდა', 'хочу хлеб', 'bread']] } } },
+
+  () => ({ act: 4, title: 'Торг', sub: 'ძვირია!', levels: [
+    { review: true, name: 'Витрина', run: (s, d) => priceLevel(s, { rounds: [['f_cheese'], ['f_bread', 'f_milk']] }, d) },
+    { name: 'Где дешевле?', run: (s, d) => cheapLevel(s, { rounds: 5 }, d) },
+    { name: 'На слух', run: (s, d) => bubbleRounds(s, { pool: ['f_pricey', 'f_cheap', 'f_tasty', ...GOODS], n: 3, rounds: 3, listen: true, hint: false }, d) },
+    { name: 'Хочу или покупаю — пока горит', run: (s, d) => sortRounds(s, { cards: wbCards(5), zones: WB_ZONES, fuse: true, hint: false, intro: 'Успей, пока горит фитиль' }, d) },
+  ], end: { big: 'торгуешься', text: 'Цены до двадцати на слух и на глаз. ძვირია — дорого!', items: [['lari_15', 'თხუთმეტი ლარი', '15 лари', 'coin'], ['f_pricey', 'ძვირია', 'дорого', 'pricey']] } }),
+
+  () => { const chat = ninoChat('спрашивает, откуда ты идёшь'); return { act: 4, title: 'На рынок и обратно', sub: 'ბაზარში — ბაზრიდან', levels: [
+    { review: true, name: 'Маршрутка', run: (s, d) => busLevel(s, { goal: 2, pool: ['home', 'center', 'station'] }, d) },
+    { name: 'Купи на рынке', run: (s, d) => counterLevel(s, { orders: [buy('f_fruit'), buy('f_bread')], goods: GOODS, fuse: 10000 }, d) },
+    { name: 'Где дешевле?', run: (s, d) => cheapLevel(s, { rounds: 3 }, d) },
+    { name: 'Домой с рынка', run: ninoStep({ ...comeFrom('bazaar', 'home'), ask: ['საიდან მოდიხარ?', 'откуда идёшь?', 'q_come'] }, chat) },
+  ], end: { big: 'съездил на рынок', text: 'ბაზარში მივდივარ — иду на рынок, ბაზრიდან მოვდივარ — иду с рынка.', chat, items: [['come_bazaar', 'ბაზრიდან მოვდივარ', 'иду с рынка', 'bazaar']] } } },
+
+  () => { const chat = waiterChat(); return { act: 4, title: 'Список Нино', sub: 'рынок, потом кафе', levels: [
+    { review: true, name: 'Такси', run: (s, d) => taxiLevel(s, { rides: 1, fuse: 4000 }, d) },
+    { name: 'По списку Нино', run: (s, d) => counterLevel(s, { orders: [buy('f_milk'), buy('f_cheese'), buy('f_fruit')], goods: GOODS, ru: false, who: 0, fuse: 10000 }, d) },
+    { name: 'В кафе', run: ninoStep(plain(wantStep('f_tea')), chat) },
+    { name: 'Сам за стойкой', run: (s, d) => counterLevel(s, { orders: [order(['f_coffee', 'f_khach']), order(['f_beer'], true)], ru: false, fuse: 9000 }, d) },
+  ], end: { big: 'список выполнен', text: 'Рынок, кафе, такси — всё по-грузински, без перевода.', chat } } },
+
+  // Акт VI. «Прогулка с Нино»
+  () => { const chat = ninoChat('спрашивает, как ты едешь'); return { act: 5, title: 'Дорога по переписке', sub: 'читаешь без перевода', levels: [
+    { review: true, name: 'В или на?', run: (s, d) => sortRounds(s, { cards: szCards(4), zones: SZ_ZONES, hint: false }, d) },
+    { name: 'Такси: только текст', run: (s, d) => taxiLevel(s, { rides: 2, mute: true, fuse: 4500 }, d) },
+    { name: 'Где это — на слух', run: (s, d) => whereRounds(s, { rounds: 3, listen: true }, d) },
+    { name: 'Как едешь?', run: ninoStep(plain(goHow('busI', 'taxiI')), chat) },
+  ], end: { big: 'читаешь дорогу', text: 'Повороты и места — без перевода и без звука.', chat } } },
+
+  () => ({ act: 5, title: 'Всё на слух', sub: 'без текста', levels: [
+    { review: true, name: 'Поймай', run: (s, d) => catchLevel(s, { pool: [...GOODS, ...CAFE4], rounds: 4 }, d) },
+    { name: 'Такси на слух', run: (s, d) => taxiLevel(s, { rides: 2, ear: true, fuse: 3500 }, d) },
+    { name: 'Еда на слух', run: (s, d) => bubbleRounds(s, { pool: [...GOODS, ...FOODS], n: 3, rounds: 3, listen: true, hint: false }, d) },
+    { name: 'Маршрутка на слух', run: (s, d) => busLevel(s, { goal: 3, ear: true, ru: false }, d) },
+  ], end: { big: 'понимаешь на слух', text: 'Такси, маршрутка и рынок — без единой подписи.' } }),
+
+  () => ({ act: 5, title: 'Нино в городе', sub: 'читаем текст', levels: [
+    { review: true, name: 'Хочу или покупаю?', run: (s, d) => sortRounds(s, { cards: wbCards(4), zones: WB_ZONES, hint: false }, d) },
+    { name: 'Нино в городе', run: (s, d) => readLevel(s, {}, d) },
+    { name: 'Найди пары', run: (s, d) => pairsLevel(s, ['busI', 'f_cheese', 'f_bread', 'taxiI'], d) },
+  ], end: { big: 'прочитал рассказ', text: 'Пять предложений про день Нино — по-грузински.', items: [['read_0', NINO_TEXT[0][0], NINO_TEXT[0][1], 'bus'], ['read_2', NINO_TEXT[2][0], NINO_TEXT[2][1], 'cheese']] } }),
+
+  () => ({ act: 5, title: 'Скоростной микс', sub: 'всё, что знаешь', levels: [
+    { review: true, name: 'Подпиши картинки', run: (s, d) => labelLevel(s, ['f_cheese', 'f_milk', 'f_beer', 'f_khinkali'], d) },
+    { name: 'Поймай всё — с ускорением', run: (s, d) => catchLevel(s, { pool: [...GOODS, ...FOODS], rounds: 8, n: 4, speed: true }, d) },
+    { name: 'Хочу или покупаю — пока горит', run: (s, d) => sortRounds(s, { cards: wbCards(6), zones: WB_ZONES, fuse: true, hint: false }, d) },
+    { name: 'Час пик', run: (s, d) => counterLevel(s, { orders: [order(['f_khach', 'f_beer']), order(['f_khinkali'], true), order(['f_tea', 'f_water'])], ru: false, fuse: 7000 }, d) },
+  ], end: { big: 'готов к финалу', text: 'Дальше — встреча с Нино в центре: всё вместе и по-грузински.' } }),
+]
+const FINAL2 = [
+  { ka: 'რა გინდათ?', q: 'что хотите?', audio: 'q_want', words: ['ყავა', 'ყავას', 'მინდა', 'ვსვამ', 'ხაჭაპური'] },
+  { ka: 'ყავა რამდენი ღირს?', q: 'сколько стоит кофе?', note: 'на витрине: кофе 5 ₾', audio: 'cost_f_coffee', words: ['ხუთი', 'ლარი', 'ექვსი', 'ღირს'] },
+  { ka: 'ბაზარში რას ყიდულობ?', q: 'что покупаешь на рынке?', audio: 'q_buy', words: ['პურს', 'პური', 'ყველს', 'ვყიდულობ', 'მინდა'] },
+  { ka: 'საიდან მოდიხარ?', q: 'откуда идёшь?', audio: 'q_come', words: ['ბაზრიდან', 'ბაზარიდან', 'მოვდივარ', 'მივდივარ'] },
+  { ka: 'სად მიდიხარ?', q: 'куда идёшь?', audio: 'q_go', words: ['კაფეში', 'კაფე', 'ცენტრში', 'მივდივარ', 'მიდის'] },
+  { ka: 'კიდევ რამე?', q: 'что-нибудь ещё?', audio: 'q_more', words: ['ანგარიში', 'მენიუ', 'გთხოვთ', 'მადლობა'] },
+]
+const PLAN2 = [...LESSONS2, 'final']
+// копилка продолжается с итога «По городу»
+const ADDS2 = [3, 2, 4, 2, 3, 5, 2, 1, 0, 0, 0, 0, 1, 0, 0]
+const bankAt2 = k => { const was = ADDS.reduce((a, b) => a + b, 0) + ADDS2.slice(0, k).reduce((a, b) => a + b, 0); return [was, was + ADDS2[k]] }
+const CAN2 = ['закажу в кафе и попрошу счёт', 'спрошу цену и пойму ответ до двадцати лари', 'куплю на рынке и скажу, что дорого', 'пойму дорогу и рассказ Нино без перевода']
+const finalGame2 = () => talkGame({ title: 'Встреча в центре', sub: 'Урок 15 · финал', who: 'ждёт тебя в кафе', qs: shuffle(FINAL2), ka: true, again: finalGame2, bank: bankAt2(14), final: true,
+  done: 'Кафе и рынок', can: CAN2, pre: [
+    { name: 'Такси в центр — на слух', run: (s, d) => taxiLevel(s, { rides: 1, ear: true, fuse: 2400 }, d) },
+    { name: 'Маршрутка на двоих', run: (s, d) => busLevel(s, { goal: 3, ear: true, ru: false }, d) },
+    { name: 'Кафе: час пик', run: mix([K({ orders: [order(['f_coffee', 'f_khach'])], ru: false, fuse: 6000 }), P([['f_coffee', 'f_khach']])]) },
+  ] })
+const GAMES2 = PLAN2.map((p, k) => p === 'final' ? finalGame2 : () => lesson(k))
+const PHRASE2 = { ramdeni: 'რამდენი ღირს?', q_want: 'რა გინდათ?', q_more: 'კიდევ რამე?', q_buy: 'ბაზარში რას ყიდულობ?', bill_please: 'ანგარიში, გთხოვთ',
+  ...Object.fromEntries([...FOODS, ...GOODS].map(k => ['cost_' + k, `${WORD[k].ka} რამდენი ღირს?`])),
+  ...Object.fromEntries([...FOODS, ...GOODS].map(k => ['want_' + k, `${WORD[k].ka} მინდა`])),
+  ...Object.fromEntries(GOODS.map(k => ['give_' + k, `მომეცით ${WORD[k].ka}, გთხოვთ`])),
+  ...Object.fromEntries(GOODS.map(k => ['buy_' + k, `${ACC[k]} ვყიდულობ`])), acc_f_bread: 'პურს',
+  ...Object.fromEntries(NINO_TEXT.map(([ka], i) => ['read_' + i, ka])),
+}
+const ORDERS2 = [...FOODS.map(k => [k]), ['f_khach', 'f_wine'], ['f_water', 'f_khinkali'], ['f_beer', 'f_khach'], ['f_coffee', 'f_khach'], ['f_khach', 'f_beer'], ['f_tea', 'f_water']]
+for (const it of ORDERS2) PHRASE2[order(it).audio] = order(it).ka
+for (const k of ['f_coffee', 'f_wine', 'f_beer', 'f_khinkali']) PHRASE2[order([k], true).audio] = order([k], true).ka
+const CLIPS2 = [...Object.keys(PHRASE2), ...Object.keys(WORD).filter(k => k.startsWith('f_') || k.startsWith('lari_')), 'md:coffee', 'md:tea', 'md:water', 'md:khach']
+
 const FIX = {
   'სადგურში': ['სადგურზე', 'На вокзал — «на»: <b lang="ka">სადგურზე</b>.', '«на» и «в»'], 'ბაზარზე': ['ბაზარში', 'Рынок — внутрь: <b lang="ka">ბაზარში</b>.', '«на» и «в»'],
   'ზღვაში': ['ზღვაზე', 'На море — <b lang="ka">ზღვაზე</b>.', '«на» и «в»'], 'გაჩერებაში': ['გაჩერებაზე', 'На остановку — <b lang="ka">გაჩერებაზე</b>.', '«на» и «в»'],
@@ -1262,17 +1599,21 @@ const FIX = {
 }
 const BARE = Object.fromEntries(Object.entries(PLACES).map(([, [ka, , l]]) => [ka, l]).filter(([, l]) => l))
 const RU_OF = Object.fromEntries(Object.values(WORD).map(w => [w.ka, w.ru]))
-Object.assign(RU_OF, { 'ვარ': 'я есть', 'მივდივარ': 'иду', 'მოვდივარ': 'иду оттуда', 'წამიყვანეთ': 'отвезите', 'გააჩერეთ': 'остановите' })
-const TOPIC_LESSON = { '«на» и «в»': '«На вокзал, на площадь»', 'из': '«Из дома»', 'до': '«До центра»', 'я': '«Где ты?»', 'место': '«Кафе, аптека, банк»', 'туда': '«Касса вокзала»' }
+Object.assign(RU_OF, { 'მინდა': 'хочу', 'ვყიდულობ': 'покупаю', 'გთხოვთ': 'пожалуйста', 'ლარი': 'лари', 'და': 'и', ...Object.fromEntries(Object.entries(NUM).map(([n, w]) => [w, n])),
+  ...Object.fromEntries(Object.entries(ACC).map(([k, w]) => [w, WORD[k].ru])), 'ვარ': 'я есть', 'მივდივარ': 'иду', 'მოვდივარ': 'иду оттуда', 'წამიყვანეთ': 'отвезите', 'გააჩერეთ': 'остановите' })
+const TOPIC_LESSON = { 'хочу': '«Хочу кофе»', 'покупаю': '«Покупаю»', '«на» и «в»': '«На вокзал, на площадь»', 'из': '«Из дома»', 'до': '«До центра»', 'я': '«Где ты?»', 'место': '«Кафе, аптека, банк»', 'туда': '«Касса вокзала»' }
 function review(text) {
   const sentences = text.split(/[.!?\n]+/).map(s => s.trim()).filter(Boolean)
   if (!sentences.length) return [$(`<div class="coach">Ответов нет — вернись и собери хотя бы одну фразу.</div>`)]
   const cards = [], topics = new Set(); let good = 0
   for (const s of sentences) {
     const words = s.split(/[\s,]+/).filter(Boolean), fixes = [], out = [], ru = []
-    const verb = words.find(w => ['ვარ', 'მივდივარ', 'მოვდივარ', 'არის', 'მიდის', 'მოდის', 'წამიყვანეთ'].includes(w))
+    const verb = words.find(w => ['ვარ', 'მივდივარ', 'მოვდივარ', 'არის', 'მიდის', 'მოდის', 'წამიყვანეთ', 'მინდა', 'ვყიდულობ', 'გთხოვთ', 'ლარი'].includes(w))
     for (const w of words) {
       if (FIX[w]) { const [to, why, t] = FIX[w]; out.push(`<s>${w}</s> <ins>${to}</ins>`); fixes.push(why); topics.add(t); ru.push(RU_OF[to] ?? '…'); continue }
+      // после მინდა — как есть (ყავა მინდა), с ვყიდულობ — с ს (პურს ვყიდულობ)
+      if (words.includes('მინდა') && WANT_FIX[w]) { out.push(`<s>${w}</s> <ins>${WANT_FIX[w]}</ins>`); fixes.push(`После <b lang="ka">მინდა</b> — без <b lang="ka">ს</b>: <b lang="ka">${WANT_FIX[w]} მინდა</b>.`); topics.add('хочу'); ru.push(RU_OF[WANT_FIX[w]] ?? '…'); continue }
+      if (words.includes('ვყიდულობ') && BUY_FIX[w]) { out.push(`<s>${w}</s> <ins>${BUY_FIX[w]}</ins>`); fixes.push(`Что покупаешь — с <b lang="ka">ს</b>: <b lang="ka">${BUY_FIX[w]} ვყიდულობ</b>.`); topics.add('покупаю'); ru.push(RU_OF[BUY_FIX[w]] ?? '…'); continue }
       // место как есть рядом с «я есть / иду / отвезите» — нужно «где/куда»
       if (BARE[w] && verb) { out.push(`<s>${w}</s> <ins>${BARE[w]}</ins>`); fixes.push(`Где и куда — с ში или ზე: <b lang="ka">${BARE[w]}</b>.`); topics.add('место'); ru.push(RU_OF[BARE[w]]); continue }
       out.push(w); ru.push(RU_OF[w] ?? '…')
@@ -1280,10 +1621,11 @@ function review(text) {
     // «иду оттуда» с -дан — это მოვდივარ
     const fromW = words.find(w => /დან$/.test(w)), toW = words.find(w => /(ში|ზე|მდე)$/.test(w))
     if (fromW && !toW && words.includes('მივდივარ')) { const j = out.indexOf('მივდივარ'); out[j] = `<s>მივდივარ</s> <ins>მოვდივარ</ins>`; fixes.push('Идёшь оттуда — <b lang="ka">მოვდივარ</b>. <b lang="ka">მივდივარ</b> — туда.'); topics.add('туда') }
-    const kind = fixes.length ? 'fix' : verb || words.some(w => /(დან|მდე)$/.test(w)) ? 'ok' : 'unk'
+    // одно слово — ещё не ответ: нужна целая фраза
+    const kind = fixes.length ? 'fix' : words.length > 1 && (verb || words.some(w => /(დან|მდე)$/.test(w))) ? 'ok' : 'unk'
     if (kind === 'ok') good++
     cards.push($(`<div class="rv ${kind}"><div class="src" lang="ka">${out.join(' ')}.</div><div class="ru">${ru.join(' ')}</div>
-      <div class="note">${kind === 'ok' ? 'Всё верно.' : kind === 'unk' ? 'Не хватает слова-действия: ვარ, მივდივარ, მოვდივარ…' : fixes.join('<br>')}</div></div>`))
+      <div class="note">${kind === 'ok' ? 'Всё верно.' : kind === 'unk' ? (words.length < 2 ? 'Ответь целой фразой: что и что делаешь.' : 'Не хватает слова-действия: ვარ, მივდივარ, მოვდივარ…') : fixes.join('<br>')}</div></div>`))
   }
   cards.unshift($(`<div class="coach"><b>Разбор</b><span>${good} из ${sentences.length} без ошибок.${topics.size ? ` Стоит повторить: ${[...topics].map(t => TOPIC_LESSON[t]).join(', ')}.` : ' Ты рассказал Нино, где ты и куда едешь.'}</span></div>`))
   return cards
@@ -1296,8 +1638,11 @@ const CLIPS = [...Object.keys(WORD), ...TAXI_PL.map(k => 'take_' + k), ...PL8.ma
   ...Object.keys(VAR_RU).map(k => 'var_' + k), ...HOW.map(k => 'go_' + k), 'come_bazaar', 'come_sea', 'movdivar', 'md:r_mivdivar']
 
 
+// Какой модуль открыт: «По городу» (city) или «Кафе и рынок» (city-food) — у каждого свой план и копилка
+let curMod = 'city'
+const MODS = () => ({ city: { plan: PLAN, bank: bankAt, games: GAMES }, 'city-food': { plan: PLAN2, bank: bankAt2, games: GAMES2 } })
 function lesson(k) {
-  const L = PLAN[k]()
+  const M = MODS()[curMod], L = M.plan[k](), bankAt = M.bank
   runGame({
     title: L.title, sub: `Урок ${k + 1} · ${ACTS[L.act]}`, levels: L.levels,
     end: stage => {
@@ -1319,7 +1664,7 @@ function lesson(k) {
   })
 }
 
-function talkGame({ title, sub, who, qs, ka, again, bank, final, pre = [] }) {
+function talkGame({ title, sub, who, qs, ka, again, bank, final, pre = [], done: modName = 'По городу', can = CAN }) {
   const chat = $(`<div class="chat"><div class="chat-top"><div class="ava" lang="ka">ნ</div><div class="who">Нино<small>${who}</small></div></div></div>`)
   const answers = []
   runGame({
@@ -1329,6 +1674,7 @@ function talkGame({ title, sub, who, qs, ka, again, bank, final, pre = [] }) {
       // в финале вопрос звучит и написан по-грузински; перевод — по нажатию, если не понял
       const m = q.ru ? $(`<div class="msg her"><b class="ru-q">${q.ru}</b></div>`) : ka ? $(`<div class="msg her"><b lang="ka">${q.ka}</b><span class="tr">${cyr(q.ka)}</span><button class="peek">перевести</button></div>`) : $(`<div class="msg her"><b class="ru-q">${q.q}</b></div>`)
       if (ka && !q.ru) { m.querySelector('.peek').onclick = e => { fx.pick(); e.currentTarget.outerHTML = `<span class="tr">— ${q.q}</span>` }; say(q.audio) }
+      if (q.note) m.insertAdjacentHTML('beforeend', `<span class="qnote">${q.note}</span>`)
       chat.append(m); haptic('soft')
       const ans = $(`<div class="answer"><span class="ph">Собери ответ из слов или напиши сам</span></div>`)
       const tray = $(`<div class="tray">${(ka ? shuffle(q.words) : q.words).map(w => `<button class="chip" data-w="${w}"><b lang="ka">${w}</b><span class="tr">${cyr(w)}</span></button>`).join('')}</div>`)
@@ -1348,10 +1694,10 @@ function talkGame({ title, sub, who, qs, ka, again, bank, final, pre = [] }) {
       row.querySelector('.send').onclick = () => send(ta.hidden ? words.join(' ') : ta.value.trim().replace(/[.!?]+$/, ''))
       if (i === 0) later(() => { ghost(tray.firstElementChild, ans); tip(ka ? m : ans, ka ? 'Слова перемешаны, есть ловушки. Не понял вопрос — нажми «перевести»' : 'Тапни или перетащи слова сюда. Ошибок не бойся — разбор будет в конце', ka ? 'below' : 'above') }, ka ? 1400 : 500)
     } }))],
-    end: stage => talkReview(stage, answers, chat, { again, bank, final }),
+    end: stage => talkReview(stage, answers, chat, { again, bank, final, modName, can }),
   })
 }
-function talkReview(stage, answers, chat, { again, bank, final }) {
+function talkReview(stage, answers, chat, { again, bank, final, modName, can }) {
   untip(); unghost(); fitNow = null; chat._ro?.disconnect(); chat._obs?.disconnect()
   // переписка остаётся окошком сверху, под ней — разбор по одной фразе
   // разбор листается внутри своего окошка, кнопки всегда внизу экрана
@@ -1366,9 +1712,9 @@ function talkReview(stage, answers, chat, { again, bank, final }) {
   later(() => {
     const good = cards.slice(1).filter(c => c.classList.contains('ok')).length
     // В финале — итог модуля: сколько всего знаешь и сколько ответов Нино без ошибок
-    const fin = final ? $(`<div class="card end diploma"><span class="eyebrow">модуль «По городу» пройден</span>
+    const fin = final ? $(`<div class="card end diploma"><span class="eyebrow">модуль «${modName}» пройден</span>
       <p class="soft">Ты ответил Нино на ${answers.length} вопросов, ${good} — без единой ошибки.</p>${bankEl(bank)}
-      <div class="can"><b>Теперь умею</b>${CAN.map(c => `<span>${c}</span>`).join('')}</div></div>`) : bank ? $(bankEl(bank)) : null
+      <div class="can"><b>Теперь умею</b>${can.map(c => `<span>${c}</span>`).join('')}</div></div>`) : bank ? $(bankEl(bank)) : null
     const row = $(`<div class="cta-row pin"><button class="cta ghost again">Ещё раз</button><button class="cta nx" id="level-next">Дальше</button></div>`)
     row.querySelector('.again').onclick = () => { fx.pick(); again() }
     row.querySelector('.nx').onclick = () => { fx.pick(); doneFn() }
@@ -1387,17 +1733,18 @@ const PHRASE = { nearIs: 'ახლოს არის', farIs: 'შორს �
   ...Object.fromEntries(PL8.map(k => ['where_' + k, `სად არის ${WORD[k].ka}?`])),
   ...Object.fromEntries(Object.keys(VAR_RU).map(k => ['var_' + k, WORD[k + 'L'].ka + ' ვარ'])),
   ...Object.fromEntries(HOW.map(k => ['go_' + k, WORD[k].ka + ' მივდივარ'])) }
-export const clipTexts = () => Object.fromEntries(CLIPS.filter(id => !WORD[id]?.a && !id.startsWith('md:')).map(id => [id, PHRASE[id] ?? WORD[id].ka]))
+export const clipTexts = () => Object.fromEntries([...CLIPS, ...CLIPS2].filter(id => !WORD[id]?.a && !id.startsWith('md:')).map(id => [id, PHRASE[id] ?? PHRASE2[id] ?? WORD[id].ka]))
 
 /** Урок k (0..14) — его игра внутри host. Возвращает функцию, которая всё убирает. */
-export function mountCity(host, k, { onExit, onDone }) {
+export function mountCity(host, k, { onExit, onDone, module = 'city' }) {
+  curMod = module
   main = document.createElement('div'); main.className = 'md-main'
   host.appendChild(main)
   exitFn = onExit; doneFn = onDone
   const onDown = () => { void unlock() }
   host.addEventListener('pointerdown', onDown, { capture: true })
   window.addEventListener('resize', onResize)
-  CLIPS.forEach(fetchClip)
+  ;(curMod === 'city' ? CLIPS : [...CLIPS, ...CLIPS2]).forEach(fetchClip)
   if (ac) Object.keys(raw).forEach(decode)
   // Сторож экрана: переписка Нино растёт, итог с кнопками дорисовывается — если страница всё-таки стала длиннее
   // экрана, ужимаем окошко переписки (оно листается внутри), а не заставляем листать страницу
@@ -1410,7 +1757,7 @@ export function mountCity(host, k, { onExit, onDone }) {
     main.querySelector('.card.end')?.fit?.()
   }, 200)
   car = { x: 1, y: 3, h: 0, ang: 0 }; taxiPlaces = null
-  GAMES[k]()
+  MODS()[curMod].games[k]()
   return () => {
     reset(); clearInterval(guard)
     host.removeEventListener('pointerdown', onDown, { capture: true })
