@@ -248,6 +248,8 @@ export const api = {
       stars: number
       /** Цена для всех после повышения; карточка зачёркивает её, когда этот человек платит меньше. */
       regularStars?: number
+      /** Цена этого человека без скидки после «Дорого» — зачёркнута, пока скидка действует. */
+      fullStars?: number
       durationDays: number | null
       title: string
       description: string
@@ -257,7 +259,10 @@ export const api = {
     /** Платил до повышения: старые цены навсегда. */
     keepsOldPrices?: boolean
     /** Сниженная (старая) цена втянувшемуся новичку — до этого момента; null — предложения нет. */
-    offerEndsAtUtc?: string | null }>('/api/miniapp/plans'),
+    offerEndsAtUtc?: string | null
+    /** Разовая скидка после ответа «Дорого» — до этого момента; null — скидки нет. */
+    discountEndsAtUtc?: string | null
+    discountPercent?: number }>('/api/miniapp/plans'),
 
   purchase: (plan: string) =>
     request<{ ok: boolean; alreadyPro?: boolean; invoiceLink?: string }>('/api/miniapp/purchase', {
@@ -941,13 +946,29 @@ export const PAYWALL_DECLINE_OPTIONS = [
 
 export type PaywallDeclineOption = (typeof PAYWALL_DECLINE_OPTIONS)[number]['id']
 
+/** Что показать после ответа на «Что смутило?» (сервер: PaywallFollowUpService). */
+export interface PaywallFollowUp {
+  kind: 'discount' | 'unclear' | 'reminder'
+  /** Скидка — до какого момента. */
+  endsAtUtc?: string | null
+  /** Скидка — сколько процентов. */
+  percent?: number | null
+  /** Напоминание — в какой день придёт. */
+  remindAtUtc?: string | null
+}
+
 export const feedback = {
   /** Экран покупки открылся: есть ли вопрос, который стоит задать, если его закроют не купив. Ничего не записывает. */
   paywallQuestionDue: () => request<{ due: boolean }>('/api/miniapp/feedback/paywall-question'),
   /** Экран покупки закрыли не купив. Сервер решает, показывать ли вопрос (раз в 30 дней), и запоминает показ. */
   paywallQuestion: () => request<{ show: boolean; id: string | null }>('/api/miniapp/feedback/paywall-question', { method: 'POST' }),
+  /** Ответ на «Что смутило?». followUp — что показать дальше: скидку («Дорого»), что даёт Pro («Непонятно»),
+   *  предложение напомнить («Пока не нужно»); null — просто спасибо. */
   paywallAnswer: (id: string, option: PaywallDeclineOption, text: string) =>
-    request<{ ok: boolean }>('/api/miniapp/feedback/paywall-answer', { method: 'POST', body: JSON.stringify({ id, option, text }) }),
+    request<{ ok: boolean; followUp?: PaywallFollowUp | null }>('/api/miniapp/feedback/paywall-answer', { method: 'POST', body: JSON.stringify({ id, option, text }) }),
+  /** «Напомнить через 3 дня?» — «Да». remindAtUtc — день, когда придёт сообщение; null — не нужно (доступ уже есть). */
+  paywallReminder: () =>
+    request<{ ok: boolean; remindAtUtc: string | null }>('/api/miniapp/feedback/paywall-reminder', { method: 'POST' }),
   /** «Написать автору». campaign — имя опроса, из которого пришли кнопкой «Написать подробнее». */
   send: (text: string, campaign?: string | null) =>
     request<{ ok: boolean }>('/api/miniapp/feedback', { method: 'POST', body: JSON.stringify({ text, campaign: campaign ?? null }) }),

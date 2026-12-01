@@ -309,6 +309,57 @@ public class UserFeedbackTests : TestBase
         (await anonymous.PostAsJsonAsync("/api/miniapp/feedback/paywall-answer", new { id = Guid.NewGuid(), option = "other" })).StatusCode.Should().Be(HttpStatusCode.Unauthorized);
     }
 
+    // ── После ответа: скидка, «Непонятно», напоминание ──────────────────────
+
+    private static int PlanStars(JsonElement plans, string plan, string field) =>
+        plans.GetProperty("plans").EnumerateArray().Single(p => p.GetProperty("id").GetString() == plan).GetProperty(field).GetInt32();
+
+    [Test]
+    public async Task Expensive_gives_the_discount_in_the_cards_and_in_the_invoice_once()
+    {
+        var person = await AccessEnded();
+        var id = await ClosePaywall(person);
+
+        var (code, body) = await Call(person.TelegramId, HttpMethod.Post, "/api/miniapp/feedback/paywall-answer", new { id, option = "expensive" });
+
+        code.Should().Be(HttpStatusCode.OK);
+        var followUp = body.GetProperty("followUp");
+        followUp.GetProperty("kind").GetString().Should().Be("discount");
+        followUp.GetProperty("percent").GetInt32().Should().Be(30);
+        followUp.GetProperty("endsAtUtc").GetDateTime().Should().BeCloseTo(DateTime.UtcNow.AddHours(48), TimeSpan.FromMinutes(1));
+
+        var plans = (await Call(person.TelegramId, HttpMethod.Get, "/api/miniapp/plans")).Body;
+        plans.GetProperty("discountEndsAtUtc").ValueKind.Should().Be(JsonValueKind.String);
+        PlanStars(plans, "Month", "fullStars").Should().Be(149);
+        PlanStars(plans, "Month", "stars").Should().Be(104);
+
+        var mark = _telegram.Requests.Count;
+        (await Call(person.TelegramId, HttpMethod.Post, "/api/miniapp/purchase", new { plan = "Year" })).Code.Should().Be(HttpStatusCode.OK);
+        _telegram.Requests.Skip(mark).OfType<Telegram.Bot.Requests.CreateInvoiceLinkRequest>().Single().Prices.Single().Amount.Should().Be(839);
+
+        // Asked again in a month — no second discount.
+        await Age(person, 31);
+        var again = await ClosePaywall(person);
+        var (_, second) = await Call(person.TelegramId, HttpMethod.Post, "/api/miniapp/feedback/paywall-answer", new { id = again, option = "expensive" });
+        second.GetProperty("followUp").ValueKind.Should().Be(JsonValueKind.Null);
+    }
+
+    [Test]
+    public async Task Not_now_offers_a_reminder_and_yes_schedules_one()
+    {
+        var person = await AccessEnded();
+        var id = await ClosePaywall(person);
+
+        var (_, body) = await Call(person.TelegramId, HttpMethod.Post, "/api/miniapp/feedback/paywall-answer", new { id, option = "not_now" });
+        body.GetProperty("followUp").GetProperty("kind").GetString().Should().Be("reminder");
+
+        var (code, scheduled) = await Call(person.TelegramId, HttpMethod.Post, "/api/miniapp/feedback/paywall-reminder");
+        code.Should().Be(HttpStatusCode.OK);
+        scheduled.GetProperty("remindAtUtc").GetDateTime().Should().BeCloseTo(DateTime.UtcNow.AddDays(3), TimeSpan.FromMinutes(1));
+        (await InScope(sp => sp.GetRequiredService<ITraleDbContext>().PaywallFollowUps.CountAsync(f => f.UserId == person.Id)))
+            .Should().Be(1);
+    }
+
     // ── Опрос-рассылка ───────────────────────────────────────────────────────
 
     private static object Choice(string text, string[] options, bool allowOther = false) =>

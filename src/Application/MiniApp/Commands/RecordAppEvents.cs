@@ -21,7 +21,9 @@ public partial class RecordAppEvents : IRequest<int>
 
     public static readonly IReadOnlySet<string> Events = new HashSet<string>
     {
-        "app_open", "app_ready", "app_error", "app_hide", "screen", "paywall", "tap"
+        "app_open", "app_ready", "app_error", "app_hide", "screen", "paywall", "tap",
+        // Steps after «Что смутило?» the mini-app sees: the «Непонятно» sheet, a question sent from it, the reminder opened.
+        Feedback.PaywallFollowUpService.Event
     };
 
     public required Guid UserId { get; init; }

@@ -202,6 +202,7 @@ export default function VerbsSection({ progress, navigate, source, onPurchaseSuc
       {paywall && (
         <ProPaywall
           trigger="module" onClose={() => setPaywall(false)}
+          onAskQuestion={() => navigate({ kind: 'feedback', from: 'paywall' })}
           onPurchaseSuccess={() => { setPaywall(false); onPurchaseSuccess(); void reload() }}
         />
       )}

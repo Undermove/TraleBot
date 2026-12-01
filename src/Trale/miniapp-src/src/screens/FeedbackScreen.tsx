@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react'
 import Header from '../components/Header'
 import Mascot from '../components/Mascot'
 import { ApiError, feedback, FEEDBACK_MAX_LENGTH } from '../api'
+import { appEvents } from '../analytics/appEvents'
 import { ProgressState } from '../types'
 
 interface Props {
   progress: ProgressState
   /** Имя опроса, из которого пришли кнопкой «Написать подробнее» — сообщение привяжется к нему. */
   campaign?: string
+  /** Пришли с экрана покупки кнопкой «Задать вопрос» (ответ «Непонятно, что я получу»). */
+  fromPaywall?: boolean
   onBack: () => void
 }
 
@@ -16,7 +19,7 @@ interface Props {
  * под ответом на опрос и кнопка «Ответить» под ответом автора в боте. Автор отвечает из админки —
  * ответ приходит сообщением бота; если переписка уже есть, последние сообщения видны над полем.
  */
-export default function FeedbackScreen({ progress, campaign, onBack }: Props) {
+export default function FeedbackScreen({ progress, campaign, fromPaywall = false, onBack }: Props) {
   const [text, setText] = useState('')
   const [state, setState] = useState<'writing' | 'sending' | 'sent'>('writing')
   const [error, setError] = useState<string | null>(null)
@@ -30,6 +33,7 @@ export default function FeedbackScreen({ progress, campaign, onBack }: Props) {
     setError(null)
     try {
       await feedback.send(text.trim(), campaign)
+      if (fromPaywall) appEvents.followUp('question_sent')
       setState('sent')
     } catch (e) {
       setError(e instanceof ApiError && e.status === 429
@@ -75,7 +79,9 @@ export default function FeedbackScreen({ progress, campaign, onBack }: Props) {
             )}
 
             <div className="font-sans text-[15px] text-jewelInk leading-snug mb-3">
-              {campaign
+              {fromPaywall
+                ? 'Что осталось непонятным про Pro? Спроси — отвечу в чате с ботом.'
+                : campaign
                 ? 'Расскажи подробнее — пары слов хватит.'
                 : thread.length > 0 ? 'Напиши ответ — я прочитаю.' : 'Что нравится, чего не хватает, что неудобно — пиши как есть.'}
             </div>

@@ -75,6 +75,13 @@ public interface IUserNotificationService
     Task SendEngagedOfferAsync(User user, string text, string button, CancellationToken ct);
 
     /// <summary>
+    /// The reminder someone asked for at the paywall («Пока не нужно» → «Напомнить через 3 дня?», see
+    /// <c>PaywallFollowUpService</c>): the text and one web-app button that opens the paywall, tagged
+    /// <c>src=push_paywall_reminder</c>. 403 → user flagged inactive; 429 → single retry.
+    /// </summary>
+    Task SendPaywallReminderAsync(User user, string text, string button, CancellationToken ct);
+
+    /// <summary>
     /// A first-week message (see <c>FirstWeekNudgeService</c>): the text and one web-app button straight into
     /// the lesson, tagged <c>src=push_first_week_d&lt;day&gt;</c>. 403 → user flagged inactive; 429 → single retry.
     /// </summary>

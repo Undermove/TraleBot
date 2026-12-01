@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { feedback, FEEDBACK_MAX_LENGTH, PAYWALL_DECLINE_OPTIONS, type PaywallDeclineOption } from '../api'
+import { feedback, FEEDBACK_MAX_LENGTH, PAYWALL_DECLINE_OPTIONS, type PaywallDeclineOption, type PaywallFollowUp } from '../api'
 
 interface Props {
   /** Номер вопроса, который сервер выдал при показе, — к нему приписывается ответ. */
   questionId: string
   onDone: () => void
+  /** Сервер сказал, что показать дальше (скидка, что даёт Pro, напоминание) — вместо «Спасибо». */
+  onFollowUp?: (followUp: PaywallFollowUp) => void
 }
 
 /**
@@ -12,7 +14,7 @@ interface Props {
  * Показывать его или нет, решает сервер (раз в 30 дней, не тем, кто платит) — см. ProPaywall.
  * Можно закрыть, не отвечая; ответ — один вариант и, по желанию, пара слов.
  */
-export default function PaywallDeclineQuestion({ questionId, onDone }: Props) {
+export default function PaywallDeclineQuestion({ questionId, onDone, onFollowUp }: Props) {
   const [option, setOption] = useState<PaywallDeclineOption | null>(null)
   const [text, setText] = useState('')
   const [state, setState] = useState<'asking' | 'sending' | 'thanks' | 'error'>('asking')
@@ -21,7 +23,8 @@ export default function PaywallDeclineQuestion({ questionId, onDone }: Props) {
     if (!option || state === 'sending') return
     setState('sending')
     try {
-      await feedback.paywallAnswer(questionId, option, text.trim())
+      const r = await feedback.paywallAnswer(questionId, option, text.trim())
+      if (r.followUp && onFollowUp) return onFollowUp(r.followUp)
       setState('thanks')
       setTimeout(onDone, 1400)
     } catch {

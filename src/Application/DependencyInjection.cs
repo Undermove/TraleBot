@@ -152,6 +152,10 @@ public static class DependencyInjection
         services.AddScoped<BroadcastService>();
         services.AddScoped<BroadcastCampaignService>();
         services.AddScoped<Application.Feedback.UserFeedbackService>();
+        // After an answer to «Что смутило?»: the discount, the reminder in three days (hourly worker).
+        services.AddScoped<Application.Feedback.PaywallFollowUpService>();
+        services.AddScoped<Application.Feedback.IPaywallReminderService>(
+            sp => sp.GetRequiredService<Application.Feedback.PaywallFollowUpService>());
         services.AddScoped<Application.Feedback.FeedbackReplyService>();
 
         return services;

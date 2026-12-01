@@ -82,6 +82,7 @@ public class ActivateProStars : IRequest<ActivateProStarsResult>
 
                 if (existing == null)
                 {
+                    var amount = request.Amount ?? planInfo.StarsPrice;
                     dbContext.Payments.Add(new Payment
                     {
                         Id = Guid.NewGuid(),
@@ -89,10 +90,11 @@ public class ActivateProStars : IRequest<ActivateProStarsResult>
                         TelegramPaymentChargeId = request.ChargeId!,
                         PayloadId = request.Payload ?? planInfo.PayloadId,
                         Plan = planInfo.Plan,
-                        Amount = request.Amount ?? planInfo.StarsPrice,
+                        Amount = amount,
                         Currency = request.Currency ?? "XTR",
                         PurchasedAtUtc = now
                     });
+                    await MarkDiscountUsedAsync(user.Id, planInfo, amount, now, ct);
                 }
             }
 
@@ -106,6 +108,23 @@ public class ActivateProStars : IRequest<ActivateProStarsResult>
             return wasAlreadyPro && request.Payload == null
                 ? ActivateProStarsResult.AlreadyPro
                 : ActivateProStarsResult.Success;
+        }
+
+        /// <summary>
+        /// A payment at the discounted price uses up the one-time discount after «Дорого»
+        /// (<see cref="Feedback.PaywallFollowUpService"/>): it stops applying, and the app event says the offer worked
+        /// (<c>Value</c> — stars paid). The price itself is in <see cref="Payment.Amount"/>.
+        /// </summary>
+        private async Task MarkDiscountUsedAsync(Guid userId, SubscriptionPlanInfo plan, int amount, DateTime now, CancellationToken ct)
+        {
+            if (!PriceSchedule.IsDeclineDiscountPrice(plan, amount)) return;
+            var discount = await dbContext.PaywallFollowUps.FirstOrDefaultAsync(
+                f => f.UserId == userId && f.Kind == PaywallFollowUpKind.Discount && f.DoneAtUtc == null, ct);
+            if (discount == null) return;
+
+            discount.DoneAtUtc = now;
+            dbContext.AppEvents.Add(Feedback.PaywallFollowUpService.NewEvent(
+                userId, Feedback.PaywallFollowUpService.Steps.OfferUsed, amount, now));
         }
     }
 }
