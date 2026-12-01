@@ -1073,7 +1073,7 @@ const EP_COME = { title: 'Туда и обратно', scene: 'street', cat: { x
   a.mood('cheer'); a.cat('cheer', 'hop'); a.catSay('?')
   await a.swap({ hint: 'Кот ждёт. Бомбора идёт обратно — нажми на слово', to: 'მოვდივარ', toRu: 'иду (оттуда, сюда)', toA: 'movdivar' })
   a.catHush(); a.say('ბაზრიდან მოვდივარ!', 'come_bazaar'); await a.move(30); a.pose('wave')
-  a.note('<b lang="ka">მოვდივარ</b> — иду оттуда, сюда: <b lang="ka">ბაზრიდან მოვდივარ</b> — иду с рынка.'); await a.wait(3200)
+  a.note('<b lang="ka">ბაზრიდან მოვდივარ</b> — иду с рынка, сюда.'); await a.wait(3200)
 } }
 
 /* ───────── Нино пишет: фразы ───────── */

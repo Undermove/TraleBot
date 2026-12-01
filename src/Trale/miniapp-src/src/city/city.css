@@ -107,3 +107,10 @@
 
 /* окошко переписки ужимается по экрану вместе с отступами — иначе остаётся лишних 24px прокрутки */
 .md.city .chat { box-sizing: border-box; }
+
+/* Низкие экраны (Android 360×640 с шапкой Telegram — около 560): шаг не держит высоту меньше экрана сам,
+   поле «Поймай» ниже — иначе страница прокручивается на 12–18px */
+.md.city .game, .md.city .stage { min-height: 0; }
+@media (max-height: 600px) { .md.city .arena { height: 270px; } }
+@media (max-height: 620px) { .md.city .reel .pup { width: 84px; } }
+@media (max-height: 580px) { .md.city .reel { height: 154px; } .md.city .reel .pup { width: 76px; } }
