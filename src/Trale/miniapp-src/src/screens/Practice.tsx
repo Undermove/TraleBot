@@ -14,6 +14,7 @@ import AlphabetInterlude, { ALPHABET_MODULE, alphabetExam, useAlphabetLesson } f
 import IntroInterlude, { useIntroLesson } from '../intro/IntroInterlude'
 import NumbersInterlude, { isNumbersGameLesson, useNumbersLesson } from '../numbers/NumbersInterlude'
 import MyDayInterlude, { isMyDayLesson, useMyDayLesson } from '../myday/MyDayInterlude'
+import CityInterlude, { isCityLesson, useCityLesson } from '../city/CityInterlude'
 import { lessonPassed } from '../lessonPass'
 import { INTRO_MODULE, introExam } from '../intro/story'
 
@@ -77,10 +78,12 @@ export default function Practice({
   const numbersFlow = useNumbersLesson(moduleId, lessonId, questions)
   // Модуль «Мой день»: урок — игра, потом короткая проверка.
   const myDayFlow = useMyDayLesson(moduleId, lessonId, questions)
+  // Модуль «По городу»: так же, урок — игра, потом короткая проверка.
+  const cityFlow = useCityLesson(moduleId, lessonId, questions)
   // Ход урока с играми — у того модуля, что включён; у остальных модулей они ничего не делают.
-  const alphabet = intro.on ? intro : numbersFlow.on ? numbersFlow : myDayFlow.on ? myDayFlow : alphabetFlow
+  const alphabet = intro.on ? intro : numbersFlow.on ? numbersFlow : myDayFlow.on ? myDayFlow : cityFlow.on ? cityFlow : alphabetFlow
   // Выход из урока: обычно — к его теории; у уровней «Чисел» и уроков «Моего дня» теории нет, выходим к модулю.
-  const exitTo: Screen = isNumbersGameLesson(moduleId, lessonId) || isMyDayLesson(moduleId, lessonId) ? { kind: 'module', moduleId } : { kind: 'lesson-theory', moduleId, lessonId }
+  const exitTo: Screen = isNumbersGameLesson(moduleId, lessonId) || isMyDayLesson(moduleId, lessonId) || isCityLesson(moduleId, lessonId) ? { kind: 'module', moduleId } : { kind: 'lesson-theory', moduleId, lessonId }
   // После проверки объяснение может оказаться под нижней кнопкой (длинная карточка, длинные варианты) —
   // прокручиваем к нему.
   useEffect(() => {
@@ -218,6 +221,16 @@ export default function Practice({
         lessonId={lessonId}
         onExit={() => navigate({ kind: 'module', moduleId })}
         onDone={() => myDayFlow.sceneDone()}
+      />
+    )
+  }
+
+  if (cityFlow.scene) {
+    return (
+      <CityInterlude
+        lessonId={lessonId}
+        onExit={() => navigate({ kind: 'module', moduleId })}
+        onDone={() => cityFlow.sceneDone()}
       />
     )
   }
