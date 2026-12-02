@@ -72,3 +72,85 @@ test('city-food: own parts and a lesson that opens as a game', async ({ page }) 
   await page.getByTestId('lesson-btn-1').click()
   await expect(page.locator('.md.city .top .eyebrow')).toContainText('Кафе')
 })
+
+// Такси (уроки 6–10 и разминки дальше): диорама города вместо плоской карты. Места — дома-кнопки,
+// экран не прокручивается, «налево» поворачивает такси на четверть влево, ошибка оставляет его на месте.
+const pose = (page: Page) => page.evaluate(() => (document.querySelector('.mapwrap') as any)._scene.pose())
+const norm = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
+
+for (const [w, h] of [[390, 844], [360, 560]]) {
+  test(`city taxi: the town fits ${w}×${h} without scrolling, nine places to tap`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h })
+    await setupApi(page)
+    await page.goto('/?playwright=1&moduleId=city&lessonId=8')
+    await expect(page.locator('.md.city .mapwrap canvas')).toBeVisible({ timeout: 10_000 })
+    await expect(page.locator('.mapwrap .blk')).toHaveCount(9)
+    await page.waitForTimeout(400)
+    const over = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
+    expect(over).toBeLessThanOrEqual(1)
+    // все дома мест — внутри карты
+    const map = (await page.locator('.mapwrap').boundingBox())!
+    for (const b of await page.locator('.mapwrap .blk').all()) {
+      const r = (await b.boundingBox())!
+      expect(r.x + r.width / 2).toBeGreaterThan(map.x)
+      expect(r.x + r.width / 2).toBeLessThan(map.x + map.width)
+      expect(r.y + r.height / 2).toBeLessThan(map.y + map.height)
+    }
+  })
+}
+
+test('city taxi: wrong turn honks and the taxi stays; the right one turns it by a quarter', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await setupApi(page)
+  await page.goto('/?playwright=1&moduleId=city&lessonId=11')
+  const map = page.locator('.md.city .mapwrap')
+  await expect(map).toBeVisible({ timeout: 10_000 })
+  const pick = await map.getAttribute('data-pick')
+  await page.locator(`.mapwrap .blk[data-i="${pick}"] .hl`).click({ force: true })
+  await expect(page.locator(`.mapwrap .blk[data-i="${pick}"]`)).toHaveClass(/dest/)
+  const pad = page.locator('.pad')
+  await expect(pad).toHaveAttribute('aria-disabled', 'false')
+  let turns = 0
+  for (let k = 0; k < 8; k++) {
+    const want = await pad.getAttribute('data-want')
+    if (want === 'stop') break
+    const before = await pose(page)
+    // ошибка: гудок, машина там же
+    const wrong = ['-1', '0', '1'].find(d => d !== want)!
+    await pad.locator(`[data-d="${wrong}"]`).click()
+    await page.waitForTimeout(200)
+    expect(await pose(page)).toEqual(before)
+    // верно: курс меняется ровно на want четвертей (налево — минус четверть)
+    await pad.locator(`[data-d="${want}"]`).click()
+    await expect.poll(async () => (await pose(page)).node.join(','), { timeout: 5000 }).not.toBe(before.node.join(','))
+    const after = await pose(page)
+    expect(norm(after.ang - before.ang)).toBeCloseTo(Number(want) * Math.PI / 2, 2)
+    expect(after.h).toBe((before.h + Number(want) + 4) % 4)
+    turns++
+    await page.waitForTimeout(700) // следующий вопрос пассажира
+
+  }
+  expect(turns).toBeGreaterThanOrEqual(2)
+})
+
+test('city taxi: with motion on, a turn drives along the curve and stops a block on', async ({ page }) => {
+  await setupApi(page)
+  await page.goto('/?playwright=1&moduleId=city&lessonId=11')
+  const map = page.locator('.md.city .mapwrap')
+  await expect(map).toBeVisible({ timeout: 10_000 })
+  await page.waitForTimeout(1200) // такси подъезжает к первой стоп-линии
+  const pick = await map.getAttribute('data-pick')
+  await page.locator(`.mapwrap .blk[data-i="${pick}"] .hl`).click({ force: true })
+  const pad = page.locator('.pad')
+  await expect(pad).toHaveAttribute('aria-disabled', 'false')
+  const want = (await pad.getAttribute('data-want'))!
+  const before = await pose(page)
+  await pad.locator(`[data-d="${want}"]`).click()
+  // посреди перегона машина в пути: уже не на старте, ещё не у следующей стоп-линии
+  await page.waitForTimeout(900)
+  const mid = await pose(page)
+  expect(Math.hypot(mid.x - before.x, mid.y - before.y)).toBeGreaterThan(5)
+  await expect.poll(async () => (await pose(page)).node.join(','), { timeout: 6000 }).not.toBe(before.node.join(','))
+  const after = await pose(page)
+  expect(norm(after.ang - before.ang)).toBeCloseTo(Number(want) * Math.PI / 2, 2)
+})
