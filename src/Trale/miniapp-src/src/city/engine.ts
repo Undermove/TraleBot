@@ -9,9 +9,10 @@ import { haptic, isMuted, playClip, registerAudioContext } from '../alphabet/gam
 import { ICON as MD_ICON, EAR, BACK } from '../myday/icons'
 import { bomboraBody, bomboraHead, bomboraRig, catBody } from '../myday/puppets'
 import { CITY_ICON } from './icons'
+import { FOOD_ART } from './foodArt'
 
 export const CITY_LESSONS = 15
-const ICON = { ...MD_ICON, ...CITY_ICON }
+const ICON = { ...MD_ICON, ...CITY_ICON, ...FOOD_ART }
 // картинка слова: у словоформ (კაფეში, კაფედან) — картинка самого места
 const IC = k => ICON[WORD[k]?.ic ?? k] ?? ICON[k] ?? ''
 
