@@ -104,7 +104,7 @@ test('вкладки: курс → модуль → «Назад» в курс; 
 
   await page.getByTestId('home-tab-course').click()
   await expect(page.getByTestId('home-tab-course')).toHaveAttribute('aria-selected', 'true')
-  // Начатое — первым, пройденное — ниже, словаря в курсе нет: он своя вкладка.
+  // Курс идёт по ступеням: пройденный алфавит свёрнут, первым идёт «Знакомство»; словаря в курсе нет — он своя вкладка.
   const tiles = page.locator('[data-testid^="module-tile-"]')
   await expect(tiles.first()).toHaveAttribute('data-testid', 'module-tile-intro')
   await expect(page.getByTestId('module-tile-my-vocabulary')).toHaveCount(0)
