@@ -85,6 +85,8 @@ public class HourlyNotificationWorker(
         await DispatchSafelyAsync<IStreakNotificationService>(sp, "Streak", ct);
         await DispatchSafelyAsync<IFirstOpenReminderService>(sp, "FirstOpenReminder", ct);
         await DispatchSafelyAsync<IFirstWeekNudgeService>(sp, "FirstWeekNudge", ct);
+        // Before the daily task: the person asked for this one, so it takes the day's single message.
+        await DispatchSafelyAsync<Application.Feedback.IPaywallReminderService>(sp, "PaywallReminder", ct);
         await DispatchSafelyAsync<Application.DailyTask.IDailyTaskReminderService>(sp, "DailyTaskReminder", ct);
         await DispatchSafelyAsync<Application.CardPayments.ICardPaymentReminderService>(sp, "CardPaymentReminder", ct);
     }
@@ -128,6 +130,7 @@ public class HourlyNotificationWorker(
             IStreakNotificationService s => s.DispatchAsync(ct),
             IFirstOpenReminderService f => f.DispatchAsync(ct),
             IFirstWeekNudgeService w => w.DispatchAsync(ct),
+            Application.Feedback.IPaywallReminderService r => r.DispatchAsync(ct),
             Application.DailyTask.IDailyTaskReminderService d => d.DispatchAsync(ct),
             Application.CardPayments.ICardPaymentReminderService p => p.DispatchAsync(ct),
             _ => throw new InvalidOperationException(

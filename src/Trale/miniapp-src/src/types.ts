@@ -39,7 +39,7 @@ export type Screen =
   /** Форма опроса-рассылки: вопросы по одному на странице. key — имя опроса из ссылки ?screen=survey&s=… */
   | { kind: 'survey'; key: string }
   /** «Написать автору». campaign — имя опроса, из которого пришли кнопкой «Написать подробнее»; from — куда вернуться. */
-  | { kind: 'feedback'; campaign?: string; from?: 'profile' }
+  | { kind: 'feedback'; campaign?: string; from?: 'profile' | 'paywall' }
   // Админка (только владелец). У каждого экрана свой адрес ?screen=admin-… — см. admin/adminNav.ts.
   /** Обзор: главные цифры и разделы со счётчиками того, что ждёт владельца. */
   | { kind: 'admin' }

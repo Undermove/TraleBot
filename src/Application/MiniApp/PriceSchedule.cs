@@ -46,7 +46,54 @@ public class PriceSchedule
     public Task<bool> KeepsOldPricesAsync(ITraleDbContext db, Guid userId, CancellationToken ct) =>
         db.Payments.AnyAsync(p => p.UserId == userId && p.RefundedAtUtc == null && p.PurchasedAtUtc < RiseAtUtc, ct);
 
-    /// <summary>What this person pays for the plan now.</summary>
+    /// <summary>What this person pays for the plan now, before a personal discount.</summary>
     public int PriceFor(SubscriptionPlanInfo plan, DateTime nowUtc, bool keepsOldPrices) =>
         keepsOldPrices || !HasRisen(nowUtc) ? plan.StarsPrice : SubscriptionPlans.RaisedPrice(plan);
+
+    /// <summary>
+    /// The one-time discount to whoever answered «Дорого» to «Что смутило?» at the paywall
+    /// (<see cref="Feedback.PaywallFollowUpService"/>): this much off any plan, on top of whatever price the person
+    /// has (old prices for good, the old-prices offer or the raised ones), for <see cref="DeclineDiscountLasts"/>.
+    /// </summary>
+    public const int DeclineDiscountPercent = 30;
+    public static readonly TimeSpan DeclineDiscountLasts = TimeSpan.FromHours(48);
+
+    public static int WithDeclineDiscount(int stars) =>
+        (int)Math.Round(stars * (100 - DeclineDiscountPercent) / 100m, MidpointRounding.AwayFromZero);
+
+    /// <summary>Whether <paramref name="stars"/> is what the discount makes of the plan — at the old price or the raised one.
+    /// That is how a payment tells it used the discount: the invoice carries the plan only.</summary>
+    public static bool IsDeclineDiscountPrice(SubscriptionPlanInfo plan, int stars) =>
+        stars == WithDeclineDiscount(plan.StarsPrice) || stars == WithDeclineDiscount(SubscriptionPlans.RaisedPrice(plan));
+
+    /// <summary>Until when this person's discount runs; null — never given, used or over.</summary>
+    public Task<DateTime?> DiscountEndsAtAsync(ITraleDbContext db, Guid userId, DateTime nowUtc, CancellationToken ct) =>
+        db.PaywallFollowUps
+            .Where(f => f.UserId == userId && f.Kind == PaywallFollowUpKind.Discount && f.DoneAtUtc == null && f.DueAtUtc > nowUtc)
+            .Select(f => (DateTime?)f.DueAtUtc)
+            .FirstOrDefaultAsync(ct);
+
+    /// <summary>Everything that decides this person's prices now — the cards on the paywall and the invoice read the same.</summary>
+    public async Task<PriceQuote> QuoteAsync(ITraleDbContext db, User user, DateTime nowUtc, CancellationToken ct)
+    {
+        var keepsOldPrices = await KeepsOldPricesAsync(db, user.Id, ct);
+        // The offer of the old prices to a newcomer who studies in earnest — it matters only after the rise.
+        var offerEndsAt = !keepsOldPrices && HasRisen(nowUtc) ? await OfferEndsAtAsync(db, user.TelegramId, nowUtc, ct) : null;
+        var discountEndsAt = await DiscountEndsAtAsync(db, user.Id, nowUtc, ct);
+        return new PriceQuote(this, nowUtc, keepsOldPrices, offerEndsAt, discountEndsAt);
+    }
+}
+
+/// <summary>One person's prices at one moment.</summary>
+/// <param name="KeepsOldPrices">Paid before the rise — the old prices for good.</param>
+/// <param name="OfferEndsAtUtc">The old prices for a while, offered to a newcomer who studies in earnest; null — none running.</param>
+/// <param name="DiscountEndsAtUtc">The one-time discount after «Дорого»; null — none running.</param>
+public record PriceQuote(PriceSchedule Schedule, DateTime NowUtc, bool KeepsOldPrices, DateTime? OfferEndsAtUtc, DateTime? DiscountEndsAtUtc)
+{
+    /// <summary>The price without the discount — the one a card shows crossed out while the discount runs.</summary>
+    public int FullPrice(SubscriptionPlanInfo plan) => Schedule.PriceFor(plan, NowUtc, KeepsOldPrices || OfferEndsAtUtc != null);
+
+    /// <summary>What the person pays for the plan now.</summary>
+    public int Price(SubscriptionPlanInfo plan) =>
+        DiscountEndsAtUtc != null ? PriceSchedule.WithDeclineDiscount(FullPrice(plan)) : FullPrice(plan);
 }

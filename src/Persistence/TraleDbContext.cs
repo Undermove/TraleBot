@@ -49,6 +49,7 @@ public class TraleDbContext : DbContext, ITraleDbContext
     public DbSet<UserFeedback> UserFeedback { get; set; } = null!;
     public DbSet<FeedbackReply> FeedbackReplies { get; set; } = null!;
     public DbSet<CardPaymentRequest> CardPaymentRequests { get; set; } = null!;
+    public DbSet<PaywallFollowUp> PaywallFollowUps { get; set; } = null!;
 
     public async Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
     {
@@ -293,6 +294,7 @@ public class TraleDbContext : DbContext, ITraleDbContext
         modelBuilder.ApplyConfiguration(new FeedbackReplyConfiguration());
         modelBuilder.ApplyConfiguration(new WaitlistEntryConfiguration());
         modelBuilder.ApplyConfiguration(new CardPaymentRequestConfiguration());
+        modelBuilder.ApplyConfiguration(new PaywallFollowUpConfiguration());
     }
     
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

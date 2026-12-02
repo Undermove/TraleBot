@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import Mascot from './Mascot'
 import LoaderLetter from './LoaderLetter'
 import PaywallDeclineQuestion from './PaywallDeclineQuestion'
-import { api, feedback } from '../api'
+import PaywallFollowUpSheet, { useCountdown } from './PaywallFollowUp'
+import { api, feedback, type PaywallFollowUp } from '../api'
 import { appEvents } from '../analytics/appEvents'
 
 export type PaywallTrigger = 'module' | 'vocabulary_limit'
@@ -11,6 +12,8 @@ interface Props {
   trigger: PaywallTrigger
   onClose: () => void
   onPurchaseSuccess: () => void
+  /** «Задать вопрос» после ответа «Непонятно» — открыть экран «Написать автору». */
+  onAskQuestion?: () => void
 }
 
 interface Plan {
@@ -18,12 +21,20 @@ interface Plan {
   payloadId: string
   stars: number
   regularStars?: number
+  /** Цена без разовой скидки — зачёркнута, пока скидка действует. */
+  fullStars?: number
   durationDays: number | null
   title: string
   description: string
 }
 
 type State = 'default' | 'loading-plans' | 'loading-invoice' | 'waiting-payment' | 'success' | 'error'
+
+const FOLLOW_UP_LABEL: Record<PaywallFollowUp['kind'], string> = {
+  discount: 'Скидка для тебя',
+  unclear: 'Что даёт Pro',
+  reminder: 'Напомнить через 3 дня?',
+}
 
 /** Сколько шторка ждёт решения сервера о вопросе, прежде чем просто закрыться. */
 const QUESTION_WAIT_MS = 2000
@@ -44,7 +55,7 @@ export function tbilisiDay(utc: string, withTime = false): string {
  * Opens Telegram Stars invoice natively inside the mini-app via
  * Telegram.WebApp.openInvoice(url) — no context switch to chat.
  */
-export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Props) {
+export default function ProPaywall({ trigger, onClose, onPurchaseSuccess, onAskQuestion }: Props) {
   const [visible, setVisible] = useState(false)
   const [state, setState] = useState<State>('loading-plans')
   const [plans, setPlans] = useState<Plan[]>([])
@@ -52,6 +63,12 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Prop
   const [riseAt, setRiseAt] = useState<string | null>(null)
   const [keepsOldPrices, setKeepsOldPrices] = useState(false)
   const [offerEndsAt, setOfferEndsAt] = useState<string | null>(null)
+  // Разовая скидка после ответа «Дорого»: до когда и сколько процентов. Видна и при следующих открытиях, пока идёт.
+  const [discountEndsAt, setDiscountEndsAt] = useState<string | null>(null)
+  const [discountPercent, setDiscountPercent] = useState(30)
+  const discountLeft = useCountdown(discountEndsAt)
+  // Что показать после ответа на «Что смутило?» — решает сервер.
+  const [followUp, setFollowUp] = useState<PaywallFollowUp | null>(null)
   // «Что смутило?»: сервер заранее говорит, есть ли что спросить, если шторку закроют не купив,
   // — тогда закрытие не ждёт ответа сети, когда спрашивать нечего. Сам показ сервер запоминает при закрытии.
   const questionDue = useRef(false)
@@ -69,8 +86,7 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Prop
     return () => cancelAnimationFrame(t)
   }, [])
 
-  // Load plans once
-  useEffect(() => {
+  function loadPlans() {
     api
       .plans()
       .then((r) => {
@@ -78,13 +94,36 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Prop
         setRiseAt(r.pricesRiseAtUtc ?? null)
         setKeepsOldPrices(r.keepsOldPrices === true)
         setOfferEndsAt(r.offerEndsAtUtc ?? null)
+        setDiscountEndsAt(r.discountEndsAtUtc ?? null)
+        if (r.discountPercent) setDiscountPercent(r.discountPercent)
         setState('default')
         if (!r.plans.some((p) => p.id === RECOMMENDED_PLAN) && r.plans.length > 0) {
           setSelectedPlan(r.plans[0].id)
         }
       })
       .catch(() => setState('error'))
-  }, [])
+  }
+
+  // Load plans once
+  useEffect(loadPlans, [])
+
+  // Скидка закончилась, пока шторка открыта, — цены снова обычные: спрашиваем сервер.
+  useEffect(() => {
+    if (discountEndsAt && !discountLeft) loadPlans()
+  }, [discountEndsAt, discountLeft]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // После скидки «Выбрать тариф со скидкой» — назад к тарифам, цены уже со скидкой.
+  function backToPlans() {
+    setFollowUp(null)
+    setQuestionId(null)
+    setState('loading-plans')
+    loadPlans()
+  }
+
+  function askQuestion() {
+    dismiss()
+    onAskQuestion?.()
+  }
 
   // Polling handle to cancel if the component unmounts or success is reached
   // via another path (invoice_closed event). Telegram's invoice_closed isn't
@@ -205,6 +244,9 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Prop
     : '✓ Вся грамматика — местоимения, падежи, глаголы'
 
   const activePlan = plans.find((p) => p.id === selectedPlan)
+  // Пока идёт разовая скидка, шторка короче: без маскота и списка (что даёт Pro, человек уже видел), тарифы
+  // плиткой 2×2 — чтобы отсчёт, цены и кнопка покупки помещались на экран без прокрутки.
+  const compact = Boolean(discountEndsAt && discountLeft) && state !== 'error'
 
   function perMonthLabel(plan: Plan): string {
     if (!plan.durationDays) return 'разовая оплата'
@@ -238,15 +280,22 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Prop
         }}
         role="dialog"
         aria-modal="true"
-        aria-label={questionId ? 'Что смутило?' : 'Про-доступ'}
+        aria-label={followUp ? FOLLOW_UP_LABEL[followUp.kind] : questionId ? 'Что смутило?' : 'Про-доступ'}
       >
         {/* Drag handle */}
         <div className="w-8 h-1 bg-jewelInk/20 rounded-full mx-auto mt-3 mb-4" />
 
-        <div className="px-5 pb-6 flex flex-col gap-4">
+        <div className={`px-5 flex flex-col ${compact ? 'pb-3 gap-3' : 'pb-6 gap-4'}`}>
           {/* «Что смутило?» replaces everything; otherwise the success state — a thank-you replacing the plan list */}
-          {questionId ? (
-            <PaywallDeclineQuestion questionId={questionId} onDone={dismiss} />
+          {followUp ? (
+            <PaywallFollowUpSheet
+              followUp={followUp}
+              onSeePrices={backToPlans}
+              onAskQuestion={onAskQuestion ? askQuestion : undefined}
+              onClose={dismiss}
+            />
+          ) : questionId ? (
+            <PaywallDeclineQuestion questionId={questionId} onDone={dismiss} onFollowUp={setFollowUp} />
           ) : state === 'success' ? (
             <div className="flex flex-col items-center gap-3 pt-2 pb-1">
               <div className="relative">
@@ -295,7 +344,7 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Prop
           ) : (
           <>
           {/* Mascot + gold star */}
-          <div className="flex flex-col items-center gap-2 pt-2">
+          {!compact && <div className="flex flex-col items-center gap-2 pt-2">
             {state === 'error' ? (
               <Mascot mood="think" size={84} />
             ) : (
@@ -312,14 +361,14 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Prop
                 </span>
               </div>
             )}
-          </div>
+          </div>}
 
           {/* Headline */}
           <div className="text-center">
             <div className="font-sans text-[20px] font-extrabold text-jewelInk leading-tight">
               {state === 'error' ? 'Что-то пошло не так' : headline}
             </div>
-            {state !== 'error' && (
+            {state !== 'error' && !compact && (
               <div className="font-geo text-[12px] text-gold font-bold mt-1">
                 {subLabel}
               </div>
@@ -338,7 +387,7 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Prop
           ) : (
             <>
               {/* Bullet list */}
-              <div className="flex flex-col gap-1.5">
+              {!compact && <div className="flex flex-col gap-1.5">
                 {[
                   bullet1,
                   '✓ Лексика по темам — кафе, такси, врач и ещё',
@@ -350,10 +399,14 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Prop
                     <span>{b.slice(2)}</span>
                   </div>
                 ))}
-              </div>
+              </div>}
 
-              {/* Цены: благодарность тем, кто уже платил, или когда цены вырастут */}
-              {keepsOldPrices ? (
+              {/* Цены: разовая скидка с отсчётом, благодарность тем, кто уже платил, или когда цены вырастут */}
+              {discountEndsAt && discountLeft ? (
+                <div className="font-sans text-[13px] text-jewelInk text-center" data-testid="paywall-discount">
+                  Скидка {discountPercent}% для тебя — ещё <span className="font-extrabold text-ruby tabular-nums whitespace-nowrap">{discountLeft}</span>
+                </div>
+              ) : keepsOldPrices ? (
                 <div className="font-sans text-[13px] text-jewelInk text-center" data-testid="paywall-price-thanks">
                   Спасибо, что ты с нами с самого начала! Для тебя цены не вырастут — навсегда.
                 </div>
@@ -368,10 +421,38 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess }: Prop
               ) : null}
 
               {/* Plans */}
-              <div className="flex flex-col gap-2">
+              <div className={compact ? 'grid grid-cols-2 gap-2 pt-1' : 'flex flex-col gap-2'}>
                 {plans.map((p) => {
                   const isSelected = p.id === selectedPlan
                   const isRecommended = p.id === RECOMMENDED_PLAN
+                  if (compact) return (
+                    <button
+                      key={p.id}
+                      onClick={() => setSelectedPlan(p.id)}
+                      className="text-left relative px-3 py-2 rounded-xl border-2 transition-all min-h-[56px] flex flex-col"
+                      style={{
+                        borderColor: isSelected ? '#15100A' : 'rgba(21,16,10,0.18)',
+                        background: isSelected ? '#FBF6EC' : '#FFFEFA',
+                        boxShadow: isSelected ? '0 2px 0 #15100A' : 'none',
+                      }}
+                    >
+                      {isRecommended && (
+                        <span
+                          className="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full font-sans text-[9px] font-extrabold uppercase tracking-wider"
+                          style={{ background: '#F5B820', color: '#15100A', border: '1.5px solid #15100A' }}
+                        >
+                          лучший выбор
+                        </span>
+                      )}
+                      <span className="font-sans text-[14px] font-extrabold text-jewelInk">{p.title}</span>
+                      <span className="flex items-baseline gap-1.5 whitespace-nowrap">
+                        {p.fullStars && p.fullStars > p.stars && (
+                          <s className="font-sans text-[12px] font-bold text-jewelInk-mid" data-testid="paywall-full-price">{p.fullStars} ⭐</s>
+                        )}
+                        <span className="font-sans text-[17px] font-extrabold text-jewelInk">{p.stars} <span className="text-[13px]">⭐</span></span>
+                      </span>
+                    </button>
+                  )
                   return (
                     <button
                       key={p.id}

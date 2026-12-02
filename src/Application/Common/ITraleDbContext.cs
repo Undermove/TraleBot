@@ -40,6 +40,7 @@ public interface ITraleDbContext
     DbSet<UserFeedback> UserFeedback { get; }
     DbSet<FeedbackReply> FeedbackReplies { get; }
     DbSet<CardPaymentRequest> CardPaymentRequests { get; }
+    DbSet<PaywallFollowUp> PaywallFollowUps { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
     EntityEntry Entry(object entity);

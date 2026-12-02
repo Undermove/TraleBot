@@ -112,6 +112,8 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
     const params = new URLSearchParams(window.location.search)
     if (params.get('paywall') === '1' && !isPro) {
       setPaywall({ trigger: 'module' })
+      // Напоминание, о котором человек сам попросил после «Пока не нужно», — его кнопка привела сюда.
+      if (params.get('src') === 'push_paywall_reminder') appEvents.followUp('reminder_opened')
       // Strip the query so a manual reload doesn't keep popping the paywall
       const url = new URL(window.location.href)
       url.searchParams.delete('paywall')
@@ -628,6 +630,7 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
         <ProPaywall
           trigger={paywall.trigger}
           onClose={() => setPaywall(null)}
+          onAskQuestion={() => navigate({ kind: 'feedback', from: 'paywall' })}
           onPurchaseSuccess={() => {
             setPaywall(null)
             onPurchaseSuccess()

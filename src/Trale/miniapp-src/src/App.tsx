@@ -634,7 +634,7 @@ export default function App() {
           </>
         )
       case 'feedback':
-        return <FeedbackScreen progress={progress} campaign={screen.campaign} onBack={() => navigate(afterFeedback(screen))} />
+        return <FeedbackScreen progress={progress} campaign={screen.campaign} fromPaywall={screen.from === 'paywall'} onBack={() => navigate(afterFeedback(screen))} />
       case 'survey':
         return <SurveyScreen progress={progress} surveyKey={screen.key} onBack={() => navigate(entryScreen())} />
       case 'admin':
@@ -721,6 +721,7 @@ export default function App() {
         <ProPaywall
           trigger="module"
           onClose={() => setPaywallFor(null)}
+          onAskQuestion={() => navigate({ kind: 'feedback', from: 'paywall' })}
           onPurchaseSuccess={() => {
             // Оплату подтвердил сам экран покупки. Доступ открываем сразу, не дожидаясь профиля:
             // иначе следующий же шаг (урок → задания) снова упёрся бы в покупку.

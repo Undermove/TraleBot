@@ -234,19 +234,20 @@ public class MiniAppController : Controller
         // unresolved callers fall through to normal SubscriptionPlans prices.
         var user = await ResolveUserAsync(ct);
         var applyTestPricing = user != null && TestPricingTelegramIds.Contains(user.TelegramId);
-        var keepsOldPrices = user != null && await prices.KeepsOldPricesAsync(_dbContext, user.Id, ct);
         var now = DateTime.UtcNow;
-        // The offer of the old prices to a newcomer who studies in earnest — it matters only after the rise.
-        var offerEndsAt = user != null && !keepsOldPrices && prices.HasRisen(now)
-            ? await prices.OfferEndsAtAsync(_dbContext, user.TelegramId, now, ct) : null;
+        var quote = user != null
+            ? await prices.QuoteAsync(_dbContext, user, now, ct)
+            : new PriceQuote(prices, now, false, null, null);
 
         var plans = SubscriptionPlans.All.Select(p => new
         {
             id = p.Plan.ToString(),
             payloadId = p.PayloadId,
-            stars = applyTestPricing ? TestPricingStars : prices.PriceFor(p, now, keepsOldPrices || offerEndsAt != null),
+            stars = applyTestPricing ? TestPricingStars : quote.Price(p),
             // The price for everyone after the rise — a card shows it crossed out when this person pays less.
             regularStars = SubscriptionPlans.RaisedPrice(p),
+            // This person's price without the discount after «Дорого» — crossed out while the discount runs.
+            fullStars = applyTestPricing ? TestPricingStars : quote.FullPrice(p),
             durationDays = p.DurationDays,
             title = p.Title,
             description = p.Description
@@ -257,9 +258,12 @@ public class MiniAppController : Controller
             // Until the rise — when prices go up; null after it.
             pricesRiseAtUtc = prices.HasRisen(now) ? (DateTime?)null : prices.RiseAtUtc,
             // Paid before the rise: the old prices stay for good, and the paywall thanks them.
-            keepsOldPrices,
+            keepsOldPrices = quote.KeepsOldPrices,
             // The old prices for a while, offered to a newcomer who studies in earnest; null — no offer running.
-            offerEndsAtUtc = offerEndsAt
+            offerEndsAtUtc = quote.OfferEndsAtUtc,
+            // The one-time discount after «Дорого» (PaywallFollowUpService); null — none running.
+            discountEndsAtUtc = quote.DiscountEndsAtUtc,
+            discountPercent = PriceSchedule.DeclineDiscountPercent
         });
     }
 
@@ -334,9 +338,10 @@ public class MiniAppController : Controller
             return BadRequest(new { error = "invalid_plan" });
         }
 
-        var oldPrices = await prices.KeepsOldPricesAsync(_dbContext, user.Id, ct)
-                        || await prices.OfferEndsAtAsync(_dbContext, user.TelegramId, DateTime.UtcNow, ct) != null;
-        plan = plan with { StarsPrice = prices.PriceFor(plan, DateTime.UtcNow, oldPrices) };
+        // The price is decided here, from what the server knows — old prices, the old-prices offer, the discount
+        // after «Дорого» and its end — never from the client.
+        var quote = await prices.QuoteAsync(_dbContext, user, DateTime.UtcNow, ct);
+        plan = plan with { StarsPrice = quote.Price(plan) };
 
         if (TestPricingTelegramIds.Contains(user.TelegramId))
         {
@@ -685,6 +690,7 @@ public class MiniAppController : Controller
     public async Task<IActionResult> PaywallAnswer(
         [FromBody] PaywallAnswerRequest request,
         [FromServices] Application.Feedback.UserFeedbackService feedback,
+        [FromServices] Application.Feedback.PaywallFollowUpService followUps,
         CancellationToken ct)
     {
         var user = await ResolveUserAsync(ct);
@@ -693,7 +699,32 @@ public class MiniAppController : Controller
             return Unauthorized(new { error = "not_authenticated" });
         }
 
-        return FeedbackResult(await feedback.AnswerPaywallQuestionAsync(user.Id, request.Id, request.Option, request.Text, ct));
+        var outcome = await feedback.AnswerPaywallQuestionAsync(user.Id, request.Id, request.Option, request.Text, ct);
+        if (outcome != Application.Feedback.FeedbackOutcome.Saved)
+        {
+            return FeedbackResult(outcome);
+        }
+
+        // The answer leads somewhere: «Дорого» — the one-time discount, «Непонятно» — what Pro gives and a question to
+        // the author, «Пока не нужно» — the offer of a reminder. Null — nothing more to show, just thanks.
+        var followUp = await followUps.AfterAnswerAsync(user.Id, request.Option!, DateTime.UtcNow, ct);
+        return Ok(new { ok = true, followUp });
+    }
+
+    /// <summary>«Напомнить через 3 дня?» → «да»: one bot message on that day at the person's usual hour, button into the
+    /// paywall. <c>remindAtUtc</c> — the day it comes; null — not scheduled (the person has paid access).</summary>
+    [HttpPost("feedback/paywall-reminder")]
+    public async Task<IActionResult> PaywallReminder(
+        [FromServices] Application.Feedback.PaywallFollowUpService followUps, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        if (user == null)
+        {
+            return Unauthorized(new { error = "not_authenticated" });
+        }
+
+        var remindAt = await followUps.ScheduleReminderAsync(user.Id, DateTime.UtcNow, ct);
+        return Ok(new { ok = remindAt != null, remindAtUtc = remindAt });
     }
 
     public class FeedbackMessageRequest

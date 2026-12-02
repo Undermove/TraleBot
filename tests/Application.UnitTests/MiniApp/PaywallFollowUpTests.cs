@@ -1,0 +1,318 @@
+using Application.Common.Interfaces;
+using Application.Feedback;
+using Application.MiniApp;
+using Application.MiniApp.Commands;
+using Application.UnitTests.Common;
+using Application.UnitTests.DSL;
+using Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
+using Shouldly;
+
+namespace Application.UnitTests.MiniApp;
+
+/// <summary>
+/// After «Что смутило?»: the one-time −30% for «Дорого» (price, expiry, once ever, old-price buyers, the plan rule
+/// on purchase) and the reminder in three days for «Пока не нужно».
+/// </summary>
+public class PaywallFollowUpTests : CommandTestsBase
+{
+    // 1 December 2026, 08:00 UTC — after the rise.
+    private static readonly DateTime Now = new(2026, 12, 1, 8, 0, 0, DateTimeKind.Utc);
+    private readonly PriceSchedule _prices = new() { RiseAtUtc = new DateTime(2026, 11, 30, 20, 0, 0, DateTimeKind.Utc) };
+    private Mock<IUserNotificationService> _sender = null!;
+    private readonly List<(long TelegramId, string Text, string Button)> _reminders = [];
+    private PaywallFollowUpService _sut = null!;
+    private long _nextTelegramId = 77000;
+
+    private static SubscriptionPlanInfo Plan(SubscriptionPlan plan) => SubscriptionPlans.ByPlan(plan)!;
+
+    [SetUp]
+    public void SetUp()
+    {
+        _reminders.Clear();
+        _sender = new Mock<IUserNotificationService>();
+        _sender.Setup(s => s.SendPaywallReminderAsync(It.IsAny<User>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
+            .Callback<User, string, string, CancellationToken>((u, t, b, _) => _reminders.Add((u.TelegramId, t, b)))
+            .Returns(Task.CompletedTask);
+        _sut = new PaywallFollowUpService(Context, _sender.Object, NullLoggerFactory.Instance);
+    }
+
+    private async Task<User> Person(DateTime? lastPlayed = null)
+    {
+        var user = Create.User().Build();
+        user.TelegramId = _nextTelegramId++;
+        user.IsActive = true;
+        user.NotificationsEnabled = true;
+        Context.Users.Add(user);
+        if (lastPlayed != null)
+            Context.MiniAppUserProgresses.Add(new MiniAppUserProgress
+            {
+                Id = Guid.NewGuid(), UserId = user.Id, LastPlayedAtUtc = lastPlayed,
+                CreatedAtUtc = lastPlayed.Value, UpdatedAtUtc = lastPlayed.Value
+            });
+        await Context.SaveChangesAsync();
+        return user;
+    }
+
+    private Task<PriceQuote> Quote(User user, DateTime at) => _prices.QuoteAsync(Context, user, at, CancellationToken.None);
+
+    // ---- the discount ----
+
+    [Test]
+    public void Thirty_percent_off_rounds_to_whole_stars()
+    {
+        PriceSchedule.WithDeclineDiscount(149).ShouldBe(104);
+        PriceSchedule.WithDeclineDiscount(349).ShouldBe(244);
+        PriceSchedule.WithDeclineDiscount(1199).ShouldBe(839);
+        PriceSchedule.WithDeclineDiscount(100).ShouldBe(70);
+        PriceSchedule.WithDeclineDiscount(849).ShouldBe(594);
+    }
+
+    [Test]
+    public async Task Expensive_gives_thirty_percent_off_any_plan_for_48_hours()
+    {
+        var user = await Person();
+
+        var offer = await _sut.AfterAnswerAsync(user.Id, PaywallDeclineOptions.Expensive, Now, CancellationToken.None);
+
+        offer.ShouldNotBeNull();
+        offer.Kind.ShouldBe("discount");
+        offer.Percent.ShouldBe(30);
+        offer.EndsAtUtc.ShouldBe(Now.AddHours(48));
+        var quote = await Quote(user, Now.AddHours(1));
+        quote.DiscountEndsAtUtc.ShouldBe(Now.AddHours(48));
+        quote.FullPrice(Plan(SubscriptionPlan.Month)).ShouldBe(149);
+        quote.Price(Plan(SubscriptionPlan.Month)).ShouldBe(104);
+        quote.Price(Plan(SubscriptionPlan.Year)).ShouldBe(839);
+        (await Context.AppEvents.SingleAsync()).Target.ShouldBe(PaywallFollowUpService.Steps.OfferShown);
+    }
+
+    [Test]
+    public async Task The_discount_ends_after_48_hours()
+    {
+        var user = await Person();
+        await _sut.GrantDiscountAsync(user.Id, Now, CancellationToken.None);
+
+        var justBefore = await Quote(user, Now.AddHours(48).AddMinutes(-1));
+        var after = await Quote(user, Now.AddHours(48));
+
+        justBefore.Price(Plan(SubscriptionPlan.Quarter)).ShouldBe(244);
+        after.DiscountEndsAtUtc.ShouldBeNull();
+        after.Price(Plan(SubscriptionPlan.Quarter)).ShouldBe(349);
+    }
+
+    [Test]
+    public async Task The_discount_is_given_once_ever_even_when_it_ran_out_unused()
+    {
+        var user = await Person();
+        (await _sut.GrantDiscountAsync(user.Id, Now, CancellationToken.None)).ShouldNotBeNull();
+
+        var again = await _sut.AfterAnswerAsync(user.Id, PaywallDeclineOptions.Expensive, Now.AddDays(40), CancellationToken.None);
+
+        again.ShouldBeNull();
+        (await Context.PaywallFollowUps.CountAsync()).ShouldBe(1);
+        (await Quote(user, Now.AddDays(40))).Price(Plan(SubscriptionPlan.Month)).ShouldBe(149);
+    }
+
+    [Test]
+    public async Task Someone_with_paid_access_gets_no_discount()
+    {
+        var user = await Person();
+        user.IsPro = true;
+        user.SubscribedUntil = Now.AddDays(10);
+        await Context.SaveChangesAsync();
+
+        (await _sut.GrantDiscountAsync(user.Id, Now, CancellationToken.None)).ShouldBeNull();
+    }
+
+    [Test]
+    public async Task An_old_price_buyer_gets_the_discount_off_the_old_price()
+    {
+        var user = await Person();
+        Context.Payments.Add(new Payment
+        {
+            Id = Guid.NewGuid(), UserId = user.Id, TelegramPaymentChargeId = "old", PayloadId = "Stars_Pro_Month",
+            Plan = SubscriptionPlan.Month, Amount = 100, Currency = "XTR", PurchasedAtUtc = Now.AddDays(-60)
+        });
+        await Context.SaveChangesAsync();
+        await _sut.GrantDiscountAsync(user.Id, Now, CancellationToken.None);
+
+        var quote = await Quote(user, Now.AddHours(1));
+
+        quote.KeepsOldPrices.ShouldBeTrue();
+        quote.FullPrice(Plan(SubscriptionPlan.Month)).ShouldBe(100);
+        quote.Price(Plan(SubscriptionPlan.Month)).ShouldBe(70);
+        quote.Price(Plan(SubscriptionPlan.Year)).ShouldBe(594);
+        // And once the discount is over the old prices stay.
+        (await Quote(user, Now.AddDays(3))).Price(Plan(SubscriptionPlan.Month)).ShouldBe(100);
+    }
+
+    private Task<ActivateProStarsResult> Pay(User user, SubscriptionPlan plan, int amount) =>
+        new ActivateProStars.Handler(Context, NullLoggerFactory.Instance).Handle(new ActivateProStars
+        {
+            UserId = user.Id, Payload = Plan(plan).PayloadId, ChargeId = Guid.NewGuid().ToString(), Amount = amount, Currency = "XTR"
+        }, CancellationToken.None);
+
+    [Test]
+    public async Task A_purchase_at_the_discounted_price_uses_up_the_discount_and_is_recorded()
+    {
+        var user = await Person();
+        await _sut.GrantDiscountAsync(user.Id, DateTime.UtcNow, CancellationToken.None);
+
+        await Pay(user, SubscriptionPlan.Quarter, 244);
+
+        var payment = await Context.Payments.SingleAsync(p => p.UserId == user.Id);
+        payment.Amount.ShouldBe(244);
+        (await Context.PaywallFollowUps.SingleAsync()).DoneAtUtc.ShouldNotBeNull();
+        var used = await Context.AppEvents.SingleAsync(e => e.Target == PaywallFollowUpService.Steps.OfferUsed);
+        used.Value.ShouldBe(244);
+        (await _prices.DiscountEndsAtAsync(Context, user.Id, DateTime.UtcNow, CancellationToken.None)).ShouldBeNull();
+    }
+
+    [Test]
+    public async Task A_purchase_at_the_full_price_leaves_the_discount_alone()
+    {
+        var user = await Person();
+        await _sut.GrantDiscountAsync(user.Id, DateTime.UtcNow, CancellationToken.None);
+
+        await Pay(user, SubscriptionPlan.Quarter, 349);
+
+        (await Context.PaywallFollowUps.SingleAsync()).DoneAtUtc.ShouldBeNull();
+        (await Context.AppEvents.CountAsync(e => e.Target == PaywallFollowUpService.Steps.OfferUsed)).ShouldBe(0);
+    }
+
+    [Test]
+    public async Task A_discounted_month_on_top_of_a_running_year_keeps_the_year()
+    {
+        var user = await Person();
+        await _sut.GrantDiscountAsync(user.Id, DateTime.UtcNow, CancellationToken.None);
+        // A gift of a year came after the discount was given.
+        user.IsPro = true;
+        user.SubscriptionPlan = SubscriptionPlan.Year;
+        var until = DateTime.UtcNow.AddDays(200);
+        user.SubscribedUntil = until;
+        await Context.SaveChangesAsync();
+
+        await Pay(user, SubscriptionPlan.Month, 104);
+
+        user.SubscriptionPlan.ShouldBe(SubscriptionPlan.Year);
+        user.SubscribedUntil!.Value.ShouldBe(until.AddDays(30), TimeSpan.FromSeconds(1));
+    }
+
+    // ---- «Непонятно» and «Пока не нужно» ----
+
+    [Test]
+    public async Task Unclear_shows_what_pro_gives_and_not_now_offers_a_reminder_in_three_days()
+    {
+        var user = await Person();
+
+        (await _sut.AfterAnswerAsync(user.Id, PaywallDeclineOptions.Unclear, Now, CancellationToken.None))!.Kind.ShouldBe("unclear");
+        var reminder = await _sut.AfterAnswerAsync(user.Id, PaywallDeclineOptions.NotNow, Now, CancellationToken.None);
+        reminder!.Kind.ShouldBe("reminder");
+        reminder.RemindAtUtc.ShouldBe(Now.AddDays(3));
+        (await _sut.AfterAnswerAsync(user.Id, PaywallDeclineOptions.Other, Now, CancellationToken.None)).ShouldBeNull();
+        (await Context.PaywallFollowUps.CountAsync()).ShouldBe(0, "nothing is stored until the person says yes");
+    }
+
+    [Test]
+    public async Task The_reminder_comes_three_days_later_at_the_usual_hour_once()
+    {
+        // Studies at 11:xx UTC (15:xx Tbilisi).
+        var user = await Person(lastPlayed: Now.Date.AddHours(11));
+        (await _sut.ScheduleReminderAsync(user.Id, Now, CancellationToken.None)).ShouldBe(Now.AddDays(3));
+        var day = Now.Date.AddDays(3);
+
+        await _sut.DispatchAsync(Now.AddDays(2).Date.AddHours(12), CancellationToken.None); // too early a day
+        await _sut.DispatchAsync(day.AddHours(10), CancellationToken.None);                // the day, before the hour
+        _reminders.ShouldBeEmpty();
+
+        await _sut.DispatchAsync(day.AddHours(11), CancellationToken.None);
+        await _sut.DispatchAsync(day.AddHours(12), CancellationToken.None);
+        await _sut.DispatchAsync(day.AddDays(1).AddHours(12), CancellationToken.None);
+
+        var sent = _reminders.ShouldHaveSingleItem();
+        sent.TelegramId.ShouldBe(user.TelegramId);
+        sent.Text.ShouldNotContain("%");
+        sent.Text.ShouldNotContain("скидк");
+        sent.Button.ShouldBe(PaywallFollowUpService.ReminderButton);
+        (await Context.AppEvents.Select(e => e.Target).ToListAsync())
+            .ShouldBe([PaywallFollowUpService.Steps.ReminderAccepted, PaywallFollowUpService.Steps.ReminderSent], ignoreOrder: true);
+    }
+
+    [Test]
+    public async Task Without_a_habit_the_reminder_comes_at_19_tbilisi()
+    {
+        var user = await Person();
+        await _sut.ScheduleReminderAsync(user.Id, Now, CancellationToken.None);
+        var day = Now.Date.AddDays(3);
+
+        await _sut.DispatchAsync(day.AddHours(14), CancellationToken.None);
+        _reminders.ShouldBeEmpty();
+        await _sut.DispatchAsync(day.AddHours(15), CancellationToken.None);
+        _reminders.ShouldHaveSingleItem();
+    }
+
+    [Test]
+    public async Task A_day_the_bot_already_wrote_is_skipped_and_the_reminder_comes_next_day()
+    {
+        var user = await Person(lastPlayed: Now.Date.AddHours(9));
+        await _sut.ScheduleReminderAsync(user.Id, Now, CancellationToken.None);
+        var day = Now.Date.AddDays(3);
+        Context.NotificationTriggers.Add(new NotificationTrigger
+        {
+            Id = Guid.NewGuid(), UserId = user.TelegramId, Source = "daily_task", LastSentAt = day.AddHours(7)
+        });
+        await Context.SaveChangesAsync();
+
+        await _sut.DispatchAsync(day.AddHours(9), CancellationToken.None);
+        _reminders.ShouldBeEmpty();
+
+        await _sut.DispatchAsync(day.AddDays(1).AddHours(9), CancellationToken.None);
+        _reminders.ShouldHaveSingleItem();
+        // The claimed trigger keeps other messages away that day.
+        (await Application.DailyTask.DailyTaskReminderService.RemindedTodayAsync(Context, user.TelegramId, day.AddDays(1).AddHours(10), "daily_task", CancellationToken.None))
+            .ShouldBeTrue();
+    }
+
+    [Test]
+    public async Task Whoever_bought_in_the_meantime_gets_no_reminder()
+    {
+        var user = await Person();
+        await _sut.ScheduleReminderAsync(user.Id, Now, CancellationToken.None);
+        user.IsPro = true;
+        user.SubscribedUntil = Now.AddDays(30);
+        await Context.SaveChangesAsync();
+
+        await _sut.DispatchAsync(Now.Date.AddDays(3).AddHours(16), CancellationToken.None);
+
+        _reminders.ShouldBeEmpty();
+        (await Context.PaywallFollowUps.SingleAsync()).DoneAtUtc.ShouldNotBeNull();
+    }
+
+    [Test]
+    public async Task A_reminder_that_could_not_go_out_for_days_is_dropped()
+    {
+        var user = await Person();
+        await _sut.ScheduleReminderAsync(user.Id, Now, CancellationToken.None);
+
+        await _sut.DispatchAsync(Now.Date.AddDays(3 + PaywallFollowUpService.ReminderGraceDays + 1).AddHours(16), CancellationToken.None);
+
+        _reminders.ShouldBeEmpty();
+        (await Context.PaywallFollowUps.SingleAsync()).DoneAtUtc.ShouldNotBeNull();
+    }
+
+    [Test]
+    public async Task Saying_yes_twice_keeps_one_reminder()
+    {
+        var user = await Person();
+        var first = await _sut.ScheduleReminderAsync(user.Id, Now, CancellationToken.None);
+        var second = await _sut.ScheduleReminderAsync(user.Id, Now.AddHours(2), CancellationToken.None);
+
+        second.ShouldBe(first);
+        (await Context.PaywallFollowUps.CountAsync()).ShouldBe(1);
+        (await _sut.AfterAnswerAsync(user.Id, PaywallDeclineOptions.NotNow, Now.AddHours(3), CancellationToken.None))
+            .ShouldBeNull("a reminder is already waiting");
+    }
+}

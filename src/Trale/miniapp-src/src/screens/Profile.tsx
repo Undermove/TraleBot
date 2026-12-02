@@ -387,6 +387,7 @@ export default function Profile({ catalog, progress, isPro, isOwner = false, tel
         <ProPaywall
           trigger="module"
           onClose={() => setShowPaywall(false)}
+          onAskQuestion={() => navigate({ kind: 'feedback', from: 'paywall' })}
           onPurchaseSuccess={() => {
             setShowPaywall(false)
             onPurchaseSuccess()

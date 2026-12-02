@@ -450,13 +450,20 @@ public class TelegramNotificationService : IUserNotificationService
         }
     }
 
-    public async Task SendEngagedOfferAsync(Domain.Entities.User user, string text, string button, CancellationToken ct)
+    public Task SendEngagedOfferAsync(Domain.Entities.User user, string text, string button, CancellationToken ct) =>
+        SendPaywallLinkAsync(user, text, button, "push_engaged_offer", ct);
+
+    public Task SendPaywallReminderAsync(Domain.Entities.User user, string text, string button, CancellationToken ct) =>
+        SendPaywallLinkAsync(user, text, button, "push_paywall_reminder", ct);
+
+    /// <summary>A message with one web-app button that opens the paywall, tagged <paramref name="src"/>.</summary>
+    private async Task SendPaywallLinkAsync(Domain.Entities.User user, string text, string button, string src, CancellationToken ct)
     {
         if (!_botConfig.MiniAppEnabled || string.IsNullOrEmpty(_botConfig.HostAddress)) return;
 
         var keyboard = new InlineKeyboardMarkup(new[]
         {
-            new[] { InlineKeyboardButton.WithWebApp(button, new WebAppInfo { Url = $"{_botConfig.NormalizedHost()}/?paywall=1&src=push_engaged_offer" }) }
+            new[] { InlineKeyboardButton.WithWebApp(button, new WebAppInfo { Url = $"{_botConfig.NormalizedHost()}/?paywall=1&src={src}" }) }
         });
 
         try
@@ -467,14 +474,14 @@ public class TelegramNotificationService : IUserNotificationService
         {
             var retryAfterSeconds = ex.Parameters?.RetryAfter ?? 1;
             _logger.LogInformation(
-                "Engaged offer for {TelegramId} hit rate limit; retrying after {RetryAfter}s",
-                user.TelegramId, retryAfterSeconds);
+                "Paywall message {Src} for {TelegramId} hit rate limit; retrying after {RetryAfter}s",
+                src, user.TelegramId, retryAfterSeconds);
             await Task.Delay(TimeSpan.FromSeconds(retryAfterSeconds), ct);
             await _client.SendTextMessageAsync(chatId: user.TelegramId, text: text, replyMarkup: keyboard, cancellationToken: ct);
         }
         catch (ApiRequestException ex) when (ex.ErrorCode == 403)
         {
-            _logger.LogInformation("Engaged offer for {TelegramId} blocked (403); marking user inactive", user.TelegramId);
+            _logger.LogInformation("Paywall message {Src} for {TelegramId} blocked (403); marking user inactive", src, user.TelegramId);
             user.IsActive = false;
             return;
         }
