@@ -9,6 +9,7 @@ import { haptic, isMuted, playClip, registerAudioContext } from '../alphabet/gam
 import { ICON as MD_ICON, EAR, BACK } from '../myday/icons'
 import { bomboraBody, bomboraHead, bomboraRig, catBody } from '../myday/puppets'
 import { CITY_ICON } from './icons'
+import { makeTaxiScene } from './diorama'
 
 export const CITY_LESSONS = 15
 const ICON = { ...MD_ICON, ...CITY_ICON }
@@ -744,11 +745,11 @@ function whereRounds(stage, { rounds, listen, lbl }, done) {
   round()
 }
 
-/* ───────── Такси: карта 4×4 перекрёстка, пассажир говорит куда и где поворачивать ───────── */
+/* ───────── Такси: город 3×3 квартала (4×4 перекрёстка), пассажир говорит куда и где поворачивать ─────────
+   Картинка и движение — диорама (diorama.ts): дома мест с вывесками, объёмное такси, светофоры, прохожие. */
 const TAXI_PL = ['cafe', 'pharmacy', 'bank', 'hotel', 'museum', 'station', 'park', 'bazaar', 'square']
 const TURN = { '-1': 'left', '0': 'straight', '1': 'right' }
-const NODE = i => 40 + i * 80, HV = [[0, -1], [1, 0], [0, 1], [-1, 0]]
-const TAXI_TOP = `<g><rect x="-11" y="-17" width="22" height="34" rx="7" fill="#F5B820" stroke="#15100A" stroke-width="2.5"/><rect x="-8" y="-11" width="16" height="7" rx="2" fill="#EAF3F8" stroke="#15100A" stroke-width="1.8"/><rect x="-8" y="6" width="16" height="5" rx="2" fill="#EAF3F8" stroke="#15100A" stroke-width="1.8"/><rect x="-6" y="-2" width="12" height="5" rx="1.5" fill="#15100A"/></g>`
+const HV = [[0, -1], [1, 0], [0, 1], [-1, 0]]
 // Машина помнит, где остановилась: следующая поездка начинается оттуда же
 let car = { x: 1, y: 3, h: 0, ang: 0 }, taxiPlaces = null
 // Кратчайший путь без разворотов: состояние — перекрёсток и куда смотрит машина
@@ -779,18 +780,16 @@ function taxiLevel(stage, { rides, mode = 'play', ru = false, ear = false, fuse 
     stage.replaceChildren(); fill(stage)
     const who = speaker(n + 1), fz = $(`<div class="fuse"><i></i></div>`)
     const head = $(`<div class="round"></div>`)
-    const blocks = taxiPlaces.map((k, i) => { const bx = i % 3, by = Math.floor(i / 3), cx = 80 + bx * 80, cy = 80 + by * 80, lab = mode === 'auto' && !ear
-      return `<g class="blk" data-i="${i}" role="button" aria-label="${WORD[k].ru}"><rect x="${cx - 30}" y="${cy - 30}" width="60" height="60" rx="10"/>
-        <svg x="${cx - (lab ? 19 : 23)}" y="${cy - (lab ? 27 : 23)}" width="${lab ? 38 : 46}" height="${lab ? 38 : 46}" viewBox="0 0 64 64">${IC(k).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>
-        ${lab ? `<text class="lbl" x="${cx}" y="${cy + 19}" lang="ka">${WORD[k].ka}</text><text class="lbl tr" x="${cx}" y="${cy + 28}">${cyr(WORD[k].ka)}</text>` : ''}</g>` }).join('')
-    const roads = [0, 1, 2, 3].map(i => `<path d="M${NODE(i)} 10V310M10 ${NODE(i)}H310"/>`).join('')
-    const map = $(`<div class="mapwrap"><svg class="tmap" viewBox="0 0 320 320" stroke-linecap="round" fill="none" stroke="#15100A" stroke-width="2" stroke-linejoin="round">
-      <g stroke="#DCD2BA" stroke-width="22">${roads}</g><g stroke="#fff" stroke-width="2" stroke-dasharray="6 8">${roads}</g>
-      ${blocks}<g class="car" style="transform:translate(${NODE(car.x)}px,${NODE(car.y)}px) rotate(${car.ang}deg)">${TAXI_TOP}</g></svg></div>`)
+    const lab = mode === 'auto' && !ear
+    const map = $(`<div class="mapwrap"></div>`)
     const pad = $(`<div class="pad" aria-disabled="true">${['-1', '0', '1'].map(d => `<button data-d="${d}" aria-label="${WORD[TURN[d]].ru}">${IC(TURN[d])}</button>`).join('')}<button class="stop" data-d="stop" aria-label="остановиться">${IC('stop')}</button></div>`)
     stage.append(head, who.el, fz, map, pad)
     head.textContent = `${lbl ? lbl() : `Поездка ${n + 1} из ${rides}`}${tips ? ` · чаевые ${tips} ₾` : ''}`
-    const carEl = map.querySelector('.car'), blk = [...map.querySelectorAll('.blk')]
+    // дома мест — кнопки .blk поверх диорамы; с подписями (mode auto) — слово на табличке над домом
+    const scene = makeTaxiScene(map, { places: taxiPlaces, icons: taxiPlaces.map(k => IC(k)), names: taxiPlaces.map(k => WORD[k].ru),
+      labels: lab ? taxiPlaces.map(k => [WORD[k].ka, cyr(WORD[k].ka)]) : null, car, reduced: reduced() })
+    map._scene = scene
+    const blk = scene.blks
     // куда: место, до которого 2–5 перекрёстков без разворота
     let pick, turns
     for (const i of shuffle(taxiPlaces.map((_, k) => k))) {
@@ -805,9 +804,9 @@ function taxiLevel(stage, { rides, mode = 'play', ru = false, ear = false, fuse 
     who.set(phrase, ru ? phraseRu : '', 'take_' + P, { hide: ear })
     if (hand) { ghost(blk[pick]); tip(map, 'Куда просят? Нажми на это место', 'above') } else if (n === 0 && !ear) tip(map, 'Куда просят? Нажми на место', 'above')
     await new Promise(res => blk.forEach((b, i) => b.onclick = () => {
-      if (i === pick) { untip(); unghost(); fx.ok(); b.classList.add('dest'); blk.forEach(x => x.onclick = null); if (ear) who.reveal(phrase); res() }
+      if (i === pick) { untip(); unghost(); fx.ok(); b.classList.add('dest'); scene.mark(i, 'dest'); blk.forEach(x => x.onclick = null); if (ear) who.reveal(phrase); res() }
       else {
-        fx.bad(); b.classList.remove('bad'); void b.getBoundingClientRect(); b.classList.add('bad')
+        fx.bad(); b.classList.remove('bad'); void b.getBoundingClientRect(); b.classList.add('bad'); scene.mark(i, 'bad')
         who.ru(phraseRu); tip(map, `Это «${WORD[taxiPlaces[i]].ru}». Просят «${WORD[P + 'L'].ru}»`, 'above')
       }
     }))
@@ -816,7 +815,7 @@ function taxiLevel(stage, { rides, mode = 'play', ru = false, ear = false, fuse 
     const ask = async (want, key) => {
       const w = WORD[key]
       who.set(w.ka, ru ? w.ru : '', key, { hide: ear }); pad.dataset.want = String(want)
-      if (mode === 'auto') { const b = pad.querySelector(`[data-d="${want}"]`); b.classList.add('good'); await wait(1300); b.classList.remove('good'); return }
+      if (mode === 'auto') { const b = pad.querySelector(`[data-d="${want}"]`); b.classList.add('good'); scene.signal(want === 'stop' ? 0 : +want); await wait(1300); b.classList.remove('good'); return }
       const t0 = performance.now()
       fi.style.transition = 'none'; fi.style.transform = 'scaleX(1)'; void fi.offsetWidth
       fi.style.transition = `transform ${fuse}ms linear`; fi.style.transform = 'scaleX(0)'
@@ -829,21 +828,24 @@ function taxiLevel(stage, { rides, mode = 'play', ru = false, ear = false, fuse 
           pad.querySelectorAll('button').forEach(x => x.onclick = null); res()
         } else {
           // гудок и перевод — звук сам не повторяется, динамик рядом
-          honk(); shake(b); who.ru(w.ru); tip(pad, `<b lang="ka">${w.ka}</b> — ${w.ru}`, 'above')
+          honk(); scene.honk(); shake(b); who.ru(w.ru); tip(pad, `<b lang="ka">${w.ka}</b> — ${w.ru}`, 'above')
         }
       }))
     }
     for (const t of turns) {
       await ask(t, TURN[t])
       const nh = (car.h + t + 4) % 4; car.ang += t * 90; car.h = nh; car.x += HV[nh][0]; car.y += HV[nh][1]
-      carEl.style.transform = `translate(${NODE(car.x)}px,${NODE(car.y)}px) rotate(${car.ang}deg)`
-      await wait(650)
+      // такси едет через перекрёсток по дуге и встаёт у следующей стоп-линии
+      await scene.drive(t)
+      await wait(150)
     }
     await ask('stop', 'stopP')
+    void scene.park()
     fx.ok(); burst(map.querySelector('.blk.dest')); who.set('მადლობა!', 'спасибо!', null)
     n++
     head.textContent = `${lbl ? lbl() : `Поездка ${Math.min(n, rides)} из ${rides}`}${tips ? ` · чаевые ${tips} ₾` : ''}`
     await wait(1100)
+    scene.destroy()
     if (n < rides) start(); else { unfill(stage); done() }
   }
   start()
