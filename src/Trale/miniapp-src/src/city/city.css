@@ -1,0 +1,115 @@
+/* Модуль «По городу» (city/engine.ts): поверх myday.css — те же корень .md, палитра «минанкари» и анимации md-*.
+   Здесь только новое: карта такси, маршрутка, улица «где?», таблички, говорящие пассажиры. */
+.md svg .f-leaf { fill: var(--leaf); } .md svg .f-road { fill: #DCD2BA; } .md svg .f-dough { fill: #F3E3C3; } .md svg .f-cheese { fill: #F7C948; }
+
+/* шаг на весь экран: карта, дорога — растягиваются, кнопки всегда внизу */
+.md .stage.fill { min-height: 0; gap: 8px; }
+.md .stage.fill > * { flex: none; }
+
+/* говорящий: кружок + облачко + динамик */
+.md .spk { display: flex; align-items: center; gap: 8px; }
+.md .spk .ava { width: 42px; height: 42px; flex: none; border: 2px solid var(--ink); }
+.md .spk .ear { width: 44px; height: 44px; }
+.md .sbub { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 6px 12px; border-radius: 16px 16px 16px 6px; background: var(--surface); border: 2px solid var(--ink); }
+.md .sbub b { font: 800 19px/1.2 var(--f-ka); }
+.md .sbub .ru { font-size: 12px; font-weight: 800; color: var(--navy); }
+.md .sbub .ru:empty { display: none; }
+.md .sbub.flash { animation: md-pop .35s ease; }
+.md .sbub .tag { display: inline-block; margin-left: 6px; font: 800 10px var(--f-ui); letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 6px; background: var(--leaf-wash); color: var(--leaf); vertical-align: middle; }
+
+/* такси */
+.md .mapwrap { flex: 1 1 auto !important; min-height: 0; position: relative; overflow: hidden; border-radius: 20px; border: 2px solid var(--ink); background: #5B5F6B; }
+.md .mapwrap .dio { position: absolute; left: 0; top: 0; display: block; }
+/* дом места — прозрачная кнопка по форме квартала; картинку рисует диорама */
+.md .mapwrap .blk { position: absolute; padding: 0; margin: 0; border: 0; background: transparent; pointer-events: none; -webkit-tap-highlight-color: transparent; }
+.md .mapwrap .blk i { position: absolute; pointer-events: auto; cursor: pointer; }
+.md .mapwrap .blk .hl { inset: 0; }
+.md .mapwrap .blk .hp { z-index: 1; border-radius: 999px; }
+.md .mapwrap .blk:focus-visible .hl { background: rgb(245 184 32 / .35); }
+.md .pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.md .pad button { height: clamp(50px, 9vh, 62px); border-radius: 16px; background: var(--surface); border: 2px solid var(--ink); display: grid; place-items: center; box-shadow: 0 4px 0 var(--ink); }
+.md .pad button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.md .pad button svg { width: 34px; height: 34px; }
+.md .pad button.stop { background: var(--ruby-wash); }
+.md .pad button.good { background: var(--leaf-wash); }
+.md .pad[aria-disabled="true"] button { opacity: .5; pointer-events: none; }
+.md .pad[aria-disabled="true"] button.good { opacity: 1; }
+
+/* маршрутка */
+.md .pax { display: flex; flex-direction: column; gap: 6px; min-height: 108px; justify-content: flex-end; }
+.md .route { flex: 1 1 auto !important; min-height: 130px; display: flex; flex-direction: column; justify-content: center; }
+.md .track { position: relative; height: 140px; }
+.md .track .road { position: absolute; left: -16px; right: -16px; bottom: 14px; height: 36px; background: #DCD2BA; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.md .track .road::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px dashed #fff; }
+.md .stopc { position: absolute; bottom: 54px; width: 20%; display: flex; flex-direction: column; align-items: center; gap: 2px; transform: translateX(-50%); }
+.md .stopc svg { width: clamp(34px, 11vw, 46px); height: clamp(34px, 11vw, 46px); transition: transform .2s; }
+.md .stopc span { font: 800 10.5px var(--f-ka); white-space: nowrap; }
+.md .stopc .pole { width: 3px; height: 8px; background: var(--ink); }
+.md .stopc.near svg { filter: drop-shadow(0 0 6px var(--gold-fill)); transform: scale(1.12); }
+.md .stopc.near span { color: var(--gold); }
+.md .busv { position: absolute; bottom: 12px; width: 60px; height: 40px; transform: translateX(-50%); }
+.md .busv svg { width: 60px; height: 40px; display: block; }
+.md .busv.doors svg { filter: drop-shadow(0 0 6px var(--leaf)); }
+.md .bigstop { height: clamp(54px, 10vh, 64px); border-radius: 18px; border: 0; background: var(--ruby); color: #fff; font: 800 18px var(--f-ui); text-transform: uppercase; letter-spacing: .04em; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 5px 0 #8E0E24; }
+.md .bigstop:active { transform: translateY(4px); box-shadow: 0 1px 0 #8E0E24; }
+.md .bigstop svg { width: 30px; height: 30px; }
+
+/* улица «где?» */
+.md .wstreet { position: relative; height: 150px; border-radius: 20px; background: linear-gradient(#CFE8F7 0 64%, #E9DFC6 64%); border: 1.5px solid var(--edge); overflow: hidden; }
+.md .wstreet .wroad { position: absolute; left: 0; right: 0; bottom: 16px; border-top: 3px dashed #fff; }
+.md .wstreet .pupw { position: absolute; left: 3%; bottom: 4px; width: 62px; }
+.md .wstreet .pupw svg { width: 100%; height: auto; display: block; }
+.md .wpl { position: absolute; bottom: 26px; width: 56px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.md .wpl svg { width: 50px; height: 50px; }
+.md .wpl span { font: 800 10.5px var(--f-ka); white-space: nowrap; }
+.md .wpl.hit { animation: md-hop .45s ease; } .md .wpl.hit svg { filter: drop-shadow(0 0 6px var(--gold-fill)); }
+.md .wbtn .cta { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; }
+.md .wbtn .cta b { font: 800 18px var(--f-ka); } .md .wbtn .cta span { font-size: 12px; color: var(--ink-hint); }
+.md .wbtn .cta.right { border-color: var(--leaf); background: var(--leaf-wash); }
+
+/* табличка и билет */
+.md .signpic { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 8px; border-radius: 20px; background: var(--surface); border: 1.5px solid var(--edge); }
+.md .signpic > svg { width: 36px; height: 36px; color: var(--ink-hint); }
+.md .signpic .pin { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.md .signpic .pin svg { width: clamp(52px, 17vw, 72px); height: clamp(52px, 17vw, 72px); }
+.md .signpic .pin span { font: 800 14px var(--f-ka); }
+.md .signpic .pin i { font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; color: #fff; }
+.md .signpic i.from { background: var(--leaf); } .md .signpic i.to { background: var(--ruby); }
+.md .signpic.kassa { background: var(--navy-wash); border-color: var(--navy); }
+.md .slot.from { --c: var(--leaf-wash); } .md .slot.to { --c: var(--ruby-wash); }
+.md .slot.be, .md .slot.go, .md .slot.want { --c: var(--ruby-wash); }
+.md .slot.how, .md .slot.who, .md .slot.pol { --c: var(--gold-wash); }
+.md .chip.from { border-bottom: 4px solid var(--leaf); } .md .chip.to { border-bottom: 4px solid var(--ruby); }
+.md .chip.be, .md .chip.go, .md .chip.want { border-bottom: 4px solid var(--ruby); }
+.md .chip.how, .md .chip.who, .md .chip.pol { border-bottom: 4px solid var(--gold-fill); }
+
+/* финал: «теперь умею» */
+.md .can { display: flex; flex-direction: column; gap: 4px; text-align: left; font-size: 13px; font-weight: 600; }
+.md .can b { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--leaf); }
+.md .can span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--leaf); vertical-align: middle; }
+
+@media (max-height: 640px) {
+  .md .wstreet { height: 124px; }
+  .md .wpl svg { width: 40px; height: 40px; }
+  .md .wstreet .pupw { width: 50px; }
+  .md .pax { min-height: 96px; }
+  .md .track { height: 124px; }
+  .md .sbub b { font-size: 17px; }
+  .md .spk .ava { width: 36px; height: 36px; }
+  .md .signpic { padding: 8px; }
+}
+
+/* транскрипция под грузинскими подписями */
+.md .stopc small, .md .wpl small, .md .signpic .pin small { font-size: 9.5px; font-weight: 700; color: var(--ink-hint); white-space: nowrap; line-height: 1; }
+.md .stage.fill > .rvlist { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.md .rvlist > * { flex: none; }
+
+/* окошко переписки ужимается по экрану вместе с отступами — иначе остаётся лишних 24px прокрутки */
+.md.city .chat { box-sizing: border-box; }
+
+/* Низкие экраны (Android 360×640 с шапкой Telegram — около 560): шаг не держит высоту меньше экрана сам,
+   поле «Поймай» ниже — иначе страница прокручивается на 12–18px */
+.md.city .game, .md.city .stage { min-height: 0; }
+@media (max-height: 600px) { .md.city .arena { height: 270px; } }
+@media (max-height: 620px) { .md.city .reel .pup { width: 84px; } }
+@media (max-height: 580px) { .md.city .reel { height: 154px; } .md.city .reel .pup { width: 76px; } }

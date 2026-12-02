@@ -39,6 +39,12 @@ const PHRASE_MAP: Record<string, ModulePhrase> = {
     translation: 'Утром пью кофе',
   },
 
+  // По городу
+  'city': {
+    georgian: 'წამიყვანეთ სადგურზე',
+    translation: 'Отвезите на вокзал',
+  },
+
   // Фаза 3: Грамматика
   'pronouns': {
     georgian: 'მე, შენ, ის — ჩვენ',

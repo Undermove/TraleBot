@@ -17,6 +17,7 @@ public static class ModuleRegistry
         ["alphabet-progressive"] = new("alphabet-progressive", "Lessons/GeorgianAlphabetProgressive", 31),
         ["numbers"] = new("numbers", "Lessons/GeorgianNumbers", 11),
         ["my-day"] = new("my-day", "Lessons/GeorgianMyDay", 30),
+        ["city"] = new("city", "Lessons/GeorgianCity", 15),
         ["verb-classes"] = new("verb-classes", "Lessons/GeorgianVerbClasses", 7),
         ["version-vowels"] = new("version-vowels", "Lessons/GeorgianVersionVowels", 6),
         ["preverbs"] = new("preverbs", "Lessons/GeorgianPreverbs", 6),
