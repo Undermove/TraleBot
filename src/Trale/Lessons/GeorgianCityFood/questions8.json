@@ -1,0 +1,92 @@
+{
+  "lesson_id": "city-food-8",
+  "title": "Торг — ქალაქი",
+  "lexicon": [
+    {
+      "lemma": "თხუთმეტი ლარი",
+      "ru": "15 лари"
+    },
+    {
+      "lemma": "ძვირია",
+      "ru": "дорого"
+    },
+    {
+      "lemma": "იაფია",
+      "ru": "дёшево"
+    },
+    {
+      "lemma": "ოცი ლარი",
+      "ru": "20 лари"
+    }
+  ],
+  "questions": [
+    {
+      "id": "cityfood8_q01",
+      "lemma": "თხუთმეტი ლარი",
+      "question": "Как сказать «15 лари»?",
+      "options": [
+        "იაფია",
+        "ძვირია",
+        "ოცი ლარი",
+        "თხუთმეტი ლარი"
+      ],
+      "answer_index": 3,
+      "explanation": "«თხუთმეტი ლარი» (тхутмэт’и лари) — 15 лари.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "cityfood8_q02",
+      "lemma": "ძვირია",
+      "question": "Что значит «ძვირია»?",
+      "options": [
+        "15 лари",
+        "дорого",
+        "дёшево",
+        "20 лари"
+      ],
+      "answer_index": 1,
+      "explanation": "«ძვირია» (дзвириа) — дорого.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "cityfood8_q03",
+      "lemma": "იაფია",
+      "question": "Как сказать «дёшево»?",
+      "options": [
+        "ოცი ლარი",
+        "თხუთმეტი ლარი",
+        "ძვირია",
+        "იაფია"
+      ],
+      "answer_index": 3,
+      "explanation": "«იაფია» (иапиа) — дёшево.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "cityfood8_q04",
+      "lemma": "ოცი ლარი",
+      "question": "Что значит «ოცი ლარი»?",
+      "options": [
+        "20 лари",
+        "дорого",
+        "15 лари",
+        "дёшево"
+      ],
+      "answer_index": 0,
+      "explanation": "«ოცი ლარი» (оци лари) — 20 лари.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

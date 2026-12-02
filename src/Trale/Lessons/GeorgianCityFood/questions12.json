@@ -1,0 +1,88 @@
+{
+  "lesson_id": "city-food-12",
+  "title": "Всё на слух — ქალაქი",
+  "lexicon": [
+    {
+      "lemma": "პური",
+      "ru": "хлеб"
+    },
+    {
+      "lemma": "ხინკალი",
+      "ru": "хинкали"
+    },
+    {
+      "lemma": "აქ გააჩერეთ",
+      "ru": "остановите здесь"
+    }
+  ],
+  "questions": [
+    {
+      "id": "cityfood12_q01",
+      "lemma": "პური",
+      "question": "Как сказать «хлеб»?",
+      "options": [
+        "პური",
+        "აქ გააჩერეთ",
+        "ლუდი",
+        "ხინკალი"
+      ],
+      "answer_index": 0,
+      "explanation": "«პური» (п’ури) — хлеб.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "cityfood12_q02",
+      "lemma": "ხინკალი",
+      "question": "Что значит «ხინკალი»?",
+      "options": [
+        "остановите здесь",
+        "хлеб",
+        "пиво",
+        "хинкали"
+      ],
+      "answer_index": 3,
+      "explanation": "«ხინკალი» (хинк’али) — хинкали.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "cityfood12_q03",
+      "lemma": "აქ გააჩერეთ",
+      "question": "Как сказать «остановите здесь»?",
+      "options": [
+        "აქ გააჩერეთ",
+        "პური",
+        "ლუდი",
+        "ხინკალი"
+      ],
+      "answer_index": 0,
+      "explanation": "«აქ გააჩერეთ» (ак гаачэрэт) — остановите здесь.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "cityfood12_q04",
+      "lemma": "პური",
+      "question": "Что значит «პური»?",
+      "options": [
+        "пиво",
+        "хлеб",
+        "остановите здесь",
+        "хинкали"
+      ],
+      "answer_index": 1,
+      "explanation": "«პური» (п’ури) — хлеб.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

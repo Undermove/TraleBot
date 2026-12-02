@@ -1,0 +1,88 @@
+{
+  "lesson_id": "city-food-5",
+  "title": "Час пик — ქალაქი",
+  "lexicon": [
+    {
+      "lemma": "ძვირია",
+      "ru": "дорого"
+    },
+    {
+      "lemma": "იაფია",
+      "ru": "дёшево"
+    },
+    {
+      "lemma": "გემრიელია",
+      "ru": "вкусно"
+    }
+  ],
+  "questions": [
+    {
+      "id": "cityfood5_q01",
+      "lemma": "ძვირია",
+      "question": "Как сказать «дорого»?",
+      "options": [
+        "ძვირია",
+        "ხინკალი",
+        "იაფია",
+        "გემრიელია"
+      ],
+      "answer_index": 0,
+      "explanation": "«ძვირია» (дзвириа) — дорого.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "cityfood5_q02",
+      "lemma": "იაფია",
+      "question": "Что значит «იაფია»?",
+      "options": [
+        "хинкали",
+        "дёшево",
+        "дорого",
+        "вкусно"
+      ],
+      "answer_index": 1,
+      "explanation": "«იაფია» (иапиа) — дёшево.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "cityfood5_q03",
+      "lemma": "გემრიელია",
+      "question": "Как сказать «вкусно»?",
+      "options": [
+        "ხინკალი",
+        "გემრიელია",
+        "იაფია",
+        "ძვირია"
+      ],
+      "answer_index": 1,
+      "explanation": "«გემრიელია» (гэмриэлиа) — вкусно.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "cityfood5_q04",
+      "lemma": "ძვირია",
+      "question": "Что значит «ძვირია»?",
+      "options": [
+        "хинкали",
+        "дёшево",
+        "вкусно",
+        "дорого"
+      ],
+      "answer_index": 3,
+      "explanation": "«ძვირია» (дзвириа) — дорого.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 1
+    }
+  ]
+}
