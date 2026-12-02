@@ -177,7 +177,8 @@ test('returning user with XP lands on the dashboard hub', async ({ page }) => {
   // The hub is shown, the module grid is one tab away...
   await expect(page.getByTestId('dashboard-today')).toBeVisible()
   await page.getByTestId('home-tab-course').click()
-  await expect(page.getByTestId('module-tile-alphabet-progressive')).toBeVisible()
+  // Алфавит пройден — его ступень «Читаю» свёрнута в строку, дальше открыто «Знакомство».
+  await expect(page.getByTestId('step-Читаю')).toContainText('✓ A1.1')
   await expect(page.getByTestId('module-tile-intro')).toBeVisible()
 
   // ...and we did NOT get the welcome lesson.
