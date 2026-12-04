@@ -78,10 +78,9 @@ function incrementTodayLessons(): number {
 /** Без подписки и бесплатного периода словарь закрыт — как раньше плитка «Мой словарь» на главной. */
 const VOCAB_LOCKED: ReadonlySet<'vocab'> = new Set(['vocab'])
 
-/** Нижний отступ телефона, который main.tsx кладёт в корень документа (под экранами вкладок он растёт на панель). */
-function rootSafeBottom(): string {
-  return document.documentElement.style.getPropertyValue('--safe-b') || 'env(safe-area-inset-bottom, 0px)'
-}
+/** Нижний отступ телефона из корня документа. Через переменную, а не чтением значения: Telegram присылает отступ
+ * уже после первого показа, и прочитанное один раз число устаревало — кнопки словаря уезжали под панель вкладок. */
+const ROOT_SAFE_BOTTOM = 'var(--safe-b-root)'
 
 // Deep-link routing: a push opens the WebApp at e.g.
 // ?screen=practice&moduleId=…&lessonId=… (or ?screen=feed). Resolve that to a
@@ -707,7 +706,7 @@ export default function App() {
         // Экран вкладки: нижний отступ «безопасной зоны» растёт на высоту панели — всё, что прижато к низу
         // (кнопки квиза в словаре, шторки), встаёт над ней, а не под неё.
         // При открытой клавиатуре панель вкладок скрыта, поэтому её высоту не добавляем: иначе кнопки висят над клавиатурой.
-        <div className="contents" style={{ ['--safe-b' as any]: keyboardOpen ? rootSafeBottom() : `calc(${rootSafeBottom()} + ${HOME_TAB_BAR_HEIGHT}px)` }}>
+        <div className="contents" style={{ ['--safe-b' as any]: keyboardOpen ? ROOT_SAFE_BOTTOM : `calc(${ROOT_SAFE_BOTTOM} + ${HOME_TAB_BAR_HEIGHT}px)` }}>
           <TabSwipe tab={tab} navigate={navigate} disabled={overlayOpen || keyboardOpen}
             renderTab={t => renderScreenOf(TABS.find(x => x.id === t)!.screen)}
             locked={isPro || isTrialActive ? undefined : VOCAB_LOCKED} onLocked={setPaywallFor}>

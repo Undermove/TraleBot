@@ -20,6 +20,8 @@ function applySafeAreaInsets() {
 
   root.style.setProperty('--safe-t', `${safeTop}px`)
   root.style.setProperty('--safe-b', `${safeBottom}px`)
+  // Копия для экранов вкладок: они переопределяют --safe-b у себя и должны видеть свежий отступ телефона.
+  root.style.setProperty('--safe-b-root', `${safeBottom}px`)
 }
 
 // The landing as plain HTML (index.html, for readers that run no scripts) gives way to the app.
