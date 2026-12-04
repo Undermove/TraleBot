@@ -1,11 +1,14 @@
-import { PAYWALL_DECLINE_OPTIONS, type AdminFeedbackItem, type FeedbackOptionCount, type FeedbackThreadStatus } from '../../api'
+import { PAYWALL_DECLINE_OPTIONS, PAYWALL_NOT_NOW_REASONS, type AdminFeedbackItem, type FeedbackOptionCount, type FeedbackThreadStatus } from '../../api'
 import { when } from '../../admin/words'
 
 export { audienceName, day, when } from '../../admin/words'
 
 // Общие куски экранов «Опрос» и «Отзывы»: полоски-счётчики, список ответов, подписи.
 
-export const paywallLabel = (code: string) => PAYWALL_DECLINE_OPTIONS.find(o => o.id === code)?.label ?? code
+export const paywallLabel = (code: string) => {
+  const reason = PAYWALL_NOT_NOW_REASONS.find(o => o.id === code)?.label
+  return reason ? `Пока не нужно: ${reason}` : PAYWALL_DECLINE_OPTIONS.find(o => o.id === code)?.label ?? code
+}
 
 /** Состояние переписки словами. */
 export const STATUS: Record<FeedbackThreadStatus, string> = {

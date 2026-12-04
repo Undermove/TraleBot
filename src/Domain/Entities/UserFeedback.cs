@@ -57,4 +57,15 @@ public static class PaywallDeclineOptions
     public const string Other = "other";
 
     public static readonly IReadOnlyList<string> All = [Expensive, NotNow, Unclear, Other];
+
+    /// <summary>What stands behind «Пока не нужно» — the second question, «Когда Pro станет нужен?». The answer
+    /// replaces <see cref="NotNow"/> in the same row, so a row holds the most exact thing the person said.</summary>
+    public const string NotNowFreeFirst = "not_now_free";
+    public const string NotNowNoTime = "not_now_time";
+    public const string NotNowNoTopics = "not_now_topics";
+    public const string NotNowLooking = "not_now_looking";
+
+    public static readonly IReadOnlyList<string> NotNowReasons = [NotNowFreeFirst, NotNowNoTime, NotNowNoTopics, NotNowLooking];
+
+    public static bool IsNotNowReason(string? option) => option != null && NotNowReasons.Contains(option);
 }

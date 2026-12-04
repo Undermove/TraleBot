@@ -4,7 +4,7 @@ import { resolve } from 'path'
 
 // После «Что смутило?» ответ ведёт дальше: «Дорого» — разовая скидка 30% на 48 часов с отсчётом и зачёркнутыми ценами,
 // «Непонятно, что я получу» — что даёт Pro и «Задать вопрос» (экран «Написать автору»), «Пока не нужно» —
-// «Напомнить через 3 дня?». Каждый экран — на телефоне 390×700 и на маленьком 320×600, без прокрутки.
+// «Когда Pro станет нужен?». Каждый экран — на телефоне 390×700 и на маленьком 320×600, без прокрутки.
 // API подменяется. PAYWALL_SHOTS=<папка> — сохранить снимки экранов.
 
 const shotsDir = process.env.PAYWALL_SHOTS
@@ -48,10 +48,10 @@ function plans(discountEndsAtUtc: string | null) {
   }
 }
 
-interface Calls { answers: any[]; reminders: number; messages: any[]; events: any[] }
+interface Calls { answers: any[]; messages: any[]; events: any[] }
 
 async function setup(page: Page, followUp: object | null): Promise<Calls> {
-  const calls: Calls = { answers: [], reminders: 0, messages: [], events: [] }
+  const calls: Calls = { answers: [], messages: [], events: [] }
   await page.addInitScript(() => {
     ;(window as any).Telegram = {
       WebApp: {
@@ -79,11 +79,8 @@ async function setup(page: Page, followUp: object | null): Promise<Calls> {
     calls.answers.push(route.request().postDataJSON())
     const f: any = followUp
     if (f?.kind === 'discount') { discount = endsAt; f.endsAtUtc = endsAt }
-    return route.fulfill({ json: { ok: true, followUp: f } })
-  })
-  await page.route('**/api/miniapp/feedback/paywall-reminder', (route) => {
-    calls.reminders += 1
-    return route.fulfill({ json: { ok: true, remindAtUtc: '2026-12-04T08:00:00Z' } })
+    // The second question («Когда Pro станет нужен?») is the last step — nothing follows it.
+    return route.fulfill({ json: { ok: true, followUp: calls.answers.length > 1 ? null : f } })
   })
   await page.route('**/api/miniapp/feedback', (route) => {
     calls.messages.push(route.request().postDataJSON())
@@ -191,33 +188,36 @@ for (const viewport of [{ width: 390, height: 700 }, { width: 320, height: 600 }
         .toEqual(['unclear_shown', 'question_sent'])
     })
 
-    test('«Пока не нужно» → «Напомнить через 3 дня?», yes schedules one reminder', async ({ page }) => {
-      const calls = await setup(page, { kind: 'reminder', remindAtUtc: '2026-12-04T08:00:00Z' })
+    test('«Пока не нужно» → «Когда Pro станет нужен?», the reason goes to the same question', async ({ page }) => {
+      const calls = await setup(page, { kind: 'ask' })
       await answer(page, 'Пока не нужно')
 
-      const ask = page.getByTestId('paywall-reminder-ask')
+      const ask = page.getByTestId('paywall-ask')
       await expect(ask).toBeVisible()
-      await expect(ask).toContainText('Напомнить через 3 дня?')
-      await expect(ask).toContainText('4 декабря')
-      await expect(ask).not.toContainText('%')
+      await expect(ask).toContainText('Когда Pro станет нужен?')
+      await expect(ask).not.toContainText('Напомнить')
       await fitsWithoutScroll(page)
       await tapTargets(page)
-      await shot(page, '5-reminder-ask')
+      await shot(page, '5-ask')
 
-      await page.getByRole('button', { name: 'Да, напомни' }).click()
+      await page.getByRole('radio', { name: 'Нет нужных мне тем' }).click()
+      await page.getByRole('textbox', { name: 'Своими словами' }).fill('хочу про рынок')
+      await page.getByRole('button', { name: 'Отправить' }).click()
 
-      await expect(page.getByTestId('paywall-reminder-done')).toContainText('Напомню 4 декабря в чате с ботом.')
-      await shot(page, '6-reminder-done')
+      await expect(page.getByTestId('paywall-ask-thanks')).toBeVisible()
+      await shot(page, '6-ask-thanks')
       await expect(page.getByRole('dialog')).toBeHidden()
-      expect(calls.reminders).toBe(1)
+      expect(calls.answers.map((a) => a.option)).toEqual(['not_now', 'not_now_topics'])
+      expect(calls.answers[1].text).toBe('хочу про рынок')
+      expect(calls.answers[1].id).toBe(calls.answers[0].id)
     })
 
-    test('«Не надо» closes without scheduling anything', async ({ page }) => {
-      const calls = await setup(page, { kind: 'reminder', remindAtUtc: '2026-12-04T08:00:00Z' })
+    test('«Закрыть» leaves the first answer as it is', async ({ page }) => {
+      const calls = await setup(page, { kind: 'ask' })
       await answer(page, 'Пока не нужно')
-      await page.getByRole('button', { name: 'Не надо' }).click()
+      await page.getByTestId('paywall-ask').getByRole('button', { name: 'Закрыть' }).click()
       await expect(page.getByRole('dialog')).toBeHidden()
-      expect(calls.reminders).toBe(0)
+      expect(calls.answers.map((a) => a.option)).toEqual(['not_now'])
     })
   })
 }

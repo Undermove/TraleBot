@@ -33,7 +33,7 @@ type State = 'default' | 'loading-plans' | 'loading-invoice' | 'waiting-payment'
 const FOLLOW_UP_LABEL: Record<PaywallFollowUp['kind'], string> = {
   discount: 'Скидка для тебя',
   unclear: 'Что даёт Pro',
-  reminder: 'Напомнить через 3 дня?',
+  ask: 'Когда Pro станет нужен?',
 }
 
 /** Сколько шторка ждёт решения сервера о вопросе, прежде чем просто закрыться. */
@@ -290,6 +290,7 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess, onAskQ
           {followUp ? (
             <PaywallFollowUpSheet
               followUp={followUp}
+              questionId={questionId}
               onSeePrices={backToPlans}
               onAskQuestion={onAskQuestion ? askQuestion : undefined}
               onClose={dismiss}

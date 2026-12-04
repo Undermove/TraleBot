@@ -345,13 +345,29 @@ public class UserFeedbackTests : TestBase
     }
 
     [Test]
-    public async Task Not_now_offers_a_reminder_and_yes_schedules_one()
+    public async Task Not_now_asks_what_should_change_and_the_reason_lands_in_the_same_row()
     {
         var person = await AccessEnded();
         var id = await ClosePaywall(person);
 
-        var (_, body) = await Call(person.TelegramId, HttpMethod.Post, "/api/miniapp/feedback/paywall-answer", new { id, option = "not_now" });
-        body.GetProperty("followUp").GetProperty("kind").GetString().Should().Be("reminder");
+        var (_, first) = await Call(person.TelegramId, HttpMethod.Post, "/api/miniapp/feedback/paywall-answer", new { id, option = "not_now", text = "потом" });
+        first.GetProperty("followUp").GetProperty("kind").GetString().Should().Be("ask");
+
+        var (status, second) = await Call(person.TelegramId, HttpMethod.Post, "/api/miniapp/feedback/paywall-answer", new { id, option = "not_now_topics", text = "нужен рынок" });
+        status.Should().Be(HttpStatusCode.OK);
+        second.GetProperty("followUp").ValueKind.Should().Be(JsonValueKind.Null);
+
+        var rows = await InScope(sp => sp.GetRequiredService<ITraleDbContext>().UserFeedback
+            .Where(f => f.UserId == person.Id && f.Kind == UserFeedbackKind.PaywallDecline).ToListAsync());
+        rows.Should().ContainSingle();
+        rows[0].Option.Should().Be("not_now_topics");
+        rows[0].Text.Should().Be("потом\nнужен рынок");
+    }
+
+    [Test]
+    public async Task A_reminder_agreed_to_before_is_still_scheduled()
+    {
+        var person = await AccessEnded();
 
         var (code, scheduled) = await Call(person.TelegramId, HttpMethod.Post, "/api/miniapp/feedback/paywall-reminder");
         code.Should().Be(HttpStatusCode.OK);

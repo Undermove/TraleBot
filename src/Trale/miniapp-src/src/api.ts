@@ -946,15 +946,23 @@ export const PAYWALL_DECLINE_OPTIONS = [
 
 export type PaywallDeclineOption = (typeof PAYWALL_DECLINE_OPTIONS)[number]['id']
 
+/** Что стоит за «Пока не нужно» — второй вопрос, «Когда Pro станет нужен?». Ответ заменяет «Пока не нужно» в той же записи. */
+export const PAYWALL_NOT_NOW_REASONS = [
+  { id: 'not_now_free', label: 'Сначала пройду бесплатное' },
+  { id: 'not_now_time', label: 'Нет времени заниматься' },
+  { id: 'not_now_topics', label: 'Нет нужных мне тем' },
+  { id: 'not_now_looking', label: 'Пока присматриваюсь' }
+] as const
+
+export type PaywallNotNowReason = (typeof PAYWALL_NOT_NOW_REASONS)[number]['id']
+
 /** Что показать после ответа на «Что смутило?» (сервер: PaywallFollowUpService). */
 export interface PaywallFollowUp {
-  kind: 'discount' | 'unclear' | 'reminder'
+  kind: 'discount' | 'unclear' | 'ask'
   /** Скидка — до какого момента. */
   endsAtUtc?: string | null
   /** Скидка — сколько процентов. */
   percent?: number | null
-  /** Напоминание — в какой день придёт. */
-  remindAtUtc?: string | null
 }
 
 export const feedback = {
@@ -963,12 +971,9 @@ export const feedback = {
   /** Экран покупки закрыли не купив. Сервер решает, показывать ли вопрос (раз в 30 дней), и запоминает показ. */
   paywallQuestion: () => request<{ show: boolean; id: string | null }>('/api/miniapp/feedback/paywall-question', { method: 'POST' }),
   /** Ответ на «Что смутило?». followUp — что показать дальше: скидку («Дорого»), что даёт Pro («Непонятно»),
-   *  предложение напомнить («Пока не нужно»); null — просто спасибо. */
-  paywallAnswer: (id: string, option: PaywallDeclineOption, text: string) =>
+   *  ещё один вопрос — что должно измениться («Пока не нужно»); null — просто спасибо. */
+  paywallAnswer: (id: string, option: PaywallDeclineOption | PaywallNotNowReason, text: string) =>
     request<{ ok: boolean; followUp?: PaywallFollowUp | null }>('/api/miniapp/feedback/paywall-answer', { method: 'POST', body: JSON.stringify({ id, option, text }) }),
-  /** «Напомнить через 3 дня?» — «Да». remindAtUtc — день, когда придёт сообщение; null — не нужно (доступ уже есть). */
-  paywallReminder: () =>
-    request<{ ok: boolean; remindAtUtc: string | null }>('/api/miniapp/feedback/paywall-reminder', { method: 'POST' }),
   /** «Написать автору». campaign — имя опроса, из которого пришли кнопкой «Написать подробнее». */
   send: (text: string, campaign?: string | null) =>
     request<{ ok: boolean }>('/api/miniapp/feedback', { method: 'POST', body: JSON.stringify({ text, campaign: campaign ?? null }) }),
