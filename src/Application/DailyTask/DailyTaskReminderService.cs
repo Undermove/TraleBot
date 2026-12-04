@@ -15,8 +15,10 @@ namespace Application.DailyTask;
 /// first screen) and one button straight into it, tagged <c>src=push_daily_task</c>.
 ///
 /// Who: active, notifications on, the task has material and is not done today, and either listed in
-/// <see cref="DailyTaskAudience"/> (the owner) or — on prod — studied in the mini-app within <see cref="RecentlyStudied"/>.
-/// Someone who stopped longer ago is left to the weekly return push.
+/// <see cref="DailyTaskAudience"/> (the owner) or — on prod — has access to the task (trial or Pro) and studied in the
+/// mini-app within <see cref="StillReminded"/>. The longer the pause, the rarer the message (<see cref="EveryDays"/>):
+/// every day for <see cref="RecentlyStudied"/>, every other day up to a week, once a week up to a month, then quiet.
+/// Someone without access, or who stopped longer ago, is left to the weekly return push.
 /// At most one reminder a day: not when the bot already reminded the person of something else today.
 /// When: once a UTC day, from the hour the person last studied (their habit), kept within
 /// 10:00–21:00 Tbilisi; without a habit yet — at 19:00 Tbilisi. A tick missed by the worker is made up
@@ -41,8 +43,16 @@ public class DailyTaskReminderService(
     private const int DefaultHourUtc = 15;   // 19:00 Tbilisi
     private const int LastChanceHourUtc = 18; // after 22:00 Tbilisi — silence until tomorrow
 
-    /// <summary>Who studied this recently is reminded every day; three reminders after the last lesson, then quiet.</summary>
+    /// <summary>Who studied this recently is reminded every day.</summary>
     public static readonly TimeSpan RecentlyStudied = TimeSpan.FromDays(3);
+
+    /// <summary>After this long without studying the reminders stop.</summary>
+    public static readonly TimeSpan StillReminded = TimeSpan.FromDays(30);
+
+    /// <summary>How many days apart the reminders come for someone who last studied <paramref name="away"/> ago:
+    /// 1 — every day (up to 3 days), 2 — every other day (up to a week), 7 — once a week (up to a month).</summary>
+    public static int EveryDays(TimeSpan away) =>
+        away <= RecentlyStudied ? 1 : away <= TimeSpan.FromDays(7) ? 2 : 7;
 
     public Task DispatchAsync(CancellationToken ct) => DispatchAsync(DateTime.UtcNow, ct);
 
@@ -57,7 +67,7 @@ public class DailyTaskReminderService(
         // holds other people's Telegram ids, and they must not hear from the test bot.
         var ids = audience.TelegramIds.ToList();
         var everyone = audience.PushEveryone;
-        var studiedAfter = nowUtc - RecentlyStudied;
+        var studiedAfter = nowUtc - StillReminded;
         var users = await db.Users
             .Where(u => u.IsActive && u.NotificationsEnabled
                         && (ids.Contains(u.TelegramId)
@@ -73,6 +83,29 @@ public class DailyTaskReminderService(
             if (nowUtc.Hour < SendHourUtc(lastPlayed))
             {
                 continue;
+            }
+
+            if (!ids.Contains(user.TelegramId))
+            {
+                // The task opens only with access; without it the button would lead to the paywall.
+                if (!user.HasMiniAppAccess(nowUtc))
+                {
+                    continue;
+                }
+
+                // A longer pause — a rarer message.
+                var every = lastPlayed is { } at ? EveryDays(nowUtc - at) : 1;
+                if (every > 1)
+                {
+                    var lastSent = await db.NotificationTriggers
+                        .Where(t => t.UserId == user.TelegramId && t.Source == Source)
+                        .Select(t => (DateTime?)t.LastSentAt)
+                        .FirstOrDefaultAsync(ct);
+                    if (lastSent is { } sent && (nowUtc.Date - sent.Date).Days < every)
+                    {
+                        continue;
+                    }
+                }
             }
 
             // One reminder a day: the return push, a first-week nudge and the like already spoke today.

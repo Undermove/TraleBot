@@ -108,18 +108,55 @@ public class DailyTaskReminderServiceTests : CommandTestsBase
     }
 
     [Test]
-    public async Task On_prod_everyone_who_studied_in_the_last_three_days_gets_it()
+    public async Task On_prod_everyone_with_access_who_studied_in_the_last_month_gets_it()
     {
         var studied2DaysAgo = await Learner(lastPlayed: Evening.AddDays(-2));
         var studied5DaysAgo = await Learner(lastPlayed: Evening.AddDays(-5));
+        var studied20DaysAgo = await Learner(lastPlayed: Evening.AddDays(-20));
+        var studied40DaysAgo = await Learner(lastPlayed: Evening.AddDays(-40));
         var neverStudied = await Learner();
+        var accessEnded = await Learner(lastPlayed: Evening.AddDays(-2));
+        accessEnded.RegisteredAtUtc = Evening.AddDays(-200);
+        await Context.SaveChangesAsync();
+        accessEnded.HasMiniAppAccess(Evening).ShouldBeFalse();
+        studied20DaysAgo.HasMiniAppAccess(Evening).ShouldBeTrue();
 
         await Sut(everyone: true, pushEveryone: true).DispatchAsync(Evening, CancellationToken.None);
 
         Reminded(studied2DaysAgo, Times.Once());
-        Reminded(studied5DaysAgo, Times.Never());
+        Reminded(studied5DaysAgo, Times.Once());
+        Reminded(studied20DaysAgo, Times.Once());
+        Reminded(studied40DaysAgo, Times.Never());
         Reminded(neverStudied, Times.Never());
+        Reminded(accessEnded, Times.Never());
     }
+
+    [Test]
+    public async Task The_longer_the_pause_the_rarer_the_reminder()
+    {
+        var daily = await Learner(lastPlayed: Evening.AddDays(-1));
+        var everyOther = await Learner(lastPlayed: Evening.AddDays(-4));
+        var weekly = await Learner(lastPlayed: Evening.AddDays(-10));
+        var sut = Sut(everyone: true, pushEveryone: true);
+
+        // Seven days in a row, nobody comes back.
+        for (var day = 0; day < 7; day++) await sut.DispatchAsync(Evening.AddDays(day), CancellationToken.None);
+
+        // 1, 2, 3 days of pause — daily (days 0, 1, 2); 4–7 days of pause — every other day (days 4, 6).
+        Reminded(daily, Times.Exactly(5));
+        // 4, 6 days of pause — every other day (days 0, 2), then weekly from day 4 on: nothing until day 9.
+        Reminded(everyOther, Times.Exactly(2));
+        Reminded(weekly, Times.Once());
+    }
+
+    [TestCase(1, 1)]
+    [TestCase(3, 1)]
+    [TestCase(4, 2)]
+    [TestCase(7, 2)]
+    [TestCase(8, 7)]
+    [TestCase(30, 7)]
+    public void How_often(int daysAway, int expected) =>
+        DailyTaskReminderService.EveryDays(TimeSpan.FromDays(daysAway)).ShouldBe(expected);
 
     [Test]
     public async Task Not_when_the_bot_already_reminded_of_something_else_today()
