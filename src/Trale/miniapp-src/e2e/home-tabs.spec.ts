@@ -147,6 +147,22 @@ test('без доступа вкладка «Словарь» открывает
   await expect(page.getByTestId('home-tab-today')).toHaveAttribute('aria-selected', 'true')
 })
 
+test('отступ телефона пришёл после показа — кнопки квиза всё равно над панелью вкладок', async ({ page }) => {
+  await setup(page)
+  await page.goto('/?playwright=1&screen=vocabulary')
+  const quiz = page.getByRole('button', { name: 'все', exact: true }).last()
+  await expect(quiz).toBeVisible()
+  // Так делает main.tsx, когда Telegram сообщает отступ под полоску «домой».
+  await page.evaluate(() => {
+    document.documentElement.style.setProperty('--safe-b', '34px')
+    document.documentElement.style.setProperty('--safe-b-root', '34px')
+  })
+  await expect.poll(async () => {
+    const q = (await quiz.boundingBox())!
+    return (await page.getByTestId('home-tabs').boundingBox())!.y - (q.y + q.height)
+  }).toBeGreaterThanOrEqual(8)
+})
+
 test('пока набирают текст в словаре, панель вкладок прячется', async ({ page }) => {
   await setup(page)
   await page.goto('/?playwright=1&screen=vocabulary')

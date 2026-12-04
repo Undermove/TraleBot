@@ -5,6 +5,7 @@
 :root {
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-b-root: env(safe-area-inset-bottom, 0px);
   --paper: #F4EBD4;
   --paper-dark: #E8DCB8;
   --ink: #1A1612;
