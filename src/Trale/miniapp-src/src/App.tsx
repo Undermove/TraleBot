@@ -706,7 +706,8 @@ export default function App() {
       {tab ? (
         // Экран вкладки: нижний отступ «безопасной зоны» растёт на высоту панели — всё, что прижато к низу
         // (кнопки квиза в словаре, шторки), встаёт над ней, а не под неё.
-        <div className="contents" style={{ ['--safe-b' as any]: `calc(${rootSafeBottom()} + ${HOME_TAB_BAR_HEIGHT}px)` }}>
+        // При открытой клавиатуре панель вкладок скрыта, поэтому её высоту не добавляем: иначе кнопки висят над клавиатурой.
+        <div className="contents" style={{ ['--safe-b' as any]: keyboardOpen ? rootSafeBottom() : `calc(${rootSafeBottom()} + ${HOME_TAB_BAR_HEIGHT}px)` }}>
           <TabSwipe tab={tab} navigate={navigate} disabled={overlayOpen || keyboardOpen}
             renderTab={t => renderScreenOf(TABS.find(x => x.id === t)!.screen)}
             locked={isPro || isTrialActive ? undefined : VOCAB_LOCKED} onLocked={setPaywallFor}>

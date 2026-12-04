@@ -154,6 +154,12 @@ test('пока набирают текст в словаре, панель вк�
   await expect(page.getByTestId('home-tabs')).toBeVisible()
   await page.getByRole('textbox').first().focus()
   await expect(page.getByTestId('home-tabs')).toHaveCount(0)
+  // Кнопки квиза опускаются на место панели: под ними не остаётся пустой полосы над клавиатурой.
+  const quiz = page.getByRole('button', { name: 'все', exact: true }).last()
+  await expect.poll(async () => {
+    const q = (await quiz.boundingBox())!
+    return page.viewportSize()!.height - (q.y + q.height)
+  }).toBeLessThan(30)
 })
 
 test('профиль — кружок справа вверху, кнопка «Сегодня» видна без прокрутки', async ({ page }) => {
