@@ -24,6 +24,12 @@ namespace Application.Feedback;
 /// comes back through the same paywall answer. Until 04.12.2026 it offered a reminder in <see cref="RemindAfter"/>
 /// instead; reminders agreed to back then still go out (<see cref="DispatchAsync(DateTime, CancellationToken)"/>).</item>
 /// </list>
+/// And the catch-up, by itself (<see cref="DispatchAsync(DateTime, CancellationToken)"/>, the hourly worker):
+/// <list type="bullet">
+/// <item>whoever said «Дорого» and got no discount (answered before 02.12.2026) — one bot message with a button that
+/// gives the same discount when pressed (<see cref="ClaimOfferedDiscountAsync"/>);</item>
+/// <item>a discount that is about to run out unused — one last call <see cref="LastCallWithin"/> before the end.</item>
+/// </list>
 /// Every step is an app event <see cref="Event"/> with the step in <c>Target</c> (<see cref="Steps"/>).
 /// </summary>
 public class PaywallFollowUpService(
@@ -45,6 +51,37 @@ public class PaywallFollowUpService(
         public const string ReminderAccepted = "reminder_accepted";
         public const string ReminderSent = "reminder_sent";
         public const string ReminderOpened = "reminder_opened";
+        public const string OfferSent = "offer_sent";
+        public const string LastCallSent = "last_call_sent";
+    }
+
+    /// <summary>Trigger of the catch-up message with the discount button; once per person ever.</summary>
+    public const string OfferSource = "paywall_discount_offer";
+
+    /// <summary>Trigger of the last call before the discount runs out; once per person ever.</summary>
+    public const string LastCallSource = "paywall_discount_last";
+
+    /// <summary>The last call goes out when this much or less is left of the discount.</summary>
+    public static readonly TimeSpan LastCallWithin = TimeSpan.FromHours(14);
+
+    /// <summary>Tbilisi is UTC+4: nothing before 10:00 Tbilisi.</summary>
+    private const int FirstHourUtc = 6;
+
+    private static readonly TimeSpan Tbilisi = TimeSpan.FromHours(4);
+
+    public static readonly string OfferText =
+        "Помню твой ответ: Pro в TraleBot дороговат.\n\n" +
+        $"Даю скидку {PriceSchedule.DeclineDiscountPercent}% на любой тариф. Она действует 48 часов с момента, как нажмёшь кнопку, и даётся один раз.\n\n" +
+        "Дима, автор TraleBot";
+
+    public const string OfferButton = "Открыть со скидкой";
+
+    /// <summary>«Скидка 30% на Pro сгорит сегодня в 16:57 по Тбилиси…»</summary>
+    public static string LastCallText(DateTime endsAtUtc, DateTime nowUtc)
+    {
+        var ends = endsAtUtc + Tbilisi;
+        var day = ends.Date == (nowUtc + Tbilisi).Date ? "сегодня" : "завтра";
+        return $"Скидка {PriceSchedule.DeclineDiscountPercent}% на Pro сгорит {day} в {ends:HH:mm} по Тбилиси. Потом цена станет обычной, а второй раз скидка не даётся.";
     }
 
     /// <summary>The reminder comes on the day this long after the «да», at the person's usual hour.</summary>
@@ -118,6 +155,18 @@ public class PaywallFollowUpService(
     }
 
     /// <summary>
+    /// The button of the catch-up message was pressed: gives the discount to someone the message was sent to.
+    /// Null — nothing given: no such message, paid access, or the discount was given before.
+    /// </summary>
+    public async Task<DateTime?> ClaimOfferedDiscountAsync(Guid userId, DateTime nowUtc, CancellationToken ct)
+    {
+        var telegramId = await db.Users.Where(u => u.Id == userId).Select(u => (long?)u.TelegramId).FirstOrDefaultAsync(ct);
+        if (telegramId == null) return null;
+        if (!await db.NotificationTriggers.AnyAsync(t => t.UserId == telegramId && t.Source == OfferSource, ct)) return null;
+        return await GrantDiscountAsync(userId, nowUtc, ct);
+    }
+
+    /// <summary>
     /// The person said «да» to the reminder. Returns the day it comes; null — the person has paid access.
     /// Asked again while one is waiting — the same one stays.
     /// </summary>
@@ -166,6 +215,9 @@ public class PaywallFollowUpService(
     {
         if (nowUtc.Hour >= LastChanceHourUtc) return;
 
+        await SendLastCallsAsync(nowUtc, ct);
+        await SendOffersAsync(nowUtc, ct);
+
         var tomorrow = nowUtc.Date.AddDays(1);
         var due = await db.PaywallFollowUps
             .Where(f => f.Kind == PaywallFollowUpKind.Reminder && f.DoneAtUtc == null && f.DueAtUtc < tomorrow)
@@ -204,6 +256,78 @@ public class PaywallFollowUpService(
 
         // Dropped reminders, and the sender flags people who have blocked the bot as inactive — keep that.
         await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>
+    /// Whoever answered «Дорого» and has never had the discount gets one message with a button that gives it.
+    /// At the person's usual hour, one bot message a day (a busy day — tomorrow), once per person ever.
+    /// </summary>
+    private async Task SendOffersAsync(DateTime nowUtc, CancellationToken ct)
+    {
+        var answered = db.UserFeedback
+            .Where(f => f.Kind == UserFeedbackKind.PaywallDecline && f.Option == PaywallDeclineOptions.Expensive)
+            .Select(f => f.UserId);
+        var hadDiscount = db.PaywallFollowUps.Where(f => f.Kind == PaywallFollowUpKind.Discount).Select(f => f.UserId);
+        var offered = db.NotificationTriggers.Where(t => t.Source == OfferSource).Select(t => t.UserId);
+        var users = await db.Users
+            .Where(u => u.IsActive && u.NotificationsEnabled && answered.Contains(u.Id)
+                        && !hadDiscount.Contains(u.Id) && !offered.Contains(u.TelegramId))
+            .ToListAsync(ct);
+
+        foreach (var user in users)
+        {
+            if (user.HasActivePro(nowUtc)) continue;
+            if (!await IsTheirHourAsync(user, nowUtc, OfferSource, ct)) continue;
+            if (!await db.TryClaimNotificationTriggerAsync(user.TelegramId, OfferSource, null, nowUtc, DateTime.MinValue, ct)) continue;
+
+            db.AppEvents.Add(NewEvent(user.Id, Steps.OfferSent, PriceSchedule.DeclineDiscountPercent, nowUtc));
+            await db.SaveChangesAsync(ct);
+
+            _logger.LogInformation("Paywall discount offer to {TelegramId}", user.TelegramId);
+            await notifications.SendPaywallDiscountAsync(user, OfferText, OfferButton, claims: true, ct);
+        }
+    }
+
+    /// <summary>
+    /// A discount that runs out within <see cref="LastCallWithin"/> and was not used: one message, once per person ever.
+    /// Not at night and not on a day the bot already wrote — then it is simply not sent.
+    /// </summary>
+    private async Task SendLastCallsAsync(DateTime nowUtc, CancellationToken ct)
+    {
+        if (nowUtc.Hour < FirstHourUtc) return;
+
+        var until = nowUtc + LastCallWithin;
+        var called = db.NotificationTriggers.Where(t => t.Source == LastCallSource).Select(t => t.UserId);
+        var ending = await db.PaywallFollowUps
+            .Where(f => f.Kind == PaywallFollowUpKind.Discount && f.DoneAtUtc == null && f.DueAtUtc > nowUtc && f.DueAtUtc <= until)
+            .Join(db.Users, f => f.UserId, u => u.Id, (f, u) => new { Discount = f, User = u })
+            .Where(x => x.User.IsActive && x.User.NotificationsEnabled && !called.Contains(x.User.TelegramId))
+            .ToListAsync(ct);
+
+        foreach (var x in ending)
+        {
+            var user = x.User;
+            if (user.HasActivePro(nowUtc)) continue;
+            if (await DailyTaskReminderService.RemindedTodayAsync(db, user.TelegramId, nowUtc, except: LastCallSource, ct)) continue;
+            if (!await db.TryClaimNotificationTriggerAsync(user.TelegramId, LastCallSource, null, nowUtc, DateTime.MinValue, ct)) continue;
+
+            db.AppEvents.Add(NewEvent(user.Id, Steps.LastCallSent, null, nowUtc));
+            await db.SaveChangesAsync(ct);
+
+            _logger.LogInformation("Paywall discount last call to {TelegramId}", user.TelegramId);
+            await notifications.SendPaywallDiscountAsync(user, LastCallText(x.Discount.DueAtUtc, nowUtc), OfferButton, claims: false, ct);
+        }
+    }
+
+    /// <summary>The person's usual hour has come and the bot has not written to them today.</summary>
+    private async Task<bool> IsTheirHourAsync(User user, DateTime nowUtc, string source, CancellationToken ct)
+    {
+        var lastPlayed = await db.MiniAppUserProgresses
+            .Where(p => p.UserId == user.Id)
+            .Select(p => p.LastPlayedAtUtc)
+            .FirstOrDefaultAsync(ct);
+        if (nowUtc.Hour < DailyTaskReminderService.SendHourUtc(lastPlayed)) return false;
+        return !await DailyTaskReminderService.RemindedTodayAsync(db, user.TelegramId, nowUtc, except: source, ct);
     }
 
     /// <summary>A step the mini-app reports (<c>POST /api/miniapp/app-events</c> with <see cref="Event"/>).</summary>

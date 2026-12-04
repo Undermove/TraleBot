@@ -81,6 +81,11 @@ public interface IUserNotificationService
     /// </summary>
     Task SendPaywallReminderAsync(User user, string text, string button, CancellationToken ct);
 
+    /// <summary>The catch-up after «Дорого»: one web-app button into the paywall. <paramref name="claims"/> — the
+    /// button also asks for the one-time discount on the way (<c>offer=discount</c>, src <c>push_paywall_discount</c>);
+    /// otherwise the discount is already running and the message is the last call (src <c>push_paywall_discount_last</c>).</summary>
+    Task SendPaywallDiscountAsync(User user, string text, string button, bool claims, CancellationToken ct);
+
     /// <summary>
     /// A first-week message (see <c>FirstWeekNudgeService</c>): the text and one web-app button straight into
     /// the lesson, tagged <c>src=push_first_week_d&lt;day&gt;</c>. 403 → user flagged inactive; 429 → single retry.

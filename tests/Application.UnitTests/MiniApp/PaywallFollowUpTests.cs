@@ -23,6 +23,7 @@ public class PaywallFollowUpTests : CommandTestsBase
     private readonly PriceSchedule _prices = new() { RiseAtUtc = new DateTime(2026, 11, 30, 20, 0, 0, DateTimeKind.Utc) };
     private Mock<IUserNotificationService> _sender = null!;
     private readonly List<(long TelegramId, string Text, string Button)> _reminders = [];
+    private readonly List<(long TelegramId, string Text, string Button, bool Claims)> _discounts = [];
     private PaywallFollowUpService _sut = null!;
     private long _nextTelegramId = 77000;
 
@@ -32,9 +33,13 @@ public class PaywallFollowUpTests : CommandTestsBase
     public void SetUp()
     {
         _reminders.Clear();
+        _discounts.Clear();
         _sender = new Mock<IUserNotificationService>();
         _sender.Setup(s => s.SendPaywallReminderAsync(It.IsAny<User>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .Callback<User, string, string, CancellationToken>((u, t, b, _) => _reminders.Add((u.TelegramId, t, b)))
+            .Returns(Task.CompletedTask);
+        _sender.Setup(s => s.SendPaywallDiscountAsync(It.IsAny<User>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+            .Callback<User, string, string, bool, CancellationToken>((u, t, b, c, _) => _discounts.Add((u.TelegramId, t, b, c)))
             .Returns(Task.CompletedTask);
         _sut = new PaywallFollowUpService(Context, _sender.Object, NullLoggerFactory.Instance);
     }
@@ -312,5 +317,102 @@ public class PaywallFollowUpTests : CommandTestsBase
 
         second.ShouldBe(first);
         (await Context.PaywallFollowUps.CountAsync()).ShouldBe(1);
+    }
+
+    // ---- the catch-up ----
+
+    private async Task SaidExpensive(User user)
+    {
+        Context.UserFeedback.Add(new UserFeedback
+        {
+            Id = Guid.NewGuid(), UserId = user.Id, Kind = UserFeedbackKind.PaywallDecline,
+            Option = PaywallDeclineOptions.Expensive, CreatedAtUtc = Now.AddDays(-20)
+        });
+        await Context.SaveChangesAsync();
+    }
+
+    [Test]
+    public async Task Whoever_said_expensive_and_got_nothing_is_offered_the_discount_once_and_the_button_gives_it()
+    {
+        // Studies at 11:xx UTC (15:xx Tbilisi).
+        var user = await Person(lastPlayed: Now.Date.AddHours(11));
+        await SaidExpensive(user);
+
+        await _sut.DispatchAsync(Now.Date.AddHours(10), CancellationToken.None); // before the usual hour
+        _discounts.ShouldBeEmpty();
+        (await _sut.ClaimOfferedDiscountAsync(user.Id, Now, CancellationToken.None)).ShouldBeNull("no message — no discount by link");
+
+        await _sut.DispatchAsync(Now.Date.AddHours(11), CancellationToken.None);
+        await _sut.DispatchAsync(Now.Date.AddHours(12), CancellationToken.None);
+        await _sut.DispatchAsync(Now.Date.AddDays(1).AddHours(12), CancellationToken.None);
+
+        var sent = _discounts.ShouldHaveSingleItem();
+        sent.TelegramId.ShouldBe(user.TelegramId);
+        sent.Claims.ShouldBeTrue();
+        sent.Text.ShouldContain("30%");
+        sent.Button.ShouldBe(PaywallFollowUpService.OfferButton);
+
+        var pressed = Now.Date.AddDays(2).AddHours(9);
+        (await _sut.ClaimOfferedDiscountAsync(user.Id, pressed, CancellationToken.None)).ShouldBe(pressed.AddHours(48), "48 hours from the press");
+        (await Quote(user, pressed.AddHours(1))).DiscountEndsAtUtc.ShouldBe(pressed.AddHours(48));
+        (await _sut.ClaimOfferedDiscountAsync(user.Id, pressed.AddDays(5), CancellationToken.None)).ShouldBeNull("once ever");
+    }
+
+    [Test]
+    public async Task No_offer_for_those_who_had_the_discount_have_paid_access_or_said_something_else()
+    {
+        var had = await Person();
+        await SaidExpensive(had);
+        await _sut.GrantDiscountAsync(had.Id, Now.AddDays(-10), CancellationToken.None);
+
+        var pays = await Person();
+        await SaidExpensive(pays);
+        pays.IsPro = true;
+        pays.SubscribedUntil = Now.AddDays(30);
+
+        var other = await Person();
+        Context.UserFeedback.Add(new UserFeedback
+        {
+            Id = Guid.NewGuid(), UserId = other.Id, Kind = UserFeedbackKind.PaywallDecline,
+            Option = PaywallDeclineOptions.NotNow, CreatedAtUtc = Now.AddDays(-5)
+        });
+        await Context.SaveChangesAsync();
+
+        await _sut.DispatchAsync(Now.Date.AddHours(16), CancellationToken.None);
+
+        _discounts.ShouldBeEmpty();
+    }
+
+    [Test]
+    public async Task A_discount_about_to_run_out_unused_gets_one_last_call_in_the_daytime()
+    {
+        var user = await Person();
+        var endsAt = (await _sut.GrantDiscountAsync(user.Id, Now, CancellationToken.None))!.Value; // 3 December 08:00 UTC
+
+        await _sut.DispatchAsync(Now.AddDays(1).Date.AddHours(17), CancellationToken.None); // 15 hours left
+        await _sut.DispatchAsync(Now.AddDays(1).Date.AddHours(19), CancellationToken.None); // evening — silence
+        _discounts.ShouldBeEmpty();
+
+        await _sut.DispatchAsync(Now.AddDays(2).Date.AddHours(6), CancellationToken.None);
+        await _sut.DispatchAsync(Now.AddDays(2).Date.AddHours(7), CancellationToken.None);
+
+        var sent = _discounts.ShouldHaveSingleItem();
+        sent.Claims.ShouldBeFalse("the discount is already running");
+        sent.Text.ShouldBe(PaywallFollowUpService.LastCallText(endsAt, Now.AddDays(2).Date.AddHours(6)));
+        sent.Text.ShouldContain("сегодня в 12:00 по Тбилиси");
+    }
+
+    [Test]
+    public async Task No_last_call_for_a_discount_that_was_used()
+    {
+        var user = await Person();
+        await _sut.GrantDiscountAsync(user.Id, Now, CancellationToken.None);
+        var discount = await Context.PaywallFollowUps.SingleAsync();
+        discount.DoneAtUtc = Now.AddHours(3);
+        await Context.SaveChangesAsync();
+
+        await _sut.DispatchAsync(Now.AddDays(2).Date.AddHours(6), CancellationToken.None);
+
+        _discounts.ShouldBeEmpty();
     }
 }

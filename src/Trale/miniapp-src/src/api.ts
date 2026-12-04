@@ -974,6 +974,9 @@ export const feedback = {
    *  ещё один вопрос — что должно измениться («Пока не нужно»); null — просто спасибо. */
   paywallAnswer: (id: string, option: PaywallDeclineOption | PaywallNotNowReason, text: string) =>
     request<{ ok: boolean; followUp?: PaywallFollowUp | null }>('/api/miniapp/feedback/paywall-answer', { method: 'POST', body: JSON.stringify({ id, option, text }) }),
+  /** Кнопка сообщения со скидкой после «Дорого» (`offer=discount`): включает разовую скидку. null — не дана. */
+  paywallDiscount: () =>
+    request<{ ok: boolean; endsAtUtc: string | null }>('/api/miniapp/feedback/paywall-discount', { method: 'POST' }),
   /** «Написать автору». campaign — имя опроса, из которого пришли кнопкой «Написать подробнее». */
   send: (text: string, campaign?: string | null) =>
     request<{ ok: boolean }>('/api/miniapp/feedback', { method: 'POST', body: JSON.stringify({ text, campaign: campaign ?? null }) }),

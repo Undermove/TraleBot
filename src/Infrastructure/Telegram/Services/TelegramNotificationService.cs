@@ -456,6 +456,9 @@ public class TelegramNotificationService : IUserNotificationService
     public Task SendPaywallReminderAsync(Domain.Entities.User user, string text, string button, CancellationToken ct) =>
         SendPaywallLinkAsync(user, text, button, "push_paywall_reminder", ct);
 
+    public Task SendPaywallDiscountAsync(Domain.Entities.User user, string text, string button, bool claims, CancellationToken ct) =>
+        SendPaywallLinkAsync(user, text, button, claims ? "push_paywall_discount&offer=discount" : "push_paywall_discount_last", ct);
+
     /// <summary>A message with one web-app button that opens the paywall, tagged <paramref name="src"/>.</summary>
     private async Task SendPaywallLinkAsync(Domain.Entities.User user, string text, string button, string src, CancellationToken ct)
     {
