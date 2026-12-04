@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react'
 import Mascot from './Mascot'
-import { feedback, type PaywallFollowUp as FollowUp } from '../api'
+import { feedback, FEEDBACK_MAX_LENGTH, PAYWALL_NOT_NOW_REASONS, type PaywallFollowUp as FollowUp, type PaywallNotNowReason } from '../api'
 import { appEvents } from '../analytics/appEvents'
-import { tbilisiDay } from './ProPaywall'
 
 /**
  * Что показать в шторке покупки после ответа на «Что смутило?» (сервер решает, что именно, — PaywallFollowUpService):
  * «Дорого» — разовая скидка с обратным отсчётом, «Непонятно» — что даёт Pro и вопрос автору,
- * «Пока не нужно» — «Напомнить через 3 дня?». Один экран, одно главное действие, без прокрутки.
+ * «Пока не нужно» — ещё один вопрос, «Когда Pro станет нужен?». Один экран, одно главное действие, без прокрутки.
  */
 interface Props {
   followUp: FollowUp
+  /** Номер вопроса «Что смутило?» — к нему приписывается ответ на «Когда Pro станет нужен?». */
+  questionId?: string | null
   /** Скидка: вернуться к тарифам, где цены уже со скидкой. */
   onSeePrices: () => void
   /** «Задать вопрос» — экран «Написать автору». */
@@ -36,10 +37,10 @@ export function useCountdown(endsAtUtc: string | null | undefined): string {
   return `${pad(Math.floor(left / 3600))}:${pad(Math.floor((left % 3600) / 60))}:${pad(left % 60)}`
 }
 
-export default function PaywallFollowUp({ followUp, onSeePrices, onAskQuestion, onClose }: Props) {
+export default function PaywallFollowUp({ followUp, questionId, onSeePrices, onAskQuestion, onClose }: Props) {
   if (followUp.kind === 'discount') return <Discount followUp={followUp} onSeePrices={onSeePrices} onClose={onClose} />
   if (followUp.kind === 'unclear') return <Unclear onAskQuestion={onAskQuestion} onClose={onClose} />
-  return <Reminder followUp={followUp} onClose={onClose} />
+  return <Ask questionId={questionId} onClose={onClose} />
 }
 
 function Discount({ followUp, onSeePrices, onClose }: { followUp: FollowUp; onSeePrices: () => void; onClose: () => void }) {
@@ -106,50 +107,83 @@ function Unclear({ onAskQuestion, onClose }: { onAskQuestion?: () => void; onClo
   )
 }
 
-function Reminder({ followUp, onClose }: { followUp: FollowUp; onClose: () => void }) {
-  const [state, setState] = useState<'asking' | 'sending' | 'done' | 'error'>('asking')
-  const [remindAt, setRemindAt] = useState<string | null>(followUp.remindAtUtc ?? null)
+/**
+ * «Пока не нужно» может значить что угодно, поэтому спрашиваем ещё раз, точнее: когда Pro станет нужен.
+ * Ответ уходит в ту же запись, что и первый. Можно закрыть, не отвечая.
+ */
+function Ask({ questionId, onClose }: { questionId?: string | null; onClose: () => void }) {
+  const [reason, setReason] = useState<PaywallNotNowReason | null>(null)
+  const [text, setText] = useState('')
+  const [state, setState] = useState<'asking' | 'sending' | 'thanks' | 'error'>('asking')
 
-  async function yes() {
-    if (state === 'sending') return
+  async function send() {
+    if (!reason || !questionId || state === 'sending') return
     setState('sending')
     try {
-      const r = await feedback.paywallReminder()
-      if (!r.remindAtUtc) return onClose()
-      setRemindAt(r.remindAtUtc)
-      setState('done')
-      setTimeout(onClose, 1800)
+      await feedback.paywallAnswer(questionId, reason, text.trim())
+      setState('thanks')
+      setTimeout(onClose, 1400)
     } catch {
       setState('error')
     }
   }
 
-  if (state === 'done') {
+  if (state === 'thanks') {
     return (
-      <div className="flex flex-col items-center gap-2 py-6 text-center" data-testid="paywall-reminder-done">
-        <Mascot mood="cheer" size={72} />
-        <div className="font-sans text-[22px] font-extrabold text-jewelInk leading-tight">Договорились</div>
-        <div className="font-sans text-[14px] text-jewelInk-mid">{remindAt ? `Напомню ${tbilisiDay(remindAt)} в чате с ботом.` : 'Напомню в чате с ботом.'}</div>
+      <div className="py-8 text-center" data-testid="paywall-ask-thanks">
+        <div className="font-sans text-[20px] font-extrabold text-jewelInk leading-tight">Спасибо!</div>
+        <div className="font-sans text-[14px] text-jewelInk-mid mt-1">Теперь понятно, что делать дальше.</div>
       </div>
     )
   }
 
   return (
-    <div className="flex flex-col gap-3 pt-1" data-testid="paywall-reminder-ask">
-      <div className="flex justify-center"><Mascot mood="guide" size={72} /></div>
+    <div className="flex flex-col gap-2.5 pt-1" data-testid="paywall-ask">
       <div className="text-center">
-        <div className="font-sans text-[22px] font-extrabold text-jewelInk leading-tight">Напомнить через 3 дня?</div>
-        <div className="font-sans text-[14px] text-jewelInk-mid mt-1.5 leading-snug">
-          {remindAt ? `Пришлю одно сообщение в чат с ботом ${tbilisiDay(remindAt)}` : 'Пришлю одно сообщение в чат с ботом'} — примерно в то время, когда ты обычно занимаешься.
-        </div>
+        <div className="font-sans text-[20px] font-extrabold text-jewelInk leading-tight">Когда Pro станет нужен?</div>
       </div>
+
+      <div className="flex flex-col gap-2" role="radiogroup" aria-label="Когда Pro станет нужен?">
+        {PAYWALL_NOT_NOW_REASONS.map((o) => {
+          const selected = o.id === reason
+          return (
+            <button
+              key={o.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => setReason(o.id)}
+              className="text-left px-4 rounded-xl border-2 min-h-[44px] font-sans text-[15px] font-bold text-jewelInk transition-all"
+              style={{
+                borderColor: selected ? '#15100A' : 'rgba(21,16,10,0.18)',
+                background: selected ? '#FBF6EC' : '#FFFEFA',
+                boxShadow: selected ? '0 2px 0 #15100A' : 'none',
+              }}
+            >
+              {o.label}
+            </button>
+          )
+        })}
+      </div>
+
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        maxLength={FEEDBACK_MAX_LENGTH}
+        rows={1}
+        placeholder="Чего не хватает — своими словами"
+        aria-label="Своими словами"
+        className="w-full px-3 py-2 rounded-xl border-[1.5px] border-jewelInk/40 bg-white font-sans text-[14px] text-jewelInk resize-none"
+      />
+
       {state === 'error' && (
-        <div className="font-sans text-[13px] text-ruby text-center">Не получилось. Попробуй ещё раз.</div>
+        <div className="font-sans text-[13px] text-ruby text-center">Не получилось отправить. Попробуй ещё раз.</div>
       )}
-      <button type="button" onClick={yes} disabled={state === 'sending'} className="jewel-btn w-full min-h-[52px] font-sans text-[16px] font-extrabold mt-1" style={GOLD_BTN}>
-        {state === 'sending' ? 'Сохраняем…' : 'Да, напомни'}
+
+      <button type="button" onClick={send} disabled={!reason || state === 'sending'} className="jewel-btn w-full min-h-[52px] font-sans text-[16px] font-extrabold" style={GOLD_BTN}>
+        {state === 'sending' ? 'Отправляем…' : 'Отправить'}
       </button>
-      <button type="button" onClick={onClose} className={SECONDARY}>Не надо</button>
+      <button type="button" onClick={onClose} className={SECONDARY}>Закрыть</button>
     </div>
   )
 }

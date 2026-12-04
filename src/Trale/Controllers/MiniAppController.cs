@@ -706,7 +706,7 @@ public class MiniAppController : Controller
         }
 
         // The answer leads somewhere: «Дорого» — the one-time discount, «Непонятно» — what Pro gives and a question to
-        // the author, «Пока не нужно» — the offer of a reminder. Null — nothing more to show, just thanks.
+        // the author, «Пока не нужно» — one more question, what should change. Null — nothing more to show, just thanks.
         var followUp = await followUps.AfterAnswerAsync(user.Id, request.Option!, DateTime.UtcNow, ct);
         return Ok(new { ok = true, followUp });
     }

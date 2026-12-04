@@ -19,9 +19,10 @@ namespace Application.Feedback;
 /// <see cref="PriceSchedule.DeclineDiscountLasts"/>, once per person ever (<see cref="GrantDiscountAsync"/>). The price
 /// itself is <see cref="PriceSchedule.QuoteAsync"/> — the same place as the old prices and the old-prices offer.</item>
 /// <item>«Непонятно, что я получу» — the mini-app shows what Pro gives and a way to ask the author; nothing is stored.</item>
-/// <item>«Пока не нужно» — the offer of a reminder in <see cref="RemindAfter"/>; on «да» one bot message comes that day
-/// at the person's usual hour (<see cref="DispatchAsync(DateTime, CancellationToken)"/>, the hourly worker), no discount
-/// in it, button into the paywall (<c>src=push_paywall_reminder</c>).</item>
+/// <item>«Пока не нужно» — one more question, «Когда Pro станет нужен?» (<see cref="PaywallDeclineOptions.NotNowReasons"/>):
+/// «not now» can mean many things, and the answer is worth more than a reminder. Nothing is stored here — the answer
+/// comes back through the same paywall answer. Until 04.12.2026 it offered a reminder in <see cref="RemindAfter"/>
+/// instead; reminders agreed to back then still go out (<see cref="DispatchAsync(DateTime, CancellationToken)"/>).</item>
 /// </list>
 /// Every step is an app event <see cref="Event"/> with the step in <c>Target</c> (<see cref="Steps"/>).
 /// </summary>
@@ -76,9 +77,7 @@ public class PaywallFollowUpService(
             case PaywallDeclineOptions.Unclear:
                 return PaywallFollowUpOffer.Unclear;
             case PaywallDeclineOptions.NotNow:
-                var pending = await db.PaywallFollowUps.AnyAsync(
-                    f => f.UserId == userId && f.Kind == PaywallFollowUpKind.Reminder && f.DoneAtUtc == null, ct);
-                return pending ? null : PaywallFollowUpOffer.Reminder(nowUtc + RemindAfter);
+                return PaywallFollowUpOffer.Ask;
             default:
                 return null;
         }
@@ -215,15 +214,15 @@ public class PaywallFollowUpService(
 }
 
 /// <summary>What the mini-app shows after an answer to «Что смутило?».</summary>
-/// <param name="Kind"><c>discount</c> / <c>unclear</c> / <c>reminder</c>.</param>
+/// <param name="Kind"><c>discount</c> / <c>unclear</c> / <c>ask</c>.</param>
 /// <param name="EndsAtUtc">For the discount — when it ends.</param>
 /// <param name="Percent">For the discount — how much off.</param>
-/// <param name="RemindAtUtc">For the reminder — the day it would come.</param>
-public record PaywallFollowUpOffer(string Kind, DateTime? EndsAtUtc = null, int? Percent = null, DateTime? RemindAtUtc = null)
+public record PaywallFollowUpOffer(string Kind, DateTime? EndsAtUtc = null, int? Percent = null)
 {
     public static PaywallFollowUpOffer Discount(DateTime endsAtUtc) => new("discount", endsAtUtc, PriceSchedule.DeclineDiscountPercent);
     public static readonly PaywallFollowUpOffer Unclear = new("unclear");
-    public static PaywallFollowUpOffer Reminder(DateTime remindAtUtc) => new("reminder", RemindAtUtc: remindAtUtc);
+    /// <summary>«Пока не нужно» — ask what would have to change.</summary>
+    public static readonly PaywallFollowUpOffer Ask = new("ask");
 }
 
 public interface IPaywallReminderService

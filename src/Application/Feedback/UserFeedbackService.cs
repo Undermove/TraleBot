@@ -71,7 +71,8 @@ public class UserFeedbackService(ITraleDbContext db, ILoggerFactory loggerFactor
     public async Task<FeedbackOutcome> AnswerPaywallQuestionAsync(
         Guid userId, Guid questionId, string? option, string? text, CancellationToken ct)
     {
-        if (option == null || !PaywallDeclineOptions.All.Contains(option)) return FeedbackOutcome.UnknownOption;
+        var reason = PaywallDeclineOptions.IsNotNowReason(option);
+        if (option == null || !(reason || PaywallDeclineOptions.All.Contains(option))) return FeedbackOutcome.UnknownOption;
         text = Clean(text);
         if (text is { Length: > MaxTextLength }) return FeedbackOutcome.TooLong;
 
@@ -80,11 +81,15 @@ public class UserFeedbackService(ITraleDbContext db, ILoggerFactory loggerFactor
         if (question == null) return FeedbackOutcome.NotFound;
 
         question.Option = option;
-        question.Text = text;
+        // The second question («Когда Pro станет нужен?») adds to what was written at the first one.
+        question.Text = reason ? Join(question.Text, text) : text;
         question.UpdatedAtUtc = DateTime.UtcNow;
         await db.SaveChangesAsync(ct);
         return FeedbackOutcome.Saved;
     }
+
+    private static string? Join(string? first, string? second) =>
+        first == null ? second : second == null ? first : $"{first}\n{second}"[..Math.Min(first.Length + 1 + second.Length, MaxTextLength)];
 
     /// <summary>A free message from the mini-app. <paramref name="campaignKey"/> — the survey the
     /// person came from by "Написать подробнее"; a key of no existing campaign is dropped.</summary>
@@ -296,7 +301,9 @@ public class UserFeedbackService(ITraleDbContext db, ILoggerFactory loggerFactor
             recent.OrderByDescending(r => r.AtUtc).ToList(),
             paywall.Sum(c => c.Count),
             PaywallDeclineOptions.All
-                .Select(o => new OptionCount(o, paywall.Where(c => c.Option == o).Sum(c => c.Count))).ToList(),
+                .Select(o => new OptionCount(o, paywall.Where(c => c.Option == o
+                    // «Пока не нужно» counts its exact reasons too.
+                    || o == PaywallDeclineOptions.NotNow && PaywallDeclineOptions.IsNotNowReason(c.Option)).Sum(c => c.Count))).ToList(),
             messages,
             surveys);
     }

@@ -204,16 +204,16 @@ public class PaywallFollowUpTests : CommandTestsBase
     // ---- «Непонятно» and «Пока не нужно» ----
 
     [Test]
-    public async Task Unclear_shows_what_pro_gives_and_not_now_offers_a_reminder_in_three_days()
+    public async Task Unclear_shows_what_pro_gives_and_not_now_asks_what_should_change()
     {
         var user = await Person();
 
         (await _sut.AfterAnswerAsync(user.Id, PaywallDeclineOptions.Unclear, Now, CancellationToken.None))!.Kind.ShouldBe("unclear");
-        var reminder = await _sut.AfterAnswerAsync(user.Id, PaywallDeclineOptions.NotNow, Now, CancellationToken.None);
-        reminder!.Kind.ShouldBe("reminder");
-        reminder.RemindAtUtc.ShouldBe(Now.AddDays(3));
+        (await _sut.AfterAnswerAsync(user.Id, PaywallDeclineOptions.NotNow, Now, CancellationToken.None))!.Kind.ShouldBe("ask");
         (await _sut.AfterAnswerAsync(user.Id, PaywallDeclineOptions.Other, Now, CancellationToken.None)).ShouldBeNull();
-        (await Context.PaywallFollowUps.CountAsync()).ShouldBe(0, "nothing is stored until the person says yes");
+        foreach (var reason in PaywallDeclineOptions.NotNowReasons)
+            (await _sut.AfterAnswerAsync(user.Id, reason, Now, CancellationToken.None)).ShouldBeNull("the reason is the last step");
+        (await Context.PaywallFollowUps.CountAsync()).ShouldBe(0, "a question stores nothing here");
     }
 
     [Test]
@@ -312,7 +312,5 @@ public class PaywallFollowUpTests : CommandTestsBase
 
         second.ShouldBe(first);
         (await Context.PaywallFollowUps.CountAsync()).ShouldBe(1);
-        (await _sut.AfterAnswerAsync(user.Id, PaywallDeclineOptions.NotNow, Now.AddHours(3), CancellationToken.None))
-            .ShouldBeNull("a reminder is already waiting");
     }
 }
