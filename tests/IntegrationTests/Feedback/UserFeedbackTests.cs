@@ -345,6 +345,52 @@ public class UserFeedbackTests : TestBase
     }
 
     [Test]
+    public async Task Whoever_said_expensive_before_the_discount_existed_gets_a_message_and_its_button_gives_the_discount()
+    {
+        var person = await AccessEnded();
+        var id = await ClosePaywall(person);
+        await InScope(async sp =>
+        {
+            var db = sp.GetRequiredService<ITraleDbContext>();
+            var user = await db.Users.SingleAsync(u => u.Id == person.Id);
+            user.IsActive = true;
+            user.NotificationsEnabled = true;
+            var row = await db.UserFeedback.SingleAsync(f => f.Id == id);
+            row.Option = "expensive"; // answered when the answer led nowhere
+            return await db.SaveChangesAsync(CancellationToken.None);
+        });
+        var stranger = await AccessEnded();
+
+        (await Call(person.TelegramId, HttpMethod.Post, "/api/miniapp/feedback/paywall-discount")).Body
+            .GetProperty("ok").GetBoolean().Should().BeFalse("nothing was sent yet");
+
+        var mark = _telegram.Requests.Count;
+        var evening = DateTime.UtcNow.Date.AddHours(16);
+        await InScope(async sp =>
+        {
+            var followUps = sp.GetRequiredService<Application.Feedback.PaywallFollowUpService>();
+            await followUps.DispatchAsync(evening, CancellationToken.None);
+            await followUps.DispatchAsync(evening.AddHours(1), CancellationToken.None);
+            return 0;
+        });
+
+        var sent = _telegram.Requests.Skip(mark).OfType<Telegram.Bot.Requests.SendMessageRequest>()
+            .Where(r => r.ChatId.Identifier == person.TelegramId).ToList();
+        sent.Should().ContainSingle();
+        var button = ((Telegram.Bot.Types.ReplyMarkups.InlineKeyboardMarkup)sent[0].ReplyMarkup!).InlineKeyboard.Single().Single();
+        button.WebApp!.Url.Should().Contain("paywall=1").And.Contain("offer=discount").And.Contain("src=push_paywall_discount");
+
+        var (code, claimed) = await Call(person.TelegramId, HttpMethod.Post, "/api/miniapp/feedback/paywall-discount");
+        code.Should().Be(HttpStatusCode.OK);
+        claimed.GetProperty("endsAtUtc").GetDateTime().Should().BeCloseTo(DateTime.UtcNow.AddHours(48), TimeSpan.FromMinutes(1));
+        var plans = (await Call(person.TelegramId, HttpMethod.Get, "/api/miniapp/plans")).Body;
+        PlanStars(plans, "Month", "stars").Should().Be(104);
+
+        (await Call(stranger.TelegramId, HttpMethod.Post, "/api/miniapp/feedback/paywall-discount")).Body
+            .GetProperty("ok").GetBoolean().Should().BeFalse("the link alone gives nothing");
+    }
+
+    [Test]
     public async Task Not_now_asks_what_should_change_and_the_reason_lands_in_the_same_row()
     {
         var person = await AccessEnded();

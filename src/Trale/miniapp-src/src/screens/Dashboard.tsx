@@ -16,6 +16,7 @@ import TodayCard from '../daily/TodayCard'
 import StreakFreezeNote from '../today/StreakFreezeNote'
 import Header from '../components/Header'
 import { appEvents } from '../analytics/appEvents'
+import { feedback } from '../api'
 
 const XP_THRESHOLDS = Object.keys(XP_MILESTONES).map(Number)
 const STREAK_THRESHOLDS = Object.keys(STREAK_MILESTONES).map(Number)
@@ -111,12 +112,18 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
     if (typeof window === 'undefined') return
     const params = new URLSearchParams(window.location.search)
     if (params.get('paywall') === '1' && !isPro) {
-      setPaywall({ trigger: 'module' })
+      // Кнопка сообщения «даю скидку»: сначала включаем скидку, потом показываем цены — уже со скидкой.
+      if (params.get('offer') === 'discount') {
+        feedback.paywallDiscount().catch(() => {}).finally(() => setPaywall({ trigger: 'module' }))
+      } else {
+        setPaywall({ trigger: 'module' })
+      }
       // Напоминание, о котором человек сам попросил после «Пока не нужно», — его кнопка привела сюда.
       if (params.get('src') === 'push_paywall_reminder') appEvents.followUp('reminder_opened')
       // Strip the query so a manual reload doesn't keep popping the paywall
       const url = new URL(window.location.href)
       url.searchParams.delete('paywall')
+      url.searchParams.delete('offer')
       window.history.replaceState({}, '', url.toString())
     }
   }, [isPro])

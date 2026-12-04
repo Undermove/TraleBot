@@ -48,10 +48,10 @@ function plans(discountEndsAtUtc: string | null) {
   }
 }
 
-interface Calls { answers: any[]; messages: any[]; events: any[] }
+interface Calls { answers: any[]; claims: number; messages: any[]; events: any[] }
 
 async function setup(page: Page, followUp: object | null): Promise<Calls> {
-  const calls: Calls = { answers: [], messages: [], events: [] }
+  const calls: Calls = { answers: [], claims: 0, messages: [], events: [] }
   await page.addInitScript(() => {
     ;(window as any).Telegram = {
       WebApp: {
@@ -81,6 +81,11 @@ async function setup(page: Page, followUp: object | null): Promise<Calls> {
     if (f?.kind === 'discount') { discount = endsAt; f.endsAtUtc = endsAt }
     // The second question («Когда Pro станет нужен?») is the last step — nothing follows it.
     return route.fulfill({ json: { ok: true, followUp: calls.answers.length > 1 ? null : f } })
+  })
+  await page.route('**/api/miniapp/feedback/paywall-discount', (route) => {
+    calls.claims += 1
+    discount = endsAt
+    return route.fulfill({ json: { ok: true, endsAtUtc: endsAt } })
   })
   await page.route('**/api/miniapp/feedback', (route) => {
     calls.messages.push(route.request().postDataJSON())
@@ -228,4 +233,21 @@ test('the reminder button opens the paywall and is counted as opened', async ({ 
   await expect(page.getByRole('dialog', { name: 'Про-доступ' }).getByText('1 месяц')).toBeVisible()
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide')))
   await expect.poll(() => calls.events.some((e) => e.event === 'paywall_followup' && e.target === 'reminder_opened')).toBe(true)
+})
+
+test('the button of the «даю скидку» message turns the discount on and opens the plans with it', async ({ page }) => {
+  const calls = await setup(page, null)
+  await page.goto('/?paywall=1&src=push_paywall_discount&offer=discount&playwright=1')
+  const paywall = page.getByRole('dialog', { name: 'Про-доступ' })
+  await expect(paywall.getByTestId('paywall-discount')).toContainText(/Скидка 30% для тебя — ещё 47:59:\d\d/)
+  await expect(paywall.getByRole('button', { name: /Купить за 839 ⭐/ })).toBeVisible()
+  expect(calls.claims).toBe(1)
+  expect(new URL(page.url()).searchParams.get('offer')).toBeNull()
+})
+
+test('the last-call button opens the plans without asking for a second discount', async ({ page }) => {
+  const calls = await setup(page, null)
+  await page.goto('/?paywall=1&src=push_paywall_discount_last&playwright=1')
+  await expect(page.getByRole('dialog', { name: 'Про-доступ' }).getByText('1 месяц')).toBeVisible()
+  expect(calls.claims).toBe(0)
 })

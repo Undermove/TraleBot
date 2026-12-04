@@ -727,6 +727,22 @@ public class MiniAppController : Controller
         return Ok(new { ok = remindAt != null, remindAtUtc = remindAt });
     }
 
+    /// <summary>The button of the catch-up message after «Дорого» (<c>offer=discount</c>): gives the one-time discount
+    /// to someone the message was sent to. <c>endsAtUtc</c> — until when; null — nothing given.</summary>
+    [HttpPost("feedback/paywall-discount")]
+    public async Task<IActionResult> PaywallDiscount(
+        [FromServices] Application.Feedback.PaywallFollowUpService followUps, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        if (user == null)
+        {
+            return Unauthorized(new { error = "not_authenticated" });
+        }
+
+        var endsAt = await followUps.ClaimOfferedDiscountAsync(user.Id, DateTime.UtcNow, ct);
+        return Ok(new { ok = endsAt != null, endsAtUtc = endsAt });
+    }
+
     public class FeedbackMessageRequest
     {
         public string? Text { get; set; }
