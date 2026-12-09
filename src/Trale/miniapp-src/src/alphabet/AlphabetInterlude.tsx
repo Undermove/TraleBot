@@ -15,7 +15,7 @@ import { EXAM_SIZE, assembleRounds, lessonLetters, lessonSteps, morphWords, pair
 import { dialogueReady } from './games/dialogues'
 import { ALPHABET_LESSONS, lessonInfo, wordsUpToLesson } from './lessons'
 import { lessonFlow, type StepKind } from '../analytics/lessonEvents'
-import { recapLetter } from './known'
+import { metJustNow, recapLetter } from './known'
 
 /** Как шаг урока называется в аналитике (LessonEvents.StepKind). */
 export const STEP_KIND: Record<LessonStep['kind'], StepKind> = {
@@ -64,15 +64,19 @@ export function wordGamesFor(lessonId: number) {
   return { lesson, pool, index: Math.max(0, index), available }
 }
 
-export function useAlphabetLesson(moduleId: string, lessonId: number, questions: QuizQuestion[], _index: number) {
+export function useAlphabetLesson(moduleId: string, lessonId: number, questions: QuizQuestion[], _index: number, fromStart = false) {
   const on = moduleId === ALPHABET_MODULE
   const steps = useMemo(() => {
     if (!on) return []
     const g = wordGamesFor(lessonId)
     return lessonSteps(g.lesson, g.index, g.available)
   }, [on, lessonId])
-  const [at, setAt] = useState(0)
+  // Пришли прямо из знакомства: букву ა открыли минуту назад — её «вспомним» пропускаем, урок начинается с новой буквы.
+  // Номера шагов в аналитике не сдвигаются: первым просто стартует шаг 2.
+  const [at, setAt] = useState(() => (fromStart && steps[0]?.kind === 'intro' && metJustNow(lessonId, steps[0].letter) ? 1 : 0))
   const [finale, setFinale] = useState<Result | null>(null)
+  // Урок открыт без стартового экрана — «урок открыт» пишем отсюда (обычно его пишет стартовый экран).
+  useEffect(() => { if (on && fromStart) lessonFlow.open(moduleId, lessonId) }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const scene: AlphabetScene | null = on && questions.length && at < steps.length
     ? { kind: 'step', step: steps[at] }
@@ -109,17 +113,19 @@ export function useAlphabetLesson(moduleId: string, lessonId: number, questions:
   }
 }
 
-export default function AlphabetInterlude({ scene, lessonId, fraction, onExit, onDone, navigate }: {
+export default function AlphabetInterlude({ scene, lessonId, fraction, onExit, onDone, onMore, navigate }: {
   scene: AlphabetScene
   lessonId: number
   fraction: number
   onExit: () => void
   onDone: () => void
+  /** Первый урок новичка: главная кнопка праздника ведёт сразу в следующий урок. */
+  onMore?: () => void
   navigate: (s: Screen) => void
 }) {
   const { lesson, pool } = useMemo(() => wordGamesFor(lessonId), [lessonId])
   if (scene.kind === 'finale')
-    return <Finale lessonId={lessonId} slips={scene.result.wrongQuestions ?? []} onNext={onDone} onVocabulary={() => navigate({ kind: 'vocabulary-list' })} />
+    return <Finale lessonId={lessonId} slips={scene.result.wrongQuestions ?? []} onNext={onDone} onMore={onMore} onVocabulary={() => navigate({ kind: 'vocabulary-list' })} />
   const step = scene.step
   const common = { lesson: lesson.stage, fraction, onExit, onDone }
   switch (step.kind) {

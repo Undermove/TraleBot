@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import AudioChoiceCard from '../components/AudioChoiceCard'
 import Button from '../components/Button'
 import FeedbackBanner from '../components/FeedbackBanner'
@@ -15,6 +15,8 @@ import IntroInterlude, { useIntroLesson } from '../intro/IntroInterlude'
 import NumbersInterlude, { isNumbersGameLesson, useNumbersLesson } from '../numbers/NumbersInterlude'
 import MyDayInterlude, { isMyDayLesson, useMyDayLesson } from '../myday/MyDayInterlude'
 import { lessonPassed } from '../lessonPass'
+import { FIRST_LESSON, isNewcomer } from '../entryFlow'
+import { ALPHABET_LESSONS, positionOf } from '../alphabet/lessons'
 import { INTRO_MODULE, introExam } from '../intro/story'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -46,6 +48,10 @@ interface Props {
   setProgress: (p: ProgressState) => void
   authenticated: boolean
   navigate: (s: Screen) => void
+  /** Урок начат без стартового экрана (первый заход новичка) — см. Screen 'practice'. */
+  fromStart?: boolean
+  /** Урок пройден, а экран итога пропущен (с праздника сразу в следующий урок): App считает урок, как на итоге. */
+  onLessonCounted?: (moduleId: string, lessonId: number) => void
 }
 
 type Phase = 'loading' | 'answering' | 'checked' | 'error'
@@ -56,8 +62,12 @@ export default function Practice({
   progress,
   setProgress,
   authenticated,
-  navigate
+  navigate,
+  fromStart = false,
+  onLessonCounted
 }: Props) {
+  // Первый настоящий урок новичка (запоминаем при входе: к празднику урок уже будет в пройденных).
+  const firstEver = useRef(moduleId === FIRST_LESSON.moduleId && lessonId === FIRST_LESSON.lessonId && isNewcomer(progress)).current
   const [questions, setQuestions] = useState<QuizQuestion[]>([])
   const [index, setIndex] = useState(0)
   const [phase, setPhase] = useState<Phase>('loading')
@@ -72,7 +82,7 @@ export default function Practice({
   // Модуль «Алфавит»: урок — цепочка игр со знакомством с буквами и словами, короткая проверка, праздник.
   // Модуль «Знакомство»: урок — цепочка сцен истории (новая фраза, правило, игра), короткая проверка, праздник.
   const intro = useIntroLesson(moduleId, lessonId, questions)
-  const alphabetFlow = useAlphabetLesson(moduleId, lessonId, questions, index)
+  const alphabetFlow = useAlphabetLesson(moduleId, lessonId, questions, index, fromStart)
   // Модуль «Числа», уроки 1–10: уровень с игрой, потом короткая проверка.
   const numbersFlow = useNumbersLesson(moduleId, lessonId, questions)
   // Модуль «Мой день»: урок — игра, потом короткая проверка.
@@ -232,6 +242,9 @@ export default function Practice({
     )
   }
 
+  // После первого урока новичка — сразу следующий по порядку модуля (урок слов из только что открытых букв).
+  const nextAfterFirst = firstEver ? ALPHABET_LESSONS[positionOf(lessonId)] : undefined
+
   if (alphabetFlow.scene) {
     return (
       <AlphabetInterlude
@@ -240,6 +253,10 @@ export default function Practice({
         fraction={alphabetFlow.progress(index, questions.length)}
         onExit={() => navigate({ kind: 'lesson-theory', moduleId, lessonId })}
         onDone={() => alphabetFlow.sceneDone(navigate)}
+        onMore={nextAfterFirst ? () => {
+          onLessonCounted?.(moduleId, lessonId)
+          navigate({ kind: 'practice', moduleId, lessonId: nextAfterFirst.id, fromStart: true })
+        } : undefined}
         navigate={navigate}
       />
     )

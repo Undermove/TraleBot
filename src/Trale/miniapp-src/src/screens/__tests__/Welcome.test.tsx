@@ -69,7 +69,9 @@ describe('Welcome — the first minute of a new user, as a game', () => {
 
     await waitFor(() => expect(screen.getByTestId('welcome-win').textContent).toBe('Ты уже знаешь 1\u00a0букву и 1\u00a0слово'))
     expect(onComplete).toHaveBeenCalledTimes(1)
-    fireEvent.click(screen.getByText('продолжить алфавит →'))
+    // Праздник — не конец: строка «что дальше» и одна главная кнопка прямо в первый урок.
+    expect(screen.getByTestId('welcome-whats-next').textContent).toBe('В первом уроке — ещё две буквы')
+    fireEvent.click(screen.getByText('Дальше — первый урок, 2 минуты'))
     expect(onNext).toHaveBeenCalled()
 
     expect(trail()).toEqual([
@@ -82,13 +84,36 @@ describe('Welcome — the first minute of a new user, as a game', () => {
     ])
   }, 20_000)
 
-  it('can be skipped at once: still recorded (so it is not shown again) and leads to the alphabet', async () => {
+  it('can be left from any step: still recorded (so it is not shown again) and leads to the alphabet', async () => {
     const { onComplete, onBrowse } = renderWelcome()
-    await act(async () => { fireEvent.click(screen.getByTestId('welcome-skip')) })
+    fireEvent.click(screen.getByText('поехали →'))
+    await act(async () => { fireEvent.click(screen.getByLabelText('Назад')) })
     expect(onComplete).toHaveBeenCalledTimes(1)
     expect(screen.getByTestId('welcome-win').textContent).toMatch(/Начнём с алфавита/)
+    expect(screen.queryByTestId('welcome-whats-next')).toBeNull()
     expect(welcomeLetters()).toEqual([])
     fireEvent.click(screen.getByTestId('welcome-browse'))
     expect(onBrowse).toHaveBeenCalled()
+  })
+
+  it('«я уже знаю буквы» on the first screen: no letter, no celebration, the welcome lesson is not counted', async () => {
+    const onKnowsLetters = vi.fn()
+    const handlers = { onComplete: vi.fn(), onNext: vi.fn(), onBrowse: vi.fn() }
+    render(<Welcome {...handlers} onKnowsLetters={onKnowsLetters} />)
+    const link = screen.getByTestId('welcome-knows-letters')
+    expect(link.textContent).toBe('я уже знаю буквы')
+    fireEvent.click(link)
+    expect(onKnowsLetters).toHaveBeenCalledTimes(1)
+    expect(handlers.onComplete).not.toHaveBeenCalled()
+    expect(screen.queryByTestId('welcome-win')).toBeNull()
+    // В событиях — «пропустил» и «ушёл» на первом шаге знакомства.
+    expect(trail()).toEqual(['onboarding:0:greeting:lesson_open', 'onboarding:0:greeting:step_skip', 'onboarding:0:greeting:lesson_exit'])
+  })
+
+  it('when the first alphabet lesson is already done the main button keeps its old name', async () => {
+    const handlers = { onComplete: vi.fn(), onNext: vi.fn(), onBrowse: vi.fn() }
+    render(<Welcome {...handlers} firstLessonNext={false} start="win" />)
+    expect(screen.getByText('продолжить алфавит →')).toBeTruthy()
+    expect(screen.queryByTestId('welcome-whats-next')).toBeNull()
   })
 })

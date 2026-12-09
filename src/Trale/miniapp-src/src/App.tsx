@@ -4,7 +4,8 @@ import { cachedGift } from './today/gift'
 import { CatalogDto, ProgressState, Screen } from './types'
 import { defaultProgress, onProgressPublished, progressFromDto } from './progress'
 import { onOpenLessonModule } from './verbs/family/nav'
-import { resolveEntryScreen, hasEarnedXp, findFirstLesson } from './entryFlow'
+import { resolveEntryScreen, hasEarnedXp, findFirstLesson, lessonEntry } from './entryFlow'
+import { landingFromProfile, landingFromUrl, landingScreen } from './seoLanding'
 import { api } from './api'
 import Dashboard from './screens/Dashboard'
 import ModuleMap from './screens/ModuleMap'
@@ -205,9 +206,22 @@ export default function App() {
           setOnboardingHint((meData as any).onboardingHint ?? null)
           loadSeenHints(meData.uiHintsSeen)
         }
-        const hasLevel = meData?.level === 'beginner' || meData?.level === 'intermediate'
+        const knownLevel = meData?.level === 'beginner' || meData?.level === 'intermediate'
         // Доступ — из только что пришедшего профиля, а не из состояния: оно обновится лишь к следующей отрисовке.
         const hasAccess = Boolean(meData?.isPro || (meData as any)?.isTrialActive)
+        // Пришёл со страницы сайта про глагол или тему (метка seo_…) и открыл мини-апп впервые: сразу туда, за чем
+        // пришёл, без выбора уровня и знакомства с первой буквой (seoLanding.ts). Уровень ставим «уже что-то знаю»:
+        // так переход срабатывает один раз, а в следующий раз человек попадёт в «Курс».
+        const landing = !knownLevel && meData?.authenticated
+          ? landingFromUrl(new URLSearchParams(window.location.search)) ?? landingFromProfile((meData as any).landing)
+          : null
+        const landingTarget = landing ? landingScreen(landing, catalogData, hasAccess) : null
+        if (landingTarget) {
+          setUserLevel('intermediate')
+          api.setLevel('intermediate').catch(() => {})
+        }
+        const hasLevel = knownLevel || landingTarget !== null
+        const level = landingTarget ? 'intermediate' : meData?.level
         // ?screen=verb&verbId=… opens a verb card over the dictionary (see verbs/deepLink.ts).
         const verbLink = hasLevel
           ? resolveVerbDeepLink(new URLSearchParams(window.location.search), hasAccess)
@@ -239,16 +253,16 @@ export default function App() {
         // ?screen=admin-… — экран админки; кто не владелец, тому сервер ничего не отдаст, и экран скажет «Нет доступа».
         const adminScreen = meData?.authenticated ? parseAdminLink(query) : null
         if (adminScreen && isAdminScreen(adminScreen)) enterAdmin(adminScreen)
-        const deepLink = verbLink?.screen ?? reviewLink ?? adminScreen ?? feedbackLink ?? surveyLink ?? (hasLevel ? sectionLink ?? inviteLink ?? parseDeepLink(catalogData) : null)
+        const deepLink = landingTarget ?? verbLink?.screen ?? reviewLink ?? adminScreen ?? feedbackLink ?? surveyLink ?? (hasLevel ? sectionLink ?? inviteLink ?? parseDeepLink(catalogData) : null)
         if (deepLink) {
           // Consume the params so a later refresh/back doesn't re-force the deep-link.
           // Адрес экрана админки остаётся в строке — его можно скопировать и открыть снова.
-          window.history.replaceState({}, '', window.location.pathname + (verbLink?.search ?? (adminScreen ? window.location.search : '')))
+          window.history.replaceState({}, '', window.location.pathname + (landingTarget ? '' : verbLink?.search ?? (adminScreen ? window.location.search : '')))
         }
         // A push deep-link wins; otherwise resolveEntryScreen decides — a brand-new
         // user (level but no XP) gets the welcome lesson, and the dashboard hub is
         // revealed only once that first XP is earned. See entryFlow.resolveEntryScreen.
-        const entry = resolveEntryScreen({ hasLevel, progress: loadedProgress, catalog: catalogData })
+        const entry = resolveEntryScreen({ hasLevel, progress: loadedProgress, catalog: catalogData, level })
         if (deepLink === null || !needsPurchase(deepLink, hasAccess)) {
           setScreen(deepLink ?? entry)
           appEvents.ready(Boolean(meData?.authenticated))
@@ -285,7 +299,7 @@ export default function App() {
   function afterFeedback(from: Extract<Screen, { kind: 'feedback' }>): Screen {
     return from.from === 'profile' ? { kind: 'profile' } : entryScreen()
   }
-  const entryScreen = () => resolveEntryScreen({ hasLevel: userLevel !== null, progress, catalog: catalog! })
+  const entryScreen = () => resolveEntryScreen({ hasLevel: userLevel !== null, progress, catalog: catalog!, level: userLevel })
 
   function handleProPurchaseSuccess() {
     api.me().then((meData) => {
@@ -418,12 +432,15 @@ export default function App() {
     open(s)
   }
 
+  /** Урок пройден: счётчик уроков за сегодня и прирост на карте курса. */
+  function countLesson(moduleId: string, lessonId: number) {
+    setTodayLessons(incrementTodayLessons())
+    courseSession.noteResult(moduleId, lessonId)
+  }
+
   function open(s: Screen) {
     const LESSON_KINDS: ReadonlySet<Screen['kind']> = new Set(['lesson-theory', 'practice', 'result', 'practice-mistakes', 'mistakes-result'])
-    if (s.kind === 'result') {
-      setTodayLessons(incrementTodayLessons())
-      courseSession.noteResult(s.moduleId, s.lessonId)
-    }
+    if (s.kind === 'result') countLesson(s.moduleId, s.lessonId)
     // Карта курса: из урока, начатого на улице станции, возвращаемся на карту; ушли на другую вкладку — поход забыт.
     if (s.kind === 'module' && LESSON_KINDS.has(screen.kind)) s = moduleOrMap(s.moduleId)
     else if (homeTabOf(s) !== null && s.kind !== 'course') courseSession.forgetTrip()
@@ -511,11 +528,20 @@ export default function App() {
         // После знакомства — первый урок алфавита (ა там уже знакома); если он пройден — урок, который предложил бы хаб.
         const alphabetDone = (progress.completedLessons['alphabet-progressive'] ?? []).includes(1)
         const hasAlphabet = catalog.modules.some((m) => m.id === 'alphabet-progressive' && m.lessons.some((l) => l.id === 1))
-        const nextRef = hasAlphabet && !alphabetDone
+        const firstLessonNext = hasAlphabet && !alphabetDone
+        const nextRef = firstLessonNext
           ? { moduleId: 'alphabet-progressive', lessonId: 1 }
           : findFirstLesson(catalog, progress.completedLessons)
         return (
           <Welcome
+            firstLessonNext={firstLessonNext}
+            onKnowsLetters={() => {
+              // Читает буквы: ни знакомства, ни первого урока алфавита — «Курс» со всеми модулями. Уровень
+              // «уже что-то знаю» — чтобы и в следующий раз открывался «Курс», а не знакомство.
+              setUserLevel('intermediate')
+              if (authenticated) api.setLevel('intermediate').catch(() => {})
+              navigate({ kind: 'course' })
+            }}
             onComplete={() => {
               // The welcome lesson is recorded under its own "welcome" module id, so it
               // awards the first XP (flipping the entry gate to the dashboard) without
@@ -530,9 +556,8 @@ export default function App() {
                 .then((meData) => setOnboardingHint((meData as any).onboardingHint ?? null))
                 .catch(() => {})
             }}
-            onNext={() =>
-              navigate(nextRef ? { kind: 'lesson-theory', moduleId: nextRef.moduleId, lessonId: nextRef.lessonId } : { kind: 'dashboard' })
-            }
+            // Первый урок новичка открывается сразу с первого шага, без стартового экрана (entryFlow.lessonEntry).
+            onNext={() => navigate(nextRef ? lessonEntry(nextRef.moduleId, nextRef.lessonId, progress) : { kind: 'dashboard' })}
             onBrowse={() => navigate({ kind: 'dashboard' })}
           />
         )
@@ -548,7 +573,7 @@ export default function App() {
               }
               // Fresh user → welcome lesson (one-letter quick win); the dashboard hub is
               // revealed only after that first XP is earned.
-              navigate(afterOnboarding ?? resolveEntryScreen({ hasLevel: true, progress, catalog }))
+              navigate(afterOnboarding ?? resolveEntryScreen({ hasLevel: true, progress, catalog, level }))
               setAfterOnboarding(null)
             }}
           />
@@ -619,6 +644,10 @@ export default function App() {
       case 'practice':
         return (
           <Practice
+            // Свой экземпляр на каждый урок: с праздника первого урока человек идёт сразу в следующий.
+            key={`${screen.moduleId}:${screen.lessonId}`}
+            fromStart={screen.fromStart}
+            onLessonCounted={countLesson}
             moduleId={screen.moduleId}
             lessonId={screen.lessonId}
             progress={progress}
@@ -726,6 +755,10 @@ export default function App() {
           <>
             {proSuccessToast}
             <VerbsSection progress={progress} navigate={navigate} source={screen.source} onPurchaseSuccess={handleProPurchaseSuccess} />
+            {screen.verb && (
+              <VerbSheet verbId={screen.verb.verbId} highlight={screen.verb.highlight}
+                onClose={() => setScreen({ kind: 'verbs', source: screen.source })} />
+            )}
           </>
         )
       case 'vocabulary-quiz':

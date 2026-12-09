@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { playWelcome } from './welcome'
+import { questions } from './newcomer'
 
 // A newcomer's first minute leaves a trail in /api/miniapp/app-events: the app opened (with how long the page took
 // and from which client), loaded, the screens in order, and on hiding — the screen it was left on.
@@ -28,6 +29,7 @@ test('the first minute is tracked: open, load, screens, and where the app was le
   await page.route('**/api/miniapp/content', (route: any) => route.fulfill({ json: catalog }))
   await page.route('**/api/miniapp/me', (route: any) => route.fulfill({ json: freshMe }))
   await page.route('**/api/miniapp/activity-days*', (route: any) => route.fulfill({ json: { dates: [] } }))
+  await page.route('**/api/miniapp/modules/alphabet-progressive/lessons/1/questions', (route: any) => route.fulfill({ json: questions(1) }))
   await page.route('**/api/miniapp/progress/lesson-complete', (route: any) =>
     route.fulfill({ json: { xpEarned: 15, progress: { ...progress, xp: 15, completedLessons: { welcome: [1] } } } }))
 
@@ -40,8 +42,9 @@ test('the first minute is tracked: open, load, screens, and where the app was le
   expect(events.find(e => e.event === 'app_ready').target).toBeUndefined()
 
   await playWelcome(page)
-  await page.getByRole('button', { name: 'продолжить алфавит →' }).click()
-  await expect(page.getByTestId('lesson-opener')).toBeVisible()
+  await page.getByRole('button', { name: 'Дальше — первый урок, 2 минуты' }).click()
+  // Сразу первый шаг урока — без стартового экрана.
+  await expect(page.getByTestId('intro-stage')).toBeVisible()
 
   await page.evaluate(() => {
     Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true })

@@ -17,6 +17,7 @@ import StreakFreezeNote from '../today/StreakFreezeNote'
 import Header from '../components/Header'
 import { appEvents } from '../analytics/appEvents'
 import { feedback } from '../api'
+import { isNewcomer, lessonEntry } from '../entryFlow'
 
 const XP_THRESHOLDS = Object.keys(XP_MILESTONES).map(Number)
 const STREAK_THRESHOLDS = Object.keys(STREAK_MILESTONES).map(Number)
@@ -304,8 +305,9 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
                 navigate={navigate}
                 streak={progress.streak}
                 playedToday={todayLessons > 0 || progress.lastPlayedDate === localToday()}
-                firstTime={Object.values(progress.completedLessons).every(l => l.length === 0)}
-                hasXp={progress.xp > 0}
+                firstTime={isNewcomer(progress)}
+                // «Что нового» про призы — не на пути к первому уроку: новичку оно покажется после него.
+                hasXp={progress.xp > 0 && !isNewcomer(progress)}
                 onFeed={() => navigate({ kind: 'bombora-home' })}
                 greeting={isHungry ? 'Я проголодался — покорми' : recentlyFed ? 'Вкусно! Спасибо' : greeting.line1}
                 mascot={(mood) => (
@@ -821,22 +823,14 @@ function computeHero(
         eyebrow: 'молодец! ещё?',
         title: nextLesson.title,
         subtitle: `${nextModule.title} · урок ${nextModule.lessons.findIndex((l) => l.id === nextLesson!.id) + 1}`,
-        screen: {
-          kind: 'lesson-theory',
-          moduleId: nextModule.id,
-          lessonId: nextLesson.id
-        }
+        screen: lessonEntry(nextModule.id, nextLesson.id, progress)
       }
     } else {
       suggestion = {
         eyebrow: satiety === 'hungry' || satiety === 'sleeping' ? 'начать урок' : 'следующий урок',
         title: nextLesson.title,
         subtitle: `${nextModule.title} · урок ${nextModule.lessons.findIndex((l) => l.id === nextLesson!.id) + 1}`,
-        screen: {
-          kind: 'lesson-theory',
-          moduleId: nextModule.id,
-          lessonId: nextLesson.id
-        }
+        screen: lessonEntry(nextModule.id, nextLesson.id, progress)
       }
     }
   } else if (allDone) {

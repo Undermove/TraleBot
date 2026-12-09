@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { leaveWelcome } from './welcome'
 
 // Главная — «Сегодня»: Бомбора и один план дня. Всё остальное — вкладками внизу: «Курс» (все модули),
 // «Глаголы», «Словарь». У корней вкладок нет «Назад», из модуля «Назад» ведёт в «Курс», нажатия пишутся в AppEvents.
@@ -218,7 +219,7 @@ test('новичок после знакомства: «Начать первы�
   await setup(page, { ...me, progress: { ...me.progress, xp: 0, streak: 0, completedLessons: {} } })
   await page.goto('/?playwright=1')
   // Совсем новый попадает на знакомство с Бомборой, как и раньше.
-  await page.getByText('пропустить знакомство').click()
+  await leaveWelcome(page)
   await page.getByText('посмотреть все уроки').click()
   await expect(page.getByTestId('home-tabs')).toBeVisible()
   await expect(page.getByTestId('dashboard-suggestion').getByRole('button')).toHaveText('Начать первый урок')
