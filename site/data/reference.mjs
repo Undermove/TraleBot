@@ -46,7 +46,7 @@ export function referenceDefs(S, link) {
       card: 'Приветствия и вежливые слова',
       description: 'Как по-грузински здравствуйте, до свидания, спасибо, извините, как дела, да и нет: грузинское написание, перевод и чтение русскими буквами.',
       lead: 'Слова, с которых начинается любой разговор: поздороваться, поблагодарить, извиниться, переспросить.',
-      cta: CTA.phrases, related: ['/phrases/intro/', '/phrases/cafe/', '/grammar/alphabet/'],
+      cta: CTA.phrases, related: ['/phrases/intro/', '/phrases/cafe/', '/grammar/alphabet/', '/perevodchik/'],
       blocks: [
         { h2: 'Поздороваться и попрощаться', id: 'hello', short: 'Здравствуйте', items: [...S.list('intro', 1), ...S.list('intro', 2), ...S.list('intro', 3)], ru: { 'здравствуй': 'здравствуйте, привет' } },
         { h2: 'Спасибо, извините, да и нет', id: 'thanks', short: 'Спасибо', items: S.list('intro', 5) },
@@ -76,7 +76,7 @@ export function referenceDefs(S, link) {
       card: 'В кафе и ресторане',
       description: 'Как по-грузински заказать еду, попросить меню и счёт, сказать «очень вкусно»: фразы для кафе и ресторана с переводом и транскрипцией русскими буквами.',
       lead: 'Попросить меню, заказать, похвалить еду и попросить счёт.',
-      cta: CTA.phrases, related: ['/words/food/', '/words/numbers/', '/phrases/shopping/'],
+      cta: CTA.phrases, related: ['/words/food/', '/words/numbers/', '/phrases/shopping/', '/perevodchik/'],
       blocks: [
         { h2: 'Заказ и счёт', id: 'order', items: S.list('cafe', 2) },
         { h2: 'Как это звучит', id: 'dialogue', short: 'Диалог', dialogue: true, items: [...S.examples('cafe', 5), ...S.examples('cafe', 2), ...S.examples('cafe', 1), ...S.examples('cafe', 3)] },

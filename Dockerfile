@@ -11,6 +11,8 @@ RUN npm run build
 # Stage 1b: static SEO pages (verbs, phrasebook, words, grammar) → same wwwroot, alongside the SPA.
 # Pure HTML generated at build time from site/content and from the repo data below; owns sitemap.xml.
 # See site/README.md. The data files are read, never executed (paths: DATA_FILES in site/build.mjs).
+# /perevodchik/ also reads miniapp-src/src/intro/story.json, intro/audio.ts and the file list of
+# miniapp-src/public/audio (DICTIONARY_FILES in site/lib/data/dictionary.mjs) — already in this stage.
 WORKDIR /build/site
 COPY site/package.json site/package-lock.json ./
 RUN npm ci

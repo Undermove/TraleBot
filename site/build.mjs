@@ -10,12 +10,15 @@
 //   * data-driven:   /verbs/* from src/Trale/Verbs/verbs.json, /phrases/* and /words/* from the
 //                    lesson theory and lexicons, cross-verb tables in /grammar/ (lib/pages/*)
 //   * /learn/*:      English pages with a waitlist form, one per language (lib/pages/learn.mjs)
+//   * /perevodchik/: the phrasebook search and the Cyrillic transcriber (lib/pages/translator.mjs) — the one
+//                    page with a script; its dictionary is written next to it as slovar.json
 // Output: <out>/<section>/index.html, <out>/<section>/<slug>/index.html, <out>/sitemap.xml,
 //         plus everything from static/ copied to <out>/ (verification files, IndexNow key, og images).
 //
 // Rules (see ../CLAUDE.md → "Сайт vs мини-апп"):
 //  * never touch <out>/index.html or <out>/assets — those belong to the mini-app build
-//  * pages are pure HTML + inline CSS, no JS, no calls to /api (the /learn/ form is a plain POST to /waitlist)
+//  * pages are pure HTML + inline CSS, no JS, no calls to /api (the /learn/ form is a plain POST to /waitlist);
+//    the one exception is /perevodchik/, a tool: an inline script over data built here, still no /api
 //  * Georgian comes only from the repo data; the generator never invents a form
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, existsSync, copyFileSync } from 'node:fs'
@@ -34,6 +37,8 @@ import { SECTIONS, referenceDefs } from './data/reference.mjs'
 import { learnPages } from './lib/pages/learn.mjs'
 import { sayPage } from './lib/pages/say.mjs'
 import { SAY_SECTION, SAY } from './data/say.mjs'
+import { loadDictionary } from './lib/data/dictionary.mjs'
+import { translatorPage } from './lib/pages/translator.mjs'
 
 /** Every Georgian–Russian pair of the lessons, in source order: theory lists, theory examples, lexicons. */
 function phrasePool(theory, lexicons) {
@@ -207,7 +212,9 @@ ${related.length ? `<section class="related"><h2>${esc(page.relatedHeading || '�
 ${otherHubs.length ? `<section class="related"><h2>Другие разделы</h2>${renderCards(otherHubs)}</section>` : ''}
 ${page.backLink ? `<p style="margin-top:24px;font-size:14px"><a href="${page.backLink.path}">← ${esc(page.backLink.label)}</a></p>` : ''}`
 
-  const main = page.hub
+  const main = page.mainLd
+    ? page.mainLd
+    : page.hub
     ? {
         '@type': 'CollectionPage',
         name: page.h1,
@@ -239,7 +246,9 @@ ${page.backLink ? `<p style="margin-top:24px;font-size:14px"><a href="${page.bac
     body,
     ctaTag: page.ctaTag,
     breadcrumbs: page.crumbs,
-    updated: page.updated
+    updated: page.updated,
+    extraCss: page.extraCss,
+    script: page.script
   })
 }
 
@@ -318,7 +327,11 @@ function generatedPages(config, repoRoot, grammarSection) {
   refPages.push(...sayPages)
   refHubs.push(sayHub)
 
-  return { verbs, grammar, verbPages, verbsHub, refPages, refHubs }
+  // The phrasebook search and the transcriber: one page over every pair the product has.
+  const dictionary = loadDictionary(repoRoot, DATA_FILES, { theory, verbs })
+  const translator = translatorPage(dictionary, { config, verbs })
+
+  return { verbs, grammar, verbPages, verbsHub, refPages, refHubs, translator, dictionary }
 }
 
 export function build({
@@ -354,6 +367,9 @@ export function build({
       hubs.push(hub)
       pages.push(hub, ...gen.refPages.filter((p) => p.section === hub.section))
     }
+    // A section of one page: listed with the hubs so that every page links to it.
+    hubs.push(gen.translator)
+    pages.push(gen.translator)
   }
 
   // The English waitlist pages have their own layout and are written as they are.
@@ -368,11 +384,11 @@ export function build({
   }
 
   // Header and footer link to every section; the order is the order of importance.
-  const NAV_ORDER = ['verbs', 'phrases', 'kak-skazat', 'words', 'grammar']
+  const NAV_ORDER = ['verbs', 'phrases', 'kak-skazat', 'words', 'grammar', 'perevodchik']
   const NAV_LABEL = { verbs: 'Глаголы', grammar: 'Грамматика', 'kak-skazat': 'Как сказать' }
   const navHubs = [...hubs].sort((a, b) => (NAV_ORDER.indexOf(a.section) + 99) % 99 - (NAV_ORDER.indexOf(b.section) + 99) % 99)
-  const layoutConfig = { ...config, nav: navHubs.map((h) => ({ path: h.path, label: NAV_LABEL[h.section] || h.crumbs.at(-1).title })) }
-  const hubCards = navHubs.map((h) => ({ path: h.path, title: h.h1, description: h.description }))
+  const layoutConfig = { ...config, nav: navHubs.map((h) => ({ path: h.path, label: NAV_LABEL[h.section] || h.crumbs.at(-1).title, footerOnly: h.tool === true })) }
+  const hubCards = navHubs.map((h) => ({ path: h.path, title: h.card || h.h1, description: h.description }))
 
   // 2. write. Only the section folders we generate are cleaned; index.html/assets/audio stay untouched.
   for (const name of sectionNames) rmSync(join(outDir, name), { recursive: true, force: true })
@@ -383,6 +399,7 @@ export function build({
     const html = renderPage(layoutConfig, p, byPath, hubCards)
     mkdirSync(dirname(file), { recursive: true })
     writeFileSync(file, html)
+    for (const f of p.files || []) writeFileSync(join(dirname(file), f.name), f.content)
     bytes += Buffer.byteLength(html)
     written.push(p.path)
   }
@@ -399,7 +416,7 @@ export function build({
   const staticCount = copyStatic(staticDir, outDir)
 
   const drafts = pages.filter((p) => p.draft).length
-  return { outDir, written, drafts, staticCount, sections, pages, learn, bytes, verbs: gen?.verbs || [] }
+  return { outDir, written, drafts, staticCount, sections, pages, learn, bytes, verbs: gen?.verbs || [], dictionary: gen?.dictionary || null }
 }
 
 /** Freezes the slugs of verbs that are not in the lock yet. Existing entries are never rewritten. */

@@ -500,6 +500,9 @@ export default function LandingScreen({ botUsername }: Props) {
           <a href="/grammar/" className="underline underline-offset-4 decoration-jewelInk/30 hover:text-jewelInk">
             Грамматика грузинского
           </a>
+          <a href="/perevodchik/" className="underline underline-offset-4 decoration-jewelInk/30 hover:text-jewelInk">
+            Переводчик русскими буквами
+          </a>
           <a href="/learn/georgian/" lang="en" className="underline underline-offset-4 decoration-jewelInk/30 hover:text-jewelInk">
             Learn Georgian in English
           </a>
