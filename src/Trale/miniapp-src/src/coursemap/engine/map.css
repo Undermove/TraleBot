@@ -21,7 +21,7 @@
 .cm-root h1, .cm-root p { margin: 0; }
 
 /* камера — это прокрутка: высокая сцена, а её «кадр» прилип к верху */
-.cm-scroller { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; overflow-anchor: none; scrollbar-width: none; background: var(--ground); }
+.cm-scroller { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: none; /* none, not contain: on iOS «contain» still lets the list bounce at its ends, and the pinned map bounced away with it */ overflow-anchor: none; scrollbar-width: none; background: var(--ground); }
 .cm-scroller::-webkit-scrollbar { display: none; }
 .cm-scene { position: relative; }
 .cm-stage { position: sticky; top: 0; height: var(--cm-h, 100%); overflow: hidden; z-index: 2; }
