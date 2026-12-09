@@ -50,6 +50,11 @@ import { parseInviteLink } from './referralLink'
 import { campaignKeyFromUrl, campaignOpenSettled, lateCampaignOpen } from './campaignOpen'
 import { appEvents } from './analytics/appEvents'
 import { needsPurchase } from './paidGate'
+import CourseMapScreen from './coursemap/CourseMapScreen'
+import CourseMapNews, { forgetCourseMapNews, noteNewcomer, shouldShowCourseMapNews } from './coursemap/CourseMapNews'
+import { COURSE_LAB, courseMapOn } from './coursemap/flag'
+import { courseSession } from './coursemap/session'
+import { shouldShowTodayIntro } from './today/TodayIntro'
 
 function isInsideTelegram(): boolean {
   if (new URLSearchParams(window.location.search).get('playwright') === '1') return true
@@ -146,6 +151,19 @@ export default function App() {
   // Платный экран, куда человек шёл без доступа: поверх текущего экрана открыт экран покупки, после оплаты идём сюда.
   const [paywallFor, setPaywallFor] = useState<Screen | null>(null)
   useEffect(() => appEvents.screen(screen.kind), [screen.kind])
+  // Новая карта на вкладке «Курс»: только владельцу и только за его тумблером (coursemap/flag.ts).
+  const mapOn = courseMapOn(isOwner)
+  // «Что нового» про карту — один раз тем, кто учился до неё; после прошлого «что нового», а не вместе с ним.
+  const [mapNews, setMapNews] = useState(false)
+  useEffect(() => {
+    if (!mapOn || !catalog) return
+    const hasXp = hasEarnedXp(progress)
+    noteNewcomer(hasXp)
+    if (homeTabOf(screen) && shouldShowCourseMapNews(hasXp) && !shouldShowTodayIntro(hasXp)) setMapNews(true)
+  }, [mapOn, screen.kind, catalog])
+  /** Из урока, в который зашли с улицы станции, «к модулю» ведёт обратно на карту. */
+  const moduleOrMap = (moduleId: string): Screen =>
+    mapOn && courseSession.inLessonOf(moduleId) ? { kind: 'course' } : { kind: 'module', moduleId }
 
   // Load catalog + progress from backend on mount
   useEffect(() => {
@@ -308,7 +326,7 @@ export default function App() {
       } else if (screen.kind === 'survey') {
         setScreen(entryScreen())
       } else if (screen.kind === 'lesson-theory') {
-        setScreen({ kind: 'module', moduleId: screen.moduleId })
+        setScreen(moduleOrMap(screen.moduleId))
       } else if (screen.kind === 'practice') {
         setScreen({ kind: 'lesson-theory', moduleId: screen.moduleId, lessonId: screen.lessonId })
       } else if (screen.kind === 'vocabulary-quiz') {
@@ -317,12 +335,12 @@ export default function App() {
         if (screen.moduleId === 'vocabulary') {
           setScreen({ kind: 'vocabulary-list' })
         } else {
-          setScreen({ kind: 'module', moduleId: screen.moduleId })
+          setScreen(moduleOrMap(screen.moduleId))
         }
       } else if (screen.kind === 'practice-mistakes') {
-        setScreen({ kind: 'module', moduleId: screen.moduleId })
+        setScreen(moduleOrMap(screen.moduleId))
       } else if (screen.kind === 'mistakes-result') {
-        setScreen({ kind: 'module', moduleId: screen.moduleId })
+        setScreen(moduleOrMap(screen.moduleId))
       }
     }
     tg.BackButton.onClick(handler)
@@ -331,7 +349,7 @@ export default function App() {
         tg.BackButton.offClick(handler)
       } catch {}
     }
-  }, [screen, progress.xp, overlayOpen])
+  }, [screen, progress.xp, overlayOpen, mapOn])
 
   if (loadError) {
     return (
@@ -389,7 +407,11 @@ export default function App() {
   function open(s: Screen) {
     if (s.kind === 'result') {
       setTodayLessons(incrementTodayLessons())
+      courseSession.noteResult(s.moduleId, s.lessonId)
     }
+    // Карта курса: из урока, начатого на улице станции, возвращаемся на карту; ушли на другую вкладку — поход забыт.
+    if (s.kind === 'module' && screen.kind !== 'course') s = moduleOrMap(s.moduleId)
+    else if (homeTabOf(s) !== null && s.kind !== 'course') courseSession.forgetTrip()
     // Админка: у каждого экрана свой адрес, у каждой вкладки свой стек. Вглубь — с начала страницы,
     // обратно и при смене вкладки — туда, где страницу оставили.
     if (isAdminScreen(screen)) rememberScroll(screen, scrolledTo())
@@ -539,6 +561,15 @@ export default function App() {
           </>
         )
       case 'course':
+        if (mapOn) {
+          return (
+            <>
+              {proSuccessToast}
+              <CourseMapScreen catalog={catalog} progress={progress} navigate={navigate}
+                onShowNews={COURSE_LAB ? () => { forgetCourseMapNews(); setMapNews(true) } : undefined} />
+            </>
+          )
+        }
         return (
           <>
             {proSuccessToast}
@@ -716,6 +747,9 @@ export default function App() {
       ) : renderScreen()}
       {tab && !overlayOpen && !keyboardOpen && (
         <HomeTabBar active={tab} navigate={navigate} locked={isPro || isTrialActive ? undefined : VOCAB_LOCKED} onLocked={setPaywallFor} />
+      )}
+      {mapNews && mapOn && (
+        <CourseMapNews onOpenMap={() => { if (screen.kind !== 'course') navigate({ kind: 'course' }) }} onClose={() => setMapNews(false)} />
       )}
       {paywallFor && (
         <ProPaywall
