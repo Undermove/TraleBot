@@ -248,6 +248,19 @@ test('улица: дом открывает настоящий урок, пос�
   await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-street-city', 'cmap-lesson-city']))
 })
 
+test('стройка на карте — только у станций, которые сейчас в работе', async ({ page }) => {
+  await setup(page)
+  await openMap(page)
+  // «Читаю» пройдена, «Знакомлюсь» и «Город» начаты, остальное не начато: краны и леса только у начатых.
+  expect(await map(page, 'works')).toEqual(['meet', 'city'])
+  await shot(page, 'cranes-1-started-batumi')
+  for (const [id, name] of [['day', 'cranes-2-not-started-batumi'], ['city', 'cranes-3-started-tbilisi'], ['past', 'cranes-4-not-started-tbilisi'], ['before', 'cranes-5-not-started-further']]) {
+    await page.evaluate((st) => (window as any).__courseMap.hooks.go(st), id)
+    await idle(page)
+    await shot(page, name)
+  }
+})
+
 // Урок запущен не с улицы станции (ссылкой из пуша — так же его открывают «Сегодня» и задание дня).
 const longCity = { ...catalog, modules: catalog.modules.map((m) => m.id === 'city' ? { ...m, lessons: [...m.lessons, lesson(3, 'Счёт, пожалуйста')] } : m) }
 

@@ -268,14 +268,27 @@ const streets = [];                                         // cross streets {f,
     stations.forEach((n) => { if (n.lvl === lv && (!best || Math.abs(n.f - it.f) < Math.abs(best.f - it.f))) best = n; });
     it.q = best; it.dist = Math.hypot(it.x - best.x, (it.f - best.f) * 1.4); best.items.push(it);
   });
-  const scafCache = new Map(), CRANE = art.crane();
+  // a place is kept for the crane of every station (the list is sorted once); the crane itself comes with the work, see dress()
   stations.forEach((n) => {
     n.items.sort((a, b) => a.dist - b.dist);
-    if (!building(n)) return;                               // not written yet: builders' scaffolding on its houses, a crane by the platform
-    let k = 0; n.items.forEach((it) => { if (it.tree) return; if (k++ % 3 === 0) { const key = `${it.hw}.${it.hh}`; if (!scafCache.has(key)) scafCache.set(key, art.scaffold(it.hw, it.hh)); it.scaf = scafCache.get(key); } });
-    const cx = n.x < 0 ? -118 : 118; statics.push({ kind: 'd', x: cx, f: n.f + 34, sp: CRANE });
+    n.crane = { kind: 'd', x: n.x < 0 ? -118 : 118, f: n.f + 34, sp: null, crane: n }; statics.push(n.crane);
   });
 }
+// ---- builders stand only where the learner is at work right now: a station that is started and not finished.
+// Not started: a quiet pale quarter. At work: part of it in colour, scaffolding on the pale houses, a crane. Done: all in colour.
+const scafCache = new Map(); let CRANE = null;
+const inWork = (n) => { const d = n.d, a = d.exits.reduce((q, x) => q + x.done, 0), b = d.exits.reduce((q, x) => q + x.total, 0); return isOpen(n) ? left(d) > 0 && (d.done > 0 || a > 0) : a > 0 && a < b; };
+// the sprites are drawn only when the first such station appears; returns the new ones (for the atlas of the video card)
+function dress(n) {
+  n.work = inWork(n);
+  if (!n.work || n.dressed) return [];
+  n.dressed = true; const fresh = [];
+  if (!CRANE) { CRANE = art.crane(); fresh.push(CRANE); }
+  n.crane.sp = CRANE;
+  let k = 0; n.items.forEach((it) => { if (it.tree) return; if (k++ % 3 === 0) { const key = `${it.hw}.${it.hh}`; if (!scafCache.has(key)) { scafCache.set(key, art.scaffold(it.hw, it.hh)); fresh.push(scafCache.get(key)); } it.scaf = scafCache.get(key); } });
+  return fresh;
+}
+stations.forEach(dress);
 // stations, gates and sights are drawn in the same far-to-near order as the houses
 const PX = 44;
 stations.forEach((n) => { const dir = n.lvl === 0 || n.x < 0 ? 1 : -1; n.dir = dir; n.px = n.x + dir * PX; statics.push({ kind: 'S', x: n.px, f: n.f - 2, n }); });
@@ -322,7 +335,7 @@ exams.forEach((n) => { const xf = n.lvl < 3 ? `<i class="cm-xf" aria-label="пе
 const measure = () => plates.forEach((p) => { p.w = p.lab.offsetWidth; p.h = p.lab.offsetHeight; });
 function paintNode(n) {
   const d = n.d;
-  if (d.kind === 'station') n.p.target = d.done / d.total;
+  if (d.kind === 'station') { n.p.target = d.done / d.total; if (n.work) n.work = inWork(n); }
   if (d.kind === 'exam') { n.plate.lab.classList.toggle('cm-passed', d.passed); n.plate.lab.lastChild.textContent = d.passed ? 'сдан' : 'экзамен готовится'; }
 }
 nodes.forEach((n) => n.plate && paintNode(n));
@@ -936,7 +949,7 @@ function drawGL(now) {
         else if (e >= 1) { o.t0 = -1; gsp(o.spC, x, y - hop * 12 * s, s, s * (1 + hop)); }
         else { if (o.spark) { o.spark = false; burst(x, y - sp.h * s * 0.6, 5, 60); } gsp(sp, x, y, s); const pop = 1 + Math.sin(e * Math.PI) * 0.32; gsp(o.spC, x, y, s * pop, s * pop * (1 + Math.sin(e * Math.PI) * 0.12), white(Math.min(1, e * 1.6))); }
       }
-      if (o.scaf) gsp(o.scaf, x, y, s);
+      if (o.scaf && !o.on && o.q.work) gsp(o.scaf, x, y, s);
     } else if (o.kind === 'd') {
       if (x + o.sp.w * s < 0 || x - o.sp.w * s > VW) continue;
       gsp(o.sp, x, o.bob ? y + Math.sin(now / 800 + o.bob) * 1.4 * s : y, s);
@@ -970,7 +983,7 @@ function collect() {
   for (const t of traffic) if (t.f > LO && t.f < cam.f + 1100) DM.push(t);
   DM.sort(byF);
   let j = 0, k = 0; const m = DM.length;
-  for (const o of statics) { if (o.f < LO - 30 || o.f > (o.far ? HI : hiS)) continue; while (j < m && DM[j].f > o.f) DL[k++] = DM[j++]; DL[k++] = o; }
+  for (const o of statics) { if (o.f < LO - 30 || o.f > (o.far ? HI : hiS) || (o.crane && !o.crane.work)) continue; while (j < m && DM[j].f > o.f) DL[k++] = DM[j++]; DL[k++] = o; }
   while (j < m) DL[k++] = DM[j++];
   DL.length = k;
 }
@@ -998,7 +1011,7 @@ function draw(now) {
         else if (e >= 1) { o.t0 = -1; dsp(o.spC, x, y - hop * 12 * s, s, s * (1 + hop)); }
         else { if (o.spark) { o.spark = false; burst(x, y - sp.h * s * 0.6, 5, 60); } dsp(sp, x, y, s); const pop = 1 + Math.sin(e * Math.PI) * 0.32; c.globalAlpha = Math.min(1, e * 1.6); dsp(o.spC, x, y, s * pop, s * pop * (1 + Math.sin(e * Math.PI) * 0.12)); c.globalAlpha = 1; }
       }
-      if (o.scaf) dsp(o.scaf, x, y, s);
+      if (o.scaf && !o.on && o.q.work) dsp(o.scaf, x, y, s);
     } else if (o.kind === 'd') {
       if (x + o.sp.w * s < 0 || x - o.sp.w * s > VW) continue;
       dsp(o.sp, x, o.bob ? y + Math.sin(now / 800 + o.bob) * 1.4 * s : y, s);
@@ -1067,7 +1080,7 @@ const hooks = {
   quarter: (id) => { const n = N[id]; return { all: n.items.length, on: n.items.filter((i) => i.on).length }; },
   garlands: () => ({ all: garlands.length, lit: garlands.filter((g) => g.t0 !== 0).length }),
   perf: () => ({ soft: SOFT_GL, gl: !!G, mq: MQ, scale: scaleNow, quads: G ? G.quads : 0, pages: G ? G.pages.length : 0, quality: QUALITY, draws: PERF.n, drawMs: +(PERF.ms / (PERF.n || 1)).toFixed(2), groundMs: +(PERF.g / (PERF.n || 1)).toFixed(2), items: DL.length }),
-  button: () => mid(bgo), sound: () => sound.on, pulses: () => pulses, gains: () => gains.slice(), rings: () => ripples.length, arc: (id) => +N[id].p.value.toFixed(3),
+  button: () => mid(bgo), sound: () => sound.on, works: () => stations.filter((n) => n.work).map((n) => n.id), pulses: () => pulses, gains: () => gains.slice(), rings: () => ripples.length, arc: (id) => +N[id].p.value.toFixed(3),
   // how far to scroll so the node stands a little ahead of the lens
   toyScroll: (name) => Math.round(scrollOfF(clamp(toys[name].f - (name === 'boat' ? 430 : toys[name].lm.w > 150 ? 400 : 190), FMIN, FMAX)) - scroller.scrollTop),
   scrollFor: (id) => Math.round(scrollOfF(clamp(N[id].f - 230, FMIN, FMAX)) - scroller.scrollTop),
@@ -1251,6 +1264,7 @@ function update(line, { animate = true } = {}) {
       else { paintNode(n); if (left(d) === 0 && !n.feted && animate && where === 'map' && !playing) { n.feted = true; fete(n); } else if (animate && where === 'map') bloom(n); else { setQuarter(n, false); n.feted = left(d) === 0; } }
     } else if (d.done < was) { paintNode(n); n.feted = false; }
   }
+  { const fresh = stations.flatMap(dress); if (G && fresh.length) { let ok = false; try { fresh.forEach((sp) => G.add(sp)); ok = G.build(); } catch (e) { ok = false; } if (!ok) dropGL(); } }
   paintGoal(); setReach(animate); dirty = true;
   if (sel && mode !== 'hide' && !playing) paintBoard(sel, 1, true);
 }
