@@ -54,6 +54,8 @@ import CourseMapScreen from './coursemap/CourseMapScreen'
 import CourseMapNews, { forgetCourseMapNews, noteNewcomer, shouldShowCourseMapNews } from './coursemap/CourseMapNews'
 import { COURSE_LAB, courseMapOn } from './coursemap/flag'
 import { courseSession } from './coursemap/session'
+import { buildLine, ownStationOf } from './coursemap/line'
+import { loadLab } from './coursemap/lab/labState'
 import { shouldShowTodayIntro } from './today/TodayIntro'
 
 function isInsideTelegram(): boolean {
@@ -161,9 +163,21 @@ export default function App() {
     noteNewcomer(hasXp)
     if (homeTabOf(screen) && shouldShowCourseMapNews(hasXp) && !shouldShowTodayIntro(hasXp)) setMapNews(true)
   }, [mapOn, screen.kind, catalog])
-  /** Из урока, в который зашли с улицы станции, «к модулю» ведёт обратно на карту. */
-  const moduleOrMap = (moduleId: string): Screen =>
-    mapOn && courseSession.inLessonOf(moduleId) ? { kind: 'course' } : { kind: 'module', moduleId }
+  // Что уже пройдено к открытию мини-аппа: всё, что прибавится до показа карты, она покажет приростом.
+  useEffect(() => {
+    if (mapOn && catalog) courseSession.markOnce(buildLine(catalog, progress.completedLessons, COURSE_LAB ? loadLab() : {}).line)
+  }, [mapOn, catalog])
+  /**
+   * Выход из урока «к модулю». С картой урок станции (свой, не старая тема) ведёт на карту — откуда бы его ни запустили:
+   * с улицы станции — обратно на улицу, из «Сегодня», задания дня или по ссылке — на карту, к станции этого модуля.
+   * Старые темы и всё остальное — как раньше, в список уроков модуля.
+   */
+  const moduleOrMap = (moduleId: string): Screen => {
+    const station = mapOn ? ownStationOf(moduleId) : null
+    if (!station) return { kind: 'module', moduleId }
+    if (!courseSession.inLessonOf(moduleId)) { courseSession.forgetTrip(); courseSession.rememberStation(station) }
+    return { kind: 'course' }
+  }
 
   // Load catalog + progress from backend on mount
   useEffect(() => {
@@ -405,12 +419,13 @@ export default function App() {
   }
 
   function open(s: Screen) {
+    const LESSON_KINDS: ReadonlySet<Screen['kind']> = new Set(['lesson-theory', 'practice', 'result', 'practice-mistakes', 'mistakes-result'])
     if (s.kind === 'result') {
       setTodayLessons(incrementTodayLessons())
       courseSession.noteResult(s.moduleId, s.lessonId)
     }
     // Карта курса: из урока, начатого на улице станции, возвращаемся на карту; ушли на другую вкладку — поход забыт.
-    if (s.kind === 'module' && screen.kind !== 'course') s = moduleOrMap(s.moduleId)
+    if (s.kind === 'module' && LESSON_KINDS.has(screen.kind)) s = moduleOrMap(s.moduleId)
     else if (homeTabOf(s) !== null && s.kind !== 'course') courseSession.forgetTrip()
     // Админка: у каждого экрана свой адрес, у каждой вкладки свой стек. Вглубь — с начала страницы,
     // обратно и при смене вкладки — туда, где страницу оставили.

@@ -337,12 +337,12 @@ function setQuarter(n, animate, now = performance.now()) {
   return k;
 }
 stations.forEach((n) => { setQuarter(n, false); n.feted = left(n.d) === 0; });
-const ripples = [];
+const ripples = [], gains = []; let pulses = 0;
 function bloom(n) {                                         // back from a lesson: a ring runs out from the station and the quarter answers
   const now = performance.now(), k = setQuarter(n, true, now);
-  if (!REDUCED) ripples.push({ n, t0: now + 200 });
-  sound.chime(clamp(k + 2, 3, 7), n.d.n % 4, 0.1);
-  n.bump.velocity += 10; dirty = true; setReach(true);
+  if (!REDUCED) ripples.push({ n, t0: now + 120 }, { n, t0: now + 460 });
+  sound.pop(); sound.chime(clamp(k + 2, 3, 7), n.d.n % 4, 0.1);
+  n.bump.velocity += 16; pulses++; dirty = true; setReach(true);
 }
 
 // ---- how far the learner has come: the line is bright up to here and a pale planned track beyond.
@@ -1067,7 +1067,7 @@ const hooks = {
   quarter: (id) => { const n = N[id]; return { all: n.items.length, on: n.items.filter((i) => i.on).length }; },
   garlands: () => ({ all: garlands.length, lit: garlands.filter((g) => g.t0 !== 0).length }),
   perf: () => ({ soft: SOFT_GL, gl: !!G, mq: MQ, scale: scaleNow, quads: G ? G.quads : 0, pages: G ? G.pages.length : 0, quality: QUALITY, draws: PERF.n, drawMs: +(PERF.ms / (PERF.n || 1)).toFixed(2), groundMs: +(PERF.g / (PERF.n || 1)).toFixed(2), items: DL.length }),
-  button: () => mid(bgo), sound: () => sound.on,
+  button: () => mid(bgo), sound: () => sound.on, pulses: () => pulses, gains: () => gains.slice(), rings: () => ripples.length, arc: (id) => +N[id].p.value.toFixed(3),
   // how far to scroll so the node stands a little ahead of the lens
   toyScroll: (name) => Math.round(scrollOfF(clamp(toys[name].f - (name === 'boat' ? 430 : toys[name].lm.w > 150 ? 400 : 190), FMIN, FMAX)) - scroller.scrollTop),
   scrollFor: (id) => Math.round(scrollOfF(clamp(N[id].f - 230, FMIN, FMAX)) - scroller.scrollTop),
@@ -1246,6 +1246,7 @@ function update(line, { animate = true } = {}) {
     d.done = nd.done; d.total = nd.total;
     if (ext && n === sNode && ext.sync) ext.sync({ animate });
     if (d.done > was) {
+      gains.push({ id: d.id, from: was, to: d.done });
       if (where === 'street' && n === sNode) afterLesson(n);
       else { paintNode(n); if (left(d) === 0 && !n.feted && animate && where === 'map' && !playing) { n.feted = true; fete(n); } else if (animate && where === 'map') bloom(n); else { setQuarter(n, false); n.feted = left(d) === 0; } }
     } else if (d.done < was) { paintNode(n); n.feted = false; }

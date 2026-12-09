@@ -61,7 +61,7 @@ export default function CourseMapScreen({ catalog, progress, navigate, onShowNew
     let later: ReturnType<typeof setTimeout> | undefined
 
     const open = (h: CourseMapHouse) => {
-      courseSession.leave({ stationId: h.stationId, moduleId: h.moduleId, lessonId: h.kind === 'lesson' ? h.lessonId : undefined }, live.current.line)
+      courseSession.leave({ stationId: h.stationId, moduleId: h.moduleId, lessonId: h.kind === 'lesson' ? h.lessonId : undefined })
       live.current.navigate(h.kind === 'lesson' && h.lessonId != null
         ? { kind: 'lesson-theory', moduleId: h.moduleId, lessonId: h.lessonId }
         : { kind: 'module', moduleId: h.moduleId })
@@ -82,14 +82,17 @@ export default function CourseMapScreen({ catalog, progress, navigate, onShowNew
       if (cancelled) return
       const now = live.current.line
       const trip = courseSession.trip()
-      // Вернулись из урока: начинаем с того, что человек видел перед уходом, — новое пройденное расцветёт у него на глазах.
+      // С прошлого показа карты что-то пройдено (урок с улицы, из «Сегодня», задание дня): начинаем с того, что было, —
+      // прирост случится у человека на глазах.
       const before = courseSession.before(now)
       const station = trip && stationsOf(now).some((s) => s.id === trip.stationId) ? trip.stationId : null
+      const gained = before ? stationsOf(now).find((s, i) => s.done > stationsOf(before)[i].done)?.id ?? null : null
       map = createCourseMap(el, {
         line: clone(before ?? now),
         stats: { streak: live.current.progress.streak, xp: xpOf(live.current.progress) },
         sound: courseMapSound(),
-        startAt: station ?? courseSession.lastStation(),
+        // Сверху карта встаёт у станции, где случился прирост, — иначе там, где человек был в прошлый раз.
+        startAt: station ?? gained ?? courseSession.lastStation(),
         street: station && trip ? { moduleId: trip.moduleId, lessonId: trip.lessonId } : null,
         onOpen: open,
         onEvent: event,
@@ -99,7 +102,8 @@ export default function CourseMapScreen({ catalog, progress, navigate, onShowNew
       engine.current = map
       if (COURSE_MAP_TEST || LAB) (window as any).__courseMap = map
       appEvents.tap('cmap-open')
-      if (before) later = setTimeout(() => map?.update(clone(live.current.line)), 650)
+      if (before) later = setTimeout(() => { map?.update(clone(live.current.line)); courseSession.mark(live.current.line) }, 650)
+      else courseSession.mark(now)
       setReady(true)
     }
     boot().catch(() => { if (!cancelled) setFailed(true) })
@@ -115,7 +119,7 @@ export default function CourseMapScreen({ catalog, progress, navigate, onShowNew
   }, [epoch])
 
   // Прогресс изменился, пока карта на экране.
-  useEffect(() => { engine.current?.update(clone(built.line)) }, [built.line])
+  useEffect(() => { if (!engine.current) return; engine.current.update(clone(built.line)); courseSession.mark(built.line) }, [built.line])
   useEffect(() => { engine.current?.setStats({ streak: progress.streak, xp: xpOf(progress) }) }, [progress.streak, progress.xp, progress.xpSpent])
 
   const labActions = LAB ? {

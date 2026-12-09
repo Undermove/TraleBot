@@ -2,7 +2,7 @@ import type { LineItem } from './line'
 import { stationsOf } from './line'
 
 // Память карты на время работы мини-аппа. Пока идёт урок, экрана карты нет (он снят, холст освобождён),
-// поэтому здесь лежит, куда вернуться и что человек видел перед уходом: по разнице карта покажет прогресс.
+// поэтому здесь лежит, куда вернуться и что карта показывала в прошлый раз: по разнице она покажет прирост.
 
 export interface CourseTrip {
   stationId: string
@@ -11,38 +11,46 @@ export interface CourseTrip {
   lessonId?: number
 }
 
+/** Что пройдено на каждой станции: ключи уроков и счётчики старых тем. */
 type Seen = Record<string, { lessons: string[]; exits: Record<string, number> }>
 
+const seenOf = (line: LineItem[]): Seen => {
+  const now: Seen = {}
+  for (const s of stationsOf(line)) {
+    now[s.id] = { lessons: s.lessons.filter((l) => l.passed).map((l) => l.key), exits: Object.fromEntries(s.exits.map((x) => [x.id, x.done])) }
+  }
+  return now
+}
+
 let trip: CourseTrip | null = null
-/** Что было пройдено на каждой станции, когда человек уходил с карты: ключи уроков и счётчики старых тем. */
-let seen: Seen | null = null
+/** Что карта показывала в прошлый раз (а до первого показа — что было пройдено, когда мини-апп открылся). */
+let shown: Seen | null = null
 let lastStation: string | null = null
 let finished: { moduleId: string; lessonId: number } | null = null
 
 export const courseSession = {
-  /** С карты ушли в урок или в старую тему. */
-  leave(target: CourseTrip, line: LineItem[]) {
+  /** Мини-апп открылся: запоминаем, что уже пройдено. Всё, что прибавится до первого показа карты, она покажет приростом. */
+  markOnce(line: LineItem[]) { if (!shown) shown = seenOf(line) },
+  /** Карта показала это состояние: следующий прирост считается от него. */
+  mark(line: LineItem[]) { shown = seenOf(line) },
+  /** С улицы станции ушли в урок или в старую тему. */
+  leave(target: CourseTrip) {
     trip = target
     lastStation = target.stationId
     finished = null
-    const now: Seen = {}
-    for (const s of stationsOf(line)) {
-      now[s.id] = { lessons: s.lessons.filter((l) => l.passed).map((l) => l.key), exits: Object.fromEntries(s.exits.map((x) => [x.id, x.done])) }
-    }
-    seen = now
   },
-  /** Идёт ли поход с улицы в урок этого модуля: тогда «назад к модулю» ведёт на карту, а не в список уроков. */
+  /** Идёт ли поход с улицы в урок этого модуля: тогда после урока карта откроется на улице, а не сверху. */
   inLessonOf(moduleId: string): boolean {
     return trip !== null && trip.lessonId != null && trip.moduleId === moduleId
   },
-  /** Куда открыть карту: на улицу станции, с которой ушли. null — открыть как обычно. */
+  /** Куда открыть карту: на улицу станции, с которой ушли. null — открыть сверху, на карте. */
   trip: () => trip,
-  /** Ушли куда-то ещё (другая вкладка): на улицу возвращать уже не надо. Что было «до» — помним: карта покажет новое. */
+  /** Ушли куда-то ещё (другая вкладка, урок не с улицы): на улицу возвращать уже не надо. */
   forgetTrip() { trip = null },
-  /** Линия «как было перед уходом»: с неё карта начинает, чтобы новое пройденное расцвело на глазах. */
+  /** Линия «как карта выглядела в прошлый раз» — если с тех пор что-то прибавилось. С неё карта начинает, чтобы прирост случился на глазах. */
   before(line: LineItem[]): LineItem[] | null {
-    if (!seen) return null
-    const was = seen
+    if (!shown) return null
+    const was = shown
     let changed = false
     const out = line.map((x) => {
       if (x.kind !== 'station' || !was[x.id]) return x
@@ -55,8 +63,8 @@ export const courseSession = {
     })
     return changed ? out : null
   },
-  /** Карта открылась и всё показала: поход закончен. */
-  settle() { trip = null; seen = null },
+  /** Карта открылась там, куда вели: поход закончен. */
+  settle() { trip = null },
   rememberStation(id: string) { lastStation = id },
   lastStation: () => lastStation,
   /** Урок дошёл до экрана итога (нужно служебной панели стенда: «последний урок станции пройден»). */

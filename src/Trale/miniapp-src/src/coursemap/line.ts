@@ -131,6 +131,12 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
   return { line, unplaced }
 }
 
+/** Станция, для которой модуль — свой (его уроки стоят домами на её улице), а не старая тема. */
+export function ownStationOf(moduleId: string): string | null {
+  for (const d of COURSE_LINE) if (!('exam' in d) && d.main.includes(moduleId)) return d.id
+  return null
+}
+
 export const stationsOf = (line: LineItem[]) => line.filter((x): x is LineStation => x.kind === 'station')
 
 /** Все модули, до которых можно дойти с карты: уроками станции или домом «старая тема». */

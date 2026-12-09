@@ -38,7 +38,7 @@ const question = {
   hints: {}, lemma: '', question: 'Я иду в дом', options: [], answerIndex: 0, explanation: ''
 }
 
-async function setup(page: Page, who: typeof owner = owner) {
+async function setup(page: Page, who: typeof owner = owner, content: typeof catalog = catalog) {
   const taps: string[] = []
   await page.addInitScript(() => {
     const back = { visible: false, handler: null as null | (() => void) }
@@ -58,7 +58,7 @@ async function setup(page: Page, who: typeof owner = owner) {
     }
   })
   await page.route('https://telegram.org/**', r => r.fulfill({ body: '', contentType: 'text/javascript' }))
-  await page.route('**/api/miniapp/content', r => r.fulfill({ json: catalog }))
+  await page.route('**/api/miniapp/content', r => r.fulfill({ json: content }))
   await page.route('**/api/miniapp/me', r => r.fulfill({ json: who }))
   await page.route('**/api/miniapp/activity-days*', r => r.fulfill({ json: { dates: [] } }))
   await page.route('**/api/miniapp/plans', r => r.fulfill({ json: { plans: [{ id: 'Month', payloadId: 'p', stars: 100, durationDays: 30, title: '1 месяц', description: '30 дней' }] } }))
@@ -246,6 +246,59 @@ test('улица: дом открывает настоящий урок, пос�
   expect(await state(page, 'city')).toMatchObject({ done: 2, total: 2 })
 
   await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-street-city', 'cmap-lesson-city']))
+})
+
+// Урок запущен не с улицы станции (ссылкой из пуша — так же его открывают «Сегодня» и задание дня).
+const longCity = { ...catalog, modules: catalog.modules.map((m) => m.id === 'city' ? { ...m, lessons: [...m.lessons, lesson(3, 'Счёт, пожалуйста')] } : m) }
+
+async function lessonByLink(page: Page, query: string) {
+  await setup(page, owner, longCity)
+  const after = { ...progress, xp: 140, completedLessons: { ...progress.completedLessons, city: [1, 2] } }
+  await page.route('**/api/miniapp/progress/lesson-complete', r => r.fulfill({ json: { xpEarned: 20, progress: after } }))
+  await page.goto(`/?playwright=1&${query}&moduleId=city&lessonId=2`)
+  await page.getByRole('button', { name: 'სახლში' }).click()
+  await page.getByRole('button', { name: /Проверить/i }).click()
+  await page.getByRole('button', { name: /Далее/i }).click()
+  await page.getByRole('button', { name: /к карте уроков/i }).first().click()
+}
+
+test('урок не с улицы: «к карте уроков» ведёт на новую карту, и прирост станции случается на глазах', async ({ page }) => {
+  await lessonByLink(page, 'coursemap=1')
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  await expect(page.getByTestId('home-tab-course')).toHaveAttribute('aria-selected', 'true')
+  // Карта открыта сверху, у станции этого модуля.
+  expect(await map(page, 'at')).toBe('city')
+  expect(await map(page, 'where')).toBe('map')
+  // Она началась с «как было» (один урок из трёх) и через мгновение сделала «пульк»: счёт вырос у неё на глазах,
+  // от станции пошли кольца, дуга на шайбе доросла.
+  await expect.poll(async () => (await state(page, 'city')).done).toBe(2)
+  expect(await map(page, 'gains')).toEqual([{ id: 'city', from: 1, to: 2 }])
+  expect(await map(page, 'pulses')).toBe(1)
+  await shot(page, '9-gain-pulse')
+  await idle(page)
+  await expect.poll(async () => Math.abs((await map<number>(page, 'arc', 'city')) - 2 / 3)).toBeLessThan(0.02) // пружина дуги успокоилась на двух третях
+  await expect(page.getByTestId('course-map-go')).toContainText('2 из 3')
+  await expect(page.getByTestId('course-map-go')).toContainText('Урок 3')
+  // Шайба станции стоит над карточкой, не под ней.
+  const where = await map<{ selected: number[] }>(page, 'layout')
+  expect(where.selected[1]).toBeLessThan((await page.getByTestId('course-map-board').boundingBox())!.y)
+  await expect(page.locator('.cm-fete')).toBeHidden()
+
+  // Прирост показан один раз: при следующем открытии карта просто стоит на станции.
+  await page.getByTestId('home-tab-vocab').click()
+  await page.getByTestId('home-tab-course').click()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  expect(await map(page, 'at')).toBe('city')
+  expect(await state(page, 'city')).toMatchObject({ done: 2, total: 3 })
+  await page.waitForTimeout(1200)
+  expect(await map(page, 'gains')).toEqual([])
+  expect(await map(page, 'pulses')).toBe(0)
+})
+
+test('карта выключена: тот же путь ведёт в прежний список уроков модуля', async ({ page }) => {
+  await lessonByLink(page, 'coursemap=0')
+  await expect(page.getByTestId('lesson-btn-3')).toBeVisible()
+  await expect(page.getByTestId('course-map')).toHaveCount(0)
 })
 
 test('платный урок без доступа: с улицы, как и везде, открывается экран покупки', async ({ page }) => {
