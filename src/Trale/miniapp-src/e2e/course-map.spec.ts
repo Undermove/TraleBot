@@ -1,0 +1,454 @@
+import { test, expect, type Page } from '@playwright/test'
+import { mkdirSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+// Вкладка «Курс» как карта-путешествие. Пока её видит только владелец, включивший тумблер в админке
+// (в тестах — ?coursemap=1). Станция собирается из настоящих модулей каталога, дом на её улице открывает
+// настоящий урок, а после урока прогресс виден на улице и на карте. Всем остальным — прежний список модулей.
+
+test.use({ viewport: { width: 390, height: 844 } })
+
+const progress = {
+  xp: 120, streak: 3, lastPlayedAtUtc: null, xpSpent: 20, totalTreatsGiven: 0, lastFedAtUtc: null, lastTreatIndex: null,
+  completedLessons: { 'alphabet-progressive': [1, 2], intro: [1], city: [1], cases: [1] } as Record<string, number[]>
+}
+const owner = {
+  authenticated: true, isPro: true, isTrialActive: false, trialDaysLeft: 0, hasAccess: true, isOwner: true,
+  level: 'beginner', vocabularyCount: 1, progress
+}
+
+const lesson = (id: number, title: string) => ({ id, title, short: `У${id}`, theory: { title, goal: 'g', blocks: [] } })
+const catalog = {
+  botUsername: 'TraleBot', miniAppEnabled: true,
+  modules: [
+    { id: 'alphabet-progressive', title: 'Алфавит', emoji: '', description: '', lessons: [lesson(1, 'Первые буквы'), lesson(2, 'Ещё буквы')] },
+    { id: 'intro', title: 'Знакомство', emoji: '', description: '', lessons: [lesson(1, 'Привет'), lesson(2, 'Как тебя зовут')] },
+    { id: 'numbers', title: 'Числа', emoji: '', description: '', lessons: [lesson(91, 'Сколько стоит')] },
+    { id: 'my-day', title: 'Мой день', emoji: '', description: '', lessons: [lesson(1, 'Утро'), lesson(2, 'Вечер')] },
+    { id: 'city', title: 'Город', emoji: '', description: '', lessons: [lesson(1, 'Такси до центра'), lesson(2, 'Столик на двоих')] },
+    { id: 'cases', title: 'Падежи', emoji: '', description: '', lessons: [lesson(1, 'Куда'), lesson(2, 'Где')] },
+    { id: 'my-vocabulary', title: 'Мой словарь', emoji: '', description: '', lessons: [] }
+  ]
+}
+
+const question = {
+  id: 'q1', questionType: 'sentence-builder', targetSentence: { ru: 'Я иду в дом' }, level: 1,
+  correctOrder: ['მე', 'სახლში', 'მივდივარ'], chipPool: ['სახლში', 'ვარ', 'გახვედი'],
+  presetPositions: [{ position: 0, token: 'მე' }, { position: 2, token: 'მივდივარ' }],
+  hints: {}, lemma: '', question: 'Я иду в дом', options: [], answerIndex: 0, explanation: ''
+}
+
+async function setup(page: Page, who: typeof owner = owner, content: typeof catalog = catalog) {
+  const taps: string[] = []
+  await page.addInitScript(() => {
+    const back = { visible: false, handler: null as null | (() => void) }
+    ;(window as any).__back = back
+    ;(window as any).__appEventsOn = true
+    ;(window as any).Telegram = {
+      WebApp: {
+        initData: 'user=%7B%22id%22%3A123456%7D',
+        BackButton: {
+          show: () => { back.visible = true }, hide: () => { back.visible = false },
+          onClick: (h: () => void) => { back.handler = h }, offClick: () => { back.handler = null }
+        },
+        MainButton: { show: () => {}, hide: () => {} },
+        HapticFeedback: { impactOccurred: () => {}, notificationOccurred: () => {} },
+        openTelegramLink: () => {}, onEvent: () => {}, offEvent: () => {}
+      }
+    }
+  })
+  await page.route('https://telegram.org/**', r => r.fulfill({ body: '', contentType: 'text/javascript' }))
+  await page.route('**/api/miniapp/content', r => r.fulfill({ json: content }))
+  await page.route('**/api/miniapp/me', r => r.fulfill({ json: who }))
+  await page.route('**/api/miniapp/activity-days*', r => r.fulfill({ json: { dates: [] } }))
+  await page.route('**/api/miniapp/plans', r => r.fulfill({ json: { plans: [{ id: 'Month', payloadId: 'p', stars: 100, durationDays: 30, title: '1 месяц', description: '30 дней' }] } }))
+  await page.route('**/api/miniapp/vocabulary', r => r.fulfill({ json: { items: [], verbs: [], starterItems: [] } }))
+  await page.route('**/api/miniapp/daily-task', r => r.fulfill({ status: 404, json: {} }))
+  await page.route('**/api/miniapp/modules/*/lessons/*/questions', r => r.fulfill({ json: [question] }))
+  await page.route('**/api/miniapp/progress/answer', r => r.fulfill({ json: { xpEarned: 0, progress: who.progress } }))
+  await page.route('**/api/miniapp/app-events', r => {
+    for (const e of r.request().postDataJSON().events) if (e.event === 'tap') taps.push(e.target)
+    return r.fulfill({ status: 204 })
+  })
+  return { taps }
+}
+
+const map = <T>(page: Page, fn: string, ...args: unknown[]) =>
+  page.evaluate(([f, a]) => (window as any).__courseMap.hooks[f as string](...(a as unknown[])), [fn, args]) as Promise<T>
+const idle = (page: Page) => expect.poll(() => map<boolean>(page, 'busy'), { timeout: 15_000 }).toBe(false)
+const state = async (page: Page, id: string) => (await map<{ id: string; done: number; total: number }[]>(page, 'state')).find((s) => s.id === id)!
+
+async function openMap(page: Page, query = 'coursemap=1') {
+  await page.goto(`/?playwright=1&${query}`)
+  await page.getByTestId('home-tab-course').click()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  await idle(page)
+}
+
+async function shot(page: Page, name: string) {
+  if (!process.env.COURSE_MAP_SHOTS) return
+  const dir = resolve(process.env.COURSE_MAP_SHOTS)
+  mkdirSync(dir, { recursive: true })
+  await page.waitForTimeout(400)
+  await page.screenshot({ path: resolve(dir, `${name}.png`) })
+}
+
+test('без тумблера и не владельцу вкладка «Курс» — прежний список модулей', async ({ page }) => {
+  test.skip(process.env.VITE_COURSE_LAB === '1', 'в сборке стенда карта включена владельцу сразу')
+  await setup(page)
+  await page.goto('/?playwright=1')
+  await page.getByTestId('home-tab-course').click()
+  await expect(page.getByTestId('module-tile-intro')).toBeVisible()
+  await expect(page.getByTestId('course-map')).toHaveCount(0)
+
+  // Служебный параметр карту не владельцу не открывает.
+  const other = await page.context().newPage()
+  await setup(other, { ...owner, isOwner: false })
+  await other.goto('/?playwright=1&coursemap=1')
+  await other.getByTestId('home-tab-course').click()
+  await expect(other.getByTestId('module-tile-intro')).toBeVisible()
+  await expect(other.getByTestId('course-map')).toHaveCount(0)
+})
+
+test('тумблер в админке включает карту владельцу — и выключает обратно', async ({ page }) => {
+  await setup(page)
+  await page.route('**/api/admin/**', r => r.fulfill(new URL(r.request().url()).pathname.endsWith('/jobs')
+    ? { json: { queue: { enqueued: 0, scheduled: 0, processing: 0, succeeded: 1, failed: 0, servers: 1 }, translationsLast24h: { pending: 0, done: 0, failed: 0 } } }
+    : { status: 404, body: '' }))
+  test.skip(process.env.VITE_COURSE_LAB === '1', 'в сборке стенда карта включена владельцу сразу')
+  await page.goto('/?playwright=1&screen=admin-system')
+  const toggle = page.getByTestId('system-course-map-toggle')
+  await expect(toggle).toHaveAttribute('aria-checked', 'false')
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-checked', 'true')
+
+  await page.goto('/?playwright=1')
+  await page.getByTestId('home-tab-course').click()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  await expect(page.locator('[data-testid^="module-tile-"]')).toHaveCount(0)
+
+  await page.goto('/?playwright=1&screen=admin-system')
+  await expect(toggle).toHaveAttribute('aria-checked', 'true')
+  await toggle.click()
+  await page.goto('/?playwright=1')
+  await page.getByTestId('home-tab-course').click()
+  await expect(page.getByTestId('module-tile-intro')).toBeVisible()
+  await expect(page.getByTestId('course-map')).toHaveCount(0)
+})
+
+test('карта: станция показывает настоящий прогресс модуля, транспорт едет к выбранной', async ({ page }) => {
+  const { taps } = await setup(page)
+  await openMap(page)
+
+  // Открывается на начатой станции: «Знакомлюсь» = Знакомство (2 урока) + Числа (1), пройден один.
+  expect(await map(page, 'at')).toBe('meet')
+  const board = page.getByTestId('course-map-board')
+  await expect(board).toContainText('Знакомлюсь')
+  await expect(page.getByTestId('course-map-go')).toContainText('1 из 3')
+  // Шапка: стрик и опыт (заработанный минус потраченный), панель вкладок на месте и не перекрыта картой.
+  await expect(page.locator('.cm-stats')).toContainText('3')
+  await expect(page.locator('.cm-stats')).toContainText('100')
+  const tabTop = (await page.getByTestId('home-tabs').boundingBox())!.y
+  const card = (await board.boundingBox())!
+  expect(card.y + card.height).toBeLessThanOrEqual(tabTop)
+  expect(await state(page, 'read')).toMatchObject({ done: 2, total: 2 })
+  await shot(page, '1-map-start')
+
+  // Тап по соседней станции: транспорт едет туда, карточка показывает её.
+  const before = await map<{ vehicle: number[] }>(page, 'layout')
+  const at = await map<[number, number]>(page, 'puck', 'day')
+  await page.mouse.click(at[0], at[1])
+  await expect.poll(() => map(page, 'at')).toBe('day')
+  await idle(page)
+  await expect(board).toContainText('Мой день')
+  await expect(page.getByTestId('course-map-go')).toContainText('0 из 2')
+  await expect(page.getByTestId('course-map-go')).toContainText('Начать')
+  // Транспорт приехал: стоит у выбранной станции, над карточкой.
+  const where = await map<{ vehicle: number[]; selected: number[] }>(page, 'layout')
+  expect(Math.abs(where.vehicle[1] - where.selected[1])).toBeLessThan(80)
+  expect(where.vehicle[1]).toBeLessThan((await board.boundingBox())!.y)
+  expect(before.vehicle).not.toEqual(where.vehicle)
+  await shot(page, '2-station-selected')
+
+  // Пройденная станция показывает «всё пройдено».
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('read'))
+  await idle(page)
+  await expect(board).toContainText('Читаю')
+  await expect(page.getByTestId('course-map-go')).toContainText('2 из 2')
+
+  // Арка рубежа: сдавать пока нечего — спокойная строка, кнопки нет.
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('exam-A1'))
+  await idle(page)
+  await expect(board).toContainText('Рубеж A1')
+  await expect(page.getByTestId('course-map-go')).toBeDisabled()
+  await expect(page.getByTestId('course-map-go')).toContainText('Экзамен готовится')
+
+  // Запретов нет: на станцию любого уровня можно зайти.
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
+  await idle(page)
+  await page.getByTestId('course-map-go').click()
+  await expect(page.getByTestId('course-street')).toBeVisible()
+  await idle(page)
+  await expect(page.getByTestId('course-street')).toContainText('Падежи')
+  
+
+  await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-open', 'cmap-station-day', 'cmap-street-city']))
+})
+
+test('улица: дом открывает настоящий урок, после урока прогресс виден на улице и на карте', async ({ page }) => {
+  const { taps } = await setup(page)
+  const after = { ...progress, xp: 140, completedLessons: { ...progress.completedLessons, city: [1, 2] } }
+  let completed: any = null
+  await page.route('**/api/miniapp/progress/lesson-complete', async r => {
+    completed = r.request().postDataJSON()
+    await r.fulfill({ json: { xpEarned: 20, progress: after } })
+  })
+  await openMap(page)
+
+  // «Город»: его уроки — обычные уроки каталога, без своей игры.
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
+  await idle(page)
+  await expect(page.getByTestId('course-map-go')).toContainText('1 из 2')
+  await page.getByTestId('course-map-go').click()
+  const street = page.getByTestId('course-street')
+  await expect(street).toBeVisible()
+  await idle(page)
+  // Дома — настоящие уроки модуля станции, по порядку, за ними — старые темы; следующий урок — «Столик на двоих».
+  await expect(page.getByTestId('course-house-0')).toHaveAttribute('data-state', 'done')
+  await expect(page.getByTestId('course-house-1')).toHaveAttribute('data-state', 'next')
+  await expect(page.getByTestId('course-street-title')).toContainText('Столик на двоих')
+  await shot(page, '3-street')
+
+  await page.getByTestId('course-street-go').click()
+  // Настоящий экран урока — тот же, что из списка уроков модуля.
+  await expect(page.getByRole('button', { name: /к практике/i })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByTestId('course-map')).toHaveCount(0)
+  expect(await page.evaluate(() => (window as any).__courseMap)).toBeUndefined()
+  await page.getByRole('button', { name: /к практике/i }).click()
+  await page.getByRole('button', { name: 'სახლში' }).click()
+  await page.getByRole('button', { name: /Проверить/i }).click()
+  await page.getByRole('button', { name: /Далее/i }).click()
+  await expect.poll(() => completed).toMatchObject({ moduleId: 'city', lessonId: 2 })
+
+  // С итога урока — обратно на улицу станции: дом урока оживает, счёт растёт.
+  await page.getByRole('button', { name: /к карте уроков/i }).first().click()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  await expect(street).toBeVisible()
+  await expect(page.getByTestId('course-house-1')).toHaveAttribute('data-state', 'done', { timeout: 10_000 })
+  await shot(page, '4-after-lesson')
+
+  // Это был последний урок станции: карта сама поднимается и празднует, у станции два урока из двух.
+  await expect(page.locator('.cm-fete')).toBeVisible({ timeout: 10_000 })
+  await expect(page.locator('.cm-fete')).toContainText('Станция пройдена')
+  await shot(page, '5-station-done')
+  await idle(page)
+  await expect(page.getByTestId('course-map-go')).toContainText('2 из 2')
+  expect(await state(page, 'city')).toMatchObject({ done: 2, total: 2 })
+
+  await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-street-city', 'cmap-lesson-city']))
+})
+
+test('стройка на карте — только у станций, которые сейчас в работе', async ({ page }) => {
+  await setup(page)
+  await openMap(page)
+  // «Читаю» пройдена, «Знакомлюсь» и «Город» начаты, остальное не начато: краны и леса только у начатых.
+  expect(await map(page, 'works')).toEqual(['meet', 'city'])
+  await shot(page, 'cranes-1-started-batumi')
+  for (const [id, name] of [['day', 'cranes-2-not-started-batumi'], ['city', 'cranes-3-started-tbilisi'], ['past', 'cranes-4-not-started-tbilisi'], ['before', 'cranes-5-not-started-further']]) {
+    await page.evaluate((st) => (window as any).__courseMap.hooks.go(st), id)
+    await idle(page)
+    await shot(page, name)
+  }
+})
+
+// Урок запущен не с улицы станции (ссылкой из пуша — так же его открывают «Сегодня» и задание дня).
+const longCity = { ...catalog, modules: catalog.modules.map((m) => m.id === 'city' ? { ...m, lessons: [...m.lessons, lesson(3, 'Счёт, пожалуйста')] } : m) }
+
+async function lessonByLink(page: Page, query: string) {
+  await setup(page, owner, longCity)
+  const after = { ...progress, xp: 140, completedLessons: { ...progress.completedLessons, city: [1, 2] } }
+  await page.route('**/api/miniapp/progress/lesson-complete', r => r.fulfill({ json: { xpEarned: 20, progress: after } }))
+  await page.goto(`/?playwright=1&${query}&moduleId=city&lessonId=2`)
+  await page.getByRole('button', { name: 'სახლში' }).click()
+  await page.getByRole('button', { name: /Проверить/i }).click()
+  await page.getByRole('button', { name: /Далее/i }).click()
+  await page.getByRole('button', { name: /к карте уроков/i }).first().click()
+}
+
+test('урок не с улицы: «к карте уроков» ведёт на новую карту, и прирост станции случается на глазах', async ({ page }) => {
+  await lessonByLink(page, 'coursemap=1')
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  await expect(page.getByTestId('home-tab-course')).toHaveAttribute('aria-selected', 'true')
+  // Карта открыта сверху, у станции этого модуля.
+  expect(await map(page, 'at')).toBe('city')
+  expect(await map(page, 'where')).toBe('map')
+  // Она началась с «как было» (один урок из трёх) и через мгновение сделала «пульк»: счёт вырос у неё на глазах,
+  // от станции пошли кольца, дуга на шайбе доросла.
+  await expect.poll(async () => (await state(page, 'city')).done).toBe(2)
+  expect(await map(page, 'gains')).toEqual([{ id: 'city', from: 1, to: 2 }])
+  expect(await map(page, 'pulses')).toBe(1)
+  await shot(page, '9-gain-pulse')
+  await idle(page)
+  await expect.poll(async () => Math.abs((await map<number>(page, 'arc', 'city')) - 2 / 3)).toBeLessThan(0.02) // пружина дуги успокоилась на двух третях
+  await expect(page.getByTestId('course-map-go')).toContainText('2 из 3')
+  await expect(page.getByTestId('course-map-go')).toContainText('Урок 3')
+  // Шайба станции стоит над карточкой, не под ней.
+  const where = await map<{ selected: number[] }>(page, 'layout')
+  expect(where.selected[1]).toBeLessThan((await page.getByTestId('course-map-board').boundingBox())!.y)
+  await expect(page.locator('.cm-fete')).toBeHidden()
+
+  // Прирост показан один раз: при следующем открытии карта просто стоит на станции.
+  await page.getByTestId('home-tab-vocab').click()
+  await page.getByTestId('home-tab-course').click()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  expect(await map(page, 'at')).toBe('city')
+  expect(await state(page, 'city')).toMatchObject({ done: 2, total: 3 })
+  await page.waitForTimeout(1200)
+  expect(await map(page, 'gains')).toEqual([])
+  expect(await map(page, 'pulses')).toBe(0)
+})
+
+test('карта выключена: тот же путь ведёт в прежний список уроков модуля', async ({ page }) => {
+  await lessonByLink(page, 'coursemap=0')
+  await expect(page.getByTestId('lesson-btn-3')).toBeVisible()
+  await expect(page.getByTestId('course-map')).toHaveCount(0)
+})
+
+test('платный урок без доступа: с улицы, как и везде, открывается экран покупки', async ({ page }) => {
+  await setup(page, { ...owner, isPro: false, hasAccess: false })
+  await openMap(page)
+  await page.getByTestId('course-map-go').click()
+  await expect(page.getByTestId('course-street')).toBeVisible()
+  await idle(page)
+  await page.getByTestId('course-street-go').click()
+  await expect(page.getByRole('dialog', { name: 'Про-доступ' })).toBeVisible()
+  // Урок не открылся: под экраном покупки — та же улица.
+  await expect(page.getByTestId('course-street')).toBeVisible()
+  await expect(page.getByRole('button', { name: /к практике/i })).toHaveCount(0)
+})
+
+test('старая тема: дом ведёт в прежний модуль, «Назад» возвращает на улицу станции', async ({ page }) => {
+  const { taps } = await setup(page)
+  await openMap(page)
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
+  await idle(page)
+  await page.getByTestId('course-map-go').click()
+  await expect(page.getByTestId('course-street')).toBeVisible()
+  await idle(page)
+  // Дома 0 и 1 — уроки «Города», дом 2 — старая тема «Падежи» (пройден 1 урок из 2).
+  const houses = await page.evaluate(() => (window as any).__courseMap.hooks.street().houses())
+  expect(houses.map((h: any) => [h.kind, h.moduleId])).toEqual([['lesson', 'city'], ['lesson', 'city'], ['exit', 'cases']])
+  await page.evaluate(() => (window as any).__courseMap.hooks.street().focus(2))
+  await expect(page.getByTestId('course-street-title')).toContainText('Падежи')
+  await expect(page.getByTestId('course-street-go')).toHaveText('Продолжить тему')
+  await page.getByTestId('course-street-go').click()
+  // Прежний экран модуля со всеми его уроками.
+  await expect(page.getByTestId('lesson-btn-1')).toBeVisible()
+  await expect(page.getByTestId('lesson-btn-2')).toBeVisible()
+  await page.evaluate(() => (window as any).__back.handler?.())
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  await expect(page.getByTestId('course-street')).toBeVisible()
+  await expect(page.getByTestId('course-street-title')).toContainText('Падежи')
+  await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-old-city']))
+})
+
+test('«что нового» про карту: один раз, с одной кнопкой, которая ведёт на карту', async ({ page }) => {
+  const { taps } = await setup(page)
+  await page.goto('/?playwright=1&coursemap=1&mapnews=1')
+  const news = page.getByTestId('course-map-news')
+  await expect(news).toBeVisible()
+  await expect(news.getByRole('button')).toHaveCount(2) // крестик и одна кнопка действия
+  await shot(page, '6-news')
+  await page.getByTestId('course-map-news-go').click()
+  await expect(news).toHaveCount(0)
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  await expect.poll(() => taps).toContain('cmap-news-go')
+  // Второй раз не показывается.
+  await page.goto('/?playwright=1&coursemap=1&mapnews=1')
+  await expect(page.getByTestId('dashboard-today')).toBeVisible()
+  await expect(news).toHaveCount(0)
+
+  // Тому, у кого карта не включена, окошко не показывается вовсе.
+  const other = await page.context().newPage()
+  await setup(other, { ...owner, isOwner: false })
+  await other.goto('/?playwright=1&coursemap=1&mapnews=1')
+  await expect(other.getByTestId('dashboard-today')).toBeVisible()
+  await other.evaluate(() => localStorage.removeItem('course-map-news-v1'))
+  await other.reload()
+  await expect(other.getByTestId('dashboard-today')).toBeVisible()
+  await expect(other.getByTestId('course-map-news')).toHaveCount(0)
+})
+
+test('экран снят — карта не работает: кадры остановлены, холст освобождён', async ({ page }) => {
+  await setup(page)
+  await openMap(page)
+  await page.evaluate(() => {
+    const raf = window.requestAnimationFrame.bind(window)
+    ;(window as any).__frames = 0
+    window.requestAnimationFrame = (cb) => raf((t) => { (window as any).__frames++; cb(t) })
+  })
+  await page.getByTestId('home-tab-vocab').click()
+  await expect(page.getByTestId('course-map')).toHaveCount(0)
+  await expect(page.locator('.cm-root canvas')).toHaveCount(0)
+  expect(await page.evaluate(() => (window as any).__courseMap)).toBeUndefined()
+  await page.waitForTimeout(600)
+  const a = await page.evaluate(() => (window as any).__frames)
+  await page.waitForTimeout(800)
+  const b = await page.evaluate(() => (window as any).__frames)
+  // Сама карта кадров больше не просит (остальное приложение в покое их тоже не просит).
+  expect(b - a).toBeLessThan(5)
+})
+
+// Служебная панель есть только в сборке стенда: VITE_COURSE_LAB=1 PLAYWRIGHT_PORT=… npx playwright test course-map
+const LAB = process.env.VITE_COURSE_LAB === '1'
+
+test('в обычной сборке служебной панели нет', async ({ page }) => {
+  test.skip(LAB, 'это сборка стенда')
+  await setup(page)
+  await openMap(page)
+  await expect(page.getByTestId('course-map-lab')).toHaveCount(0)
+  expect(await page.evaluate(() => (window as any).__courseMap.lab)).toBeUndefined()
+})
+
+test('стенд: кнопки «сдать рубеж», «закрыть станцию кроме последнего урока», «сбросить»', async ({ page }) => {
+  test.skip(!LAB, 'только в сборке стенда')
+  await setup(page)
+  // На стенде карта включена владельцу без тумблера и параметра.
+  await page.goto('/?playwright=1')
+  await page.getByTestId('home-tab-course').click()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  await idle(page)
+
+  // Закрыть «Знакомлюсь», кроме последнего урока.
+  await page.getByTestId('course-map-lab-toggle').click()
+  await page.getByTestId('course-map-lab-close').click()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  await idle(page)
+  await expect(page.getByTestId('course-map-go')).toContainText('2 из 3')
+  await shot(page, '7-lab-panel')
+
+  // Сдать рубеж A1: волна до арки, станции до неё закрыты, гирлянды горят.
+  await page.getByTestId('course-map-lab-toggle').click()
+  await page.getByTestId('course-map-lab-exam-A1').click()
+  await expect.poll(async () => (await state(page, 'exam-A1') as any).passed, { timeout: 30_000 }).toBe(true)
+  await idle(page)
+  expect(await state(page, 'meet')).toMatchObject({ done: 3, total: 3 })
+  expect((await map<{ lit: number }>(page, 'garlands')).lit).toBeGreaterThan(0)
+  await shot(page, '8-lab-exam-passed')
+  // Состояние переживает перезагрузку.
+  await page.goto('/?playwright=1')
+  await page.getByTestId('home-tab-course').click()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  expect((await state(page, 'exam-A1') as any).passed).toBe(true)
+
+  // Сброс возвращает настоящий прогресс.
+  await page.getByTestId('course-map-lab-toggle').click()
+  await page.getByTestId('course-map-lab-reset').click()
+  await expect.poll(async () => (await state(page, 'exam-A1') as any)?.passed, { timeout: 15_000 }).toBe(false)
+  expect(await state(page, 'meet')).toMatchObject({ done: 1, total: 3 })
+
+  // «Показать окошко ещё раз».
+  await page.getByTestId('course-map-lab-toggle').click()
+  await page.getByTestId('course-map-lab-news').click()
+  await expect(page.getByTestId('course-map-news')).toBeVisible()
+})

@@ -1,0 +1,108 @@
+/* Карта курса. Всё живёт внутри .cm-root и названо с приставкой cm-: стили приложения сюда не попадают, а эти — наружу.
+   Перенесено из прототипа motion-lab (lab/tralebot/course/24-map-lines/index.html, _shared/course.css, tokens.css). */
+.cm-root {
+  --ink: #15100A; --ink-soft: #3A2B1F; --ink-mid: #5A4735; --ink-hint: #7A6B52; --ink-faint: #B5A68B;
+  --cream: #FBF6EC; --cream-edge: #E8DEC5;
+  --navy: #1B5FB0; --navy-deep: #0E3F7D; --navy-light: #3A7FCC;
+  --ruby: #E01A3C; --ruby-deep: #A61026; --ruby-light: #F0506C;
+  --gold: #F5B820; --gold-deep: #C68F10; --gold-light: #FCD76D;
+  --font-ui: 'Manrope', 'Noto Sans Georgian', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-ka: 'Noto Sans Georgian', 'Manrope', sans-serif;
+  --font-accent: 'Fraunces', Georgia, serif;
+  --spring-out: cubic-bezier(.34, 1.56, .64, 1);
+  --ground: #F3EBD9;
+  /* низ — над панелью вкладок приложения: на экранах вкладок --safe-b уже включает её высоту */
+  position: fixed; left: 0; right: 0; top: 0; bottom: var(--safe-b, 0px); max-width: 480px; margin: 0 auto; overflow: hidden; z-index: 1;
+  background: var(--ground); color: var(--ink); font-family: var(--font-ui);
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.cm-root *, .cm-root *::before, .cm-root *::after { box-sizing: border-box; }
+.cm-root button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cm-root h1, .cm-root p { margin: 0; }
+
+/* камера — это прокрутка: высокая сцена, а её «кадр» прилип к верху */
+.cm-scroller { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: none; /* none, not contain: on iOS «contain» still lets the list bounce at its ends, and the pinned map bounced away with it */ overflow-anchor: none; scrollbar-width: none; background: var(--ground); }
+.cm-scroller::-webkit-scrollbar { display: none; }
+.cm-scene { position: relative; }
+.cm-stage { position: sticky; top: 0; height: var(--cm-h, 100%); overflow: hidden; z-index: 2; }
+
+/* мир — ОДИН холст; таблички с названиями — единственный DOM в нём */
+.cm-view { position: absolute; inset: 0; overflow: hidden; background: var(--ground); }
+.cm-view canvas { position: absolute; left: 0; top: 0; display: block; }
+.cm-labs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.cm-lw { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.cm-lw.cm-off { visibility: hidden; pointer-events: none; }
+.cm-lab { position: absolute; bottom: 0; white-space: nowrap; padding: 6px 13px 8px; border-radius: 15px; background: rgba(255,254,249,.96); color: var(--ink); text-align: left;
+  box-shadow: 0 1px 0 #fff inset, 0 5px 9px -6px rgba(40,28,10,.45); }
+.cm-lab.cm-L { left: 0; transform-origin: 0 100%; } .cm-lab.cm-R { right: 0; transform-origin: 100% 100%; text-align: right; }
+.cm-lab.cm-C { left: 0; transform: translateX(-50%); text-align: center; }
+.cm-lab b { display: block; font-family: var(--font-ka); font-size: 21px; font-weight: 700; line-height: 1.2; }
+.cm-lab span { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: var(--ink-mid); }
+.cm-lab em { font-family: var(--font-ui); font-style: normal; display: inline-block; margin-left: 7px; padding: 1px 6px 2px; border-radius: 6px; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6F4E00; background: var(--gold-light); vertical-align: 4px; }
+.cm-lab.cm-st { padding: 4px 10px 5px; border-radius: 12px; transition: opacity .18s; } .cm-lab.cm-st b { font-size: 18px; } .cm-lab.cm-st span { font-size: 11.5px; }
+.cm-lab.cm-st.cm-sel { opacity: 0; }   /* выбранная станция названа на карточке; её табличка только закрывала бы карту */
+.cm-lab.cm-sel { background: var(--ink); color: var(--cream); box-shadow: 0 8px 12px -6px rgba(21,16,10,.55); }
+.cm-lab.cm-sel em { display: none; }
+.cm-lab.cm-sel b { color: var(--cream); } .cm-lab.cm-sel span { color: rgba(251,246,236,.72); }
+.cm-lab.cm-ex { padding: 5px 12px 6px; border-radius: 13px; }
+.cm-lab.cm-ex b { font-family: var(--font-ui); font-size: 16px; font-weight: 800; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 6px; }
+.cm-lab.cm-ex span { font-size: 11.5px; }
+.cm-lab.cm-ex svg { width: 0; height: 16px; border-radius: 50%; background: var(--ruby); padding: 0; transition: width .4s var(--spring-out), padding .4s; }
+.cm-lab.cm-ex.cm-passed svg { width: 16px; padding: 3px; }
+.cm-lab.cm-ex path { fill: none; stroke: #fff; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.cm-lab.cm-start { padding: 4px 11px 5px; font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-mid); }
+.cm-lab .cm-xf { display: inline-flex; margin-right: 1px; } .cm-lab .cm-xf i { box-sizing: border-box; width: 13px; height: 13px; border-radius: 50%; border: 3.4px solid; background: #fff; } .cm-lab .cm-xf i + i { margin-left: -4px; }
+
+/* улица станции (street.js) поверх карты */
+.cm-xstreet { position: absolute; inset: 0; z-index: 4; will-change: opacity; }
+.cm-xstreet[hidden] { display: none; }
+
+/* закреплённое: шапка, звук, праздник станции, карточка */
+.cm-head { position: absolute; left: 0; right: 0; top: 0; height: calc(74px + var(--safe-t, 0px)); display: flex; align-items: center; justify-content: space-between; padding: var(--safe-t, 0px) 20px 0; pointer-events: none; }
+.cm-head h1 { font-family: var(--font-ui); font-size: 26px; font-weight: 800; letter-spacing: -.025em; line-height: 1; color: var(--ink); }
+.cm-head p { margin: 6px 0 0; font-size: 13.5px; font-weight: 700; color: var(--ink-mid); white-space: nowrap; will-change: transform; transform-origin: 0 50%; }
+.cm-head p b { color: var(--ruby); font-weight: 800; font-variant-numeric: tabular-nums; }
+.cm-stats { display: grid; grid-template-columns: auto auto; column-gap: 5px; align-items: baseline; justify-items: end; font-weight: 800; line-height: 1.15; }
+.cm-stats b { font-size: 19px; } .cm-stats i { font-style: normal; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-hint); justify-self: start; }
+.cm-stats .cm-r { color: var(--ruby); } .cm-stats .cm-g { color: var(--gold-deep); }
+.cm-fete { position: absolute; left: 50%; top: calc(128px + var(--safe-t, 0px)); z-index: 6; pointer-events: none; text-align: center; white-space: nowrap; padding: 12px 22px 14px; border-radius: 22px;
+  background: linear-gradient(180deg, #FFFEFB, #FBF6EC); box-shadow: 0 1px 0 #fff inset, 0 0 0 1px rgba(21,16,10,.05), 0 14px 22px -12px rgba(21,16,10,.55); transform: translateX(-50%) scale(.6); opacity: 0; }
+.cm-fete[hidden] { display: none; }
+.cm-fete.cm-up { animation: cm-fete 3.3s both; }
+.cm-fete small { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #B9820A; }
+.cm-fete b { display: block; font-family: var(--font-ka); font-size: 34px; font-weight: 800; line-height: 1.2; }
+.cm-fete span { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-mid); }
+@keyframes cm-fete { 0% { transform: translateX(-50%) translateY(18px) scale(.6); opacity: 0; } 9% { transform: translateX(-50%) scale(1.08); opacity: 1; } 15% { transform: translateX(-50%) scale(1); } 88% { transform: translateX(-50%) scale(1); opacity: 1; } 100% { transform: translateX(-50%) translateY(-14px) scale(.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cm-fete.cm-up { animation: none; transform: translateX(-50%); opacity: 1; } }
+.cm-snd { position: absolute; right: 10px; top: calc(70px + var(--safe-t, 0px)); width: 44px; height: 44px; display: grid; place-items: center; z-index: 3; }
+.cm-snd i { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,254,249,.9); display: grid; place-items: center; box-shadow: 0 4px 8px -5px rgba(21,16,10,.45); }
+.cm-snd svg { width: 17px; height: 17px; } .cm-snd .cm-x { display: none; } .cm-snd.cm-mute .cm-x { display: block; } .cm-snd.cm-mute .cm-on { display: none; }
+.cm-snd:active i { transform: scale(.92); }
+
+.cm-dock { position: absolute; left: 0; right: 0; bottom: 0; height: 240px; overflow: hidden; pointer-events: none; z-index: 3; }
+.cm-board::before { content: ''; position: absolute; top: 5px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(21,16,10,.18); }
+.cm-board { position: absolute; left: 8px; right: 8px; bottom: 8px; max-height: 170px; pointer-events: auto; touch-action: none; cursor: grab; padding: 12px 16px 14px; border-radius: 26px; will-change: transform; overflow: hidden;
+  background: linear-gradient(180deg, #FFFEFB, #FBF6EC); box-shadow: 0 1px 0 #fff inset, 0 0 0 1px rgba(21,16,10,.05), 0 12px 18px -12px rgba(21,16,10,.5); }
+.cm-nm { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.cm-nm .cm-big { font-family: var(--font-ka); font-size: 30px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.cm-nm .cm-big.cm-ru { font-family: var(--font-ui); letter-spacing: -.03em; }
+.cm-nm .cm-big i { display: inline-block; font-style: normal; will-change: transform; transform-origin: 50% 100%; }
+.cm-nm small { font-size: 14px; font-weight: 700; color: var(--ink-hint); overflow: hidden; text-overflow: ellipsis; }
+.cm-can { margin: 3px 0 0; font-size: 14.5px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; height: 38px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cm-can .cm-acc { font-family: var(--font-accent); font-style: italic; font-weight: 700; font-size: 16px; color: var(--seg-ink, var(--seg, var(--ruby))); letter-spacing: 0; }
+.cm-can .cm-pl { display: block; font-size: 13px; font-weight: 700; color: var(--ink-mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cm-root .cm-go { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 50px; margin-top: 9px; padding: 0 20px; border-radius: 18px; overflow: hidden; color: #fff;
+  background: var(--seg-deep, var(--ruby-deep)); box-shadow: 0 4px 0 var(--seg-btn, #6F0A1A); transition: transform .09s, box-shadow .09s; }
+.cm-root .cm-go:active, .cm-root .cm-go.cm-run { transform: translateY(3px); box-shadow: 0 1px 0 var(--seg-btn, #6F0A1A); }
+.cm-go .cm-fill { position: absolute; inset: 0; transform-origin: 0 50%; will-change: transform; background: linear-gradient(180deg, var(--seg-light, #F2566F), var(--seg, var(--ruby))); border-radius: 0 14px 14px 0; }
+.cm-go .cm-t { position: relative; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+.cm-go .cm-n { position: relative; font-size: 13.5px; font-weight: 700; opacity: .9; font-variant-numeric: tabular-nums; will-change: transform; }
+.cm-go::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 90px; background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent); transform: translateX(-120px); }
+.cm-go.cm-run::after { animation: cm-shine var(--run, .64s) linear; }
+@keyframes cm-shine { to { transform: translateX(420px); } }
+.cm-root .cm-go.cm-gold { color: var(--ink); background: var(--gold-deep); box-shadow: 0 4px 0 #8E6608; } .cm-go.cm-gold .cm-fill { background: linear-gradient(180deg, var(--gold-light), var(--gold)); }
+.cm-root .cm-go.cm-gold:active, .cm-root .cm-go.cm-gold.cm-run { box-shadow: 0 1px 0 #8E6608; }
+/* спокойная строка вместо кнопки: у арки экзамена сдавать пока нечего */
+.cm-root .cm-go.cm-calm { color: var(--ink-mid); background: rgba(21,16,10,.06); box-shadow: none; transform: none; cursor: default; } .cm-go.cm-calm .cm-fill, .cm-go.cm-calm::after { display: none; }
+.cm-go.cm-calm .cm-t { font-size: 15px; } .cm-go.cm-calm .cm-n { font-size: 12.5px; }
+.cm-reduced .cm-go.cm-run::after { animation: none; }
