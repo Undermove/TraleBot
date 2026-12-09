@@ -4,6 +4,8 @@ import { api as mocked } from '../api'
 import Practice from '../screens/Practice'
 import { defaultProgress } from '../progress'
 import { __setLessonEventSender, flushLessonEvents, type LessonEventDto } from '../analytics/lessonEvents'
+import { __forgetJustMet, markWelcomeLetter } from './known'
+import Finale from './games/Finale'
 
 vi.mock('../api', () => ({
   api: { lessonQuestions: vi.fn(), recordAnswer: vi.fn(), completeLesson: vi.fn(), addAlphabetWords: vi.fn() },
@@ -37,6 +39,7 @@ describe('alphabet lesson as a chain of games', () => {
     sent = []
     __setLessonEventSender(events => { sent.push(...events) })
     localStorage.clear()
+    __forgetJustMet()
     // Записи слов: в jsdom <audio> не играет.
     vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
     vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
@@ -48,7 +51,8 @@ describe('alphabet lesson as a chain of games', () => {
 
   it('letters lesson 1: three letters with letter games, then a check of one question per letter that counts the lesson', async () => {
     const navigate = vi.fn()
-    render(<Practice moduleId="alphabet-progressive" lessonId={1} progress={defaultProgress} setProgress={() => {}} authenticated navigate={navigate} />)
+    const counted = vi.fn()
+    render(<Practice moduleId="alphabet-progressive" lessonId={1} progress={defaultProgress} setProgress={() => {}} authenticated navigate={navigate} onLessonCounted={counted} />)
 
     await waitFor(() => expect(screen.getByText(/новая буква · 1 из 3/)).toBeTruthy())
     skipIntro()
@@ -92,7 +96,42 @@ describe('alphabet lesson as a chain of games', () => {
       '6:check:step_start', '6:check:step_done=3', '6:check:lesson_complete=3',
       '7:finale:step_start'
     ])
+
+    // Первый урок новичка: на празднике одна главная кнопка — сразу следующий урок (урок слов), без экрана итога.
+    expect(screen.queryByText('итог →')).toBeNull()
+    fireEvent.click(screen.getByText('Ещё урок — 2 минуты'))
+    expect(counted).toHaveBeenCalledWith('alphabet-progressive', 1)
+    expect(navigate).toHaveBeenCalledWith({ kind: 'practice', moduleId: 'alphabet-progressive', lessonId: 12, fromStart: true })
   }, 20_000)
+
+  it('the first lesson of a newcomer keeps the result one quiet tap away', () => {
+    const onNext = vi.fn()
+    render(<Finale lessonId={1} onNext={onNext} onMore={() => {}} onVocabulary={() => {}} />)
+    fireEvent.click(screen.getByTestId('finale-result'))
+    expect(onNext).toHaveBeenCalled()
+  })
+
+  it('everyone else sees the finale as before: «итог →» and no «ещё урок»', () => {
+    render(<Finale lessonId={1} onNext={() => {}} onVocabulary={() => {}} />)
+    expect(screen.getByText('итог →')).toBeTruthy()
+    expect(screen.queryByText('Ещё урок — 2 минуты')).toBeNull()
+  })
+
+  it('straight from the app intro (ა written a minute ago): no opener, no recap — the lesson starts with the next letter', async () => {
+    markWelcomeLetter('ა')
+    render(<Practice moduleId="alphabet-progressive" lessonId={1} fromStart progress={defaultProgress} setProgress={() => {}} authenticated navigate={() => {}} />)
+    await waitFor(() => expect(screen.getByText(/новая буква · 2 из 3/)).toBeTruthy())
+    expect(screen.getByTestId('intro-skip')).toBeTruthy()
+    // «Урок открыт» пишется и без стартового экрана; номера шагов те же — первым стартует шаг 2.
+    expect(trail()).toEqual(['0:opener:lesson_open', '2:letter-intro:step_start'])
+  })
+
+  it('started without the opener on another day: ა is recapped, the lesson is still marked as opened', async () => {
+    localStorage.setItem('bombora_welcome_letters', JSON.stringify(['ა']))
+    render(<Practice moduleId="alphabet-progressive" lessonId={1} fromStart progress={defaultProgress} setProgress={() => {}} authenticated navigate={() => {}} />)
+    await waitFor(() => expect(screen.getByText(/уже знаешь · 1 из 3/)).toBeTruthy())
+    expect(trail()).toEqual(['0:opener:lesson_open', '1:letter-intro:step_start'])
+  })
 
   it('words lesson 12: every new word gets its own scene (no «ещё слова» list), then word games and a 4-question check', async () => {
     const wordQs = ['და', 'არა', 'რა', 'და'].map((lemma, i) => ({ id: `w${i}`, lemma, question: `Слово ${i + 1}`, options: ['верно', 'неверно'], answerIndex: 0, explanation: '' }))

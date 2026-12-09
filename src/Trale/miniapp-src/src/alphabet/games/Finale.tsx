@@ -19,7 +19,12 @@ import type { QuizQuestion } from '../../types'
  * решает, какие, — POST vocabulary/alphabet-words) и по одному влетают в чип «Словарь», есть кнопка открыть
  * словарь. Не вышло (нет сети, нет входа) — праздник без этой части.
  */
-export default function Finale({ lessonId, slips = [], onNext, onVocabulary }: { lessonId: number; slips?: QuizQuestion[]; onNext: () => void; onVocabulary: () => void }) {
+export default function Finale({ lessonId, slips = [], onNext, onMore, onVocabulary }: {
+  lessonId: number; slips?: QuizQuestion[]; onNext: () => void
+  /** Первый урок новичка: одна главная кнопка — сразу следующий урок; итог — тихой ссылкой. */
+  onMore?: () => void
+  onVocabulary: () => void
+}) {
   const info = lessonInfo(lessonId)
   const lesson = lessonId
   const wordsLesson = info.kind === 'words'
@@ -167,7 +172,13 @@ export default function Finale({ lessonId, slips = [], onNext, onVocabulary }: {
 
       <div className="mt-auto pt-3 w-full max-w-[360px] flex flex-col gap-2">
         {dict && <Button variant="ghost" onClick={() => { haptic('tap'); onVocabulary() }}>открыть словарь</Button>}
-        <Button onClick={() => { haptic('tap'); onNext() }}>итог →</Button>
+        {onMore ? (
+          <>
+            <Button variant="green" onClick={() => { haptic('pop'); onMore() }}>Ещё урок — 2 минуты</Button>
+            <button onClick={() => { haptic('tap'); onNext() }} data-testid="finale-result"
+              className="h-11 text-[14px] font-bold text-jewelInk-hint underline underline-offset-4">итог урока</button>
+          </>
+        ) : <Button onClick={() => { haptic('tap'); onNext() }}>итог →</Button>}
       </div>
     </div>
   )

@@ -42,9 +42,35 @@ export function resolveEntryScreen(params: {
   hasLevel: boolean
   progress: ProgressState
   catalog: CatalogDto
+  /** «Уже что-то знаю» (читает буквы): знакомство с первой буквой не показываем — сразу «Курс». */
+  level?: string | null
 }): Screen {
-  const { hasLevel, progress } = params
+  const { hasLevel, progress, level } = params
   if (!hasLevel) return { kind: 'onboarding' }
-  if (!hasEarnedXp(progress)) return { kind: 'welcome' }
+  if (!hasEarnedXp(progress)) return level === 'intermediate' ? { kind: 'course' } : { kind: 'welcome' }
   return { kind: 'dashboard' }
+}
+
+/** Знакомство с приложением засчитывается как урок модуля «welcome» — настоящим уроком курса оно не считается. */
+export const WELCOME_LESSON_MODULE = 'welcome'
+
+/**
+ * Новичок: ещё не прошёл ни одного настоящего урока (знакомство не в счёт). Для него путь до первого урока
+ * короче: без «что нового» про призы и без стартового экрана первого урока алфавита.
+ */
+export function isNewcomer(progress: ProgressState): boolean {
+  return Object.entries(progress.completedLessons).every(([moduleId, lessons]) => moduleId === WELCOME_LESSON_MODULE || lessons.length === 0)
+}
+
+export const FIRST_LESSON = { moduleId: 'alphabet-progressive', lessonId: 1 } as const
+
+/**
+ * Куда вести в урок. Первый урок алфавита для новичка открывается сразу с первого шага (без стартового экрана
+ * «Сегодня 3 новые буквы» — на нём уходил каждый третий); всё остальное — как обычно, через начало урока.
+ */
+export function lessonEntry(moduleId: string, lessonId: number, progress: ProgressState): Screen {
+  if (moduleId === FIRST_LESSON.moduleId && lessonId === FIRST_LESSON.lessonId && isNewcomer(progress)) {
+    return { kind: 'practice', moduleId, lessonId, fromStart: true }
+  }
+  return { kind: 'lesson-theory', moduleId, lessonId }
 }

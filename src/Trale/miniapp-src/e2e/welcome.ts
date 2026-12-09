@@ -36,3 +36,10 @@ export async function playWelcome(page: Page, shot?: (name: string) => Promise<v
   await page.waitForTimeout(400)
   await shot?.('win')
 }
+
+/** Уйти из знакомства с первого же шага («назад» в игре) — сразу к его финалу; знакомство при этом засчитывается. */
+export async function leaveWelcome(page: Page) {
+  await page.getByRole('button', { name: 'поехали →' }).click()
+  await page.getByRole('button', { name: 'Назад' }).click()
+  await expect(page.getByTestId('welcome-win')).toBeVisible()
+}

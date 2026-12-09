@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { resolveEntryScreen, hasEarnedXp, findFirstLesson } from './entryFlow'
+import { resolveEntryScreen, hasEarnedXp, findFirstLesson, isNewcomer, lessonEntry } from './entryFlow'
 import { defaultProgress } from './progress'
 import { CatalogDto, ProgressState } from './types'
 
@@ -91,5 +91,50 @@ describe('resolveEntryScreen', () => {
     expect(
       resolveEntryScreen({ hasLevel: true, progress: defaultProgress, catalog: { ...catalog, modules: [] } })
     ).toEqual({ kind: 'welcome' })
+  })
+})
+
+describe('«уже что-то знаю» — no letter onboarding', () => {
+  it('a reader of letters without XP lands in «Курс», not in the welcome lesson', () => {
+    expect(resolveEntryScreen({ hasLevel: true, progress: defaultProgress, catalog, level: 'intermediate' })).toEqual({ kind: 'course' })
+  })
+
+  it('a beginner without XP still gets the welcome lesson', () => {
+    expect(resolveEntryScreen({ hasLevel: true, progress: defaultProgress, catalog, level: 'beginner' })).toEqual({ kind: 'welcome' })
+  })
+
+  it('with XP the level does not matter — the dashboard', () => {
+    expect(resolveEntryScreen({ hasLevel: true, progress: progressWith({ xp: 20 }), catalog, level: 'intermediate' })).toEqual({ kind: 'dashboard' })
+  })
+})
+
+describe('isNewcomer', () => {
+  it('nothing done, or only the welcome lesson — a newcomer', () => {
+    expect(isNewcomer(defaultProgress)).toBe(true)
+    expect(isNewcomer(progressWith({ xp: 15, completedLessons: { welcome: [1] } }))).toBe(true)
+    expect(isNewcomer(progressWith({ completedLessons: { welcome: [1], 'alphabet-progressive': [] } }))).toBe(true)
+  })
+
+  it('one real lesson done — not a newcomer', () => {
+    expect(isNewcomer(progressWith({ completedLessons: { welcome: [1], 'alphabet-progressive': [1] } }))).toBe(false)
+    expect(isNewcomer(progressWith({ completedLessons: { numbers: [3] } }))).toBe(false)
+  })
+})
+
+describe('lessonEntry', () => {
+  const afterWelcome = progressWith({ xp: 15, completedLessons: { welcome: [1] } })
+
+  it('a newcomer goes straight into the first step of alphabet lesson 1 — no opener screen', () => {
+    expect(lessonEntry('alphabet-progressive', 1, afterWelcome)).toEqual({ kind: 'practice', moduleId: 'alphabet-progressive', lessonId: 1, fromStart: true })
+  })
+
+  it('any other lesson of a newcomer opens as usual', () => {
+    expect(lessonEntry('alphabet-progressive', 2, afterWelcome)).toEqual({ kind: 'lesson-theory', moduleId: 'alphabet-progressive', lessonId: 2 })
+    expect(lessonEntry('intro', 1, afterWelcome)).toEqual({ kind: 'lesson-theory', moduleId: 'intro', lessonId: 1 })
+  })
+
+  it('a returning learner sees the opener of lesson 1 as before', () => {
+    const returning = progressWith({ xp: 200, completedLessons: { 'alphabet-progressive': [2] } })
+    expect(lessonEntry('alphabet-progressive', 1, returning)).toEqual({ kind: 'lesson-theory', moduleId: 'alphabet-progressive', lessonId: 1 })
   })
 })

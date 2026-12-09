@@ -58,8 +58,18 @@ public class GetMiniAppProfile : IRequest<GetMiniAppProfileResult>
                 OnboardingState.Parse(progress.OnboardingHintsJson),
                 now);
 
+            // Came from a page of the site and has not chosen a level yet (never been past the first screen):
+            // the mini-app opens what the page was about. See SeoLanding.
+            var landing = string.IsNullOrEmpty(progress.Level) ? SeoLandings.Resolve(user.AcquisitionSource) : null;
+            if (landing is { Kind: SeoLandingKind.Verb }
+                && !await dbContext.Verbs.AnyAsync(v => v.Lemma == landing.VerbId, ct))
+            {
+                landing = landing.AsVerbsSection();
+            }
+
             return new GetMiniAppProfileResult
             {
+                Landing = landing,
                 Authenticated = true,
                 TelegramId = user.TelegramId,
                 Language = user.Settings.CurrentLanguage.ToString(),
@@ -84,6 +94,8 @@ public class GetMiniAppProfile : IRequest<GetMiniAppProfileResult>
 public class GetMiniAppProfileResult
 {
     public bool Authenticated { get; init; }
+    /// <summary>Where a first-time visitor from the site lands instead of the common first step; null — nowhere special.</summary>
+    public SeoLanding? Landing { get; init; }
     public long TelegramId { get; init; }
     public string Language { get; init; }
     public int VocabularyCount { get; init; }

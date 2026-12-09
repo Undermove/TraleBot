@@ -11,7 +11,8 @@ export type Screen =
   /** Экзамен-рубеж курса («Рубеж A1»): открыт всем, без оплаты и без пройденных уроков. */
   | { kind: 'exam'; code: 'A1' }
   | { kind: 'lesson-theory'; moduleId: string; lessonId: number }
-  | { kind: 'practice'; moduleId: string; lessonId: number }
+  /** fromStart — урок начинается прямо здесь, без стартового экрана (первый заход новичка: из знакомства и с праздника урока). */
+  | { kind: 'practice'; moduleId: string; lessonId: number; fromStart?: boolean }
   | {
       kind: 'result'
       moduleId: string
@@ -33,7 +34,8 @@ export type Screen =
       remainingWrong: QuizQuestion[]
     }
   /** Раздел «Глаголы». source — метка, с которой пришли (кампания рассылки, ссылка); без неё — плитка на главной. */
-  | { kind: 'verbs'; source?: string }
+  /** verb — сразу открыть карточку этого глагола поверх раздела (пришли со страницы глагола на сайте). */
+  | { kind: 'verbs'; source?: string; verb?: import('./verbs/deepLink').VerbLink }
   /** Профиль. focus: 'invite' — открыт ссылкой на «Позови друга» (referralLink.ts): прокрутить к карточке и раскрыть её. */
   | { kind: 'profile'; focus?: 'invite' }
   /** Дом Бомборы: гардероб, комната, слова-сокровища, открытки. */

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { playWelcome } from './welcome'
+import { questions } from './newcomer'
 
 // Verifies the "hide the hub until the first XP" gate end-to-end:
 // a fresh user (level chosen, 0 XP) is dropped straight into the first lesson
@@ -89,6 +90,10 @@ async function setupApi(page: any, me: typeof freshMe) {
   await page.route('**/api/miniapp/activity-days*', (route: any) =>
     route.fulfill({ json: { dates: [] } })
   )
+  // The first lesson opens straight on its first step — it needs its questions.
+  await page.route('**/api/miniapp/modules/alphabet-progressive/lessons/1/questions', (route: any) =>
+    route.fulfill({ json: questions(1) })
+  )
 }
 
 test('fresh user (0 XP) lands on the welcome lesson, not the hub', async ({ page }) => {
@@ -132,11 +137,12 @@ test('after the welcome lesson the one main action is the next lesson', async ({
   const browse = page.getByTestId('welcome-browse')
   expect((await browse.boundingBox())!.height).toBeGreaterThanOrEqual(44)
 
-  await page.getByRole('button', { name: 'продолжить алфавит →' }).click()
+  await page.getByRole('button', { name: 'Дальше — первый урок, 2 минуты' }).click()
 
-  // Straight into alphabet lesson 1 — ა is already familiar there — not the hub.
-  await expect(page.getByTestId('lesson-opener')).toBeVisible()
-  await expect(page.getByText('Одну букву ты уже знаешь, ещё 2 — новые')).toBeVisible()
+  // Straight into the first step of alphabet lesson 1 — no opener screen, no recap of ა (written a minute ago),
+  // not the hub: the next letter is on the screen.
+  await expect(page.getByText(/новая буква · 2 из 3/)).toBeVisible()
+  await expect(page.getByTestId('lesson-opener')).toHaveCount(0)
   await expect(page.getByTestId('module-tile-alphabet-progressive')).toHaveCount(0)
   expect(recorded.length).toBe(1)
 })
@@ -150,7 +156,7 @@ test('the win screen fits a 375px phone without scrolling', async ({ page }) => 
     route.fulfill({ json: { ...catalog, modules: [{ ...catalog.modules[0], lessons: [realFirst] }, catalog.modules[1]] } })
   )
   await finishWelcome(page)
-  const button = page.getByRole('button', { name: 'продолжить алфавит →' })
+  const button = page.getByRole('button', { name: 'Дальше — первый урок, 2 минуты' })
   await expect(button).toBeInViewport({ ratio: 1 })
   await expect(page.getByTestId('welcome-browse')).toBeInViewport({ ratio: 1 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
@@ -200,10 +206,10 @@ test('the whole first minute plays on a 320px phone and every step is tracked', 
     expect(overflow, `${name} scrolls`).toBeLessThanOrEqual(1)
     if (dir) await page.screenshot({ path: `${dir}/${n++}-320-welcome-${name}.png` })
   })
-  await page.getByRole('button', { name: 'продолжить алфавит →' }).click()
-  await expect(page.getByTestId('lesson-opener')).toBeVisible()
+  await page.getByRole('button', { name: 'Дальше — первый урок, 2 минуты' }).click()
+  await expect(page.getByTestId('intro-stage')).toBeVisible()
   await page.waitForTimeout(1200)
-  if (dir) await page.screenshot({ path: `${dir}/${n++}-320-lesson1-opener-known.png` })
+  if (dir) await page.screenshot({ path: `${dir}/${n++}-320-lesson1-first-step.png` })
   // Трекер шлёт пачку при уходе со страницы.
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide')))
   await expect.poll(() => events.filter(e => e.moduleId === 'onboarding').map(e => `${e.step}:${e.stepKind}:${e.event}`)).toEqual(expect.arrayContaining([

@@ -29,6 +29,10 @@ interface Props {
   onNext: () => void
   /** Тихий выход: все уроки. */
   onBrowse: () => void
+  /** «Я уже знаю буквы» на первом экране: без знакомства и без первого урока алфавита — в «Курс». */
+  onKnowsLetters?: () => void
+  /** Главная кнопка праздника ведёт в первый урок алфавита (а не в урок, который предложил бы хаб). */
+  firstLessonNext?: boolean
   /** Только для стенда ?alphabet-lab=welcome: открыть сразу этот шаг (праздник — как после всего знакомства). */
   start?: Step
 }
@@ -48,7 +52,7 @@ const GIFT_LETTER = 'დ'
 /** Первое слово — из базового словаря (урок слов 12): და — «и». */
 const FIRST_WORD = { geo: 'და', ru: 'и', lesson: 1 }
 
-export default function Welcome({ onComplete, onNext, onBrowse, start = 'hello' }: Props) {
+export default function Welcome({ onComplete, onNext, onBrowse, onKnowsLetters, firstLessonNext = true, start = 'hello' }: Props) {
   const [step, setStep] = useState<Step>(start)
   const learned = useRef({ letter: start === 'win', word: start === 'win' })
   const completed = useRef(false)
@@ -71,7 +75,8 @@ export default function Welcome({ onComplete, onNext, onBrowse, start = 'hello' 
 
   switch (step) {
     case 'hello':
-      return <Hello onStart={() => { void unlockAudio(); haptic('tap'); go('letter') }} onSkip={skipAll} />
+      return <Hello onStart={() => { void unlockAudio(); haptic('tap'); go('letter') }}
+        onKnowsLetters={() => { if (!onKnowsLetters) return skipAll(); haptic('tap'); lessonFlow.skip(); lessonFlow.exit(); onKnowsLetters() }} />
     case 'letter':
       return (
         <LetterIntro letter={FIRST_LETTER} index={0} count={1} eyebrow="первая буква" fraction={fraction} onExit={skipAll}
@@ -92,7 +97,7 @@ export default function Welcome({ onComplete, onNext, onBrowse, start = 'hello' 
     case 'tour':
       return <Tour fraction={fraction} onExit={skipAll} onDone={() => go('win')} />
     case 'win':
-      return <Win learned={learned.current} onNext={onNext} onBrowse={onBrowse} />
+      return <Win learned={learned.current} firstLessonNext={firstLessonNext} onNext={onNext} onBrowse={onBrowse} />
   }
 }
 
@@ -108,7 +113,7 @@ function Screen({ children, testId = 'welcome-screen' }: { children: React.React
   )
 }
 
-function Hello({ onStart, onSkip }: { onStart: () => void; onSkip: () => void }) {
+function Hello({ onStart, onKnowsLetters }: { onStart: () => void; onKnowsLetters: () => void }) {
   return (
     <Screen>
       <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-5">
@@ -119,7 +124,7 @@ function Hello({ onStart, onSkip }: { onStart: () => void; onSkip: () => void })
       </div>
       <div className="shrink-0 w-full flex flex-col gap-1">
         <Button variant="green" onClick={onStart}>поехали →</Button>
-        <button onClick={onSkip} className="h-11 text-[14px] font-bold text-jewelInk-hint underline underline-offset-4" data-testid="welcome-skip">пропустить знакомство</button>
+        <button onClick={onKnowsLetters} className="h-11 text-[14px] font-bold text-jewelInk-hint underline underline-offset-4" data-testid="welcome-knows-letters">я уже знаю буквы</button>
       </div>
     </Screen>
   )
@@ -216,7 +221,11 @@ function Tour({ fraction, onExit, onDone }: { fraction: number; onExit: () => vo
   )
 }
 
-function Win({ learned, onNext, onBrowse }: { learned: { letter: boolean; word: boolean }; onNext: () => void; onBrowse: () => void }) {
+/**
+ * Праздник знакомства — не конец, а разбег: под тем, что уже знаешь, строка «что дальше», и главная кнопка
+ * ведёт прямо в первый шаг первого урока (раньше между ними стояли два экрана с кнопкой, и люди уходили).
+ */
+function Win({ learned, firstLessonNext, onNext, onBrowse }: { learned: { letter: boolean; word: boolean }; firstLessonNext: boolean; onNext: () => void; onBrowse: () => void }) {
   const both = learned.letter && learned.word
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -229,7 +238,7 @@ function Win({ learned, onNext, onBrowse }: { learned: { letter: boolean; word: 
     <Screen>
       <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-3">
         <Mascot mood="cheer" size={110} />
-        <div className="mn-eyebrow text-ruby">{both ? 'первая победа' : 'начнём'}</div>
+        <div className="mn-eyebrow text-ruby">{both ? 'разминка позади' : 'начнём'}</div>
         <h1 className="text-[26px] ab-short:text-[22px] font-extrabold leading-tight max-w-[320px]" data-testid="welcome-win">
           {both ? 'Ты уже знаешь 1\u00a0букву и 1\u00a0слово' : learned.letter ? 'Ты уже знаешь первую букву' : 'Начнём с алфавита — по три буквы за урок'}
         </h1>
@@ -239,9 +248,14 @@ function Win({ learned, onNext, onBrowse }: { learned: { letter: boolean; word: 
             {learned.word && <Tile geo={FIRST_WORD.geo} ru={`«да» — ${FIRST_WORD.ru}`} />}
           </div>
         )}
+        {firstLessonNext && learned.letter && (
+          <div className="mt-2 text-[15px] font-bold text-jewelInk-mid leading-snug max-w-[300px]" data-testid="welcome-whats-next">
+            В первом уроке — ещё две буквы
+          </div>
+        )}
       </div>
       <div className="shrink-0 w-full flex flex-col items-center gap-1 pt-4" data-testid="welcome-next-lesson">
-        <Button variant="green" onClick={onNext}>продолжить алфавит →</Button>
+        <Button variant="green" onClick={onNext}>{firstLessonNext ? 'Дальше — первый урок, 2 минуты' : 'продолжить алфавит →'}</Button>
         <button onClick={onBrowse} data-testid="welcome-browse"
           className="font-sans text-[14px] font-semibold text-jewelInk-mid underline underline-offset-4 px-4" style={{ minHeight: '44px' }}>
           посмотреть все уроки

@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test'
+import { leaveWelcome } from './welcome'
+import { questions } from './newcomer'
 
 // The dashboard surfaces the backend-chosen onboarding hint as a spotlight over the REAL
 // element to tap (so the user learns the actual gesture). me() decides which hint is active.
@@ -54,6 +56,7 @@ async function setupApi(page: any, me: typeof meWithHint) {
   await page.route('**/api/miniapp/content', (route: any) => route.fulfill({ json: catalog }))
   await page.route('**/api/miniapp/me', (route: any) => route.fulfill({ json: me }))
   await page.route('**/api/miniapp/activity-days*', (route: any) => route.fulfill({ json: { dates: [] } }))
+  await page.route('**/api/miniapp/modules/alphabet-progressive/lessons/1/questions', (route: any) => route.fulfill({ json: questions(1) }))
 }
 
 test('spotlight highlights the real element; tapping it (not a CTA) opens the lesson', async ({ page }) => {
@@ -72,8 +75,10 @@ test('spotlight highlights the real element; tapping it (not a CTA) opens the le
   await expect.poll(() => hintSeen).toBe(true)
 
   // There is no separate CTA — the user taps the REAL highlighted element.
+  // A newcomer's first lesson opens straight on its first step — no opener screen in between.
   await page.getByTestId('dashboard-suggestion').click()
-  await expect(page.getByRole('button', { name: /^(к практике →|Начать)$/ })).toBeVisible()
+  await expect(page.getByTestId('intro-stage')).toBeVisible()
+  await expect(page.getByTestId('lesson-opener')).toHaveCount(0)
 })
 
 test('no spotlight is shown when me() returns no hint', async ({ page }) => {
@@ -115,7 +120,7 @@ test('the first-lesson spotlight appears right after the welcome lesson — no r
   await page.goto('/?playwright=1')
 
   // Skip the intro (it is still recorded).
-  await page.getByTestId('welcome-skip').click()
+  await leaveWelcome(page)
   // The win screen offers the next lesson first; the quiet link leads to the hub.
   await page.getByTestId('welcome-browse').click()
 

@@ -112,6 +112,71 @@ public class FirstMinutesTests : TestBase
     }
 
     [Test]
+    public async Task Newcomer_from_a_grammar_page_gets_a_button_to_the_module_of_that_topic_and_no_promise_of_a_letter()
+    {
+        var telegramId = NewTelegramId();
+
+        await Send(telegramId, "/start seo_grammar_cases");
+
+        var message = MessagesTo(telegramId).Should().ContainSingle().Subject;
+        message.Text.Should().Be(
+            """
+            გამარჯობა, Test! Это «гамарджоба» — «привет» по-грузински.
+
+            Я Бомбора, помогу тебе с грузинским. Учёба идёт в мини-аппе. По кнопке ниже — тема «Падежи»: короткие уроки с упражнениями.
+
+            Первые 30 дней — всё бесплатно.
+            """);
+        var button = Buttons(message).Should().ContainSingle().Subject;
+        button.Text.Should().Be("Открыть «Падежи»");
+        button.WebApp!.Url.Should().Be($"{SignedMiniApp.Host}/?moduleId=cases&src=seo_grammar_cases");
+        (await UserBy(telegramId))!.AcquisitionSource.Should().Be("seo_grammar_cases");
+    }
+
+    [Test]
+    public async Task Newcomer_from_a_verb_page_gets_a_button_to_that_verb()
+    {
+        var telegramId = NewTelegramId();
+        var known = await InScope(sp => sp.GetRequiredService<ITraleDbContext>().Verbs.AnyAsync(v => v.Lemma == "ხედავს"));
+
+        await Send(telegramId, "/start seo_verbs_videt-khedavs");
+
+        var message = MessagesTo(telegramId).Should().ContainSingle().Subject;
+        message.Text.Should().Contain("Учёба идёт в мини-аппе.").And.NotContain("букву");
+        var button = Buttons(message).Should().ContainSingle().Subject;
+        if (known)
+        {
+            // The catalog is loaded: the button names the verb and opens its card.
+            message.Text.Should().Contain("глагол «видеть»");
+            button.Text.Should().Be("Открыть глагол «видеть»");
+            button.WebApp!.Url.Should().Be($"{SignedMiniApp.Host}/?screen=verb&verbId={Uri.EscapeDataString("ხედავს")}&src=seo_verbs_videt-khedavs");
+        }
+        else
+        {
+            // No such verb in this database: the section, not a card that would not open.
+            button.Text.Should().Be("Открыть «Глаголы»");
+            button.WebApp!.Url.Should().Be($"{SignedMiniApp.Host}/?screen=verbs&src=seo_verbs_videt-khedavs");
+        }
+    }
+
+    [Test]
+    public async Task Someone_who_is_already_here_and_comes_from_a_verb_page_gets_one_button_to_what_the_page_was_about()
+    {
+        var telegramId = NewTelegramId();
+        await Send(telegramId, "/start threads");
+        var before = MessagesTo(telegramId).Count;
+
+        await Send(telegramId, "/start seo_verbs_index");
+
+        var message = MessagesTo(telegramId).Skip(before).Should().ContainSingle().Subject;
+        message.Text.Should().Be("გამარჯობა снова, Test! По кнопке ниже — раздел «Глаголы»: формы по лицам и временам в коротких играх.");
+        var button = Buttons(message).Should().ContainSingle().Subject;
+        button.Text.Should().Be("Открыть «Глаголы»");
+        button.WebApp!.Url.Should().Be($"{SignedMiniApp.Host}/?screen=verbs&src=seo_verbs_index");
+        (await UserBy(telegramId))!.AcquisitionSource.Should().Be("threads");
+    }
+
+    [Test]
     public async Task Someone_who_is_already_here_gets_the_welcome_back_message_and_keeps_the_first_source()
     {
         var telegramId = NewTelegramId();

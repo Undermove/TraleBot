@@ -153,14 +153,17 @@ export default function WordIntro({ featured, startCount, fraction, onExit, onDo
         </div>
         </div>
 
+        {/* Что делать — прямо под плитками, а не в карточке значения: там подсказку принимали за место, по которому вести пальцем. */}
         <div className="h-7 text-[20px] font-extrabold text-jewelInk-mid" data-testid="word-sound">
-          {joined && <span className="ab-drip inline-block">«{cyr(word.geo)}»</span>}
+          {joined
+            ? <span className="ab-drip inline-block">«{cyr(word.geo)}»</span>
+            : <span className="block pt-1 text-[14px] font-bold text-jewelInk-hint" data-testid="word-hint">Нажимай на буквы по порядку, слева направо</span>}
         </div>
 
         <div className="ab-flip w-full max-w-[300px] h-[150px] ab-short:h-[110px] shrink min-h-[90px]" data-flipped={phase === 'meaning' ? 'yes' : 'no'}>
           <div className="ab-flip-inner">
             <div className="ab-flip-face rounded-2xl border-[1.5px] border-jewelInk bg-cream-deep flex items-center justify-center text-[15px] font-bold text-jewelInk-hint" style={{ boxShadow: '3px 3px 0 #15100A' }}>
-              {phase === 'tap' ? 'Веди пальцем по буквам слева направо' : 'что это значит?'}
+              что это значит?
             </div>
             <div className="ab-flip-face ab-flip-back rounded-2xl border-[1.5px] border-jewelInk bg-gold-wash flex flex-col items-center justify-center gap-1" style={{ boxShadow: '3px 3px 0 #15100A' }} data-testid="word-meaning">
               {picture && <ProductArt id={picture} size={54} />}
