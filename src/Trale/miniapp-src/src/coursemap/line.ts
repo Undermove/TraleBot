@@ -69,10 +69,28 @@ const GEO_LABELS: Record<string, string> = {
 
 /** Служебное состояние стенда (см. lab/labState.ts): в обычной сборке всегда пустое. */
 export interface LineOverrides {
-  /** Рубежи, «сданные» кнопкой на стенде. Сданный рубеж закрывает все станции до арки. */
+  /** Сданные рубежи: настоящие (см. withPassedExams) и «сданные» кнопкой на стенде. Сданный рубеж закрывает все станции до арки. */
   passedExams?: string[]
   /** Станции, закрытые кнопкой «кроме последнего урока»: все уроки пройдены, кроме except (null — пройдены все). */
   forced?: Record<string, { except: string | null }>
+}
+
+/** Рубежи, сданные по-настоящему (с сервера), вместе со служебными. except — рубеж, чей праздник карта ещё не сыграла: до него он «не сдан». */
+export function withPassedExams(o: LineOverrides, passed: Record<string, string> | undefined, except: string | null = null): LineOverrides {
+  return { ...o, passedExams: [...new Set([...(o.passedExams ?? []), ...Object.keys(passed ?? {}).filter((c) => c !== except)])] }
+}
+
+/** Рубежи, которые уже можно сдавать: у их арок на карте есть кнопка. Остальные экзамены ещё готовятся. */
+export const OPEN_EXAMS: readonly string[] = ['A1']
+
+/** Модули станций до арки рубежа: сданный рубеж показывает их пройденными и в прежнем списке курса. */
+export function modulesBeforeExam(code: string): string[] {
+  const ids: string[] = []
+  for (const d of COURSE_LINE) {
+    if ('exam' in d) { if (d.exam === code) return ids; continue }
+    ids.push(...d.main)
+  }
+  return []
 }
 
 export interface BuiltLine {

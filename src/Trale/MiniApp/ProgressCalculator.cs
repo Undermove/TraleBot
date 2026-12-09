@@ -153,7 +153,9 @@ public class ProgressCalculator : IProgressCalculator
             lastTreatIndex = progress.LastTreatIndex,
             streakFreezes = progress.StreakFreezes,
             // The latest UTC day a freeze covered — the mini-app says once that a freeze saved the streak.
-            lastFrozenDay = FrozenDays.Of(progress).Select(d => d.ToString("yyyy-MM-dd")).LastOrDefault()
+            lastFrozenDay = FrozenDays.Of(progress).Select(d => d.ToString("yyyy-MM-dd")).LastOrDefault(),
+            // Course exams passed (code → time of the pass): the stations before the arch show as done.
+            passedExams = Application.Exams.CourseExamRules.PassedExams(progress)
         };
     }
 

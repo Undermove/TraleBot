@@ -109,6 +109,8 @@ public static class DependencyInjection
         services.AddScoped<VerbProgressService>();
         services.AddScoped<DailyTask.DailyTaskService>();
         services.AddScoped<DailyTask.DailyGiftService>();
+        // «Рубеж A1»: the course exam — attempts, result, the date of the pass.
+        services.AddScoped<Exams.CourseExamService>();
         // «Задание дня»: the daily reminder; HourlyNotificationWorker ticks it.
         services.AddScoped<DailyTask.DailyTaskReminderService>();
         services.AddScoped<DailyTask.IDailyTaskReminderService>(

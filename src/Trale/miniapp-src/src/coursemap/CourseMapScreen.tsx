@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import LoaderLetter from '../components/LoaderLetter'
 import { appEvents } from '../analytics/appEvents'
 import type { CatalogDto, ProgressState, Screen } from '../types'
-import { buildLine, lessonKey, stationsOf, type LineItem, type LineOverrides } from './line'
+import { OPEN_EXAMS, buildLine, lessonKey, stationsOf, withPassedExams, type LineItem, type LineOverrides } from './line'
+import { clearParty, examApi, leaveParty, pendingParty, type ExamDevAction } from '../exam/api'
+import { progressFromDto } from '../progress'
 import { courseSession } from './session'
 import { COURSE_MAP_TEST, courseMapSound, setCourseMapSound } from './flag'
 import { loadLab, resetLab, saveLab } from './lab/labState'
@@ -20,6 +22,8 @@ interface Props {
   catalog: CatalogDto
   progress: ProgressState
   navigate: (s: Screen) => void
+  /** Стенд: кнопки рубежа меняют прогресс на сервере. */
+  setProgress?: (p: ProgressState) => void
   /** Стенд: показать окошко «что нового» ещё раз. */
   onShowNews?: () => void
 }
@@ -39,7 +43,7 @@ function labAfterLesson(lab: LineOverrides): LineOverrides {
   return next
 }
 
-export default function CourseMapScreen({ catalog, progress, navigate, onShowNews }: Props) {
+export default function CourseMapScreen({ catalog, progress, navigate, setProgress, onShowNews }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const engine = useRef<CourseMap | null>(null)
   const [ready, setReady] = useState(false)
@@ -49,7 +53,16 @@ export default function CourseMapScreen({ catalog, progress, navigate, onShowNew
   /** Растёт, когда карту надо построить заново (стенд откатил прогресс назад). */
   const [epoch, setEpoch] = useState(0)
 
-  const built = useMemo(() => buildLine(catalog, progress.completedLessons, lab), [catalog, progress.completedLessons, lab])
+  // Рубеж сдан только что, а карта праздник ещё не сыграла: до праздника арка стоит несданной, чтобы всё случилось на глазах.
+  const [held, setHeld] = useState<string | null>(() => {
+    const code = pendingParty()
+    if (code && progress.passedExams?.[code]) return code
+    if (code) clearParty()
+    return null
+  })
+
+  const built = useMemo(() => buildLine(catalog, progress.completedLessons, withPassedExams(lab, progress.passedExams, held)),
+    [catalog, progress.completedLessons, progress.passedExams, lab, held])
   const live = useRef({ line: built.line, navigate, progress })
   live.current = { line: built.line, navigate, progress }
 
@@ -72,6 +85,7 @@ export default function CourseMapScreen({ catalog, progress, navigate, onShowNew
       else if (name === 'street') appEvents.tap(`cmap-street-${id}`.slice(0, 32))
       else if (name === 'lesson') appEvents.tap(`cmap-lesson-${id}`.slice(0, 32))
       else if (name === 'old-topic') appEvents.tap(`cmap-old-${id}`.slice(0, 32))
+      else if (name === 'exam') appEvents.tap(`cmap-${id}`.slice(0, 32))
     }
 
     const boot = async () => {
@@ -94,6 +108,8 @@ export default function CourseMapScreen({ catalog, progress, navigate, onShowNew
         // Сверху карта встаёт у станции, где случился прирост, — иначе там, где человек был в прошлый раз.
         startAt: station ?? gained ?? courseSession.lastStation(),
         street: station && trip ? { moduleId: trip.moduleId, lessonId: trip.lessonId } : null,
+        exams: [...OPEN_EXAMS],
+        onExam: () => live.current.navigate({ kind: 'exam', code: 'A1' }),
         onOpen: open,
         onEvent: event,
         onSound: setCourseMapSound,
@@ -122,7 +138,35 @@ export default function CourseMapScreen({ catalog, progress, navigate, onShowNew
   useEffect(() => { if (!engine.current) return; engine.current.update(clone(built.line)); courseSession.mark(built.line) }, [built.line])
   useEffect(() => { engine.current?.setStats({ streak: progress.streak, xp: xpOf(progress) }) }, [progress.streak, progress.xp, progress.xpSpent])
 
+  // Праздник сданного рубежа — один раз: гирлянды от Старта до арки, станции до неё закрываются.
+  useEffect(() => {
+    const map = engine.current
+    if (!ready || !held || !map) return
+    let wait: ReturnType<typeof setInterval> | undefined
+    const begin = setTimeout(() => {
+      clearParty()
+      // Карта занята (открыта улица станции) — рубеж просто покажется сданным, без праздника.
+      if (!map.celebrate(held)) { setHeld(null); return }
+      wait = setInterval(() => {
+        if (engine.current !== map || map.passedExams().includes(held)) { clearInterval(wait); if (engine.current === map) setHeld(null) }
+      }, 300)
+    }, 700)
+    return () => { clearTimeout(begin); clearInterval(wait) }
+  }, [ready, held])
+
+  /** Стенд: настоящий рубеж A1 на сервере — сдать, сбросить сдачу, сбросить попытки. */
+  async function labExam(action: ExamDevAction) {
+    try {
+      const r = await examApi.dev(action)
+      if (action === 'pass') { leaveParty('A1'); setHeld('A1') }
+      if (action === 'reset-pass') { clearParty(); setHeld(null); setEpoch((e) => e + 1) }
+      setProgress?.(progressFromDto(r.progress))
+    } catch { /* стенд без сервера */ }
+  }
+
   const labActions = LAB ? {
+    serverPassed: Object.keys(progress.passedExams ?? {}),
+    examDev: labExam,
     passed: lab.passedExams ?? [],
     passExam(code: string) {
       const map = engine.current

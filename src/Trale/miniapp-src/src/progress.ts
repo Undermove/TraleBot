@@ -23,7 +23,8 @@ export function progressFromDto(dto: ProgressDto): ProgressState {
     lastFedAtUtc: dto.lastFedAtUtc ?? null,
     lastTreatIndex: dto.lastTreatIndex ?? null,
     streakFreezes: dto.streakFreezes ?? 0,
-    lastFrozenDay: dto.lastFrozenDay ?? null
+    lastFrozenDay: dto.lastFrozenDay ?? null,
+    passedExams: dto.passedExams ?? {}
   }
 }
 

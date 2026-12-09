@@ -51,10 +51,11 @@ import { campaignKeyFromUrl, campaignOpenSettled, lateCampaignOpen } from './cam
 import { appEvents } from './analytics/appEvents'
 import { needsPurchase } from './paidGate'
 import CourseMapScreen from './coursemap/CourseMapScreen'
+import ExamScreen from './exam/ExamScreen'
 import CourseMapNews, { forgetCourseMapNews, noteNewcomer, shouldShowCourseMapNews } from './coursemap/CourseMapNews'
 import { COURSE_LAB, courseMapOn } from './coursemap/flag'
 import { courseSession } from './coursemap/session'
-import { buildLine, ownStationOf } from './coursemap/line'
+import { buildLine, ownStationOf, withPassedExams } from './coursemap/line'
 import { loadLab } from './coursemap/lab/labState'
 import { shouldShowTodayIntro } from './today/TodayIntro'
 
@@ -165,7 +166,7 @@ export default function App() {
   }, [mapOn, screen.kind, catalog])
   // Что уже пройдено к открытию мини-аппа: всё, что прибавится до показа карты, она покажет приростом.
   useEffect(() => {
-    if (mapOn && catalog) courseSession.markOnce(buildLine(catalog, progress.completedLessons, COURSE_LAB ? loadLab() : {}).line)
+    if (mapOn && catalog) courseSession.markOnce(buildLine(catalog, progress.completedLessons, withPassedExams(COURSE_LAB ? loadLab() : {}, progress.passedExams)).line)
   }, [mapOn, catalog])
   /**
    * Выход из урока «к модулю». С картой урок станции (свой, не старая тема) ведёт на карту — откуда бы его ни запустили:
@@ -331,7 +332,7 @@ export default function App() {
         if (!goInnerBack()) navigate(adminBack())
         return
       }
-      if (screen.kind === 'module') {
+      if (screen.kind === 'module' || screen.kind === 'exam') {
         setScreen({ kind: 'course' })
       } else if (screen.kind === 'profile' || screen.kind === 'daily') {
         setScreen({ kind: 'dashboard' })
@@ -580,7 +581,7 @@ export default function App() {
           return (
             <>
               {proSuccessToast}
-              <CourseMapScreen catalog={catalog} progress={progress} navigate={navigate}
+              <CourseMapScreen catalog={catalog} progress={progress} navigate={navigate} setProgress={setProgress}
                 onShowNews={COURSE_LAB ? () => { forgetCourseMapNews(); setMapNews(true) } : undefined} />
             </>
           )
@@ -604,6 +605,14 @@ export default function App() {
             />
           </>
         )
+      case 'exam':
+        // «Повторить»: с картой — к станции модуля, без неё — к его урокам (платные остаются платными: navigate).
+        return <ExamScreen setProgress={setProgress} navigate={navigate}
+          onReview={(moduleId) => {
+            const station = mapOn ? ownStationOf(moduleId) : null
+            if (station) { courseSession.forgetTrip(); courseSession.rememberStation(station); navigate({ kind: 'course' }) }
+            else navigate({ kind: 'module', moduleId })
+          }} />
       case 'module':
         return <ModuleMap catalog={catalog} moduleId={screen.moduleId} progress={progress} navigate={navigate} />
       case 'lesson-theory':

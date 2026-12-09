@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { CatalogDto } from '../types'
 // @ts-ignore — тесты идут в Node, а типов Node в мини-аппе нет
 import { readFileSync } from 'node:fs'
-import { buildLine, COURSE_LINE, FALLBACK_STATION, reachableModules, stationOfModule, stationsOf } from './line'
+import { buildLine, COURSE_LINE, FALLBACK_STATION, modulesBeforeExam, reachableModules, stationOfModule, stationsOf, withPassedExams } from './line'
 
 // Список модулей берём из настоящего реестра бэкенда: появится новый модуль — тест проверит, что он виден с карты.
 const registry: string = readFileSync(`${(globalThis as any).process.cwd()}/../MiniApp/ModuleRegistry.cs`, 'utf8')
@@ -81,5 +81,16 @@ describe('линия курса из каталога', () => {
     const day = stationsOf(forced).find((s) => s.id === 'day')!
     expect(day.done).toBe(29)
     expect(day.lessons.filter((l) => !l.passed).map((l) => l.key)).toEqual(['my-day:30'])
+  })
+
+  it('настоящий рубеж A1: до арки — алфавит, знакомство, числа и «Мой день»; сдача закрывает станции, уроки не трогает', () => {
+    expect(modulesBeforeExam('A1')).toEqual(['alphabet-progressive', 'intro', 'numbers', 'my-day'])
+    const o = withPassedExams({ passedExams: ['A2'] }, { A1: '2026-12-09T10:00:00Z' })
+    expect(o.passedExams!.sort()).toEqual(['A1', 'A2'])
+    const { line } = buildLine(catalogOf(REGISTRY_IDS), {}, withPassedExams({}, { A1: '2026-12-09T10:00:00Z' }))
+    expect(stationsOf(line).filter((s) => s.n <= 3).every((s) => s.done === s.total)).toBe(true)
+    expect(stationsOf(line).find((s) => s.id === 'city')!.done).toBe(0)
+    // пока карта не сыграла праздник, рубеж для неё «не сдан»
+    expect(withPassedExams({}, { A1: 'x' }, 'A1').passedExams).toEqual([])
   })
 })

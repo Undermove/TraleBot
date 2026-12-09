@@ -105,7 +105,8 @@ function twenties(n) {
   if (k === 0) return [{ ka: BOX[b] + 'ი', mean: b === 1 ? '20' : b + ' × 20', c: 'navy' }];
   return [{ ka: BOX[b], mean: b === 1 ? '20' : b + ' × 20', c: 'navy' }, { ka: 'და', mean: 'и', c: 'gold' }, { ka: leftWord(k), mean: String(k), c: 'ruby' }];
 }
-const numWord = n => n < 11 ? WORDS[n] : n < 20 ? teenWord(n) : twenties(n).map(p => p.ka).join('');
+/** Число 1–99 словом. Экспорт — для экзамена «Рубеж A1» (exam/pool.ts). */
+export const numWord = n => n < 11 ? WORDS[n] : n < 20 ? teenWord(n) : twenties(n).map(p => p.ka).join('');
 const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
 const earIcon = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
 const backIcon = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
