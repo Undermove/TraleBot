@@ -221,6 +221,14 @@ public class MiniAppController : Controller
             hasAccess = result.IsPro || result.IsTrialActive,
             isOwner = result.IsOwner,
             onboardingHint = result.OnboardingHint,
+            // A first-time visitor from a page of the site: what to open instead of the common first step (seoLanding.ts).
+            landing = result.Landing == null ? null : new
+            {
+                kind = result.Landing.Kind.ToString().ToLowerInvariant(),
+                verbId = result.Landing.VerbId,
+                moduleId = result.Landing.ModuleId,
+                source = result.Landing.Source
+            },
             // One-time interface hints already seen — so they do not come back after a reload or on another device.
             uiHintsSeen = result.UiHintsSeen
         });

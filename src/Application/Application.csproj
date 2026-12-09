@@ -16,4 +16,9 @@
       <ProjectReference Include="..\Domain\Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <!-- Site slug of a verb page → verb: one source for the site and for the landing of its visitors (MiniApp/SeoLanding.cs). -->
+      <EmbeddedResource Include="..\..\site\data\verb-slugs.json" LogicalName="Application.MiniApp.verb-slugs.json" />
+    </ItemGroup>
+
 </Project>

@@ -46,6 +46,16 @@ public class VerbQueries(ITraleDbContext dbContext)
             .ToListAsync(ct);
     }
 
+    /// <summary>What the verb means in Russian («видеть»), or null when there is no such verb.</summary>
+    public async Task<string?> GetTranslationAsync(string lemma, CancellationToken ct)
+    {
+        return await dbContext.Verbs
+            .AsNoTracking()
+            .Where(v => v.Lemma == lemma)
+            .Select(v => v.Translation)
+            .FirstOrDefaultAsync(ct);
+    }
+
     /// <summary>The ready-to-serve card JSON, or null when there is no such verb.</summary>
     public async Task<string?> GetCardJsonAsync(string lemma, CancellationToken ct)
     {

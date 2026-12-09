@@ -1,3 +1,4 @@
+using Application.MiniApp;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.ReplyMarkups;
 
@@ -28,6 +29,48 @@ public static class FirstStepMessage
 
     public const string ReminderText =
         "Это Бомбора 🐶 Первая грузинская буква всё ещё ждёт тебя — это одна минута. Заглянешь?";
+
+    /// <summary>
+    /// The person came from a page of the site (a verb, a grammar topic): the message says where the learning
+    /// happens and that the button opens what the page was about — not the first letter.
+    /// </summary>
+    public static string LandingPromise(SeoLanding landing, string? verbName) =>
+        "Учёба идёт в мини-аппе. " + landing.Kind switch
+        {
+            SeoLandingKind.Verb => $"По кнопке ниже — глагол «{verbName}»: его формы и короткие игры на них.",
+            SeoLandingKind.Verbs => "По кнопке ниже — раздел «Глаголы»: формы по лицам и временам в коротких играх.",
+            SeoLandingKind.Module => $"По кнопке ниже — тема «{landing.ModuleTitle}»: короткие уроки с упражнениями.",
+            _ => "По кнопке ниже — курс: грамматика по темам, короткими уроками."
+        };
+
+    public static string LandingButtonLabel(SeoLanding landing, string? verbName) => landing.Kind switch
+    {
+        SeoLandingKind.Verb => $"Открыть глагол «{verbName}»",
+        SeoLandingKind.Verbs => "Открыть «Глаголы»",
+        SeoLandingKind.Module => $"Открыть «{landing.ModuleTitle}»",
+        _ => "Открыть курс"
+    };
+
+    /// <summary>For someone who is already here and came again from a page of the site.</summary>
+    public static string WelcomeBackLandingText(string userName, SeoLanding landing, string? verbName) =>
+        $"გამარჯობა снова, {userName}! {LandingPromise(landing, verbName)["Учёба идёт в мини-аппе. ".Length..]}";
+
+    /// <summary>The first message to a newcomer from a page of the site. No emoji: the text carries it.</summary>
+    public static string LandingWelcomeText(string userName, bool referralBonus, SeoLanding landing, string? verbName) =>
+        $"""
+         გამარჯობა, {userName}! Это «гамарджоба» — «привет» по-грузински.
+
+         Я Бомбора, помогу тебе с грузинским. {LandingPromise(landing, verbName)}
+
+         {(referralBonus ? ReferralTrialLine : TrialLine)}
+         """;
+
+    /// <summary>One button under a message to a visitor from the site.</summary>
+    public static InlineKeyboardMarkup LandingKeyboard(string miniAppUrl, SeoLanding landing, string? verbName) =>
+        new(new[]
+        {
+            new[] { InlineKeyboardButton.WithWebApp(LandingButtonLabel(landing, verbName), new WebAppInfo { Url = miniAppUrl }) }
+        });
 
     public static string WelcomeText(string userName, bool referralBonus, bool verbsSection = false, bool miniApp = true)
     {

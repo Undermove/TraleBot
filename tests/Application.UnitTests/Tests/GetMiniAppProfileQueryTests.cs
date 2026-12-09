@@ -167,4 +167,56 @@ public class GetMiniAppProfileQueryTests : CommandTestsBase
 
         result.ShouldShowReferralExtensionCta.ShouldBeFalse();
     }
+
+    // ── Landing of a visitor from the site ───────────────────────────────────
+
+    [Test]
+    public async Task ShouldSendAVisitorFromAVerbPage_ToThatVerb_UntilALevelIsChosen()
+    {
+        var user = await CreateFreeUser();
+        user.AcquisitionSource = "seo_verbs_videt-khedavs";
+        Context.Verbs.Add(new Verb { Id = Guid.NewGuid(), Lemma = "ხედავს", Title = "ხედვა", Translation = "видеть", Kind = "regular", PresentJson = "[]", CardJson = "{}", ContentHash = "h" });
+        await Context.SaveChangesAsync();
+
+        var first = await _sut.Handle(new GetMiniAppProfile { UserId = user.Id }, CancellationToken.None);
+
+        first.Landing.ShouldNotBeNull();
+        first.Landing!.Kind.ShouldBe(Application.MiniApp.SeoLandingKind.Verb);
+        first.Landing.VerbId.ShouldBe("ხედავს");
+
+        // The mini-app sets a level together with the landing: from then on it opens as usual.
+        var progress = Context.MiniAppUserProgresses.Single(p => p.UserId == user.Id);
+        progress.Level = "intermediate";
+        await Context.SaveChangesAsync();
+
+        var later = await _sut.Handle(new GetMiniAppProfile { UserId = user.Id }, CancellationToken.None);
+        later.Landing.ShouldBeNull();
+    }
+
+    [Test]
+    public async Task ShouldSendToTheVerbsSection_WhenTheVerbOfThePageIsNotInTheMiniApp()
+    {
+        var user = await CreateFreeUser();
+        user.AcquisitionSource = "seo_verbs_pisat-tsers";
+        await Context.SaveChangesAsync();
+
+        var result = await _sut.Handle(new GetMiniAppProfile { UserId = user.Id }, CancellationToken.None);
+
+        result.Landing!.Kind.ShouldBe(Application.MiniApp.SeoLandingKind.Verbs);
+        result.Landing.VerbId.ShouldBeNull();
+    }
+
+    [TestCase(null)]
+    [TestCase("threads")]
+    [TestCase("seo_grammar_alphabet")]
+    public async Task ShouldKeepTheCommonFirstStep_ForEveryoneElse(string? source)
+    {
+        var user = await CreateFreeUser();
+        user.AcquisitionSource = source;
+        await Context.SaveChangesAsync();
+
+        var result = await _sut.Handle(new GetMiniAppProfile { UserId = user.Id }, CancellationToken.None);
+
+        result.Landing.ShouldBeNull();
+    }
 }

@@ -1,4 +1,6 @@
+using Application.MiniApp;
 using Application.MiniApp.Commands;
+using Application.Verbs;
 using Application.Quizzes.Commands.CreateSharedQuiz;
 using Application.Users.Commands.CreateUser;
 using Domain.Entities;
@@ -19,6 +21,7 @@ public class StartCommand(
     BotConfiguration botConfig,
     RecordReferralLinkService referralRecorder,
     RecordAcquisitionSourceService acquisitionRecorder,
+    VerbQueries verbs,
     ILoggerFactory loggerFactory) : IBotCommand
 {
     private const string ReferralPrefix = "ref_";
@@ -69,6 +72,9 @@ public class StartCommand(
         var commandWithArgs = request.Text.Split(' ');
         var referralRecorded = false;
         string? verbsSectionTag = null;
+        // The link is from a page of the site (seo_…): the button opens what the page was about. See SeoLanding.
+        SeoLanding? landing = null;
+        string? landingVerb = null;
         if (ContainsArguments(commandWithArgs))
         {
             var arg = commandWithArgs[1];
@@ -116,12 +122,35 @@ public class StartCommand(
                 _logger.LogInformation(
                     "Acquisition source from /start: user {User} tag {Tag} → {Result}",
                     user.Id, arg, srcResult);
+
+                landing = SeoLandings.Resolve(arg);
+                if (landing is { Kind: SeoLandingKind.Verb })
+                {
+                    landingVerb = await verbs.GetTranslationAsync(landing.VerbId!, token);
+                    // The page's verb is not in the mini-app: the section, not a card that would not open.
+                    if (landingVerb == null) landing = landing.AsVerbsSection();
+                }
             }
         }
 
+        var miniAppQuery = verbsSectionTag != null ? $"?screen=verbs&src={verbsSectionTag}" : landing?.Query ?? "";
         var miniAppUrl = botConfig.MiniAppEnabled && !string.IsNullOrEmpty(botConfig.HostAddress)
-            ? $"{botConfig.NormalizedHost()}/{(verbsSectionTag == null ? "" : $"?screen=verbs&src={verbsSectionTag}")}"
+            ? $"{botConfig.NormalizedHost()}/{miniAppQuery}"
             : null;
+
+        if (landing != null && miniAppUrl != null)
+        {
+            // One message, one button — to the verb or the topic the person came for. A newcomer also hears who
+            // Bombora is and about the free days; someone who is already here — just where the button leads.
+            await client.SendTextMessageAsync(
+                request.UserTelegramId,
+                isNewUser
+                    ? FirstStepMessage.LandingWelcomeText(request.UserName, referralRecorded, landing, landingVerb)
+                    : FirstStepMessage.WelcomeBackLandingText(request.UserName, landing, landingVerb),
+                replyMarkup: FirstStepMessage.LandingKeyboard(miniAppUrl, landing, landingVerb),
+                cancellationToken: token);
+            return;
+        }
 
         // /app is the focused launchpad: a single WebApp button, no chat-menu
         // fallback. /start keeps both buttons for returning users — the chat menu
