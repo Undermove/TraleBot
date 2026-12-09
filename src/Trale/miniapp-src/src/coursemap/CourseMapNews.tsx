@@ -29,8 +29,8 @@ interface Props {
 
 /** Маленькая картинка: линия с тремя станциями и корабликом — та же мысль, что на карте. */
 const Picture = () => (
-  <svg viewBox="0 0 280 120" width="100%" height="120" aria-hidden="true" style={{ display: 'block' }}>
-    <rect width="280" height="120" rx="18" fill="#F3EBD9" />
+  <svg viewBox="0 0 280 120" width="100%" aria-hidden="true" style={{ display: 'block' }}>
+    <rect width="280" height="120" fill="#F3EBD9" />
     <path d="M0 120V58c40-14 62 10 96-2s40-30 78-26 60 22 106 6v84z" fill="#A9CBEE" />
     <path d="M0 120V76c44-12 66 8 100-2s44-28 80-24 56 20 100 6v64z" fill="#B9D6F2" />
     <path d="M22 96C70 92 84 70 120 66s58-26 96-30 30-8 44-12" fill="none" stroke="#FFFFFF" strokeWidth="9" strokeLinecap="round" opacity=".7" />

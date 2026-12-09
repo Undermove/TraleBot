@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import type { CatalogDto } from '../types'
+// @ts-ignore — тесты идут в Node, а типов Node в мини-аппе нет
+import { readFileSync } from 'node:fs'
 import { buildLine, COURSE_LINE, FALLBACK_STATION, reachableModules, stationOfModule, stationsOf } from './line'
 
 // Список модулей берём из настоящего реестра бэкенда: появится новый модуль — тест проверит, что он виден с карты.
-const registry = readFileSync(resolve(__dirname, '../../../MiniApp/ModuleRegistry.cs'), 'utf8')
-const REGISTRY_IDS = [...registry.matchAll(/\["([a-z0-9-]+)"\]\s*=\s*new\("\1",\s*"[^"]+",\s*(\d+)\)/g)].map((m) => ({ id: m[1], lessons: +m[2] }))
+const registry: string = readFileSync(`${(globalThis as any).process.cwd()}/../MiniApp/ModuleRegistry.cs`, 'utf8')
+const REGISTRY_IDS = [...registry.matchAll(/\["([a-z0-9-]+)"\]\s*=\s*new\("\1",\s*"[^"]+",\s*(\d+)\)/g)].map((m: RegExpMatchArray) => ({ id: m[1], lessons: +m[2] }))
 
 const lessons = (n: number) => Array.from({ length: n }, (_, i) => ({ id: i + 1, title: `Урок ${i + 1}`, short: '', theory: { title: '', goal: '', blocks: [] } }))
 const catalogOf = (mods: { id: string; lessons: number }[]): CatalogDto => ({
