@@ -621,7 +621,7 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
                       )
                     })}
                     {section.key === 'basics' && (
-                      <button type="button" data-testid="exam-card-A1" onClick={() => navigate({ kind: 'exam', code: 'A1' })}
+                      <button type="button" data-testid="exam-card-A1" onClick={() => { appEvents.tap('exam-a1'); navigate({ kind: 'exam', code: 'A1' }) }}
                         className="jewel-pressable w-full rounded-2xl border-[1.5px] border-jewelInk bg-navy-deep px-4 py-3.5 text-left text-cream"
                         style={{ boxShadow: '3px 3px 0 #15100A' }}>
                         <div className="flex items-center gap-3">

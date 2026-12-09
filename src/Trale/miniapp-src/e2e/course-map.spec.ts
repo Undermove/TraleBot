@@ -176,10 +176,16 @@ test('карта: станция показывает настоящий про�
   await expect(board).toContainText('Читаю')
   await expect(page.getByTestId('course-map-go')).toContainText('2 из 2')
 
-  // Арка рубежа: сдавать пока нечего — спокойная строка, кнопки нет.
+  // Арка рубежа A1: экзамен открыт, кнопка ведёт к нему (сам экзамен — в exam.spec.ts).
   await page.evaluate(() => (window as any).__courseMap.hooks.go('exam-A1'))
   await idle(page)
   await expect(board).toContainText('Рубеж A1')
+  await expect(page.getByTestId('course-map-go')).toBeEnabled()
+  await expect(page.getByTestId('course-map-go')).toContainText('Сдать рубеж')
+  // Следующие рубежи ещё готовятся: спокойная строка, кнопки нет.
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('exam-A2'))
+  await idle(page)
+  await expect(board).toContainText('Рубеж A2')
   await expect(page.getByTestId('course-map-go')).toBeDisabled()
   await expect(page.getByTestId('course-map-go')).toContainText('Экзамен готовится')
 
@@ -413,6 +419,16 @@ test('в обычной сборке служебной панели нет', as
 test('стенд: кнопки «сдать рубеж», «закрыть станцию кроме последнего урока», «сбросить»', async ({ page }) => {
   test.skip(!LAB, 'только в сборке стенда')
   await setup(page)
+  // Рубеж A1 на стенде настоящий: кнопки панели ходят на сервер, сдача приходит в прогрессе.
+  let passedAt: string | null = null
+  const withExam = () => ({ ...owner, progress: { ...progress, passedExams: passedAt ? { A1: passedAt } : {} } })
+  await page.route('**/api/miniapp/me', r => r.fulfill({ json: withExam() }))
+  await page.route('**/api/miniapp/exam/a1/dev', r => {
+    const action = r.request().postDataJSON().action
+    if (action === 'pass') passedAt = '2026-12-09T10:00:00Z'
+    if (action === 'reset-pass') passedAt = null
+    return r.fulfill({ json: { state: { code: 'A1', passedAtUtc: passedAt, attemptsLeft: 2, attemptsPerDay: 2, nextAttemptAtUtc: '2026-12-10T00:00:00Z', mistakesAllowed: 4, tasks: 30, passXp: 200, last: null }, progress: withExam().progress } })
+  })
   // На стенде карта включена владельцу без тумблера и параметра.
   await page.goto('/?playwright=1')
   await page.getByTestId('home-tab-course').click()
@@ -441,7 +457,11 @@ test('стенд: кнопки «сдать рубеж», «закрыть ст�
   await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
   expect((await state(page, 'exam-A1') as any).passed).toBe(true)
 
-  // Сброс возвращает настоящий прогресс.
+  // Сброс сдачи и сброс стенда возвращают настоящий прогресс.
+  await page.getByTestId('course-map-lab-toggle').click()
+  await page.getByTestId('course-map-lab-exam-unpass').click()
+  await expect.poll(async () => (await state(page, 'exam-A1') as any)?.passed, { timeout: 15_000 }).toBe(false)
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
   await page.getByTestId('course-map-lab-toggle').click()
   await page.getByTestId('course-map-lab-reset').click()
   await expect.poll(async () => (await state(page, 'exam-A1') as any)?.passed, { timeout: 15_000 }).toBe(false)
