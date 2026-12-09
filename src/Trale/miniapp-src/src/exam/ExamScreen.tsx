@@ -245,7 +245,7 @@ function BuildView({ task, answer, setAnswer, checked }: { task: BuildTask; answ
   )
 }
 
-function PartRows({ parts, reached }: { parts: PartScore[]; reached?: boolean }) {
+function PartRows({ parts, reached, calm }: { parts: PartScore[]; reached?: boolean; calm?: boolean }) {
   return (
     <div className="flex flex-col divide-y divide-jewelInk/10 rounded-2xl border-[1.5px] border-jewelInk bg-cream-tile" data-testid="exam-parts">
       {EXAM_PARTS.map((p) => {
@@ -258,7 +258,7 @@ function PartRows({ parts, reached }: { parts: PartScore[]; reached?: boolean })
               <div className="font-sans text-[15px] font-extrabold text-jewelInk">{p.title}</div>
               <div className="font-sans text-[12px] font-semibold text-jewelInk-hint">{p.about}</div>
             </div>
-            <div className={`font-sans text-[15px] font-extrabold tabular-nums ${none ? 'text-jewelInk-hint' : clean ? 'text-gold-deep' : 'text-ruby'}`}>
+            <div className={`font-sans text-[15px] font-extrabold tabular-nums ${none ? 'text-jewelInk-hint' : clean ? 'text-gold-deep' : calm ? 'text-jewelInk' : 'text-ruby'}`}>
               {none ? (reached === false ? '—' : 'не дошли') : `${s.correct} из ${s.total}`}
             </div>
           </div>
@@ -520,7 +520,7 @@ export default function ExamScreen({ setProgress, navigate, onReview }: Props) {
               )}
             </div>
             <CanDo />
-            <PartRows parts={outcome.parts} />
+            <PartRows parts={outcome.parts} calm />
             <p className="font-sans text-[14px] leading-snug text-jewelInk-mid">Станции до арки теперь отмечены пройденными. Уроки остались на месте — к ним можно вернуться, когда захочешь.</p>
             <button type="button" className="jewel-btn bg-navy text-cream w-full" data-testid="exam-to-course" onClick={toCourse}><span className="relative z-[1]">К курсу</span></button>
           </div>
