@@ -8,6 +8,8 @@ export type Screen =
   /** extra — сразу ещё один раунд (за второй коробкой); start — сразу первое упражнение, без вступления (пришли от подарка). */
   | { kind: 'daily'; extra?: boolean; start?: boolean }
   | { kind: 'module'; moduleId: string }
+  /** Экзамен-рубеж курса («Рубеж A1»): открыт всем, без оплаты и без пройденных уроков. */
+  | { kind: 'exam'; code: 'A1' }
   | { kind: 'lesson-theory'; moduleId: string; lessonId: number }
   | { kind: 'practice'; moduleId: string; lessonId: number }
   | {
@@ -100,6 +102,8 @@ export interface ProgressState {
   streakFreezes?: number
   /** Последний день (UTC, yyyy-MM-dd), который закрыла заморозка; null — не было. */
   lastFrozenDay?: string | null
+  /** Сданные рубежи: код → когда сдан (UTC). Сданный рубеж показывает станции до своей арки пройденными. */
+  passedExams?: Record<string, string>
 }
 
 // Catalog — comes from /api/miniapp/content

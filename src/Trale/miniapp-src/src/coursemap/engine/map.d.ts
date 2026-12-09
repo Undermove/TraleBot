@@ -16,8 +16,12 @@ export interface CourseMapOptions {
   /** Открыть сразу улицу станции startAt, у этого дома (вернулись из урока). */
   street?: { moduleId: string; lessonId?: number } | null
   onOpen?: (house: CourseMapHouse) => void
-  /** station — выбрана станция или арка, street — нырок на улицу, lesson / old-topic — тап по дому. */
-  onEvent?: (name: 'station' | 'street' | 'lesson' | 'old-topic', stationId: string | null, extra?: unknown) => void
+  /** Рубежи, которые можно сдавать сейчас (коды): у их арок на карточке есть кнопка. */
+  exams?: string[]
+  /** Нажали кнопку на карточке арки: открыть экзамен. */
+  onExam?: (code: string) => void
+  /** station — выбрана станция или арка, street — нырок на улицу, lesson / old-topic — тап по дому, exam — кнопка на карточке арки. */
+  onEvent?: (name: 'station' | 'street' | 'lesson' | 'old-topic' | 'exam', stationId: string | null, extra?: unknown) => void
   onSound?: (on: boolean) => void
 }
 export interface CourseMap {
@@ -28,6 +32,10 @@ export interface CourseMap {
   destroy(): void
   /** Ручки для сценариев e2e: где что на экране, чем занята карта. */
   hooks: Record<string, (...a: any[]) => any>
+  /** Сыграть на карте сдачу рубежа: поездка к арке, гирлянды, станции до арки закрываются. false — сейчас нельзя (карта занята). */
+  celebrate(code: string): boolean
+  /** Рубежи, которые карта уже показывает сданными. */
+  passedExams(): string[]
   /** Только сборка стенда. */
   lab?: { passExam(code: string): boolean; passed(): string[] }
 }

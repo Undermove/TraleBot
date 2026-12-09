@@ -1459,6 +1459,16 @@ function review(text) {
   return cards
 }
 
+/**
+ * Данные модуля для экзамена «Рубеж A1» (exam/pool.ts) — только для чтения. Экзамен берёт грузинский текст отсюда
+ * и ничего не добавляет от себя: дела в формах «я» / «она», фразы «когда · что · делаю» с плитками-ловушками,
+ * вопросы Нино из финала.
+ */
+export const MY_DAY_DATA = {
+  ACT, TIME, HOURS, FQ, HE, THING,
+  PHRASES: [NINO[2], NINO[3], NINO[4], WAKE7, TEA3, BREAKFAST2, MUSIC3, EAT_KH, WATER3, COOK3, CALL3, SHOP_E, HOME6, SEA_SAT, REST_SUN, STUDY_D, WINE_S, WALK_O, FRUIT_O],
+}
+
 const GAMES = PLAN.map((p, k) => p === 'essay' ? essayGame : p === 'final' ? finalGame : () => lesson(k))
 // Клипы качаем заранее, все сразу (их ~100 по 10 КБ): разминки тянут звук из любых прошлых уроков
 const CLIPS = [...Object.keys(WORD), 'q', ...Array.from({ length: 19 }, (_, i) => 's' + (i + 1)), ...Array.from({ length: 5 }, (_, i) => 'a' + (i + 1)), ...Array.from({ length: 8 }, (_, i) => 'f' + (i + 1)),

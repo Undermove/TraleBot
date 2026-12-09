@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { cachedStash, loadStash, onStash } from '../today/stashStore'
 import Mascot from '../components/Mascot'
 import KilimProgress from '../components/KilimProgress'
+import { modulesBeforeExam } from '../coursemap/line'
 import ProBadge from '../components/ProBadge'
 import ProPaywall, { PaywallTrigger } from '../components/ProPaywall'
 import ReferralExtensionCta from '../components/ReferralExtensionCta'
@@ -130,6 +131,8 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
 
   // Section data — defined early so unlock logic can reference them
   const basicsIds = ['alphabet-progressive', 'intro', 'numbers', 'my-day']
+  const examPassedAt = progress.passedExams?.A1 ?? null
+  const examModules = new Set(modulesBeforeExam('A1'))
   const grammarIds = ['pronouns', 'present-tense', 'cases', 'postpositions', 'adjectives']
   const vocabIds = ['cafe', 'shopping', 'taxi', 'doctor', 'emergency']
   const advancedIds = [
@@ -504,8 +507,10 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
                       .map((m, tileIdx) => {
                       const currentIdx = globalIdx++
                       const hasLessons = m.lessons.length > 0
-                      const done = (progress.completedLessons[m.id] ?? []).length
                       const total = m.lessons.length
+                      // Сдан рубеж A1 — модули до него пройдены «по рубежу»: уроки в прогресс никто не дописывал.
+                      const byExam = hasLessons && examPassedAt !== null && examModules.has(m.id)
+                      const done = byExam ? total : (progress.completedLessons[m.id] ?? []).length
                       const isComplete = hasLessons && done === total
 
                       const geoNumerals = ['ა', 'ბ', 'გ', 'დ', 'ე', 'ვ', 'ზ', 'ჱ', 'თ', 'ი', 'კ', 'ლ']
@@ -585,7 +590,9 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
                                     <KilimProgress done={done} total={total} accent={accent} />
                                   </div>
                                   <span className="font-sans text-[11px] font-bold tabular-nums shrink-0">
-                                    {isComplete ? (
+                                    {byExam ? (
+                                      <span className="text-gold-deep" data-testid={`module-by-exam-${m.id}`}>по рубежу</span>
+                                    ) : isComplete ? (
                                       <span className="text-gold-deep">✓</span>
                                     ) : isProLocked ? (
                                       <span className="text-jewelInk-hint">{total} уроков</span>
@@ -613,6 +620,26 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
                         </button>
                       )
                     })}
+                    {section.key === 'basics' && (
+                      <button type="button" data-testid="exam-card-A1" onClick={() => navigate({ kind: 'exam', code: 'A1' })}
+                        className="jewel-pressable w-full rounded-2xl border-[1.5px] border-jewelInk bg-navy-deep px-4 py-3.5 text-left text-cream"
+                        style={{ boxShadow: '3px 3px 0 #15100A' }}>
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-jewelInk bg-gold font-sans text-[15px] font-extrabold text-jewelInk">A1</div>
+                          <div className="min-w-0 flex-1">
+                            <div className="font-sans text-[17px] font-extrabold leading-tight">Рубеж A1</div>
+                            <div className="mt-0.5 font-sans text-[12.5px] font-semibold leading-snug text-cream/80" data-testid="exam-card-A1-status">
+                              {examPassedAt
+                                ? `сдан ${new Date(examPassedAt).toLocaleDateString('ru-RU')}`
+                                : 'экзамен по всему, что выше · 30 заданий'}
+                            </div>
+                          </div>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="shrink-0 text-cream/70">
+                            <path d="M8 5 L16 12 L8 19" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </div>
+                      </button>
+                    )}
                   </section>
                 )}
               </div>

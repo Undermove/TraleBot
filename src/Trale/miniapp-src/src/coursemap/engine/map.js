@@ -1,7 +1,8 @@
 // «Путешествие по Грузии», четыре цветные линии: карта курса. Перенесено из прототипа motion-lab
 // (lab/tralebot/course/24-map-lines/main.js) как самостоятельный модуль без React: один холст + DOM-таблички.
 //   createCourseMap(root, { line, stats, sound, startAt, street, onOpen(house), onEvent(name, stationId), onSound(on) })
-//     -> { update(line, {animate}), setStats({streak, xp}), pause(), resume(), destroy(), hooks, lab? }
+//     -> { update(line, {animate}), setStats({streak, xp}), pause(), resume(), destroy(), hooks, celebrate(code), passedExams(), lab? }
+//   opts.exams — codes of the exams that can be taken now; the board of such an arch has a button, it calls opts.onExam(code).
 // Весь мир рисуется на ОДНОМ холсте самодельной наклонной камерой: неподвижное — спрайты, нарисованные один раз (art.js),
 // кадр только проецирует и раскладывает их. Через WebGL (gl.js) — одним вызовом; без него тот же рисунок на 2D-холсте.
 import { spring, lerp, clamp, range, reducedMotion } from './kit.js';
@@ -333,10 +334,12 @@ stations.forEach((n) => {
 });
 exams.forEach((n) => { const xf = n.lvl < 3 ? `<i class="cm-xf" aria-label="пересадка"><i style="border-color:${SEG[n.lvl].c}"></i><i style="border-color:${SEG[n.lvl + 1].c}"></i></i>` : ''; n.plate = plate(`<span class="cm-lab cm-L cm-ex"><b>${xf}Рубеж ${n.code}${TICK}</b><span></span></span>`, 40, n.f - 1, n.gate.ay - 34, n); });
 const measure = () => plates.forEach((p) => { p.w = p.lab.offsetWidth; p.h = p.lab.offsetHeight; });
+// an exam that can be taken right now (opts.exams — its codes); the rest are still being built
+const examOpen = (d) => Array.isArray(opts.exams) && opts.exams.includes(d.code);
 function paintNode(n) {
   const d = n.d;
   if (d.kind === 'station') { n.p.target = d.done / d.total; if (n.work) n.work = inWork(n); }
-  if (d.kind === 'exam') { n.plate.lab.classList.toggle('cm-passed', d.passed); n.plate.lab.lastChild.textContent = d.passed ? 'сдан' : 'экзамен готовится'; }
+  if (d.kind === 'exam') { n.plate.lab.classList.toggle('cm-passed', d.passed); n.plate.lab.lastChild.textContent = d.passed ? 'сдан' : examOpen(d) ? 'экзамен' : 'экзамен готовится'; }
 }
 nodes.forEach((n) => n.plate && paintNode(n));
 
@@ -383,7 +386,7 @@ function paintGoal() {
   const e = exams.find((n) => !n.d.passed);
   if (!e) { goal.innerHTML = 'все рубежи <b>сданы</b>'; return; }
   const k = toExam(L, e.code), open = stations.some((n) => n.lvl === e.lvl && isOpen(n));
-  goal.innerHTML = !open ? `<b>${exams[e.lvl - 1] ? exams[e.lvl - 1].code : ''}</b> сдан · дальше строим` : k ? `до рубежа ${e.code} — <b>${k}</b> ${plural(k)}` : `станции до рубежа ${e.code} пройдены`;
+  goal.innerHTML = !open ? `<b>${exams[e.lvl - 1] ? exams[e.lvl - 1].code : ''}</b> сдан · дальше строим` : k ? `до рубежа ${e.code} — <b>${k}</b> ${plural(k)}` : examOpen(e.d) ? `станции пройдены — сдай <b>рубеж ${e.code}</b>` : `станции до рубежа ${e.code} пройдены`;
 }
 paintGoal();
 
@@ -418,6 +421,7 @@ function paintBoard(n, dir = 1, soft = false) {
     big = `Рубеж ${d.code}`;
     const place = `<span class="cm-pl">${PLACE[d.code]}</span>`;
     if (d.passed) { ru = 'сдан'; can = words('Сдан.', 'Станции до арки пройдены') + place; btn = { t: 'Рубеж сдан', n: 'можно ехать дальше', cls: 'calm' }; }
+    else if (examOpen(d)) { ru = 'экзамен'; can = words('Экзамен открыт.', 'Проверка всего, что было до арки') + place; btn = { t: 'Сдать рубеж', n: 'около 10 минут', cls: '' }; p = 1; }
     else { ru = 'экзамен готовится'; can = words('Готовим экзамен.', 'Станции за аркой открыты уже сейчас') + place; btn = { t: 'Экзамен готовится', n: 'дальше можно и без него', cls: 'calm' }; }
   }
   { const sg = SEG[n.lvl], st = board.style; st.setProperty('--seg', sg.c); st.setProperty('--seg-deep', sg.deep); st.setProperty('--seg-light', sg.fill); st.setProperty('--seg-btn', sg.btn); }
@@ -608,11 +612,12 @@ async function passExam(n) {
   await new Promise((done) => { T.onStop = done; ride(standS(n)); if (REDUCED) { T.riding = false; T.arrived = true; arrive(0); T.onStop = null; done(); } });
   playing = false;
 }
-// the button of the board: dive to the street of a station (any station). An exam has no button yet.
+// the button of the board: dive to the street of a station (any station); at an open exam — its card (the caller opens it).
 function press() {
   if (playing || T.riding || !sel || W || where !== 'map') return;
   if (mode !== 'open') { mode = 'open'; return; }
   if (sel.d.kind === 'station') diveIn(sel);
+  else if (sel.d.kind === 'exam' && examOpen(sel.d) && !sel.d.passed) { emit('exam', sel); try { if (opts.onExam) opts.onExam(sel.d.code); } catch (e) { /* the caller's trouble */ } }
 }
 bgo.addEventListener('click', (e) => { if (mode === 'open') e.stopPropagation(); press(); });
 
@@ -1117,7 +1122,7 @@ function frame(dt, tms) {
     if (T.arrived && Math.abs(c.value - T.dest) < 1 && Math.abs(c.velocity) < 8) {
       c.value = T.dest; c.velocity = 0; T.riding = false;
       if (T.onStop) { const f = T.onStop; T.onStop = null; f(); }
-      else if (LAB && pendingExam && pendingExam === sel) { const n = pendingExam; pendingExam = null; passExam(n); }
+      else if (pendingExam && pendingExam === sel) { const n = pendingExam; pendingExam = null; passExam(n); }
       else if (queued) { const q = queued; queued = null; go(q); }
     }
   }
@@ -1277,13 +1282,14 @@ function destroy() {
   cv.width = cv.height = 0; spCache.clear();
   root.innerHTML = ''; root.classList.remove('cm-root', 'cm-reduced');
 }
-const api = { update, setStats, pause: stop, resume: start, destroy, hooks };
+// play the passing of an exam on the map: the vehicle rides to the arch, the garlands stretch from the Start, the stations before it close.
+// The caller keeps the state (the server for a real pass, the browser for the stand) and calls this once.
+const celebrate = (code) => { const n = N[`exam-${code}`]; if (!n || n.d.passed || playing || where !== 'map') return false; if (sel === n && !T.riding) passExam(n); else { pendingExam = n; go(n.id); } return true; };
+const passedExams = () => exams.filter((e) => e.d.passed).map((e) => e.code);
+const api = { update, setStats, pause: stop, resume: start, destroy, hooks, celebrate, passedExams };
 if (LAB) {
-  // the stand only: play the passing of an exam on the map (the state lives in the caller, nothing goes to the server)
-  api.lab = {
-    passExam: (code) => { const n = N[`exam-${code}`]; if (!n || n.d.passed || playing || where !== 'map') return false; if (sel === n && !T.riding) passExam(n); else { pendingExam = n; go(n.id); } return true; },
-    passed: () => exams.filter((e) => e.d.passed).map((e) => e.code),
-  };
+  // the stand only: the same party by a button (nothing goes to the server)
+  api.lab = { passExam: celebrate, passed: passedExams };
 }
 return api;
 }

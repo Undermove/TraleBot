@@ -55,6 +55,8 @@ export interface ProgressDto {
   lastTreatIndex?: number | null
   streakFreezes?: number
   lastFrozenDay?: string | null
+  /** Сданные рубежи курса: код («A1») → время сдачи (UTC). */
+  passedExams?: Record<string, string>
 }
 
 export interface MeResponse {
