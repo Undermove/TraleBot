@@ -290,6 +290,46 @@ namespace Persistence.Migrations
                     b.ToTable("CardPaymentRequests", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Entities.CourseExamAttempt", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)");
+
+                    b.Property<string>("FailedPart")
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<DateTime?>("FinishedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Mistakes")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PartsJson")
+                        .HasColumnType("text");
+
+                    b.Property<bool?>("Passed")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("StartedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "Code", "StartedAtUtc");
+
+                    b.ToTable("CourseExamAttempts");
+                });
+
             modelBuilder.Entity("Domain.Entities.DailyTaskState", b =>
                 {
                     b.Property<Guid>("Id")
@@ -571,6 +611,9 @@ namespace Persistence.Migrations
                         .HasDefaultValue(5);
 
                     b.Property<string>("OnboardingHintsJson")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PassedExamsJson")
                         .HasColumnType("text");
 
                     b.Property<string>("SentenceBuilderProgressJson")
@@ -1719,6 +1762,17 @@ namespace Persistence.Migrations
                 });
 
             modelBuilder.Entity("Domain.Entities.CardPaymentRequest", b =>
+                {
+                    b.HasOne("Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Domain.Entities.CourseExamAttempt", b =>
                 {
                     b.HasOne("Domain.Entities.User", "User")
                         .WithMany()

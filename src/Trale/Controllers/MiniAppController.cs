@@ -4,7 +4,9 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Application.Common;
+using Application.Common.Interfaces.MiniApp;
 using Application.DailyTask;
+using Application.Exams;
 using Application.MiniApp;
 using Application.MiniApp.Commands;
 using Application.MiniApp.Queries;
@@ -2028,6 +2030,101 @@ public class MiniAppController : Controller
 
         await daily.DevShiftAsync(user.Id, Math.Clamp(request?.Days ?? 1, 1, 60), ct);
         return Ok(new { task = await daily.GetAsync(user, DateTime.UtcNow, true, ct) });
+    }
+
+    public class ExamPartDto
+    {
+        public string Id { get; set; } = "";
+        public int Correct { get; set; }
+        public int Total { get; set; }
+    }
+
+    public class ExamFinishRequest
+    {
+        public Guid AttemptId { get; set; }
+        public List<ExamPartDto> Parts { get; set; } = new();
+    }
+
+    public class ExamDevRequest
+    {
+        public string Action { get; set; } = "";
+    }
+
+    /// <summary>
+    /// The course exam («Рубеж A1»): passed or not, attempts left today, how the last attempt went.
+    /// Open to every signed-in person — no payment, no lessons required.
+    /// </summary>
+    [HttpGet("exam/{code}")]
+    public async Task<IActionResult> GetExam(
+        string code, [FromServices] CourseExamService exams, [FromServices] IWebHostEnvironment env, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        if (user == null) return Unauthorized(new { error = "not_authenticated" });
+        if (CourseExamRules.Normalize(code) is not { } exam) return NotFound();
+
+        return Ok(new { state = await exams.GetStateAsync(user.Id, exam, DateTime.UtcNow, ct), dev = IsStand(env) });
+    }
+
+    /// <summary>Starts an attempt; 409 <c>no_attempts</c> when the day's limit is used up, <c>already_passed</c> when there is nothing to pass.</summary>
+    [HttpPost("exam/{code}/start")]
+    public async Task<IActionResult> StartExam(string code, [FromServices] CourseExamService exams, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        if (user == null) return Unauthorized(new { error = "not_authenticated" });
+        if (CourseExamRules.Normalize(code) is not { } exam) return NotFound();
+
+        return await exams.StartAsync(user.Id, exam, DateTime.UtcNow, ct) switch
+        {
+            ExamStartResult.Started s => Ok(new { attemptId = s.AttemptId, state = s.State }),
+            ExamStartResult.NoAttempts n => Conflict(new { error = "no_attempts", state = n.State }),
+            ExamStartResult.AlreadyPassed p => Conflict(new { error = "already_passed", state = p.State }),
+            _ => BadRequest(new { error = "unknown" })
+        };
+    }
+
+    /// <summary>The attempt is over: the score by part. The server decides whether it is a pass. Idempotent.</summary>
+    [HttpPost("exam/{code}/finish")]
+    public async Task<IActionResult> FinishExam(
+        string code, [FromBody] ExamFinishRequest request, [FromServices] CourseExamService exams, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        if (user == null) return Unauthorized(new { error = "not_authenticated" });
+        if (CourseExamRules.Normalize(code) is not { } exam) return NotFound();
+        if (request?.Parts == null || request.Parts.Count > 10) return BadRequest(new { error = "invalid_result" });
+
+        var parts = request.Parts.Select(p => new ExamPartScore(p.Id, p.Correct, p.Total)).ToList();
+        var result = await exams.FinishAsync(user.Id, exam, request.AttemptId, parts, DateTime.UtcNow, ct);
+        return result == null
+            ? BadRequest(new { error = "invalid_result" })
+            : Ok(new { passed = result.Passed, xpEarned = result.XpEarned, progress = result.Progress, state = result.State });
+    }
+
+    /// <summary>Local stand only: <c>reset-attempts</c>, <c>pass</c>, <c>reset-pass</c>.</summary>
+    [HttpPost("exam/{code}/dev")]
+    public async Task<IActionResult> ExamDev(
+        string code,
+        [FromBody] ExamDevRequest request,
+        [FromServices] CourseExamService exams,
+        [FromServices] IProgressCalculator calculator,
+        [FromServices] IWebHostEnvironment env,
+        CancellationToken ct)
+    {
+        if (!IsStand(env)) return NotFound();
+        var user = await ResolveUserAsync(ct);
+        if (user == null) return Unauthorized(new { error = "not_authenticated" });
+        if (CourseExamRules.Normalize(code) is not { } exam) return NotFound();
+
+        var now = DateTime.UtcNow;
+        switch (request?.Action)
+        {
+            case "reset-attempts": await exams.DevResetAttemptsAsync(user.Id, exam, now, ct); break;
+            case "pass": await exams.DevSetPassedAsync(user.Id, exam, true, now, ct); break;
+            case "reset-pass": await exams.DevSetPassedAsync(user.Id, exam, false, now, ct); break;
+            default: return BadRequest(new { error = "invalid_action" });
+        }
+
+        var progress = await _dbContext.MiniAppUserProgresses.AsNoTracking().FirstAsync(p => p.UserId == user.Id, ct);
+        return Ok(new { state = await exams.GetStateAsync(user.Id, exam, now, ct), progress = calculator.SerializeProgress(progress) });
     }
 
     /// <summary>The gift of the day: odds by the streak, today's boxes, freezes in stock.</summary>

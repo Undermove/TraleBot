@@ -32,6 +32,7 @@ public interface ITraleDbContext
     DbSet<VerbSectionVisit> VerbSectionVisits { get; }
     DbSet<LessonEvent> LessonEvents { get; }
     DbSet<AppEvent> AppEvents { get; }
+    DbSet<CourseExamAttempt> CourseExamAttempts { get; }
     DbSet<WaitlistEntry> WaitlistEntries { get; }
     DbSet<TranslationCacheEntry> TranslationCache { get; }
     DbSet<BroadcastCampaign> BroadcastCampaigns { get; }

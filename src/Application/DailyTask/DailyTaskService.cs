@@ -300,6 +300,8 @@ public class DailyTaskService(
         var (forms, unopened) = await LoadFormsAsync(user.Id, ct);
         var words = await LoadWordsAsync(user.Id, ct);
         var completed = ReadCompleted(progress?.CompletedLessonsJson);
+        // A passed exam closes the modules before its arch: their lessons are not offered as «new».
+        var closed = Exams.CourseExamRules.ClosedModules(progress);
 
         return new DailyInput
         {
@@ -316,7 +318,8 @@ public class DailyTaskService(
             Forms = forms,
             Unopened = unopened,
             Words = words,
-            Course = CoursePlanner.Next(catalog.Modules(), completed, ReadCourse(state.CourseJson)),
+            Course = CoursePlanner.Next(
+                catalog.Modules().Where(m => !closed.Contains(m.Id)).ToList(), completed, ReadCourse(state.CourseJson)),
             // Not HashCode.Combine: it is randomized per process, and the day's shuffle must not depend on a restart.
             Seed = user.Id.GetHashCode() ^ today.DayNumber
         };

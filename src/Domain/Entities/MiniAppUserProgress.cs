@@ -102,6 +102,13 @@ public class MiniAppUserProgress
     /// <summary>What the gift of the day gave to keep (hints, words, postcards, things, furniture) — JSON, see <c>GiftStash</c>.</summary>
     public string? GiftStashJson { get; set; }
 
+    /// <summary>
+    /// Course exams the user passed: JSON object code → ISO-8601 UTC time of the pass, e.g. <c>{"A1":"2026-12-09T10:00:00Z"}</c>.
+    /// A passed exam shows every station before its arch as done — without writing lessons into
+    /// <see cref="CompletedLessonsJson"/>. Null until the first pass. See <c>Application.Exams</c>.
+    /// </summary>
+    public string? PassedExamsJson { get; set; }
+
     public DateTime CreatedAtUtc { get; set; }
     public DateTime UpdatedAtUtc { get; set; }
 }
