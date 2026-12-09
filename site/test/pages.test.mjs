@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { build, loadConfig, DATA_FILES, SLUG_LOCK } from '../build.mjs'
 import { slugRule, allForms, cyr, CYR_TABLE, TENSES } from '../lib/data/verbs.mjs'
 import { urlsFromSitemap, payload } from '../indexnow.mjs'
+import { DICTIONARY_FILES } from '../lib/data/dictionary.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const repo = join(here, '..', '..')
@@ -68,7 +69,7 @@ test('slugs are unique and frozen: the lock has every verb, and pages use the lo
   for (const [lemma, slug] of Object.entries(shipped)) assert.equal(lock[lemma], slug)
 })
 
-test('every page: unique title, description and canonical; h1; bot link with its own tag; no JS, no API', () => {
+test('every page: unique title, description and canonical; h1; bot link with its own tag; no JS (but the one tool page), no API', () => {
   const seen = { title: new Map(), description: new Map(), canonical: new Map() }
   for (const p of result.pages) {
     const h = html(p.path)
@@ -85,8 +86,12 @@ test('every page: unique title, description and canonical; h1; bot link with its
     assert.equal(got.canonical, config.baseUrl + p.path)
     assert.equal((h.match(/<h1>/g) || []).length, 1, `exactly one h1 on ${p.path}`)
     assert.ok(h.includes(`https://t.me/${config.botUsername}?start=${p.ctaTag}"`), `bot link with tag ${p.ctaTag} on ${p.path}`)
-    assert.match(p.ctaTag, /^seo_[a-z]+_[a-z0-9-]+$/)
-    assert.ok(!/<script(?! type="application\/ld\+json")/.test(h), `no scripts on ${p.path}`)
+    // seo_<section>_<slug>; a section of one page has no slug (seo_translit)
+    assert.match(p.ctaTag, p.tool ? /^seo_[a-z]+$/ : /^seo_[a-z]+_[a-z0-9-]+$/)
+    // The tool page (/perevodchik/) carries one inline script; nothing else on the site has any.
+    const scripts = (h.match(/<script(?! type="application\/ld\+json")/g) || []).length
+    assert.equal(scripts, p.tool ? 1 : 0, `scripts on ${p.path}`)
+    assert.ok(!/<script[^>]+src=/.test(h), `external script on ${p.path}`)
     assert.ok(!h.includes('/api/'), 'no API coupling')
     assert.ok(h.includes('<meta property="og:image"'), 'og:image')
     for (const m of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1])
@@ -107,7 +112,7 @@ test('verb pages: every Georgian form is a form of that verb in verbs.json', () 
 
 test('generated pages: every Georgian word exists in the repo data (catalog, lesson theory, lessons)', () => {
   const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]))
-  const sources = [join(repo, DATA_FILES.verbs), join(repo, DATA_FILES.theory), ...walk(join(repo, DATA_FILES.lessons)).filter((f) => f.endsWith('.json'))]
+  const sources = [join(repo, DATA_FILES.verbs), join(repo, DATA_FILES.theory), join(repo, DICTIONARY_FILES.story), ...walk(join(repo, DATA_FILES.lessons)).filter((f) => f.endsWith('.json'))]
   const known = new Set()
   for (const f of sources) for (const w of readFileSync(f, 'utf8').match(GEORGIAN) || []) known.add(w)
   for (const p of generated()) {
@@ -196,7 +201,7 @@ test('sitemap lists every indexable page exactly once, with lastmod', () => {
 test('internal links: none is broken; every page is one click from its hub and links to 3+ other pages; hubs are on every page', () => {
   const paths = new Set(result.pages.map((p) => p.path))
   const hubs = result.pages.filter((p) => p.hub)
-  assert.deepEqual(hubs.map((h) => h.path).sort(), ['/grammar/', '/kak-skazat/', '/phrases/', '/verbs/', '/words/'])
+  assert.deepEqual(hubs.map((h) => h.path).sort(), ['/grammar/', '/kak-skazat/', '/perevodchik/', '/phrases/', '/verbs/', '/words/'])
   const hubLinks = new Map(hubs.map((hub) => [hub.section, new Set([...mainOf(html(hub.path)).matchAll(/href="(\/[^"#]*)"/g)].map((m) => m[1]))]))
   for (const p of result.pages) {
     const h = html(p.path)

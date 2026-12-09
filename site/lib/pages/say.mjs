@@ -93,7 +93,7 @@ ${parts.filter(Boolean).join('\n')}
     crumbs: [{ title: 'Главная', path: '/' }, { title: section.label, path: `/${section.name}/` }, { title: phrase, path }],
     ctaTag: `seo_say_${def.slug}`,
     cta: section.cta,
-    relatedPaths: [def.topic, ...relatedLinks.map((r) => r.path)],
+    relatedPaths: [def.topic, ...relatedLinks.map((r) => r.path), '/perevodchik/'],
     backLink: { path: `/${section.name}/`, label: 'Все фразы' },
     updated,
     ld: [],

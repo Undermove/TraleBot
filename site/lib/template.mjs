@@ -127,7 +127,7 @@ details .tenses{margin-top:4px}
 @media (max-width:640px){.top-nav .hide-sm{display:none}h1{font-size:26px}.sub,.lead{font-size:16px}}
 `
 
-const TG_ICON =
+export const TG_ICON =
   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3c.3-1.2-.9-2.2-2-1.7L2.6 9.5c-1.3.5-1.2 2.3.1 2.7l4.4 1.4 1.7 5.4c.3 1 1.6 1.3 2.3.5l2.5-2.5 4.6 3.4c.9.7 2.2.2 2.4-.9l3.3-14.2ZM9 13.4l8.8-6.7c.2-.1.4.1.2.3l-7.2 6.9-.3 3.9L9 13.4Z"/></svg>'
 
 export function esc(s) {
@@ -138,7 +138,7 @@ export function esc(s) {
     .replace(/"/g, '&quot;')
 }
 
-function botLink(config, tag) {
+export function botLink(config, tag) {
   const safe = String(tag || 'site').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 64)
   return `https://t.me/${config.botUsername}?start=${safe}`
 }
@@ -146,7 +146,8 @@ function botLink(config, tag) {
 const DEFAULT_NAV = [{ path: '/grammar/', label: 'Грамматика' }]
 /** Section hubs for the header and the footer: every page links to every hub. */
 function navLinks(config, cls = '') {
-  return (config.nav || DEFAULT_NAV).map((n) => `<a${cls ? ` class="${cls}"` : ''} href="${n.path}">${esc(n.label)}</a>`).join('')
+  // The header has room for five links; a section marked footerOnly is linked from the footer of every page.
+  return (config.nav || DEFAULT_NAV).filter((n) => !(cls && n.footerOnly)).map((n) => `<a${cls ? ` class="${cls}"` : ''} href="${n.path}">${esc(n.label)}</a>`).join('')
 }
 
 function tgButton(config, tag, label, extraClass = '') {
@@ -169,7 +170,11 @@ export function ka(text, cls = '') {
   return `<span lang="ka"${cls ? ` class="${cls}"` : ''}>${esc(text)}</span>`
 }
 
-export function renderLayout({ config, title, description, path, robots, ogType, jsonLd, body, ctaTag, breadcrumbs, updated }) {
+/**
+ * `extraCss` and `script` are for the one page that is a tool (/perevodchik/): its styles and its inline
+ * script. Every other page stays pure HTML + CSS.
+ */
+export function renderLayout({ config, title, description, path, robots, ogType, jsonLd, body, ctaTag, breadcrumbs, updated, extraCss = '', script = '' }) {
   const url = config.baseUrl + path
   const verification = [
     config.verification?.google ? `<meta name="google-site-verification" content="${esc(config.verification.google)}" />` : '',
@@ -211,7 +216,7 @@ export function renderLayout({ config, title, description, path, robots, ogType,
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="${FONTS_HREF}" />
     <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-    <style>${CSS}</style>
+    <style>${CSS}${extraCss}</style>
   </head>
   <body>
     <div class="kilim"></div>
@@ -232,7 +237,7 @@ ${body}
         <div>© ${new Date().getUTCFullYear()} TraleBot · бот и мини-апп для изучения грузинского языка${updated ? ` · обновлено ${esc(updated)}` : ''}</div>
       </footer>
     </div>
-    <div class="sticky-cta">${tgButton(config, ctaTag, 'Открыть в Telegram')}</div>
+    <div class="sticky-cta">${tgButton(config, ctaTag, 'Открыть в Telegram')}</div>${script ? `\n    <script>${script}</script>` : ''}
   </body>
 </html>
 `
