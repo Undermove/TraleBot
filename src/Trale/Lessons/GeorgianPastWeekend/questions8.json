@@ -1,0 +1,92 @@
+{
+  "lesson_id": "past-weekend-8",
+  "title": "Не был — არ",
+  "lexicon": [
+    {
+      "lemma": "არ ვიყავი",
+      "ru": "я не был"
+    },
+    {
+      "lemma": "არ წავედი",
+      "ru": "я не поехал"
+    },
+    {
+      "lemma": "კინოში",
+      "ru": "в кино"
+    },
+    {
+      "lemma": "თეატრში",
+      "ru": "в театр"
+    }
+  ],
+  "questions": [
+    {
+      "id": "pastweekend8_q01",
+      "lemma": "არ ვიყავი",
+      "question": "Как сказать «я не был»?",
+      "options": [
+        "არ ვიყავი",
+        "არ წავედი",
+        "კინოში",
+        "თეატრში"
+      ],
+      "answer_index": 0,
+      "explanation": "«არ ვიყავი» (ар викъави) — я не был.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend8_q02",
+      "lemma": "არ წავედი",
+      "question": "Что значит «არ წავედი»?",
+      "options": [
+        "я не поехал",
+        "в кино",
+        "в театр",
+        "я не был"
+      ],
+      "answer_index": 0,
+      "explanation": "«არ წავედი» (ар ц’авэди) — я не поехал.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend8_q03",
+      "lemma": "კინოში",
+      "question": "Как сказать «в кино»?",
+      "options": [
+        "კინოში",
+        "თეატრში",
+        "არ ვიყავი",
+        "არ წავედი"
+      ],
+      "answer_index": 0,
+      "explanation": "«კინოში» (к’иноши) — в кино.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend8_q04",
+      "lemma": "თეატრში",
+      "question": "Что значит «თეატრში»?",
+      "options": [
+        "в театр",
+        "я не был",
+        "я не поехал",
+        "в кино"
+      ],
+      "answer_index": 0,
+      "explanation": "«თეატრში» (тэат’рши) — в театр.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

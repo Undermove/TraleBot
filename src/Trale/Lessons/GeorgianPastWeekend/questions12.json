@@ -1,0 +1,92 @@
+{
+  "lesson_id": "past-weekend-12",
+  "title": "Погода — ამინდი",
+  "lexicon": [
+    {
+      "lemma": "ამინდი",
+      "ru": "погода"
+    },
+    {
+      "lemma": "თბილი",
+      "ru": "тёплый"
+    },
+    {
+      "lemma": "ცივი",
+      "ru": "холодный"
+    },
+    {
+      "lemma": "თბილი ამინდი იყო",
+      "ru": "была тёплая погода"
+    }
+  ],
+  "questions": [
+    {
+      "id": "pastweekend12_q01",
+      "lemma": "ამინდი",
+      "question": "Как сказать «погода»?",
+      "options": [
+        "ამინდი",
+        "თბილი",
+        "ცივი",
+        "თბილი ამინდი იყო"
+      ],
+      "answer_index": 0,
+      "explanation": "«ამინდი» (аминди) — погода.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend12_q02",
+      "lemma": "თბილი",
+      "question": "Что значит «თბილი»?",
+      "options": [
+        "тёплый",
+        "холодный",
+        "была тёплая погода",
+        "погода"
+      ],
+      "answer_index": 0,
+      "explanation": "«თბილი» (тбили) — тёплый.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend12_q03",
+      "lemma": "ცივი",
+      "question": "Как сказать «холодный»?",
+      "options": [
+        "ცივი",
+        "თბილი ამინდი იყო",
+        "ამინდი",
+        "თბილი"
+      ],
+      "answer_index": 0,
+      "explanation": "«ცივი» (циви) — холодный.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend12_q04",
+      "lemma": "თბილი ამინდი იყო",
+      "question": "Что значит «თბილი ამინდი იყო»?",
+      "options": [
+        "была тёплая погода",
+        "погода",
+        "тёплый",
+        "холодный"
+      ],
+      "answer_index": 0,
+      "explanation": "«თბილი ამინდი იყო» (тбили аминди икъо) — была тёплая погода.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

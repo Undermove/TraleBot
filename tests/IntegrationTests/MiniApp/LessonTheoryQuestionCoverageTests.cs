@@ -35,6 +35,7 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         "intro",
         "city",
         "city-food",
+        "past-weekend",
         "adjectives",
         "cases",
         "conditionals",

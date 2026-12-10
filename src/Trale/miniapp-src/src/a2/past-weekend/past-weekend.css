@@ -1,0 +1,118 @@
+/* Модуль «Выходные»: «Поездка» (tripLevel), «Собери кадр» (frameLevel), альбом. Всё остальное — из набора (myday.css, city.css). */
+
+/* ───── снимок-полароид: в альбоме, в полёте, веером ───── */
+.md .pw-pol { display: inline-block; flex: none; width: 34px; padding: 2.5px 2.5px 7px; border-radius: 4px; background: #fff; box-shadow: 0 2px 5px rgb(var(--shadow) / .28), 0 0 0 .6px rgb(var(--shadow) / .14); transform: rotate(var(--rot, -4deg)); }
+.md .pw-pol:nth-child(2n) { --rot: 5deg; } .md .pw-pol:nth-child(3n) { --rot: -2deg; }
+.md .pw-pol i { display: block; border-radius: 2px; overflow: hidden; line-height: 0; }
+.md .pw-pol svg { display: block; width: 100%; height: auto; }
+.md .pw-pol.in { animation: pw-land .4s cubic-bezier(.2, 1.7, .4, 1) both; }
+@keyframes pw-land { from { transform: translateY(-14px) scale(1.5) rotate(0); opacity: 0; } }
+.md .pw-pol.fly { position: absolute; z-index: 8; width: 48px; padding: 3px 3px 10px; transform: scale(.3); transition: transform .56s cubic-bezier(.3, .1, .3, 1); pointer-events: none; animation: pw-pop .22s ease both; }
+@keyframes pw-pop { from { opacity: 0; } }
+
+/* ───── «Поездка» ───── */
+.md .pw-head { min-height: 18px; }
+.md .pw-say { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; min-height: 60px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--edge); }
+.md .pw-say.flash { animation: md-pop .28s ease both; }
+.md .pw-who { flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--gold-wash); display: grid; place-items: center; overflow: hidden; }
+.md .pw-who svg { width: 44px; height: 44px; }
+.md .pw-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.md .pw-txt b { font: 800 clamp(17px, 5.4vw, 22px)/1.15 var(--f-ka, var(--f-ui)); text-wrap: balance; }
+.md .pw-txt .tr { font: 600 12px/1.25 var(--f-ui); color: var(--ink-hint); }
+.md .pw-txt .ru { font: 700 13px/1.25 var(--f-ui); color: var(--ink-soft); }
+.md .pw-txt .ru:empty { display: none; }
+.md .pw-say .ear { width: 44px; height: 44px; }
+.md .stage.fill > .pw-map { flex: 1 1 auto; min-height: 0; }
+.md .pw-map { position: relative; overflow: hidden; border-radius: 20px; border: 2px solid var(--ink); background: #E9E6C6; touch-action: manipulation; }
+.md .pw-cv { position: absolute; left: 0; top: 0; display: block; }
+.md .pw-wait { position: absolute; inset: 0; display: grid; place-items: center; font: 700 13px var(--f-ui); color: var(--ink-hint); }
+.md .pw-spot { position: absolute; z-index: 3; width: calc(var(--r, 30px) * 2); height: calc(var(--r, 30px) * 2); margin: calc(var(--r, 30px) * -1) 0 0 calc(var(--r, 30px) * -1); padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.md .pw-spot[hidden] { display: none; }
+.md .pw-spot::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; border: 2px dashed rgb(21 16 10 / .0); transition: border-color .2s, background .2s; }
+.md .pw-spot:not(:disabled)::before { border-color: rgb(21 16 10 / .28); animation: pw-ring 1.5s ease-in-out infinite; }
+.md .pw-spot:not(:disabled):active::before { background: rgb(245 184 32 / .4); }
+@keyframes pw-ring { 50% { transform: scale(1.07); border-color: rgb(21 16 10 / .5); } }
+.md .pw-sign { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -7px); transform-origin: 50% 0; padding: 2px 7px 3px; border-radius: 8px; background: #fff; border: 1.5px solid var(--ink); font: 800 11px/1.1 var(--f-ui); color: var(--ink); white-space: nowrap; box-shadow: 0 2px 0 rgb(var(--shadow) / .2); }
+.md .pw-spot.lit .pw-sign { background: var(--gold-fill); }
+.md .pw-spot.bad .pw-sign { animation: pw-swing .6s ease; background: var(--ruby-wash); }
+@keyframes pw-swing { 0%, 100% { transform: translate(-50%, -7px) rotate(0); } 20% { transform: translate(-50%, -7px) rotate(14deg); } 45% { transform: translate(-50%, -7px) rotate(-11deg); } 70% { transform: translate(-50%, -7px) rotate(6deg); } }
+.md .pw-album { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px 0 8px; border-radius: 14px; background: #6B4A2E; background-image: linear-gradient(#7A5634, #5A3D24); border: 1.5px solid #3A2412; color: #FFF3D6; }
+.md .pw-thumbs { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; height: 100%; overflow: hidden; }
+.md .pw-thumbs .pw-pol { width: 27px; padding: 2px 2px 5px; }
+.md .pw-count { flex: none; font: 700 13px var(--f-ui); }
+.md .pw-count b { font-weight: 800; font-size: 16px; color: var(--gold-fill); }
+.md .pw-over { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; background: rgb(58 36 18 / .78); animation: pw-pop .3s ease both; }
+.md .pw-over .pw-count, .md .pw-over .pw-spread-t { color: #FFF3D6; }
+
+/* альбом веером */
+.md .pw-spread { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 10px 6px; width: 100%; }
+.md .pw-spread-t { font: 800 18px var(--f-ui); }
+.md .pw-fan { position: relative; width: 100%; height: clamp(110px, 24dvh, 170px); }
+.md .pw-pol.big { position: absolute; left: 50%; top: 8px; width: clamp(64px, 20vw, 92px); margin-left: calc(clamp(64px, 20vw, 92px) / -2); padding: 5px 5px 16px; border-radius: 6px; transform-origin: 50% 160%;
+  transform: translateX(calc((var(--i) - (var(--n) - 1) / 2) * clamp(22px, 8.4vw, 36px))) rotate(var(--r)); animation: pw-deal .45s cubic-bezier(.2, 1.5, .4, 1) both; animation-delay: calc(var(--i) * .13s + .1s); }
+@keyframes pw-deal { from { transform: translateY(120px) rotate(0) scale(.6); opacity: 0; } }
+.md .pw-spread .pw-count { font-size: 15px; } .md .pw-spread .pw-count b { font-size: 22px; }
+.md .pw-spread .cta { margin-top: 4px; min-width: 60%; }
+.md .pw-albumstep { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px 8px; border-radius: 22px; background: linear-gradient(#7A5634, #5A3D24); border: 2px solid #3A2412; color: #FFF3D6; }
+.md .pw-albumstep .pw-spread-t, .md .pw-albumstep .pw-count { color: #FFF3D6; }
+.md .pw-albumstep p { margin: 0; font: 600 13px/1.3 var(--f-ui); color: #F1DDB6; text-align: center; }
+
+/* ───── «Собери кадр» ───── */
+.md .pw-cap { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 8px 8px 14px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--edge); }
+.md .pw-cap > b, .md .pw-cap > .hidden-txt { flex: 1; min-width: 0; }
+.md .pw-cap { flex-wrap: wrap; } .md .pw-cap > .tr { order: 3; flex: 1 0 100%; margin-top: -6px; font: 600 12px var(--f-ui); color: var(--ink-hint); }
+.md .pw-cap b { font: 800 clamp(16px, 5.2vw, 21px)/1.2 var(--f-ka, var(--f-ui)); }
+.md .pw-cap b span { display: inline-block; padding: 0 3px; border-radius: 7px; border-bottom: 3px solid transparent; transition: background .2s, border-color .2s; }
+.md .pw-cap b span.hot { background: var(--ruby-wash); border-color: var(--ruby); animation: md-shake .35s ease; }
+.md .pw-cap b span.ok { border-color: var(--leaf); }
+.md .pw-cap .hidden-txt { color: var(--ink-hint); font: 800 15px var(--f-ui); }
+.md .pw-cap .ear { width: 44px; height: 44px; }
+.md .pw-frame { --ph: min(66vw, 31dvh, 280px); align-self: center; padding: 8px 8px 0; border-radius: 8px; background: #fff; box-shadow: 0 8px 20px rgb(var(--shadow) / .22), 0 0 0 1px rgb(var(--shadow) / .1); transform: rotate(-1.6deg); transition: transform .4s cubic-bezier(.3, 1.4, .5, 1), opacity .35s ease; }
+.md .pw-frame.over { box-shadow: 0 0 0 3px var(--gold-fill), 0 8px 20px rgb(var(--shadow) / .22); }
+.md .pw-photo { position: relative; width: var(--ph); height: var(--ph); border-radius: 4px; overflow: hidden; background: repeating-linear-gradient(45deg, #EFE8D8 0 8px, #E8DFCB 8px 16px); }
+.md .pw-under { min-height: 34px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3px 2px 5px; text-align: center; }
+.md .pw-under b { font: 800 13px/1.15 var(--f-ka, var(--f-ui)); } .md .pw-under span { font: 600 11px/1.15 var(--f-ui); color: var(--ink-soft); }
+.md .pw-slot { position: absolute; display: grid; place-items: center; border: 2px dashed rgb(21 16 10 / .3); border-radius: 12px; color: var(--ink-hint); font: 800 11px var(--f-ui); text-transform: uppercase; letter-spacing: .05em; }
+.md .pw-slot.where { inset: 0; align-items: start; padding-top: 10px; border-radius: 4px; }
+.md .pw-slot.who { left: 5%; bottom: 4%; width: 50%; height: 62%; z-index: 2; background: rgb(255 255 255 / .55); }
+.md .pw-slot.what { right: 5%; bottom: 5%; width: 34%; height: 34%; z-index: 3; background: rgb(255 255 255 / .55); }
+.md .pw-frame.sky .pw-slot.what { bottom: auto; top: 6%; right: 6%; width: 40%; height: 40%; }
+.md .pw-slot.full { border-color: transparent; background: none; animation: pw-snap .42s cubic-bezier(.2, 1.8, .4, 1) both; }
+@keyframes pw-snap { from { transform: scale(.4) translateY(-20px); opacity: 0; } }
+.md .pw-slot.full svg { width: 100%; height: 100%; display: block; }
+.md .pw-slot.where.full { overflow: hidden; } .md .pw-slot.where.full svg { transform: scale(1.14); }
+.md .pw-slot.who.full svg { filter: drop-shadow(0 3px 2px rgb(var(--shadow) / .3)); }
+.md .pw-slot.what.full svg { filter: drop-shadow(0 3px 2px rgb(var(--shadow) / .3)); }
+.md .pw-frame.cold .pw-slot.where.full svg { filter: saturate(.55) brightness(1.12) hue-rotate(8deg); }
+.md .pw-flash { position: absolute; inset: 0; z-index: 5; background: #fff; opacity: 0; pointer-events: none; }
+/* кадр оживает: фон плывёт, герои подпрыгивают, предмет скачет */
+.md .pw-frame.live .pw-slot.who svg { animation: pw-hop .45s ease-in-out 2; transform-origin: 50% 100%; }
+.md .pw-frame.live .pw-slot.what svg { animation: pw-toss .5s ease-in-out 2; }
+@keyframes pw-hop { 50% { transform: translateY(-9%) scale(1.04, .97); } }
+@keyframes pw-toss { 50% { transform: translateY(-26%) rotate(24deg); } }
+.md .pw-frame.shot { transform: rotate(1.2deg) scale(1.03); }
+.md .pw-frame.shot .pw-flash { animation: pw-shut .32s ease-out; }
+@keyframes pw-shut { 0% { opacity: .95; } 100% { opacity: 0; } }
+.md .pw-frame.away { transform: translateY(-46vh) rotate(14deg) scale(.2); opacity: 0; }
+.md .pw-slip { position: absolute; left: 30%; top: 30%; width: 40%; z-index: 6; pointer-events: none; animation: pw-slipout .65s cubic-bezier(.5, 0, .9, .6) both; }
+.md .pw-slip svg { width: 100%; height: auto; display: block; }
+@keyframes pw-slipout { 0% { transform: scale(.9); opacity: 1; } 25% { transform: rotate(-8deg); } 100% { transform: translate(30%, 190%) rotate(50deg); opacity: 0; } }
+.md .pw-tray { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 76px)); justify-content: center; gap: 8px; }
+.md .pw-piece { display: grid; place-items: center; height: clamp(46px, 9.4dvh, 72px); padding: 3px; border-radius: 16px; border: 1.5px solid var(--edge); background: var(--surface); box-shadow: 0 4px 0 var(--edge); transition: opacity .2s, transform .2s; }
+.md .pw-piece svg { width: auto; height: 100%; max-width: 100%; display: block; }
+.md .pw-piece.used { opacity: .18; pointer-events: none; box-shadow: none; }
+.md .pw-piece:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--edge); }
+
+/* финал модуля: страна целиком и альбом в дипломе */
+.md .pw-fin { position: relative; height: 150px; margin: 0 0 10px; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--edge); }
+.md .pw-finalbum { display: flex; justify-content: center; gap: 4px; margin: 0 0 8px; }
+
+@media (max-height: 620px) {
+  .md .pw-say { min-height: 52px; padding: 5px 8px 5px 6px; } .md .pw-who { width: 40px; height: 40px; } .md .pw-who svg { width: 38px; height: 38px; }
+  .md .pw-album { height: 38px; } .md .pw-cap { min-height: 48px; padding: 5px 6px 5px 12px; }
+  .md .pw-tray { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md .pw-spot:not(:disabled)::before, .md .pw-pol.big, .md .pw-pol.in, .md .pw-frame.live .pw-slot svg { animation: none; }
+  .md .pw-pol.fly, .md .pw-frame { transition: none; }
+}
