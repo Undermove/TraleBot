@@ -23,8 +23,8 @@ const STOVE = { x1: 0.85, y0: 0.7, y1: 1.9, h: 0.9 }
 const TABLE = { x0: 2.2, x1: 3.5, y0: 2.0, y1: 3.0, h: 0.8 }
 const CHAIR = [3.2, 3.45]
 /** Места, где стоят герои. */
-export const NODES = { home: [2.0, 3.9], here: [1.0, 2.4], chair: [3.2, 3.5], right: [4.0, 3.9], door: [4.0, 0.8], out: [4.0, -0.5],
-  mhome: [1.75, 1.3], mmid: [3.0, 1.25], nino: [0.6, 3.1], cat: [4.1, 4.2], catNear: [3.7, 3.4] }
+export const NODES = { home: [2.0, 3.9], here: [1.0, 2.4], chair: [3.2, 3.5], right: [4.4, 3.5], door: [4.0, 0.8], out: [4.0, -0.5],
+  mhome: [1.75, 1.3], mmid: [3.0, 1.25], nino: [0.5, 2.95], cat: [4.1, 4.2], catNear: [3.7, 3.4] }
 const EDGES = [['home', 'here'], ['home', 'right'], ['right', 'door'], ['door', 'out'], ['home', 'chair'], ['mhome', 'mmid'], ['mmid', 'door'], ['mhome', 'here'], ['nino', 'here'], ['nino', 'home'], ['door', 'here']]
 const TABLE_SLOTS = [[2.5, 2.72], [3.22, 2.3], [3.2, 2.78], [2.5, 2.28]]
 const SIZE = { bom: [1.3, 200 / 300], mama: [1.5, 120 / 220], nino: [1.4, 120 / 220], cat: [0.62, 160 / 200] }
@@ -267,7 +267,7 @@ export function makeKitchen(host: HTMLElement, o: KitchenOpts = {}): Kitchen {
     const dt = Math.min(0.05, (now - (last || now)) / 1000) * speed(); last = now
     // движение
     for (let i = tweens.length - 1; i >= 0; i--) { const tw = tweens[i]; tw.t += dt; const p = clamp(tw.t / tw.dur); tw.step(tw.ease(p), p); if (p >= 1) { tweens.splice(i, 1); tw.done() } }
-    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.g) p.vz -= p.g * dt; if (p.t >= p.life) parts.splice(i, 1) }
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.t += dt; if (p.t < 0) continue; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.g) p.vz -= p.g * dt; if (p.t >= p.life) parts.splice(i, 1) }
     if (W.whisk) W.whiskA += dt * W.whisk * 6
     if (demo) { const t = now / 1000 * speed(); W.bom.x = 2.4 + Math.cos(t) * 1.2; W.bom.y = 3.9 + Math.sin(t * 2) * 0.25; W.bom.hop = Math.abs(Math.sin(t * 6)) * 0.08; W.door = (Math.sin(t * 1.3) + 1) / 2; W.win = (Math.cos(t * 1.1) + 1) / 2; if (parts.length < 40 && Math.random() < 0.5) puff(1) }
     if (!layer) layer = paintStatic()
@@ -331,9 +331,10 @@ export function makeKitchen(host: HTMLElement, o: KitchenOpts = {}): Kitchen {
     for (const t of things) { if (t.fly) drawThing(t); if (t.drag) { const k = (t.size ?? 0.66) * s * 1.25; put(g, t.ic, t.drag[0], t.drag[1] + k * 0.5, k, k, { rot: t.drag[2] ?? 0 }) } }
     // частицы: пар и искры
     for (const p of parts) {
-      const [X, Y] = P(p.x, p.y, p.z), u = p.t / p.life
+      if (p.t < 0) continue // клуб пара ещё не вылетел: отрицательный радиус ронял кадр
+      const [X, Y] = P(p.x, p.y, p.z), u = clamp(p.t / p.life)
       g.globalAlpha = (p.kind === 'steam' ? 0.6 : 1) * (1 - u); g.fillStyle = p.c
-      g.beginPath(); g.arc(X, Y, p.r * s * (p.kind === 'steam' ? 0.6 + u : 1 - u * 0.5), 0, 7); g.fill()
+      g.beginPath(); g.arc(X, Y, Math.max(0.1, p.r * s * (p.kind === 'steam' ? 0.6 + u : 1 - u * 0.5)), 0, 7); g.fill()
     }
     g.globalAlpha = 1
     for (const a of [W.mama, W.nino, W.bom, W.cat]) drawBubble(a)

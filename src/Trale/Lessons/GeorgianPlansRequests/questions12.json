@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-requests-12",
+  "title": "Можно? — შეიძლება?",
+  "lexicon": [
+    {
+      "lemma": "შეიძლება?",
+      "ru": "можно?"
+    },
+    {
+      "lemma": "არ შეიძლება",
+      "ru": "нельзя"
+    },
+    {
+      "lemma": "დამეხმარე",
+      "ru": "помоги мне"
+    },
+    {
+      "lemma": "დამეხმარეთ",
+      "ru": "помогите мне"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansrequests12_q01",
+      "lemma": "დამეხმარეთ",
+      "question": "Как вежливо попросить помочь?",
+      "options": [
+        "დამეხმარეთ",
+        "მაჩვენეთ",
+        "შეიძლება?",
+        "დამეხმარე"
+      ],
+      "answer_index": 0,
+      "explanation": "«დამეხმარეთ» — помогите мне: с თ на конце, вежливо.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plansrequests12_q02",
+      "lemma": "შეიძლება?",
+      "question": "Как сказать «можно?»",
+      "options": [
+        "შეიძლება?",
+        "დამეხმარე",
+        "დამეხმარეთ",
+        "არ შეიძლება"
+      ],
+      "answer_index": 0,
+      "explanation": "«შეიძლება?» — можно?.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plansrequests12_q03",
+      "lemma": "არ შეიძლება",
+      "question": "Что значит «არ შეიძლება»?",
+      "options": [
+        "помогите мне",
+        "помоги мне",
+        "можно?",
+        "нельзя"
+      ],
+      "answer_index": 3,
+      "explanation": "«არ შეიძლება» — нельзя.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plansrequests12_q04",
+      "lemma": "დამეხმარე",
+      "question": "Как сказать «помоги мне»?",
+      "options": [
+        "არ შეიძლება",
+        "შეიძლება?",
+        "დამეხმარე",
+        "ფანჯარა"
+      ],
+      "answer_index": 2,
+      "explanation": "«დამეხმარე» — помоги мне.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

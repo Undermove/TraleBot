@@ -121,7 +121,9 @@ export const doLevel: Mechanic<DoOpts> = (kit: Kit) => (stage, o, done) => {
     ctl.hidden = !TEMPO[v]
     root.querySelectorAll('.bait').forEach(e => e.classList.remove('bait'))
     // мир встаёт так, чтобы просьбу можно было выполнить
-    if (v !== 'enter' && (w.bom.sit || (w.bom.at !== 'home' && !(v === 'come' && w.bom.at !== 'here') && !(v === 'go' && w.bom.at !== 'out')))) await K.walk('bom', v === 'come' ? 'right' : 'home')
+    // «иди сюда» начинается издалека (у двери или за ней), всё остальное — с середины кухни
+    if (v === 'come') { if (w.bom.sit || !['right', 'out'].includes(w.bom.at)) { if (i === 0 && !w.bom.sit) K.set({ bom: 'right' }); else await K.walk('bom', 'right') } }
+    else if (v !== 'enter' && (w.bom.sit || (w.bom.at !== 'home' && !(v === 'go' && w.bom.at !== 'out')))) await K.walk('bom', 'home')
     if (M.dead()) return
     const leaf = LEAF[a.thing]
     if (polite) {
@@ -193,7 +195,7 @@ export const doLevel: Mechanic<DoOpts> = (kit: Kit) => (stage, o, done) => {
     const why = R.hold ? (R.v === 'wait' ? `<b lang="ka">${R.t.ka}</b> — «${R.t.ru}»: ничего не трогай` : `<b lang="ka">ნუ</b> — «не»: просят этого не делать. Ничего не трогай`)
       : polite ? (R.pol ? `С <b lang="ka">თ</b> на конце — вежливо: так просят маму Нино` : `Без <b lang="ka">თ</b> — так просят друга: это Нино`)
       : th && R.steps[R.at].startsWith('thing:') ? `Это «${th.ru}». Просят: «${R.t.ru}»` : `Просят: «${R.t.ru}»`
-    kit.tip(spk.el, why, 'below')
+    kit.tip(spk.el, why, 'below'); kit.say(R.key)
     if (R.hold) startFuse(R.hold, () => success(), true)
   }
   async function act(id) {

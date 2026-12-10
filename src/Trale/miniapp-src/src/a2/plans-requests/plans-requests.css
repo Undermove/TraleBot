@@ -38,6 +38,7 @@
 .md .kslot { flex: 1 1 0; min-width: 0; height: 46px; border-radius: 12px; border: 2px dashed var(--edge); background: transparent; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; color: var(--ink); position: relative; }
 .md .kslot i { font: 800 11px var(--f-ui); color: var(--ink-hint); font-style: normal; position: absolute; left: 6px; top: 3px; }
 .md .kslot b { font: 800 15px var(--f-ka); white-space: nowrap; }
+.md .kslot.full i { display: none; }
 .md .kslot.full { border-style: solid; border-color: var(--ink); background: var(--surface); box-shadow: 0 3px 0 var(--ink); }
 .md .kslot.now { background: var(--gold-fill); transform: translateY(-2px); }
 .md .kslot.bad { border-color: var(--ruby); box-shadow: 0 3px 0 var(--ruby); animation: md-pop .35s ease; }

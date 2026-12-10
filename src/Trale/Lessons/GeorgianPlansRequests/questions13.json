@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-requests-13",
+  "title": "Давай — მოდი …",
+  "lexicon": [
+    {
+      "lemma": "მოდი, ყავა დავლიოთ",
+      "ru": "давай выпьем кофе"
+    },
+    {
+      "lemma": "კიდევ ერთხელ",
+      "ru": "ещё раз"
+    },
+    {
+      "lemma": "ნელა",
+      "ru": "медленно"
+    },
+    {
+      "lemma": "ჩქარა",
+      "ru": "быстро"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansrequests13_q01",
+      "lemma": "მოდი, ყავა დავლიოთ",
+      "question": "Как сказать «давай выпьем кофе»?",
+      "options": [
+        "კიდევ ერთხელ",
+        "ნელა",
+        "ჩქარა",
+        "მოდი, ყავა დავლიოთ"
+      ],
+      "answer_index": 3,
+      "explanation": "«მოდი, ყავა დავლიოთ» — давай выпьем кофе.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plansrequests13_q02",
+      "lemma": "კიდევ ერთხელ",
+      "question": "Что значит «კიდევ ერთხელ»?",
+      "options": [
+        "ещё раз",
+        "быстро",
+        "давай выпьем кофе",
+        "медленно"
+      ],
+      "answer_index": 0,
+      "explanation": "«კიდევ ერთხელ» — ещё раз.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plansrequests13_q03",
+      "lemma": "ნელა",
+      "question": "Как сказать «медленно»?",
+      "options": [
+        "კიდევ ერთხელ",
+        "ნელა",
+        "მოდი, ყავა დავლიოთ",
+        "ჩქარა"
+      ],
+      "answer_index": 1,
+      "explanation": "«ნელა» — медленно.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plansrequests13_q04",
+      "lemma": "ჩქარა",
+      "question": "Что значит «ჩქარა»?",
+      "options": [
+        "давай выпьем кофе",
+        "быстро",
+        "ещё раз",
+        "медленно"
+      ],
+      "answer_index": 1,
+      "explanation": "«ჩქარა» — быстро.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "lesson_id": "plans-requests-7",
+  "title": "Возьми и положи — აიღე, დადე",
+  "lexicon": [
+    {
+      "lemma": "აიღე",
+      "ru": "возьми"
+    },
+    {
+      "lemma": "დადე",
+      "ru": "положи"
+    },
+    {
+      "lemma": "მაგიდა",
+      "ru": "стол"
+    },
+    {
+      "lemma": "მაგიდაზე დადე",
+      "ru": "положи на стол"
+    },
+    {
+      "lemma": "ყველი აიღე",
+      "ru": "возьми сыр"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansrequests7_q01",
+      "lemma": "აიღე",
+      "question": "Как сказать «возьми»?",
+      "options": [
+        "აიღე",
+        "მაგიდა",
+        "მაგიდაზე დადე",
+        "დადე"
+      ],
+      "answer_index": 0,
+      "explanation": "«აიღე» — возьми.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests7_q02",
+      "lemma": "დადე",
+      "question": "Что значит «დადე»?",
+      "options": [
+        "возьми",
+        "возьми сыр",
+        "положи",
+        "стол"
+      ],
+      "answer_index": 2,
+      "explanation": "«დადე» — положи.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests7_q03",
+      "lemma": "მაგიდა",
+      "question": "Как сказать «стол»?",
+      "options": [
+        "მაგიდა",
+        "ყველი აიღე",
+        "დადე",
+        "აიღე"
+      ],
+      "answer_index": 0,
+      "explanation": "«მაგიდა» — стол.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests7_q04",
+      "lemma": "მაგიდაზე დადე",
+      "question": "Что значит «მაგიდაზე დადე»?",
+      "options": [
+        "возьми сыр",
+        "съешь",
+        "возьми",
+        "положи на стол"
+      ],
+      "answer_index": 3,
+      "explanation": "«მაგიდაზე დადე» — положи на стол.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

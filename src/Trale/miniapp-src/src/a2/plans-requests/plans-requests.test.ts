@@ -35,7 +35,7 @@ describe('plans-requests', () => {
     expect(Object.keys(RECALL).length).toBeGreaterThanOrEqual(2)
     // у каждой цели очереди верная очередь собрана из слов модуля
     for (const g of Object.values(GOALS) as { sol: string[]; traps: string[] }[]) for (const k of [...g.sol, ...g.traps]) expect(DATA.WORDS[k], k).toBeTruthy()
-  })
+  }, 60_000) // первая загрузка движка на занятой машине не укладывается в 5 с
 
   it('каждая просьба кухни озвучена и переведена', async () => {
     const { DATA, ASKS, askKey } = await import('./data')

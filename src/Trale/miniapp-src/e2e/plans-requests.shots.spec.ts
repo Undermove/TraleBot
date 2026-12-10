@@ -15,6 +15,8 @@ for (const n of LESSONS) {
     mkdirSync(OUT!, { recursive: true })
     await prepareGame(page, { fast: false, date: '2026-12-11' })
     await mockGameApi(page, 'plans-requests', 'Сделай, пожалуйста', 15)
+    page.on('pageerror', e => console.log(`[урок ${n}] ошибка страницы: ${e.stack ?? e.message}`))
+    page.on('console', m => { if (m.type() === 'error') console.log(`[урок ${n}] console.error: ${m.text()}`) })
     let i = 0
     const snap = async (tag: string) => page.screenshot({ path: `${OUT}/L${String(n).padStart(2, '0')}-${String(++i).padStart(3, '0')}-${tag}.png` })
     await playLessonFit(page, 'plans-requests', n, { size: [390, 844], stuckMs: 60_000, timeoutMs: 880_000, onTick: async (p, at) => {
