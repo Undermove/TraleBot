@@ -36,9 +36,10 @@ const timelineLevel: Mechanic<TimelineOpts> = (kit: Kit) => (stage, { cards, lbl
   let placed: TimelineCard[] = [first], cur: TimelineCard | null = null, streak = 0, clean = true, rolls = 0, hinted = false, busy = false
 
   const root = $(`<div class="tl"><div class="round"></div><div class="tl-new"></div>
-    <div class="tl-tape"><div class="tl-axis"><span class="tl-was">раньше</span><i class="tl-now"><b>сейчас</b></i><span class="tl-will">позже</span></div><div class="tl-cards"></div><div class="tl-gaps"></div></div>
+    <div class="tl-tape"><i class="tl-now"><b>сейчас</b></i><div class="tl-axis"></div><span class="tl-was">раньше</span><span class="tl-will">позже</span><div class="tl-cards"></div><div class="tl-gaps"></div></div>
     <div class="tl-rolls" aria-hidden="true"></div></div>`)
-  stage.replaceChildren(root)
+  kit.fill(stage); stage.replaceChildren(root)
+  const end = () => { kit.unfill(stage); done() }
   const head = root.querySelector('.round')!, slot = root.querySelector<HTMLElement>('.tl-new')!, tape = root.querySelector<HTMLElement>('.tl-tape')!
   const cardsEl = tape.querySelector<HTMLElement>('.tl-cards')!, gapsEl = tape.querySelector<HTMLElement>('.tl-gaps')!, nowEl = tape.querySelector<HTMLElement>('.tl-now')!, rollsEl = root.querySelector<HTMLElement>('.tl-rolls')!
   const count = () => { head.innerHTML = `${lbl ? lbl() : 'Лента времени'}${streak >= 2 ? ` <span class="streak">подряд ×${streak}</span>` : ''}` }
@@ -55,13 +56,15 @@ const timelineLevel: Mechanic<TimelineOpts> = (kit: Kit) => (stage, { cards, lbl
         els.set(c, el); cardsEl.append(el)
       }
       el.classList.toggle('dn', i % 2 === 1)
-      el.style.left = `${(2 * i + 1.5) * u}%`
-      el.style.setProperty('--w', `${Math.min(124, Math.max(84, tape.clientWidth * (u / 100) * 3.6))}px`)
+      // ширина — чтобы соседи по ряду (через одну) не налезали; у края карточка сдвигается внутрь, ножка остаётся на своей отметке
+      const W = cardsEl.clientWidth || 320, w = Math.max(78, Math.min(126, W * (u / 100) * (n > 1 ? 4 : 6) - 8)), x = W * (2 * i + 1.5) * u / 100
+      const cx = Math.max(w / 2 - 6, Math.min(W - w / 2 + 6, x))
+      el.style.left = `${cx}px`; el.style.setProperty('--w', `${w}px`); el.style.setProperty('--stem', `${x - cx}px`)
       if (c === flash) { el.classList.add(bad ? 'fixd' : 'in'); if (bad) el.querySelector('b')!.innerHTML = parts(c) }
     })
     // «сейчас»: на карточке настоящего или между «было» и «будет»
     const zi = placed.findIndex(c => c.t === 0), before = placed.filter(c => c.t < 0).length
-    nowEl.style.left = `${zi >= 0 ? (2 * zi + 1.5) * u : (2 * before + 0.5) * u}%`
+    nowEl.style.left = `calc(8px + (100% - 16px) * ${(zi >= 0 ? (2 * zi + 1.5) * u : (2 * before + 0.5) * u) / 100})`
     gapsEl.replaceChildren(...Array.from({ length: n + 1 }, (_, j) => { const b = $(`<button class="tl-gap" data-g="${j}" aria-label="Промежуток ${j + 1}"><i></i></button>`); b.style.left = `${(2 * j + 0.5) * u}%`; b.style.width = `${Math.max(u, 9)}%`; b.onclick = () => drop(j); return b }))
   }
   // верные промежутки: карточки с тем же временем могут лежать в любом порядке
@@ -69,7 +72,7 @@ const timelineLevel: Mechanic<TimelineOpts> = (kit: Kit) => (stage, { cards, lbl
 
   function next() {
     busy = false
-    if (!queue.length) { delete root.dataset.slot; if (lbl || placed.length < 3) later(done, 700); else later(() => roll(true), 500); return }
+    if (!queue.length) { delete root.dataset.slot; if (lbl || placed.length < 3) later(end, 700); else later(() => roll(true), 500); return }
     cur = queue.shift()!
     const { key } = info(cur), [lo] = range(cur)
     root.dataset.slot = String(lo)
@@ -111,7 +114,7 @@ const timelineLevel: Mechanic<TimelineOpts> = (kit: Kit) => (stage, { cards, lbl
     later(() => {
       rolls++
       rollsEl.append($(`<span class="tl-roll${clean ? ' gold' : ''}"><i></i></span>`)); burst(rollsEl.lastElementChild, clean ? 22 : 12)
-      if (last) { fx.win(); els.forEach(e => e.remove()); els.clear(); gapsEl.replaceChildren(); head.innerHTML = clean ? 'Лента собрана без ошибок' : 'Лента собрана'; later(done, 1100); return }
+      if (last) { fx.win(); els.forEach(e => e.remove()); els.clear(); gapsEl.replaceChildren(); head.innerHTML = clean ? 'Лента собрана без ошибок' : 'Лента собрана'; later(end, 1100); return }
       const keep = queue.find(c => c.t === 0) ?? queue[Math.floor(queue.length / 2)]
       queue = queue.filter(c => c !== keep)
       els.forEach(e => e.remove()); els.clear()

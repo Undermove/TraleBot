@@ -29,6 +29,8 @@ const plan = (day: string, act: string, hour?: number): WeekPlan => ({ day, act,
 
 // несколько шагов переписки подряд — один шаг урока (соседние шаги урока — разные механики)
 const chain = (...steps: Step[]): Step => Object.assign((stage: HTMLElement, done: () => void) => { let i = 0; const next = () => (i < steps.length ? steps[i++](stage, next) : done()); next() }, { mech: 'ninoStep' })
+// смесь: подсказка и палец последнего раунда не остаются висеть над следующим шагом
+const mixed = (parts: Part[]): Step => { const m = kit.mix(parts); return Object.assign((s: HTMLElement, d: () => void) => m(s, () => { kit.untip(); kit.unghost(); d() }), { mech: 'mix' }) }
 // шаг повторения целиком (не одним раундом) как запасной для чужой механики
 const whole = (step: Step & { mech?: string }): Step => Object.assign((s: HTMLElement, d: () => void) => step(s, d), { mech: step.mech })
 // ответ-вопрос: переписка ставит в конце точку — у вопроса меняем её на «?»
@@ -43,9 +45,9 @@ kit.CAP.when = 'когда'; kit.CAP.pol = 'вежливо'; kit.CAP.no = 'не'
 // Урок 1: был — есть — буду
 const EP_WILL_BE: EpisodeDef = {
   title: 'Завтра дома', calendar: -1, cat: { x: 86 },
-  props: [{ id: 'home', ic: 'pt_home', x: 36, y: 6, w: 92 }],
+  props: [{ id: 'home', ic: 'pt_home', x: 58, y: 8, w: 92 }],
   async run(a) {
-    a.at(40); a.word(ka('was_home'), 'я был дома', 'was_home'); await a.wait(1100)
+    a.at(22); a.word(ka('was_home'), 'я был дома', 'was_home'); await a.wait(1100)
     await a.rewind('Потяни солнце вперёд — наступит сегодня', { dir: 1 })
     a.word(ka('am_home'), 'я дома', 'am_home'); a.pose('wave'); await a.wait(1200); a.pose('rest')
     await a.rewind('Ещё раз вперёд — будет завтра', { dir: 1 })
@@ -128,9 +130,9 @@ const EP_OTHER: EpisodeDef = {
 // Урок 11: дни недели считаются от субботы
 const EP_DAYS: EpisodeDef = {
   title: 'Дни от субботы', calendar: false, cat: { x: 86 },
-  props: [{ id: 'cal', ic: 'pt_day1', x: 56, y: 10, w: 84 }],
+  props: [{ id: 'cal', ic: 'pt_day1', x: 62, y: 12, w: 84 }],
   async run(a) {
-    a.at(26); a.word(DATA.WORDS.shabats.nom as string, 'суббота', 'shabats'); await a.wait(1100)
+    a.at(20); a.word(DATA.WORDS.shabats.nom as string, 'суббота', 'shabats'); await a.wait(1100)
     await a.prefix({ add: 'ორ', to: DATA.WORDS.orshabats.nom as string, toRu: 'понедельник — «вторая после субботы»', choice: ['სამ', 'ორ'], why: { 'სამ': '<b lang="ka">სამ</b> — это «три». Нужно «два»' }, drag: 'Понедельник — второй день после субботы. Какое число прилепить?' })
     a.split([[{ t: 'ორ', kind: 'pre', ru: 'два' }, { t: 'შაბათი', kind: 'mid', ru: 'пн' }], [{ t: 'სამ', kind: 'pre', ru: 'три' }, { t: 'შაბათი', kind: 'mid', ru: 'вт' }]])
     await a.wait(2400)
@@ -324,7 +326,7 @@ const PLAN: LessonFactory[] = [
     { name: 'Про Нино', run: S.learnRow(['mova', 'tsava', 'ikneba']) },
     { name: 'Я или она', run: S.sortRounds({ cards: heCards(6), zones: Z_ME_HE, intro: 'Про себя — влево. Про Нино — вправо' }) },
     { name: 'Фото от Нино', run: S.truthRounds({ cards: NINO_CARDS, rounds: 3, intro: 'Нино прислала планы. Подпись верная?' }) },
-    { name: 'Смесь', run: kit.mix([
+    { name: 'Смесь', run: mixed([
       P.of('timelineLevel', timeline, { cards: T(['am_home', 'was_home', 'be_home']) }),
       P.nino(N_WHEN, kit.chatEl()),
       P.of('weekLevel', week, { days: 3, plans: [plan('khval', 'go_sea')] }),
@@ -375,7 +377,7 @@ const PLAN: LessonFactory[] = [
     pre: [
       { review: true, name: 'Лента времени', run: tlStep(['akhla_vsvam', 'gushin_davlie', 'khval_davlev', 'dghes_saghamos']) },
       { name: 'С ს или без', run: S.sortRounds({ cards: sCards(), zones: Z_S, intro: 'Делаю и сделаю — вещь с ს. Сделал — без' }) },
-      { name: 'Смесь', run: kit.mix([
+      { name: 'Смесь', run: mixed([
         P.of('weekLevel', week, { days: 5, plans: [plan('shabats', 'go_sea')] }),
         recall.part('past-yesterday.stampLevel', { stamps: 2 }, P.sort(() => timeCards(1), Z_TIME)),
         P.nino(N_WHAT, chat),
@@ -410,7 +412,7 @@ const PLAN: LessonFactory[] = [
     { name: 'Слова для встречи', run: S.learnRow(['shevkhvdet', 'sad_shevkhvdet', 'romel_saatze', 'kargi']) },
     { name: 'Договорись с Нино', run: chain((s, d) => { asking(chat); kit.ninoStep(N_MEET, chat)(s, d) }, kit.ninoStep(N_HOUR, chat), kit.ninoStep(N_PLACE, chat)) },
     { name: 'Улица: день и час на слух', run: weekStep({ days: 7, ear: true, clock: true, plans: [plan('khutshabats', 'moval', 7), plan('shabats', 'moval', 8), plan('paraskevs', 'go_sea', 10)] }) },
-    { name: 'К месту встречи', run: kit.mix([recall.city.taxi(), recall.random()]) },
+    { name: 'К месту встречи', run: mixed([recall.city.taxi(), recall.random()]) },
   ], end: { big: 'встреча назначена', text: 'День, час и место — ты договорился сам.', items: kit.items(['shevkhvdet', 'sad_shevkhvdet', 'romel_saatze', 'kargi']) } } },
 
   // 14. Сообщения
@@ -422,7 +424,7 @@ const PLAN: LessonFactory[] = [
       [P_.chat_1.ka, `Нино: ${P_.chat_1.ru}`, 'chat_1'], [P_.chat_2.ka, `Бомбора: ${P_.chat_2.ru}`, 'chat_2'], [ka('rodis_mokhval'), 'Нино: Когда придёшь?', 'rodis_mokhval'],
       [P_.chat_4.ka, `Бомбора: ${P_.chat_4.ru}`, 'chat_4'], [P_.chat_5.ka, `Нино: ${P_.chat_5.ru}`, 'chat_5'], [P_.chat_6.ka, `Бомбора: ${P_.chat_6.ru}`, 'chat_6'],
     ], qs: [['Бомбора придёт завтра', false], ['Он придёт в четверг', true], ['Встреча в восемь', false], ['Бомбора не может завтра', true]] }) },
-    { name: 'Смесь: планы из переписки', run: kit.mix([
+    { name: 'Смесь: планы из переписки', run: mixed([
       P.of('weekLevel', week, { days: 7, clock: true, plans: [plan('khutshabats', 'moval', 7)] }),
       recall.random(),
       P.of('weekLevel', week, { days: 7, plans: [plan('paraskevs', 'ver_moval')] }),
@@ -437,7 +439,7 @@ const PLAN: LessonFactory[] = [
       // ловушка-прошедшее: «вчера ходил на рынок» — в дом слева от «сегодня»
       { review: true, name: 'Улица: вся неделя', run: weekStep({ days: 7, ear: true, clock: true, plans: [plan('khutshabats', 'moval', 7), plan('gushin', 'went_bazaar'), plan('paraskevs', 'go_cinema'), plan('shabats', 'moval', 8)] }) },
       { review: true, name: 'Лента: без подсказок', run: tlStep(['vsvam', 'davlie', 'davlev', 'tsavedi', 'tsaval', 'davisvene', 'davisveneb', 'vtser']) },
-      { review: true, name: 'Вперемешку', run: kit.mix([recall.random({ n: 1 }), P.sort(() => canCards(1), Z_CAN), recall.random({ n: 2 })]) },
+      { review: true, name: 'Вперемешку', run: mixed([recall.random({ n: 1 }), P.sort(() => canCards(1), Z_CAN), recall.random({ n: 2 })]) },
     ],
     qs: kit.shuffle(QS),
     review: text => [...kit.review(text, RULES), finale()],

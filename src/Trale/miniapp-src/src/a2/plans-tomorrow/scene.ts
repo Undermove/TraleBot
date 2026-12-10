@@ -147,7 +147,7 @@ export function makeWeekScene(host: HTMLElement, o: WeekSceneOpts): WeekScene {
     reduced: o.reduced,
     layout({ W, H, dpr }) {
       // сверху — таблички (у недели в два ряда), снизу — тротуар и дорога
-      const top = n > 5 ? 44 : o.houses.some(h => h.sub) ? 40 : 26, road = Math.max(30, Math.min(54, H * 0.2))
+      const top = n > 5 ? 54 : o.houses.some(h => h.sub) ? 40 : 26, road = Math.max(30, Math.min(54, H * 0.2))
       const pitch = Math.min((W - 8) / n, 118), dx = pitch * 0.17, dy = dx * 0.62
       const w = pitch - dx - Math.max(4, pitch * 0.1)
       const room = H - top - road - 10
@@ -165,13 +165,27 @@ export function makeWeekScene(host: HTMLElement, o: WeekSceneOpts): WeekScene {
       o.houses.forEach((_, i) => {
         const x = hx(i), b = btns[i], t = tags[i]
         Object.assign(b.style, { left: `${x - 3}px`, top: `${G.by - h - rh - dy - 4}px`, width: `${w + dx + 6}px`, height: `${h + rh + dy + 12}px` })
-        t.style.left = `${x + (w + dx) / 2}px`; t.style.top = `${n > 5 && i % 2 ? 22 : 2}px`
+        // табличка — сразу над крышей своего дома (у недели — в два ряда, через одну)
+        const tw = t.offsetWidth || 60, cx = Math.max(tw / 2 + 3, Math.min(W - tw / 2 - 3, x + (w + dx) / 2))
+        t.style.left = `${cx}px`; t.style.top = `${Math.max(2, G.by - h - rh - dy - top - 2 + (n > 5 && i % 2 ? 0 : n > 5 ? 20 : 0))}px`
       })
     },
     paint(g, { W, H }) {
       // небо, солнце, море и дальние холмы
       const sky = g.createLinearGradient(0, 0, 0, G.by); sky.addColorStop(0, '#CDE9FA'); sky.addColorStop(0.7, '#EAF6F4'); sky.addColorStop(1, '#F7F1DC')
       g.fillStyle = sky; g.fillRect(0, 0, W, G.by)
+      // солнце и облака — когда над крышами есть место
+      const free = G.by - G.h - G.rh - G.dy - G.top
+      if (free > 34) {
+        const sx = W - 34, sy = Math.min(30, free * 0.5)
+        g.fillStyle = 'rgba(255,214,102,.35)'; g.beginPath(); g.arc(sx, sy, 20, 0, 7); g.fill()
+        g.fillStyle = '#FFD666'; g.beginPath(); g.arc(sx, sy, 13, 0, 7); g.fill()
+        g.fillStyle = 'rgba(255,255,255,.85)'
+        for (const [cx, cy, k] of [[W * 0.22, free * 0.42, 1], [W * 0.58, free * 0.22, 0.8]] as const) {
+          g.beginPath(); g.arc(cx, cy, 9 * k, 0, 7); g.arc(cx + 11 * k, cy - 4 * k, 11 * k, 0, 7); g.arc(cx + 24 * k, cy, 9 * k, 0, 7); g.fill()
+          g.fillRect(cx, cy, 24 * k, 9 * k)
+        }
+      }
       const hz = G.by - G.h * 0.42
       g.fillStyle = '#BFD8C0'; g.beginPath(); g.moveTo(0, hz)
       for (let i = 0; i <= 24; i++) { const t = i / 24; g.lineTo(t * W, hz - 10 - Math.sin(t * 5.2 + 0.6) * 9 - Math.sin(t * 11 + 2) * 4) }

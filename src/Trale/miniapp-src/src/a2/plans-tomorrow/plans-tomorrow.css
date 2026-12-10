@@ -1,29 +1,32 @@
 /* Модуль «Завтра»: «Лента времени» и «Улица недели». Только своё — остальное в myday.css, city.css, lessonkit.css. */
 
 /* ───────── «Лента времени» ───────── */
+.md .stage.fill > .tl { flex: 1 1 auto; min-height: 0; justify-content: center; }
 .md .tl { display: flex; flex-direction: column; gap: 10px; }
+.md .tl > * { flex: none; }
 .md .tl-new { height: 66px; display: grid; place-items: center; }
 .md .tl-drop { min-width: 150px; max-width: 100%; padding: 8px 18px; border-radius: 18px; border: 2px solid var(--ink); background: #FFFDF6; box-shadow: 0 5px 0 rgb(var(--shadow) / .22); display: flex; flex-direction: column; align-items: center; touch-action: none; animation: pt-fall .38s cubic-bezier(.3, 1.5, .5, 1) both; position: relative; z-index: 5; }
 .md .tl-drop b { font: 800 21px/1.15 var(--f-ka); color: var(--ink); }
 .md .tl-drop small { font-size: 12px; font-weight: 700; color: var(--ink-hint); }
 .md .tl-drop.lift { box-shadow: 0 12px 18px rgb(var(--shadow) / .25); }
 @keyframes pt-fall { from { opacity: 0; transform: translateY(-36px) rotate(-5deg); } }
-.md .tl-tape { position: relative; height: 158px; border-radius: 20px; background: linear-gradient(90deg, #DCE7F3 0%, #F3EEDF 46%, #F3EEDF 54%, #DDEFD6 100%); border: 1.5px solid var(--edge); transition: transform .5s cubic-bezier(.6, 0, .4, 1), opacity .4s ease, box-shadow .15s; transform-origin: 100% 50%; }
+/* лента: сверху ряд карточек, посередине ось с промежутками, снизу второй ряд и подписи «раньше — сейчас — позже» */
+.md .tl-tape { --ax: 96px; position: relative; height: 212px; border-radius: 20px; background: linear-gradient(90deg, #DCE7F3 0%, #F3EEDF 46%, #F3EEDF 54%, #DDEFD6 100%); border: 1.5px solid var(--edge); transition: transform .5s cubic-bezier(.6, 0, .4, 1), opacity .4s ease, box-shadow .15s; transform-origin: 100% 50%; }
 .md .tl-tape.over { box-shadow: 0 0 0 3px var(--gold-fill); }
 .md .tl-tape.rolling { transform: scaleX(.04); opacity: .2; }
 .md .tl-tape.fresh { animation: md-rise .3s ease both; }
-.md .tl-axis { position: absolute; left: 8px; right: 8px; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: linear-gradient(90deg, var(--navy), #B9A988 48%, #B9A988 52%, var(--leaf)); }
-.md .tl-axis span { position: absolute; top: 9px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-hint); }
-.md .tl-was { left: 2px; } .md .tl-will { right: 2px; }
-.md .tl-now { position: absolute; top: -7px; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: var(--ruby); transition: left .35s cubic-bezier(.3, 1.4, .5, 1); z-index: 2; }
-.md .tl-now b { position: absolute; left: 50%; top: 21px; transform: translateX(-50%); font: 800 10px/1 var(--f-ui, system-ui); letter-spacing: .04em; text-transform: uppercase; color: var(--ruby); white-space: nowrap; background: #F3EEDF; padding: 1px 4px; border-radius: 4px; }
+.md .tl-axis { position: absolute; left: 8px; right: 8px; top: var(--ax); height: 6px; margin-top: -3px; border-radius: 3px; background: linear-gradient(90deg, var(--navy), #B9A988 48%, #B9A988 52%, var(--leaf)); }
+.md .tl-was, .md .tl-will { position: absolute; bottom: 5px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-hint); }
+.md .tl-was { left: 12px; } .md .tl-will { right: 12px; }
+.md .tl-now { position: absolute; top: 6px; bottom: 20px; width: 0; margin-left: -1px; border-left: 2.5px dashed var(--ruby); opacity: .75; transition: left .35s cubic-bezier(.3, 1.4, .5, 1); z-index: 1; }
+.md .tl-now b { position: absolute; left: 0; top: 100%; transform: translateX(-50%); font: 800 10px/1 var(--f-ui, system-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ruby); white-space: nowrap; padding-top: 4px; }
 .md .tl-cards, .md .tl-gaps { position: absolute; inset: 0 8px; }
-.md .tl-card { position: absolute; top: 6px; width: var(--w, 96px); margin-left: calc(var(--w, 96px) / -2); min-height: 50px; padding: 5px 6px; border-radius: 12px; background: #FFFDF6; border: 1.5px solid var(--ink); box-shadow: 0 3px 0 rgb(var(--shadow) / .18); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: left .35s cubic-bezier(.3, 1.4, .5, 1); z-index: 3; }
-.md .tl-card.dn { top: auto; bottom: 6px; }
+.md .tl-card { position: absolute; bottom: calc(100% - var(--ax) + 17px); width: var(--w, 96px); margin-left: calc(var(--w, 96px) / -2); min-height: 46px; padding: 5px 5px; box-sizing: border-box; border-radius: 12px; background: #FFFDF6; border: 1.5px solid var(--ink); box-shadow: 0 3px 0 rgb(var(--shadow) / .18); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: left .35s cubic-bezier(.3, 1.4, .5, 1); z-index: 3; }
+.md .tl-card.dn { bottom: auto; top: calc(var(--ax) + 17px); }
 .md .tl-card b { font: 800 13.5px/1.15 var(--f-ka); color: var(--ink); overflow-wrap: anywhere; }
 .md .tl-card small { font-size: 10.5px; font-weight: 700; line-height: 1.15; color: var(--ink-hint); }
-.md .tl-card .stem { position: absolute; left: 50%; top: 100%; width: 2px; height: 15px; margin-left: -1px; background: var(--ink); }
-.md .tl-card.dn .stem { top: auto; bottom: 100%; }
+.md .tl-card .stem { position: absolute; left: calc(50% + var(--stem, 0px)); top: 100%; width: 2px; height: 16px; margin: 1px 0 0 -1px; background: var(--ink); }
+.md .tl-card.dn .stem { top: auto; bottom: 100%; margin: 0 0 1px -1px; }
 .md .tl-card .stem::after { content: ""; position: absolute; left: -4px; bottom: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: 2px solid #FFFDF6; box-sizing: border-box; }
 .md .tl-card.dn .stem::after { bottom: auto; top: -6px; }
 .md .tl-card.in { animation: pt-land .4s cubic-bezier(.3, 1.6, .5, 1) both; border-color: var(--leaf); }
@@ -31,7 +34,7 @@
 .md .tl-card i.pre { font-style: normal; color: var(--ruby); border-bottom: 2.5px solid var(--ruby); }
 .md .tl-card i.end { font-style: normal; color: var(--leaf); border-bottom: 2.5px solid var(--leaf); }
 @keyframes pt-land { from { transform: translateY(-46px) scale(1.25); opacity: 0; } }
-.md .tl-gap { position: absolute; top: 50%; height: 64px; margin-top: -32px; padding: 0; border: 0; background: transparent; transform: translateX(-50%); z-index: 4; -webkit-tap-highlight-color: transparent; }
+.md .tl-gap { position: absolute; top: var(--ax); height: 64px; margin-top: -32px; padding: 0; border: 0; background: transparent; transform: translateX(-50%); z-index: 4; -webkit-tap-highlight-color: transparent; }
 .md .tl-gap i { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px dashed var(--ink-hint); background: #FFFDF6; box-sizing: border-box; transition: transform .12s, background .12s; }
 .md .tl-gap.hot i, .md .tl-gap:active i { transform: scale(1.5); background: var(--gold-fill); border-style: solid; border-color: var(--ink); }
 .md .tl-rolls { display: flex; justify-content: center; gap: 8px; min-height: 30px; }
@@ -42,7 +45,7 @@
 .md .tl-roll.gold i, .md .tl-roll.gold i::before, .md .tl-roll.gold i::after { background: var(--gold-fill); }
 
 /* ───────── «Улица недели» ───────── */
-.md .stage.fill > .wk { flex: 1 1 auto; min-height: 0; }
+.md .stage.fill > .wk { flex: 1 1 auto; min-height: 0; justify-content: center; }
 .md .wk { display: flex; flex-direction: column; gap: 8px; }
 .md .wk > * { flex: none; }
 .md .wk-say { min-height: 66px; padding: 8px 12px; }
@@ -53,7 +56,7 @@
 .md .wk-ph span { border-radius: 6px; transition: background .2s; }
 .md .wk-ph .hot { background: var(--gold-fill); box-shadow: 0 0 0 3px var(--gold-fill); animation: pt-hot .5s ease 2; }
 @keyframes pt-hot { 50% { background: var(--ruby-wash); box-shadow: 0 0 0 3px var(--ruby-wash); } }
-.md .wk > .wk-mid { flex: 1 1 auto; min-height: 150px; position: relative; }
+.md .wk > .wk-mid { flex: 1 1 auto; min-height: 150px; max-height: 300px; position: relative; }
 .md .wk-street { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; border: 1.5px solid var(--edge); background: #EAF6F4; }
 .md .pt-street .pt-h { position: absolute; padding: 0; margin: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; z-index: 2; }
 .md .pt-street .pt-h.over, .md .pt-street .pt-h.want:active { background: rgb(245 184 32 / .3); box-shadow: 0 0 0 2px var(--gold-fill); }
@@ -80,13 +83,19 @@
 .md .wk-clock .dialwrap { width: calc(242px * var(--k, 1)); height: calc(242px * var(--k, 1)); display: block; }
 .md .wk-clock .dial { transform: scale(var(--k, 1)); transform-origin: 0 0; }
 .md .wk-clock.out { opacity: 0; transition: opacity .25s ease; }
+.md .pt-finale { margin: 4px 0 10px; }
+.md .pt-finale-street { position: relative; height: 170px; border-radius: 20px; overflow: hidden; border: 1.5px solid var(--edge); background: #EAF6F4; }
+.md .pt-finale-street .pt-h { pointer-events: none; }
+.md .pt-finale p { margin: 8px 2px 0; font-weight: 700; color: var(--ink-soft); }
+.md .wk-tray.note p { font-size: 15px; line-height: 1.25; }
+.md .wk-tray.note b { white-space: nowrap; }
 @media (max-height: 620px) {
   .md .wk { gap: 6px; }
   .md .wk-say { min-height: 56px; padding: 6px 10px; }
   .md .wk-say .say b { font-size: 18px; }
   .md .wk-tray, .md .wk-tray .tile { min-height: 68px; }
   .md .tl-new { height: 60px; }
-  .md .tl-tape { height: 150px; }
+  .md .tl-tape { --ax: 88px; height: 196px; }
 }
 @media (max-width: 340px) {
   .md .pt-street[data-n="7"] .pt-tag b { font-size: 10.5px; }
