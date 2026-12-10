@@ -19,8 +19,6 @@
 .cl-div .cl-no { font-size: 34px; font-weight: 800; line-height: .8; color: transparent; -webkit-text-stroke: 1.5px #15100A; letter-spacing: -.02em; }
 .cl-div.cl-done .cl-no { color: #F5B820; }
 .cl-div.cl-now .cl-no { color: #1B5FB0; }
-.cl-div.cl-soon .cl-no { -webkit-text-stroke-color: #7A6B52; }
-.cl-div.cl-soon .cl-tt b { color: #7A6B52; }
 .cl-div .cl-tt b { display: block; font-size: 20px; font-weight: 800; line-height: 1.05; }
 .cl-div .cl-tt span { display: block; font-size: 12.5px; color: #3A2B1F; font-weight: 600; line-height: 1.3; margin-top: 2px; }
 .cl-div .cl-rt { font-size: 12px; font-weight: 800; color: #7A6B52; display: flex; gap: 4px; align-items: center; white-space: nowrap; }
@@ -28,12 +26,11 @@
 .cl-div .cl-rule { grid-column: 1 / -1; height: 1.5px; background: #15100A; margin-top: 10px; transform-origin: left; transform: scaleX(0); transition: transform .7s cubic-bezier(.3, 1, .3, 1); }
 .cl-div.cl-in .cl-rule { transform: none; }
 .cl-group { margin: 0 20px; background: #FDFAEF; border: 1.5px solid #15100A; border-radius: 16px; box-shadow: 3px 3px 0 #15100A; overflow: hidden; }
-.cl-group.cl-flat { background: transparent; box-shadow: none; border-style: dashed; border-color: #7A6B52; }
 .cl-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; width: 100%; background: none; border: 0; font: inherit; color: #15100A; text-align: left; position: relative; }
 .cl-row + .cl-row { border-top: 1px solid #E8DEC5; }
 .cl-row:active { background: #F5EFE0; }
 .cl-ic { width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid #15100A; display: grid; place-items: center; color: #FBF6EC; font-family: 'Noto Sans Georgian', sans-serif; font-weight: 800; font-size: 19px; }
-.cl-ic.navy { background: #1B5FB0; } .cl-ic.ruby { background: #E01A3C; } .cl-ic.gold { background: #F5B820; color: #15100A; } .cl-ic.grey { background: #B9AD95; }
+.cl-ic.navy { background: #1B5FB0; } .cl-ic.ruby { background: #E01A3C; } .cl-ic.gold { background: #F5B820; color: #15100A; }
 .cl-ic.cl-done { background: #F5B820; color: #15100A; }
 .cl-ic.cl-locked { opacity: .6; }
 .cl-row .cl-tx { min-width: 0; }
@@ -45,12 +42,9 @@
 .cl-ring svg { display: block; }
 .cl-ring small { position: absolute; inset: 0; display: grid; place-items: center; font-size: 9.5px; font-weight: 800; color: #15100A; }
 .cl-ring circle.fg { transition: stroke-dasharray 1s cubic-bezier(.3, 1.1, .4, 1); }
-.cl-pill { font-size: 10px; font-weight: 800; border: 1.5px dashed #7A6B52; color: #7A6B52; border-radius: 7px; padding: 0 6px; }
 .cl-collapsed { margin: 0 20px; display: flex; gap: 8px; align-items: center; font: inherit; font-size: 13px; font-weight: 700; color: #C68F10; background: none; border: 0; padding: 0; min-height: 44px; width: calc(100% - 40px); text-align: left; }
 .cl-exam { font-size: 11px; font-weight: 800; color: #C68F10; white-space: nowrap; }
 .cl-more { margin: 14px 20px 8px; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #7A6B52; }
-.cl-coming { padding: 12px 14px; display: flex; gap: 12px; align-items: center; color: #7A6B52; font-size: 13px; font-weight: 700; line-height: 1.35; }
-.cl-coming b { color: #3A2B1F; display: block; font-size: 14px; }
 .cl-end { font-size: 12px; color: #7A6B52; text-align: center; padding: 26px 30px 30px; line-height: 1.45; }
 
 /* шторка снизу */
@@ -74,7 +68,6 @@
 .cl-dot { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #15100A; display: grid; place-items: center; font-size: 11px; font-weight: 800; background: #FBF6EC; position: relative; z-index: 1; }
 .cl-r.cl-done .cl-dot { background: #F5B820; }
 .cl-r.cl-now .cl-dot { background: #1B5FB0; color: #fff; box-shadow: 0 0 0 4px rgba(27, 95, 176, .18); }
-.cl-r.cl-soon .cl-dot { border-style: dashed; color: #7A6B52; }
 .cl-r.cl-goal .cl-dot { background: #15100A; color: #F5B820; }
 .cl-lad .cl-tx b { display: block; font-size: 15px; font-weight: 800; }
 .cl-lad .cl-tx span { font-size: 13px; color: #3A2B1F; line-height: 1.35; }

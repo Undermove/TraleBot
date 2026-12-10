@@ -129,7 +129,7 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
     <button type="button" className={`cl-div cl-${s.status}`} data-testid={`step-${s.def.title}`} onClick={onStep}>
       <span className="cl-no">{s.def.code.split('.')[1]}</span>
       <span className="cl-tt"><b>{s.def.title}</b><span>{s.def.learn[0]}</span></span>
-      <span className="cl-rt">{s.status === 'done' ? `✓ ${s.def.code}` : s.status === 'soon' ? 'скоро' : `${s.done}/${s.total}`} <Chev /></span>
+      <span className="cl-rt">{s.status === 'done' ? `✓ ${s.def.code}` : s.status === 'empty' ? '' : `${s.done}/${s.total}`} <Chev /></span>
       <span className="cl-rule" />
     </button>
   )
@@ -167,21 +167,13 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
       </>
     )
   }
-  if (s.status === 'soon') {
-    return <>{head}<div className="cl-group cl-flat"><div className="cl-coming"><span className="cl-ic grey">{s.def.code.slice(-1)}</span><span><b>{s.def.soon?.title ?? s.def.title}</b>{s.def.soon?.promise ?? 'Новая ступень'}</span></div></div></>
-  }
+  // Ступень без модулей: только заголовок, без пометок и без строк.
+  if (s.status === 'empty') return head
   return (
     <>
       {head}
       <div className="cl-group">
         {counted.map(row)}
-        {s.def.soon && (
-          <div className="cl-row" aria-disabled="true">
-            <span className="cl-ic grey">{s.def.code.slice(-1)}</span>
-            <span className="cl-tx"><b style={{ color: '#7A6B52' }}>{s.def.soon.title}</b><span>{s.def.soon.promise}</span></span>
-            <span className="cl-pill">скоро</span>
-          </div>
-        )}
       </div>
       {extra.length > 0 && <>{more}<div className="cl-group">{extra.map(row)}</div></>}
     </>
@@ -249,7 +241,7 @@ function LevelSheet({ level: l, current }: { level: LevelState; current: StepSta
         <div className="cl-left">
           {l.achieved ? <>Уровень <b>{l.def.code}</b> пройден</>
             : l.done ? <><b>{pct(l.done, l.total)}%</b> пройдено · ещё <b>{lessonsWord(left)}</b> до уровня {l.def.code}</>
-            : <>Всего {lessonsWord(l.total)}, плюс новые ступени по мере выхода</>}
+            : <>Всего {lessonsWord(l.total)}</>}
         </div>
       </div>
       <div className="cl-lad" data-testid="level-ladder">
@@ -258,7 +250,6 @@ function LevelSheet({ level: l, current }: { level: LevelState; current: StepSta
             <span className="cl-dot">{s.status === 'done' ? '✓' : s.def.code.slice(-1)}</span>
             <div className="cl-tx"><b>{s.def.code} · {s.def.title}</b><span>{s.def.learn[0]}</span>
               {s === current && <em>Ты здесь · {s.done}/{s.total}</em>}
-              {s.status === 'soon' && <em style={{ color: '#7A6B52' }}>скоро</em>}
             </div>
           </div>
         ))}
@@ -286,11 +277,13 @@ function StepSheet({ step: s, onOpen }: { step: StepState; onOpen: (m: ModuleSta
   const done = s.status === 'done'
   return (
     <>
-      <div className="cl-sh-h"><span className="cl-badge" style={{ fontSize: 15 }}>{s.def.code}</span><div><h4>{s.def.title}</h4><small>ступень уровня {l.code} · {s.status === 'soon' ? 'скоро' : `${s.done} из ${lessonsWord(s.total)}`}</small></div></div>
-      <div className="cl-becomes" data-testid="step-becomes">
-        <span className="cl-medal">{s.isLast ? l.code : s.def.code}</span>
-        <span>{done ? 'Пройдено: ' : 'Пройдёшь — '}{s.isLast ? <>{done ? 'это ' : 'и будет '}<b>уровень {l.code}</b></> : <>{done ? 'ты ' : 'станешь '}<b>{s.def.code} · {s.def.title}</b></>}</span>
-      </div>
+      <div className="cl-sh-h"><span className="cl-badge" style={{ fontSize: 15 }}>{s.def.code}</span><div><h4>{s.def.title}</h4><small>ступень уровня {l.code}{s.status === 'empty' ? '' : ` · ${s.done} из ${lessonsWord(s.total)}`}</small></div></div>
+      {s.status !== 'empty' && (
+        <div className="cl-becomes" data-testid="step-becomes">
+          <span className="cl-medal">{s.isLast ? l.code : s.def.code}</span>
+          <span>{done ? 'Пройдено: ' : 'Пройдёшь — '}{s.isLast ? <>{done ? 'это ' : 'и будет '}<b>уровень {l.code}</b></> : <>{done ? 'ты ' : 'станешь '}<b>{s.def.code} · {s.def.title}</b></>}</span>
+        </div>
+      )}
       <div className="cl-box"><h5>{done ? 'Ты уже умеешь' : 'Научишься'}</h5><ul>{s.def.learn.map((x) => <li key={x}>{done ? <Tick /> : <Todo />}<span>{x}</span></li>)}</ul></div>
       {s.def.say && <div className="cl-say"><b>{s.def.say[0]}</b><span>{s.def.say[1]}</span></div>}
       {s.modules.length > 0 && (

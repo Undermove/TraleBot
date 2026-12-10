@@ -36,10 +36,10 @@ describe('computeCourse', () => {
     expect(c.rank).toBeNull()
   })
 
-  it('модулей, которых нет в каталоге, не считаем; пустая ступень — «скоро»', () => {
+  it('модулей, которых нет в каталоге, не считаем; ступень без модулей — пустая, без пометок', () => {
     const c = computeCourse([mod('alphabet-progressive', 31)], {})
     expect(c.levels[0].total).toBe(31)
-    expect(c.levels[3].steps[1].status).toBe('soon')
+    expect(c.levels[3].steps[1].status).toBe('empty')
   })
 
   it('уроки сверх каталога и чужие id не ломают счёт', () => {

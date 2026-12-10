@@ -97,7 +97,7 @@ test('курс разбит на A1/A2/B1/B2 и ступени, порядок �
 
   await expect(page.getByTestId('step-Город')).toBeVisible()
   await expect(page.getByTestId('module-tile-aorist')).toContainText('Расскажешь, что сделал вчера')
-  await expect(page.getByTestId('step-Моё мнение')).toContainText('скоро')
+  await expect(page.getByTestId('step-Моё мнение')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   await shot(page, 'course')
 })
@@ -253,5 +253,30 @@ test('пройденная ступень: её модуль открывает�
   await page.getByTestId('sheet-module-alphabet-progressive').click()
   await expect(page.getByTestId('course-levels')).toHaveCount(0)
   await expect(page.getByTestId('lesson-btn-1')).toBeVisible()
+})
+
+// Правило владельца: раздел есть — и есть. Никаких «скоро», «строим», «в разработке», «готовится».
+const NO_PROMISES = /скоро|строим|строит|в разработке|готовится|готовим/i
+
+test('на экране уровней и в шторках нет «скоро» и других обещаний; ступень без модулей — без пометок', async ({ page }) => {
+  me.progress.completedLessons = {}
+  await openCourse(page)
+  await expect(page.getByTestId('course-levels')).not.toContainText(NO_PROMISES)
+  // «Моё мнение» — единственная ступень без модулей: заголовок без счёта и без строки-дубля названия
+  const empty = page.getByTestId('step-Моё мнение')
+  await expect(empty).toContainText('спорить и соглашаться')
+  await expect(empty).not.toContainText('/')
+  await expect(page.getByTestId('course-levels').getByText('Моё мнение', { exact: true })).toHaveCount(1)
+  // ступень без своих модулей показывает прежние как обычные
+  await expect(page.getByTestId('step-Говорят, что…')).toContainText('0/6')
+  await expect(page.getByTestId('module-tile-pronoun-declension')).toContainText('0/6')
+  await expect(page.getByTestId('course-levels').getByText('Говорят, что…', { exact: true })).toHaveCount(1)
+  for (const id of ['level-b2', 'step-Моё мнение', 'step-Говорят, что…', 'step-Что было']) {
+    await tap(page, id)
+    await expect(page.getByTestId('course-sheet')).toBeVisible()
+    await expect(page.getByTestId('course-sheet')).not.toContainText(NO_PROMISES)
+    await page.getByTestId('course-sheet-veil').click({ position: { x: 10, y: 10 } })
+    await expect(page.getByTestId('course-sheet')).toHaveCount(0)
+  }
 })
 

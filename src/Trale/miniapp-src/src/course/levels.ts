@@ -22,8 +22,6 @@ export interface StepDef {
   ids: string[]
   /** Прежние модули на ту же тему: открыты всегда, в счёт идут, только пока у ступени нет собственных. */
   old?: string[]
-  /** Новая ступень ещё готовится — показываем как «скоро». */
-  soon?: { title: string; promise: string }
 }
 
 export interface LevelDef {
@@ -52,7 +50,6 @@ export const LEVELS: LevelDef[] = [
       { code: 'A2.1', title: 'Город', ids: ['city', 'city-food'], old: ['taxi', 'cafe', 'shopping', 'postpositions', 'cases', 'adjectives'], say: ['სად არის ბანკი?', 'где банк?'],
         learn: ['объяснить таксисту, куда ехать', 'заказать в кафе и купить на рынке', 'сказать, где и откуда: в, на, из'] },
       { code: 'A2.2', title: 'Что было', ids: [], old: ['aorist', 'verb-classes'],
-        soon: { title: 'Что было', promise: 'Новая ступень: вчера и выходные' },
         learn: ['рассказать, что сделал вчера', 'понять рассказ про прошлое'] },
       { code: 'A2.3', title: 'Планы и просьбы', ids: [], old: ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency'],
         learn: ['сказать, что сделаешь завтра', 'попросить и предложить', 'объяснить врачу, что болит'] },
@@ -71,10 +68,8 @@ export const LEVELS: LevelDef[] = [
     code: 'B2', name: 'Пересказ и мнение', can: 'пересказываю новости, спорю, читаю газеты', accent: 'deep',
     steps: [
       { code: 'B2.1', title: 'Говорят, что…', ids: [], old: ['pronoun-declension'],
-        soon: { title: 'Говорят, что…', promise: 'Новая ступень: пересказ' },
         learn: ['пересказать, что тебе рассказали', 'он, его, ему во всех падежах'] },
       { code: 'B2.2', title: 'Моё мнение', ids: [],
-        soon: { title: 'Моё мнение', promise: 'Новая ступень: споры и настоящие тексты' },
         learn: ['спорить и соглашаться', 'читать настоящие тексты'] },
     ],
   },
@@ -117,7 +112,8 @@ export interface ModuleState {
   /** Закрыт сданным рубежом: уроки в прогресс никто не дописывал. */
   byExam: boolean
 }
-export type StepStatus = 'done' | 'now' | 'todo' | 'soon'
+/** empty — у ступени пока нет ни одного модуля: она просто есть в лестнице, без пометок и без счёта. */
+export type StepStatus = 'done' | 'now' | 'todo' | 'empty'
 export interface StepState { def: StepDef; level: LevelDef; modules: ModuleState[]; done: number; total: number; status: StepStatus; isLast: boolean }
 export interface LevelState { def: LevelDef; steps: StepState[]; done: number; total: number; achieved: boolean }
 export interface CourseState {
@@ -150,7 +146,7 @@ export function computeCourse(modules: ModuleDto[], completed: Record<string, nu
       const counted = ms.filter((m) => m.counted)
       const total = counted.reduce((a, m) => a + m.total, 0)
       const done = counted.reduce((a, m) => a + m.done, 0)
-      const status: StepStatus = total === 0 ? 'soon' : done >= total ? 'done' : 'todo'
+      const status: StepStatus = total === 0 ? 'empty' : done >= total ? 'done' : 'todo'
       return { def: s, level: def, modules: ms, done, total, status, isLast: i === def.steps.length - 1 }
     })
     const total = steps.reduce((a, s) => a + s.total, 0)
@@ -166,7 +162,7 @@ export function computeCourse(modules: ModuleDto[], completed: Record<string, nu
   for (const l of levels) {
     let broke = false
     for (const s of l.steps) {
-      if (s.status === 'soon') continue
+      if (s.status === 'empty') continue
       if (s.status !== 'done') { broke = true; break }
       rank = { code: s.def.code, title: s.def.title, step: s }
     }
