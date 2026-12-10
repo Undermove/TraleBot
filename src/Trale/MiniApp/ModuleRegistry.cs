@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 
 namespace Trale.MiniApp;
 
@@ -11,7 +14,7 @@ public record ModuleDefinition(string Id, string Directory, int MaxLessons);
 /// </summary>
 public static class ModuleRegistry
 {
-    private static readonly FrozenDictionary<string, ModuleDefinition> Modules = new Dictionary<string, ModuleDefinition>
+    private static readonly Dictionary<string, ModuleDefinition> Fixed = new()
     {
         // 1..11 — уроки букв, 12..31 — уроки слов (scripts/alphabet-words/gen_word_lessons.py).
         ["alphabet-progressive"] = new("alphabet-progressive", "Lessons/GeorgianAlphabetProgressive", 31),
@@ -40,7 +43,30 @@ public static class ModuleRegistry
         ["intro"] = new("intro", "Lessons/GeorgianVocabIntro", 33),
         ["emergency"] = new("emergency", "Lessons/GeorgianVocabEmergency", 6),
         ["verbs-of-movement"] = new("verbs-of-movement", "Lessons/GeorgianVerbsOfMovement", 12),
-    }.ToFrozenDictionary();
+    };
+
+    /// <summary>
+    /// Модули A2, вписанные заранее (план A2, раздел 14.3). Здесь <c>MaxLessons</c> — потолок, а не обещание:
+    /// модуль существует, только когда в его папке лежат файлы вопросов, и уроков в нём столько, сколько
+    /// файлов идёт подряд с первого (questions.json, questions2.json, questions3.json, …).
+    /// Папки нет или она пуста — модуля нет: ни в <see cref="Get"/>, ни в <see cref="AllModuleIds"/>,
+    /// ни в каталоге ученика, ни в «Задании дня».
+    /// Строитель модуля этот файл НЕ правит: он кладёт файлы вопросов в свою папку и заполняет уроки
+    /// в своём файле MiniAppContentProvider.&lt;Module&gt;.cs.
+    /// </summary>
+    private static readonly ModuleDefinition[] ByLessonFiles =
+    [
+        new("past-yesterday", "Lessons/GeorgianPastYesterday", 15),
+        new("past-who", "Lessons/GeorgianPastWho", 15),
+        new("past-weekend", "Lessons/GeorgianPastWeekend", 15),
+        new("plans-tomorrow", "Lessons/GeorgianPlansTomorrow", 15),
+        new("plans-requests", "Lessons/GeorgianPlansRequests", 15),
+        new("plans-directions", "Lessons/GeorgianPlansDirections", 15),
+        new("plans-doctor", "Lessons/GeorgianPlansDoctor", 15),
+    ];
+
+    private static readonly FrozenDictionary<string, ModuleDefinition> Modules =
+        Resolve(AppContext.BaseDirectory).ToFrozenDictionary();
 
     public static ModuleDefinition? Get(string moduleId)
     {
@@ -48,4 +74,42 @@ public static class ModuleRegistry
     }
 
     public static IReadOnlyCollection<string> AllModuleIds => Modules.Keys;
+
+    /// <summary>Ids of the modules that exist only while their lesson files do (see <see cref="ByLessonFiles"/>).</summary>
+    public static IReadOnlyList<string> LessonFileModuleIds { get; } = ByLessonFiles.Select(m => m.Id).ToList();
+
+    public static bool ExistsByLessonFiles(string moduleId) => LessonFileModuleIds.Contains(moduleId);
+
+    /// <summary>
+    /// The registry as it is for the lesson files under <paramref name="baseDirectory"/> (the application
+    /// directory at run time): the fixed modules as written, the modules of <see cref="ByLessonFiles"/>
+    /// only with lesson files, with as many lessons as there are files in a row.
+    /// </summary>
+    public static Dictionary<string, ModuleDefinition> Resolve(string baseDirectory)
+    {
+        var modules = new Dictionary<string, ModuleDefinition>(Fixed);
+        foreach (var module in ByLessonFiles)
+        {
+            var lessons = LessonFilesInARow(Path.Combine(baseDirectory, module.Directory), module.MaxLessons);
+            if (lessons > 0)
+            {
+                modules[module.Id] = module with { MaxLessons = lessons };
+            }
+        }
+
+        return modules;
+    }
+
+    /// <summary>Same file names as GeorgianQuestionsLoaderFactory: lesson 1 — questions.json, lesson N — questionsN.json.</summary>
+    private static int LessonFilesInARow(string directory, int max)
+    {
+        var lessons = 0;
+        while (lessons < max
+               && File.Exists(Path.Combine(directory, lessons == 0 ? "questions.json" : $"questions{lessons + 1}.json")))
+        {
+            lessons++;
+        }
+
+        return lessons;
+    }
 }

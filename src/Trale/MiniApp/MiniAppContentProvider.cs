@@ -9,7 +9,7 @@ namespace Trale.MiniApp;
 /// Serves catalog, theory and content for the Kutya Georgian mini-app.
 /// All content lives here so the front-end doesn't hard-code it.
 /// </summary>
-public class MiniAppContentProvider : IMiniAppContentProvider, ITraleMiniAppContentProvider
+public partial class MiniAppContentProvider : IMiniAppContentProvider, ITraleMiniAppContentProvider
 {
     private readonly CatalogDto _catalog;
     private readonly Dictionary<int, List<AlphabetLetterDto>> _alphabetLessonLetters;
@@ -130,7 +130,7 @@ public class MiniAppContentProvider : IMiniAppContentProvider, ITraleMiniAppCont
     {
         return new CatalogDto
         {
-            Modules = new List<ModuleDto>
+            Modules = OnlyBuilt(new List<ModuleDto>
             {
                 // Phase 1: Alphabet
                 BuildAlphabetProgressiveModule(),
@@ -144,6 +144,16 @@ public class MiniAppContentProvider : IMiniAppContentProvider, ITraleMiniAppCont
                 BuildCityModule(),
                 // Phase 2.9: Cafe and market — მინდა, ვყიდულობ, prices
                 BuildCityFoodModule(),
+                // A2.2 «Что было» и A2.3 «Планы и просьбы»: каждый модуль живёт в своём файле
+                // MiniAppContentProvider.<Module>.cs и попадает в каталог, только когда у него есть уроки
+                // и файлы вопросов (см. OnlyBuilt). Строитель модуля эти строки не трогает.
+                BuildPastYesterdayModule(),
+                BuildPastWhoModule(),
+                BuildPastWeekendModule(),
+                BuildPlansTomorrowModule(),
+                BuildPlansRequestsModule(),
+                BuildPlansDirectionsModule(),
+                BuildPlansDoctorModule(),
                 // Phase 3: Basic Grammar
                 BuildPronounsModule(),
                 BuildPresentTenseModule(),
@@ -169,8 +179,36 @@ public class MiniAppContentProvider : IMiniAppContentProvider, ITraleMiniAppCont
                 BuildVerbsOfMovementModule(),
                 // Personal
                 BuildMyVocabularyModule()
-            }
+            }, ModuleRegistry.Get)
         };
+    }
+
+    /// <summary>
+    /// The catalog without modules that are not built yet. It concerns only the modules that
+    /// <see cref="ModuleRegistry"/> keeps by lesson files (A2): such a module shows the lessons that have
+    /// both a description here and a questions file, and is not in the catalog at all while there are none.
+    /// Every other module passes as it is.
+    /// </summary>
+    public static List<ModuleDto> OnlyBuilt(IEnumerable<ModuleDto> modules, Func<string, ModuleDefinition?> registry)
+    {
+        var built = new List<ModuleDto>();
+        foreach (var module in modules)
+        {
+            if (!ModuleRegistry.ExistsByLessonFiles(module.Id))
+            {
+                built.Add(module);
+                continue;
+            }
+
+            var withQuestions = registry(module.Id)?.MaxLessons ?? 0;
+            module.Lessons = module.Lessons.Where(l => l.Id >= 1 && l.Id <= withQuestions).ToList();
+            if (module.Lessons.Count > 0)
+            {
+                built.Add(module);
+            }
+        }
+
+        return built;
     }
 
     private static ModuleDto BuildAlphabetProgressiveModule()
