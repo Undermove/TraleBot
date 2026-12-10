@@ -51,6 +51,12 @@ const PHRASE_MAP: Record<string, ModulePhrase> = {
     translation: 'Хочу кофе',
   },
 
+  // Вчера (A2)
+  'past-yesterday': {
+    georgian: 'გუშინ სად იყავი?',
+    translation: 'Где ты был вчера?',
+  },
+
   // Фаза 3: Грамматика
   'pronouns': {
     georgian: 'მე, შენ, ის — ჩვენ',
