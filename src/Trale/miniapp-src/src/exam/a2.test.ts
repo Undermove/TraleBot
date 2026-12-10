@@ -4,10 +4,10 @@ import { existsSync, statSync, writeFileSync } from 'node:fs'
 // @ts-ignore
 import { resolve } from 'node:path'
 import MATERIAL from './a2.material.json'
-import { A2_MODULES, FIXTURE_RU } from './a2.fixture'
+import { FIXTURE_RU } from './a2.fixture'
 import { CAN_DO_A2, GAPS, MODULE_TITLES, QA, REQUESTS, TALKS, TEXTS } from './a2.content'
 import {
-  A2_KIND_TITLES, A2_PARTS, A2_PLAN, A2_POOL_SIZES, A2_RULES, COMPOSED, allA2TasksOf, answersOf, authoredStrings, buildA2Exam, buildA2Part,
+  A2_FIXTURE_IDS, A2_KIND_TITLES, A2_MODULES, A2_PARTS, A2_PLAN, A2_POOL_SIZES, A2_RULES, COMPOSED, allA2TasksOf, answersOf, authoredStrings, buildA2Exam, buildA2Part,
   clipOf, has, mistakesAllowed, modulesToReview, ownClips, partOver, plain, scoreByModule, tokens, trapsFor, type A2Kind, type A2Task,
 } from './a2'
 import { isRight } from './core'
@@ -35,8 +35,10 @@ const cityStrings: string[] = [
   ...Object.values(city.WORD).map((w: any) => w.ka), ...Object.values(city.PHRASE), ...Object.values(city.PHRASE2),
   ...[...city.CHECK, ...city.FINAL2].flatMap((q: any) => [q.ka, ...q.words]).filter(Boolean),
 ] as string[]
-/** Материал: строки таблиц плана и строки «Города» — целиком и по словам. */
-const WHOLE = new Set<string>([...rows.map((r) => r.ka), ...cityStrings])
+/** Материал: строки таблиц плана, строки «Города» и данные модулей A2 — целиком и по словам. */
+// плюс данные влитых модулей A2: их грузинский сверен с материалом в тестах самих модулей (a2/<id>/material.json)
+const moduleStrings: string[] = A2_MODULES.flatMap((m) => [...Object.values(m.WORDS), ...Object.values(m.PHRASES)].map((e) => e.ka))
+const WHOLE = new Set<string>([...rows.map((r) => r.ka), ...cityStrings, ...moduleStrings])
 const WORDS = new Set<string>([...WHOLE].flatMap((s) => tokens(s)))
 const FLAGGED = new Set(rows.filter((r) => r.flag === 'F').map((r) => r.ka))
 

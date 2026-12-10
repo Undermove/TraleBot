@@ -1,8 +1,14 @@
 import type { ModuleData } from '../lessonkit/data'
 import { CITY_DATA } from '../city/engine'
 import { cyr } from '../verbs/types'
+import { clipUrl } from '../lessonkit/core'
 // ↓ Единственное место слияния с модулями A2: заменить заглушку на настоящие данные (см. шапку a2.fixture.ts).
-import { A2_MODULES } from './a2.fixture'
+import { A2_MODULES as FIXTURE_MODULES, A2_MODULE_IDS } from './a2.fixture'
+import { PAST_YESTERDAY_DATA } from '../a2/past-yesterday/data'
+import { PAST_WHO_DATA } from '../a2/past-who/data'
+import { PAST_WEEKEND_DATA } from '../a2/past-weekend/data'
+import { PLANS_TOMORROW_DATA } from '../a2/plans-tomorrow/data'
+import { PLANS_DOCTOR_DATA } from '../a2/plans-doctor/data'
 import { GAPS, MIXUPS, PLACES, POLITE, QA, REACT, REQUESTS, TALKS, TEXTS, THINGS, TIMES, VERBS, WHO, type Gap, type Qa, type ReadText, type Talk, type Verb } from './a2.content'
 import { geoOpt, permutations, ruOpt, seeded, shuffle, uniqBy, type AnyTask, type BuildTask, type ChoiceTask, type DigitsTask, type FixTask, type MatchTask, type Option, type PartScoreOf, type Rng, type TypeTask } from './core'
 
@@ -128,15 +134,23 @@ function buildIndex(mods: readonly ModuleData[]): Map<string, Entry> {
     if (ru) put({ ka, ru, mod: CITY_FOOD_KEY.test(key) ? 'city-food' : 'city', audio: cityClip(key) })
   }
   for (const q of [...CITY.CHECK, ...CITY.FINAL2]) if (q.ka && q.audio) put({ ka: q.ka, ru: q.q, mod: CITY_FOOD_KEY.test(q.audio) ? 'city-food' : 'city', audio: cityClip(q.audio) })
-  // Модули A2: запись фразы — та, чей текст в AUDIO совпал с фразой.
+  // Модули A2: запись фразы — та, чей текст в AUDIO совпал с фразой; у слова с чужой записью (a: 'city:var_bank') — она.
   for (const m of mods) {
     const clip = new Map(Object.entries(m.AUDIO).map(([id, text]) => [text, `/audio/${m.id}/${id}.m4a`]))
-    for (const e of [...Object.values(m.WORDS), ...Object.values(m.PHRASES)]) put({ ka: e.ka, ru: e.ru, mod: m.id, audio: clip.get(e.ka) })
+    for (const e of [...Object.values(m.WORDS), ...Object.values(m.PHRASES)]) put({ ka: e.ka, ru: e.ru, mod: m.id, audio: e.a ? clipUrl(e.a, m.id) : clip.get(e.ka) })
   }
   return index
 }
 
-const INDEX = buildIndex(A2_MODULES)
+/** Настоящие данные влитых модулей. Когда вольются plans-requests и plans-directions — дописать сюда их *_DATA, и заглушка уйдёт сама. */
+const REAL_MODULES: ModuleData[] = [PAST_YESTERDAY_DATA, PAST_WHO_DATA, PAST_WEEKEND_DATA, PLANS_TOMORROW_DATA, PLANS_DOCTOR_DATA]
+/** Какие модули экзамен пока берёт из заглушки (a2.fixture.ts) — после слияния всех семи список пуст. */
+export const A2_FIXTURE_IDS: readonly string[] = A2_MODULE_IDS.filter((id) => !REAL_MODULES.some((m) => m.id === id))
+/** Данные семи модулей A2 по порядку курса: настоящие, а для ещё не влитых — их часть заглушки. */
+export const A2_MODULES: ModuleData[] = A2_MODULE_IDS.map((id) => REAL_MODULES.find((m) => m.id === id) ?? FIXTURE_MODULES.find((m) => m.id === id)!)
+// Индекс: сначала настоящие данные (их перевод и запись главнее), затем заглушка всех семи — она добирает строки плана,
+// которых в данных влитых модулей нет (см. тест «чего экзамену не хватает в данных модулей»).
+const INDEX = buildIndex([...A2_MODULES, ...FIXTURE_MODULES.filter((m) => !A2_FIXTURE_IDS.includes(m.id))])
 const entry = (ka: string): Entry | undefined => INDEX.get(ka)
 const must = (ka: string): Entry => {
   const e = INDEX.get(ka)
