@@ -200,8 +200,12 @@ const stampLevel: Mechanic<StampOpts> = (kit: Kit) => (stage, { rows, stamps = 3
   const stampOf = (k: string) => String(W(k).stamp ?? k)
   // слово на печати — последнее слово того, что получится: «ყავა დავლიე» → «დავლიე»
   const form = (sk: string) => W(sk).ka.replace('?', '').split(' ').pop()!
+  // другие модули зовут строки именами плана («coffee», «bread»): у нас они лежат как p_coffee, p_bread
+  const rowKey = (k: string) => (W(k)?.now ? k : W('p_' + k)?.now ? 'p_' + k : k)
+  const all = rows.map(rowKey).filter((k) => W(k)?.now)
   const sheets: string[][] = []
-  for (let i = 0; i < rows.length; i += 3) sheets.push(rows.slice(i, i + 3))
+  for (let i = 0; i < all.length; i += 3) sheets.push(all.slice(i, i + 3))
+  if (!sheets.length) { done(); return }
   let s = 0, streak = 0, firstHint = !lbl, timer = 0
   kit.fill(stage)
   const finish = () => { kit.unfill(stage); done() }
