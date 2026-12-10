@@ -80,7 +80,117 @@ public class CourseExamRulesTests
     public void The_code_is_read_in_any_case_and_unknown_exams_do_not_exist()
     {
         CourseExamRules.Normalize("a1").ShouldBe("A1");
-        CourseExamRules.Normalize("A2").ShouldBeNull();
+        CourseExamRules.Normalize("a2").ShouldBe("A2");
+        CourseExamRules.Normalize("B1").ShouldBeNull();
         CourseExamRules.Normalize(null).ShouldBeNull();
+    }
+
+    // ───────── «Рубеж A2»: four parts, each with its own threshold ─────────
+
+    private static readonly ExamSpec A2 = CourseExamRules.A2Spec;
+    private static readonly DateTime Now = new(2026, 12, 11, 12, 0, 0, DateTimeKind.Utc);
+
+    private static ExamPartScore Done(string id, int correct, DateTime? at = null) => new(id, correct, 14) { At = at ?? Now };
+
+    private static IReadOnlyList<ExamPartStanding> Standing(params ExamPartScore[] finished) => CourseExamRules.Standing(A2, finished, Now);
+
+    [Test]
+    public void The_numbers_of_a2_live_in_one_place()
+    {
+        A2.Parts.ShouldBe(new[] { "listen", "read", "write", "speak" });
+        A2.Tasks.ShouldBe(56);
+        A2.AttemptsPerDay.ShouldBe(2);
+        A2.MistakesAllowed.ShouldBe(4);
+        A2.ByParts!.PartTasks.ShouldBe(14);
+        A2.ByParts.MinPerPart.ShouldBe(10);
+        A2.ByParts.MinTotal.ShouldBe(45);
+        A2.ByParts.KeepPassedPartsDays.ShouldBe(7);
+        A2.ByParts.MistakesPerPart.ShouldBe(A2.MistakesAllowed);
+        (A2.ByParts.PartTasks * A2.Parts.Count).ShouldBe(A2.Tasks);
+        CourseExamRules.A1Spec.ByParts.ShouldBeNull();
+        CourseExamRules.A1Spec.Tasks.ShouldBe(30);
+    }
+
+    [Test]
+    public void A_part_ends_on_its_last_task_or_on_the_fifth_mistake()
+    {
+        var rules = A2.ByParts!;
+        CourseExamRules.PartDone(rules, Enumerable.Repeat(true, 13).ToList()).ShouldBeFalse();
+        CourseExamRules.PartDone(rules, Enumerable.Repeat(true, 14).ToList()).ShouldBeTrue();
+        CourseExamRules.PartDone(rules, [false, false, false, false]).ShouldBeFalse();
+        CourseExamRules.PartDone(rules, [false, false, true, false, false, false]).ShouldBeTrue();
+
+        // Nothing counts after the mistake that ended the part, nor after the last task.
+        CourseExamRules.CutAtEnd(rules, [false, false, false, false, false, true, true]).Count.ShouldBe(5);
+        CourseExamRules.CutAtEnd(rules, Enumerable.Repeat(true, 20).ToList()).Count.ShouldBe(14);
+        CourseExamRules.CutAtEnd(rules, [true, false]).Count.ShouldBe(2);
+    }
+
+    [Test]
+    public void A_strong_part_does_not_pull_a_weak_one()
+    {
+        var standing = Standing(Done("listen", 9), Done("read", 14), Done("write", 14), Done("speak", 14));
+        CourseExamRules.Total(standing).ShouldBe(51);
+        CourseExamRules.Passed(A2, standing).ShouldBeFalse();
+        CourseExamRules.FailedPart(A2, standing).ShouldBe("listen");
+        CourseExamRules.PartsToTake(A2, standing).ShouldBe(new[] { "listen" });
+    }
+
+    [Test]
+    public void Ten_in_every_part_is_not_enough_without_the_total_of_forty_five()
+    {
+        var standing = Standing(Done("listen", 10), Done("read", 11), Done("write", 12), Done("speak", 11));
+        standing.ShouldAllBe(p => p.Passed);
+        CourseExamRules.Passed(A2, standing).ShouldBeFalse();
+        CourseExamRules.FailedPart(A2, standing).ShouldBe("total");
+        // The way to the total is the weakest parts: those below the even share (12 of 14).
+        CourseExamRules.PartsToTake(A2, standing).ShouldBe(new[] { "listen", "read", "speak" });
+
+        var enough = Standing(Done("listen", 11), Done("read", 11), Done("write", 12), Done("speak", 11));
+        CourseExamRules.Passed(A2, enough).ShouldBeTrue();
+        CourseExamRules.FailedPart(A2, enough).ShouldBeNull();
+        CourseExamRules.PartsToTake(A2, enough).ShouldBeEmpty();
+    }
+
+    [Test]
+    public void A_part_is_kept_for_seven_days_and_the_best_result_counts()
+    {
+        var standing = Standing(
+            Done("listen", 12, Now.AddDays(-6)), Done("listen", 10, Now.AddDays(-1)),
+            Done("read", 13, Now.AddDays(-7).AddMinutes(-1)),
+            Done("write", 8, Now.AddDays(-2)));
+
+        standing.Single(p => p.Id == "listen").Best.ShouldBe(12);
+        standing.Single(p => p.Id == "listen").KeptUntilUtc.ShouldBe(Now.AddDays(1));
+        standing.Single(p => p.Id == "read").Best.ShouldBeNull("kept no longer");
+        standing.Single(p => p.Id == "write").Passed.ShouldBeFalse();
+        standing.Single(p => p.Id == "speak").Best.ShouldBeNull();
+        CourseExamRules.PartsToTake(A2, standing).ShouldBe(new[] { "read", "write", "speak" });
+
+        // A part that is still going is not a result.
+        Standing(new ExamPartScore("listen", 9, 9)).Single(p => p.Id == "listen").Best.ShouldBeNull();
+    }
+
+    [Test]
+    public void A_pass_of_a2_closes_the_modules_of_both_levels()
+    {
+        var progress = new MiniAppUserProgress { CompletedLessonsJson = "{}" };
+        CourseExamRules.SetPassed(progress, CourseExamRules.A2, Now);
+
+        var closed = CourseExamRules.ClosedModules(progress);
+        closed.ShouldContain("past-yesterday");
+        closed.ShouldContain("plans-doctor");
+        closed.ShouldContain("city");
+        closed.ShouldContain("my-day");
+        closed.Count.ShouldBe(CourseExamRules.A1Modules.Count + CourseExamRules.A2Modules.Count);
+        progress.CompletedLessonsJson.ShouldBe("{}");
+    }
+
+    [Test]
+    public void The_seed_of_a_person_is_stable_and_not_negative()
+    {
+        var id = Guid.Parse("7a1c2f7e-58a1-4f0c-9d55-0d3f4d1f9c11");
+        CourseExamRules.Seed(id).ShouldBe(CourseExamRules.Seed(id));
+        CourseExamRules.Seed(Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffffff")).ShouldBeGreaterThanOrEqualTo(0);
     }
 }

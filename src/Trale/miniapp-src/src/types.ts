@@ -9,7 +9,7 @@ export type Screen =
   | { kind: 'daily'; extra?: boolean; start?: boolean }
   | { kind: 'module'; moduleId: string }
   /** Экзамен-рубеж курса («Рубеж A1»): открыт всем, без оплаты и без пройденных уроков. */
-  | { kind: 'exam'; code: 'A1' }
+  | { kind: 'exam'; code: 'A1' | 'A2' }
   | { kind: 'lesson-theory'; moduleId: string; lessonId: number }
   /** fromStart — урок начинается прямо здесь, без стартового экрана (первый заход новичка: из знакомства и с праздника урока). */
   | { kind: 'practice'; moduleId: string; lessonId: number; fromStart?: boolean }

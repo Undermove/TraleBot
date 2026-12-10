@@ -3,7 +3,7 @@ import LoaderLetter from '../components/LoaderLetter'
 import { appEvents } from '../analytics/appEvents'
 import type { CatalogDto, ProgressState, Screen } from '../types'
 import { OPEN_EXAMS, buildLine, lessonKey, stationsOf, withPassedExams, type LineItem, type LineOverrides } from './line'
-import { clearParty, examApi, leaveParty, pendingParty, type ExamDevAction } from '../exam/api'
+import { clearParty, examApiFor, leaveParty, pendingParty, type ExamCode, type ExamDevAction } from '../exam/api'
 import { progressFromDto } from '../progress'
 import { courseSession } from './session'
 import { COURSE_MAP_TEST, courseMapSound, setCourseMapSound } from './flag'
@@ -109,7 +109,7 @@ export default function CourseMapScreen({ catalog, progress, navigate, setProgre
         startAt: station ?? gained ?? courseSession.lastStation(),
         street: station && trip ? { moduleId: trip.moduleId, lessonId: trip.lessonId } : null,
         exams: [...OPEN_EXAMS],
-        onExam: () => live.current.navigate({ kind: 'exam', code: 'A1' }),
+        onExam: (code?: string) => live.current.navigate({ kind: 'exam', code: code === 'A2' ? 'A2' : 'A1' }),
         onOpen: open,
         onEvent: event,
         onSound: setCourseMapSound,
@@ -154,11 +154,11 @@ export default function CourseMapScreen({ catalog, progress, navigate, setProgre
     return () => { clearTimeout(begin); clearInterval(wait) }
   }, [ready, held])
 
-  /** Стенд: настоящий рубеж A1 на сервере — сдать, сбросить сдачу, сбросить попытки. */
-  async function labExam(action: ExamDevAction) {
+  /** Стенд: настоящий рубеж на сервере — сдать, сбросить сдачу, сбросить попытки. */
+  async function labExam(action: ExamDevAction, code: ExamCode = 'A1') {
     try {
-      const r = await examApi.dev(action)
-      if (action === 'pass') { leaveParty('A1'); setHeld('A1') }
+      const r = await examApiFor(code).dev(action)
+      if (action === 'pass') { leaveParty(code); setHeld(code) }
       if (action === 'reset-pass') { clearParty(); setHeld(null); setEpoch((e) => e + 1) }
       setProgress?.(progressFromDto(r.progress))
     } catch { /* стенд без сервера */ }
