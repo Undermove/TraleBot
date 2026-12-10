@@ -13,8 +13,9 @@ for (const size of VIEWPORTS) {
     await prepareGame(page, { date: '2026-12-10' })
     await mockGameApi(page, 'lk-demo', 'Демо', 2)
     const r = await playLessonFit(page, 'lk-demo', 1, { size })
-    expect(r.mechs).toEqual(['bubbleRounds', 'episode', 'learnRow', 'sortRounds', 'mix', 'bubbleRounds'])
-    expect(r.fallbacks).toBe(1)
+    // последний шаг — «Штамп» модуля «Вчера»: пока модуля нет в сборке, вместо него запасной шаг
+    expect(r.mechs).toEqual(['bubbleRounds', 'episode', 'learnRow', 'sortRounds', 'mix', r.fallbacks ? 'bubbleRounds' : 'stampLevel'])
+    expect(r.fallbacks).toBeLessThanOrEqual(1)
     // итог: копилка и кнопка «Дальше» — на экране
     await expect(page.locator('.md .card.end .bank')).toBeVisible()
     await expect(page.locator('#level-next')).toBeInViewport()

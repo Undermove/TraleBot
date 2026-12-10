@@ -1,0 +1,127 @@
+/* Модуль «Вчера» (past-yesterday): две новые механики — «Следы» (trailLevel) и «Штамп „сделано“» (stampLevel).
+   Стили — с префиксом py-: механики запускают и другие модули (recall.use), корень у них свой. */
+
+/* ═════ «Следы по Батуми» ═════ */
+.md .py-count { font-size: 14px; color: var(--ink-soft); }
+.md .py-count b { display: inline-block; min-width: 1ch; font: 800 17px var(--f-num); color: var(--ink); }
+.md .py-count.fin b { animation: md-pop .5s ease 2; color: var(--ruby); }
+.md .py-say { display: flex; align-items: center; gap: 8px; flex: none; }
+.md .py-ava { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); background: var(--gold-wash); overflow: hidden; display: grid; place-items: center; }
+.md .py-ava canvas { width: 40px; height: auto; margin-top: 6px; }
+.md .py-lines { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 6px 12px; border-radius: 16px 16px 16px 6px; background: var(--surface); border: 2px solid var(--ink); }
+.md .py-line { display: flex; align-items: baseline; gap: 6px; transition: opacity .25s; }
+.md .py-line p { margin: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.md .py-line b { font: 800 19px/1.2 var(--f-ka); }
+.md .py-line .tr { font-size: 12px; color: var(--ink-hint); font-weight: 700; }
+.md .py-line .ru { flex-basis: 100%; font-size: 12px; font-weight: 800; color: var(--navy); }
+.md .py-line i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--edge); color: var(--ink-soft); font: 800 11px/18px var(--f-ui); font-style: normal; text-align: center; align-self: center; }
+.md .py-say.many .py-line b { font-size: 16px; }
+.md .py-say.many .py-line .ru { flex-basis: auto; }
+.md .py-say.many .py-line:not(.now):not(.done) { opacity: .5; }
+.md .py-line.now i { background: var(--gold-fill); color: var(--ink); }
+.md .py-line.done i { background: var(--leaf); color: #fff; }
+.md .py-line.done b { color: var(--leaf); }
+.md .py-say.letter .py-lines { border-radius: 12px; background: #FFFDF6; }
+.md .py-say.letter .py-line b { font-size: 14px; }
+.md .py-say.letter .py-line .tr { display: none; }
+.md .py-say.letter .py-line .ru { flex-basis: auto; font-size: 11px; }
+.md .py-say.letter .py-line:not(.now) .ru { display: none; }
+.md .py-say .ear { width: 44px; height: 44px; flex: none; }
+
+.md .mapwrap.py-map { flex: 1 1 auto !important; min-height: 0; position: relative; overflow: hidden; border-radius: 20px; border: 2px solid var(--ink); background: #CFE4EE; touch-action: manipulation; }
+.md .mapwrap.py-map .dio { position: absolute; left: 0; top: 0; display: block; }
+.md .mapwrap.py-map .blk { position: absolute; padding: 0; margin: 0; border: 0; background: transparent; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.md .mapwrap.py-map .blk:focus-visible { background: rgb(245 184 32 / .3); }
+
+.md .py-strip { flex: none; height: 28px; display: flex; align-items: center; gap: 8px; }
+.md .py-day { flex: none; padding: 3px 9px; border-radius: 999px; background: var(--navy-wash); color: var(--navy); font: 800 11px var(--f-ui); letter-spacing: .04em; text-transform: uppercase; }
+.md .py-dots { flex: 1; min-width: 0; display: flex; gap: 5px; align-items: center; }
+.md .py-dots i { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px dashed var(--edge); background: transparent; display: grid; place-items: center; }
+.md .py-dots i.on { border: 2px solid var(--ink); background: #FFFDF6; animation: md-pop .35s ease both; }
+.md .py-dots i svg { width: 18px; height: 18px; display: block; }
+.md .py-skip { flex: none; height: 28px; padding: 0 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--surface); font: 800 12px var(--f-ui); color: var(--ink); cursor: pointer; }
+.md .py-skip:active { transform: translateY(1px); }
+@media (max-width: 340px) { .md .py-dots { gap: 3px; } .md .py-dots i { width: 22px; height: 22px; } .md .py-dots i svg { width: 15px; height: 15px; } }
+@media (max-height: 620px) {
+  .md .py-ava { width: 36px; height: 36px; } .md .py-ava canvas { width: 34px; }
+  .md .py-line b { font-size: 17px; } .md .py-say.many .py-line b { font-size: 15px; }
+  .md .py-lines { padding: 4px 10px; gap: 0; }
+  .md .py-say .ear { width: 38px; height: 38px; }
+}
+
+/* ═════ «Штамп „сделано“» ═════ */
+.md .py-sheet { position: relative; flex: none; margin: auto 4px 0; border-radius: 6px 6px 14px 14px; background: #FFFDF6; border: 2px solid var(--ink); box-shadow: 0 3px 0 -1px #FFFDF6, 0 3px 0 1px var(--ink), 0 7px 0 -2px #F6EFDC, 0 7px 0 0 var(--ink), 0 14px 18px rgb(var(--shadow) / .14); transform-origin: 12% 0; }
+.md .py-sheet-top { position: relative; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 40px; border-bottom: 2px solid var(--ink); background: linear-gradient(#F4D7DC, #F0C3CB); border-radius: 4px 4px 0 0; }
+.md .py-sheet-top b { font: 800 16px var(--f-ui); letter-spacing: .02em; }
+.md .py-sheet-top span { font: 700 12px var(--f-ui); color: var(--ink-soft); }
+.md .py-sheet-top i { position: absolute; left: 12px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); box-shadow: inset 0 2px 0 rgb(var(--shadow) / .2); }
+.md .py-row { position: relative; width: 100%; min-height: clamp(52px, 10.5vh, 88px); display: grid; grid-template-columns: clamp(42px, 7.4vh, 62px) 1fr; align-items: center; gap: 10px; padding: 3px 12px; border: 0; border-bottom: 1.5px dashed var(--edge); background: transparent; text-align: left; font: inherit; color: inherit; cursor: pointer; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+.md .py-row:last-child { border-bottom: 0; }
+.md .py-row.over { background: var(--gold-wash); }
+.md .py-row .py-ic { display: grid; place-items: center; }
+.md .py-row .py-ic svg { width: clamp(38px, 7vh, 58px); height: clamp(38px, 7vh, 58px); display: block; }
+.md .py-txt { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.md .py-txt b { flex-basis: 100%; font: 800 clamp(19px, 2.7vh, 22px)/1.25 var(--f-ka); white-space: nowrap; }
+.md .py-txt em { display: inline-block; font-style: normal; transition: transform .18s ease-in, color .3s; }
+.md .py-txt em.flip { transform: rotateX(90deg); }
+.md .py-txt em.got { color: var(--ruby); animation: md-pop .35s ease; }
+.md .py-txt u { display: inline-block; text-decoration: none; }
+.md .py-txt u.fall { animation: py-fall .6s cubic-bezier(.5, 0, .9, .6) forwards; color: var(--ruby); }
+.md .py-txt u.grow { animation: md-stick .3s cubic-bezier(.2, 1.6, .4, 1) both; color: var(--leaf); }
+@keyframes py-fall { 30% { transform: translateY(-3px) rotate(-8deg); } 100% { transform: translate(6px, 42px) rotate(70deg); opacity: 0; } }
+.md .py-txt small { font: 700 11.5px/1.2 var(--f-ui); color: var(--ink-hint); }
+.md .py-txt small.ru { color: var(--navy); font-weight: 800; }
+.md .py-row.done { cursor: default; }
+.md .py-row.done .py-txt small.ru { color: var(--leaf); }
+.md .py-mark { position: absolute; right: 8px; bottom: 5px; pointer-events: none; }
+.md .py-mark span { display: inline-block; padding: 2px 7px; border: 2px solid var(--ruby); border-radius: 6px; color: var(--ruby); font: 800 10px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-9deg); opacity: .88; animation: py-ink .3s cubic-bezier(.2, 1.8, .4, 1) both; }
+@keyframes py-ink { from { transform: rotate(-9deg) scale(1.9); opacity: 0; } }
+.md .py-ring { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; border-radius: 50%; border: 3px solid var(--ruby); pointer-events: none; animation: py-ring .55s ease-out forwards; }
+@keyframes py-ring { from { transform: scale(.4); opacity: .9; } to { transform: scale(5.5, 2.2); opacity: 0; } }
+.md .py-row.slam { animation: py-thud .3s ease; }
+@keyframes py-thud { 30% { transform: translateY(3px) scale(.985); } }
+.md .py-sheet.tear { animation: py-tear .75s cubic-bezier(.5, 0, .8, .4) forwards; }
+@keyframes py-tear { 25% { transform: rotate(-3deg); } 100% { transform: translate(40px, -120px) rotate(14deg); opacity: 0; } }
+/* строки картинками и на слух: текст появляется после штампа */
+.md .py-sheet.m-pic .py-row:not(.done) .py-txt, .md .py-sheet.m-ear .py-row:not(.done) .py-txt { visibility: hidden; }
+.md .py-sheet.m-pic .py-row:not(.done) .py-ic svg { width: clamp(44px, 8vh, 66px); height: clamp(44px, 8vh, 66px); }
+.md .py-sheet.m-ear .py-row:not(.done) .py-ic { visibility: hidden; }
+.md .py-ear { display: none; position: absolute; left: 14px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); place-items: center; }
+.md .py-ear svg { width: 22px; height: 22px; }
+.md .py-sheet.m-ear .py-row:not(.done) .py-ear { display: grid; }
+.md .py-sheet.m-ear .py-row.talk:not(.done) .py-ear { background: var(--gold-fill); animation: py-talk .9s ease-in-out infinite alternate; }
+@keyframes py-talk { to { box-shadow: 0 0 0 7px rgb(245 184 32 / .25); } }
+.md .py-sheet.m-ear .py-row.talk:not(.done)::after { content: "слушай и ставь печать"; position: absolute; left: 66px; top: 50%; transform: translateY(-50%); font: 700 13px var(--f-ui); color: var(--ink-hint); }
+
+/* поднос печатей: объёмные, с деревянной ручкой */
+.md .py-tray { flex: none; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 8px; padding: clamp(6px, 1.6vh, 14px) 8px clamp(8px, 1.8vh, 16px); margin-bottom: auto; border-radius: 18px; background: linear-gradient(#E9DCBF, #D8C7A2); border: 2px solid var(--ink); box-shadow: inset 0 3px 0 rgb(255 255 255 / .5), inset 0 -4px 0 rgb(var(--shadow) / .12); }
+.md .py-tray.n2 { --n: 2; } .md .py-tray.n3 { --n: 3; } .md .py-tray.n4 { --n: 4; gap: 6px; padding-inline: 6px; }
+.md .py-stamp { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 4px 0 rgb(var(--shadow) / .22)); }
+.md .py-stamp .h { width: 30px; height: clamp(18px, 4vh, 34px); border: 2px solid var(--ink); border-bottom: 0; border-radius: 14px 14px 5px 5px / 16px 16px 4px 4px; background: radial-gradient(circle at 34% 28%, #F3CF9C, #C98B4A 58%, #8A5526); }
+.md .py-stamp .face { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; padding: clamp(4px, 1vh, 9px) 2px clamp(5px, 1.1vh, 10px); border: 2px solid var(--ink); border-top-width: 7px; border-radius: 9px; background: linear-gradient(#FFFDF6, #F3E9D2); }
+.md .py-stamp .face b { font: 800 15px/1.2 var(--f-ka); color: var(--ruby); white-space: nowrap; }
+.md .py-stamp .face small { font: 700 10.5px/1.2 var(--f-ui); color: var(--ink-hint); white-space: nowrap; }
+.md .py-tray.n4 .py-stamp .face b { font-size: 12.5px; letter-spacing: -.02em; }
+.md .py-tray.n4 .py-stamp .face small { font-size: 9px; letter-spacing: -.02em; }
+.md .py-tray.n4 .py-stamp .h { width: 24px; height: 18px; }
+.md .py-stamp.lift { z-index: 30; filter: drop-shadow(0 14px 10px rgb(var(--shadow) / .3)); }
+.md .py-stamp.sel { transform: translateY(-8px); filter: drop-shadow(0 12px 0 rgb(var(--shadow) / .14)); }
+.md .py-stamp.sel .face { box-shadow: 0 0 0 3px var(--gold-fill); }
+.md .py-stamp.bounce { animation: py-bounce .4s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes py-bounce { 30% { transform: translateY(-22px) rotate(-10deg); } 60% { transform: translateY(0) rotate(6deg); } }
+.md .py-stamp.py-fly { position: absolute; z-index: 5; right: 14px; top: 50%; width: 92px; margin-top: -40px; pointer-events: none; animation: py-slam .28s cubic-bezier(.3, 0, .2, 1) both; }
+@keyframes py-slam { 0% { transform: translateY(-46px) scale(1.15) rotate(-9deg); opacity: 0; } 55% { transform: translateY(0) scale(.9) rotate(-9deg); opacity: 1; } 100% { transform: translateY(0) scale(1) rotate(-9deg); opacity: 1; } }
+@media (max-width: 340px) {
+  .md .py-tray.n4 { --n: 2; }
+  .md .py-tray.n4 .py-stamp { flex-direction: row; align-items: stretch; }
+  .md .py-tray.n4 .py-stamp .h { width: 16px; height: auto; border: 2px solid var(--ink); border-right: 0; border-radius: 9px 3px 3px 9px; }
+  .md .py-tray.n4 .py-stamp .face { border-top-width: 2px; border-left-width: 6px; padding: 3px 2px; }
+  .md .py-txt b { font-size: 17px; }
+}
+@media (max-height: 620px) {
+  .md .py-row { min-height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md .py-sheet.tear, .md .py-row.slam, .md .py-stamp.py-fly, .md .py-ring, .md .py-txt u.fall, .md .py-mark span { animation: none; }
+  .md .py-ring { display: none; }
+}
