@@ -1,0 +1,916 @@
+{
+ "note": "Снимок раздела 16.5 плана A2 (plan) и строки из файлов репозитория (repo). Собрано скриптом, руками не править.",
+ "plan": [
+  {
+   "ka": "მოდი",
+   "tr": "моди",
+   "ru": "иди сюда, приходи",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianConditionals/questions6.json (+7) ; https://tatoeba.org/en/sentences/show/8500230"
+  },
+  {
+   "ka": "მოდი აქ!",
+   "tr": "моди ак!",
+   "ru": "иди сюда!",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianCases/questions7.json"
+  },
+  {
+   "ka": "წადი",
+   "tr": "ц’ади",
+   "ru": "иди (туда)",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "გააკეთე",
+   "tr": "гаак’этэ",
+   "ru": "сделай",
+   "status": "✔",
+   "src": "verbs.json: აკეთებს · aorist · ты ; src/Trale/Lessons/GeorgianAorist/questions6.json (+2)"
+  },
+  {
+   "ka": "დაწერე",
+   "tr": "дац’эрэ",
+   "ru": "напиши",
+   "status": "✔",
+   "src": "verbs.json: წერს · aorist · ты ; src/Trale/Lessons/GeorgianCases/questions8.json (+6)"
+  },
+  {
+   "ka": "შეჭამე",
+   "tr": "шэч’амэ",
+   "ru": "съешь",
+   "status": "✔",
+   "src": "verbs.json: ჭამს · aorist · ты ; src/Trale/Lessons/GeorgianImperative/questions2.json (+2)"
+  },
+  {
+   "ka": "დალიე",
+   "tr": "далиэ",
+   "ru": "выпей",
+   "status": "✔¹",
+   "src": "verbs.json: სვამს · aorist · ты"
+  },
+  {
+   "ka": "წაიკითხე",
+   "tr": "ц’аик’итхэ",
+   "ru": "прочитай",
+   "status": "✔",
+   "src": "verbs.json: კითხულობს · aorist · ты ; src/Trale/Lessons/GeorgianImperative/questions.json (+1)"
+  },
+  {
+   "ka": "აიღე",
+   "tr": "аигхэ",
+   "ru": "возьми",
+   "status": "✔",
+   "src": "verbs.json: იღებს · aorist · ты ; src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "დადე",
+   "tr": "дадэ",
+   "ru": "положи",
+   "status": "✔¹",
+   "src": "verbs.json: დებს · aorist · ты"
+  },
+  {
+   "ka": "გააღე",
+   "tr": "гаагхэ",
+   "ru": "открой",
+   "status": "✔¹",
+   "src": "verbs.json: აღებს · aorist · ты"
+  },
+  {
+   "ka": "დახურე",
+   "tr": "дахурэ",
+   "ru": "закрой",
+   "status": "✔¹",
+   "src": "verbs.json: ხურავს · aorist · ты"
+  },
+  {
+   "ka": "იყიდე",
+   "tr": "икъидэ",
+   "ru": "купи",
+   "status": "✔",
+   "src": "verbs.json: ყიდულობს · aorist · ты ; src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "დარეკე",
+   "tr": "дарэк’э",
+   "ru": "позвони",
+   "status": "✔",
+   "src": "verbs.json: რეკავს · aorist · ты ; src/Trale/Lessons/GeorgianConditionals/questions4.json"
+  },
+  {
+   "ka": "მოამზადე",
+   "tr": "моамзадэ",
+   "ru": "приготовь",
+   "status": "✔¹",
+   "src": "verbs.json: ამზადებს · aorist · ты"
+  },
+  {
+   "ka": "მომეცი",
+   "tr": "момэци",
+   "ru": "дай мне",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianImperative/questions.json"
+  },
+  {
+   "ka": "მომეცით",
+   "tr": "момэцит",
+   "ru": "дайте мне",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "მაჩვენე",
+   "tr": "мачвэнэ",
+   "ru": "покажи мне",
+   "status": "✔¹",
+   "src": "Tatoeba #8470820: «მაჩვენე, სად გტკივა.»"
+  },
+  {
+   "ka": "მაჩვენეთ",
+   "tr": "мачвэнэт",
+   "ru": "покажите мне",
+   "status": "✔¹",
+   "src": "https://tatoeba.org/en/sentences/show/8459965"
+  },
+  {
+   "ka": "მითხარი",
+   "tr": "митхари",
+   "ru": "скажи мне",
+   "status": "✔¹",
+   "src": "Tatoeba #8457754: «მითხარი მე, რატომ ტირის ტომი.»"
+  },
+  {
+   "ka": "მითხარით",
+   "tr": "митхарит",
+   "ru": "скажите мне",
+   "status": "✔¹",
+   "src": "Tatoeba #8476370: «მითხარით, რომ ხუმრობთ!»"
+  },
+  {
+   "ka": "დაჯექი",
+   "tr": "даджэки",
+   "ru": "садись",
+   "status": "✔",
+   "src": "verbs.json: ჯდება · aorist · ты ; src/Trale/Lessons/GeorgianImperative/questions3.json (+1)"
+  },
+  {
+   "ka": "დაჯექით",
+   "tr": "даджэкит",
+   "ru": "садитесь",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianImperative/questions3.json (+1)"
+  },
+  {
+   "ka": "დამელოდეთ",
+   "tr": "дамэлодэт",
+   "ru": "подождите меня",
+   "status": "✔¹",
+   "src": "https://tatoeba.org/en/sentences/show/8457628 (только форма)"
+  },
+  {
+   "ka": "დაიცადე",
+   "tr": "даицадэ",
+   "ru": "подожди",
+   "status": "✔¹",
+   "src": "https://tatoeba.org/en/sentences/show/8478983"
+  },
+  {
+   "ka": "დამეხმარე",
+   "tr": "дамэхмарэ",
+   "ru": "помоги мне",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianCases/questions8.json (+1)"
+  },
+  {
+   "ka": "დამეხმარეთ",
+   "tr": "дамэхмарэт",
+   "ru": "помогите мне",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5)"
+  },
+  {
+   "ka": "გააჩერე",
+   "tr": "гаачэрэ",
+   "ru": "останови",
+   "status": "✔",
+   "src": "verbs.json: აჩერებს · aorist · ты ; src/Trale/miniapp-src/src/intro/story.json (+6)"
+  },
+  {
+   "ka": "გააჩერეთ",
+   "tr": "гаачэрэт",
+   "ru": "остановите",
+   "status": "✔",
+   "src": "verbs.json: აჩერებს · aorist · вы ; src/Trale/miniapp-src/src/city/engine.ts (+3)"
+  },
+  {
+   "ka": "გააკეთეთ",
+   "tr": "гаак’этэт",
+   "ru": "сделайте",
+   "status": "✔¹",
+   "src": "verbs.json: აკეთებს · aorist · вы"
+  },
+  {
+   "ka": "დაწერეთ",
+   "tr": "дац’эрэт",
+   "ru": "напишите",
+   "status": "✔",
+   "src": "verbs.json: წერს · aorist · вы ; src/Trale/Lessons/GeorgianAorist/questions6.json (+2)"
+  },
+  {
+   "ka": "აიღეთ",
+   "tr": "аигхэт",
+   "ru": "возьмите",
+   "status": "✔",
+   "src": "verbs.json: იღებს · aorist · вы ; src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "გააღეთ",
+   "tr": "гаагхэт",
+   "ru": "откройте",
+   "status": "✔¹",
+   "src": "verbs.json: აღებს · aorist · вы"
+  },
+  {
+   "ka": "დახურეთ",
+   "tr": "дахурэт",
+   "ru": "закройте",
+   "status": "✔¹",
+   "src": "verbs.json: ხურავს · aorist · вы"
+  },
+  {
+   "ka": "წადით",
+   "tr": "ц’адит",
+   "ru": "идите",
+   "status": "✔¹",
+   "src": "Tatoeba #8465674: «წადით! მე არ მინდა თქვენი ნახვა.»"
+  },
+  {
+   "ka": "მოდით",
+   "tr": "модит",
+   "ru": "идите сюда, приходите",
+   "status": "✔¹",
+   "src": "https://tatoeba.org/en/sentences/show/8468179 (значение «давайте!»)"
+  },
+  {
+   "ka": "გთხოვ",
+   "tr": "гтхов",
+   "ru": "прошу (тебя), пожалуйста",
+   "status": "✔¹",
+   "src": "https://en.wiktionary.org/wiki/გთხოვ"
+  },
+  {
+   "ka": "გთხოვთ",
+   "tr": "гтховт",
+   "ru": "прошу (вас), пожалуйста",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+12)"
+  },
+  {
+   "ka": "შეიძლება?",
+   "tr": "шэидзлэба?",
+   "ru": "можно?",
+   "status": "✔",
+   "src": "Tatoeba #8468591: «შეიძლება მე არ წამოვიდე?» ; https://tatoeba.org/en/sentences/show/8467844"
+  },
+  {
+   "ka": "შეიძლება",
+   "tr": "шэидзлэба",
+   "ru": "можно",
+   "status": "✔",
+   "src": "Tatoeba #8468591: «შეიძლება მე არ წამოვიდე?» ; https://tatoeba.org/en/sentences/show/8467844"
+  },
+  {
+   "ka": "არ შეიძლება",
+   "tr": "ар шэидзлэба",
+   "ru": "нельзя",
+   "status": "✔¹",
+   "src": "https://tatoeba.org/en/sentences/show/8467844"
+  },
+  {
+   "ka": "ნუ",
+   "tr": "ну",
+   "ru": "не (запрет)",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianConditionals/questions2.json (+4) ; официальное описание уровней, geofl.ge (раздел 3.2)"
+  },
+  {
+   "ka": "ნუ წერ",
+   "tr": "ну ц’эр",
+   "ru": "не пиши",
+   "status": "✔",
+   "src": "Tatoeba #8091132: «ნუ წერ წითელი კალმით.» ; src/Trale/Lessons/GeorgianImperative/questions2.json"
+  },
+  {
+   "ka": "ნუ ჭამ",
+   "tr": "ну ч’ам",
+   "ru": "не ешь",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianImperative/questions2.json"
+  },
+  {
+   "ka": "ნუ სვამ",
+   "tr": "ну свам",
+   "ru": "не пей",
+   "status": "⚑ проверить носителем",
+   "src": "ნუ ← src/Trale/Lessons/GeorgianConditionals/questions2.json (+4) ; სვამ ← verbs.json: სვამს · present · ты"
+  },
+  {
+   "ka": "ნუ მიდიხარ",
+   "tr": "ну мидихар",
+   "ru": "не уходи",
+   "status": "✔¹",
+   "src": "официальное описание уровней, geofl.ge (раздел 3.2)"
+  },
+  {
+   "ka": "კარი გააღე",
+   "tr": "к’ари гаагхэ",
+   "ru": "открой дверь",
+   "status": "⚑ проверить носителем",
+   "src": "კარი ← src/Trale/Lessons/GeorgianCases/questions10.json (+6) ; გააღე ← verbs.json: აღებს · aorist · ты"
+  },
+  {
+   "ka": "ფანჯარა დახურე",
+   "tr": "панджара дахурэ",
+   "ru": "закрой окно",
+   "status": "⚑ проверить носителем",
+   "src": "ფანჯარა ← src/Trale/Lessons/GeorgianConditionals/questions4.json ; დახურე ← verbs.json: ხურავს · aorist · ты"
+  },
+  {
+   "ka": "კარი",
+   "tr": "к’ари",
+   "ru": "дверь",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianCases/questions10.json (+6)"
+  },
+  {
+   "ka": "ფანჯარა",
+   "tr": "панджара",
+   "ru": "окно",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianConditionals/questions4.json"
+  },
+  {
+   "ka": "წყალი მომეცი",
+   "tr": "ц’къали момэци",
+   "ru": "дай мне воды",
+   "status": "⚑ проверить носителем",
+   "src": "წყალი ← src/Trale/miniapp-src/src/city/engine.ts (+20) ; მომეცი ← src/Trale/Lessons/GeorgianImperative/questions.json"
+  },
+  {
+   "ka": "აქ",
+   "tr": "ак",
+   "ru": "здесь, сюда",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+15)"
+  },
+  {
+   "ka": "იქ",
+   "tr": "ик",
+   "ru": "там, туда",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+3)"
+  },
+  {
+   "ka": "ჩქარა",
+   "tr": "чкара",
+   "ru": "быстро",
+   "status": "✔¹",
+   "src": "https://en.wiktionary.org/wiki/ჩქარა"
+  },
+  {
+   "ka": "ნელა",
+   "tr": "нэла",
+   "ru": "медленно",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+2)"
+  },
+  {
+   "ka": "კიდევ",
+   "tr": "к’идэв",
+   "ru": "ещё",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+5)"
+  },
+  {
+   "ka": "კიდევ ერთხელ",
+   "tr": "к’идэв эртхэл",
+   "ru": "ещё раз",
+   "status": "✔¹",
+   "src": "Tatoeba #8450697: «მოდი კიდევ ერთხელ, ხელახლა ვითამაშოთ.»"
+  },
+  {
+   "ka": "მაგიდაზე დადე",
+   "tr": "магидазэ дадэ",
+   "ru": "положи на стол",
+   "status": "⚑ проверить носителем",
+   "src": "მაგიდაზე ← src/Trale/miniapp-src/src/city/engine.ts (+8) ; დადე ← verbs.json: დებს · aorist · ты"
+  },
+  {
+   "ka": "ეს აიღე",
+   "tr": "эс аигхэ",
+   "ru": "возьми это",
+   "status": "⚑ проверить носителем",
+   "src": "ეს ← src/Trale/miniapp-src/src/intro/story.json (+38) ; აიღე ← verbs.json: იღებს · aorist · ты"
+  },
+  {
+   "ka": "მარილი",
+   "tr": "марили",
+   "ru": "соль",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianVocabCafe/questions3.json (+7)"
+  },
+  {
+   "ka": "დანა",
+   "tr": "дана",
+   "ru": "нож",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianCases/questions5.json (+2)"
+  },
+  {
+   "ka": "ჩანგალი",
+   "tr": "чангали",
+   "ru": "вилка",
+   "status": "✔¹",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA065.HTM"
+  },
+  {
+   "ka": "კოვზი",
+   "tr": "к’овзи",
+   "ru": "ложка",
+   "status": "✔¹",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA065.HTM"
+  },
+  {
+   "ka": "თეფში",
+   "tr": "тэпши",
+   "ru": "тарелка",
+   "status": "✔¹",
+   "src": "Tatoeba #8479803: «შენ ოდესმე გინახავს მფრინავი თეფში?»"
+  },
+  {
+   "ka": "წამიყვანეთ",
+   "tr": "ц’амикъванэт",
+   "ru": "отвезите (меня)",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+5)"
+  },
+  {
+   "ka": "აქ გააჩერეთ",
+   "tr": "ак гаачэрэт",
+   "ru": "остановите здесь",
+   "status": "✔¹",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "დაისვენე",
+   "tr": "даисвэнэ",
+   "ru": "отдохни",
+   "status": "✔",
+   "src": "verbs.json: ისვენებს · aorist · ты ; src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "დაიძინე",
+   "tr": "даидзинэ",
+   "ru": "ложись спать",
+   "status": "✔¹",
+   "src": "verbs.json: იძინებს · aorist · ты"
+  },
+  {
+   "ka": "გაიღვიძე",
+   "tr": "гаигхвидзэ",
+   "ru": "проснись",
+   "status": "✔¹",
+   "src": "verbs.json: იღვიძებს · aorist · ты"
+  },
+  {
+   "ka": "წყალი",
+   "tr": "ц’къали",
+   "ru": "вода",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+20)"
+  },
+  {
+   "ka": "ყველი",
+   "tr": "къвэли",
+   "ru": "сыр",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+16)"
+  },
+  {
+   "ka": "კვერცხი",
+   "tr": "к’вэрцхи",
+   "ru": "яйцо",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianVocabShopping/questions5.json (+3)"
+  },
+  {
+   "ka": "კარაქი",
+   "tr": "к’араки",
+   "ru": "масло (сливочное)",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianVocabShopping/questions5.json (+3)"
+  },
+  {
+   "ka": "მაგიდა",
+   "tr": "магида",
+   "ru": "стол",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "სამზარეულო",
+   "tr": "самзарэуло",
+   "ru": "кухня",
+   "status": "✔¹",
+   "src": "Tatoeba #13684480: «ასეთი სამზარეულო მინდა.»"
+  },
+  {
+   "ka": "ნუ ლაპარაკობ",
+   "tr": "ну лап’арак’об",
+   "ru": "не разговаривай",
+   "status": "⚑ проверить носителем",
+   "src": "ნუ ← src/Trale/Lessons/GeorgianConditionals/questions2.json (+4) ; ლაპარაკობ ← verbs.json: ლაპარაკობს · present · ты"
+  },
+  {
+   "ka": "მობრძანდით",
+   "tr": "мобрдзандит",
+   "ru": "входите, добро пожаловать (вежливо)",
+   "status": "✔¹",
+   "src": "https://tatoeba.org/en/sentences/show/348092"
+  },
+  {
+   "ka": "დაბრძანდით",
+   "tr": "дабрдзандит",
+   "ru": "садитесь (вежливо)",
+   "status": "✔¹",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA019.HTM"
+  },
+  {
+   "ka": "მოდი, ყავა დავლიოთ",
+   "tr": "моди, къава давлиот",
+   "ru": "давай выпьем кофе",
+   "status": "✔¹",
+   "src": "https://tatoeba.org/en/sentences/show/8500230"
+  },
+  {
+   "ka": "ნუ აკეთებ",
+   "tr": "ну ак’этэб",
+   "ru": "не делай",
+   "status": "✔¹",
+   "src": "официальное описание уровней, geofl.ge (раздел 3.2)"
+  },
+  {
+   "ka": "სკამი",
+   "tr": "ск’ами",
+   "ru": "стул",
+   "status": "✔¹",
+   "src": "https://en.wiktionary.org/wiki/სკამი"
+  },
+  {
+   "ka": "კარგი!",
+   "tr": "к’арги!",
+   "ru": "",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+18)"
+  },
+  {
+   "ka": "ყველი აიღე",
+   "tr": "къвэли аигхэ",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "src": "ყველი ← src/Trale/miniapp-src/src/city/engine.ts (+16) ; აიღე ← verbs.json: იღებს · aorist · ты"
+  },
+  {
+   "ka": "ყველი მაგიდაზე დადე",
+   "tr": "къвэли магидазэ дадэ",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "src": "ყველი ← src/Trale/miniapp-src/src/city/engine.ts (+16) ; მაგიდაზე ← src/Trale/miniapp-src/src/city/engine.ts (+8) ; დადე ← verbs.json: დებს · aorist · ты"
+  },
+  {
+   "ka": "ავიღე",
+   "tr": "авигхэ",
+   "ru": "",
+   "status": "✔¹",
+   "src": "verbs.json: იღებს · aorist · я"
+  },
+  {
+   "ka": "თ",
+   "tr": "т",
+   "ru": "",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+17)"
+  },
+  {
+   "ka": "მოვდივარ",
+   "tr": "мовдивар",
+   "ru": "",
+   "status": "✔",
+   "src": "verbs.json: მოდის · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "მივდივარ",
+   "tr": "мивдивар",
+   "ru": "",
+   "status": "✔",
+   "src": "verbs.json: მიდის · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+29)"
+  },
+  {
+   "ka": "მო",
+   "tr": "мо",
+   "ru": "",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianImperfect/questions6.json (+18)"
+  },
+  {
+   "ka": "წა",
+   "tr": "ц’а",
+   "ru": "",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianFutureTense/questions2.json (+17)"
+  },
+  {
+   "ka": "წავედი",
+   "tr": "ц’авэди",
+   "ru": "",
+   "status": "✔",
+   "src": "verbs.json: მიდის · aorist · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+9)"
+  },
+  {
+   "ka": "ყავა დალიე?",
+   "tr": "къава далиэ?",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "src": "ყავა ← src/Trale/miniapp-src/src/city/engine.ts (+34) ; დალიე ← verbs.json: სვამს · aorist · ты"
+  },
+  {
+   "ka": "ჭამ",
+   "tr": "ч’ам",
+   "ru": "",
+   "status": "✔",
+   "src": "verbs.json: ჭამს · present · ты ; src/Trale/miniapp-src/src/myday/engine.ts (+11)"
+  },
+  {
+   "ka": "წერ",
+   "tr": "ц’эр",
+   "ru": "",
+   "status": "✔",
+   "src": "verbs.json: წერს · present · ты ; src/Trale/Lessons/GeorgianFutureTense/questions4.json (+11)"
+  },
+  {
+   "ka": "მიდიხარ",
+   "tr": "мидихар",
+   "ru": "",
+   "status": "✔",
+   "src": "verbs.json: მიდის · present · ты ; src/Trale/miniapp-src/src/city/engine.ts (+13) ; официальное описание уровней, geofl.ge (раздел 3.2)"
+  },
+  {
+   "ka": "კი, შეიძლება",
+   "tr": "к’и, шэидзлэба",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "src": "კი ← src/Trale/miniapp-src/src/intro/story.json (+18) ; შეიძლება ← Tatoeba #8468591: «შეიძლება მე არ წამოვიდე?»"
+  },
+  {
+   "ka": "შევხვდეთ",
+   "tr": "шэвхвдэт",
+   "ru": "",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "მაჩვენეთ, გთხოვთ",
+   "tr": "мачвэнэт, гтховт",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "src": "მაჩვენეთ ← https://tatoeba.org/en/sentences/show/8459965 ; გთხოვთ ← src/Trale/miniapp-src/src/city/engine.ts (+12)"
+  },
+  {
+   "ka": "მომეცით, გთხოვთ",
+   "tr": "момэцит, гтховт",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "src": "მომეცით ← src/Trale/miniapp-src/src/city/engine.ts (+7) ; გთხოვთ ← src/Trale/miniapp-src/src/city/engine.ts (+12)"
+  },
+  {
+   "ka": "ჩაი დალიე!",
+   "tr": "чаи далиэ!",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "src": "ჩაი ← src/Trale/miniapp-src/src/city/engine.ts (+30) ; დალიე ← verbs.json: სვამს · aorist · ты"
+  },
+  {
+   "ka": "ვიყიდე",
+   "tr": "викъидэ",
+   "ru": "",
+   "status": "✔",
+   "src": "verbs.json: ყიდულობს · aorist · я ; src/Trale/Lessons/GeorgianConditionals/questions4.json (+3)"
+  },
+  {
+   "ka": "სამწუხაროდ, ვერ მოვალ",
+   "tr": "самц’ухарод, вэр мовал",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "src": "სამწუხაროდ ← Tatoeba #8090904: «სამწუხაროდ, ფული არ მაქვს.» ; ვერ ← src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5) ; მოვალ ← verbs.json: მოდის · future · я"
+  },
+  {
+   "ka": "არ",
+   "tr": "ар",
+   "ru": "",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/myday/engine.ts (+31) ; https://tatoeba.org/en/sentences/show/8467844"
+  },
+  {
+   "ka": "ნინო, პური იყიდე.",
+   "tr": "нино, п’ури икъидэ.",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "src": "ნინო ← src/Trale/miniapp-src/src/city/engine.ts (+16) ; პური ← src/Trale/miniapp-src/src/city/engine.ts (+29) ; იყიდე ← verbs.json: ყიდულობს · aorist · ты"
+  },
+  {
+   "ka": "ხაჭაპურს ნუ ჭამ!",
+   "tr": "хач’ап’урс ну ч’ам!",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "src": "ხაჭაპურს ← src/Trale/miniapp-src/src/city/engine.ts (+6) ; ნუ ← src/Trale/Lessons/GeorgianConditionals/questions2.json (+4) ; ჭამ ← verbs.json: ჭამს · present · ты"
+  },
+  {
+   "ka": "ს",
+   "tr": "с",
+   "ru": "",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+46)"
+  },
+  {
+   "ka": "ხაჭაპურს ვჭამ",
+   "tr": "хач’ап’урс вч’ам",
+   "ru": "",
+   "status": "✔¹",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "საღამოს დედას დარეკე.",
+   "tr": "сагхамос дэдас дарэк’э.",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "src": "საღამოს ← src/Trale/miniapp-src/src/city/engine.ts (+22) ; დედას ← src/Trale/miniapp-src/src/myday/engine.ts (+12) ; დარეკე ← verbs.json: რეკავს · aorist · ты"
+  },
+  {
+   "ka": "დედას ვურეკავ",
+   "tr": "дэдас вурэк’ав",
+   "ru": "",
+   "status": "✔¹",
+   "src": "src/Trale/miniapp-src/src/myday/engine.ts"
+  },
+  {
+   "ka": "მადლობა!",
+   "tr": "мадлоба!",
+   "ru": "",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+31)"
+  },
+  {
+   "ka": "გააღო",
+   "tr": "гаагхо",
+   "ru": "",
+   "status": "✔",
+   "src": "verbs.json: აღებს · aorist · он ; src/Trale/Lessons/GeorgianCases/questions10.json (+3)"
+  },
+  {
+   "ka": "ჭამს",
+   "tr": "ч’амс",
+   "ru": "",
+   "status": "✔",
+   "src": "verbs.json: ჭამს · present · он ; src/Trale/miniapp-src/src/myday/engine.ts (+22)"
+  },
+  {
+   "ka": "ყავა",
+   "tr": "къава",
+   "ru": "",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+34) ; https://tatoeba.org/en/sentences/show/8500230"
+  },
+  {
+   "ka": "დავლიოთ",
+   "tr": "давлиот",
+   "ru": "",
+   "status": "✔",
+   "src": "verbs.json: სვამს · optative · мы ; https://tatoeba.org/en/sentences/show/8500230"
+  },
+  {
+   "ka": "დავლიე",
+   "tr": "давлиэ",
+   "ru": "",
+   "status": "✔",
+   "src": "verbs.json: სვამს · aorist · я ; src/Trale/Lessons/GeorgianAorist/questions6.json (+3)"
+  },
+  {
+   "ka": "ყავას",
+   "tr": "къавас",
+   "ru": "",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+17)"
+  },
+  {
+   "ka": "ნუ შეჭამე",
+   "tr": "ну шэч’амэ",
+   "ru": "",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianImperative/questions2.json"
+  }
+ ],
+ "repo": [
+  {
+   "ka": "პური",
+   "ru": "хлеб",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ჩაი",
+   "ru": "чай",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ხაჭაპური",
+   "ru": "хачапури",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ყველს",
+   "ru": "сыр (что ем, покупаю)",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "კიდევ რამე?",
+   "ru": "что-нибудь ещё?",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ანგარიში",
+   "ru": "счёт",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "მენიუ",
+   "ru": "меню",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "მადლობა",
+   "ru": "спасибо",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ბაზარში მივდივარ",
+   "ru": "иду на рынок",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ბაზრიდან მოვდივარ",
+   "ru": "иду с рынка",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ზღვიდან მოვდივარ",
+   "ru": "иду с моря",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ტაქსით",
+   "ru": "на такси",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "სამსახურში მივდივარ",
+   "ru": "иду на работу",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "კი",
+   "ru": "да",
+   "src": "src/Trale/miniapp-src/src/intro/story.json"
+  },
+  {
+   "ka": "ეს",
+   "ru": "это",
+   "src": "src/Trale/miniapp-src/src/intro/story.json"
+  },
+  {
+   "ka": "დედას",
+   "ru": "маме",
+   "src": "src/Trale/miniapp-src/src/myday/engine.ts"
+  },
+  {
+   "ka": "საღამოს",
+   "ru": "вечером",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ნინო",
+   "ru": "Нино",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  }
+ ]
+}

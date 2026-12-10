@@ -1,0 +1,71 @@
+/* Модуль «Сделай, пожалуйста»: кухня на холсте, просьбы жестом (doLevel) и очередь команд (queueLevel). */
+.md .stage.fill > .kdo, .md .stage.fill > .kq { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.md .kdo > *, .md .kq > * { flex: none; }
+.md .kdo .round, .md .kq .round { margin: 0; }
+.md .khost { position: relative; flex: 1 1 auto; min-height: 110px; border-radius: 18px; overflow: hidden; background: linear-gradient(#FFF8E8, #F6E2BC); border: 2px solid var(--ink); }
+.md .kscene { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.md .kscene canvas { display: block; }
+.md .khot { position: absolute; padding: 0; margin: 0; border: 0; background: transparent; border-radius: 14px; touch-action: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.md .khot:focus-visible { outline: 2px solid var(--navy); }
+.md .khot.over { box-shadow: inset 0 0 0 3px var(--gold-fill); background: rgb(245 184 32 / .18); }
+.md .khot.bait { box-shadow: 0 0 0 3px var(--gold-fill); animation: k-bait 1s ease-in-out infinite; }
+@keyframes k-bait { 50% { box-shadow: 0 0 0 10px rgb(245 184 32 / 0); } }
+
+/* говорящий: лицо вместо буквы */
+.md .kdo .spk .ava { overflow: hidden; padding: 0; background: #F9EAC1; position: relative; }
+.md .kdo .spk .ava .face { position: absolute; left: 50%; top: 0; width: 66px; transform: translateX(-50%); }
+.md .kdo .spk .ava .face svg { display: block; width: 100%; height: auto; }
+.md .kdo .spk .ava .face.bom { width: 40px; top: 1px; }
+.md .kdo .fuse.grow i { background: var(--leaf); }
+.md .kdo .fuse[hidden] { display: block; visibility: hidden; }
+
+/* темп: медленно, ещё раз, быстро */
+.md .kctl { display: flex; justify-content: center; gap: 12px; }
+.md .kctl[hidden] { display: none; }
+.md .kbtn { width: 64px; height: 56px; border-radius: 16px; border: 2px solid var(--ink); background: var(--surface); box-shadow: 0 4px 0 var(--ink); padding: 4px; display: grid; place-items: center; }
+.md .kbtn svg { width: 44px; height: 44px; }
+.md .kbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+
+/* очередь: цель, лента, плитки */
+.md .kgoal { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 14px; background: var(--gold-wash); border: 2px solid var(--ink); }
+.md .kgoal .pics { display: flex; gap: 2px; flex: none; }
+.md .kgoal .pics i { width: 34px; height: 34px; display: block; }
+.md .kgoal .pics svg { width: 100%; height: 100%; }
+.md .kgoal .txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.md .kgoal small { font: 800 10px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-hint); }
+.md .kgoal b { font: 800 14px/1.2 var(--f-ui); text-wrap: balance; }
+.md .ktape { display: flex; gap: 6px; align-items: stretch; }
+.md .kslot { flex: 1 1 0; min-width: 0; height: 46px; border-radius: 12px; border: 2px dashed var(--edge); background: transparent; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; color: var(--ink); position: relative; }
+.md .kslot i { font: 800 11px var(--f-ui); color: var(--ink-hint); font-style: normal; position: absolute; left: 6px; top: 3px; }
+.md .kslot b { font: 800 15px var(--f-ka); white-space: nowrap; }
+.md .kslot.full { border-style: solid; border-color: var(--ink); background: var(--surface); box-shadow: 0 3px 0 var(--ink); }
+.md .kslot.now { background: var(--gold-fill); transform: translateY(-2px); }
+.md .kslot.bad { border-color: var(--ruby); box-shadow: 0 3px 0 var(--ruby); animation: md-pop .35s ease; }
+.md .kslot.over { border-color: var(--gold-fill); background: rgb(245 184 32 / .18); }
+.md .krun { flex: none; width: 54px; border-radius: 14px; border: 0; background: var(--ruby); color: #fff; box-shadow: 0 4px 0 #8E0E24; display: grid; place-items: center; }
+.md .krun:disabled { opacity: .35; }
+.md .krun:active { transform: translateY(3px); box-shadow: 0 1px 0 #8E0E24; }
+.md .kq .tray { gap: 6px; }
+.md .kq .chip { padding: 6px 10px 5px; }
+.md .kq .chip b { font-size: 17px; }
+.md .kq .chip .tr { font-size: 10.5px; }
+
+/* награда шага: готовое блюдо и пар */
+.md .kreward { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: rgb(255 248 232 / .93); animation: md-pop .4s ease both; }
+.md .kreward .ic { width: min(150px, 42%); display: block; filter: drop-shadow(0 8px 0 rgb(0 0 0 / .12)); animation: k-dish .9s cubic-bezier(.3, 1.6, .5, 1) both; }
+.md .kreward .ic svg { width: 100%; height: auto; display: block; }
+.md .kreward b { font: 800 20px var(--f-ui); color: #15100A; }
+.md .kreward small { font: 700 13px var(--f-ui); color: #6A5A44; }
+.md .kreward .steam { display: flex; gap: 14px; height: 34px; align-items: flex-end; }
+.md .kreward .steam i { width: 8px; height: 26px; border-radius: 8px; background: linear-gradient(transparent, #fff 40%, #E9DCC4); opacity: 0; animation: k-steam 1.5s ease-in-out infinite; }
+.md .kreward .steam i:nth-child(2) { animation-delay: .35s; height: 32px; }
+.md .kreward .steam i:nth-child(3) { animation-delay: .7s; }
+@keyframes k-steam { 0% { opacity: 0; transform: translateY(10px) scaleY(.6); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-16px) scaleY(1.2) translateX(4px); } }
+@keyframes k-dish { 0% { transform: scale(.4) rotate(-14deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .md .khot.bait, .md .kreward, .md .kreward .ic, .md .kreward .steam i { animation: none; } .md .kreward .steam i { opacity: .8; } }
+@media (max-height: 620px) {
+  .md .kslot { height: 40px; }
+  .md .kgoal b { font-size: 13px; }
+  .md .kgoal .pics i { width: 28px; height: 28px; }
+  .md .kbtn { height: 48px; }
+}
