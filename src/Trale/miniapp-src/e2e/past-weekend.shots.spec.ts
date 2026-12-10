@@ -21,10 +21,21 @@ for (const n of LESSONS) {
     await mockGameApi(page, 'past-weekend', 'Выходные', 15)
     let i = 0
     const snap = async (tag: string) => page.screenshot({ path: `${OUT}/L${String(n).padStart(2, '0')}-${String(++i).padStart(3, '0')}-${tag}.png` })
+    // награды живут меньше хода автоигрока — ловим их отдельным наблюдателем
+    let seen = '', busy = false
+    const watch = setInterval(async () => {
+      if (busy) return; busy = true
+      try {
+        const k = await page.evaluate(() => { const g = document.querySelector('.md .game') as HTMLElement | null; const has = (q: string) => !!document.querySelector(q)
+          return has('.pw-over .pw-pol.big') ? `over-${g?.dataset.step}` : has('.pw-albumstep .pw-pol.big') ? `albumstep-${g?.dataset.step}` : has('.pw-frame.shot') ? `shot-${document.querySelector('.pw-head')?.textContent}` : has('.pw-fin canvas') ? 'fin' : '' })
+        if (k && k !== seen) { seen = k; await page.waitForTimeout(k.startsWith('shot') ? 60 : 900); await snap(`reward-${k.split('-')[0]}`) }
+      } catch { /* страница занята */ }
+      busy = false
+    }, 250)
     await playLessonFit(page, 'past-weekend', n, { size: [390, 844], stuckMs: 60_000, timeoutMs: 580_000, onTick: async (p, at) => {
       await snap(`s${at.step + 1}-${at.mech}`)
       if (/tripLevel|frameLevel|episode|album|mix|end/.test(at.mech)) { await p.waitForTimeout(650); await snap(`s${at.step + 1}-${at.mech}-b`); await p.waitForTimeout(900); await snap(`s${at.step + 1}-${at.mech}-c`) }
     } })
-    await page.waitForTimeout(1500); await snap('end-late')
+    await page.waitForTimeout(1500); await snap('end-late'); clearInterval(watch)
   })
 }

@@ -24,7 +24,7 @@ const polaroid = (kit: Kit, ic: string, cls = '') => `<span class="pw-pol ${cls}
 
 /** Альбом на весь шаг: снимки ложатся веером, счёт. Автоматически закрывается (или по кнопке, если задан btn). */
 export function albumSpread(kit: Kit, stage: HTMLElement, shots: string[], o: { title: string; btn?: string }, done: () => void) {
-  const list = shots.slice(-8)
+  const list = [...new Set(shots)].slice(-5) // веер из пяти разных снимков помещается и на 320
   const el = kit.$(`<div class="pw-spread"><b class="pw-spread-t">${o.title}</b><div class="pw-fan">${list.map((ic, i) => `<span class="pw-pol big" style="--i:${i};--n:${list.length};--r:${((i - (list.length - 1) / 2) * 9).toFixed(1)}deg">${`<i>${kit.IC(ic)}</i>`}</span>`).join('')}</div><span class="pw-count">Снимков: <b>${shots.length}</b></span></div>`)
   stage.append(el)
   list.forEach((_, i) => kit.later(() => { kit.fx.tick(); kit.haptic('soft') }, 180 + i * 130))
