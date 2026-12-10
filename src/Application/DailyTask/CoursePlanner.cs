@@ -36,7 +36,7 @@ public static class CoursePlanner
     /// <summary>The order the course is walked in; modules missing here follow in catalog order.</summary>
     private static readonly string[] Order =
     {
-        LearningConstants.Modules.Alphabet, "intro", "my-day", "numbers", "pronouns", "present-tense", "cases",
+        LearningConstants.Modules.Alphabet, "intro", "my-day", "numbers", "city", "city-food", "pronouns", "present-tense", "cases",
         "postpositions", "adjectives", "cafe", "taxi", "shopping", "doctor", "emergency", "verbs-of-movement"
     };
 

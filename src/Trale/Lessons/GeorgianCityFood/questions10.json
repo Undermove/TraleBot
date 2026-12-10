@@ -1,0 +1,88 @@
+{
+  "lesson_id": "city-food-10",
+  "title": "Список Нино — ქალაქი",
+  "lexicon": [
+    {
+      "lemma": "რძე",
+      "ru": "молоко"
+    },
+    {
+      "lemma": "ყველი",
+      "ru": "сыр"
+    },
+    {
+      "lemma": "ჩაი მინდა",
+      "ru": "хочу чай"
+    }
+  ],
+  "questions": [
+    {
+      "id": "cityfood10_q01",
+      "lemma": "რძე",
+      "question": "Как сказать «молоко»?",
+      "options": [
+        "რძე",
+        "ჩაი მინდა",
+        "ყველი",
+        "ხინკალი"
+      ],
+      "answer_index": 0,
+      "explanation": "«რძე» (рдзэ) — молоко.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "cityfood10_q02",
+      "lemma": "ყველი",
+      "question": "Что значит «ყველი»?",
+      "options": [
+        "хочу чай",
+        "молоко",
+        "хинкали",
+        "сыр"
+      ],
+      "answer_index": 3,
+      "explanation": "«ყველი» (къвэли) — сыр.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "cityfood10_q03",
+      "lemma": "ჩაი მინდა",
+      "question": "Как сказать «хочу чай»?",
+      "options": [
+        "ჩაი მინდა",
+        "რძე",
+        "ყველი",
+        "ხინკალი"
+      ],
+      "answer_index": 0,
+      "explanation": "«ჩაი მინდა» (чаи минда) — хочу чай.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "cityfood10_q04",
+      "lemma": "რძე",
+      "question": "Что значит «რძე»?",
+      "options": [
+        "молоко",
+        "хочу чай",
+        "хинкали",
+        "сыр"
+      ],
+      "answer_index": 0,
+      "explanation": "«რძე» (рдзэ) — молоко.",
+      "tags": [
+        "city-food"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

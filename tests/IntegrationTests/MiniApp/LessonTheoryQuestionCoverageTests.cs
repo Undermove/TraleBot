@@ -33,6 +33,8 @@ public class LessonTheoryQuestionCoverageTests : TestBase
     private static readonly string[] VocabularyModuleIds =
     {
         "intro",
+        "city",
+        "city-food",
         "adjectives",
         "cases",
         "conditionals",
