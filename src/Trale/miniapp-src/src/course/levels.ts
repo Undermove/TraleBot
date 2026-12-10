@@ -1,0 +1,177 @@
+import type { ModuleDto } from '../types'
+
+// Курс по уровням A1 → A2 → B1. Уровень делится на ступени-умения (roadmap курса);
+// пройденная ступень — ранг (A1.2), все ступени уровня — уровень (A1).
+// В ступени сначала новые модули, потом старые на ту же тему. Порядок фиксированный.
+// Уровни — примерный ориентир по общей шкале, не сертификат.
+
+export interface StepDef {
+  code: string
+  title: string
+  /** Что человек научится делать — первая строка идёт в заголовок ступени. */
+  learn: string[]
+  /** Живая фраза ступени: только из проверенных фраз курса. */
+  say?: [string, string]
+  ids: string[]
+  /** Новая ступень ещё готовится — показываем как «скоро». */
+  soon?: { title: string; promise: string }
+}
+
+export interface LevelDef {
+  code: string
+  name: string
+  can: string
+  accent: 'navy' | 'ruby' | 'ink'
+  steps: StepDef[]
+}
+
+export const LEVELS: LevelDef[] = [
+  {
+    code: 'A1', name: 'Первые шаги', can: 'читаю, знакомлюсь, рассказываю о себе', accent: 'navy',
+    steps: [
+      { code: 'A1.1', title: 'Читаю', ids: ['alphabet-progressive'],
+        learn: ['читать вывески, меню и названия улиц', 'печатать по-грузински', 'узнавать каждую букву на слух'] },
+      { code: 'A1.2', title: 'Знакомлюсь', ids: ['intro', 'numbers', 'pronouns'], say: ['საიდან ხარ?', 'откуда ты?'],
+        learn: ['представиться и спросить имя', 'понять, откуда человек', 'понять цену и номер на слух', 'я, ты, мой, твой без путаницы'] },
+      { code: 'A1.3', title: 'Мой день', ids: ['my-day', 'present-tense'], say: ['შვიდ საათზე ვიღვიძებ', 'просыпаюсь в семь часов'],
+        learn: ['рассказать, как проходит твой день', 'назвать время: «в семь часов»', 'быть, иметь, делать в настоящем'] },
+    ],
+  },
+  {
+    code: 'A2', name: 'Живу в Грузии', can: 'город, вчера и завтра', accent: 'ruby',
+    steps: [
+      { code: 'A2.1', title: 'Город', ids: ['city', 'city-food', 'taxi', 'cafe', 'shopping', 'postpositions', 'cases', 'adjectives'], say: ['სად არის ბანკი?', 'где банк?'],
+        learn: ['объяснить таксисту, куда ехать', 'заказать в кафе и купить на рынке', 'сказать, где и откуда: в, на, из'] },
+      { code: 'A2.2', title: 'Что было', ids: ['aorist', 'verb-classes'],
+        soon: { title: 'Что было', promise: 'Новая ступень: вчера и выходные' },
+        learn: ['рассказать, что сделал вчера', 'понять рассказ про прошлое'] },
+      { code: 'A2.3', title: 'Планы и просьбы', ids: ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency'],
+        learn: ['сказать, что сделаешь завтра', 'попросить и предложить', 'объяснить врачу, что болит'] },
+    ],
+  },
+  {
+    code: 'B1', name: 'Свободный разговор', can: 'как было, если бы, пересказ, своё мнение', accent: 'ink',
+    steps: [
+      { code: 'B1.1', title: 'Как было раньше', ids: ['imperfect', 'verbs-of-movement'],
+        learn: ['рассказать про детство и привычки', 'куда, откуда и зачем идёшь'] },
+      { code: 'B1.2', title: 'Если бы…', ids: ['conditionals', 'version-vowels'],
+        learn: ['говорить об условиях и мечтах', 'для себя или для кого-то'] },
+      { code: 'B1.3', title: 'Говорят, что…', ids: ['pronoun-declension'],
+        soon: { title: 'Говорят, что…', promise: 'Новая ступень: пересказ' },
+        learn: ['пересказать, что тебе рассказали', 'он, его, ему во всех падежах'] },
+      { code: 'B1.4', title: 'Моё мнение', ids: [],
+        soon: { title: 'Моё мнение', promise: 'Новая ступень: споры и настоящие тексты' },
+        learn: ['спорить и соглашаться', 'читать настоящие тексты'] },
+    ],
+  },
+]
+
+/** Что человек получит после модуля — одна короткая строка. */
+export const MODULE_PROMISES: Record<string, string> = {
+  'alphabet-progressive': 'Прочитаешь любую вывеску и меню',
+  'intro': 'Познакомишься и расскажешь о себе',
+  'numbers': 'Поймёшь цены и номера на слух',
+  'pronouns': 'Я, ты, мой, твой без путаницы',
+  'my-day': 'Расскажешь, как проходит твой день',
+  'present-tense': 'Быть, иметь, делать: самые нужные глаголы',
+  'city': 'Объяснишь таксисту, куда ехать',
+  'city-food': 'Закажешь в кафе и купишь на рынке',
+  'taxi': 'Налево, направо, остановите здесь',
+  'cafe': 'Меню, заказ и счёт',
+  'shopping': 'Спросишь, сколько стоит, и купишь',
+  'postpositions': 'В, на, у, из: где и откуда',
+  'cases': 'Поймёшь, почему слова меняют окончания',
+  'adjectives': 'Большой, красивый, лучше всех',
+  'aorist': 'Расскажешь, что сделал вчера',
+  'verb-classes': 'Почему глаголы ведут себя по-разному',
+  'future-tense': 'Скажешь, что сделаешь завтра',
+  'imperative': 'Попросишь и скажешь, что сделать',
+  'preverbs': 'Туда, сюда и до конца: приставки глаголов',
+  'doctor': 'Объяснишь врачу, что болит',
+  'emergency': 'Позовёшь на помощь, если что-то случилось',
+  'imperfect': 'Расскажешь, что делал раньше и подолгу',
+  'verbs-of-movement': 'Куда, откуда и зачем идёшь',
+  'conditionals': 'Если пойдёшь… Если бы знал…',
+  'version-vowels': 'Для себя или для кого-то: тонкость глагола',
+  'pronoun-declension': 'Он, его, ему: местоимения во всех падежах',
+}
+
+export interface ModuleState { module: ModuleDto; done: number; total: number }
+export type StepStatus = 'done' | 'now' | 'todo' | 'soon'
+export interface StepState { def: StepDef; level: LevelDef; modules: ModuleState[]; done: number; total: number; status: StepStatus; isLast: boolean }
+export interface LevelState { def: LevelDef; steps: StepState[]; done: number; total: number; achieved: boolean }
+export interface CourseState {
+  levels: LevelState[]
+  /** Ступень, на которой человек сейчас (первая непройденная). */
+  current: StepState | null
+  /** Последний полученный ранг подряд с начала курса: «A1.2» или уровень «A1». */
+  rank: { code: string; title: string; step: StepState } | null
+  /** Модуль, который продолжаем: начатый и непройденный в текущей ступени, иначе первый непройденный. */
+  nextModuleId: string | null
+}
+
+export function computeCourse(modules: ModuleDto[], completed: Record<string, number[]>): CourseState {
+  const byId = new Map(modules.map((m) => [m.id, m]))
+  const levels: LevelState[] = LEVELS.map((def) => {
+    const steps: StepState[] = def.steps.map((s, i) => {
+      const ms: ModuleState[] = s.ids
+        .map((id) => byId.get(id))
+        .filter((m): m is ModuleDto => !!m && m.lessons.length > 0)
+        .map((m) => {
+          const ids = new Set(m.lessons.map((l) => l.id))
+          const done = (completed[m.id] ?? []).filter((id) => ids.has(id)).length
+          return { module: m, done: Math.min(done, m.lessons.length), total: m.lessons.length }
+        })
+      const total = ms.reduce((a, m) => a + m.total, 0)
+      const done = ms.reduce((a, m) => a + m.done, 0)
+      const status: StepStatus = total === 0 ? 'soon' : done >= total ? 'done' : 'todo'
+      return { def: s, level: def, modules: ms, done, total, status, isLast: i === def.steps.length - 1 }
+    })
+    const total = steps.reduce((a, s) => a + s.total, 0)
+    const done = steps.reduce((a, s) => a + s.done, 0)
+    const achieved = steps.every((s) => s.status === 'done')
+    return { def, steps, done, total, achieved }
+  })
+  const all = levels.flatMap((l) => l.steps)
+  const current = all.find((s) => s.status === 'todo') ?? null
+  if (current) current.status = 'now'
+
+  let rank: CourseState['rank'] = null
+  for (const l of levels) {
+    let broke = false
+    for (const s of l.steps) {
+      if (s.status === 'soon') continue
+      if (s.status !== 'done') { broke = true; break }
+      rank = { code: s.def.code, title: s.def.title, step: s }
+    }
+    if (broke) break
+    if (l.achieved && rank) rank = { code: l.def.code, title: l.def.name, step: rank.step }
+  }
+
+  const pool = current?.modules ?? []
+  const next = pool.find((m) => m.done > 0 && m.done < m.total) ?? pool.find((m) => m.done < m.total) ?? null
+  return { levels, current, rank, nextModuleId: next?.module.id ?? null }
+}
+
+export function pct(done: number, total: number): number {
+  return total ? Math.round((done / total) * 100) : 0
+}
+
+export function plural(n: number, one: string, few: string, many: string): string {
+  const m10 = n % 10, m100 = n % 100
+  if (m100 >= 11 && m100 <= 14) return many
+  if (m10 === 1) return one
+  if (m10 >= 2 && m10 <= 4) return few
+  return many
+}
+
+export const lessonsWord = (n: number) => `${n} ${plural(n, 'урок', 'урока', 'уроков')}`
+
+/** Ранг, который человек уже видел (праздник показываем один раз). */
+const SEEN_KEY = 'course_rank_seen'
+export function readSeenRank(): string | null | undefined {
+  try { return localStorage.getItem(SEEN_KEY) } catch { return undefined }
+}
+export function writeSeenRank(code: string) {
+  try { localStorage.setItem(SEEN_KEY, code) } catch { /* ignore */ }
+}
