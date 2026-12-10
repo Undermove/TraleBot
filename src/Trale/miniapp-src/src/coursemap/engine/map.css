@@ -103,6 +103,7 @@
 .cm-root .cm-go.cm-gold { color: var(--ink); background: var(--gold-deep); box-shadow: 0 4px 0 #8E6608; } .cm-go.cm-gold .cm-fill { background: linear-gradient(180deg, var(--gold-light), var(--gold)); }
 .cm-root .cm-go.cm-gold:active, .cm-root .cm-go.cm-gold.cm-run { box-shadow: 0 1px 0 #8E6608; }
 /* спокойная строка вместо кнопки: у арки экзамена сдавать пока нечего */
+.cm-root .cm-go[hidden] { display: none; }
 .cm-root .cm-go.cm-calm { color: var(--ink-mid); background: rgba(21,16,10,.06); box-shadow: none; transform: none; cursor: default; } .cm-go.cm-calm .cm-fill, .cm-go.cm-calm::after { display: none; }
 .cm-go.cm-calm .cm-t { font-size: 15px; } .cm-go.cm-calm .cm-n { font-size: 12.5px; }
 .cm-reduced .cm-go.cm-run::after { animation: none; }

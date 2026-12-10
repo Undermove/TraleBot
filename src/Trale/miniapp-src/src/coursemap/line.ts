@@ -18,7 +18,7 @@ export interface LineStation {
   ka: string
   /** «Что я смогу» — одна строка карточки станции. */
   can: string
-  /** open — у станции есть свои уроки; building — своих уроков ещё нет, на улице только старые темы. */
+  /** open — у станции есть свои уроки; building — своих уроков нет, её уроки — темы на её улице (exits). Вид на карте одинаковый. */
   state: 'open' | 'building'
   done: number
   total: number

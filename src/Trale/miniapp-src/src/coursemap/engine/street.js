@@ -5,8 +5,8 @@
 //     house:   { kind: 'lesson', moduleId, lessonId, index } | { kind: 'exit', moduleId }
 //   -> { enter(k), sync({animate}), focus(k), setLevelPassed(on, {animate}), busy(), focused(), houses(), hit(k), destroy() }
 // Пройденный урок — покрашенный живой дом; у следующего открыта светящаяся дверь; остальные — бледные эскизы.
-// К любому дому можно подойти и зайти. «Старая тема» — дом, который ведёт в прежний модуль. Дома станции, которую ещё
-// пишем, стоят в лесах. Грузинского здесь нет: все подписи приходят из каталога приложения.
+// К любому дому можно подойти и зайти. «Тема» — дом, который ведёт в модуль каталога целиком.
+// Грузинского здесь нет: все подписи приходят из каталога приложения.
 import { spring, loop, clamp, lerp, ease, reducedMotion } from './kit.js';
 
 const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'урок' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'урока' : 'уроков');
@@ -56,7 +56,7 @@ const CSS = `
 .sh-mm{position:relative;height:22px;display:flex;align-items:center;gap:8px;touch-action:none;cursor:pointer}
 .sh-ticks{position:relative;flex:1;height:22px;display:flex;align-items:center;gap:2px}
 .sh-tick{flex:1;height:8px;border-radius:3px;background:#E8DEC5;transition:height .2s,background .3s}
-.sh-tick.done{background:#1B5FB0}.sh-tick.part{background:#3A7FCC;opacity:.6}.sh-tick.next{background:#E01A3C}.sh-tick.build{background:repeating-linear-gradient(135deg,#F5B820 0 2px,#F9EAC1 2px 4px)}
+.sh-tick.done{background:#1B5FB0}.sh-tick.part{background:#3A7FCC;opacity:.6}.sh-tick.next{background:#E01A3C}
 .sh-tick.foc{height:18px}
 .sh-thumb{position:absolute;left:0;top:0;height:22px;border:1.5px solid #15100A;border-radius:7px;pointer-events:none;will-change:transform}
 .sh-cnt{font-size:12px;font-weight:800;color:#5A4735;white-space:nowrap}
@@ -65,7 +65,7 @@ const CSS = `
 .sh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;min-height:46px}
 .sh-s{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#5A4735;min-width:0}
 .sh-s u{flex:none;width:10px;height:10px;border-radius:50%;background:#E8DEC5;border:1.5px solid #B5A68B;text-decoration:none}
-.sh-s.done u{background:#1B5FB0;border-color:#0E3F7D}.sh-s.next u{background:#E01A3C;border-color:#A61026}.sh-s.build u{background:#F5B820;border-color:#C68F10}
+.sh-s.done u{background:#1B5FB0;border-color:#0E3F7D}.sh-s.next u{background:#E01A3C;border-color:#A61026}
 .sh-go{flex:none;height:46px;padding:0 20px!important;border-radius:999px;background:#E01A3C!important;color:#FBF6EC!important;font-size:15px;font-weight:800;box-shadow:0 3px 0 #A61026;transition:transform .12s}
 .sh-go:active{transform:translateY(2px)}
 .sh-go.again{background:#FDFAEF!important;color:#15100A!important;border:1.5px solid #15100A!important;box-shadow:0 3px 0 #E8DEC5}
@@ -270,13 +270,6 @@ function doorOpen(P, sk) {
   return `<g class="dop"><path d="M${o.x - 9},${o.y0}h${o.w + 18}l10,24h${-o.w - 38}z" fill="url(#sh-spill)"/><path d="${doorD(o.x, o.y0, o.w, o.h, o.arch)}" fill="url(#sh-inside)"/>`
     + `<path d="M${o.x},${o.y0}v${-o.h + (o.arch ? o.w * .32 : 0)}l${a},${o.arch ? -3 : 3}V${o.y0 - 3}z" fill="${sk ? '#D2C6AD' : '#3A2B1F'}" opacity=".85"/></g>`;
 }
-function scaffold() {
-  let s = '<g class="scf" stroke-linecap="round">';
-  s += '<path d="M2,0V-176M44,0V-176M88,0V-176M130,0V-176" stroke="#8A6A44" stroke-width="2"/><path d="M2,-60L44,-118M88,-60L130,-118M44,-2L88,-58" stroke="#B5946A" stroke-width="1.2"/>';
-  s += [-60, -118, -172].map((y) => `<rect x="-2" y="${y}" width="136" height="4" rx="1" fill="#F5B820"/><rect x="-2" y="${y + 4}" width="136" height="1.6" fill="#C68F10"/>`).join('');
-  s += '<path d="M104,-60V-118M114,-60V-118M104,-70h10M104,-82h10M104,-94h10M104,-106h10" stroke="#8A6A44" stroke-width="1.3"/><rect x="14" y="-131" width="12" height="13" rx="1.500" fill="#E01A3C"/></g>';
-  return s;
-}
 // the enamel plate over the door: the lesson's number and its theme
 function wrap2(t, lim = 12) {
   const w = t.split(' '); const out = ['']; for (const x of w) { if (out[out.length - 1] && (out[out.length - 1] + ' ' + x).length > lim && out.length < 2) out.push(x); else out[out.length - 1] += (out[out.length - 1] ? ' ' : '') + x; }
@@ -285,13 +278,13 @@ function wrap2(t, lim = 12) {
 }
 function signSvg(h, P, state) {
   const w = P.signW || 78, hh = 21, x = P.sign[0] - w / 2, y = P.sign[1], cap = h.kind === 'exit' ? 23 : 17, av = w - cap - 5;
-  const col = state === 'done' ? ['#FDFAEF', '#0E3F7D', '#1B5FB0', '#15100A'] : state === 'next' ? ['#FDFAEF', '#A61026', '#E01A3C', '#15100A'] : state === 'build' ? ['#FDFAEF', '#C68F10', '#F5B820', '#5A4735'] : ['#FBF6EC', '#9A8B70', '#A89A80', '#5A4735'];
+  const col = state === 'done' ? ['#FDFAEF', '#0E3F7D', '#1B5FB0', '#15100A'] : state === 'next' ? ['#FDFAEF', '#A61026', '#E01A3C', '#15100A'] : ['#FBF6EC', '#9A8B70', '#A89A80', '#5A4735'];
   let txt = '';
   const cx = x + cap + (w - cap) / 2;
   if (h.theme && h.theme.ka) { const t = h.theme.ka, fs = Math.min(13.5, av / (t.length * .64)); txt = `<text class="ka" x="${r1(cx)}" y="${r1(y + hh / 2 + fs * .36)}" font-size="${r1(fs)}" text-anchor="middle" fill="${col[3]}">${t}</text>`; }
   else { const lines = wrap2(h.label), mx = Math.max(...lines.map((l) => l.length)), fs = Math.min(lines.length > 1 ? 7.4 : 9, av / (mx * .57));
     txt = lines.map((l, i) => `<text x="${r1(cx)}" y="${r1(y + hh / 2 + fs * .36 + (lines.length > 1 ? (i - .5) * (fs + 1) : 0))}" font-size="${r1(fs)}" text-anchor="middle" fill="${col[3]}">${esc(l)}</text>`).join(''); }
-  const num = h.kind === 'exit' ? `${h.ex.done}/${h.ex.total}` : h.kind === 'scaffold' ? '' : String(h.n);
+  const num = h.kind === 'exit' ? `${h.ex.done}/${h.ex.total}` : String(h.n);
   return `<g class="sg" data-x="${P.sign[0]}" data-y="${y + hh / 2}" transform="translate(${P.sign[0]} ${y + hh / 2}) scale(1)"><g transform="translate(${-P.sign[0]} ${-(y + hh / 2)})">`
     + (P.hang ? `<path d="M${x + 8},${y}v-6M${x + w - 8},${y}v-6" stroke="#5A4735" stroke-width=".9"/>` : '')
     + `<rect x="${x}" y="${y + 1.4}" width="${w}" height="${hh}" rx="5" fill="#15100A" opacity=".16"/><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="5" fill="${col[0]}" stroke="${col[1]}" stroke-width="1.3"/>`
@@ -383,7 +376,6 @@ export function createStreet(root, opts = {}) {
   const houses = [];
   if (open) st.lessons.forEach((l, i) => houses.push({ kind: 'lesson', li: i, n: i + 1, lesson: l, theme: null, label: l.title || `Урок ${i + 1}` }));
   (st.exits || []).forEach((ex) => houses.push({ kind: 'exit', ex, label: ex.title }));
-  if (!open) for (let i = 0; i < 3; i++) houses.push({ kind: 'scaffold', label: 'Строим' });
   const passedSet = new Set(); if (open) st.lessons.forEach((l, i) => { if (l.passed) passedSet.add(i); });
   houses.forEach((h, k) => {
     const R = rng(seed0 + k * 7919), type = mix[k % mix.length], pals = PALS[type];
@@ -399,7 +391,7 @@ export function createStreet(root, opts = {}) {
   });
   const lvl = (h) => (h.kind === 'lesson' ? (passedSet.has(h.li) ? 2 : 0) : h.kind === 'exit' ? (h.ex.done >= h.ex.total ? 2 : h.ex.done > 0 ? 1 : 0) : 0);
   const nextK = () => { let k = houses.findIndex((h) => h.kind === 'lesson' && !passedSet.has(h.li)); if (k < 0) k = houses.findIndex((h) => h.kind === 'exit' && h.ex.done < h.ex.total); return k; };
-  const stateOf = (h) => (h.kind === 'scaffold' ? 'build' : lvl(h) === 2 ? 'done' : h.k === nextK() ? 'next' : lvl(h) === 1 ? 'part' : 'todo');
+  const stateOf = (h) => (lvl(h) === 2 ? 'done' : h.k === nextK() ? 'next' : lvl(h) === 1 ? 'part' : 'todo');
   const parts = (h, mode) => { const d = drawer(mode, h.o.pal), P = TYPES[h.o.type](d, h.o); return { d, P }; };
 
   // ---- the scene
@@ -448,7 +440,7 @@ export function createStreet(root, opts = {}) {
     const h = sl.h, o = h.o, level = lvl(h), state = stateOf(h), sk = parts(h, 'sk'), from = live ? live.from : level;
     sl.P = sk.P;
     const needSk = level === 0 || (live && live.from === 0), needPt = level > 0 || live;
-    sl.a.innerHTML = needSk ? yardStatic(sk.d, o, sk.P) + sk.P.back + sk.P.front + (h.kind === 'scaffold' ? scaffold() : '') : '';
+    sl.a.innerHTML = needSk ? yardStatic(sk.d, o, sk.P) + sk.P.back + sk.P.front : '';
     sl.a.style.display = needSk ? '' : 'none';
     let life = '';
     if (needPt) { const pt = parts(h, 'pt'); sl.b.innerHTML = yardStatic(pt.d, o, pt.P) + pt.P.back + windowsDyn(pt.P, o.pal, from >= 1 ? 1 : 0) + pt.P.front; life = lifeDyn(pt.P, o, from >= 2 ? 1 : 0); } else sl.b.innerHTML = '';
@@ -547,7 +539,6 @@ export function createStreet(root, opts = {}) {
   async function enter(k) {
     const h = houses[k];
     if (busy || dead || !h) return;
-    if (h.kind === 'scaffold') { sound.tock(300); sound.tock(260); say('Этот дом ещё строится'); return; }
     busy = true;
     focus(k);
     const sl = slots.get(k) || mount(k);
@@ -610,15 +601,14 @@ export function createStreet(root, opts = {}) {
   }
   // ---- the panel: the only UI of the street
   function paintName() { nameEl.lastChild.innerHTML = `${esc(st.title)}${levelPassed ? '<em>уровень сдан</em>' : ''}`; }
-  function paintTicks() { const nk = nextK(); houses.forEach((h, k) => { const s = stateOf(h); ticks[k].className = `sh-tick ${s === 'build' ? 'build' : s === 'done' ? 'done' : k === nk ? 'next' : s === 'part' ? 'part' : ''}${k === focusK ? ' foc' : ''}`; });
-    $('.sh-cnt').textContent = open ? `${passedSet.size} из ${st.lessons.length}` : 'строим'; }
+  function paintTicks() { const nk = nextK(); houses.forEach((h, k) => { const s = stateOf(h); ticks[k].className = `sh-tick ${s === 'done' ? 'done' : k === nk ? 'next' : s === 'part' ? 'part' : ''}${k === focusK ? ' foc' : ''}`; });
+    $('.sh-cnt').textContent = open ? `${passedSet.size} из ${st.lessons.length}` : `${(st.exits || []).reduce((q, x) => q + x.done, 0)} из ${(st.exits || []).reduce((q, x) => q + x.total, 0)}`; }
   function paintPanel() {
     const h = houses[focusK]; if (!h) return;
     const s = stateOf(h), t = $('.sh-t'), ss = $('.sh-s');
-    t.innerHTML = h.kind === 'lesson' ? `<i>Урок ${h.n} · </i>${esc(h.label)}` : h.kind === 'exit' ? `<i>Старая тема · </i>${esc(h.ex.title)}${h.ex.ka ? ` <span style="font-family:var(--font-ka)">${esc(h.ex.ka)}</span>` : ''}` : '<i>Дом строится · </i>уроки этой станции ещё пишем';
+    t.innerHTML = h.kind === 'lesson' ? `<i>Урок ${h.n} · </i>${esc(h.label)}` : `<i>Тема · </i>${esc(h.ex.title)}${h.ex.ka ? ` <span style="font-family:var(--font-ka)">${esc(h.ex.ka)}</span>` : ''}`;
     ss.className = `sh-s ${s === 'part' ? 'done' : s}`;
-    ss.lastChild.textContent = h.kind === 'exit' ? `${h.ex.done} из ${h.ex.total} ${plural(h.ex.total)}` : s === 'done' ? 'Пройден' : s === 'next' ? 'Следующий по порядку' : s === 'build' ? 'Уроки пишем' : 'Не пройден';
-    goBtn.hidden = h.kind === 'scaffold';
+    ss.lastChild.textContent = h.kind === 'exit' ? `${h.ex.done} из ${h.ex.total} ${plural(h.ex.total)}` : s === 'done' ? 'Пройден' : s === 'next' ? 'Следующий по порядку' : 'Не пройден';
     goBtn.textContent = h.kind === 'exit' ? (h.ex.done >= h.ex.total ? 'Открыть ещё раз' : h.ex.done > 0 ? 'Продолжить тему' : 'Открыть тему') : s === 'done' ? 'Пройти ещё раз' : s === 'next' && passedSet.size > 0 ? 'Продолжить' : 'Начать';
     goBtn.classList.toggle('again', s === 'done');
     mm.setAttribute('aria-valuenow', focusK + 1);
@@ -658,8 +648,9 @@ export function createStreet(root, opts = {}) {
     setFocus(clamp(Math.round((c - 65 * S) / slot), 0, houses.length - 1), !dragging);
     const fk = slots.get(focusK); if (fk && !fk.el.classList.contains('foc')) fk.el.classList.add('foc');
     const tw = ticksEl.clientWidth || 300, total = houses.length * slot;
-    thumb.style.width = Math.max(14, (vw / total) * tw) + 'px';
-    thumb.style.transform = `translate3d(${r1(clamp(((c - vw / 2) / total) * tw, -2, tw - Math.max(14, (vw / total) * tw) + 2))}px,0,0)`;
+    const thW = Math.min(tw, Math.max(14, (vw / total) * tw));   // a street of one house: the frame is the whole strip, not wider
+    thumb.style.width = thW + 'px';
+    thumb.style.transform = `translate3d(${r1(thW >= tw ? 0 : clamp(((c - vw / 2) / total) * tw, -2, tw - thW + 2))}px,0,0)`;
     for (let j = 0; j < 2; j++) { const sp = slot * 2.4, q = p * 1.2 - vw / 2 - 78 * S * 1.2 + 22, i = Math.floor((q + 60) / sp) + j, x = i * sp - q; fgs[j].style.transform = `translate3d(${r1(x)}px,${Math.round(groundY + 30 * S - 170)}px,0)`; }
     for (let j = 0; j < 3; j++) { const sp = 230, q = p * 1.2, i = Math.floor((q + 70) / sp) + j, x = i * sp - q + ((i * 53) % 60); fgs[2 + j].style.transform = `translate3d(${r1(x)}px,${Math.round(groundY + 38 * S - 14 + (i % 2) * 6)}px,0)`; }
   }
