@@ -61,28 +61,6 @@ export function house(o) {
     }
   });
 }
-// builders' scaffolding to put over a house that is still being built
-export function scaffold(w, h) {
-  return sprite(w + 14, h + 14, w / 2 + 7, h + 10, (c) => {
-    const l = -w / 2 - 3, r = w / 2 + 3;
-    for (let y = 0; y > -h - 6; y -= 9) { R(c, l - 1, y - 1.4, w + 8, 1.5, '#C68F10'); }
-    for (let x = l; x <= r + 0.1; x += (r - l) / 3) R(c, x - 0.6, -h - 7, 1.2, h + 7, '#8A7A5C');
-    for (let y = 0; y > -h + 3; y -= 18) Ln(c, [[l, y], [l + (r - l) / 3, y - 9]], '#8A7A5C', 0.7);
-    R(c, l, -h - 9, (r - l) * 0.55, 3, '#E01A3C'); for (let x = l + 2; x < l + (r - l) * 0.55 - 2; x += 6) R(c, x, -h - 9, 3, 3, '#fff');
-  });
-}
-export function crane() {
-  return sprite(70, 96, 22, 92, (c) => {
-    E(c, 4, 1, 14, 4, 'rgba(70,50,16,.13)');
-    R(c, -5, -4, 10, 4, '#8A7A5C');
-    for (let y = -4; y > -78; y -= 8) { Ln(c, [[-2.5, y], [2.5, y - 8], [-2.5, y - 8]], '#E0A414', 0.9); }
-    R(c, -3, -80, 0.9, 76, '#C68F10'); R(c, 2.1, -80, 0.9, 76, '#C68F10');
-    R(c, -5, -86, 10, 7, '#F5B820'); R(c, -3, -84.5, 6, 3, '#FFF7DC');
-    Ln(c, [[-18, -84], [44, -84]], '#C68F10', 1.6); Ln(c, [[0, -92], [44, -84]], '#8A7A5C', 0.6); Ln(c, [[0, -92], [-18, -84]], '#8A7A5C', 0.6); R(c, -0.8, -92, 1.6, 8, '#C68F10');
-    R(c, -20, -84, 6, 5, '#8A7A5C');
-    Ln(c, [[30, -84], [30, -58]], '#5A4735', 0.6); R(c, 26.5, -58, 7, 5, '#E01A3C');
-  });
-}
 // ---------------------------------------------------------------- trees
 export function tree(kind, bloom, v = 0) {
   const G = bloom ? [['#7DB36B', '#5E9A55'], ['#8FBF6A', '#6BA552'], ['#6FAE7B', '#4F9364']][v % 3] : ['#E6DDC8', '#D6CBB2'], TR = bloom ? '#8E6B4A' : '#CFC4A8';
