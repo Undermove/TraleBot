@@ -213,11 +213,12 @@ test('сдача: 30 заданий, две ошибки — «У тебя A1»,
   expect(srv.audio.length).toBeGreaterThan(5)
   expect(srv.audio.filter((a) => a.status !== 200 && a.status !== 206)).toEqual([])
 
-  // прежний «Курс»: карточка «сдан» с датой, модули до рубежа — «по рубежу»
+  // «Курс»: карточка «сдан» с датой; «по рубежу» сказано один раз на уровень, у модулей до рубежа — галочки
   await page.getByTestId('exam-to-course').click()
   await expect(page.getByTestId('exam-card-A1-status')).toContainText('сдан')
   await expect(page.getByTestId('exam-card-A1-status')).toContainText('2026')
-  for (const id of ['alphabet-progressive', 'intro', 'numbers', 'my-day']) await expect(page.getByTestId(`module-by-exam-${id}`)).toHaveText('по рубежу')
+  await expect(page.getByTestId('level-by-exam-A1')).toContainText('по рубежу A1')
+  for (const id of ['alphabet-progressive', 'intro', 'numbers', 'my-day']) await expect(page.getByTestId(`module-by-exam-${id}`)).toBeVisible()
   await expect(page.getByTestId('module-by-exam-cases')).toHaveCount(0)
   await shot(page, '11-old-course-passed')
 
