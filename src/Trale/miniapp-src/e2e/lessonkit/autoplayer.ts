@@ -69,7 +69,11 @@ export async function mockGameApi(page: Page, moduleId: string, title: string, l
 
 /** Страница не прокручивается: всё задание на одном экране. */
 export async function expectNoScroll(page: Page, where = '') {
-  const over = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
+  // прокручиваться может и body (у него своя прокрутка из-за overflow-x), поэтому смотрим оба; экран сам
+  // подгоняется за кадр-другой (переписка ужимается, итог дорисовывается) — судим по устоявшемуся виду
+  const measure = () => page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - innerHeight)
+  let over = await measure()
+  for (let i = 0; over > 1 && i < 8; i++) { await page.waitForTimeout(150); over = await measure() }
   expect(over, `страница длиннее экрана на ${over}px ${where}`).toBeLessThanOrEqual(1)
 }
 

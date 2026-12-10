@@ -286,7 +286,7 @@ export function createKit(opts: KitOptions): Kit {
     const fit = () => {
       if (!chat.isConnected) return
       chat.style.maxHeight = 'none'
-      const over = document.documentElement.scrollHeight - innerHeight
+      const over = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - innerHeight
       chat.style.maxHeight = over > 0 ? Math.max(96, chat.offsetHeight - over) + 'px' : ''
       chat.scrollTop = chat.scrollHeight
     }
@@ -448,7 +448,7 @@ export function createKit(opts: KitOptions): Kit {
       // экрана, ужимаем окошко переписки (оно листается внутри), а не заставляем листать страницу
       const guard = setInterval(() => {
         if (!main) return
-        const over = document.documentElement.scrollHeight - innerHeight
+        const over = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - innerHeight
         if (over <= 0) return
         const chat = main.querySelector('.chat.live:not([hidden])')
         if (chat) { const h = chat.offsetHeight, nh = Math.max(96, h - over); if (nh < h) { chat.style.maxHeight = nh + 'px'; chat.scrollTop = chat.scrollHeight; return } }
