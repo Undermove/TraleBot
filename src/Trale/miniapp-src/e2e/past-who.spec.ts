@@ -47,6 +47,13 @@ test('past-who: в квартире один холст, верный жетон
   await expect(root).toBeVisible({ timeout: 20_000 })
   await expect(page.locator('.pw-room canvas')).toHaveCount(1)
   await expect(page.locator('.pw-token[data-go]')).toBeVisible()
+  // вещи, которые подсвечиваются вместе, не перекрывают друг друга: по каждой можно попасть пальцем
+  const boxes = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll<HTMLElement>('.pw-hit')].map((b) => { const r = b.getBoundingClientRect(); return [b.dataset.thing, [r.left, r.top, r.right, r.bottom]] })))
+  for (const [a, b] of [['khach', 'cup'], ['khach', 'cheese'], ['bread', 'cheese'], ['key', 'bag'], ['window', 'door'], ['door', 'cup'], ['in', 'bread'], ['cup', 'cheese'], ['phone', 'key'], ['phone', 'bag']]) {
+    const A = boxes[a], B = boxes[b]
+    expect(A[2] <= B[0] || B[2] <= A[0] || A[3] <= B[1] || B[3] <= A[1], `кнопки «${a}» и «${b}» перекрываются`).toBe(true)
+    expect(A[2] - A[0]).toBeGreaterThanOrEqual(44)
+  }
   // невиновный: «не я!», счёт не растёт
   const who = await root.getAttribute('data-who')
   await page.locator(`.pw-token:not([data-who="${who}"])`).first().click()

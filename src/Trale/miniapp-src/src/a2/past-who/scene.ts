@@ -12,23 +12,23 @@ import { makeRewards } from '../../lessonkit/scene/reward'
 import { isoBombora } from '../../lessonkit/puppets'
 
 const INK = '#2A1F18'
-const ROOM = { w: 6, d: 5, up: 3.1, hall: 3.8 }
+const ROOM = { w: 6, d: 5, up: 3.3, hall: 3.8 }
 // Вещи: где лежит (x, y, z), на какой мебели, где встаёт тот, кто к ней подошёл, картинка и картинка «пусто»
 const THINGS = {
-  khach: { p: [2.62, 2.92, 0.86], on: 'table', stand: [3.6, 2.95], ic: 'khach', gone: 'ate', size: 1.0 },
-  cup: { p: [1.95, 2.42, 0.86], on: 'table', stand: [1.95, 3.85], ic: 'coffee', gone: 'drank', size: 0.74 },
-  bread: { p: [0.42, 1.62, 0.92], on: 'counter', stand: [1.32, 1.62], ic: 'bread', size: 0.8 },
-  cheese: { p: [0.42, 3.3, 0.92], on: 'counter', stand: [1.32, 3.3], ic: 'cheese', size: 0.8 },
-  key: { p: [5.78, 0.04, 1.22], stand: [5.55, 0.9], ic: 'key', size: 0.56, wall: true },
+  khach: { p: [3.0, 2.15, 0.86], on: 'table', stand: [3.8, 2.15], ic: 'khach', gone: 'ate', size: 1.0 },
+  cup: { p: [1.75, 3.25, 0.86], on: 'table', stand: [1.75, 4.1], ic: 'coffee', gone: 'drank', size: 0.74 },
+  bread: { p: [0.42, 1.4, 0.92], on: 'counter', stand: [1.32, 1.4], ic: 'bread', size: 0.8 },
+  cheese: { p: [0.42, 3.9, 0.92], on: 'counter', stand: [1.25, 4.3], ic: 'cheese', size: 0.8 },
+  key: { p: [5.66, 0.04, 1.22], stand: [5.5, 0.9], ic: 'key', size: 0.56, wall: true },
   bag: { p: [5.4, 2.45, 0], stand: [4.6, 2.9], ic: 'bag', size: 0.92 },
   phone: { p: [4.35, 3.85, 0.62], on: 'console', stand: [4.35, 4.72], ic: 'phone', size: 0.62 },
   window: { p: [0.02, 2.5, 1.85], stand: [1.32, 2.5], fixed: true },
-  door: { p: [4.95, 0.02, 1.25], stand: [4.95, 0.9], fixed: true },
-  in: { p: [4.95, 0.9, 0.05], stand: [4.95, 0.9], fixed: true },
+  door: { p: [4.78, 0.02, 1.25], stand: [4.78, 0.9], fixed: true },
+  in: { p: [4.78, 0.9, 0.05], stand: [4.78, 0.9], fixed: true },
 }
 const BOXES = {
   counter: { x0: 0.04, y0: 1.0, x1: 0.8, y1: 4.2, z: 0.9 },
-  table: { x0: 1.5, y0: 2.0, x1: 3.1, y1: 3.35, z: 0.86 },
+  table: { x0: 1.35, y0: 1.75, x1: 3.35, y1: 3.6, z: 0.86 },
   console: { x0: 4.0, y0: 3.5, x1: 4.7, y1: 4.2, z: 0.62 },
 }
 const PAWN = { cat: '#9AA0A6', mom: '#D9A441', nino: '#E8604C', boy: '#3F7FD0', girl: '#5BAE62', man: '#34507A', woman: '#3E8E41' }
@@ -155,12 +155,12 @@ export function makeRoom(host, o) {
     // пробковая доска «Дела»
     poly(g, onR(2.35, 3.5, 1.35, 2.4), '#CF9F62', '#7A4E22', 3)
     // дверной проём: за дверью светло
-    poly(g, onR(4.4, 5.5, 0, 2.35), grad(g, P(4.4, 0, 2.35), P(5.5, 0, 0), state.evening ? [[0, '#2A3566'], [1, '#55407A']] : [[0, '#FFF6D8'], [1, '#F7DFA0']]), '#6A4A2A', 3)
+    poly(g, onR(4.25, 5.3, 0, 2.35), grad(g, P(4.25, 0, 2.35), P(5.3, 0, 0), state.evening ? [[0, '#2A3566'], [1, '#55407A']] : [[0, '#FFF6D8'], [1, '#F7DFA0']]), '#6A4A2A', 3)
     // крючок для ключа
-    const [hx, hy] = P(5.78, 0, 1.5); g.fillStyle = '#8A6A48'; g.fillRect(hx - 5, hy - 2, 10, 4); g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.arc(hx, hy + 4, 2.4, 0, Math.PI); g.stroke()
+    const [hx, hy] = P(5.66, 0, 1.5); g.fillStyle = '#8A6A48'; g.fillRect(hx - 5, hy - 2, 10, 4); g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.arc(hx, hy + 4, 2.4, 0, Math.PI); g.stroke()
     // коврик у двери и круглый ковёр под столом
-    poly(g, [P(4.5, 0.6), P(5.4, 0.6), P(5.4, 1.2), P(4.5, 1.2)], '#C5553F', '#7A2E1E', 1.2)
-    poly(g, [P(4.62, 0.7), P(5.28, 0.7), P(5.28, 1.1), P(4.62, 1.1)], null, '#F3C9A6', 1)
+    poly(g, [P(4.33, 0.6), P(5.23, 0.6), P(5.23, 1.2), P(4.33, 1.2)], '#C5553F', '#7A2E1E', 1.2)
+    poly(g, [P(4.45, 0.7), P(5.11, 0.7), P(5.11, 1.1), P(4.45, 1.1)], null, '#F3C9A6', 1)
     const [rx, ry] = P(2.3, 2.7); g.fillStyle = cozy >= 1 ? '#D8ECD3' : '#EADBB8'; g.strokeStyle = cozy >= 1 ? '#3E8E41' : '#C9B58A'; g.lineWidth = 1.2
     g.beginPath(); g.ellipse(rx, ry, cam.s * 1.55, cam.s * 0.78, 0, 0, 7); g.fill(); g.stroke()
   }
@@ -265,7 +265,7 @@ export function makeRoom(host, o) {
   async function replay({ thing, kind, who }) {
     const t = things[thing]; if (!t || !cam) return
     state.busy = true; t.hot = false
-    const doorway = [4.95, 0.12], mat = [4.95, 0.9], mid = [4.2, 2.2]
+    const doorway = [4.78, 0.12], mat = [4.78, 0.9], mid = [4.2, 2.2]
     const cols = ['#F5B820', '#E01A3C', '#1B5FB0', '#3E8E41']
     try {
       if (kind === 'come') {
@@ -277,7 +277,7 @@ export function makeRoom(host, o) {
         state.door = 0.38
         const a = spawn(who, mid, 0); await fade(a, 1, 0.15); await go(a, mat); SND.door(); await swing('door', 1)
         await hop(a, doorway, 0.5, 0.3); await fade(a, 0, 0.18); drop(a); await swing('door', 0); SND.shut(); kit?.haptic?.('snap')
-        rewards.bloom(...P(4.95, 0, 1.2), '#1B5FB0')
+        rewards.bloom(...P(4.78, 0, 1.2), '#1B5FB0')
       } else if (kind === 'open' || kind === 'close') {
         state[thing] = kind === 'open' ? 0 : 1; touch()
         const a = spawn(who, mid, 0); await fade(a, 1, 0.15); await go(a, t.stand)
@@ -312,14 +312,14 @@ export function makeRoom(host, o) {
   /** Серия из трёх: над столом загорается лампа, в окне — вечерний Батуми. */
   function glow(on) {
     if (state.lamp === on) return
-    state.lamp = on; state.evening = on; scene?.repaint(); if (on) { kit?.fx?.level?.(); rewards.bloom(...P(2.3, 2.65, 2.2), '#FFD65A') }
+    state.lamp = on; state.evening = on; scene?.repaint(); if (on) { kit?.fx?.level?.(); rewards.bloom(...P(2.35, 2.7, 1.9), '#FFD65A') }
   }
   /** «Дело закрыто»: на пробковую доску шлёпается ещё одно фото. */
   function pin(n) { state.pins = n; state.pinT = 0; tone(200, 0.1, 'sine', 0.2, 90); kit?.haptic?.('snap'); void anim(0.3, u => { state.pinT = u }) }
   /** Финал модуля: вся компания собирается за столом, под потолком загорается гирлянда. */
   async function feast() {
     setup([]); glow(true)
-    const seats = [['mom', [1.2, 2.3]], ['nino', [1.9, 3.75]], ['boy', [2.75, 3.75]], ['cat', [3.5, 2.9]]]
+    const seats = [['mom', [0.95, 2.6]], ['nino', [1.9, 4.05]], ['boy', [2.9, 4.05]], ['cat', [3.8, 2.7]]]
     for (const [who, to] of seats) { const a = spawn(who, [4.6, 2.6], 0); void fade(a, 1, 0.12); await go(a, to); a.say = '!'; later(() => { a.say = ''; touch() }, 500) }
     state.feast = 1; touch(); await pause(0.2)
     rewards.garland(P(0, 4.9, 2.9), P(0, 0.1, 2.9), 9); rewards.garland(P(0.1, 0, 2.9), P(5.9, 0, 2.9), 10)
@@ -372,12 +372,12 @@ export function makeRoom(host, o) {
       poly(g, q, state.evening ? 'rgba(160,180,230,.28)' : 'rgba(255,255,255,.34)', '#7A4E22', 2.4)
     }
     // дверь: петли слева, открывается в комнату
-    const dth = state.door * 1.35, dx = 4.4 + Math.cos(dth) * 1.1, dy = Math.sin(dth) * 1.1
-    poly(g, [P(4.4, 0, 0), P(dx, dy, 0), P(dx, dy, 2.35), P(4.4, 0, 2.35)], '#B9793F', '#6A3F1C', 1.8)
-    poly(g, [P(lerp(4.4, dx, 0.15), lerp(0, dy, 0.15), 1.3), P(lerp(4.4, dx, 0.85), lerp(0, dy, 0.85), 1.3), P(lerp(4.4, dx, 0.85), lerp(0, dy, 0.85), 2.1), P(lerp(4.4, dx, 0.15), lerp(0, dy, 0.15), 2.1)], '#CE9254', '#6A3F1C', 1)
-    const [kx, ky] = P(lerp(4.4, dx, 0.86), lerp(0, dy, 0.86), 1.08); g.fillStyle = '#F5B820'; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.arc(kx, ky, 2.6, 0, 7); g.fill(); g.stroke()
+    const dth = state.door * 1.35, dx = 4.25 + Math.cos(dth) * 1.05, dy = Math.sin(dth) * 1.05
+    poly(g, [P(4.25, 0, 0), P(dx, dy, 0), P(dx, dy, 2.35), P(4.25, 0, 2.35)], '#B9793F', '#6A3F1C', 1.8)
+    poly(g, [P(lerp(4.25, dx, 0.15), lerp(0, dy, 0.15), 1.3), P(lerp(4.25, dx, 0.85), lerp(0, dy, 0.85), 1.3), P(lerp(4.25, dx, 0.85), lerp(0, dy, 0.85), 2.1), P(lerp(4.25, dx, 0.15), lerp(0, dy, 0.15), 2.1)], '#CE9254', '#6A3F1C', 1)
+    const [kx, ky] = P(lerp(4.25, dx, 0.86), lerp(0, dy, 0.86), 1.08); g.fillStyle = '#F5B820'; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.arc(kx, ky, 2.6, 0, 7); g.fill(); g.stroke()
     // следы на коврике: кто-то пришёл
-    if (state.feet) { g.fillStyle = 'rgba(42,31,24,.55)'; for (const [fx, fy] of [[4.86, 0.78], [5.04, 0.98]]) { const [X, Y] = P(fx, fy); g.beginPath(); g.ellipse(X, Y, 3.6, 2, 0.5, 0, 7); g.fill() } }
+    if (state.feet) { g.fillStyle = 'rgba(42,31,24,.55)'; for (const [fx, fy] of [[4.69, 0.78], [4.87, 0.98]]) { const [X, Y] = P(fx, fy); g.beginPath(); g.ellipse(X, Y, 3.6, 2, 0.5, 0, 7); g.fill() } }
     // фото на пробковой доске
     for (let i = 0; i < Math.min(state.pins, 8); i++) {
       const last = i === state.pins - 1, u = last ? state.pinT : 1, [X, Y] = P(2.55 + (i % 4) * 0.25, 0, 2.15 - Math.floor(i / 4) * 0.42), s = cam.s * 0.2 * (last ? lerp(2.2, 1, ease(u)) : 1)
@@ -403,11 +403,11 @@ export function makeRoom(host, o) {
     }
     for (const k of ['window', 'door', 'in']) if (things[k].hot) drawHot(g, things[k], time)
     // лампа над столом
-    const [lx, ly] = P(2.3, 2.65, 2.3), [, ty] = P(2.3, 2.65, ROOM.up + 0.6)
-    g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.moveTo(lx, ty); g.lineTo(lx, ly - 8); g.stroke()
+    const [lx, ly] = P(2.35, 2.7, 1.95), [, ty] = P(2.35, 2.7, ROOM.up + 0.1)
+    g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.moveTo(lx, ty); g.lineTo(lx, ly - 10); g.stroke()
     if (state.lamp) { const gl = g.createRadialGradient(lx, ly + 6, 2, lx, ly + 6, cam.s * 1.5); gl.addColorStop(0, 'rgba(255,214,90,.55)'); gl.addColorStop(1, 'rgba(255,214,90,0)'); g.fillStyle = gl; g.fillRect(lx - cam.s * 1.5, ly - cam.s, cam.s * 3, cam.s * 2.6) }
-    poly(g, [[lx - 5, ly - 8], [lx + 5, ly - 8], [lx + 12, ly + 3], [lx - 12, ly + 3]], state.lamp ? '#FFD65A' : '#E8DEC5', INK, 1.4)
-    if (state.lamp) { g.fillStyle = '#FFF6D0'; g.beginPath(); g.ellipse(lx, ly + 3, 7, 2.6, 0, 0, 7); g.fill() }
+    poly(g, [[lx - 6, ly - 10], [lx + 6, ly - 10], [lx + 15, ly + 4], [lx - 15, ly + 4]], state.lamp ? '#FFD65A' : '#E8DEC5', INK, 1.6)
+    if (state.lamp) { g.fillStyle = '#FFF6D0'; g.beginPath(); g.ellipse(lx, ly + 4, 9, 3, 0, 0, 7); g.fill() }
     // частицы
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i]; p.t += dt; if (p.t >= p.life) { parts.splice(i, 1); continue }
@@ -433,7 +433,7 @@ export function makeRoom(host, o) {
 
   scene = createScene(host, {
     reduced,
-    layout(size) { dpr = size.dpr; cam = isoCamera(size.W, size.H, { w: ROOM.w, d: ROOM.d, up: ROOM.up + 0.35, sin: 0.5, pad: 4 }) },
+    layout(size) { dpr = size.dpr; cam = isoCamera(size.W, size.H, { w: ROOM.w, d: ROOM.d, up: ROOM.up + 0.3, sin: 0.6, pad: 9 }) },
     paint(g) { if (!boxSprites.table || boxSprites._s !== cam.s) { makeSprites(); boxSprites._s = cam.s; placeBtns() } paint(g) },
     frame,
   })

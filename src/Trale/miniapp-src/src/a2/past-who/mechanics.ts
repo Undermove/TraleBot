@@ -62,8 +62,9 @@ const caseLevel: Mechanic<CaseOpts> = (kit: Kit) => (stage, o, done) => {
   stage.replaceChildren(); kit.fill(stage)
   const head = $(`<div class="round pw-head"></div>`)
   const root = $(`<div class="pw-case"></div>`), room = $(`<div class="pw-room"><div class="pw-wait">Квартира Нино…</div></div>`), tray = $(`<div class="pw-tokens"></div>`)
+  const cue = $(`<p class="pw-cue" hidden></p>`)
   const spk = [kit.speaker(1), ...(o.pair ? [kit.speaker(3)] : [])]
-  root.append(...spk.map(s => s.el), room, tray); stage.append(head, root)
+  root.append(...spk.map(s => s.el), room, cue, tray); stage.append(head, root)
   let scene = null, KIND = {}, i = 0, solved = 0, streak = 0, busy = false, sel = null, cur = [], pending = [], cands = []
   const paint = () => { head.innerHTML = `${o.lbl ? o.lbl() + ' · ' : ''}Дел раскрыто: <b>${solved}</b><span class="pw-lamp${streak >= 3 ? ' on' : ''}">${[0, 1, 2].map(j => `<i class="${j < streak ? 'on' : ''}"></i>`).join('')}</span>` }
   const tokenOf = who => tray.querySelector(`.pw-token[data-who="${who}"]`)
@@ -99,10 +100,10 @@ const caseLevel: Mechanic<CaseOpts> = (kit: Kit) => (stage, o, done) => {
       return t
     }))
     paint(); setGo()
+    cue.hidden = !(o.guide && i === 0); if (!cue.hidden) cue.textContent = cands.length > 1 ? 'Кто это сделал? Перетащи его жетон на вещь' : 'Кто это сделал? Перетащи его жетон к двери'
     if (i === 0 && !o.lbl) kit.later(() => {
       if (busy || solved) return
       kit.ghost(tokenOf(cur[0].who), scene.btns[spot(cur[0].thing)])
-      if (o.guide) kit.tip(spk[0].el, 'Кто это сделал? Перетащи его жетон на вещь', 'below')
     }, 900)
   }
 
@@ -117,9 +118,10 @@ const caseLevel: Mechanic<CaseOpts> = (kit: Kit) => (stage, o, done) => {
       const b = tok.querySelector('.pw-bub'); b.textContent = DATA.PHRASES.me_ara.ka; b.hidden = false
       tok.classList.remove('no'); void tok.offsetWidth; tok.classList.add('no'); kit.say('me_ara')
       kit.later(() => { b.hidden = true; tok.classList.remove('no') }, 1500)
-    } else { kit.shake(tok); kit.tip(spk[0].el, 'Не та вещь. Перевод открыт — прочитай ещё раз', 'below') }
+    } else { kit.shake(tok); cue.textContent = 'Не та вещь. Перевод открыт — прочитай ещё раз'; cue.hidden = false }
   }
   async function right(c, tok) {
+    cue.hidden = true
     pending.splice(pending.indexOf(c), 1); tok.classList.add('used'); select(null)
     kit.fx.drop(); kit.fx.ok(); kit.burst(scene.btns[spot(c.thing)], 10)
     const j = cur.indexOf(c), L = lineOf(c.line)
@@ -162,20 +164,21 @@ const arrowLevel: Mechanic<ArrowOpts> = (kit: Kit) => (stage, o, done) => {
   const side = kit.deck(['a', 'b']), order = kit.deck([false, true])
   let r = 0, streak = 0
   const SAW = DID.dainakha[0]
+  kit.fill(stage)
   function round() {
     stage.replaceChildren(); kit.untip()
     const p = pairs[r], from = side(), au = from === 'a' ? p.a : p.b, ot = from === 'a' ? p.b : p.a, rev = o.swap ? order() : false
     const A = WHO[au], O = WHO[ot], key = `${rev ? 'sawr' : 'saw'}_${au}_${ot}`, audio = DATA.PHRASES[key] ? key : null
     const sfx = A.m.endsWith('მა') ? 'მა' : 'მ'
-    const who = `<span class="pw-w who" lang="ka">${A.m.slice(0, -sfx.length)}<i class="mk">${sfx}</i><small>${cyr(A.m)}</small></span>`
+    const who = `<span class="pw-w who" lang="ka"><span>${A.m.slice(0, -sfx.length)}<i class="mk">${sfx}</i></span><small>${cyr(A.m)}</small></span>`
     const verb = `<span class="pw-w" lang="ka">${SAW}<small>${cyr(SAW)}</small></span>`, obj = `<span class="pw-w" lang="ka">${O.ka}<small>${cyr(O.ka)}</small></span>`
-    const ru = `${A.ru[0].toUpperCase() + A.ru.slice(1)} ${A.f ? DID.dainakha[2] : DID.dainakha[1]} — ${O.ru === 'Нино' ? 'Нино' : ({ кот: 'кота', мальчик: 'мальчика', девочка: 'девочку', мама: 'маму', мужчина: 'мужчину', женщина: 'женщину' })[O.ru]}`
+    const ru = `${A.ru[0].toUpperCase() + A.ru.slice(1)} ${A.f ? DID.dainakha[2] : DID.dainakha[1]} ${O.ru === 'Нино' ? 'Нино' : ({ кот: 'кота', мальчик: 'мальчика', девочка: 'девочку', мама: 'маму', мужчина: 'мужчину', женщина: 'женщину' })[O.ru]}`
     const text = rev ? obj + verb + who : who + verb + obj
     const head = $(`<div class="round pw-head">${o.lbl ? o.lbl() + ' · ' : ''}Кто кого увидел? <span class="pw-streak">${[0, 1, 2, 3].map(j => `<i class="${j < streak % 4 || (streak && streak % 4 === 0) ? 'on' : ''}"></i>`).join('')}</span></div>`)
     const phrase = $(`<div class="pw-phrase${r < markN ? ' mk-on' : ''}${o.ear ? ' ear-only' : ''}"><div class="pw-words">${o.ear ? '<span class="hidden-txt">Слушай…</span>' : text}</div><button class="ear loud" aria-label="Послушать">${kit.EAR}</button></div>`)
     const tr = $(`<p class="pw-ru" hidden>${ru}</p>`)
     const hero = s => { const k = s === 'a' ? p.a : p.b, w = WHO[k]; return `<button class="pw-hero ${s}" data-side="${s}" aria-label="${w.ru}"><span class="pw-face">${kit.IC(k)}</span><b lang="ka">${w.ka}</b><small>${w.ru}</small></button>` }
-    const duel = $(`<div class="pw-duel" data-from="${from}"><svg class="pw-arrow" aria-hidden="true"><defs><marker id="pw-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><line marker-end="url(#pw-head)"/></svg>${hero('a')}${hero('b')}</div>`)
+    const duel = $(`<div class="pw-duel" data-from="${from}"><svg class="pw-arrow" aria-hidden="true"><defs><marker id="pw-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><line marker-end="url(#pw-head)"/></svg>${hero('a')}<span class="pw-verb" hidden>${kit.IC('saw')}<b lang="ka">${SAW}</b></span>${hero('b')}</div>`)
     stage.append(head, phrase, tr, duel)
     const line = duel.querySelector('line'), hs = { a: duel.querySelector('.pw-hero.a'), b: duel.querySelector('.pw-hero.b') }
     hs[from].dataset.go = '1'
@@ -193,11 +196,11 @@ const arrowLevel: Mechanic<ArrowOpts> = (kit: Kit) => (stage, o, done) => {
         over = true; delete hs[from].dataset.go; streak++
         kit.fx.ok(); kit.haptic('good'); duel.classList.add('ok'); hs[s].classList.add('wave'); hs[s === 'a' ? 'b' : 'a'].classList.add('seen'); kit.burst(hs[s === 'a' ? 'b' : 'a'].querySelector('.pw-face'), 12)
         phrase.classList.add('mk-on', 'got'); if (o.ear) { phrase.classList.remove('ear-only'); phrase.querySelector('.pw-words').innerHTML = text }
-        tr.hidden = false
+        tr.hidden = false; duel.querySelector('.pw-verb').hidden = false
         head.querySelectorAll('.pw-streak i').forEach((d, j) => d.classList.toggle('on', j < (streak % 4 || 4)))
         const hug = streak % 4 === 0
         if (hug) kit.later(() => { duel.classList.add('hug'); kit.fx.level(); kit.burst(duel, 22) }, 500) // четыре подряд — герои обнимаются
-        r++; kit.later(r < pairs.length ? round : done, hug ? 2300 : 1500)
+        r++; kit.later(r < pairs.length ? round : () => { kit.unfill(stage); done() }, hug ? 2300 : 1500)
       } else {
         streak = 0; kit.fx.bad(); duel.classList.add('snap'); head.querySelectorAll('.pw-streak i').forEach(d => d.classList.remove('on'))
         kit.later(() => { duel.classList.remove('snap'); draw([0, 0], [0, 0]) }, 380)
