@@ -381,8 +381,8 @@ const board = $('board'), bbig = $('bbig'), bru = $('bru'), bcan = $('bcan'), bg
 const boardY = spring(260, { stiffness: 200, damping: 19 }), boardBump = spring(0, { stiffness: 300, damping: 10 }), fillS = spring(0, { stiffness: 120, damping: 13 });
 let mode = 'hide', letters = [];
 const PEEK = 46;
-// one line about the place behind every arch: the further from the sea, the more Georgian is needed
-const PLACE = { A1: 'Дальше Тбилиси: грузинский нужен уже каждый день', A2: 'Дальше Мцхета и Кутаиси: по-русски говорят реже', B1: 'Дальше горы: в сёлах говорят только по-грузински', B2: 'Казбеги: в горном селе ты говоришь по-грузински' };
+// one line about the place behind every arch: only the place itself, never who speaks which language there
+const PLACE = { A1: 'Дальше Тбилиси: большой город и метро', A2: 'Дальше Мцхета и Кутаиси: старые столицы', B1: 'Дальше горы: сванские башни и перевалы', B2: 'Казбеги: конец линии, выше только горы' };
 const SAY = { read: ['Читаю', 'вывески и меню без переводчика'], meet: ['Знакомлюсь', 'и называю цены без запинки'], day: ['Рассказываю', 'про своё утро по-грузински'] };
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const words = (acc, rest) => `<span class="cm-acc">${acc}</span> ${rest}`;
