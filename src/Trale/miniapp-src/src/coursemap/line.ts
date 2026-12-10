@@ -8,7 +8,8 @@ import type { CatalogDto, ModuleDto } from '../types'
 // Названия станций и грузинские подписи — из прототипа (motion-lab …/course/_shared/line.js), подписи старых тем —
 // из ModuleMap.tsx. Новых грузинских слов здесь не добавлять.
 
-export interface LineLesson { key: string; moduleId: string; lessonId: number; title: string; passed: boolean }
+/** n — номер урока внутри своего модуля: у второго модуля станции счёт начинается заново. */
+export interface LineLesson { key: string; moduleId: string; moduleTitle: string; n: number; lessonId: number; title: string; passed: boolean }
 export interface LineExit { id: string; title: string; ka: string; done: number; total: number }
 export interface LineStation {
   kind: 'station'
@@ -129,9 +130,9 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
       const m = byId.get(id)
       if (!m) return []
       const done = new Set(completedLessons[id] ?? [])
-      return m.lessons.map((l) => {
+      return m.lessons.map((l, i) => {
         const key = lessonKey(id, l.id)
-        return { key, moduleId: id, lessonId: l.id, title: l.title, passed: closed || (forced ? key !== forced.except : done.has(l.id)) }
+        return { key, moduleId: id, moduleTitle: m.title, n: i + 1, lessonId: l.id, title: l.title, passed: closed || (forced ? key !== forced.except : done.has(l.id)) }
       })
     })
     const olds = [...d.old, ...(d.id === FALLBACK_STATION ? unplaced : [])]

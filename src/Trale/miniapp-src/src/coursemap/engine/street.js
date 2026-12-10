@@ -374,7 +374,11 @@ export function createStreet(root, opts = {}) {
   // ---- the houses of this street
   const mix = MIX[st.id] || MIX._;
   const houses = [];
-  if (open) st.lessons.forEach((l, i) => houses.push({ kind: 'lesson', li: i, n: i + 1, lesson: l, theme: null, label: l.title || `Урок ${i + 1}` }));
+  // The number of a lesson is its number inside its own module: the second module of a station starts from 1 again
+  // and is named («Кафе и рынок · урок 1»), the first one stays a plain «Урок N».
+  const firstModule = open && st.lessons[0] ? st.lessons[0].moduleId : null;
+  if (open) st.lessons.forEach((l, i) => { const n = l.n || i + 1, own = !l.moduleId || l.moduleId === firstModule;
+    houses.push({ kind: 'lesson', li: i, n, lesson: l, theme: null, label: l.title || `Урок ${n}`, tag: own || !l.moduleTitle ? `Урок ${n}` : `${l.moduleTitle} · урок ${n}` }); });
   (st.exits || []).forEach((ex) => houses.push({ kind: 'exit', ex, label: ex.title }));
   const passedSet = new Set(); if (open) st.lessons.forEach((l, i) => { if (l.passed) passedSet.add(i); });
   houses.forEach((h, k) => {
@@ -453,7 +457,7 @@ export function createStreet(root, opts = {}) {
     const d = sk.P.door;
     sl.glow.style.display = show ? '' : 'none';
     if (show) { const g = 70 * S, gs = sl.glow.style; gs.left = `${(d.x + d.w / 2) * S - g / 2}px`; gs.top = `${(d.y0 - d.h * .45) * S - g / 2}px`; gs.width = gs.height = `${g}px`; }
-    sl.hit.setAttribute('aria-label', `${h.kind === 'lesson' ? `Урок ${h.n}. ` : ''}${h.label}`);
+    sl.hit.setAttribute('aria-label', `${h.kind === 'lesson' ? `${h.tag}. ` : ''}${h.label}`);
     sl.state = state; sl.hit.dataset.state = state;
     if (levelPassed && !sl.gar) addGarland(sl, 1);
   }
@@ -606,7 +610,7 @@ export function createStreet(root, opts = {}) {
   function paintPanel() {
     const h = houses[focusK]; if (!h) return;
     const s = stateOf(h), t = $('.sh-t'), ss = $('.sh-s');
-    t.innerHTML = h.kind === 'lesson' ? `<i>Урок ${h.n} · </i>${esc(h.label)}` : `<i>Тема · </i>${esc(h.ex.title)}${h.ex.ka ? ` <span style="font-family:var(--font-ka)">${esc(h.ex.ka)}</span>` : ''}`;
+    t.innerHTML = h.kind === 'lesson' ? `<i>${esc(h.tag)} · </i>${esc(h.label)}` : `<i>Тема · </i>${esc(h.ex.title)}${h.ex.ka ? ` <span style="font-family:var(--font-ka)">${esc(h.ex.ka)}</span>` : ''}`;
     ss.className = `sh-s ${s === 'part' ? 'done' : s}`;
     ss.lastChild.textContent = h.kind === 'exit' ? `${h.ex.done} из ${h.ex.total} ${plural(h.ex.total)}` : s === 'done' ? 'Пройден' : s === 'next' ? 'Следующий по порядку' : 'Не пройден';
     goBtn.textContent = h.kind === 'exit' ? (h.ex.done >= h.ex.total ? 'Открыть ещё раз' : h.ex.done > 0 ? 'Продолжить тему' : 'Открыть тему') : s === 'done' ? 'Пройти ещё раз' : s === 'next' && passedSet.size > 0 ? 'Продолжить' : 'Начать';

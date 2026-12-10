@@ -546,6 +546,14 @@ test('«Город» на карте ведёт в уроки «По город�
   expect(houses.filter((h) => h.kind === 'exit').map((h) => h.moduleId).sort()).toEqual(['cafe', 'cases', 'taxi'])
   await expect(page.getByTestId('course-house-0')).toHaveAttribute('data-state', 'done')
   await expect(page.getByTestId('course-house-1')).toHaveAttribute('data-state', 'next')
+  // номер урока — внутри своего модуля: первый урок «Кафе и рынок» не «Урок 16», а «Кафе и рынок · урок 1»
+  await expect(page.getByTestId('course-street-title')).toHaveText('Урок 2 · Город 2')
+  await page.evaluate(() => (window as any).__courseMap.hooks.street().focus(15))
+  await expect(page.getByTestId('course-street-title')).toHaveText('Кафе и рынок · урок 1 · Еда 1')
+  await page.evaluate(() => (window as any).__courseMap.hooks.street().focus(14))
+  await expect(page.getByTestId('course-street-title')).toHaveText('Урок 15 · Город 15')
+  await page.evaluate(() => (window as any).__courseMap.hooks.street().focus(1))
+  await expect(page.getByTestId('course-street-title')).toHaveText('Урок 2 · Город 2')
   // следующий дом — второй урок «По городу»: открывается сразу игрой модуля
   await page.getByTestId('course-street-go').click()
   await expect(page.locator('.md.city')).toBeVisible({ timeout: 10_000 })
