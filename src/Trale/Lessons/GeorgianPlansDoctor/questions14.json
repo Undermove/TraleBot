@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-doctor-14",
+  "title": "Нашёл! — ვიპოვე",
+  "lexicon": [
+    {
+      "lemma": "ვიპოვე",
+      "ru": "я нашёл"
+    },
+    {
+      "lemma": "საელჩო",
+      "ru": "посольство"
+    },
+    {
+      "lemma": "ტელეფონი",
+      "ru": "телефон"
+    },
+    {
+      "lemma": "ჩანთა",
+      "ru": "сумка"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansdoctor14_q01",
+      "lemma": "ვიპოვე",
+      "question": "Как сказать «я нашёл»?",
+      "options": [
+        "საელჩო",
+        "ტელეფონი",
+        "ვიპოვე",
+        "ჩანთა"
+      ],
+      "answer_index": 2,
+      "explanation": "«ვიპოვე» (вип’овэ) — я нашёл.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "plansdoctor14_q02",
+      "lemma": "საელჩო",
+      "question": "Что значит «საელჩო»?",
+      "options": [
+        "я нашёл",
+        "посольство",
+        "телефон",
+        "сумка"
+      ],
+      "answer_index": 1,
+      "explanation": "«საელჩო» (саэлчо) — посольство.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "plansdoctor14_q03",
+      "lemma": "ტელეფონი",
+      "question": "Как сказать «телефон»?",
+      "options": [
+        "ტელეფონი",
+        "ვიპოვე",
+        "საელჩო",
+        "ჩანთა"
+      ],
+      "answer_index": 0,
+      "explanation": "«ტელეფონი» (т’элэпони) — телефон.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "plansdoctor14_q04",
+      "lemma": "ჩანთა",
+      "question": "Что значит «ჩანთა»?",
+      "options": [
+        "я нашёл",
+        "посольство",
+        "телефон",
+        "сумка"
+      ],
+      "answer_index": 3,
+      "explanation": "«ჩანთა» (чанта) — сумка.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

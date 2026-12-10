@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-doctor-4",
+  "title": "Глаз, ухо, зуб — თვალი, ყური, კბილი",
+  "lexicon": [
+    {
+      "lemma": "თვალი",
+      "ru": "глаз"
+    },
+    {
+      "lemma": "ყური",
+      "ru": "ухо"
+    },
+    {
+      "lemma": "კბილი",
+      "ru": "зуб"
+    },
+    {
+      "lemma": "სტკივა",
+      "ru": "у него болит"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansdoctor4_q01",
+      "lemma": "თვალი",
+      "question": "Как сказать «глаз»?",
+      "options": [
+        "თვალი",
+        "ყური",
+        "კბილი",
+        "სტკივა"
+      ],
+      "answer_index": 0,
+      "explanation": "«თვალი» (твали) — глаз.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdoctor4_q02",
+      "lemma": "ყური",
+      "question": "Что значит «ყური»?",
+      "options": [
+        "глаз",
+        "зуб",
+        "у него болит",
+        "ухо"
+      ],
+      "answer_index": 3,
+      "explanation": "«ყური» (къури) — ухо.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdoctor4_q03",
+      "lemma": "კბილი",
+      "question": "Как сказать «зуб»?",
+      "options": [
+        "თვალი",
+        "ყური",
+        "კბილი",
+        "სტკივა"
+      ],
+      "answer_index": 2,
+      "explanation": "«კბილი» (к’били) — зуб.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdoctor4_q04",
+      "lemma": "სტკივა",
+      "question": "Что значит «სტკივა»?",
+      "options": [
+        "глаз",
+        "у него болит",
+        "ухо",
+        "зуб"
+      ],
+      "answer_index": 1,
+      "explanation": "«სტკივა» (ст’к’ива) — у него болит.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    }
+  ]
+}
