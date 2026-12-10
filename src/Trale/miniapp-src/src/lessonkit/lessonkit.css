@@ -58,3 +58,34 @@
 .md .lk-goal small { color: #7A6B52; }
 /* метка времени на картинке дела */
 .md svg.lk-time { width: 24px; height: 24px; flex: none; }
+
+/* ───────── Высокий экран: шаг начинается под шапкой, лишнюю высоту забирает поле игры ─────────
+   Шаг на весь экран (kit.fill) получает всю высоту до низа экрана. Механике с полем постоянного размера девать её
+   было некуда: на 390×844 игра висела посередине или у нижнего края, а над ней оставалось 130–230 px пустоты
+   (и столько же под ней). Правило одно для всех механик: первая строка шага стоит сразу под шапкой, поле игры
+   (листок, лента, улица, квартира, таблетница) растёт, то, чем отвечают, идёт сразу за полем.
+   Только для высоких экранов: на 700 и ниже лишней высоты нет, там всё остаётся как было. */
+@media (min-height: 760px) {
+  /* корни механик, которые ставили содержимое по центру */
+  .md.lk .stage.fill > .tl, .md.lk .stage.fill > .wk, .md.lk .stage.fill > .pd-pillbox { justify-content: flex-start; }
+  /* «Штамп»: листок не прижат к низу, строки выше, картинки и слова крупнее */
+  .md.lk .stage.fill > .py-sheet { margin-top: 0; }
+  .md.lk .stage.fill > .py-tray { margin-bottom: 0; }
+  .md.lk .py-row { min-height: clamp(88px, 14.5vh, 132px); grid-template-columns: 74px 1fr; }
+  .md.lk .py-row .py-ic svg { width: 70px; height: 70px; }
+  .md.lk .py-txt b { font-size: 24px; }
+  .md.lk .py-txt small { font-size: 13px; }
+  /* «Лента времени»: лента выше, ось остаётся посередине */
+  .md.lk .tl-tape { height: clamp(212px, 46dvh, 420px); --ax: 46%; }
+  /* «Улица недели»: улица растёт вместе с экраном */
+  .md.lk .wk > .wk-mid { max-height: 52dvh; }
+  .md.lk .wk[data-days="5"] > .wk-mid { max-height: 48dvh; }
+  .md.lk .wk[data-days="7"] > .wk-mid { max-height: 44dvh; }
+  /* «Кто это сделал» и «Кто кого»: квартира и сцена выше */
+  .md.lk .pw-case > .pw-room { max-height: 132vw; }
+  .md.lk .stage.fill > .pw-duel { max-height: min(60vh, 540px); }
+  /* «Таблетница»: счёт под шапкой, ячейки выше, блистеры сразу под таблетницей */
+  .md.lk .pd-pillbox > .round, .md.lk .pd-pillbox > .pd-blisters { margin-bottom: 0; }
+  .md.lk .pd-cell { height: clamp(132px, 24dvh, 210px); }
+  .md.lk .pd-blister { max-width: 156px; gap: 7px; padding: 10px 9px; }
+}

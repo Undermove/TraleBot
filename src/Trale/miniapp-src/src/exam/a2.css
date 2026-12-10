@@ -236,6 +236,28 @@
   .xa-words { gap: 5px; }
   .xa-word { min-height: 40px; min-width: 44px; padding: 3px 8px; font-size: 16px; }
 }
+/* Высокий экран (390×844 и выше): между условием и ответами оставалось 350–500 px пустоты — условие стояло под шапкой,
+   ответы у кнопки. Теперь задание распределяется по высоте: всё крупнее, варианты ответа выше, а то, что слушают и
+   читают (запись, текст, реплика, поле), стоит посередине свободного места. Ответы остаются под большим пальцем. */
+@media (min-height: 760px) {
+  .xa { --gap: 16px; --prompt: 20px; --geo: 25px; --opt: 62px; --btn: 58px; }
+  .xa-body { padding-top: 22px; }
+  .xa-body > :not(.xa-kind):not(.xa-prompt):not(.xa-timer-row):not(.xa-opts):not(.xa-chips):not(.xa-tray):not(.xa-digits):not(.xa-grow):not(.xa-kbd) { margin-block: auto; }
+  .xa-opts { gap: 12px; }
+  .xa-opts:not(.row) .xa-opt { font-size: 17px; padding: 10px 16px; }
+  .xa-opt[lang='ka'] { font-size: 20px; }
+  .xa-ear:not(.sm) { width: 104px; height: 104px; }
+  .xa-ear:not(.sm) svg { transform: scale(1.3); }
+  .xa-listen { gap: 10px; }
+  .xa-text { font-size: 17px; line-height: 1.55; }
+  .xa-card { padding: 16px 18px; }
+  .xa-tile { min-height: 50px; font-size: 20px; padding: 6px 15px; }
+  .xa-tray { gap: 10px; }
+  .xa-answer { min-height: 62px; }
+  .xa-pair { min-height: 60px; }
+  .xa-chip { min-height: 50px; font-size: 15px; }
+  .xa-word { min-height: 52px; font-size: 21px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .xa-fb, .xa-ear.playing::after, .xa-caret::after { animation: none; }
 }

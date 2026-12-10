@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest'
+// @ts-ignore — тесты идут в Node, а типов Node в мини-аппе нет
+import { readFileSync } from 'node:fs'
+// @ts-ignore
+import { resolve } from 'node:path'
 import { MECHANICS, mechanicOf } from '../lessonkit/recall'
 import type { GameEngine, LessonCtx, LessonDef } from '../lessonkit/types'
 import pastYesterday from './past-yesterday/engine'
@@ -59,5 +63,23 @@ describe('A2 после слияния', () => {
     for (const id of MERGED) expect(Object.keys((MECHANICS as Record<string, object>)[id]).length, id).toBeGreaterThan(0)
     for (const name of ['past-yesterday.trailLevel', 'past-yesterday.stampLevel', 'past-who.caseLevel', 'past-who.arrowLevel', 'plans-tomorrow.weekLevel', 'plans-tomorrow.timelineLevel'])
       expect(mechanicOf(name), name).toBeTruthy()
+  })
+
+  it('обязательные параметры чужих механик переданы: без них механика падает на первом же кадре', () => {
+    // чего механика не переживёт без значения: stampLevel — rows, timelineLevel — cards, weekLevel — plans
+    const MUST: Record<string, string> = { 'past-yesterday.stampLevel': 'rows', 'plans-tomorrow.timelineLevel': 'cards', 'plans-tomorrow.weekLevel': 'plans' }
+    const bad: string[] = []
+    let calls = 0
+    for (const id of MERGED) {
+      // @ts-ignore
+      const src: string = readFileSync(resolve(__dirname, id, 'engine.ts'), 'utf8')
+      for (const m of src.matchAll(/recall\.(?:use|part)\('([\w-]+\.\w+)',\s*\{([^}]*)/g)) {
+        calls++
+        const need = MUST[m[1]]
+        if (need && !new RegExp(`\\b${need}:`).test(m[2])) bad.push(`${id}: ${m[1]} без ${need}`)
+      }
+    }
+    expect(calls).toBeGreaterThanOrEqual(25)
+    expect(bad).toEqual([])
   })
 })

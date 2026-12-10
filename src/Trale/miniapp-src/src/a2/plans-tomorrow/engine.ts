@@ -382,7 +382,7 @@ const PLAN: LessonFactory[] = [
       { name: 'С ს или без', run: S.sortRounds({ cards: sCards(), zones: Z_S, intro: 'Делаю и сделаю — вещь с ს. Сделал — без' }) },
       { name: 'Смесь', run: mixed([
         P.of('weekLevel', week, { days: 5, plans: [plan('shabats', 'go_sea')] }),
-        recall.part('past-yesterday.stampLevel', { stamps: 2 }, P.sort(() => timeCards(1), Z_TIME)),
+        recall.part('past-yesterday.stampLevel', { rows: ['coffee', 'tea', 'khach'], stamps: 2 }, P.sort(() => timeCards(1), Z_TIME)),
         P.nino(N_WHAT, chat),
         recall.random(),
       ]) },

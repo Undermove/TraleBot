@@ -241,7 +241,8 @@ async function expectNoScroll(page: Page, what: string) {
     const kids = body ? [...body.children].filter((c) => (c as HTMLElement).offsetParent !== null && !c.classList.contains('xa-grow')) : []
     const lastBottom = kids.length ? Math.max(...kids.map((c) => c.getBoundingClientRect().bottom)) : 0
     return {
-      doc: doc.scrollHeight - window.innerHeight, wide: doc.scrollWidth - window.innerWidth,
+      // прокручиваться может и body (у него своя прокрутка из-за overflow-x) — смотрим оба
+      doc: Math.max(doc.scrollHeight, document.body.scrollHeight) - window.innerHeight, wide: doc.scrollWidth - window.innerWidth,
       inner: body ? body.scrollHeight - body.clientHeight : 0,
       over: body && foot ? lastBottom - foot.top : 0,
       right: kids.length ? Math.max(...kids.map((c) => c.getBoundingClientRect().right)) - window.innerWidth : 0,
