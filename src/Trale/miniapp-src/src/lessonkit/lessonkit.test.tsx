@@ -15,6 +15,11 @@ import { MODULE_SECTIONS } from './acts'
 import { A2_MODULES, A2_MODULE_IDS } from './modules'
 import { clipUrl, createKit, COURSE_ORDER, DECKS, MUST_RECALL, pickKeys, vocOf } from '.'
 import { checkModule, georgianOf, lessonsOf } from './testkit'
+import { timeBadge, timed } from './timeBadge'
+import { townFront, townRoute } from './scene/town'
+import { isoDir } from './puppets'
+import { isoCamera } from './scene/iso'
+import { BASE_ICONS } from './icons'
 import demo from './demo/engine'
 import { DATA as DEMO_DATA } from './demo/data'
 
@@ -200,15 +205,17 @@ describe('демонстрационный урок набора (только �
     expect(container.querySelector('.md.city.lk')).toBeTruthy()
     expect(container.querySelector('.md .lvl')?.textContent).toContain('Разминка')
     expect(container.querySelectorAll('.md .steps i')).toHaveLength(6)
+    expect(isGameLesson('lk-demo', 2)).toBe(true)
     expect(container.querySelector('.md .game')?.getAttribute('data-mech')).toBe('bubbleRounds')
   })
 
   it('проверка данных: первый шаг — разминка, соседние шаги разные, запасной шаг виден', () => {
-    const [L] = lessonsOf(demo)
+    const [L, L2] = lessonsOf(demo)
+    expect(L2.mechs).toEqual(['pairsLevel', 'walkLevel'])
     expect(L.review).toBe(true)
     expect(L.mechs).toEqual(['bubbleRounds', 'episode', 'learnRow', 'sortRounds', 'mix', 'bubbleRounds'])
     expect(L.fallbacks).toEqual(['Штамп «сделано»'])
-    const strict = checkModule(demo, DEMO_DATA, { adds: [2] })
+    const strict = checkModule(demo, DEMO_DATA, { adds: [2, 0] })
     expect(strict.problems).toEqual(['урок 1: запасные шаги вместо чужих механик — Штамп «сделано»'])
     expect(checkModule(demo, DEMO_DATA, { allowFallback: true, hasClip: (d: string, id: string) => existsSync(`public/audio/${d}/${id}.m4a`) }).problems).toEqual([])
   })
@@ -231,5 +238,48 @@ describe('памятка строителю', () => {
     const blocks = [...readme.matchAll(/```ts\n([\s\S]*?)```/g)].map((m) => m[1].trim())
     expect(blocks.length).toBe(3)
     for (const b of blocks) expect(code.includes(b), b.slice(0, 60)).toBe(true)
+  })
+})
+
+describe('метка времени на картинке дела', () => {
+  it('отдельной картинкой и поверх картинки дела — одной SVG 64×64 с прежней обводкой', () => {
+    expect(timeBadge('past')).toContain('lk-time-past')
+    expect(timeBadge('future')).toContain('lk-time-future')
+    const src = BASE_ICONS.coffee, out = timed(src, 'past')
+    expect(out.match(/<svg/g)).toHaveLength(1)
+    expect(out).toContain('viewBox="0 0 64 64"')
+    expect(out).toContain('lk-timed-past')
+    const root = /^<svg\b([^>]*)>/.exec(src)![1]
+    for (const a of root.match(/\s(?:fill|stroke[\w-]*)="[^"]*"/g) ?? []) expect(out).toContain(a.trim())
+    expect(out).toContain(src.slice(src.indexOf('>') + 1, src.lastIndexOf('</svg>')))
+    expect(timed('не картинка', 'future')).toBe('не картинка')
+  })
+})
+
+describe('сцены: город для пешехода и камера', () => {
+  it('путь Бомборы идёт по тротуарам: в своём ряду — прямо, в другой ряд — через восточный тротуар', () => {
+    expect(townRoute(4, 4)).toEqual([townFront(4)])
+    expect(townRoute(3, 5)).toEqual([townFront(3), townFront(5)])
+    const r = townRoute(0, 8)
+    expect(r).toHaveLength(4)
+    expect(r[0]).toEqual(townFront(0)); expect(r[3]).toEqual(townFront(8))
+    // каждый отрезок — вдоль одной оси
+    for (let i = 1; i < r.length; i++) expect(r[i][0] === r[i - 1][0] || r[i][1] === r[i - 1][1]).toBe(true)
+  })
+
+  it('направление спрайта по шагу в мире', () => {
+    expect([isoDir(1, 0), isoDir(0, 1), isoDir(-1, 0), isoDir(0, -1)]).toEqual([0, 1, 2, 3])
+  })
+
+  it('камера комнаты: мир целиком в кадре, обратное преобразование возвращает точку', () => {
+    const cam = isoCamera(360, 300, { w: 100, d: 80, up: 40, sin: 0.5 })
+    for (const [x, y, z] of [[0, 0, 0], [100, 0, 0], [0, 80, 0], [100, 80, 0], [0, 0, 40], [100, 80, 40]]) {
+      const [X, Y] = cam.P(x, y, z)
+      expect(X).toBeGreaterThanOrEqual(0); expect(X).toBeLessThanOrEqual(360)
+      expect(Y).toBeGreaterThanOrEqual(0); expect(Y).toBeLessThanOrEqual(300)
+    }
+    const p = cam.P(30, 55)
+    const [x, y] = cam.inv(p[0], p[1])
+    expect(x).toBeCloseTo(30, 5); expect(y).toBeCloseTo(55, 5)
   })
 })

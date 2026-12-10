@@ -47,3 +47,14 @@
 @media (prefers-reduced-motion: reduce) {
   .md .reel .lk-sun, .md .reel .lk-cal.flip, .md .tword i.pre, .md .tword .pc { animation: none; }
 }
+
+/* ───────── сцены (lessonkit/scene): один холст и невидимые кнопки поверх ───────── */
+.md .lk-scene { position: absolute; left: 0; top: 0; display: block; }
+.md .lk-town { position: relative; overflow: hidden; }
+.md .lk-town .lk-lot { position: absolute; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.md .lk-town .lk-lot:focus-visible { background: rgb(245 184 32 / .35); }
+.md .lk-goal { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 8px 12px; margin: 0 0 8px; border: 2px solid var(--ink); border-radius: 14px; background: #FFFDF6; }
+.md .lk-goal b { font-size: 20px; }
+.md .lk-goal small { color: #7A6B52; }
+/* метка времени на картинке дела */
+.md svg.lk-time { width: 24px; height: 24px; flex: none; }
