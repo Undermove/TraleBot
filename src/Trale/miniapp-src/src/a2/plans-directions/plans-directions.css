@@ -56,7 +56,7 @@
 .md .fk-cue .ic svg { width: 100%; height: 100%; display: block; }
 .md .fk-cue > div { display: flex; flex-direction: column; min-width: 0; }
 .md .fk-cue b { font: 800 21px/1.15 var(--f-ui); }
-.md .fk-arena { --s: 300px; position: relative; flex: none; width: var(--s); height: var(--s); margin: 0 auto; touch-action: none; user-select: none; }
+.md .fk-arena { --s: 300px; position: relative; flex: none; width: var(--s); height: var(--s); margin: auto; touch-action: none; user-select: none; }
 .md .fk-ring { position: absolute; inset: 13%; border-radius: 50%; border: 2px dashed var(--edge); background: radial-gradient(circle, #fff 0 30%, var(--gold-wash) 31% 100%); }
 .md .fk-s { position: absolute; width: 27%; height: 27%; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; border-radius: 26%; border: 2.5px solid var(--c); background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 55%, #000); transition: transform .12s, opacity .25s; }
 .md .fk-s svg { width: 38%; height: 38%; }

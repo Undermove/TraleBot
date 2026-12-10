@@ -213,15 +213,17 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
     box(c, 5.78, 6, y, top, 0, 0.001, '#FBF1DE', '#FBF1DE', WALL_D[k])
   }
 
-  function paint() {
+  function paintLayers(night) {
     const mk = () => { const c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); const x = c.getContext('2d'); x.scale(dpr, dpr); return [c, x] }
-    let c
+    let c, back, front
     ;[back, c] = mk()
-    // небо, солнце, облака, море и горы вдали
+    // небо, солнце, облака, море и горы вдали (ночное небо дорисуем позади уже затемнённой картинки)
     const gy = P(0, 0, 4.2)[1]
-    c.fillStyle = grad(c, 0, gy, '#9FD3F2', '#EAF6FB'); c.fillRect(0, 0, W, gy)
-    c.fillStyle = '#FFE680'; c.beginPath(); c.arc(W * 0.86, Math.max(u * 2.2, gy * 0.14), u * 1.3, 0, 7); c.fill()
-    c.fillStyle = 'rgba(255,255,255,.85)'; for (const [fx, fy, r] of [[0.58, 0.12, 1.1], [0.64, 0.1, 1.5], [0.7, 0.13, 1.0], [0.3, 0.06, 0.9], [0.35, 0.05, 1.2]]) { c.beginPath(); c.ellipse(W * fx, Math.max(u, gy * fy + u), r * u * 1.3, r * u * 0.6, 0, 0, 7); c.fill() }
+    if (!night) {
+      c.fillStyle = grad(c, 0, gy, '#9FD3F2', '#EAF6FB'); c.fillRect(0, 0, W, gy)
+      c.fillStyle = '#FFE680'; c.beginPath(); c.arc(W * 0.86, Math.max(u * 2.2, gy * 0.14), u * 1.3, 0, 7); c.fill()
+      c.fillStyle = 'rgba(255,255,255,.85)'; for (const [fx, fy, r] of [[0.58, 0.12, 1.1], [0.64, 0.1, 1.5], [0.7, 0.13, 1.0], [0.3, 0.06, 0.9], [0.35, 0.05, 1.2]]) { c.beginPath(); c.ellipse(W * fx, Math.max(u, gy * fy + u), r * u * 1.3, r * u * 0.6, 0, 0, 7); c.fill() }
+    }
     c.fillStyle = '#9CC3A0'; c.beginPath(); c.moveTo(0, gy); for (let x = 0; x <= W; x += W / 12) c.lineTo(x, gy - u * (1.6 + 1.2 * Math.sin(x / W * 7 + 1))); c.lineTo(W, gy); c.fill()
     c.fillStyle = grad(c, gy - u * 0.9, gy, '#5FA8D3', '#8CC6E6'); c.fillRect(0, gy - u * 0.9, W, u * 0.9)
     // земля: тротуар, двор плиткой, улица
@@ -265,6 +267,19 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
       for (let i = 0; i <= 12; i += 2) { const a = BR(i / 12); line(c, [P(a[0], a[1], 1.7), P(a[0], a[1] + 1.1, 1.7)], '#A8361E', Math.max(1.4, u * 0.11)) }
       line(c, Array.from({ length: 13 }, (_, i) => { const a = BR(i / 12); return P(a[0], a[1] + 1.1, 1.7) }), '#C4472C', Math.max(2, u * 0.2))
     }
+    if (night) {
+      // вечер: всё нарисованное уходит в синюю полутень, позади — тёмное небо со звёздами и луной
+      c.globalCompositeOperation = 'source-atop'; c.fillStyle = grad(c, 0, H, 'rgba(14,22,70,.62)', 'rgba(26,24,74,.7)'); c.fillRect(0, 0, W, H)
+      c.globalCompositeOperation = 'destination-over'
+      const mx = W * 0.86, my = Math.max(u * 2.2, gy * 0.14)
+      c.fillStyle = '#FFF6D2'; c.beginPath(); c.arc(mx, my, u * 1.1, 0, 7); c.fill()
+      const halo = c.createRadialGradient(mx, my, u * 0.8, mx, my, u * 4.5); halo.addColorStop(0, 'rgba(255,246,210,.38)'); halo.addColorStop(1, 'rgba(255,246,210,0)'); c.fillStyle = halo; c.beginPath(); c.arc(mx, my, u * 4.5, 0, 7); c.fill()
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+      for (let i = 0; i < 70; i++) { const x = rnd() * W, y = rnd() * gy * 0.92, r = 0.5 + rnd() * 1.2; c.fillStyle = `rgba(255,255,255,${0.45 + rnd() * 0.55})`; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill() }
+      c.fillStyle = grad(c, 0, gy, '#070B2C', '#3A3378'); c.fillRect(0, 0, W, gy)
+      c.fillStyle = '#1B1A44'; c.fillRect(0, gy, W, H - gy)
+      c.globalCompositeOperation = 'source-over'
+    }
     // передний слой: то, что стоит перед героем
     ;[front, c] = mk()
     if (build >= 1) for (const k of [1, 2]) rail(c, 6.3, SX[k], k * FH, 0)
@@ -277,7 +292,13 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
       for (let i = 0; i <= 12; i += 2) { const a = BR(i / 12); line(c, [P(a[0], a[1], 0.2), P(a[0], a[1] + 1.1, 0.2)], '#A8361E', Math.max(1.4, u * 0.11)) }
       line(c, Array.from({ length: 13 }, (_, i) => { const a = BR(i / 12); return P(a[0], a[1] + 1.1, 0.2) }), '#C4472C', Math.max(2, u * 0.2))
     }
+    // фонарь под аркой ворот
+    { const [lx, ly] = P(15.35, 4.2, 1.2); line(c, [[lx, ly], [lx, ly + u * 0.5]], INK, 1.2); c.fillStyle = '#FFE08A'; c.strokeStyle = INK; c.lineWidth = 1; c.beginPath(); c.rect(lx - u * 0.28, ly + u * 0.5, u * 0.56, u * 0.7); c.fill(); c.stroke() }
+    if (night) { c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(14,22,70,.6)'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over' }
+    return [back, front]
   }
+  let nBack = null, nFront = null
+  function paint() { ;[back, front] = paintLayers(false); nBack = nFront = null; if (duskTo > 0 || dusk > 0) [nBack, nFront] = paintLayers(true) }
 
   // ───── живое: герои, след, окна, соседи, гирлянды, частицы ─────
   const actors = {}
@@ -303,6 +324,18 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
     }
     ctx.restore()
   }
+  // тёплый свет с ореолом — складывается с картинкой, поэтому светит и в темноте
+  const glow = (x, y, r, a, col = '255,214,110') => { if (a <= 0.01) return; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${Math.min(1, a)})`); g.addColorStop(0.45, `rgba(${col},${a * 0.4})`); g.addColorStop(1, `rgba(${col},0)`); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.globalCompositeOperation = 'source-over' }
+  // салют: крупные вспышки-шары из лучей (до трёх разом, 16 лучей в каждой)
+  let works = []
+  const RGB = ['255,200,60', '255,90,120', '120,190,255', '140,230,140', '255,160,70']
+  const drawWorks = (dt) => { works = works.filter((f) => { f.t += dt; const k = f.t / f.life; if (k >= 1) return false; if (k < 0) return true
+    const e = 1 - Math.pow(1 - k, 3), R = f.r * e, a = k < 0.6 ? 1 : 1 - (k - 0.6) / 0.4
+    if (k < 0.25) glow(f.x, f.y, f.r * 0.9, (1 - k / 0.25) * 0.8, f.c)
+    for (let i = 0; i < 16; i++) { const ang = i / 16 * Math.PI * 2 + f.rot, rr = R * (i % 2 ? 1 : 0.62), x = f.x + Math.cos(ang) * rr, y = f.y + Math.sin(ang) * rr + k * k * f.r * 0.28
+      const x2 = f.x + Math.cos(ang) * rr * 0.5, y2 = f.y + Math.sin(ang) * rr * 0.5 + k * k * f.r * 0.14; ctx.globalAlpha = a * 0.85; ctx.strokeStyle = `rgb(${f.c})`; ctx.lineWidth = Math.max(2, u * 0.2); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x, y); ctx.stroke(); ctx.globalAlpha = 1
+      glow(x, y, u * 1.5, a, f.c); ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, Math.max(2, u * 0.24), 0, 7); ctx.fill(); ctx.globalAlpha = 1 }
+    return true }); return works.length > 0 }
   const person = (x, y, col, now, k) => { // сосед: машет рукой
     const s = u * 0.9, sw = Math.sin(now / 160 + k) * 0.5
     ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - s * 0.5, y); ctx.lineTo(x - s * 0.5, y - s * 0.9); ctx.arc(x, y - s * 0.9, s * 0.5, Math.PI, 0); ctx.lineTo(x + s * 0.5, y); ctx.fill()
@@ -318,8 +351,9 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
     ctx.clearRect(0, 0, W, H)
     if (pop > 0) { pop = Math.max(0, pop - dt / 500); const s = 1 + Math.sin(pop * Math.PI) * 0.03; ctx.translate(W / 2, oy); ctx.scale(s, s); ctx.translate(-W / 2, -oy); busy = true }
     ctx.drawImage(back, 0, 0, W, H)
+    if (dusk > 0.01 && nBack) { ctx.globalAlpha = dusk; ctx.drawImage(nBack, 0, 0, W, H); ctx.globalAlpha = 1 }
     // окна светятся: этаж, куда дошёл герой; вечером — все
-    for (const k of [0, 1, 2]) { const a = Math.max(lit[k] ?? 0, dusk); if (a > 0.02 && (k === 0 || build >= 1)) { ctx.globalAlpha = a; const [p, q] = [P(3.9, k * FH + 3.3, 3), P(5.4, k * FH + 1.5, 3)]; ctx.fillStyle = '#FFD75A'; ctx.fillRect(p[0], p[1], q[0] - p[0], q[1] - p[1]); ctx.globalAlpha = a * 0.35; ctx.beginPath(); ctx.arc((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, u * 2.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1 } if (lit[k] > 0 && !duskTo) { lit[k] = Math.max(0, lit[k] - dt / 2600); busy = true } }
+    for (const k of [0, 1, 2]) { const a = Math.max(lit[k] ?? 0, dusk); if (a > 0.02 && (k === 0 || build >= 1)) { ctx.globalAlpha = a; const [p, q] = [P(3.9, k * FH + 3.3, 3), P(5.4, k * FH + 1.5, 3)]; ctx.fillStyle = '#FFD75A'; ctx.fillRect(p[0], p[1], q[0] - p[0], q[1] - p[1]); ctx.globalAlpha = 1; glow((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, u * 2.4, a * 0.4) } if (lit[k] > 0 && !duskTo) { lit[k] = Math.max(0, lit[k] - dt / 2600); busy = true } }
     // кабина лифта
     if (liftAt != null) { const [p, q] = [P(0.45, liftAt + 3.1, 3), P(1.75, liftAt, 3)]; ctx.fillStyle = '#FFF3C4'; ctx.fillRect(p[0], p[1], q[0] - p[0], q[1] - p[1]); ctx.strokeStyle = '#5F7488'; ctx.lineWidth = 2; ctx.strokeRect(p[0], p[1], q[0] - p[0], q[1] - p[1]) }
     // подсветка дорожек: верная — цветом приставки
@@ -343,14 +377,21 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
     ctx.drawImage(front, 0, 0, W, H)
     // вечер: дымка, гирлянда на крыше зажигается по лампочке
     if (dusk !== duskTo) { dusk += Math.sign(duskTo - dusk) * Math.min(Math.abs(duskTo - dusk), dt / 900); busy = true }
-    if (dusk > 0.01) { ctx.globalAlpha = dusk * 0.42; ctx.fillStyle = grad(ctx, 0, H, '#1B2A4A', '#5A3A6A'); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1
+    if (dusk > 0.01) {
+      if (nFront) { ctx.globalAlpha = dusk; ctx.drawImage(nFront, 0, 0, W, H); ctx.globalAlpha = 1 }
+      // свет рисуется поверх вечера: окна, комнаты, фонарь у ворот, витрина магазина
+      for (const k of [0, 1, 2]) if (k === 0 || build >= 1) { const [wx, wy] = P(4.65, k * FH + 2.4, 3); glow(wx, wy, u * 4.2, dusk * 0.55); const [rx, ry] = P(3.2, k * FH + 1.2, 1.5); glow(rx, ry, u * 3.4, dusk * 0.28) }
+      { const [lx, ly] = P(15.35, 4.2, 1.2); ctx.globalAlpha = dusk; ctx.fillStyle = '#FFE9A0'; ctx.fillRect(lx - u * 0.28, ly + u * 0.5, u * 0.56, u * 0.7); ctx.globalAlpha = 1; glow(lx, ly + u * 0.85, u * 3.6, dusk * 0.7) }
+      { const [sx, sy] = P(22.2, 2.2, 2.6); glow(sx, sy, u * 3.6, dusk * 0.4) }
+      if (build >= 4) for (const yy of [1.2, 4.2, 7]) for (const xx of [20.9, 22.9]) { const [gx, gy2] = P(xx + 0.55, yy + 0.75, 5.2); glow(gx, gy2, u * 1.6, dusk * 0.5) }
       const n = 14; if (garland < n) { garland = Math.min(n, garland + dt / 110); busy = true }
       const yTop = build >= 3 ? 3 * FH + 2.6 : build >= 1 ? 3 * FH + 0.4 : FH + 0.4, a = P(-0.2, yTop, 0), b = P(6.3, yTop, 0)
       ctx.strokeStyle = 'rgba(21,16,10,.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo((a[0] + b[0]) / 2, a[1] + u * 1.4, b[0], b[1]); ctx.stroke()
       for (let i = 0; i < Math.floor(garland); i++) { const t = (i + 0.5) / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + 4 * t * (1 - t) * u * 0.7, tw = 0.75 + 0.25 * Math.sin(now / 200 + i * 1.7); ctx.globalAlpha = 0.3 * tw; ctx.fillStyle = GARLAND[i % 5]; ctx.beginPath(); ctx.arc(x, y, u * 0.6, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(x, y, u * 0.22, 0, 7); ctx.fill() }
       if (duskTo > 0) busy = true }
-    // частицы (не больше 60): искры хода и салют финала
-    parts = parts.filter((p) => { p.t += dt; if (p.t > p.life) return false; p.vy += 0.00022 * dt * u; p.x += p.vx * dt; p.y += p.vy * dt; ctx.globalAlpha = 1 - p.t / p.life; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); ctx.globalAlpha = 1; busy = true; return true })
+    if (works.length && drawWorks(dt)) busy = true
+    // частицы (не больше 60): искры хода
+    parts = parts.filter((p) => { p.t += dt; if (p.t > p.life) return false; p.vy += 0.0006 * dt * u; p.x += p.vx * dt; p.y += p.vy * dt; ctx.globalAlpha = 1 - p.t / p.life; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); ctx.globalAlpha = 1; busy = true; return true })
     const ft = performance.now() - f0
     stats.times.push(ft); if (stats.times.length > 240) stats.times.shift(); stats.frames++
     if (stats.frames % 10 === 0) { const s = [...stats.times].sort((a, b) => a - b); stats.avg = s.reduce((a, b) => a + b, 0) / s.length; stats.p95 = s[Math.min(s.length - 1, Math.floor(s.length * 0.95))] }
@@ -362,23 +403,19 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
   function layout() {
     const r = el.getBoundingClientRect(); if (!r.width || !r.height) return
     W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1)
-    // камера: показываем ту часть дома, где идёт игра (o.view), — герой и дорожки крупнее
-    let x0 = -1, xw = 26.4, sceneH = 3 * FH + 4.4
+    // камера: по ширине — места, где идёт игра (o.view), по высоте — весь дом до крыши; сцена занимает всё место под фразой
+    let x0 = -1, xw = 26.4
+    const sceneH = 3 * FH + 3.4
     if (o.view?.length) {
-      const xs = o.view.map((n) => NODES[n][0]), ys = o.view.map((n) => NODES[n][1])
+      const xs = o.view.map((n) => NODES[n][0])
       const inHouse = o.view.some((n) => NODES[n][0] < 10 && n !== 'Y')
-      x0 = inHouse ? -1 : Math.max(-1, Math.min(...xs) - 4.4)
-      const x1 = Math.min(25.4, Math.max(...xs) + 3.4)
-      xw = Math.max(15, x1 - x0); if (x0 + xw > 25.4) x0 = Math.max(-1, 25.4 - xw)
-      const top = Math.max(...ys)
-      sceneH = top >= 2 * FH ? 3 * FH + 4.4 : top + 1.9 * FH + 1
+      x0 = inHouse ? -0.8 : Math.max(-0.8, Math.min(...xs) - 3.0)
+      const x1 = Math.min(25.4, Math.max(...xs) + 2.0)
+      xw = Math.max(12, x1 - x0); if (x0 + xw > 25.4) x0 = Math.max(-1, 25.4 - xw)
     }
-    // холст не выше, чем нужно сцене: лишнее место не превращается в пустое небо
-    const cap = Math.round(W * Math.max(0.62, Math.min(1.3, (sceneH + 4.6) / xw)))
-    if (host.style.maxHeight !== cap + 'px') { host.style.maxHeight = cap + 'px'; H = Math.min(H, cap) }
-    u = Math.min(W / xw, (H - 8) / (sceneH + 2.2))
+    u = Math.min(W / xw, (H - 8) / (sceneH + 3.4))
     ox = (W - xw * u) / 2 - x0 * u
-    oy = H - Math.max(1.9 * u, (H - sceneH * u) * 0.42)
+    oy = H - Math.max(2.6 * u, (H - sceneH * u) * 0.36)
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'
     paint()
     for (const n of Object.keys(NODES)) { const [x, y] = PN(n), b = btns[n], s = Math.max(40, u * 3.1); b.style.width = b.style.height = s + 'px'; b.style.left = x - s / 2 + 'px'; b.style.top = y - s * 0.78 + 'px'; b.hidden = !nodeOpen(n, build) || !seen(n) }
@@ -452,7 +489,8 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
     finish(party) {
       duskTo = 1; garland = 0; pop = 1
       ;[523, 659, 784, 1047, 1319].forEach((f, i) => later(() => tone(f, 0.22, 'triangle', 0.07), 300 + i * 140))
-      if (party) [0, 1, 2, 3, 4, 5, 6, 7].forEach((i) => later(() => { const [x, y] = P(0.4 + (i * 2.3) % 6.4, 3 * FH + 2.2 + (i % 3) * 0.9, 1); sparks(x, y, 14, GARLAND[i % 5], 3.4); tone(900 + (i % 4) * 120, 0.12, 'sine', 0.05) }, 700 + i * 400))
+      if (!nBack) [nBack, nFront] = paintLayers(true)
+      if (party && !reduced) [0, 1, 2, 3, 4, 5, 6].forEach((i) => later(() => { if (!alive) return; works.push({ x: W * (0.2 + ((i * 0.37) % 0.62)), y: Math.max(u * 4, P(0, 3 * FH + 6.5, 0)[1] * (0.5 + (i % 3) * 0.3) + u * 3), r: u * (5 + (i % 3) * 1.4), t: 0, life: 1500, c: RGB[i % 5], rot: i * 0.4 }); tone(700 + (i % 4) * 140, 0.14, 'sine', 0.06); later(() => tone(180, 0.2, 'triangle', 0.05), 120); kick() }, 600 + i * 520))
       kick()
     },
     setBuild(b, animate) {

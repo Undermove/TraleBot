@@ -262,7 +262,7 @@ export const flickLevel = (kit) => (stage, opts, done) => {
   const sockets = Object.fromEntries([...root.querySelectorAll('.fk-s')].map((s) => [s.dataset.d, s]))
   let alive = true; kit.onReset(() => { alive = false })
   // круг — квадрат, который целиком помещается под подсказкой
-  const fit = () => { if (!root.isConnected) return; const room = stage.getBoundingClientRect().bottom - arena.getBoundingClientRect().top - 4; arena.style.setProperty('--s', Math.max(190, Math.min(root.clientWidth, room, 340)) + 'px') }
+  const fit = () => { if (!root.isConnected) return; const prev = arena.previousElementSibling; const room = stage.getBoundingClientRect().bottom - (prev ? prev.getBoundingClientRect().bottom + 8 : arena.getBoundingClientRect().top) - 4; arena.style.setProperty('--s', Math.max(190, Math.min(root.clientWidth, room, 400)) + 'px') }
   fit(); later(fit, 80); const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null; ro?.observe(stage); kit.onReset(() => ro?.disconnect())
 
   let n = 0, streak = 0, best = store.get('pd-flick-best', 0), key = null, w = null, core = '', phase = 0, busy = false, first = true, left = time, over = false
