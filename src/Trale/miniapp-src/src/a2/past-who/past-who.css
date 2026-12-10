@@ -33,7 +33,7 @@
 .md .pw-bub[hidden] { display: none; }
 
 /* застолье под разбором финала */
-.md .pw-feast { position: relative; flex: none; height: min(270px, 34vh); border-radius: 20px; border: 2px solid var(--ink); overflow: hidden; background: linear-gradient(#27325E, #5A3F7A 70%, #E9DFC6); }
+.md .pw-feast { position: relative; flex: none; height: clamp(120px, 17vh, 170px); /* вместе с дипломом помещается в окошко разбора: застолье видно целиком без прокрутки */ border-radius: 20px; border: 2px solid var(--ink); overflow: hidden; background: linear-gradient(#27325E, #5A3F7A 70%, #E9DFC6); }
 .md .pw-feast canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .md .pw-feast .pw-hit { display: none; }
 .md .pw-qpics { display: flex; gap: 6px; margin-top: 6px; }

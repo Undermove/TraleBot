@@ -449,10 +449,14 @@ const RULES = {
 function feastCard() {
   const card = kit.$(`<div class="pw-feast" aria-label="Застолье в квартире Нино"></div>`)
   import('./scene').then(m => {
-    const room = m.makeRoom(card, { icon: (k: string) => kit.IC(k), cozy: 3, kit })
-    kit.onReset(() => room.destroy())
+    // сцену создаём, когда карточка уже стоит в разборе и знает свой размер — иначе холст меряется по пустому месту
     let n = 0
-    const go = () => { if (card.isConnected && card.clientHeight) kit.later(() => room.feast(), 500); else if (n++ < 60) kit.later(go, 400) }
+    const go = () => {
+      if (card.isConnected && card.clientHeight) {
+        const room = m.makeRoom(card, { icon: (k: string) => kit.IC(k), cozy: 3, kit })
+        kit.onReset(() => room.destroy()); kit.later(() => room.feast(), 500)
+      } else if (n++ < 60) kit.later(go, 400)
+    }
     go()
   })
   return card
