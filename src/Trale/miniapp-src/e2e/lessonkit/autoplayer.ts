@@ -271,3 +271,13 @@ export async function measureScene(page: Page, frames = 120): Promise<{ avg: num
     return await page.evaluate(() => { const s = (window as any).__sceneStats; return { avg: s.avg, p95: s.p95, frames: s.frames } })
   } finally { await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await cdp.detach() }
 }
+
+/** Замедлить процессор страницы (как Chrome DevTools «4× slowdown») на весь тест. */
+export async function throttleCpu(page: Page, rate = 4) {
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate })
+}
+/** Что сцены намерили к этому моменту (последние 240 кадров): среднее и 95-й процентиль времени кадра, мс. */
+export async function sceneStats(page: Page): Promise<{ avg: number; p95: number; frames: number }> {
+  return page.evaluate(() => { const s = (window as any).__sceneStats; return s ? { avg: s.avg, p95: s.p95, frames: s.frames } : { avg: 0, p95: 0, frames: 0 } })
+}
