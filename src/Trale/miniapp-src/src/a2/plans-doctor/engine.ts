@@ -13,6 +13,8 @@ import type { CareOpts, PillboxOpts } from './mechanics'
 
 const kit = createKit({ module: META.id, name: META.title, words: DATA.WORDS, icons: ART })
 const { S, P, recall } = kit
+// картинки, занятые у «Города»: аптека и кофе (слова aptiaqi и minda ссылаются на них по ключу)
+for (const [k, from] of [['pharmacy', 'city:pharmacy'], ['f_coffee', 'city:f_coffee']] as const) if (!ART[k]) ART[k] = kit.IC(from)
 const care = MECHANICS.careLevel(kit) as (stage: HTMLElement, o: CareOpts, done: () => void) => void
 const pillbox = MECHANICS.pillboxLevel(kit) as (stage: HTMLElement, o: PillboxOpts, done: () => void) => void
 
