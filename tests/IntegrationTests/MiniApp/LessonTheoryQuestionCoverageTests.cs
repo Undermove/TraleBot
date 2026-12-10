@@ -45,7 +45,8 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         "numbers",
         "present-tense",
         "pronouns",
-        "pronoun-declension"
+        "pronoun-declension",
+        "plans-doctor"
     };
 
     [Test]

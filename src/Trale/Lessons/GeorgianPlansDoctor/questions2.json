@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-doctor-2",
+  "title": "Руки, ноги, спина — ხელი, ფეხი, ზურგი",
+  "lexicon": [
+    {
+      "lemma": "ხელი",
+      "ru": "рука"
+    },
+    {
+      "lemma": "ფეხი",
+      "ru": "нога"
+    },
+    {
+      "lemma": "ზურგი",
+      "ru": "спина"
+    },
+    {
+      "lemma": "აქ მტკივა",
+      "ru": "здесь болит"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansdoctor2_q01",
+      "lemma": "ხელი",
+      "question": "Как сказать «рука»?",
+      "options": [
+        "ფეხი",
+        "ზურგი",
+        "ხელი",
+        "აქ მტკივა"
+      ],
+      "answer_index": 2,
+      "explanation": "«ხელი» (хэли) — рука.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdoctor2_q02",
+      "lemma": "ფეხი",
+      "question": "Что значит «ფეხი»?",
+      "options": [
+        "рука",
+        "нога",
+        "спина",
+        "здесь болит"
+      ],
+      "answer_index": 1,
+      "explanation": "«ფეხი» (пэхи) — нога.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdoctor2_q03",
+      "lemma": "ზურგი",
+      "question": "Как сказать «спина»?",
+      "options": [
+        "ზურგი",
+        "ხელი",
+        "ფეხი",
+        "აქ მტკივა"
+      ],
+      "answer_index": 0,
+      "explanation": "«ზურგი» (зурги) — спина.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdoctor2_q04",
+      "lemma": "აქ მტკივა",
+      "question": "Что значит «აქ მტკივა»?",
+      "options": [
+        "рука",
+        "нога",
+        "спина",
+        "здесь болит"
+      ],
+      "answer_index": 3,
+      "explanation": "«აქ მტკივა» (ак мт’к’ива) — здесь болит.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

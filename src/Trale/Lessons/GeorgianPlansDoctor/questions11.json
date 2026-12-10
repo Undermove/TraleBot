@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-doctor-11",
+  "title": "Потерял — დავკარგე",
+  "lexicon": [
+    {
+      "lemma": "დავკარგე",
+      "ru": "я потерял"
+    },
+    {
+      "lemma": "პასპორტი",
+      "ru": "паспорт"
+    },
+    {
+      "lemma": "საფულე",
+      "ru": "кошелёк"
+    },
+    {
+      "lemma": "დავიკარგე",
+      "ru": "я заблудился"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansdoctor11_q01",
+      "lemma": "დავკარგე",
+      "question": "Что значит «დავკარგე»?",
+      "options": [
+        "паспорт",
+        "кошелёк",
+        "я заблудился",
+        "я потерял"
+      ],
+      "answer_index": 3,
+      "explanation": "«დავკარგე» (давк’аргэ) — я потерял.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "plansdoctor11_q02",
+      "lemma": "პასპორტი",
+      "question": "Как сказать «паспорт»?",
+      "options": [
+        "დავკარგე",
+        "საფულე",
+        "პასპორტი",
+        "დავიკარგე"
+      ],
+      "answer_index": 2,
+      "explanation": "«პასპორტი» (п’асп’орт’и) — паспорт.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "plansdoctor11_q03",
+      "lemma": "საფულე",
+      "question": "Что значит «საფულე»?",
+      "options": [
+        "я потерял",
+        "кошелёк",
+        "паспорт",
+        "я заблудился"
+      ],
+      "answer_index": 1,
+      "explanation": "«საფულე» (сапулэ) — кошелёк.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "plansdoctor11_q04",
+      "lemma": "დავიკარგე",
+      "question": "Как сказать «я заблудился»?",
+      "options": [
+        "დავიკარგე",
+        "დავკარგე",
+        "პასპორტი",
+        "საფულე"
+      ],
+      "answer_index": 0,
+      "explanation": "«დავიკარგე» (давик’аргэ) — я заблудился.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

@@ -1,0 +1,1016 @@
+{
+ "note": "Снимок таблиц материала раздела 16.7 плана A2 (скопировано скриптом, не перепечатано) + строки из файлов репозитория, которые модуль берёт в разминках.",
+ "plan": [
+  {
+   "ka": "თავი",
+   "tr": "тави",
+   "ru": "голова",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+11)"
+  },
+  {
+   "ka": "ხელი",
+   "tr": "хэли",
+   "ru": "рука",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+7)"
+  },
+  {
+   "ka": "ფეხი",
+   "tr": "пэхи",
+   "ru": "нога",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+7)"
+  },
+  {
+   "ka": "მუცელი",
+   "tr": "муцэли",
+   "ru": "живот",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+3)"
+  },
+  {
+   "ka": "ზურგი",
+   "tr": "зурги",
+   "ru": "спина",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+3)"
+  },
+  {
+   "ka": "თვალი",
+   "tr": "твали",
+   "ru": "глаз",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+4)"
+  },
+  {
+   "ka": "ყური",
+   "tr": "къури",
+   "ru": "ухо",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+3)"
+  },
+  {
+   "ka": "კბილი",
+   "tr": "к’били",
+   "ru": "зуб",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+3)"
+  },
+  {
+   "ka": "გული",
+   "tr": "гули",
+   "ru": "сердце",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+4)"
+  },
+  {
+   "ka": "ყელი",
+   "tr": "къэли",
+   "ru": "горло",
+   "status": "✔¹",
+   "source": "src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "მტკივა",
+   "tr": "мт’к’ива",
+   "ru": "у меня болит",
+   "status": "✔",
+   "source": "verbs.json: სტკივა · present · я ; src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5)"
+  },
+  {
+   "ka": "გტკივა",
+   "tr": "гт’к’ива",
+   "ru": "у тебя болит",
+   "status": "✔¹",
+   "source": "verbs.json: სტკივა · present · ты"
+  },
+  {
+   "ka": "სტკივა",
+   "tr": "ст’к’ива",
+   "ru": "у него болит",
+   "status": "✔",
+   "source": "verbs.json: სტკივა · present · он ; site/data/verb-slugs.json"
+  },
+  {
+   "ka": "რა გტკივა?",
+   "tr": "ра гт’к’ива?",
+   "ru": "что у тебя болит?",
+   "status": "✔¹",
+   "source": "src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "რა გტკივათ?",
+   "tr": "ра гт’к’иват?",
+   "ru": "что у вас болит?",
+   "status": "✔¹",
+   "source": "src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "თავი მტკივა",
+   "tr": "тави мт’к’ива",
+   "ru": "у меня болит голова",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json"
+  },
+  {
+   "ka": "მუცელი მტკივა",
+   "tr": "муцэли мт’к’ива",
+   "ru": "у меня болит живот",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json"
+  },
+  {
+   "ka": "ყელი მტკივა",
+   "tr": "къэли мт’к’ива",
+   "ru": "у меня болит горло",
+   "status": "✔¹",
+   "source": "src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "კბილი მტკივა",
+   "tr": "к’били мт’к’ива",
+   "ru": "у меня болит зуб",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json"
+  },
+  {
+   "ka": "აქ მტკივა",
+   "tr": "ак мт’к’ива",
+   "ru": "здесь болит",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json"
+  },
+  {
+   "ka": "ავად ვარ",
+   "tr": "авад вар",
+   "ru": "я болен",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json"
+  },
+  {
+   "ka": "კარგად ვარ",
+   "tr": "к’аргад вар",
+   "ru": "я в порядке",
+   "status": "⚑ проверить носителем",
+   "source": "კარგად ← src/Trale/miniapp-src/src/intro/story.json (+24) ; ვარ ← verbs.json: არის · present · я"
+  },
+  {
+   "ka": "სიცხე",
+   "tr": "сицхэ",
+   "ru": "температура, жар",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+3)"
+  },
+  {
+   "ka": "სიცხე მაქვს",
+   "tr": "сицхэ маквс",
+   "ru": "у меня температура",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json"
+  },
+  {
+   "ka": "ხველა",
+   "tr": "хвэла",
+   "ru": "кашель",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+2)"
+  },
+  {
+   "ka": "გაციება",
+   "tr": "гациэба",
+   "ru": "простуда",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+2)"
+  },
+  {
+   "ka": "ალერგია",
+   "tr": "алэргиа",
+   "ru": "аллергия",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+2)"
+  },
+  {
+   "ka": "წამალი",
+   "tr": "ц’амали",
+   "ru": "лекарство",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5)"
+  },
+  {
+   "ka": "აბი",
+   "tr": "аби",
+   "ru": "таблетка",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+2)"
+  },
+  {
+   "ka": "რეცეპტი",
+   "tr": "рэцэп’т’и",
+   "ru": "рецепт",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+2)"
+  },
+  {
+   "ka": "აფთიაქი",
+   "tr": "аптиаки",
+   "ru": "аптека",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+9)"
+  },
+  {
+   "ka": "ექიმი",
+   "tr": "экими",
+   "ru": "врач",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+22)"
+  },
+  {
+   "ka": "ექიმი მჭირდება",
+   "tr": "экими мч’ирдэба",
+   "ru": "мне нужен врач",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json"
+  },
+  {
+   "ka": "მჭირდება",
+   "tr": "мч’ирдэба",
+   "ru": "мне нужно",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+4)"
+  },
+  {
+   "ka": "წამალი მჭირდება",
+   "tr": "ц’амали мч’ирдэба",
+   "ru": "мне нужно лекарство",
+   "status": "⚑ проверить носителем",
+   "source": "წამალი ← src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5) ; მჭირდება ← src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+4)"
+  },
+  {
+   "ka": "საავადმყოფო",
+   "tr": "саавадмкъопо",
+   "ru": "больница",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabTaxi/questions5.json (+6)"
+  },
+  {
+   "ka": "სასწრაფო",
+   "tr": "сасц’рапо",
+   "ru": "скорая",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+3)"
+  },
+  {
+   "ka": "დახმარება",
+   "tr": "дахмарэба",
+   "ru": "помощь",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabEmergency/questions5.json (+5)"
+  },
+  {
+   "ka": "დამეხმარეთ",
+   "tr": "дамэхмарэт",
+   "ru": "помогите мне",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5)"
+  },
+  {
+   "ka": "პოლიცია",
+   "tr": "п’олициа",
+   "ru": "полиция",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabEmergency/questions4.json (+5)"
+  },
+  {
+   "ka": "გამოიძახეთ პოლიცია",
+   "tr": "гамоидзахэт п’олициа",
+   "ru": "вызовите полицию",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabEmergency/questions5.json"
+  },
+  {
+   "ka": "გამოიძახეთ",
+   "tr": "гамоидзахэт",
+   "ru": "вызовите",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+4)"
+  },
+  {
+   "ka": "გამოიძახეთ სასწრაფო",
+   "tr": "гамоидзахэт сасц’рапо",
+   "ru": "вызовите скорую",
+   "status": "✔¹",
+   "source": "src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "დავიკარგე",
+   "tr": "давик’аргэ",
+   "ru": "я заблудился",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabEmergency/questions5.json (+3)"
+  },
+  {
+   "ka": "პასპორტი",
+   "tr": "п’асп’орт’и",
+   "ru": "паспорт",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+8) ; https://tatoeba.org/en/sentences/show/7749900"
+  },
+  {
+   "ka": "საფულე",
+   "tr": "сапулэ",
+   "ru": "кошелёк",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabEmergency/questions5.json (+3)"
+  },
+  {
+   "ka": "ტელეფონი",
+   "tr": "т’элэпони",
+   "ru": "телефон",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+10)"
+  },
+  {
+   "ka": "ჩანთა",
+   "tr": "чанта",
+   "ru": "сумка",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabShopping/questions7.json (+4)"
+  },
+  {
+   "ka": "დავკარგე",
+   "tr": "давк’аргэ",
+   "ru": "я потерял",
+   "status": "✔",
+   "source": "verbs.json: კარგავს · aorist · я ; src/Trale/MiniApp/MiniAppContentProvider.cs ; https://tatoeba.org/en/sentences/show/7749900"
+  },
+  {
+   "ka": "პასპორტი დავკარგე",
+   "tr": "п’асп’орт’и давк’аргэ",
+   "ru": "я потерял паспорт",
+   "status": "⚑ проверить носителем",
+   "source": "პასპორტი ← src/Trale/miniapp-src/src/intro/story.json (+8) ; დავკარგე ← verbs.json: კარგავს · aorist · я"
+  },
+  {
+   "ka": "ტელეფონი დავკარგე",
+   "tr": "т’элэпони давк’аргэ",
+   "ru": "я потерял телефон",
+   "status": "⚑ проверить носителем",
+   "source": "ტელეფონი ← src/Trale/miniapp-src/src/intro/story.json (+10) ; დავკარგე ← verbs.json: კარგავს · aorist · я"
+  },
+  {
+   "ka": "ვიპოვე",
+   "tr": "вип’овэ",
+   "ru": "я нашёл",
+   "status": "✔¹",
+   "source": "verbs.json: პოულობს · aorist · я"
+  },
+  {
+   "ka": "არ მესმის",
+   "tr": "ар мэсмис",
+   "ru": "я не понимаю",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabEmergency/questions4.json"
+  },
+  {
+   "ka": "ნელა, გთხოვთ",
+   "tr": "нэла, гтховт",
+   "ru": "медленнее, пожалуйста",
+   "status": "⚑ проверить носителем",
+   "source": "ნელა ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+2) ; გთხოვთ ← src/Trale/miniapp-src/src/city/engine.ts (+12)"
+  },
+  {
+   "ka": "დღეში სამჯერ",
+   "tr": "дгхэши самджэр",
+   "ru": "три раза в день",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json"
+  },
+  {
+   "ka": "ერთი აბი",
+   "tr": "эрти аби",
+   "ru": "одна таблетка",
+   "status": "⚑ проверить носителем",
+   "source": "ერთი ← src/Trale/miniapp-src/src/city/engine.ts (+17) ; აბი ← src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+2)"
+  },
+  {
+   "ka": "ჭამის შემდეგ",
+   "tr": "ч’амис шэмдэг",
+   "ru": "после еды",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/8460048"
+  },
+  {
+   "ka": "წყალი დალიეთ",
+   "tr": "ц’къали далиэт",
+   "ru": "выпейте воды",
+   "status": "⚑ проверить носителем",
+   "source": "წყალი ← src/Trale/miniapp-src/src/city/engine.ts (+20) ; დალიეთ ← verbs.json: სვამს · aorist · вы"
+  },
+  {
+   "ka": "დაისვენეთ",
+   "tr": "даисвэнэт",
+   "ru": "отдохните",
+   "status": "✔¹",
+   "source": "verbs.json: ისვენებს · aorist · вы"
+  },
+  {
+   "ka": "რა მოხდა?",
+   "tr": "ра мохда?",
+   "ru": "что случилось?",
+   "status": "✔¹",
+   "source": "Tatoeba #8476254: «ის უარს აცხადებს მოყვეს, რა მოხდა.»"
+  },
+  {
+   "ka": "საელჩო",
+   "tr": "саэлчо",
+   "ru": "посольство",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabEmergency/questions4.json (+3)"
+  },
+  {
+   "ka": "მაქვს",
+   "tr": "маквс",
+   "ru": "у меня есть",
+   "status": "✔",
+   "source": "verbs.json: აქვს · present · я ; src/Trale/miniapp-src/src/intro/story.json (+13)"
+  },
+  {
+   "ka": "გაქვს",
+   "tr": "гаквс",
+   "ru": "у тебя есть",
+   "status": "✔",
+   "source": "verbs.json: აქვს · present · ты ; src/Trale/miniapp-src/src/intro/story.json (+10)"
+  },
+  {
+   "ka": "გაქვთ",
+   "tr": "гаквт",
+   "ru": "у вас есть",
+   "status": "✔",
+   "source": "verbs.json: აქვს · present · вы ; src/Trale/Lessons/GeorgianVocabDoctor/questions2.json (+4)"
+  },
+  {
+   "ka": "სიცხე გაქვთ?",
+   "tr": "сицхэ гаквт?",
+   "ru": "у вас температура?",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions2.json"
+  },
+  {
+   "ka": "მქვია",
+   "tr": "мквиа",
+   "ru": "меня зовут",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+19)"
+  },
+  {
+   "ka": "დალიეთ",
+   "tr": "далиэт",
+   "ru": "выпейте",
+   "status": "✔¹",
+   "source": "verbs.json: სვამს · aorist · вы"
+  },
+  {
+   "ka": "მოვიდა",
+   "tr": "мовида",
+   "ru": "он пришёл",
+   "status": "✔",
+   "source": "verbs.json: მოდის · aorist · он ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+18)"
+  },
+  {
+   "ka": "ექიმი მოვიდა",
+   "tr": "экими мовида",
+   "ru": "врач пришёл",
+   "status": "⚑ проверить носителем",
+   "source": "ექიმი ← src/Trale/miniapp-src/src/intro/story.json (+22) ; მოვიდა ← verbs.json: მოდის · aorist · он"
+  },
+  {
+   "ka": "ტკივილი",
+   "tr": "т’к’ивили",
+   "ru": "боль",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+3)"
+  },
+  {
+   "ka": "თერმომეტრი",
+   "tr": "тэрмомэт’ри",
+   "ru": "градусник",
+   "status": "✔¹",
+   "source": "Tatoeba #8477607: «თერმომეტრი აჩვენებს , რომ აქ ოცდაათი გრადუსია.»"
+  },
+  {
+   "ka": "სასწრაფო დახმარება",
+   "tr": "сасц’рапо дахмарэба",
+   "ru": "скорая помощь",
+   "status": "⚑ проверить носителем",
+   "source": "სასწრაფო ← src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+3) ; დახმარება ← src/Trale/Lessons/GeorgianVocabEmergency/questions5.json (+5)"
+  },
+  {
+   "ka": "დაკარგული",
+   "tr": "дак’аргули",
+   "ru": "потерянный",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabEmergency/questions5.json (+2)"
+  },
+  {
+   "ka": "მინდა",
+   "tr": "минда",
+   "status": "✔",
+   "source": "verbs.json: უნდა · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+25)"
+  },
+  {
+   "ka": "ვვარჯიშობ",
+   "tr": "вварджишоб",
+   "status": "✔",
+   "source": "verbs.json: ვარჯიშობს · present · я ; src/Trale/miniapp-src/src/myday/engine.ts (+4)"
+  },
+  {
+   "ka": "თავი სტკივა",
+   "tr": "тави ст’к’ива",
+   "status": "⚑ проверить носителем",
+   "source": "თავი ← src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+11) ; სტკივა ← verbs.json: სტკივა · present · он"
+  },
+  {
+   "ka": "ერთი აბი დღეში სამჯერ",
+   "tr": "эрти аби дгхэши самджэр",
+   "status": "⚑ проверить носителем",
+   "source": "ერთი ← src/Trale/miniapp-src/src/city/engine.ts (+17) ; აბი ← src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+2) ; დღეში ← src/Trale/Lessons/GeorgianVocabDoctor/questions3.json (+1)"
+  },
+  {
+   "ka": "დილით",
+   "tr": "дилит",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+20)"
+  },
+  {
+   "ka": "საღამოს",
+   "tr": "сагхамос",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+22)"
+  },
+  {
+   "ka": "ორი აბი",
+   "tr": "ори аби",
+   "status": "⚑ проверить носителем",
+   "source": "ორი ← src/Trale/miniapp-src/src/city/engine.ts (+16) ; აბი ← src/Trale/Lessons/GeorgianVocabDoctor/questions5.json (+2)"
+  },
+  {
+   "ka": "მ",
+   "tr": "м",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+17)"
+  },
+  {
+   "ka": "გ",
+   "tr": "г",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+14)"
+  },
+  {
+   "ka": "გინდა",
+   "tr": "гинда",
+   "status": "✔",
+   "source": "verbs.json: უნდა · present · ты ; src/Trale/Lessons/GeorgianVocabCafe/questions4.json (+7)"
+  },
+  {
+   "ka": "თ",
+   "tr": "т",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+17)"
+  },
+  {
+   "ka": "დაკარგა",
+   "tr": "дак’арга",
+   "status": "✔¹",
+   "source": "verbs.json: კარგავს · aorist · он"
+  },
+  {
+   "ka": "ვ",
+   "tr": "в",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+37)"
+  },
+  {
+   "ka": "ე",
+   "tr": "э",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+14)"
+  },
+  {
+   "ka": "დავლიე",
+   "tr": "давлиэ",
+   "status": "✔",
+   "source": "verbs.json: სვამს · aorist · я ; src/Trale/Lessons/GeorgianAorist/questions6.json (+3)"
+  },
+  {
+   "ka": "ს",
+   "tr": "с",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+46)"
+  },
+  {
+   "ka": "ი",
+   "tr": "и",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+45)"
+  },
+  {
+   "ka": "კბილი სტკივა",
+   "tr": "к’били ст’к’ива",
+   "status": "⚑ проверить носителем",
+   "source": "კბილი ← src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+3) ; სტკივა ← verbs.json: სტკივა · present · он"
+  },
+  {
+   "ka": "როგორ ხარ?",
+   "tr": "рогор хар?",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src/src/intro/story.json"
+  },
+  {
+   "ka": "მყავს",
+   "tr": "мкъавс",
+   "status": "✔",
+   "source": "verbs.json: ჰყავს · present · я ; src/Trale/miniapp-src/src/intro/story.json (+11)"
+  },
+  {
+   "ka": "კი",
+   "tr": "к’и",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+18)"
+  },
+  {
+   "ka": "წამალი მომეცით",
+   "tr": "ц’амали момэцит",
+   "status": "⚑ проверить носителем",
+   "source": "წამალი ← src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5) ; მომეცით ← src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "მადლობა",
+   "tr": "мадлоба",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+31)"
+  },
+  {
+   "ka": "კიდევ ერთხელ",
+   "tr": "к’идэв эртхэл",
+   "status": "✔¹",
+   "source": "Tatoeba #8450697: «მოდი კიდევ ერთხელ, ხელახლა ვითამაშოთ.»"
+  },
+  {
+   "ka": "მითხარით",
+   "tr": "митхарит",
+   "status": "✔¹",
+   "source": "Tatoeba #8476370: «მითხარით, რომ ხუმრობთ!»"
+  },
+  {
+   "ka": "ნინო, თბილისში ვარ.",
+   "tr": "нино, тбилисши вар.",
+   "status": "⚑ проверить носителем",
+   "source": "ნინო ← src/Trale/miniapp-src/src/city/engine.ts (+16) ; თბილისში ← src/Trale/miniapp-src/src/city/engine.ts (+15) ; ვარ ← verbs.json: არის · present · я"
+  },
+  {
+   "ka": "სამწუხაროდ პასპორტი დავკარგე.",
+   "tr": "самц’ухарод п’асп’орт’и давк’аргэ.",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/7749900"
+  },
+  {
+   "ka": "გუშინ კაფეში ვიყავი.",
+   "tr": "гушин к’апэши викъави.",
+   "status": "⚑ проверить носителем",
+   "source": "გუშინ ← src/Trale/Lessons/GeorgianAlphabetProgressive/words.json (+13) ; კაფეში ← src/Trale/miniapp-src/src/city/engine.ts (+5) ; ვიყავი ← verbs.json: არის · aorist · я"
+  },
+  {
+   "ka": "მერე ტაქსით სასტუმროში წავედი.",
+   "tr": "мэрэ т’аксит саст’умроши ц’авэди.",
+   "status": "⚑ проверить носителем",
+   "source": "მერე ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+2) ; ტაქსით ← src/Trale/miniapp-src/src/city/engine.ts (+6) ; სასტუმროში ← src/Trale/miniapp-src/src/city/engine.ts (+1)"
+  },
+  {
+   "ka": "დღეს კაფეში წავედი და პასპორტი ვიპოვე!",
+   "tr": "дгхэс к’апэши ц’авэди да п’асп’орт’и вип’овэ!",
+   "status": "⚑ проверить носителем",
+   "source": "დღეს ← src/Trale/Lessons/GeorgianImperfect/questions4.json (+14) ; კაფეში ← src/Trale/miniapp-src/src/city/engine.ts (+5) ; წავედი ← verbs.json: მიდის · aorist · я"
+  },
+  {
+   "ka": "ხვალ სახლში მოვალ.",
+   "tr": "хвал сахлши мовал.",
+   "status": "⚑ проверить носителем",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; სახლში ← src/Trale/miniapp-src/src/city/engine.ts (+32) ; მოვალ ← verbs.json: მოდის · future · я"
+  },
+  {
+   "ka": "გთხოვთ",
+   "tr": "гтховт",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+12)"
+  },
+  {
+   "ka": "მომეცით",
+   "tr": "момэцит",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "ნელა",
+   "tr": "нэла",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+2)"
+  },
+  {
+   "ka": "ჩქარა",
+   "tr": "чкара",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/ჩქარა"
+  },
+  {
+   "ka": "კარგი",
+   "tr": "к’арги",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+18)"
+  },
+  {
+   "ka": "დიდი მაგიდა",
+   "tr": "диди магида",
+   "status": "⚑ проверить носителем",
+   "source": "დიდი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions14.json (+14) ; მაგიდა ← src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "დიდი ოთახი",
+   "tr": "диди отахи",
+   "status": "⚑ проверить носителем",
+   "source": "დიდი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions14.json (+14) ; ოთახი ← src/Trale/miniapp-src/src/intro/story.json (+4)"
+  },
+  {
+   "ka": "ახალი ბინა",
+   "tr": "ахали бина",
+   "status": "⚑ проверить носителем",
+   "source": "ახალი ← src/Trale/Lessons/GeorgianVocabCafe/questions4.json (+16) ; ბინა ← src/Trale/Lessons/GeorgianVerbClasses/questions6.json (+3)"
+  },
+  {
+   "ka": "ჩემი სახლი",
+   "tr": "чэми сахли",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPronouns/questions3.json"
+  },
+  {
+   "ka": "-ზე",
+   "tr": "-зэ",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+12)"
+  },
+  {
+   "ka": "მესამე სართულზე",
+   "tr": "мэсамэ сартулзэ",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions7.json"
+  },
+  {
+   "ka": "ბინა",
+   "tr": "бина",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbClasses/questions6.json (+3)"
+  },
+  {
+   "ka": "სახლი",
+   "tr": "сахли",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+34)"
+  },
+  {
+   "ka": "ოთახი",
+   "tr": "отахи",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+4)"
+  },
+  {
+   "ka": "სამზარეულო",
+   "tr": "самзарэуло",
+   "status": "✔¹",
+   "source": "Tatoeba #13684480: «ასეთი სამზარეულო მინდა.»"
+  },
+  {
+   "ka": "საძინებელი",
+   "tr": "садзинэбэли",
+   "status": "✔¹",
+   "source": "Tatoeba #8478691: «ჩვენ მაღლა ოთხი საძინებელი გვაქვს.»"
+  },
+  {
+   "ka": "აბაზანა",
+   "tr": "абазана",
+   "status": "✔¹",
+   "source": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA019.HTM"
+  },
+  {
+   "ka": "მისამართი",
+   "tr": "мисамарти",
+   "status": "✔",
+   "source": "Tatoeba #8482873: «მე არ ვიცი მისი მისამართი.» ; https://www.goethe-verlag.com/book2/RU/RUKA/RUKA062.HTM"
+  },
+  {
+   "ka": "ქუჩა",
+   "tr": "куча",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+9)"
+  },
+  {
+   "ka": "ნომერი",
+   "tr": "номэри",
+   "status": "✔¹",
+   "source": "Tatoeba #8463833: «მე არ მაქვს ტომის ნომერი.»"
+  },
+  {
+   "ka": "სართული",
+   "tr": "сартули",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json"
+  },
+  {
+   "ka": "კარი",
+   "tr": "к’ари",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions10.json (+6)"
+  },
+  {
+   "ka": "ფანჯარა",
+   "tr": "панджара",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions4.json"
+  },
+  {
+   "ka": "მაგიდა",
+   "tr": "магида",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "სკამი",
+   "tr": "ск’ами",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/სკამი"
+  },
+  {
+   "ka": "საწოლი",
+   "tr": "сац’оли",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPostpositions/questions3.json"
+  },
+  {
+   "ka": "ტელევიზორი",
+   "tr": "т’элэвизори",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPresentTense/questions7.json"
+  },
+  {
+   "ka": "ლიფტი",
+   "tr": "липт’и",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+3)"
+  },
+  {
+   "ka": "გასაღები",
+   "tr": "гасагхэби",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+4)"
+  },
+  {
+   "ka": "კურიერი",
+   "tr": "к’уриэри",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions3.json"
+  },
+  {
+   "ka": "დიდი",
+   "tr": "диди",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions14.json (+14)"
+  },
+  {
+   "ka": "პატარა",
+   "tr": "п’ат’ара",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json (+4)"
+  },
+  {
+   "ka": "ახალი",
+   "tr": "ахали",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabCafe/questions4.json (+16)"
+  },
+  {
+   "ka": "ძველი",
+   "tr": "дзвэли",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabShopping/questions7.json (+7)"
+  },
+  {
+   "ka": "ლამაზი",
+   "tr": "ламази",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabIntro/words.json (+10)"
+  },
+  {
+   "ka": "როგორი?",
+   "tr": "рогори?",
+   "status": "✔¹",
+   "source": "Tatoeba #8457406: «როგორი ლამაზი ხარ შენ!»"
+  },
+  {
+   "ka": "სად ცხოვრობ?",
+   "tr": "сад цховроб?",
+   "status": "✔",
+   "source": "Tatoeba #2750881: «„სად ცხოვრობ?“ „მე ტოკიოში ვცხოვრობ.“» ; src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "ვცხოვრობ",
+   "tr": "вцховроб",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · present · я ; src/Trale/miniapp-src/src/intro/story.json (+17)"
+  },
+  {
+   "ka": "ჩემი",
+   "tr": "чэми",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+52) ; https://www.goethe-verlag.com/book2/RU/RUKA/RUKA062.HTM"
+  },
+  {
+   "ka": "შენი",
+   "tr": "шэни",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabIntro/words.json (+13)"
+  },
+  {
+   "ka": "ეს არის ჩემი მისამართი",
+   "tr": "эс арис чэми мисамарти",
+   "status": "✔¹",
+   "source": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA062.HTM"
+  },
+  {
+   "ka": "რომელი მისამართია?",
+   "tr": "ромэли мисамартиа?",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/10119046"
+  },
+  {
+   "ka": "აქ არის სამზარეულო და აბაზანა",
+   "tr": "ак арис самзарэуло да абазана",
+   "status": "⚑ проверить носителем",
+   "source": "აქ ← src/Trale/miniapp-src/src/city/engine.ts (+15) ; არის ← verbs.json: არის · present · он ; სამზარეულო ← Tatoeba #13684480: «ასეთი სამზარეულო მინდა.»"
+  },
+  {
+   "ka": "რა მისამართია?",
+   "tr": "ра мисамартиа?",
+   "status": "⚑ проверить носителем",
+   "source": "რა ← src/Trale/miniapp-src/src/city/engine.ts (+46) ; მისამართია ← https://tatoeba.org/en/sentences/show/10119046"
+  }
+ ],
+ "repo": [
+  {
+   "ka": "მე მაქვს მანქანა",
+   "ru": "у меня есть машина",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (makvs_manqana)"
+  },
+  {
+   "ka": "მე მყავს ძაღლი",
+   "ru": "у меня есть собака",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (myavs_dzaghli)"
+  },
+  {
+   "ka": "მე მყავს და",
+   "ru": "у меня есть сестра",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (myavs_da)"
+  },
+  {
+   "ka": "კარგად, მადლობა",
+   "ru": "хорошо, спасибо",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (kargad_madloba)"
+  },
+  {
+   "ka": "როგორ ხარ?",
+   "ru": "как дела?",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (rogor)"
+  },
+  {
+   "ka": "ძმა",
+   "ru": "брат",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (dzma)"
+  },
+  {
+   "ka": "კატა",
+   "ru": "кошка",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (kata)"
+  },
+  {
+   "ka": "გასაღები",
+   "ru": "ключ",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (gasaghebi)"
+  }
+ ]
+}
