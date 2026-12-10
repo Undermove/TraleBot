@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { appEvents } from '../analytics/appEvents'
-import { LEVELS, lessonsWord, pct, readSeenRank, writeSeenRank, type CourseState } from './levels'
+import { LEVELS, lessonsWord, levelHasExam, pct, readSeenRank, writeSeenRank, type CourseState } from './levels'
 import './course.css'
 
 /** Печать с рангом — в профиле. Тап ведёт в «Курс». */
@@ -8,6 +8,7 @@ export function RankCard({ course, onOpen }: { course: CourseState; onOpen: () =
   const { rank, current } = course
   const lvl = current ? course.levels.find((l) => l.def === current.level) : null
   const fill = current ? pct(current.done, current.total) : 100
+  const awaits = course.levels.find((l) => l.awaitsExam)
   return (
     <button type="button" className="jewel-tile cl-rank mb-3" data-testid="profile-rank" onClick={() => { appEvents.tap('profile-rank'); onOpen() }}>
       <span className={`cl-seal${rank ? '' : ' cl-none'}`} style={{ background: `conic-gradient(#F5B820 0 ${fill}%, #E8DEC5 0)` }}>
@@ -18,7 +19,8 @@ export function RankCard({ course, onOpen }: { course: CourseState; onOpen: () =
         <small>
           {current
             ? <>Следующий ранг {current.def.code} · {current.def.title}: ещё {lessonsWord(current.total - current.done)}.{lvl && !lvl.achieved ? <> До уровня {lvl.def.code}: {lessonsWord(lvl.total - lvl.done)}.</> : null}</>
-            : 'Все вышедшие ступени пройдены. Новые появятся в «Курсе».'}
+            : 'Все ступени пройдены.'}
+          {awaits && <span data-testid="profile-rank-exam"> Ступени {awaits.def.code} пройдены — сдай рубеж {awaits.def.code}.</span>}
         </small>
       </span>
     </button>
@@ -43,7 +45,7 @@ const ORDER = LEVELS.flatMap((l) => [...l.steps.map((s) => s.code), l.code])
  * Праздник нового ранга: один раз, когда ранг вырос. При самом первом запуске
  * текущий ранг просто запоминаем — не салютуем тому, что было пройдено до этой версии.
  */
-export function RankUp({ course, onNext }: { course: CourseState; onNext: () => void }) {
+export function RankUp({ course, onNext, onExam }: { course: CourseState; onNext: () => void; onExam: (code: string) => void }) {
   const [show, setShow] = useState(false)
   const rank = course.rank
   useEffect(() => {
@@ -51,6 +53,8 @@ export function RankUp({ course, onNext }: { course: CourseState; onNext: () => 
     const seen = readSeenRank()
     if (seen === undefined) return
     if (seen === null) { writeSeenRank(rank.code); return }
+    // Уровень с экзаменом получают рубежом: свой праздник («У тебя A1») уже был на экране экзамена — второй не нужен.
+    if (levelHasExam(rank.code)) { if (ORDER.indexOf(rank.code) > ORDER.indexOf(seen)) writeSeenRank(rank.code); return }
     if (ORDER.indexOf(rank.code) > ORDER.indexOf(seen)) { writeSeenRank(rank.code); setShow(true); appEvents.tap(`rank-up-${rank.code}`) }
   }, [rank?.code]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -81,6 +85,8 @@ export function RankUp({ course, onNext }: { course: CourseState; onNext: () => 
   const level = rank.step.level
   const nextStep = course.current
   const leftInLevel = isLevel ? 0 : level.steps.length - 1 - level.steps.findIndex((s) => s.code === rank.code)
+  // Последняя ступень уровня с экзаменом: уровень даст только рубеж — зовём на него.
+  const exam = !isLevel && course.levels.find((l) => l.def === level)?.awaitsExam ? level.code : null
   return (
     <div className="cl-party" data-testid="rank-up" role="dialog" aria-modal="true">
       <canvas ref={cv} />
@@ -89,10 +95,16 @@ export function RankUp({ course, onNext }: { course: CourseState; onNext: () => 
       <p>
         {isLevel
           ? `Все ступени уровня «${level.name}» пройдены. Это ориентир по общей шкале, а не сертификат, но ты честно его заработал.`
+          : exam ? `Ступень «${rank.title}» пройдена — все ступени уровня ${exam} позади. Сдай рубеж ${exam}, и уровень твой.`
           : `Ступень «${rank.title}» пройдена.${leftInLevel > 0 ? ` До уровня ${level.code} ${leftInLevel === 1 ? 'осталась одна ступень' : `осталось ступеней: ${leftInLevel}`}.` : ''}`}
       </p>
       <div className="cl-unlock">Теперь ты можешь:<br />{rank.step.def.learn.map((x) => <span key={x}>· {x}<br /></span>)}</div>
-      <button type="button" className="cl-cta gold" data-testid="rank-up-next" onClick={() => { setShow(false); onNext() }}>
+      {exam && (
+        <button type="button" className="cl-cta gold" data-testid="rank-up-exam" onClick={() => { setShow(false); onExam(exam) }}>
+          Сдать рубеж {exam}
+        </button>
+      )}
+      <button type="button" className={exam ? 'cl-later' : 'cl-cta gold'} data-testid="rank-up-next" onClick={() => { setShow(false); onNext() }}>
         {nextStep ? `Дальше: ${nextStep.def.title}` : 'Дальше'}
       </button>
     </div>
