@@ -31,6 +31,7 @@
 /* ───── pillboxLevel: рецепт, таблетница, блистеры ───── */
 .md .pd-pillbox { flex: 1 1 auto !important; min-height: 0; display: flex; flex-direction: column; gap: clamp(10px, 3dvh, 26px); justify-content: center; }
 .md .pd-pillbox > * { flex: none; }
+.md .pd-pillbox > .round { margin-bottom: auto; } .md .pd-pillbox > .pd-blisters { margin-bottom: auto; }
 .md .pd-rx { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 10px 12px 10px 14px; border-radius: 6px 18px 18px 6px; background: #fff; border: 1.5px solid var(--edge); border-left: 6px solid var(--ruby); box-shadow: 0 3px 0 rgb(var(--shadow) / .08); }
 .md .pd-rx-rows { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .md .pd-rx-row { display: flex; align-items: center; gap: 8px; }

@@ -73,7 +73,13 @@ function zonesAt(yaw: number): Record<string, Pt> {
 
 const svgImage = (svg: string | undefined, w: number, h: number): HTMLImageElement | null => {
   if (!svg || typeof Image === 'undefined') return null
-  const src = svg.replace(/^<svg/, `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"`)
+  // через разбор HTML: у кукол набора бывают повторы атрибутов, строгий XML картинки их не прощает
+  let src = svg.replace(/^<svg/, `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"`)
+  try {
+    const box = document.createElement('div'); box.innerHTML = svg
+    const el = box.firstElementChild
+    if (el) { el.setAttribute('width', String(w)); el.setAttribute('height', String(h)); src = new XMLSerializer().serializeToString(el) }
+  } catch { /* останется строка как есть */ }
   const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src)
   return im
 }
@@ -547,7 +553,7 @@ export function makeCareScene(host: HTMLElement, o: CareSceneOpts = {}): CareSce
     comfort() { if (comfortOn) return; comfortOn = true; comfortT = 0; kick() },
     finale() {
       if (finaleOn) return
-      finaleOn = true; finaleT = 0; doll.mood = 'happy'; pulsePart = null; hint = null; doll.point = null
+      finaleOn = true; finaleT = 0; doll.mood = 'happy'; pulsePart = null; hint = null; doll.point = null; pads.length = 0
       if (sideOf(target) === 'back') target += Math.PI
       const s = toScreen({ x: 100, y: 110 }); burst(s.x, s.y, 28); setTimeout(() => !dead && (burst(s.x - 40, s.y + 30, 14), burst(s.x + 40, s.y + 30, 14), kick()), 350)
       kick()
