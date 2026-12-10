@@ -285,3 +285,46 @@ describe('сцены: город для пешехода и камера', () =>
     expect(x).toBeCloseTo(30, 5); expect(y).toBeCloseTo(55, 5)
   })
 })
+
+describe('финал-разговор (talkGame)', () => {
+  it('второе нажатие «Отправить» ответ не дублирует: кнопка неактивна до следующего вопроса', async () => {
+    vi.useFakeTimers()
+    try {
+      vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve())
+      vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: false })))
+      const kit = createKit({ module: 'lk-test', words: { gushin: { ka: 'გუშინ', ru: 'вчера' }, viqavi: { ka: 'ვიყავი', ru: 'я был' } } })
+      const qs = [1, 2].map((n) => ({ q: `Вопрос ${n}`, ka: 'გუშინ', audio: 'gushin', words: ['გუშინ', 'ვიყავი'] }))
+      const engine = kit.module({ acts: ['Тест'], plan: [() => { kit.talkGame({ title: 'Разговор', sub: 'финал', who: 'в сети', qs, again: () => {}, bank: [0, 2], final: true }) }], adds: [2] })
+      const host = document.createElement('div'); host.className = 'md'; document.body.append(host)
+      const off = engine.mount(host, 0, { onExit: () => {}, onDone: () => {} })
+      await vi.advanceTimersByTimeAsync(1500)
+      const send = () => host.querySelector<HTMLButtonElement>('.qrow .send')!
+      expect(send().disabled).toBe(true)
+      host.querySelector<HTMLButtonElement>('.tray .chip')!.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+      host.querySelector<HTMLElement>('.tray .chip')!.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+      host.querySelector<HTMLElement>('.tray .chip')!.dispatchEvent(new Event('pointerup', { bubbles: true }))
+      await vi.advanceTimersByTimeAsync(50)
+      const first = send()
+      if (first.disabled) {
+        // в jsdom касание плитки могло не сработать — ответ набираем сами
+        host.querySelector<HTMLButtonElement>('.qrow .type')!.click()
+        const ta = host.querySelector<HTMLTextAreaElement>('textarea')!
+        ta.value = 'გუშინ ვიყავი'; ta.dispatchEvent(new Event('input', { bubbles: true }))
+      }
+      expect(first.disabled).toBe(false)
+      const click = first.onclick!
+      first.click(); first.click()
+      // и обработчик, вызванный напрямую (нажатие успело встать в очередь), второго сообщения не даёт
+      click.call(first, new MouseEvent('click'))
+      expect(host.querySelectorAll('.chat .msg.me')).toHaveLength(1)
+      expect(first.disabled).toBe(true)
+      // следующий вопрос: кнопка новая и снова ждёт ответа
+      await vi.advanceTimersByTimeAsync(3000)
+      expect(host.querySelectorAll('.chat .msg.her')).toHaveLength(2)
+      expect(send()).not.toBe(first)
+      expect(host.querySelectorAll('.chat .msg.me')).toHaveLength(1)
+      off()
+      host.remove()
+    } finally { vi.useRealTimers() }
+  })
+})

@@ -51,14 +51,24 @@ export function installTalk(k) {
         stage.append(ans, tray, ta, row)
         const fit = liveChat(chat)
         const words = []
+        let sent = false
         const draw = () => {
           ans.innerHTML = words.length ? words.map((w, j) => `<span class="w" data-j="${j}" lang="ka">${w}</span>`).join('') : '<span class="ph">Собери ответ из слов или напиши сам</span>'
           ans.querySelectorAll('.w').forEach(x => x.onclick = () => { words.splice(+x.dataset.j, 1); fx.pick(); draw() })
-          row.querySelector('.send').disabled = !words.length
+          row.querySelector('.send').disabled = sent || !words.length
         }
-        tray.querySelectorAll('.chip').forEach(c => draggable(c, { targets: () => [ans], drop: () => { words.push(c.dataset.w); fx.drop(); draw() }, tap: () => { words.push(c.dataset.w); draw() } }))
+        tray.querySelectorAll('.chip').forEach(c => draggable(c, { targets: () => [ans], drop: () => { if (sent) return; words.push(c.dataset.w); fx.drop(); draw() }, tap: () => { if (sent) return; words.push(c.dataset.w); draw() } }))
         row.querySelector('.type').onclick = () => { fx.pick(); ta.hidden = false; ans.hidden = true; tray.hidden = true; fit(); ta.focus(); ta.oninput = () => row.querySelector('.send').disabled = !ta.value.trim() }
-        const send = text => { answers[i] = text; chat.append($(`<div class="msg me"><b lang="ka">${text}.</b></div>`)); tone(880, 0.06, 'sine', 0.06); haptic('pop'); done() }
+        // ответ уходит один раз: до следующего вопроса «Отправить», плитки и поле не работают —
+        // иначе второе нажатие за полсекунды перехода дублировало ответ в переписке
+        const send = text => {
+          if (sent || !text) return
+          sent = true
+          const b = row.querySelector('.send'); b.disabled = true; b.onclick = null
+          row.querySelector('.type').disabled = true; ta.disabled = true
+          tray.querySelectorAll('.chip').forEach(c => { c.disabled = true }); ans.style.pointerEvents = 'none'
+          answers[i] = text; chat.append($(`<div class="msg me"><b lang="ka">${text}.</b></div>`)); tone(880, 0.06, 'sine', 0.06); haptic('pop'); done()
+        }
         row.querySelector('.send').onclick = () => send(ta.hidden ? words.join(' ') : ta.value.trim().replace(/[.!?]+$/, ''))
         if (i === 0) later(() => { ghost(tray.firstElementChild, ans); tip(ka ? m : ans, ka ? 'Слова перемешаны, есть ловушки. Не понял вопрос — нажми «перевести»' : 'Тапни или перетащи слова сюда. Ошибок не бойся — разбор будет в конце', ka ? 'below' : 'above') }, ka ? 1400 : 500)
       } }))],
