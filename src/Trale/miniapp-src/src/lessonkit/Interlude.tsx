@@ -46,7 +46,7 @@ export const GAME_MODULES: Record<string, GameModuleEntry> = {
   'plans-requests': { lessons: plansRequests.lessons, load: () => import('../a2/plans-requests/engine') },
   'plans-directions': { lessons: plansDirections.lessons, load: () => import('../a2/plans-directions/engine') },
   'plans-doctor': { lessons: plansDoctor.lessons, load: () => import('../a2/plans-doctor/engine') },
-  ...(TEST ? { 'lk-demo': { lessons: 1, load: () => import('./demo/engine') } } : {}),
+  ...(TEST ? { 'lk-demo': { lessons: 2, load: () => import('./demo/engine') } } : {}),
 }
 
 export const isGameLesson = (moduleId: string, lessonId: number) => {
