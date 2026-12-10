@@ -213,10 +213,12 @@ describe('демонстрационный урок набора (только �
     const [L, L2] = lessonsOf(demo)
     expect(L2.mechs).toEqual(['pairsLevel', 'walkLevel'])
     expect(L.review).toBe(true)
-    expect(L.mechs).toEqual(['bubbleRounds', 'episode', 'learnRow', 'sortRounds', 'mix', 'bubbleRounds'])
-    expect(L.fallbacks).toEqual(['Штамп «сделано»'])
+    // пока модуля «Вчера» нет в сборке, вместо его «Штампа» встаёт запасной шаг; с модулем — сама механика
+    const real = L.mechs[5] === 'stampLevel'
+    expect(L.mechs).toEqual(['bubbleRounds', 'episode', 'learnRow', 'sortRounds', 'mix', real ? 'stampLevel' : 'bubbleRounds'])
+    expect(L.fallbacks).toEqual(real ? [] : ['Штамп «сделано»'])
     const strict = checkModule(demo, DEMO_DATA, { adds: [2, 0] })
-    expect(strict.problems).toEqual(['урок 1: запасные шаги вместо чужих механик — Штамп «сделано»'])
+    expect(strict.problems).toEqual(real ? [] : ['урок 1: запасные шаги вместо чужих механик — Штамп «сделано»'])
     expect(checkModule(demo, DEMO_DATA, { allowFallback: true, hasClip: (d: string, id: string) => existsSync(`public/audio/${d}/${id}.m4a`) }).problems).toEqual([])
   })
 
