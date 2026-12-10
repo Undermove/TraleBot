@@ -156,6 +156,8 @@ export interface AlphabetLetterDto {
 // Modules that require Pro access. Free modules: alphabet-progressive, verbs-of-movement, my-vocabulary.
 export const PRO_MODULE_IDS: ReadonlySet<string> = new Set([
   'intro', 'numbers', 'my-day', 'city', 'city-food',
+  // модули A2 (план уровня A2): вписаны заранее, сами модули появляются в каталоге по мере сборки
+  'past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor',
   'pronouns', 'present-tense', 'cases', 'postpositions', 'adjectives',
   'cafe', 'shopping', 'taxi', 'doctor', 'emergency',
   'verb-classes', 'version-vowels', 'preverbs', 'imperfect', 'aorist',

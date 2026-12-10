@@ -51,10 +51,12 @@ export const LEVELS: LevelDef[] = [
     steps: [
       { code: 'A2.1', title: 'Город', ids: ['city', 'city-food'], old: ['taxi', 'cafe', 'shopping', 'postpositions', 'cases', 'adjectives'], say: ['სად არის ბანკი?', 'где банк?'],
         learn: ['объяснить таксисту, куда ехать', 'заказать в кафе и купить на рынке', 'сказать, где и откуда: в, на, из'] },
-      { code: 'A2.2', title: 'Что было', ids: [], old: ['aorist', 'verb-classes'],
+      // Собственные модули A2.2 и A2.3 вписаны заранее: пока модуля нет в каталоге (или в нём нет уроков), он не
+      // показывается и в счёт не идёт — ступень считается по прежним модулям, а строка «скоро» видна, пока нет ни одного своего.
+      { code: 'A2.2', title: 'Что было', ids: ['past-yesterday', 'past-who', 'past-weekend'], old: ['aorist', 'verb-classes'],
         soon: { title: 'Что было', promise: 'Новая ступень: вчера и выходные' },
         learn: ['рассказать, что сделал вчера', 'понять рассказ про прошлое'] },
-      { code: 'A2.3', title: 'Планы и просьбы', ids: [], old: ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency'],
+      { code: 'A2.3', title: 'Планы и просьбы', ids: ['plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'], old: ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency'],
         learn: ['сказать, что сделаешь завтра', 'попросить и предложить', 'объяснить врачу, что болит'] },
     ],
   },
@@ -90,6 +92,13 @@ export const MODULE_PROMISES: Record<string, string> = {
   'present-tense': 'Быть, иметь, делать: самые нужные глаголы',
   'city': 'Объяснишь таксисту, куда ехать',
   'city-food': 'Закажешь в кафе и купишь на рынке',
+  'past-yesterday': 'Расскажешь, где был и что делал вчера',
+  'past-who': 'Скажешь, кто что сделал, и поймёшь рассказ про других',
+  'past-weekend': 'Расскажешь про выходные: с кем, куда и как было',
+  'plans-tomorrow': 'Скажешь, что сделаешь завтра, и договоришься о встрече',
+  'plans-requests': 'Попросишь, предложишь и вежливо скажешь «не надо»',
+  'plans-directions': 'Войти, выйти, подняться, спуститься, перейти',
+  'plans-doctor': 'Объяснишь, что болит, и купишь лекарство',
   'taxi': 'Налево, направо, остановите здесь',
   'cafe': 'Меню, заказ и счёт',
   'shopping': 'Спросишь, сколько стоит, и купишь',

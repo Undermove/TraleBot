@@ -175,7 +175,7 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
       {head}
       <div className="cl-group">
         {counted.map(row)}
-        {s.def.soon && (
+        {s.def.soon && !s.modules.some((m) => s.def.ids.includes(m.module.id)) && (
           <div className="cl-row" aria-disabled="true">
             <span className="cl-ic grey">{s.def.code.slice(-1)}</span>
             <span className="cl-tx"><b style={{ color: '#7A6B52' }}>{s.def.soon.title}</b><span>{s.def.soon.promise}</span></span>

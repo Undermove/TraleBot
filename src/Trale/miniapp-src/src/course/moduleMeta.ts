@@ -1,7 +1,11 @@
 // Иконка, грузинская подпись и цвет модуля — общие для «Курса» и шторок.
+import { A2_MODULES } from '../lessonkit/modules'
+
 export const MODULE_ICONS: Record<string, string> = {
   'alphabet-progressive': 'ა', 'alphabet': 'ა', 'numbers': '①', 'my-day': 'დ', 'city': 'ქ', 'city-food': 'ყ',
   'postpositions': 'შ', 'adjectives': 'ლ',
+  'past-yesterday': 'გ', 'past-who': 'ვ', 'past-weekend': 'შ',
+  'plans-tomorrow': 'ხ', 'plans-requests': 'გ', 'plans-directions': 'შ', 'plans-doctor': 'ე',
   'verb-classes': 'ზ', 'version-vowels': 'უ', 'preverbs': 'და', 'imperfect': 'დ',
   'aorist': 'მ', 'pronoun-declension': 'ი', 'conditionals': 'თ',
   'imperative': 'ბ', 'future-tense': 'მ',
@@ -20,6 +24,8 @@ export const MODULE_GEO: Record<string, string> = {
   'pronouns': 'ნაცვალსახელები', 'present-tense': 'აწმყო', 'cafe': 'კაფე',
   'taxi': 'ტაქსი', 'doctor': 'ექიმი', 'shopping': 'მაღაზია',
   'intro': 'გაცნობა', 'emergency': 'დახმარება', 'my-vocabulary': 'ლექსიკონი',
+  // модули A2: подписи — из шапок разделов 5–11 плана уровня (те же, что в a2/<id>/meta.ts)
+  ...Object.fromEntries(A2_MODULES.map((m) => [m.id, m.ka])),
 }
 
 export const MODULE_ACCENTS: Record<string, 'navy' | 'ruby' | 'gold'> = {
@@ -27,5 +33,7 @@ export const MODULE_ACCENTS: Record<string, 'navy' | 'ruby' | 'gold'> = {
   'pronouns': 'ruby', 'present-tense': 'navy', 'cafe': 'gold',
   'taxi': 'ruby', 'doctor': 'ruby', 'shopping': 'gold',
   'intro': 'navy', 'emergency': 'ruby', 'my-vocabulary': 'gold',
+  'past-yesterday': 'navy', 'past-who': 'ruby', 'past-weekend': 'gold',
+  'plans-tomorrow': 'navy', 'plans-requests': 'gold', 'plans-directions': 'navy', 'plans-doctor': 'ruby',
 }
 

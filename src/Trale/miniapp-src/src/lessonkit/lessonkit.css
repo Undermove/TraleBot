@@ -1,0 +1,49 @@
+/* Общий набор уроков-игр A2: только то, чего нет в myday.css и city.css (новые ходы мультика, метка времени, загрузка). */
+
+/* урок не загрузился (ленивый кусок модуля) */
+.md .lk-load { margin: 24px 4px; padding: 18px; border-radius: 22px; background: var(--surface); border: 1.5px solid var(--edge); font: 600 16px/1.4 var(--f-ui, inherit); }
+.md .lk-load .cta-row { margin-top: 14px; }
+
+/* ───── мультик: пробел между словами субтитра ───── */
+.md .tword b.sp { width: .35em; max-width: .35em; }
+
+/* ───── a.prefix: кусочек прилипает к началу слова ───── */
+.md .tword i.pre { color: var(--ruby); animation: lk-stick-pre .38s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes lk-stick-pre { from { opacity: 0; transform: translateX(-26px) scale(.7); } }
+.md .ttiles { gap: 10px; }
+.md .ttile.fly-pre { transition: transform .45s cubic-bezier(.5, 0, .3, 1), opacity .45s ease; transform: translate(-40px, -64px) scale(.8); opacity: 0; }
+
+/* ───── a.split: слово кусочками разного цвета ───── */
+.md .tword.split { gap: 14px; flex-wrap: wrap; justify-content: center; align-items: flex-end; border-style: solid; border-color: var(--edge); background: var(--surface); }
+.md .tword .pcw { display: inline-flex; align-items: flex-end; }
+.md .tword .pc { position: relative; display: inline-flex; flex-direction: column; align-items: center; padding: 0 2px 2px; border-bottom: 4px solid currentColor; animation: md-stick .3s cubic-bezier(.2, 1.6, .4, 1) both; }
+.md .tword .pc + .pcd + .pc { animation-delay: .12s; }
+.md .tword .pc.pre { color: var(--ruby); }
+.md .tword .pc.mid { color: var(--navy); }
+.md .tword .pc.end { color: var(--leaf); }
+.md .tword .pc.dim { color: var(--ink-hint); border-bottom-color: transparent; }
+.md .tword .pc small { font: 700 11px/1.2 var(--f-ui, system-ui); color: var(--ink-soft); letter-spacing: 0; }
+.md .tword .pcd { align-self: center; padding: 0 3px; color: var(--ink-hint); font-weight: 400; }
+
+/* ───── a.cutAt / a.dropLast: буква из середины улетает вверх, последняя — падает ───── */
+.md .tword b.cut.off { max-width: 0; opacity: 0; transform: translate(0, -64px) rotate(-30deg); }
+.md .tword b.cut:first-child.off { transform: translate(-30px, -60px) rotate(-40deg); }
+
+/* ───── a.rewind: солнце тянут назад (вчера) или вперёд (завтра), лист календаря перелистывается ───── */
+.md .reel .lk-cal { position: absolute; left: 8%; top: 9%; z-index: 2; width: 62px; padding: 12px 4px 6px; border-radius: 8px; background: #fff; border: 2px solid var(--ink); text-align: center; transform-origin: 50% 0; box-shadow: 0 3px 0 rgb(21 16 10 / .18); }
+.md .reel .lk-cal i { position: absolute; inset: 0 0 auto 0; height: 9px; border-radius: 5px 5px 0 0; background: var(--ruby); }
+.md .reel .lk-cal b { font: 800 12px/1.1 var(--f-ui, system-ui); color: var(--ink); }
+.md .reel .lk-cal[data-day="-1"] i { background: var(--ink-hint); }
+.md .reel .lk-cal[data-day="1"] i { background: var(--navy); }
+.md .reel .lk-cal.flip { animation: lk-flip .5s ease both; }
+@keyframes lk-flip { 0% { transform: perspective(200px) rotateX(0); } 45% { transform: perspective(200px) rotateX(-88deg); } 100% { transform: perspective(200px) rotateX(0); } }
+.md .reel .lk-sun { position: absolute; z-index: 6; left: 46%; top: 8%; width: 46px; height: 46px; padding: 0; border-radius: 50%; border: 2.5px solid var(--ink); background: radial-gradient(circle at 35% 30%, #FFE680, var(--gold-fill) 60%, #E89A10); box-shadow: 0 0 0 6px rgb(245 184 32 / .28), 0 0 14px 4px rgb(255 255 255 / .8); cursor: grab; touch-action: none; animation: lk-sun .9s ease-in-out infinite alternate; }
+@keyframes lk-sun { to { box-shadow: 0 0 0 10px rgb(245 184 32 / .16), 0 0 18px 6px rgb(255 255 255 / .9); } }
+.md .reel .lk-sun.gone { animation: none; transition: transform .7s cubic-bezier(.5, 0, .8, .5), opacity .6s ease; opacity: 0; }
+.md .reel .lk-sun.back.gone { transform: translate(-150px, 90px) !important; }
+.md .reel .lk-sun.fwd.gone { transform: translate(150px, 90px) !important; }
+.md .reel.past { filter: sepia(.28) saturate(.9); }
+.md .reel.future { filter: saturate(1.12) hue-rotate(-6deg); }
+@media (prefers-reduced-motion: reduce) {
+  .md .reel .lk-sun, .md .reel .lk-cal.flip, .md .tword i.pre, .md .tword .pc { animation: none; }
+}

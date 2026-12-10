@@ -111,8 +111,22 @@ describe('граница A1 — как у экзамена и карты', () =>
     expect(c.levels[0].steps[1].modules.find((m) => m.module.id === 'pronouns')).toMatchObject({ done: 0, byExam: false })
   })
 
+  // Модули A2.2 и A2.3 вписаны в ступени заранее: пока их нет в каталоге, ступень считается по прежним модулям.
+  const A2_NEW = [...LEVELS[1].steps[1].ids, ...LEVELS[1].steps[2].ids]
+  const today = all.filter((m) => !A2_NEW.includes(m.id))
+
   it('ступень без собственных модулей считается по прежним', () => {
-    const c = computeCourse(all, full(['aorist', 'verb-classes']))
+    expect(A2_NEW).toEqual(['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'])
+    const c = computeCourse(today, full(['aorist', 'verb-classes']))
     expect(c.levels[1].steps[1].status).toBe('done')
+    expect(c.levels[1].steps[1].modules.map((m) => m.module.id)).toEqual(['aorist', 'verb-classes'])
+  })
+
+  it('собранные модули ступени идут в счёт, прежние остаются рядом и открыты', () => {
+    const c = computeCourse(all, full(['aorist', 'verb-classes']))
+    const past = c.levels[1].steps[1]
+    expect(past.status).not.toBe('done')
+    expect(past.modules.filter((m) => m.counted).map((m) => m.module.id)).toEqual(['past-yesterday', 'past-who', 'past-weekend'])
+    expect(past.modules.filter((m) => !m.counted).map((m) => m.module.id)).toEqual(['aorist', 'verb-classes'])
   })
 })

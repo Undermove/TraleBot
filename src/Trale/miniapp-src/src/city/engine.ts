@@ -1768,3 +1768,17 @@ export function mountCity(host, k, { onExit, onDone, module = 'city' }) {
     main.remove(); main = null
   }
 }
+
+/* ───────── Для набора lessonkit (модули A2 и экзамен): данные «Города» и его шаги внутри чужой игры ─────────
+   Логика «Города» не меняется: данные отдаются как есть, а шагам на время дают чужой корень игры (.md-main). */
+export const CITY_DATA = { PLACES, WORD, FOOD, MARKET, NUM, PRICE, ACC, PHRASE, PHRASE2, CHECK, FINAL2, NINO_TEXT }
+export function borrowCity(root) {
+  main = root; car = { x: 1, y: 3, h: 0, ang: 0 }; taxiPlaces = null
+  window.addEventListener('resize', onResize)
+  return {
+    unlock,
+    steps: { taxiLevel, whereRounds, busLevel, signLevel, counterLevel, priceLevel, cheapLevel, sortRounds },
+    cards: { szCards, hwCards, ftCards, wbCards }, zones: { SZ_ZONES, HW_ZONES, FT_ZONES, WB_ZONES }, order, buy, FOODS, GOODS,
+    release() { if (main !== root) return; reset(); window.removeEventListener('resize', onResize); main = null },
+  }
+}

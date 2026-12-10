@@ -3,7 +3,7 @@ import Header from '../components/Header'
 import KilimProgress from '../components/KilimProgress'
 import ModulePhraseBanner from '../components/ModulePhraseBanner'
 import { CatalogDto, ProgressState, Screen } from '../types'
-import { MODULE_SECTIONS } from '../city/acts'
+import { MODULE_SECTIONS } from '../lessonkit/acts'
 
 interface Props {
   catalog: CatalogDto

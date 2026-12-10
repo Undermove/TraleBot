@@ -42,8 +42,9 @@ export const COURSE_LINE: Def[] = [
   { exam: 'A1' },
   // Собственные уроки «Города» — модули «По городу» (city) и «Кафе и рынок» (city-food); прежние темы стоят на улице рядом.
   st('city', 4, 'Город', 'ქალაქი', 'доеду на такси и закажу в кафе', ['city', 'city-food'], ['cases', 'postpositions', 'cafe', 'taxi', 'shopping', 'adjectives']),
-  st('past', 5, 'Что было', 'გუშინ', 'расскажу, что делал вчера', [], ['aorist', 'verb-classes']),
-  st('plans', 6, 'Планы и просьбы', 'ხვალ', 'договорюсь о встрече', [], ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency']),
+  // Модули A2.2 и A2.3 вписаны заранее: станция откроется сама, когда модуль появится в каталоге с уроками.
+  st('past', 5, 'Что было', 'გუშინ', 'расскажу, что делал вчера', ['past-yesterday', 'past-who', 'past-weekend'], ['aorist', 'verb-classes']),
+  st('plans', 6, 'Планы и просьбы', 'ხვალ', 'договорюсь о встрече', ['plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'], ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency']),
   { exam: 'A2' },
   st('before', 7, 'Как было раньше', 'ადრე', 'расскажу, как жил раньше', [], ['imperfect', 'verbs-of-movement']),
   st('if', 8, 'Если бы…', 'თუ', 'порассуждаю «а если бы»', [], ['conditionals', 'version-vowels']),
