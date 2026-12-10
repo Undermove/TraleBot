@@ -13,7 +13,8 @@ const catalog = {
   botUsername: 'TraleBot', miniAppEnabled: true,
   modules: [
     mod('alphabet-progressive', 'Алфавит'), mod('intro', 'Знакомство'), mod('numbers', 'Числа'), mod('my-day', 'Мой день'),
-    mod('city', 'По городу'), mod('city-food', 'Кафе и рынок'), mod('past-yesterday', 'Вчера'), mod('plans-tomorrow', 'Завтра'),
+    mod('city', 'По городу'), mod('city-food', 'Кафе и рынок'), mod('past-yesterday', 'Вчера'), mod('past-who', 'Кто это сделал'), mod('past-weekend', 'Выходные'), mod('plans-tomorrow', 'Завтра'),
+    mod('plans-requests', 'Сделай, пожалуйста'), mod('plans-directions', 'Туда и обратно'), mod('plans-doctor', 'Врач и срочное'),
     mod('cases', 'Падежи'), { id: 'my-vocabulary', title: 'Мой словарь', emoji: '', description: '', lessons: [] },
   ],
 }
@@ -291,6 +292,8 @@ test('сдача: карточка в «Курсе» → четыре части
   await playPart(page, 'listen', 1, async (t, i) => {
     expect(await page.getByTestId('exam-run').innerText(), `слушаю, задание ${i}`).not.toMatch(geo)
     await expect(page.getByTestId('exam-listen')).toBeVisible()
+    // запись включается сама через 380 мс после появления задания — на свободной машине тест отвечал раньше
+    await page.waitForTimeout(500)
     if (i === 0) {
       await expect(page.getByTestId('exam-part-label')).toHaveText('часть 1 из 4')
       await expect(page.getByTestId('exam-part-title')).toHaveText('Слушаю')
@@ -305,7 +308,8 @@ test('сдача: карточка в «Курсе» → четыре части
     }
   })
   // звук настоящий: записи «Слушаю» отдались
-  expect(srv.audio.filter((u) => u.startsWith('/audio/exam-a2/') || u.startsWith('/audio/city/')).length).toBeGreaterThanOrEqual(10)
+  // записи — из папок модулей A2 и «Города», а чего у модулей нет — свои (exam-a2)
+  expect(srv.audio.filter((u) => /^\/audio\/(exam-a2|city|past-[a-z]+|plans-[a-z]+)\//.test(u)).length).toBeGreaterThanOrEqual(10)
   await expect(page.getByTestId('exam-part-end')).toHaveAttribute('data-passed', '1')
   await expect(page.getByTestId('exam-part-score')).toHaveText('13 из 14')
   await expect(page.getByTestId('exam-skill-listen')).toContainText('13 из 14')
