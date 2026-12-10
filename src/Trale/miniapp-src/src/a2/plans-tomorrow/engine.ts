@@ -30,7 +30,10 @@ const plan = (day: string, act: string, hour?: number): WeekPlan => ({ day, act,
 // несколько шагов переписки подряд — один шаг урока (соседние шаги урока — разные механики)
 const chain = (...steps: Step[]): Step => Object.assign((stage: HTMLElement, done: () => void) => { let i = 0; const next = () => (i < steps.length ? steps[i++](stage, next) : done()); next() }, { mech: 'ninoStep' })
 // смесь: подсказка и палец последнего раунда не остаются висеть над следующим шагом
-const mixed = (parts: Part[]): Step => { const m = kit.mix(parts); return Object.assign((s: HTMLElement, d: () => void) => m(s, () => { kit.untip(); kit.unghost(); d() }), { mech: 'mix' }) }
+const mixed = (parts: Part[]): Step => { const m = kit.mix(parts); // раунды чужих модулей живут в своих наборах — их подсказки убираем прямо с экрана
+  const tidy = () => { kit.untip(); kit.unghost(); document.querySelectorAll('.md .game > .tip, .md .game > .hg').forEach(e => e.remove()) }
+  // подсказка раунда выезжает с задержкой: если раунд пройден быстрее, она появилась бы уже над следующим шагом
+  return Object.assign((s: HTMLElement, d: () => void) => m(s, () => { tidy(); for (const ms of [300, 800, 1500, 2400]) window.setTimeout(tidy, ms); d() }), { mech: 'mix' }) }
 // шаг повторения целиком (не одним раундом) как запасной для чужой механики
 const whole = (step: Step & { mech?: string }): Step => Object.assign((s: HTMLElement, d: () => void) => step(s, d), { mech: step.mech })
 // ответ-вопрос: переписка ставит в конце точку — у вопроса меняем её на «?»

@@ -165,7 +165,7 @@ const weekLevel: Mechanic<WeekOpts> = (kit: Kit) => (stage, { days, plans, ear, 
   }
 
   kit.fill(stage)
-  const root = $(`<div class="wk"><div class="round"></div>
+  const root = $(`<div class="wk" data-days="${days}"><div class="round"></div>
     <div class="say-card wk-say"><div class="say"></div><button class="ear loud" aria-label="Послушать">${kit.EAR}</button></div>
     <div class="wk-mid"><div class="wk-street"></div></div><div class="wk-tray"></div></div>`)
   stage.replaceChildren(root)
@@ -225,7 +225,8 @@ const weekLevel: Mechanic<WeekOpts> = (kit: Kit) => (stage, { days, plans, ear, 
         if (ear) sayEl.innerHTML = `<b lang="ka" class="wk-ph">${ph.html}</b><span class="tr">${ph.ru}</span>`
         else if (days !== 3) sayEl.querySelector('.tr')!.textContent = ph.ru
         // серия из трёх: гирлянда между соседними запланированными домами
-        if (streak > 0 && streak % 3 === 0 && lastHouse >= 0 && lastHouse !== want) later(() => scene?.garland(lastHouse, want), 350)
+        const prev = lastHouse
+        if (streak > 0 && streak % 3 === 0 && prev >= 0 && prev !== want) later(() => scene?.garland(prev, want), 350)
         const after = () => { lastHouse = want; r < plans.length ? later(round, 900) : end() }
         if (clock && p.hour) later(() => dial(p.hour!, want, after), 700); else after()
       }, 380)
