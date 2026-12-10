@@ -184,12 +184,18 @@ test('карта: станция показывает настоящий про�
   await expect(board).toContainText('Рубеж A1')
   await expect(page.getByTestId('course-map-go')).toBeEnabled()
   await expect(page.getByTestId('course-map-go')).toContainText('Сдать рубеж')
-  // У следующих арок экзамена нет: название и что за аркой, без кнопки и без обещаний.
+  // Арка рубежа A2: экзамен тоже открыт (сам экзамен — в exam-a2.spec.ts).
   await page.evaluate(() => (window as any).__courseMap.hooks.go('exam-A2'))
   await idle(page)
   await expect(board).toContainText('Рубеж A2')
-  await expect(board).toContainText('конец уровня')
   await expect(board).toContainText('Дальше Мцхета и Кутаиси')
+  await expect(page.getByTestId('course-map-go')).toContainText('Сдать рубеж')
+  // У следующих арок экзамена нет: название и что за аркой, без кнопки и без обещаний.
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('exam-B1'))
+  await idle(page)
+  await expect(board).toContainText('Рубеж B1')
+  await expect(board).toContainText('конец уровня')
+  await expect(board).toContainText('Дальше горы')
   await expect(page.getByTestId('course-map-go')).toBeHidden()
 
   // Запретов нет: на станцию любого уровня можно зайти.

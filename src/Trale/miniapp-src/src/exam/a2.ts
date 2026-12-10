@@ -54,7 +54,7 @@ export const A2_PLAN: readonly { part: A2Part; kinds: readonly (readonly [A2Kind
 /** Как называется вид задания — подпись на экране и на скриншотах. */
 export const A2_KIND_TITLES: Readonly<Record<A2Kind, string>> = {
   'l-where': 'Куда', 'l-price': 'Сколько стоит', 'l-when': 'Когда', 'l-tense': 'Было, есть или будет', 'l-who': 'Кто это сделал', 'l-ask': 'Что просят', 'l-talk': 'Разговор',
-  'r-sign': 'Вывески и сообщения', 'r-match': 'Кому что', 'r-text': 'Письмо', 'r-gap': 'Пропуск',
+  'r-sign': 'Вывески и сообщения', 'r-match': 'Фраза и перевод', 'r-text': 'Письмо', 'r-gap': 'Пропуск',
   'w-shift': 'Измени слово', 'w-dict': 'Диктант', 'w-fix': 'Найди ошибку', 'w-reply': 'Ответь на сообщение',
   's-answer': 'Ответь Нино', 's-say': 'Скажи сам', 's-taxi': 'В такси', 's-cafe': 'В кафе и на рынке', 's-react': 'Что ответишь', 's-day': 'Расскажи про день',
 }
@@ -281,7 +281,7 @@ const PRICES: readonly number[] = Object.keys(CITY.WORD).filter((k) => /^lari_\d
 function lPrice(n: number): DigitsTask<A2Part, A2Kind> {
   return {
     id: `l-price:${n}`, part: 'listen', kind: 'l-price', type: 'digits', mod: 'city-food',
-    prompt: 'Продавец называет цену. Сколько лари? Набери цифрами', audio: cityClip(`lari_${n}`), answer: String(n),
+    prompt: 'Сколько лари просит продавец? Набери цифрами', audio: cityClip(`lari_${n}`), answer: String(n),
     right: { text: `${n} ₾`, geo: false },
   }
 }
@@ -321,7 +321,7 @@ function lTense(x: Tense): ChoiceTask<A2Part, A2Kind> {
   const [ka, ru] = x.verb[x.slot]!
   return {
     id: `l-tense:${ka}`, part: 'listen', kind: 'l-tense', type: 'choice', mod: modOf(ka),
-    prompt: 'Послушай слово. Это уже было, происходит сейчас или ещё будет?', audio: clipOf(ka),
+    prompt: 'Послушай. Это уже было, идёт сейчас или ещё будет?', audio: clipOf(ka),
     options: TENSE_OPTIONS.map(ruOpt), answer: TENSE_AT[x.slot], right: { text: `${TENSE_OPTIONS[TENSE_AT[x.slot]]}: «${ru}»`, geo: false },
   }
 }
@@ -403,7 +403,7 @@ function rText(t: ReadText, rng: Rng, count: number): ChoiceTask<A2Part, A2Kind>
   const chosen = new Set(shuffle(t.facts.map((_, i) => i), rng).slice(0, count))
   return t.facts.map((f, i) => ({ f, i })).filter((x) => chosen.has(x.i)).map(({ f, i }) => ({
     id: `r-text:${t.id}:${i}`, part: 'read', kind: 'r-text', type: 'choice', mod: modOf(t.lines[0]),
-    prompt: f[0], title: t.title, text: [...t.lines], row: true,
+    prompt: 'Прочитай. Так ли это по тексту?', title: t.title, text: [...t.lines], stem: { text: f[0], geo: false }, row: true,
     options: FACT_OPTIONS.map(([, ru]) => ruOpt(ru)), answer: FACT_OPTIONS.findIndex(([id]) => id === f[1]),
     right: { text: FACT_OPTIONS.find(([id]) => id === f[1])![1], geo: false },
   }))
@@ -457,7 +457,7 @@ function wFix(g: Gap, rng: Rng): FixTask<A2Part, A2Kind> {
   const wrong = g.traps[Math.floor(rng() * g.traps.length)]
   return {
     id: `w-fix:${plain(g.p)}`, part: 'write', kind: 'w-fix', type: 'fix', mod: modOf(g.p),
-    prompt: 'Одно слово неверное. Нажми на него и набери правильное', ru: ruOf(g.p),
+    prompt: 'Одно слово неверное: нажми на него и исправь', ru: ruOf(g.p),
     words: words.map((w, i) => (i === at ? wrong : w)), at, answer: g.w, right: { text: plain(g.p), geo: true, tr: cyr(plain(g.p)), ru: ruOf(g.p) },
   }
 }
@@ -465,11 +465,14 @@ function wFix(g: Gap, rng: Rng): FixTask<A2Part, A2Kind> {
 interface Pair { q: string; a: string; tag: string }
 const PAIRS: readonly Pair[] = QA.flatMap((x) => x.a.map((a) => ({ q: x.q, a, tag: x.tag })))
 function wReply(p: Pair): TypeTask<A2Part, A2Kind> {
-  const words = tokens(p.a)
-  const answer = words[words.length - 1]
+  const words = tokens(p.a), asked = tokens(p.q)
+  // пропуск — слово, которого нет в вопросе (последнее такое): списать его из вопроса нельзя
+  let at = words.length - 1
+  for (let i = words.length - 1; i >= 0; i--) if (!asked.includes(words[i]) && words[i].length > 2) { at = i; break }
+  const answer = words[at]
   return {
     id: `w-reply:${plain(p.q)}>${plain(p.a)}`, part: 'write', kind: 'w-reply', type: 'type', mod: modOf(p.a),
-    prompt: 'Нино пишет. Допиши ответ — набери пропущенное слово', ask: { text: p.q, geo: true, ru: ruOf(p.q) }, before: words.slice(0, -1),
+    prompt: 'Нино пишет. Допиши ответ', ask: { text: p.q, geo: true, ru: ruOf(p.q) }, before: words.slice(0, at), after: words.slice(at + 1),
     ru: ruOf(p.a), tr: '', answer, right: { text: plain(p.a), geo: true, tr: cyr(plain(p.a)), ru: ruOf(p.a) },
   }
 }

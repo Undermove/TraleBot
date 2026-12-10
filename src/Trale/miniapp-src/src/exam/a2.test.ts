@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 // @ts-ignore — тесты идут в Node, а типов Node в мини-аппе нет
 import { existsSync, statSync, writeFileSync } from 'node:fs'
 // @ts-ignore
@@ -23,7 +23,10 @@ const SEEDS = [1, 7, 42, 2026]
 const GEO = /[Ⴀ-ჿ]/
 // @ts-ignore
 const audioFile = (url: string) => resolve(__dirname, '../../public', url.replace(/^\//, ''))
-const everyTask = (): A2Task[] => SEEDS.flatMap((seed) => KINDS.flatMap((k) => allA2TasksOf(k, seed)))
+// проверка идёт по всему запасу на нескольких раскладах — это десятки тысяч заданий
+vi.setConfig({ testTimeout: 120_000 })
+let cache: A2Task[] | null = null
+const everyTask = (): A2Task[] => (cache ??= SEEDS.flatMap((seed) => KINDS.flatMap((k) => allA2TasksOf(k, seed))))
 
 type Row = { ka: string; ru?: string; flag?: string }
 const rows = Object.values(MATERIAL as Record<string, Row[]>).flat()
@@ -41,7 +44,7 @@ const FLAGGED = new Set(rows.filter((r) => r.flag === 'F').map((r) => r.ka))
 function geoStrings(t: A2Task): string[] {
   const out: (string | undefined)[] = [t.right.geo ? t.right.text : undefined]
   if (t.type === 'choice') out.push(t.stem?.geo ? t.stem.text : undefined, ...(t.text ?? []), ...t.options.filter((o) => o.geo).map((o) => o.text))
-  if (t.type === 'type') out.push(t.answer, t.from?.text, t.ask?.text, ...(t.before ?? []))
+  if (t.type === 'type') out.push(t.answer, t.from?.text, t.ask?.text, ...(t.before ?? []), ...(t.after ?? []))
   if (t.type === 'build') out.push(t.ask?.geo, ...t.tiles, ...t.answers.flat())
   if (t.type === 'match') out.push(...t.left)
   if (t.type === 'fix') out.push(...t.words, t.answer)
@@ -209,6 +212,7 @@ describe('Рубеж A2: грузинский только из материал
     const alien = new Set<string>()
     for (const t of everyTask()) {
       const shown: string[] = [t.right.geo && t.type !== 'match' ? t.right.text : '']
+      // текст на экране — строки материала как есть; точка в конце строки без знака — единственное, что добавляет экран
       if (t.type === 'choice') shown.push(...(t.text ?? []), ...(t.stem?.geo && !t.stem.text.includes('___') ? [t.stem.text] : []), ...t.options.filter((o) => o.geo).map((o) => o.text))
       if (t.type === 'build') shown.push(t.ask?.geo ?? '', ...t.answers.map((a) => a.join(' ')).slice(0, 1))
       if (t.type === 'match') shown.push(...t.left)

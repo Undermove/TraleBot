@@ -82,7 +82,7 @@ export function withPassedExams(o: LineOverrides, passed: Record<string, string>
 }
 
 /** Рубежи, которые уже можно сдавать: у их арок на карте есть кнопка. Остальные экзамены ещё готовятся. */
-export const OPEN_EXAMS: readonly string[] = ['A1']
+export const OPEN_EXAMS: readonly string[] = ['A1', 'A2']
 
 /** Модули станций до арки рубежа: сданный рубеж показывает их пройденными и в прежнем списке курса. */
 export function modulesBeforeExam(code: string): string[] {

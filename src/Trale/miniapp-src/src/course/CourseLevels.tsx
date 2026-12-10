@@ -106,8 +106,9 @@ export default function CourseLevels({ course, hasAccess, navigate, onPaywall }:
                 onOpen={openModule} onStep={() => { appEvents.tap(`step-${s.def.code}`); setSheet({ kind: 'step', step: s }) }} />
             ))}
             {/* Рубеж стоит на границе уровней: после последней ступени своего уровня. Открыт всегда, без условий. */}
-            {l.def.code === 'A1' && OPEN_EXAMS.includes(l.def.code) && (
-              <ExamCard code="A1" passedAt={course.passedExams.A1 ?? null} onOpen={() => { appEvents.tap('exam-a1'); navigate({ kind: 'exam', code: 'A1' }) }} />
+            {(l.def.code === 'A1' || l.def.code === 'A2') && OPEN_EXAMS.includes(l.def.code) && (
+              <ExamCard code={l.def.code} passedAt={course.passedExams[l.def.code] ?? null}
+                onOpen={() => { const code = l.def.code as 'A1' | 'A2'; appEvents.tap(`exam-${code.toLowerCase()}`); navigate({ kind: 'exam', code }) }} />
             )}
           </div>
         </section>
@@ -188,6 +189,12 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
   )
 }
 
+/** Одна строка о рубеже на его карточке. */
+const EXAM_LINE: Record<string, string> = {
+  A1: 'экзамен по всему, что выше · 30 заданий',
+  A2: 'слушаю, читаю, пишу, говорю · 56 заданий',
+}
+
 /** Карточка экзамена-рубежа — та же, что стояла в прежнем списке курса после «Моего дня». */
 function ExamCard({ code, passedAt, onOpen }: { code: string; passedAt: string | null; onOpen: () => void }) {
   return (
@@ -202,7 +209,7 @@ function ExamCard({ code, passedAt, onOpen }: { code: string; passedAt: string |
             <div className="mt-0.5 font-sans text-[12.5px] font-semibold leading-snug text-cream/80" data-testid={`exam-card-${code}-status`}>
               {passedAt
                 ? `сдан ${new Date(passedAt).toLocaleDateString('ru-RU')}`
-                : 'экзамен по всему, что выше · 30 заданий'}
+                : EXAM_LINE[code] ?? 'экзамен по всему, что выше'}
             </div>
           </div>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="shrink-0 text-cream/70">

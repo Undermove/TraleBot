@@ -53,8 +53,9 @@ export interface TypeTask<P extends string = string, K extends string = string> 
   from?: Shown
   arrow?: string
   ask?: Shown
-  /** Слова ответа до пропуска. */
+  /** Слова ответа до и после пропуска. */
   before?: string[]
+  after?: string[]
 }
 /** Набрать число цифрами. */
 export interface DigitsTask<P extends string = string, K extends string = string> extends TaskBase<P, K> {
