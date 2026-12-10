@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-directions-5",
+  "title": "Войди! — Туда и обратно",
+  "lexicon": [
+    {
+      "lemma": "შემოდი",
+      "ru": "войди сюда"
+    },
+    {
+      "lemma": "გადი",
+      "ru": "выйди"
+    },
+    {
+      "lemma": "გამოდი",
+      "ru": "выйди сюда"
+    },
+    {
+      "lemma": "შედი",
+      "ru": "войди"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansdir5_q01",
+      "lemma": "შემოდი",
+      "question": "Что значит «შემოდი»?",
+      "options": [
+        "войди сюда",
+        "выйди",
+        "выйди сюда",
+        "я вошёл"
+      ],
+      "answer_index": 0,
+      "explanation": "«შემოდი» (шэмоди) — войди сюда.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir5_q02",
+      "lemma": "გადი",
+      "question": "Как сказать «выйди»?",
+      "options": [
+        "გადის",
+        "გადი",
+        "გავედი",
+        "შემოდი"
+      ],
+      "answer_index": 1,
+      "explanation": "«გადი» (гади) — выйди.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir5_q03",
+      "lemma": "გამოდი",
+      "question": "Что значит «გამოდი»?",
+      "options": [
+        "войди сюда",
+        "выйди",
+        "выйди сюда",
+        "он вышел"
+      ],
+      "answer_index": 2,
+      "explanation": "«გამოდი» (гамоди) — выйди сюда.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir5_q04",
+      "lemma": "შედი",
+      "question": "Куда движение: «შედი»?",
+      "options": [
+        "вверх",
+        "вниз",
+        "наружу",
+        "внутрь"
+      ],
+      "answer_index": 3,
+      "explanation": "«შედი» (шэди) — войди. Приставка «შე» (шэ) — внутрь.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

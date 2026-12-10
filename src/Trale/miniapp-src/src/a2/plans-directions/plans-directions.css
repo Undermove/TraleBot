@@ -1,0 +1,89 @@
+/* Модуль «Туда и обратно»: сцена дома (houseLevel), шайба с приставками (flickLevel), цвета приставок в мультиках.
+   Всё остальное — общие стили уроков-игр (myday.css, city.css, lessonkit.css). */
+
+/* ───── цвета приставок: одни на весь модуль ───── */
+.md .pd-pre, .md .pd-mo { font-style: normal; }
+.md .pd-pre.flash { animation: pd-flash .7s ease both; }
+@keyframes pd-flash { 0% { text-shadow: 0 0 0 currentColor; transform: scale(1); } 40% { text-shadow: 0 0 14px currentColor; } 100% { text-shadow: none; } }
+.md .tword .pc.d-in { color: #2E8B4A; } .md .tword .pc.d-out { color: #E07A12; } .md .tword .pc.d-up { color: #1B5FB0; }
+.md .tword .pc.d-down { color: #8A4FBF; } .md .tword .pc.d-over { color: #D4183A; } .md .tword .pc.d-here { color: #A8780A; }
+.md .tnote i.d-in, .md .tip i.d-in { color: #2E8B4A; font-style: normal; font-weight: 800; }
+
+/* ───── houseLevel: фраза сверху, дом — на весь остаток экрана ───── */
+.md .house { display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 0; }
+.md .house .round { margin: 0; }
+.md .house .round b { font-family: var(--f-num); font-size: 1.15em; }
+.md .hs-say { display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 14px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--edge); box-shadow: 0 3px 0 rgb(var(--shadow) / .08); }
+.md .hs-lines { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.md .hs-say .hl { display: flex; align-items: center; gap: 8px; opacity: .45; transition: opacity .25s; }
+.md .hs-say .hl.cur, .md .hs-say .hl.sum { opacity: 1; }
+.md .hs-say .hl.done { opacity: .8; }
+.md .hs-say .hl > div { display: flex; flex-direction: column; min-width: 0; }
+.md .hs-say .hl b { font: 800 20px/1.2 var(--f-ka); overflow-wrap: anywhere; }
+.md .hs-say .hl.sum b { font-family: var(--f-ui); }
+.md .hs-say .hl .tr { font-size: 12px; }
+.md .hs-say .hl .n { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--bg); font: 800 12px/20px var(--f-ui); text-align: center; font-style: normal; }
+.md .hs-say .hl.done .n { background: var(--leaf); }
+.md .hs-lines:has(.hl + .hl) .hl b { font-size: 16px; }
+.md .hs-lines:has(.hl + .hl) .hl .tr { font-size: 11px; line-height: 1.2; }
+.md .hs-say .ear { flex: none; }
+.md .hs-wrap { position: relative; flex: 1; min-height: 190px; border-radius: 22px; overflow: hidden; border: 1.5px solid var(--edge); background: #BFE3F7; touch-action: none; }
+.md .hs { position: absolute; inset: 0; }
+.md .hs canvas { display: block; width: 100%; height: 100%; }
+.md .hs-n { position: absolute; z-index: 2; padding: 0; border: 0; background: none; border-radius: 50%; pointer-events: none; touch-action: none; }
+.md .hs-n[hidden] { display: none; }
+.md .hs-n i { position: absolute; left: 50%; bottom: 8%; width: 62%; height: 30%; transform: translateX(-50%); border-radius: 50%; border: 2.5px dashed transparent; }
+.md .hs-n.can { pointer-events: auto; cursor: pointer; }
+.md .hs-n.can i { border-color: rgb(21 16 10 / .55); background: rgb(255 255 255 / .35); animation: pd-ring 1.3s ease-in-out infinite; }
+.md .hs-n.can.eye i { border-color: #A8780A; background: rgb(245 184 32 / .4); }
+.md .hs-n.over i { border-style: solid; border-color: var(--ink); background: rgb(245 184 32 / .6); animation: none; transform: translateX(-50%) scale(1.15); }
+.md .hs-n.bad i { border-color: var(--ruby); background: rgb(224 26 60 / .3); animation: none; }
+@keyframes pd-ring { 50% { transform: translateX(-50%) scale(1.14); opacity: .7; } }
+.md .hs-hero { position: absolute; z-index: 3; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle at 50% 78%, rgb(245 184 32 / .0) 30%, rgb(245 184 32 / .5) 34%, rgb(245 184 32 / 0) 52%); cursor: grab; touch-action: none; animation: pd-hero 1.5s ease-in-out infinite; }
+.md .hs-hero[hidden] { display: none; }
+@keyframes pd-hero { 50% { transform: scale(1.12); } }
+.md .house.fin .hs-say { border-color: var(--gold-fill); background: var(--gold-wash); }
+@media (max-height: 620px) { .md .hs-say { padding: 6px 8px 6px 12px; } .md .hs-say .hl b { font-size: 18px; } .md .house { gap: 6px; } }
+
+/* ───── flickLevel: шайба и гнёзда ───── */
+.md .flick { display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 0; align-items: stretch; }
+.md .flick .round { margin: 0; }
+.md .flick .round b { font-family: var(--f-num); font-size: 1.15em; }
+.md .fk-cue { display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 58px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--edge); box-shadow: 0 3px 0 rgb(var(--shadow) / .08); }
+.md .fk-cue.pop { animation: md-pop .28s ease both; }
+.md .fk-cue .ic { flex: none; width: 40px; height: 40px; } .md .fk-cue .ic[hidden] { display: none; }
+.md .fk-cue .ic svg { width: 100%; height: 100%; display: block; }
+.md .fk-cue > div { display: flex; flex-direction: column; min-width: 0; }
+.md .fk-cue b { font: 800 21px/1.15 var(--f-ui); }
+.md .fk-arena { --s: 300px; position: relative; flex: none; width: var(--s); height: var(--s); margin: 0 auto; touch-action: none; user-select: none; }
+.md .fk-ring { position: absolute; inset: 13%; border-radius: 50%; border: 2px dashed var(--edge); background: radial-gradient(circle, #fff 0 30%, var(--gold-wash) 31% 100%); }
+.md .fk-s { position: absolute; width: 27%; height: 27%; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; border-radius: 26%; border: 2.5px solid var(--c); background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 55%, #000); transition: transform .12s, opacity .25s; }
+.md .fk-s svg { width: 38%; height: 38%; }
+.md .fk-s b { font: 800 calc(var(--s) * .075)/1 var(--f-ka); color: var(--ink); }
+.md .fk-s small { font: 700 calc(var(--s) * .036)/1.2 var(--f-ui); color: var(--ink-soft); }
+.md .flick.blind .fk-s b { visibility: hidden; height: 0; }
+.md .fk-s.up { left: 50%; top: 0; margin-left: -13.5%; } .md .fk-s.down { left: 50%; bottom: 0; margin-left: -13.5%; }
+.md .fk-s.in { right: 0; top: 50%; margin-top: -13.5%; } .md .fk-s.out { left: 0; top: 50%; margin-top: -13.5%; }
+.md .fk-s.over { right: 3%; top: 3%; width: 25%; height: 25%; }
+.md .fk-s:active { transform: translateY(3px); }
+.md .fk-s.got { background: var(--c); color: #fff; animation: md-pop .3s ease both; } .md .fk-s.got b, .md .fk-s.got small { color: #fff; }
+.md .fk-s.blink { animation: pd-blink .22s ease-in-out 4 alternate; }
+@keyframes pd-blink { to { background: var(--c); transform: scale(1.12); } }
+.md .fk-s.dim { opacity: .25; pointer-events: none; }
+.md .fk-puck { position: absolute; left: 50%; top: 50%; width: 38%; height: 38%; margin: -19% 0 0 -19%; padding: 0 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; border: 3px solid var(--ink); background: radial-gradient(circle at 35% 28%, #fff, #FDF3D4 60%, #F1DFA6); box-shadow: 0 6px 0 rgb(var(--shadow) / .3), inset 0 -4px 0 rgb(var(--shadow) / .08); cursor: grab; touch-action: none; z-index: 3; }
+.md .fk-puck .w { font: 800 calc(var(--s) * .068)/1.1 var(--f-ka); white-space: nowrap; }
+.md .fk-puck .w .dots, .md .fk-puck .w .gap { color: var(--ink-hint); }
+.md .fk-puck small { font-size: calc(var(--s) * .034); line-height: 1.15; text-align: center; max-width: 96%; }
+.md .fk-puck.lift { box-shadow: 0 12px 14px rgb(var(--shadow) / .25); cursor: grabbing; }
+.md .fk-puck.fly { transition: transform .32s cubic-bezier(.5, 0, .3, 1.3); }
+.md .fk-puck.bounce { animation: md-bounce .4s ease; }
+.md .fk-puck.done { width: 56%; height: 34%; margin: -17% 0 0 -28%; border-radius: 22px; border-color: var(--leaf); background: #fff; animation: md-pop .3s ease both; }
+.md .fk-puck.done .w { font-size: calc(var(--s) * .085); }
+.md .fk-cat { position: absolute; left: 50%; bottom: 0; width: 40%; margin-left: -20%; height: 26%; padding: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 20px; border: 2.5px dashed #A8780A; background: var(--gold-wash); animation: md-pop .3s ease both; z-index: 2; }
+.md .fk-cat[hidden] { display: none; }
+.md .fk-cat .ic { width: 42%; flex: 1; min-height: 0; } .md .fk-cat .ic svg { width: 100%; height: 100%; display: block; }
+.md .fk-cat small { font: 800 calc(var(--s) * .04)/1.2 var(--f-ui); color: #6E4E06; }
+@media (prefers-reduced-motion: reduce) { .md .hs-n.can i, .md .hs-hero, .md .fk-s.blink { animation: none; } }
+
+/* ───── мультики модуля: крупные декорации ───── */
+.md .reel .prop.p-spotA svg, .md .reel .prop.p-spotB svg, .md .reel .prop.p-spotC svg { opacity: .9; }

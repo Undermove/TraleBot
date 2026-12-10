@@ -1,0 +1,88 @@
+{
+  "lesson_id": "plans-directions-6",
+  "title": "Вверх и вниз — Туда и обратно",
+  "lexicon": [
+    {
+      "lemma": "ავდივარ",
+      "ru": "я поднимаюсь"
+    },
+    {
+      "lemma": "ჩავდივარ",
+      "ru": "я спускаюсь"
+    },
+    {
+      "lemma": "კიბე",
+      "ru": "лестница"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansdir6_q01",
+      "lemma": "ჩავდივარ",
+      "question": "Куда движение: «ჩავდივარ»?",
+      "options": [
+        "вверх",
+        "внутрь",
+        "наружу",
+        "вниз"
+      ],
+      "answer_index": 3,
+      "explanation": "«ჩავდივარ» (чавдивар) — я спускаюсь. Приставка «ჩა» (ча) — вниз.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir6_q02",
+      "lemma": "ავდივარ",
+      "question": "Куда движение: «ავდივარ»?",
+      "options": [
+        "вверх",
+        "вниз",
+        "внутрь",
+        "наружу"
+      ],
+      "answer_index": 0,
+      "explanation": "«ავდივარ» (авдивар) — я поднимаюсь. Приставка «ა» (а) — вверх.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir6_q03",
+      "lemma": "კიბე",
+      "question": "Что значит «კიბე»?",
+      "options": [
+        "двор",
+        "лестница",
+        "комната",
+        "мост"
+      ],
+      "answer_index": 1,
+      "explanation": "«კიბე» (к’ибэ) — лестница.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir6_q04",
+      "lemma": "ჩავდივარ",
+      "question": "Как сказать «я спускаюсь»?",
+      "options": [
+        "ავდივარ",
+        "შევდივარ",
+        "ჩავდივარ",
+        "გავდივარ"
+      ],
+      "answer_index": 2,
+      "explanation": "«ჩავდივარ» (чавдивар) — я спускаюсь.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    }
+  ]
+}
