@@ -15,6 +15,9 @@ import './map.css';
 // Служебные возможности стенда (сдача рубежа кнопкой): только в сборке с VITE_COURSE_LAB=1, в прод-сборку не попадают.
 const LAB = import.meta.env.VITE_COURSE_LAB === '1';
 const left = (s) => s.total - s.done;
+// a station without lessons of its own lives by the themes on its street: its progress is their lessons
+const themes = (d) => [d.exits.reduce((q, x) => q + x.done, 0), d.exits.reduce((q, x) => q + x.total, 0)];
+const frac = (d) => { if (d.state === 'open') return d.done / d.total; const [a, b] = themes(d); return left(d) === 0 ? 1 : b ? a / b : 0; };
 const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'урок' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'урока' : 'уроков');
 // lessons of OPEN stations left before the exam `code`
 const toExam = (L, code) => { let n = 0; for (const s of L) { if (s.kind === 'exam') { if (s.code === code) return n; n = 0; } else if (s.kind === 'station' && s.state === 'open') n += left(s); } return n; };
@@ -138,13 +141,12 @@ const LINE_PL = mkPoly(Array.from({ length: Math.ceil(S_TOTAL / 8) + 1 }, (_, i)
 // ---- nodes
 const N = {}, nodes = [];
 L.forEach((d) => {
-  const n = { d, id: d.id, x: X[d.id], f: F[d.id], s: sOf(X[d.id], F[d.id]), bump: spring(0, { stiffness: 320, damping: 9 }), p: spring(d.kind === 'station' ? d.done / d.total : 0, { stiffness: 210, damping: 9 }), near: false, items: [] };
+  const n = { d, id: d.id, x: X[d.id], f: F[d.id], s: sOf(X[d.id], F[d.id]), bump: spring(0, { stiffness: 320, damping: 9 }), p: spring(d.kind === 'station' ? frac(d) : 0, { stiffness: 210, damping: 9 }), near: false, items: [] };
   N[d.id] = n; nodes.push(n);
 });
 const stations = nodes.filter((n) => n.d.kind === 'station'), exams = nodes.filter((n) => n.d.kind === 'exam');
 const sStart = N.start.s;
 const isOpen = (n) => n.d.kind === 'station' && n.d.state === 'open';
-const building = (n) => n.d.kind === 'station' && n.d.state !== 'open';
 exams.forEach((n, i) => { n.lvl = i; n.code = n.d.code; });
 // the four stretches of the journey: Batumi by the sea → Tbilisi → Mtskheta and Kutaisi → the mountains
 const ZB = exams.map((n) => n.f + 70), zoneOf = (f) => (f < ZB[0] ? 0 : f < ZB[1] ? 1 : f < ZB[2] ? 2 : 3);
@@ -269,27 +271,12 @@ const streets = [];                                         // cross streets {f,
     stations.forEach((n) => { if (n.lvl === lv && (!best || Math.abs(n.f - it.f) < Math.abs(best.f - it.f))) best = n; });
     it.q = best; it.dist = Math.hypot(it.x - best.x, (it.f - best.f) * 1.4); best.items.push(it);
   });
-  // a place is kept for the crane of every station (the list is sorted once); the crane itself comes with the work, see dress()
-  stations.forEach((n) => {
-    n.items.sort((a, b) => a.dist - b.dist);
-    n.crane = { kind: 'd', x: n.x < 0 ? -118 : 118, f: n.f + 34, sp: null, crane: n }; statics.push(n.crane);
-  });
+  stations.forEach((n) => { n.items.sort((a, b) => a.dist - b.dist); });
 }
-// ---- builders stand only where the learner is at work right now: a station that is started and not finished.
-// Not started: a quiet pale quarter. At work: part of it in colour, scaffolding on the pale houses, a crane. Done: all in colour.
-const scafCache = new Map(); let CRANE = null;
-const inWork = (n) => { const d = n.d, a = d.exits.reduce((q, x) => q + x.done, 0), b = d.exits.reduce((q, x) => q + x.total, 0); return isOpen(n) ? left(d) > 0 && (d.done > 0 || a > 0) : a > 0 && a < b; };
-// the sprites are drawn only when the first such station appears; returns the new ones (for the atlas of the video card)
-function dress(n) {
-  n.work = inWork(n);
-  if (!n.work || n.dressed) return [];
-  n.dressed = true; const fresh = [];
-  if (!CRANE) { CRANE = art.crane(); fresh.push(CRANE); }
-  n.crane.sp = CRANE;
-  let k = 0; n.items.forEach((it) => { if (it.tree) return; if (k++ % 3 === 0) { const key = `${it.hw}.${it.hh}`; if (!scafCache.has(key)) { scafCache.set(key, art.scaffold(it.hw, it.hh)); fresh.push(scafCache.get(key)); } it.scaf = scafCache.get(key); } });
-  return fresh;
-}
-stations.forEach(dress);
+// ---- a station the learner is at work on right now: started and not finished. Not started: a quiet pale quarter.
+// At work: part of the quarter in colour, the arc on its puck. Done: all in colour. No builders, cranes or scaffolding.
+const inWork = (n) => { const d = n.d, [a, b] = themes(d); return isOpen(n) ? left(d) > 0 && (d.done > 0 || a > 0) : left(d) > 0 && a > 0 && a < b; };
+stations.forEach((n) => { n.work = inWork(n); });
 // stations, gates and sights are drawn in the same far-to-near order as the houses
 const PX = 44;
 stations.forEach((n) => { const dir = n.lvl === 0 || n.x < 0 ? 1 : -1; n.dir = dir; n.px = n.x + dir * PX; statics.push({ kind: 'S', x: n.px, f: n.f - 2, n }); });
@@ -329,17 +316,16 @@ const plates = [];
 const plate = (html, x, f, z, n = null) => { const e = labs.appendChild(el(`<div class="cm-lw cm-off">${html}</div>`)); const p = { e, lab: e.firstChild, x, f, z, n, on: false, w: 0, h: 0, sx: 0, sy: 0, k: 1 }; plates.push(p); return p; };
 plate('<span class="cm-lab cm-L cm-start">Старт</span>', 24, -12, 2);
 stations.forEach((n) => {
-  const tag = building(n) ? '<em>строим</em>' : '';
-  n.plate = plate(`<span class="cm-lab cm-C cm-st" data-st="${n.id}"><b>${n.d.ka}${tag}</b><span>${n.d.title}</span></span>`, n.px, n.f, 30, n);   // over the puck, not beside it: the houses and the boat stay in view
+  n.plate = plate(`<span class="cm-lab cm-C cm-st" data-st="${n.id}"><b>${n.d.ka}</b><span>${n.d.title}</span></span>`, n.px, n.f, 30, n);   // over the puck, not beside it: the houses and the boat stay in view
 });
 exams.forEach((n) => { const xf = n.lvl < 3 ? `<i class="cm-xf" aria-label="пересадка"><i style="border-color:${SEG[n.lvl].c}"></i><i style="border-color:${SEG[n.lvl + 1].c}"></i></i>` : ''; n.plate = plate(`<span class="cm-lab cm-L cm-ex"><b>${xf}Рубеж ${n.code}${TICK}</b><span></span></span>`, 40, n.f - 1, n.gate.ay - 34, n); });
 const measure = () => plates.forEach((p) => { p.w = p.lab.offsetWidth; p.h = p.lab.offsetHeight; });
-// an exam that can be taken right now (opts.exams — its codes); the rest are still being built
+// an exam that can be taken right now (opts.exams — its codes); the other arches are just the border of a level
 const examOpen = (d) => Array.isArray(opts.exams) && opts.exams.includes(d.code);
 function paintNode(n) {
   const d = n.d;
-  if (d.kind === 'station') { n.p.target = d.done / d.total; if (n.work) n.work = inWork(n); }
-  if (d.kind === 'exam') { n.plate.lab.classList.toggle('cm-passed', d.passed); n.plate.lab.lastChild.textContent = d.passed ? 'сдан' : examOpen(d) ? 'экзамен' : 'экзамен готовится'; }
+  if (d.kind === 'station') { n.p.target = frac(d); n.work = inWork(n); }
+  if (d.kind === 'exam') { n.plate.lab.classList.toggle('cm-passed', d.passed); n.plate.lab.lastChild.textContent = d.passed ? 'сдан' : examOpen(d) ? 'экзамен' : 'конец уровня'; }
 }
 nodes.forEach((n) => n.plate && paintNode(n));
 
@@ -386,7 +372,7 @@ function paintGoal() {
   const e = exams.find((n) => !n.d.passed);
   if (!e) { goal.innerHTML = 'все рубежи <b>сданы</b>'; return; }
   const k = toExam(L, e.code), open = stations.some((n) => n.lvl === e.lvl && isOpen(n));
-  goal.innerHTML = !open ? `<b>${exams[e.lvl - 1] ? exams[e.lvl - 1].code : ''}</b> сдан · дальше строим` : k ? `до рубежа ${e.code} — <b>${k}</b> ${plural(k)}` : examOpen(e.d) ? `станции пройдены — сдай <b>рубеж ${e.code}</b>` : `станции до рубежа ${e.code} пройдены`;
+  goal.innerHTML = !open ? (exams[e.lvl - 1] ? `рубеж <b>${exams[e.lvl - 1].code}</b> сдан` : `дальше — рубеж <b>${e.code}</b>`) : k ? `до рубежа ${e.code} — <b>${k}</b> ${plural(k)}` : examOpen(e.d) ? `станции пройдены — сдай <b>рубеж ${e.code}</b>` : `станции до рубежа ${e.code} пройдены`;
 }
 paintGoal();
 
@@ -407,25 +393,25 @@ function paintBoard(n, dir = 1, soft = false) {
   if (d.kind === 'station') {
     const k = left(d);
     big = d.ka; ru = d.title;
-    if (!building(n)) {
-      const say = SAY[d.id] || [cap(d.can.split(' ')[0]), d.can.split(' ').slice(1).join(' ')];
-      can = k ? words(say[0], say[1]) : words('Уже умею:', d.can);
-      btn = { t: k === 0 ? 'Повторить' : d.done === 0 ? 'Начать' : `Урок ${d.done + 1}`, n: `${d.done} из ${d.total}`, cls: '' }; p = d.done / d.total;
-    } else {
-      const a = d.exits.reduce((s, x) => s + x.done, 0), b = d.exits.reduce((s, x) => s + x.total, 0);
-      ru = `${d.title} · строим`;
-      can = k === 0 ? words('Зачтено рубежом.', 'Уроки станции ещё строим') : d.exits.length ? words('Строим.', `Пока на улице старые темы: ${d.exits.map((x) => x.title.toLowerCase()).join(', ')}`) : words('Строим.', 'Улицу уже видно — можно зайти посмотреть');
-      btn = { t: 'Зайти на улицу', n: b ? `${a} из ${b}` : 'строим', cls: '' }; p = b ? a / b : 0;
+    const say = SAY[d.id] || [cap(d.can.split(' ')[0]), d.can.split(' ').slice(1).join(' ')];
+    can = k ? words(say[0], say[1]) : words('Уже умею:', d.can);
+    if (isOpen(n)) { btn = { t: k === 0 ? 'Повторить' : d.done === 0 ? 'Начать' : `Урок ${d.done + 1}`, n: `${d.done} из ${d.total}`, cls: '' }; p = d.done / d.total; }
+    else {
+      // no lessons of its own: the themes on its street are its lessons
+      const [a, b] = themes(d);
+      btn = b ? { t: k === 0 || a >= b ? 'Повторить' : a === 0 ? 'Начать' : 'Продолжить', n: `${a} из ${b}`, cls: '' } : null; p = b ? a / b : 0;
     }
   } else {
     big = `Рубеж ${d.code}`;
     const place = `<span class="cm-pl">${PLACE[d.code]}</span>`;
     if (d.passed) { ru = 'сдан'; can = words('Сдан.', 'Станции до арки пройдены') + place; btn = { t: 'Рубеж сдан', n: 'можно ехать дальше', cls: 'calm' }; }
     else if (examOpen(d)) { ru = 'экзамен'; can = words('Экзамен открыт.', 'Проверка всего, что было до арки') + place; btn = { t: 'Сдать рубеж', n: 'около 10 минут', cls: '' }; p = 1; }
-    else { ru = 'экзамен готовится'; can = words('Готовим экзамен.', 'Станции за аркой открыты уже сейчас') + place; btn = { t: 'Экзамен готовится', n: 'дальше можно и без него', cls: 'calm' }; }
+    else { ru = 'конец уровня'; const [head, ...rest] = PLACE[d.code].split(': '); can = words(`${head}:`, rest.join(': ')); btn = null; }
   }
   { const sg = SEG[n.lvl], st = board.style; st.setProperty('--seg', sg.c); st.setProperty('--seg-deep', sg.deep); st.setProperty('--seg-light', sg.fill); st.setProperty('--seg-btn', sg.btn); }
   // the mountain line is gold: its button is the gold one, with dark text
+  // a place with nothing to open (an arch without an exam, a station without lessons) has no button: just its name and what it gives
+  bgo.hidden = !btn; if (!btn) btn = { t: '', n: '', cls: 'calm' };
   bgo.className = `cm-go ${btn.cls ? `cm-${btn.cls}` : n.lvl === 3 ? 'cm-gold' : ''}`; bgo.disabled = btn.cls === 'calm'; bt.textContent = btn.t; bn.textContent = btn.n; fillS.target = p; if (!soft) fillS.value = 0;
   if (soft) return;
   bru.textContent = ru; bcan.innerHTML = can;
@@ -616,7 +602,7 @@ async function passExam(n) {
 function press() {
   if (playing || T.riding || !sel || W || where !== 'map') return;
   if (mode !== 'open') { mode = 'open'; return; }
-  if (sel.d.kind === 'station') diveIn(sel);
+  if (sel.d.kind === 'station') { if (isOpen(sel) || sel.d.exits.length) diveIn(sel); }
   else if (sel.d.kind === 'exam' && examOpen(sel.d) && !sel.d.passed) { emit('exam', sel); try { if (opts.onExam) opts.onExam(sel.d.code); } catch (e) { /* the caller's trouble */ } }
 }
 bgo.addEventListener('click', (e) => { if (mode === 'open') e.stopPropagation(); press(); });
@@ -737,15 +723,14 @@ function drawPiers(GQ) {
 const SIDE_G = {};
 // a puck in its own units (origin where it stands); `GR` keeps its side gradients
 function puckArt(c, n, GR) {
-  const d = n.d, done = left(d) === 0, isSel = n === sel, bld = building(n), key = done ? 'g' : bld ? 'b' : 'c';
+  const d = n.d, done = left(d) === 0, isSel = n === sel, key = done ? 'g' : 'c';
   c.fillStyle = 'rgba(60,42,14,.16)'; c.beginPath(); c.ellipse(9, 2, 30, 14, 0, 0, 7); c.fill();
-  if (!GR[key]) { const g = c.createLinearGradient(-26, 0, 26, 0); (done ? ['#B8820A', '#F5B820', '#FCD76D', '#E0A414', '#A87408'] : bld ? ['#C9B98F', '#F3E9CC', '#FBF4E0', '#E3D6B0', '#B9A878'] : ['#BDB196', '#EFE7D3', '#F8F2E4', '#DCD1B7', '#AFA286']).forEach((col, i) => g.addColorStop([0, 0.3, 0.46, 0.74, 1][i], col)); GR[key] = g; }
+  if (!GR[key]) { const g = c.createLinearGradient(-26, 0, 26, 0); (done ? ['#B8820A', '#F5B820', '#FCD76D', '#E0A414', '#A87408'] : ['#BDB196', '#EFE7D3', '#F8F2E4', '#DCD1B7', '#AFA286']).forEach((col, i) => g.addColorStop([0, 0.3, 0.46, 0.74, 1][i], col)); GR[key] = g; }
   c.fillStyle = GR[key]; c.beginPath(); c.ellipse(0, -8, 26, 15, 0, 0, Math.PI); c.lineTo(-26, -23); c.lineTo(26, -23); c.closePath(); c.fill();
   c.strokeStyle = SEG[n.lvl].c; c.lineWidth = 3.2; c.lineCap = 'butt'; c.beginPath(); c.ellipse(0, -11.5, 26, 15, 0, 0.04, Math.PI - 0.04); c.stroke();   // a band in the colour of its line
   c.save(); c.translate(0, -23); c.scale(1, 15 / 26);
   c.fillStyle = done ? '#F5B820' : '#E9E0CB'; c.beginPath(); c.arc(0, 0, 26, 0, 7); c.fill();
-  if (bld && !done) { for (let i = 0; i < 12; i += 2) { c.fillStyle = '#F5B820'; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 26, (i * Math.PI) / 6, ((i + 1) * Math.PI) / 6); c.fill(); } }
-  else if (!done) { const p = clamp(n.p.value); if (p > 0.004) { c.fillStyle = SEG[n.lvl].c; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 26, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); c.fill(); } }
+  if (!done) { const p = clamp(n.p.value); if (p > 0.004) { c.fillStyle = SEG[n.lvl].c; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 26, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); c.fill(); } }
   c.fillStyle = isSel && !done ? '#15100A' : done ? '#FCD76D' : '#FFFEFA'; c.beginPath(); c.arc(0, 0, 19, 0, 7); c.fill();
   c.restore();
   if (done) { c.strokeStyle = '#15100A'; c.lineWidth = 3.4; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-7, -23); c.lineTo(-2, -19.4); c.lineTo(7.4, -27.4); c.stroke(); }
@@ -827,7 +812,7 @@ const LIVE = {
 function setupGL() {
   DISC = art.sprite(64, 64, 32, 32, (c) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill(); });
   G.add(DISC);
-  for (const o of statics) { if (o.sp && o.sp.img) G.add(o.sp, { half: o.kind === 'd' && !!o.far }); if (o.spC) G.add(o.spC); if (o.scaf) G.add(o.scaf); }
+  for (const o of statics) { if (o.sp && o.sp.img) G.add(o.sp, { half: o.kind === 'd' && !!o.far }); if (o.spC) G.add(o.spC); }
   for (const t of traffic) { G.add(t.sp[0]); G.add(t.sp[1]); }
   G.add(boat.sp); RIDGES.forEach((r) => G.add(r, { tile: true }));
   exams.forEach((n) => { for (const k of [0, 1]) { if (!n.sprites[k]) n.sprites[k] = art.sprite(n.gate.w, n.gate.h + (n.gate.up || 0), n.gate.ax, n.gate.ay + (n.gate.up || 0), (c) => n.gate.draw(c, !!k)); G.add(n.sprites[k]); } });
@@ -840,7 +825,7 @@ function setupGL() {
 if (G) { let ok = false; try { ok = setupGL(); } catch (e) { ok = false; } if (!ok) dropGL(); else G.onLost = () => { dropGL(); dirty = true; }; }
 
 function puckG(n) {
-  const d = n.d, done = left(d) === 0, bld = building(n), key = `${done}|${bld}|${n === sel}|${done || bld ? 0 : clamp(n.p.value).toFixed(3)}|${fontsOK}`, sl = n.slot;
+  const d = n.d, done = left(d) === 0, key = `${done}|${n === sel}|${done ? 0 : clamp(n.p.value).toFixed(3)}|${fontsOK}`, sl = n.slot;
   if (sl.key !== key) { sl.key = key; const c = sl.c; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, sl.cv.width, sl.cv.height); c.setTransform(PUCK.R, 0, 0, PUCK.R, PUCK.ax * PUCK.R, PUCK.ay * PUCK.R); puckArt(c, n, PUCK_G); sl.up(); }
   return sl.g;
 }
@@ -954,7 +939,6 @@ function drawGL(now) {
         else if (e >= 1) { o.t0 = -1; gsp(o.spC, x, y - hop * 12 * s, s, s * (1 + hop)); }
         else { if (o.spark) { o.spark = false; burst(x, y - sp.h * s * 0.6, 5, 60); } gsp(sp, x, y, s); const pop = 1 + Math.sin(e * Math.PI) * 0.32; gsp(o.spC, x, y, s * pop, s * pop * (1 + Math.sin(e * Math.PI) * 0.12), white(Math.min(1, e * 1.6))); }
       }
-      if (o.scaf && !o.on && o.q.work) gsp(o.scaf, x, y, s);
     } else if (o.kind === 'd') {
       if (x + o.sp.w * s < 0 || x - o.sp.w * s > VW) continue;
       gsp(o.sp, x, o.bob ? y + Math.sin(now / 800 + o.bob) * 1.4 * s : y, s);
@@ -988,7 +972,7 @@ function collect() {
   for (const t of traffic) if (t.f > LO && t.f < cam.f + 1100) DM.push(t);
   DM.sort(byF);
   let j = 0, k = 0; const m = DM.length;
-  for (const o of statics) { if (o.f < LO - 30 || o.f > (o.far ? HI : hiS) || (o.crane && !o.crane.work)) continue; while (j < m && DM[j].f > o.f) DL[k++] = DM[j++]; DL[k++] = o; }
+  for (const o of statics) { if (o.f < LO - 30 || o.f > (o.far ? HI : hiS)) continue; while (j < m && DM[j].f > o.f) DL[k++] = DM[j++]; DL[k++] = o; }
   while (j < m) DL[k++] = DM[j++];
   DL.length = k;
 }
@@ -1016,7 +1000,6 @@ function draw(now) {
         else if (e >= 1) { o.t0 = -1; dsp(o.spC, x, y - hop * 12 * s, s, s * (1 + hop)); }
         else { if (o.spark) { o.spark = false; burst(x, y - sp.h * s * 0.6, 5, 60); } dsp(sp, x, y, s); const pop = 1 + Math.sin(e * Math.PI) * 0.32; c.globalAlpha = Math.min(1, e * 1.6); dsp(o.spC, x, y, s * pop, s * pop * (1 + Math.sin(e * Math.PI) * 0.12)); c.globalAlpha = 1; }
       }
-      if (o.scaf && !o.on && o.q.work) dsp(o.scaf, x, y, s);
     } else if (o.kind === 'd') {
       if (x + o.sp.w * s < 0 || x - o.sp.w * s > VW) continue;
       dsp(o.sp, x, o.bob ? y + Math.sin(now / 800 + o.bob) * 1.4 * s : y, s);
@@ -1269,7 +1252,6 @@ function update(line, { animate = true } = {}) {
       else { paintNode(n); if (left(d) === 0 && !n.feted && animate && where === 'map' && !playing) { n.feted = true; fete(n); } else if (animate && where === 'map') bloom(n); else { setQuarter(n, false); n.feted = left(d) === 0; } }
     } else if (d.done < was) { paintNode(n); n.feted = false; }
   }
-  { const fresh = stations.flatMap(dress); if (G && fresh.length) { let ok = false; try { fresh.forEach((sp) => G.add(sp)); ok = G.build(); } catch (e) { ok = false; } if (!ok) dropGL(); } }
   paintGoal(); setReach(animate); dirty = true;
   if (sel && mode !== 'hide' && !playing) paintBoard(sel, 1, true);
 }

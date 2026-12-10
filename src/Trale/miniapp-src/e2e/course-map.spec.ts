@@ -184,12 +184,13 @@ test('карта: станция показывает настоящий про�
   await expect(board).toContainText('Рубеж A1')
   await expect(page.getByTestId('course-map-go')).toBeEnabled()
   await expect(page.getByTestId('course-map-go')).toContainText('Сдать рубеж')
-  // Следующие рубежи ещё готовятся: спокойная строка, кнопки нет.
+  // У следующих арок экзамена нет: название и что за аркой, без кнопки и без обещаний.
   await page.evaluate(() => (window as any).__courseMap.hooks.go('exam-A2'))
   await idle(page)
   await expect(board).toContainText('Рубеж A2')
-  await expect(page.getByTestId('course-map-go')).toBeDisabled()
-  await expect(page.getByTestId('course-map-go')).toContainText('Экзамен готовится')
+  await expect(board).toContainText('конец уровня')
+  await expect(board).toContainText('Дальше Мцхета и Кутаиси')
+  await expect(page.getByTestId('course-map-go')).toBeHidden()
 
   // Запретов нет: на станцию любого уровня можно зайти.
   await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
@@ -221,7 +222,7 @@ test('улица: дом открывает настоящий урок, пос�
   const street = page.getByTestId('course-street')
   await expect(street).toBeVisible()
   await idle(page)
-  // Дома — настоящие уроки модуля станции, по порядку, за ними — старые темы; следующий урок — «Столик на двоих».
+  // Дома — настоящие уроки модуля станции, по порядку, за ними — прежние модули по теме; следующий урок — «Столик на двоих».
   await expect(page.getByTestId('course-house-0')).toHaveAttribute('data-state', 'done')
   await expect(page.getByTestId('course-house-1')).toHaveAttribute('data-state', 'next')
   await expect(page.getByTestId('course-street-title')).toContainText('Столик на двоих')
@@ -256,17 +257,57 @@ test('улица: дом открывает настоящий урок, пос�
   await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-street-city', 'cmap-lesson-city']))
 })
 
-test('стройка на карте — только у станций, которые сейчас в работе', async ({ page }) => {
-  await setup(page)
+// Карта не говорит «строим», «скоро», «в разработке», «экзамен готовится» и не ставит краны с лесами: раздел есть — и есть.
+const NO_PROMISES = /строим|строит|скоро|в разработке|готовится|готовим|старая тема|старые темы/i
+const full = { ...catalog, modules: [...catalog.modules,
+  { id: 'aorist', title: 'Аорист', emoji: '', description: '', lessons: [lesson(1, 'Вчера'), lesson(2, 'Позавчера')] },
+  { id: 'imperfect', title: 'Имперфект', emoji: '', description: '', lessons: [lesson(1, 'Раньше')] }] }
+
+test('карта без стройки: ни пометок «строим / скоро / готовится», ни кранов; станция с прежними модулями — обычная станция', async ({ page }) => {
+  test.setTimeout(120_000)
+  await setup(page, { ...owner, progress: { ...progress, completedLessons: { ...progress.completedLessons, aorist: [1] } } }, full)
   await openMap(page)
-  // «Читаю» пройдена, «Знакомлюсь» и «Город» начаты, остальное не начато: краны и леса только у начатых.
-  expect(await map(page, 'works')).toEqual(['meet', 'city'])
-  await shot(page, 'cranes-1-started-batumi')
-  for (const [id, name] of [['day', 'cranes-2-not-started-batumi'], ['city', 'cranes-3-started-tbilisi'], ['past', 'cranes-4-not-started-tbilisi'], ['before', 'cranes-5-not-started-further']]) {
+  // «в работе у ученика» — начатые и не законченные станции; у «Что было» своих уроков нет, её уроки — модуль «Аорист».
+  expect(await map(page, 'works')).toEqual(['meet', 'city', 'past'])
+  await shot(page, 'clean-1-batumi')
+  const root = page.getByTestId('course-map')
+  for (const [id, name] of [['day', ''], ['exam-A1', ''], ['city', 'clean-2-tbilisi'], ['past', 'clean-4-station-with-themes'], ['plans', ''], ['exam-A2', 'clean-5-arch-a2'], ['before', 'clean-3-far'], ['if', ''], ['exam-B1', ''], ['say', ''], ['mind', 'clean-6-empty-station'], ['exam-B2', '']]) {
     await page.evaluate((st) => (window as any).__courseMap.hooks.go(st), id)
     await idle(page)
-    await shot(page, name)
+    await expect(root).not.toContainText(NO_PROMISES)
+    if (name) await shot(page, name)
   }
+
+  // «Что было»: обычная карточка с прогрессом и кнопкой; улица — её уроки, счёт по ним.
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('past'))
+  await idle(page)
+  const board = page.getByTestId('course-map-board')
+  await expect(board).toContainText('Что было')
+  await expect(page.getByTestId('course-map-go')).toContainText('Продолжить')
+  await expect(page.getByTestId('course-map-go')).toContainText('1 из 2')
+  expect(await map<number>(page, 'arc', 'past')).toBeCloseTo(0.5, 1)
+  await page.getByTestId('course-map-go').click()
+  const street = page.getByTestId('course-street')
+  await expect(street).toBeVisible()
+  await idle(page)
+  const houses = await page.evaluate(() => (window as any).__courseMap.hooks.street().houses())
+  expect(houses.map((h: any) => [h.kind, h.moduleId])).toEqual([['exit', 'aorist']])
+  await expect(page.getByTestId('course-street-title')).toContainText('Аорист')
+  await expect(street).not.toContainText(NO_PROMISES)
+  await shot(page, 'clean-7-street-themes')
+})
+
+test('станция без единого модуля: название и что умеешь, без кнопки и без улицы', async ({ page }) => {
+  await setup(page)
+  await openMap(page)
+  const board = page.getByTestId('course-map-board')
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('mind'))
+  await idle(page)
+  await expect(board).toContainText('Моё мнение')
+  await expect(board).toContainText('газету')
+  await expect(page.getByTestId('course-map-go')).toBeHidden()
+  await expect(page.getByTestId('course-street')).toHaveCount(0)
+  await expect(board).not.toContainText(NO_PROMISES)
 })
 
 // Урок запущен не с улицы станции (ссылкой из пуша — так же его открывают «Сегодня» и задание дня).
@@ -335,7 +376,7 @@ test('платный урок без доступа: с улицы, как и в
   await expect(page.getByRole('button', { name: /к практике/i })).toHaveCount(0)
 })
 
-test('старая тема: дом ведёт в прежний модуль, «Назад» возвращает на улицу станции', async ({ page }) => {
+test('тема на улице: дом ведёт в прежний модуль целиком, «Назад» возвращает на улицу станции', async ({ page }) => {
   const { taps } = await setup(page)
   await openMap(page)
   await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
@@ -343,7 +384,7 @@ test('старая тема: дом ведёт в прежний модуль, �
   await page.getByTestId('course-map-go').click()
   await expect(page.getByTestId('course-street')).toBeVisible()
   await idle(page)
-  // Дома 0 и 1 — уроки «Города», дом 2 — старая тема «Падежи» (пройден 1 урок из 2).
+  // Дома 0 и 1 — уроки «Города», дом 2 — тема «Падежи» (пройден 1 урок из 2).
   const houses = await page.evaluate(() => (window as any).__courseMap.hooks.street().houses())
   expect(houses.map((h: any) => [h.kind, h.moduleId])).toEqual([['lesson', 'city'], ['lesson', 'city'], ['exit', 'cases']])
   await page.evaluate(() => (window as any).__courseMap.hooks.street().focus(2))
