@@ -36,6 +36,7 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         "city",
         "city-food",
         "past-yesterday",
+        "past-who",
         "adjectives",
         "cases",
         "conditionals",
