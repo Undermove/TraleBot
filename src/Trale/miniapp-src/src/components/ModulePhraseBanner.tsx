@@ -50,6 +50,10 @@ const PHRASE_MAP: Record<string, ModulePhrase> = {
     georgian: 'ყავა მინდა',
     translation: 'Хочу кофе',
   },
+  'past-weekend': {
+    georgian: 'მეგობრებთან ერთად ზღვაზე ვიყავით',
+    translation: 'Мы были на море вместе с друзьями',
+  },
 
   // Вчера (A2)
   'past-yesterday': {
