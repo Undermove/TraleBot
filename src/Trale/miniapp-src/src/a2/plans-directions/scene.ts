@@ -89,7 +89,18 @@ function route(a: NodeId, b: NodeId): number[][] {
   return [A, [6.2, A[1], 1.6], B] // дверь в стене дома
 }
 
-const img = (svg: string) => { const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); return i }
+// SVG-куклу рисуем на холсте как картинку. Куклы написаны для вставки в страницу (там допустим повтор атрибута),
+// а картинке нужен строгий XML с xmlns и размером — поэтому прогоняем через разбор страницы и сериализацию.
+const img = (svg: string) => {
+  const i = new Image()
+  try {
+    const el = new DOMParser().parseFromString(svg, 'text/html').body.firstElementChild!
+    const vb = (el.getAttribute('viewBox') ?? '0 0 200 300').split(/\s+/)
+    el.setAttribute('width', vb[2]); el.setAttribute('height', vb[3])
+    i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(el))
+  } catch { /* останется запасной силуэт */ }
+  return i
+}
 let SPR: { bom: HTMLImageElement; cat: HTMLImageElement } | null = null
 const sprites = () => (SPR ??= { bom: img(bomboraBody('happy')), cat: img(catBody('happy')) })
 
@@ -122,7 +133,7 @@ export interface HouseScene {
   destroy(): void
 }
 
-export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: () => void, ms: number) => void; tone?: (...a: any[]) => void; reduced?: boolean } = {}): HouseScene {
+export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: () => void, ms: number) => void; tone?: (...a: any[]) => void; reduced?: boolean; view?: NodeId[] } = {}): HouseScene {
   const reduced = !!o.reduced, later = o.later ?? ((f, ms) => setTimeout(f, ms)), tone = o.tone ?? (() => {})
   let build = o.build ?? 4
   const el = document.createElement('div'); el.className = 'hs'
@@ -133,6 +144,7 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
   let W = 0, H = 0, u = 14, ox = 0, oy = 0, dpr = 1, back = null, front = null, alive = true
   const P = (x, y, z = 0) => [ox + (x + z * 0.42) * u, oy - (y + z * 0.3) * u]
   const PN = (n) => { const [x, y, z] = NODES[n]; return P(x, y, z) }
+  const seen = (n) => { const [x, y] = PN(n); return x > 8 && x < W - 8 && y > 20 && y < H + 4 }
   const S = sprites()
 
   // ───── рисовалки ─────
@@ -276,7 +288,7 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
 
   function drawActor(a, now) {
     if (a.hidden) return
-    const [x, y] = a.pos, h = u * (a.who === 'cat' ? 1.9 : 2.7), bob = a.walking ? Math.abs(Math.sin(now / 90)) * u * 0.18 : 0
+    const [x, y] = a.pos, h = u * (a.who === 'cat' ? 2.1 : 3.0), bob = a.walking ? Math.abs(Math.sin(now / 90)) * u * 0.18 : 0
     ctx.save(); ctx.translate(x, y - bob)
     if (a.style !== 'solid') { ctx.globalAlpha = a.style === 'ghost' ? 0.5 : 0.72; ctx.strokeStyle = a.style === 'ghost' ? '#7A6B52' : '#1B5FB0'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.ellipse(0, -h * 0.5, h * 0.42, h * 0.6, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]) }
     ctx.fillStyle = 'rgba(58,36,18,.22)'; ctx.beginPath(); ctx.ellipse(0, bob, h * 0.26, h * 0.07, 0, 0, 7); ctx.fill()
@@ -350,13 +362,26 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
   function layout() {
     const r = el.getBoundingClientRect(); if (!r.width || !r.height) return
     W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1)
-    const sceneH = 3 * FH + 4.4
-    u = Math.min(W / 26.4, (H - 8) / (sceneH + 2.2))
-    ox = (W - 26.4 * u) / 2 + 1.0 * u
+    // камера: показываем ту часть дома, где идёт игра (o.view), — герой и дорожки крупнее
+    let x0 = -1, xw = 26.4, sceneH = 3 * FH + 4.4
+    if (o.view?.length) {
+      const xs = o.view.map((n) => NODES[n][0]), ys = o.view.map((n) => NODES[n][1])
+      const inHouse = o.view.some((n) => NODES[n][0] < 10 && n !== 'Y')
+      x0 = inHouse ? -1 : Math.max(-1, Math.min(...xs) - 4.4)
+      const x1 = Math.min(25.4, Math.max(...xs) + 3.4)
+      xw = Math.max(15, x1 - x0); if (x0 + xw > 25.4) x0 = Math.max(-1, 25.4 - xw)
+      const top = Math.max(...ys)
+      sceneH = top >= 2 * FH ? 3 * FH + 4.4 : top + 1.9 * FH + 1
+    }
+    // холст не выше, чем нужно сцене: лишнее место не превращается в пустое небо
+    const cap = Math.round(W * Math.max(0.62, Math.min(1.3, (sceneH + 4.6) / xw)))
+    if (host.style.maxHeight !== cap + 'px') { host.style.maxHeight = cap + 'px'; H = Math.min(H, cap) }
+    u = Math.min(W / xw, (H - 8) / (sceneH + 2.2))
+    ox = (W - xw * u) / 2 - x0 * u
     oy = H - Math.max(1.9 * u, (H - sceneH * u) * 0.42)
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'
     paint()
-    for (const n of Object.keys(NODES)) { const [x, y] = PN(n), b = btns[n], s = Math.max(40, u * 3.1); b.style.width = b.style.height = s + 'px'; b.style.left = x - s / 2 + 'px'; b.style.top = y - s * 0.78 + 'px'; b.hidden = !nodeOpen(n, build) }
+    for (const n of Object.keys(NODES)) { const [x, y] = PN(n), b = btns[n], s = Math.max(40, u * 3.1); b.style.width = b.style.height = s + 'px'; b.style.left = x - s / 2 + 'px'; b.style.top = y - s * 0.78 + 'px'; b.hidden = !nodeOpen(n, build) || !seen(n) }
     for (const a of Object.values(actors)) if (!a.walking) { const [x, y] = PN(a.node); a.pos = [x + (a.dx ?? 0) * u, y] }
     kick()
   }
@@ -433,7 +458,7 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
     setBuild(b, animate) {
       if (b === build) return
       build = b; paint()
-      for (const n of Object.keys(NODES)) btns[n].hidden = !nodeOpen(n, build)
+      for (const n of Object.keys(NODES)) btns[n].hidden = !nodeOpen(n, build) || !seen(n)
       if (animate) { pop = 1; const [x, y] = P(3, (b >= 3 ? 3 : 2) * FH, 1.5); sparks(x, y, 26, null, 1.8); [392, 523, 659].forEach((f, i) => later(() => tone(f, 0.14, 'triangle', 0.08), i * 110)) }
       kick()
     },

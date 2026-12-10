@@ -54,6 +54,10 @@ const htCards = (): SortCard[] => kit.shuffle([
 ])
 
 /* ───────── мультики (план, 10.3) ───────── */
+// приставка, прилепленная в мультике, красится в цвет своего направления — тот же, что в доме и на шайбе
+const PRE_COLOR: Record<string, string> = { ...Object.fromEntries(Object.values(DIRS).map((d) => [d.pre, d.color])), [HERE.pre]: HERE.color }
+const tint = () => document.querySelectorAll<HTMLElement>('.md.plans-directions .tword i.pre').forEach((el) => { const c = PRE_COLOR[el.textContent ?? '']; if (c && el.style.color !== c) el.style.color = c })
+if (typeof MutationObserver === 'function' && typeof document !== 'undefined') new MutationObserver(tint).observe(document.documentElement, { childList: true, subtree: true })
 const pc = (t: string, kind: string, ru?: string) => ({ t, kind: kind as 'pre', ru })
 const mid = (t: string, ru?: string) => ({ t, kind: 'mid' as const, ru })
 
@@ -165,16 +169,16 @@ const nino = (o: Omit<Partial<NinoStepDef>, 'need'> & { need: [string, string][]
 
 const N_SHOP = nino({ ask: ['სად იყავი?', 'где ты был?', 'q_sad_iqavi'], pics: ['city:shop'], need: [['მაღაზიაში', 'where'], ['შევედი', 'move']], traps: [['ოთახში', 'where'], ['გავედი', 'move'], ['შევდივარ', 'move']],
   bad: { 'გავედი': `${b('გა')} — наружу: «я вышел». А ты вошёл`, 'შევდივარ': 'Это «вхожу» — сейчас. А было вчера', 'ოთახში': 'Это «в комнату». На картинке магазин' }, ru: 'я вошёл в магазин', audio: 'p_maghaziashi_shevedi', guide: true })
-const N_COMEOUT = nino({ cue: 'Сосед стоит во дворе и зовёт тебя из дома', need: [['გამოდი', 'ask']], traps: [['შემოდი', 'ask'], ['გადი', 'ask']],
-  bad: { 'შემოდი': `${b('შე')} — внутрь: «войди сюда». А он зовёт наружу`, 'გადი': `Почти: ${b('გადი')} — «выйди (туда)». Он зовёт к себе — нужен ${b('მო')}` }, ru: 'выйди сюда', audio: 'gamodi' })
+const N_COMEOUT = nino({ cue: 'Ты во дворе, сосед у себя дома. Позови его к себе', need: [['გამოდი', 'ask']], traps: [['შემოდი', 'ask'], ['გადი', 'ask']],
+  bad: { 'შემოდი': `${b('შე')} — внутрь: «войди сюда». А ему надо выйти`, 'გადი': `Почти: ${b('გადი')} — «выйди (туда)». Ты зовёшь к себе — нужен ${b('მო')}` }, ru: 'выйди сюда', audio: 'gamodi' })
 const N_FLOOR = nino({ cue: 'Курьер: «На каком вы этаже?» Ты на втором', need: [['მეორე სართულზე', 'where']], traps: [['ეზოში', 'where'], ['ოთახში', 'where']],
   bad: { 'ეზოში': 'Это «во дворе»', 'ოთახში': 'Это «в комнате» — курьеру нужен этаж' }, ru: 'на втором этаже', audio: 'meore_sartulze', intro: 'Ответь одним словом-местом' })
 const N_BALCONY = nino({ cue: 'Скажи: я на балконе', need: [['მე', 'who'], ['აივანზე', 'where']], traps: [['სახურავზე', 'where'], ['ეზოში', 'where']], fixed: 'ვარ', fixedCap: 'я есть',
   bad: { 'სახურავზე': 'Это «на крыше»', 'ეზოში': 'Это «во дворе»' }, ru: 'я на балконе', audio: 'p_me_aivanze_var' })
 const N_ROOF = nino({ cue: 'Куда идёшь? Вверх, на крышу', need: [['სახურავზე', 'where'], ['ავდივარ', 'move']], traps: [['ჩავდივარ', 'move'], ['აივანზე', 'where']],
   bad: { 'ჩავდივარ': `${b('ჩა')} — вниз. А ты идёшь вверх`, 'აივანზე': 'Это «на балкон»' }, ru: 'поднимаюсь на крышу' })
-const N_CALLOUT = nino({ cue: 'Сосед на балконе зовёт тебя выйти к нему', need: [['აივანზე', 'where'], ['გამოდი', 'ask']], traps: [['შემოდი', 'ask'], ['ეზოში', 'where']],
-  bad: { 'შემოდი': `${b('შე')} — внутрь. А на балкон — наружу`, 'ეზოში': 'Это «во двор»' }, ru: 'выйди на балкон (ко мне)' })
+const N_CALLOUT = nino({ cue: 'Ты на балконе. Позови Нино выйти к тебе', need: [['აივანზე', 'where'], ['გამოდი', 'ask']], traps: [['შემოდი', 'ask'], ['ეზოში', 'where']],
+  bad: { 'შემოდი': `${b('შე')} — внутрь. А на балкон — наружу`, 'ეზოში': 'Это «во двор»' }, ru: 'выйди на балкон, ко мне' })
 const N_COMEUP = nino({ ask: ['ამოდი!', 'поднимайся!', 'amodi'], cue: 'Нино зовёт с балкона. Согласись и скажи, что идёшь к ней', need: [['კარგი!', 'ok'], ['მოვდივარ', 'move']], traps: [['მივდივარ', 'move'], ['ჩამოდი', 'move']],
   bad: { 'მივდივარ': `Это «иду туда». К ней — ${b('მოვდივარ')}`, 'ჩამოდი': 'Это просьба «спустись сюда», а не ответ' }, ru: 'хорошо! иду', audio: 'p_kargi', guide: true })
 const N_YARD = nino({ cue: 'Курьер у ворот. Скажи ему: заходи во двор', need: [['ეზოში', 'where'], ['შემოდი', 'ask']], traps: [['გამოდი', 'ask'], ['ოთახში', 'where']],
@@ -229,7 +233,7 @@ const PLAN: LessonFactory[] = [
   ], end: { big: 'კატა ოთახში შევიდა', text: 'Про него: შედის — входит, გადის — выходит; вчера — შევიდა, გავიდა.', items: [...kit.items(['shedis', 'gadis', 'shevida', 'gavida'])] } }),
 
   // 5. Войди! (финал части I). ⚑ შედი — карточка и одна просьба в доме, как в плане
-  () => { const chat = kit.chatEl('Сосед', 'зовёт со двора'); return { act: 0, title: 'Войди!', sub: 'просьбы у двери', levels: [
+  () => { const chat = kit.chatEl('Сосед', 'сидит дома'); return { act: 0, title: 'Войди!', sub: 'просьбы у двери', levels: [
     { review: true, name: 'Иди сюда, уходи', run: recall.use('plans-requests.doLevel', { asks: [{ verb: 'modi' }, { verb: 'tsadi' }, { verb: 'modi' }] }, S.sortRounds({ cards: thCards(), zones: TH })) },
     { name: 'Четыре просьбы', run: S.learnRow(['shemodi', 'gamodi', 'gadi', 'shedi']) },
     { name: 'Соседи зовут', run: H({ ear: true, moves: [mv('shemodi', 'Y', { from: 'S', say: 'p_ezoshi_shemodi' }), mv('gamodi', 'Y', { from: 'R1' }), mv('shedi', 'R1'), mv('gadi', 'Y'), mv('gadi', 'S')] }) },

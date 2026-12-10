@@ -38,7 +38,11 @@ export const houseLevel = (kit) => (stage, opts, done) => {
   stage.append(root)
   const wrap = root.querySelector('.hs-wrap'), linesEl = root.querySelector('.hs-lines'), roundEl = root.querySelector('.round')
   const seen = own ? Math.min(build, store.get('pd-build', 0)) : build
-  const scene = makeHouse(wrap, { build: seen, later, tone: kit.tone, reduced: kit.reduced() })
+  // что попадает в кадр: места ходов этого шага и их соседи по дорожкам
+  const view = new Set(); { let at = moves[0].from ?? 'Y'
+    for (const m of moves) { const d = kit.W(m.verb).dir, f = m.from ?? (moveOf(at, m.to, build)?.dir === d ? at : originOf(m.to, d, build)) ?? at
+      for (const n of [f, m.to, ...reach(f, build), ...(kit.W(m.verb).t === 'past' ? reach(m.to, build) : [])]) view.add(n); at = m.to } }
+  const scene = makeHouse(wrap, { build: seen, later, tone: kit.tone, reduced: kit.reduced(), view: [...view] })
   if (seen < build) later(() => { scene.setBuild(build, true); fx.level(); tip(wrap, build === 1 ? 'Дом вырос: этажи, лестница и лифт' : build === 2 ? 'Через улицу построили мостик' : build === 3 ? 'У дома появилась крыша' : 'Рядом вырос соседний дом', 'below'); later(untip, 2200) }, 500)
   if (own) store.set('pd-build', Math.max(build, store.get('pd-build', 0)))
   const handle = $(`<button class="hs-hero" aria-label="Герой: потяни"></button>`); scene.el.append(handle)
@@ -57,7 +61,7 @@ export const houseLevel = (kit) => (stage, opts, done) => {
   }
   const speak = (m) => { if (m.say) return kit.say(m.say); if (m.place) { kit.say(m.place); later(() => alive && kit.say(m.verb), 950) } else kit.say(m.verb) }
   const modeOf = (m) => { const t = kit.W(m.verb).t; return who === 'eye' ? 'eye' : (tense === 'past' || (tense === 'mix' && t === 'past')) && t === 'past' ? 'past' : (tense === 'future' || (tense === 'mix' && t === 'future')) ? 'plan' : 'now' }
-  const place = () => { const a = scene.state().actors.hero; const [x, y] = scene.at(a.node), s = Math.max(44, scene.size().u * 3.2); handle.style.cssText = `left:${x - s / 2}px;top:${y - s * 0.85}px;width:${s}px;height:${s}px` }
+  const place = () => { const a = scene.state().actors.hero; const [x, y] = scene.at(a.node), s = Math.max(44, scene.size().u * 3.4); handle.style.cssText = `left:${x - s / 2}px;top:${y - s * 0.85}px;width:${s}px;height:${s}px` }
 
   // строки фразы: цепочка из chain ходов видна целиком, текущий подсвечен
   function drawLines() {

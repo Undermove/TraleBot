@@ -1,3 +1,4 @@
+// @ts-nocheck — тест идёт в Node (читает файлы модуля), а типов Node в мини-аппе нет
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
