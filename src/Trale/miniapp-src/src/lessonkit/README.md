@@ -103,6 +103,14 @@ export const RECALL: Record<string, (kit: Kit) => Part> = {
 
 Ход должен принимать и простое нажатие (как `draggable` с `tap`). В тестах `window.__fast = true` ускоряет таймеры набора втрое, `window.__lkDate` задаёт день для `recall`, `window.__lkSaid` копит адреса сыгранных записей.
 
+## Сцены и метка времени
+
+Сцены не входят в общий бандл — импортируй их только из `engine.ts` (и из функций механик, которые он подключает): `../../lessonkit/scene/iso` (`createScene`, `isoCamera`, `camera`, `spring`, `mulberry`, `shade`, `newCanvas`, `frameOf`, `sortDepth`), `scene/props` (рисовалки диорамы и спрайты карты, `drawSprite`), `scene/reward` (`makeRewards(scene, { fx: kit.fx })` → `bloom, fireworks, garland, lightWindows, dusk, confettiOver`), `scene/town` (`makeTownScene(host, { places, icons, actor: 'walker' | 'taxi' | null })` → `walkTo(i)`, `blks`, `mark`, `pinAt`, `trail`), `../../lessonkit/puppets` (`isoBombora()`, `isoDir`, куклы «Моего дня»). Образец — `lessonkit/demo/town.ts`.
+
+`createScene(host, { layout, paint, frame })`: один холст; `paint` рисует неподвижное один раз в слой; `frame` рисует живое и отдаёт `true`, пока что-то движется, — иначе цикл стоит до `scene.touch()`. Поверх холста — невидимые кнопки (им и ставь `data-go`). `devicePixelRatio` ≤ 2, частиц ≤ 60, уборка — `kit.onReset(() => scene.destroy())`. Замер пишется сам в `window.__sceneStats`; в e2e: `throttleCpu(page, 4)` до урока и `sceneStats(page)` после — 95-й процентиль кадра ≤ 16 мс.
+
+Картинка дела с меткой времени: `timed(svg, 'past' | 'future')` из `../../lessonkit` — одна SVG 64×64 («часы назад» или «лист календаря» слева сверху); сама метка — `timeBadge(kind)`. Клади в `ART`: `coffee_past: timed(BASE_ICONS.coffee, 'past')`.
+
 ## Озвучка
 
 ```

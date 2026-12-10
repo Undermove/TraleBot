@@ -4,8 +4,8 @@ import type { ModuleData, PhraseData, Word } from '../data'
 import { audioOf } from '../clips'
 
 const WORDS: Record<string, Word> = {
-  gushin: { ka: 'გუშინ', ru: 'вчера', ic: 'evening' },
-  tsavedi: { ka: 'წავედი', ru: 'я пошёл', ic: 'feet' },
+  gushin: { ka: 'გუშინ', ru: 'вчера' },
+  tsavedi: { ka: 'წავედი', ru: 'я пошёл' },
   // запись «По городу» — заново не озвучивается
   movdivar: { ka: 'მოვდივარ', ru: 'иду сюда', ic: 'home', a: 'city:movdivar' },
 }
