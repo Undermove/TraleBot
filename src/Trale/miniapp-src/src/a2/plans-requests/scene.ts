@@ -25,7 +25,7 @@ const CHAIR = [3.2, 3.45]
 /** Места, где стоят герои. */
 export const NODES = { home: [2.0, 3.9], here: [1.0, 2.4], chair: [3.2, 3.5], right: [4.0, 3.9], door: [4.0, 0.8], out: [4.0, -0.5],
   mhome: [1.75, 1.3], mmid: [3.0, 1.25], nino: [0.6, 3.1], cat: [4.1, 4.2], catNear: [3.7, 3.4] }
-const EDGES = [['home', 'here'], ['home', 'right'], ['right', 'door'], ['door', 'out'], ['home', 'chair'], ['mhome', 'mmid'], ['mmid', 'door'], ['mhome', 'here'], ['nino', 'here'], ['nino', 'home']]
+const EDGES = [['home', 'here'], ['home', 'right'], ['right', 'door'], ['door', 'out'], ['home', 'chair'], ['mhome', 'mmid'], ['mmid', 'door'], ['mhome', 'here'], ['nino', 'here'], ['nino', 'home'], ['door', 'here']]
 const TABLE_SLOTS = [[2.5, 2.72], [3.22, 2.3], [3.2, 2.78], [2.5, 2.28]]
 const SIZE = { bom: [1.3, 200 / 300], mama: [1.5, 120 / 220], nino: [1.4, 120 / 220], cat: [0.62, 160 / 200] }
 const DISHES = ['khach', 'khinkali', 'bread', 'cheese', 'fruit', 'wine', 'tea', 'coffee', 'water', 'milk', 'beer', 'khach', 'khinkali', 'fruit']
@@ -55,9 +55,15 @@ const IMAGES = new Map()
 function svgImage(svg) {
   let img = IMAGES.get(svg)
   if (img) return img
-  let s = svg.includes('xmlns=') ? svg : svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')
-  const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(s)
-  if (vb && !/<svg[^>]*\swidth=/.test(s)) s = s.replace('<svg', `<svg width="${vb[1]}" height="${vb[2]}"`)
+  // куклы «Моего дня» написаны для HTML (в них бывают повторы атрибутов): разбираем как HTML и пишем заново уже строгим XML
+  let s = svg
+  try {
+    const el = new DOMParser().parseFromString(svg, 'text/html').body.firstElementChild
+    const vb = (el.getAttribute('viewBox') ?? '').split(/\s+/)
+    if (vb.length === 4 && !el.getAttribute('width')) { el.setAttribute('width', vb[2]); el.setAttribute('height', vb[3]) }
+    s = new XMLSerializer().serializeToString(el)
+    if (!s.includes('http://www.w3.org/2000/svg')) s = s.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')
+  } catch {}
   img = new Image(); img.decoding = 'async'
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s)
   IMAGES.set(svg, img)
@@ -558,7 +564,7 @@ export function makeKitchen(host: HTMLElement, o: KitchenOpts = {}): Kitchen {
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'
     const pad = 4, wu = 2 * N * A, hu = sn => 2 * N * A * sn + WALLH * Math.sqrt(1 - sn * sn)
     const sw = (w - 2 * pad) / wu
-    let lo = 0.44, hi = 0.62
+    let lo = 0.44, hi = 0.7
     if (hu(lo) * sw > h - 2 * pad) { SIN = lo; s = (h - 2 * pad) / hu(lo) }
     else { for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (hu(m) * sw <= h - 2 * pad) lo = m; else hi = m } SIN = lo; s = sw }
     COS = Math.sqrt(1 - SIN * SIN)

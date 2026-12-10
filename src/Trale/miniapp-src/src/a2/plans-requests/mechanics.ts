@@ -41,7 +41,7 @@ const TEMPO = { again: 1.2, slow: 0.45, fast: 2.6 }
 const KARGI = 'კარგი!' // из таблицы материала: «хорошо!»
 
 // Кухня грузится отдельным куском: холст и спрайты не попадают в общий бандл
-function mountKitchen(kit, host, opts) {
+export function mountKitchen(kit, host, opts) {
   let K = null, dead = false
   const ready = import('./scene').then(m => {
     if (dead || !host.isConnected) return null
@@ -70,7 +70,7 @@ export const doLevel: Mechanic<DoOpts> = (kit: Kit) => (stage, o, done) => {
   const root = $(`<div class="kdo${polite ? ' pol' : ''}"></div>`)
   const head = $(`<div class="round"></div>`)
   const spk = kit.speaker(polite ? 1 : 0)
-  spk.el.querySelector('.ava').innerHTML = polite ? `<span class="face bom">${bomboraHead('happy')}</span>` : `<span class="face">${kit.IC('mama')}</span>`
+  spk.el.querySelector('.ava').innerHTML = polite ? `<span class="face bom"><svg viewBox="20 14 160 160">${bomboraHead('happy')}</svg></span>` : `<span class="face">${kit.IC('mama')}</span>`
   const bar = $(`<div class="fuse"${fuse ? '' : ' hidden'}><i></i></div>`)
   const host = $(`<div class="khost"></div>`)
   const ctl = $(`<div class="kctl" hidden>${['slow', 'again', 'fast'].map(v => `<button class="kbtn" data-v="${v}" aria-label="${W(VERBS[v].w).ru}">${kit.IC(VERBS[v].w)}</button>`).join('')}</div>`)
@@ -121,7 +121,7 @@ export const doLevel: Mechanic<DoOpts> = (kit: Kit) => (stage, o, done) => {
     ctl.hidden = !TEMPO[v]
     root.querySelectorAll('.bait').forEach(e => e.classList.remove('bait'))
     // мир встаёт так, чтобы просьбу можно было выполнить
-    if (w.bom.sit || (w.bom.at !== 'home' && !(v === 'come' && w.bom.at !== 'here') && !(v === 'go' && w.bom.at !== 'out'))) await K.walk('bom', v === 'come' ? 'right' : 'home')
+    if (v !== 'enter' && (w.bom.sit || (w.bom.at !== 'home' && !(v === 'come' && w.bom.at !== 'here') && !(v === 'go' && w.bom.at !== 'out')))) await K.walk('bom', v === 'come' ? 'right' : 'home')
     if (M.dead()) return
     const leaf = LEAF[a.thing]
     if (polite) {
@@ -136,9 +136,10 @@ export const doLevel: Mechanic<DoOpts> = (kit: Kit) => (stage, o, done) => {
       el?.classList.add('bait')
     } else if (TEMPO[v]) { K.set({ things: shelfFor(null) }); K.whisk(0.9); R.steps = ['ctl:' + v] }
     else if (leaf) { await (leaf === 'door' ? K.setDoor(v === 'close') : K.setWindow(v === 'close')); R.steps = [leaf] }
+    else if (v === 'enter') { K.set({ bom: 'out' }); await K.setDoor(true); R.steps = ['here'] }
     else if (v === 'come') R.steps = ['here']
     else if (v === 'go') R.steps = ['out']
-    else if (v === 'sit') R.steps = ['chair']
+    else if (v === 'sit' || v === 'sitP' || v === 'sitV') R.steps = ['chair']
     else if (v === 'put' && !thing) { held = held ?? 'qveli'; K.set({ things: shelfFor(null, held), hold: held }); R.thing = held; R.steps = ['table'] }
     else if (thing) {
       K.set({ things: shelfFor(thing) })

@@ -2,7 +2,7 @@
 .md .stage.fill > .kdo, .md .stage.fill > .kq { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 .md .kdo > *, .md .kq > * { flex: none; }
 .md .kdo .round, .md .kq .round { margin: 0; }
-.md .khost { position: relative; flex: 1 1 auto; min-height: 110px; border-radius: 18px; overflow: hidden; background: linear-gradient(#FFF8E8, #F6E2BC); border: 2px solid var(--ink); }
+.md .khost { position: relative; flex: 1 1 auto; min-height: 110px; max-height: calc((min(100vw, 440px) - 32px) * 1.08); border-radius: 18px; overflow: hidden; background: linear-gradient(#FFF8E8, #F6E2BC); border: 2px solid var(--ink); }
 .md .kscene { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
 .md .kscene canvas { display: block; }
 .md .khot { position: absolute; padding: 0; margin: 0; border: 0; background: transparent; border-radius: 14px; touch-action: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }

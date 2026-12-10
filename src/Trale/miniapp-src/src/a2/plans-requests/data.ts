@@ -70,13 +70,13 @@ const WORDS: Record<string, Word> = {
   marili: { ka: 'მარილი', ru: 'соль', ruA: 'соль', tags: ['kitchen'] },
   kvertskhi: { ka: 'კვერცხი', ru: 'яйцо', ruA: 'яйцо', tags: ['kitchen'] },
   karaki: { ka: 'კარაქი', ru: 'масло', ruA: 'масло', tags: ['kitchen'] },
-  tsqali: { ka: 'წყალი', ru: 'вода', ruA: 'воду', ic: 'water', tags: ['kitchen'] },
-  qveli: { ka: 'ყველი', ru: 'сыр', ruA: 'сыр', ic: 'cheese', tags: ['kitchen'] },
+  tsqali: { ka: 'წყალი', ru: 'вода', ruA: 'воду', ic: 'water', tags: ['kitchen'], a: 'city:f_water' },
+  qveli: { ka: 'ყველი', ru: 'сыр', ruA: 'сыр', ic: 'cheese', tags: ['kitchen'], a: 'city:f_cheese' },
   // из «Кафе и рынка» (слова — из city/engine.ts)
-  puri: { ka: 'პური', ru: 'хлеб', ruA: 'хлеб', ic: 'bread' },
-  chai: { ka: 'ჩაი', ru: 'чай', ruA: 'чай', ic: 'tea' },
-  qava: { ka: 'ყავა', ru: 'кофе', ruA: 'кофе', ic: 'coffee' },
-  khach: { ka: 'ხაჭაპური', ru: 'хачапури', ruA: 'хачапури', ic: 'khach' },
+  puri: { ka: 'პური', ru: 'хлеб', ruA: 'хлеб', ic: 'bread', a: 'city:f_bread' },
+  chai: { ka: 'ჩაი', ru: 'чай', ruA: 'чай', ic: 'tea', a: 'city:f_tea' },
+  qava: { ka: 'ყავა', ru: 'кофе', ruA: 'кофе', ic: 'coffee', a: 'city:f_coffee' },
+  khach: { ka: 'ხაჭაპური', ru: 'хачапури', ruA: 'хачапури', ic: 'khach', a: 'city:f_khach' },
   // «я сделал» — ловушки рядом с просьбой
   avighe: { ka: 'ავიღე', ru: 'я взял', ic: 'aighe' },
   davlie: { ka: 'დავლიე', ru: 'я выпил', ic: 'dalie' },
@@ -94,6 +94,8 @@ export const VERBS: Record<string, { w: string; p?: string }> = {
   buy: { w: 'iqide' }, call: { w: 'dareke' }, cook: { w: 'moamzade' },
   again: { w: 'kidevErtkhel' }, slow: { w: 'nela' }, fast: { w: 'chkara' },
   dontEat: { w: 'nuCham' }, dontDrink: { w: 'nuSvam' }, dontGo: { w: 'nuMidikhar' },
+  // в гостях: входите, садитесь (вежливые слова хозяйки)
+  enter: { w: 'mobrdzandit' }, sitP: { w: 'dabrdzandit' }, sitV: { w: 'dajekit' },
 }
 const RU_VERB: Record<string, [string, string]> = {
   give: ['дай мне', 'дайте мне'], show: ['покажи мне', 'покажите мне'], take: ['возьми', 'возьмите'], put: ['положи', 'положите'],
