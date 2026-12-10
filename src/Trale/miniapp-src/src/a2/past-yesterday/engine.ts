@@ -77,11 +77,11 @@ const EP_WENT: EpisodeDef = {
   },
 }
 const EP_CAME: EpisodeDef = {
-  title: 'Туда и сюда', scene: 'street', cat: { x: 22 }, props: [{ id: 'home', ic: 'home', x: 4, y: 24, w: 74 }],
+  title: 'Туда и сюда', scene: 'street', cat: { x: 32 }, props: [{ id: 'home', ic: 'home', x: 14, y: 24, w: 74 }],
   async run(a) {
     a.at(76); a.cat('happy', 'tilt'); a.word('მოვდივარ', 'иду сюда', 'movdivar'); await a.wait(700)
     await a.tap('home', 'Кот ждёт дома. Нажми на дом — Бомбора придёт')
-    await a.move(40); a.cat('cheer', 'hop')
+    await a.move(50); a.mood('cheer'); a.cat('cheer', 'hop')
     await a.swap({ hint: 'Пришёл! Нажми на слово', to: 'მოვედი', toRu: 'я пришёл', toA: 'movedi' })
     a.split([[{ t: 'წა', kind: 'pre', ru: 'туда' }, { t: 'ვედი', kind: 'mid' }], [{ t: 'მო', kind: 'pre', ru: 'сюда' }, { t: 'ვედი', kind: 'mid' }]], 'пошёл, пришёл')
     a.note(`${ka('წა')} — туда, прочь. ${ka('მო')} — сюда. ${ka('ვედი')} у обоих.`); await a.wait(3600); a.unnote()

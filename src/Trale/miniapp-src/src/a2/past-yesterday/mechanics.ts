@@ -79,8 +79,8 @@ const trailLevel: Mechanic<TrailOpts> = (kit: Kit) => (stage, { rounds, seq = 1,
 
   void import('./scene').then(({ makeTrailScene }) => {
     if (!alive || !map.isConnected) return
-    // пройденные уроки модуля красят город; чужой модуль (повторение) видит город уже цветным
-    const own = kit.id === 'past-yesterday', stageNo = own ? Math.max(0, kit.lessonNo() - 1) : 14
+    // пройденные уроки модуля красят город (lessonNo считает с нуля: в уроке 1 пройдено 0); чужой модуль (повторение) видит город уже цветным
+    const own = kit.id === 'past-yesterday', stageNo = own ? kit.lessonNo() : 14
     const town = makeTrailScene(map, {
       places: TOWN, icons: TOWN.map((p) => kit.IC(p)), names: TOWN.map((p) => String(W('was_' + p).ru)),
       stage: stageNo, evening: own && stageNo >= 14, start: HOME, reduced: kit.reduced(), fx,
@@ -108,7 +108,7 @@ const trailLevel: Mechanic<TrailOpts> = (kit: Kit) => (stage, { rounds, seq = 1,
     function round() {
       at = 0
       const rows = text ? text.map((l) => ({ ka: l.ka, ru: l.ru, hide: false })) : plan[r].map((i) => ({ ka: i.ka, ru: i.ru, hide: ear }))
-      say.querySelector('.py-lines')!.innerHTML = rows.map((l, n) => `<div class="py-line" data-n="${n}">${rows.length > 1 ? `<i>${n + 1}</i>` : ''}<p><b lang="ka">${l.hide ? '…' : l.ka}</b><span class="tr">${l.hide ? 'слушай' : cyr(l.ka)}</span><span class="ru"${ru || text ? '' : ' hidden'}>${l.ru}</span></p></div>`).join('')
+      say.querySelector('.py-lines')!.innerHTML = rows.map((l, n) => `<div class="py-line" data-n="${n}">${rows.length > 1 ? `<i>${n + 1}</i>` : ''}<p><b lang="ka">${l.hide ? '…' : l.ka}</b><span class="tr">${l.hide ? 'слушай' : cyr(l.ka)}</span><span class="ru"${ru ? '' : ' hidden'}>${l.ru}</span></p></div>`).join('')
       say.classList.toggle('many', rows.length > 1); say.classList.toggle('letter', !!text)
       aim(); busy = false
       kit.later(speak, 250)
