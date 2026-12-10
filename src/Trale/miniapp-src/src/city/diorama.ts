@@ -873,3 +873,6 @@ export function makeTaxiScene(host, { places, icons, labels = null, names = [], 
     destroy() { alive = false; cancelAnimationFrame(raf); ro?.disconnect() },
   }
 }
+
+// Для общих сцен уроков (lessonkit/scene): те же рисовалки и мир, что у такси. Поведение такси не меняется.
+export { spring, shade, newCanvas, frameOf, sortDepth, buildWorld, iconImage, paintBox, paintTree, paintLamp, paintUmb, paintStall, paintFountain }

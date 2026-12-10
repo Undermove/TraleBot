@@ -4,8 +4,14 @@
 import { createKit } from '..'
 import type { EpisodeDef, LessonFactory, SortCard } from '..'
 import { DATA } from './data'
+import { walkLevel } from './town'
+import { timed } from '../timeBadge'
+import { BASE_ICONS } from '..'
 
-const kit = createKit({ module: 'lk-demo', name: 'Демо', words: DATA.WORDS })
+// картинки с меткой времени: то же дело «сейчас» и «вчера»
+const ICONS = { tsavedi: timed(BASE_ICONS.feet, 'past'), gushin: timed(BASE_ICONS.evening, 'past') }
+const kit = createKit({ module: 'lk-demo', name: 'Демо', words: DATA.WORDS, icons: ICONS })
+const walk = walkLevel(kit)
 const { S, P, recall } = kit
 
 // Мультик: все новые ходы A2 в одной серии. Формы — из плана (EP_WAS, EP_CAME, EP_YOU_DID, EP_DRANK).
@@ -57,6 +63,11 @@ const PLAN: LessonFactory[] = [
     // чужая механика по имени: модуля в сборке ещё нет — встаёт запасной шаг (run.fallback === true)
     { review: true, name: 'Штамп «сделано»', run: recall.use('past-yesterday.stampLevel', { rows: ['coffee'], stamps: 2 }) },
   ], end: { big: 'набор работает', text: 'Разминка, мультик, механика и итог собраны из lessonkit.', items: kit.items(['gushin', 'tsavedi']) } }),
+  // урок 2: объёмная сцена — город, по которому Бомбора идёт пешком и оставляет следы; награды на холсте
+  () => ({ act: 0, title: 'Демо сцены', sub: 'только для тестов', levels: [
+    { review: true, name: 'Из «По городу»: пары', run: S.pairsLevel(recall.pick(['places'], 3)) },
+    { name: 'Прогулка по городу', run: S.of('walkLevel', walk, { goals: ['cafe', 'park', 'station', 'bank'] }) },
+  ], end: { big: 'сцена работает', text: 'Один холст, следы на земле, награды поверх.', items: kit.items(['gushin', 'tsavedi']) } }),
 ]
 
-export default kit.module({ acts: ['Демо'], plan: PLAN, adds: [2] })
+export default kit.module({ acts: ['Демо'], plan: PLAN, adds: [2, 0] })
