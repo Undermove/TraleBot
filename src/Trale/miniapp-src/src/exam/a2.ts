@@ -8,6 +8,7 @@ import { PAST_YESTERDAY_DATA } from '../a2/past-yesterday/data'
 import { PAST_WHO_DATA } from '../a2/past-who/data'
 import { PAST_WEEKEND_DATA } from '../a2/past-weekend/data'
 import { PLANS_TOMORROW_DATA } from '../a2/plans-tomorrow/data'
+import { PLANS_DIRECTIONS_DATA } from '../a2/plans-directions/data'
 import { PLANS_DOCTOR_DATA } from '../a2/plans-doctor/data'
 import { GAPS, MIXUPS, PLACES, POLITE, QA, REACT, REQUESTS, TALKS, TEXTS, THINGS, TIMES, VERBS, WHO, type Gap, type Qa, type ReadText, type Talk, type Verb } from './a2.content'
 import { geoOpt, permutations, ruOpt, seeded, shuffle, uniqBy, type AnyTask, type BuildTask, type ChoiceTask, type DigitsTask, type FixTask, type MatchTask, type Option, type PartScoreOf, type Rng, type TypeTask } from './core'
@@ -142,8 +143,8 @@ function buildIndex(mods: readonly ModuleData[]): Map<string, Entry> {
   return index
 }
 
-/** Настоящие данные влитых модулей. Когда вольются plans-requests и plans-directions — дописать сюда их *_DATA, и заглушка уйдёт сама. */
-const REAL_MODULES: ModuleData[] = [PAST_YESTERDAY_DATA, PAST_WHO_DATA, PAST_WEEKEND_DATA, PLANS_TOMORROW_DATA, PLANS_DOCTOR_DATA]
+/** Настоящие данные влитых модулей. Когда вольётся plans-requests — дописать сюда его *_DATA, и заглушка уйдёт сама. */
+const REAL_MODULES: ModuleData[] = [PAST_YESTERDAY_DATA, PAST_WHO_DATA, PAST_WEEKEND_DATA, PLANS_TOMORROW_DATA, PLANS_DIRECTIONS_DATA, PLANS_DOCTOR_DATA]
 /** Какие модули экзамен пока берёт из заглушки (a2.fixture.ts) — после слияния всех семи список пуст. */
 export const A2_FIXTURE_IDS: readonly string[] = A2_MODULE_IDS.filter((id) => !REAL_MODULES.some((m) => m.id === id))
 /** Данные семи модулей A2 по порядку курса: настоящие, а для ещё не влитых — их часть заглушки. */

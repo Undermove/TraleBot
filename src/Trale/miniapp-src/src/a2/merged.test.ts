@@ -31,8 +31,8 @@ function stepsOf(engine: GameEngine): { n: number; step: Step }[] {
 }
 
 describe('A2 после слияния', () => {
-  it('влиты пять модулей; plans-requests и plans-directions ждут своей очереди', () => {
-    expect(MERGED).toEqual(['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-doctor'])
+  it('влиты шесть модулей; plans-requests ждёт своей очереди', () => {
+    expect(MERGED).toEqual(['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-directions', 'plans-doctor'])
   })
 
   it('ни один recall.use не уходит в запасной шаг, если модуль механики уже влит', () => {
@@ -46,7 +46,8 @@ describe('A2 после слияния', () => {
     }
     expect(bad).toEqual([])
     // запасные шаги остались только там, где механика живёт в ещё не влитом модуле
-    expect(waiting).toEqual(['plans-doctor:2:plans-requests.doLevel', 'plans-doctor:9:plans-requests.doLevel', 'plans-doctor:12:plans-requests.doLevel'])
+    expect(waiting.every((w) => /:plans-requests\.(doLevel|queueLevel)$/.test(w)), waiting.join(', ')).toBe(true)
+    expect(waiting).toHaveLength(6)
   })
 
   it('имена механик не повторяются между модулями и взяты из плана', () => {

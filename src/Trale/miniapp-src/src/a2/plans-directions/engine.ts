@@ -226,7 +226,7 @@ const PLAN: LessonFactory[] = [
 
   // 4. Он входит
   () => ({ act: 0, title: 'Он входит', sub: 'про кота и соседа', levels: [
-    { review: true, name: 'Кто пришёл, кто ушёл', run: recall.use('past-who.caseLevel', { suspects: 2 }, S.bubbleRounds({ pool: ['shevedi', 'gavedi', 'shevdivar', 'gavdivar'], n: 3, rounds: 3, listen: true, hint: false })) },
+    { review: true, name: 'Кто пришёл, кто ушёл', run: recall.use('past-who.caseLevel', { cases: [{ who: 'nino', verb: 'tsavida', thing: 'out', line: 'c_nino_tsavida' }, { who: 'mom', verb: 'movida', thing: 'in', line: 'c_mom_movida' }], suspects: 2 }, S.bubbleRounds({ pool: ['shevedi', 'gavedi', 'shevdivar', 'gavdivar'], n: 3, rounds: 3, listen: true, hint: false })) },
     { name: 'Я или он', run: S.sortRounds({ cards: meCards([['shevdivar', 'l'], ['shedis', 'r'], ['gavedi', 'l'], ['gavida', 'r'], ['gadis', 'r'], ['shevida', 'r']])(), zones: ME, intro: 'Про себя — влево, про него — вправо' }) },
     { name: 'Проведи кота', run: H({ who: 'cat', moves: [mv('shedis', 'R1', { from: 'Y' }), mv('gadis', 'Y'), mv('gadis', 'S'), mv('shevida', 'Y', { place: 'ezoshi' }), mv('shevida', 'R1', { say: 'p_kata_otaxshi_shevida' })] }) },
     { name: 'Подпись верная?', run: S.truthRounds({ cards: TRUTH_HE, rounds: 4, intro: 'Посмотри на стрелку и прочитай подпись. Она про это?' }) },
@@ -272,7 +272,7 @@ const PLAN: LessonFactory[] = [
 
   // 9. Вчера, сейчас, завтра
   () => ({ act: 1, title: 'Вчера, сейчас, завтра', sub: 'три времени × пять приставок', levels: [
-    { review: true, name: 'Лента времени', run: recall.use('plans-tomorrow.timelineLevel', {}, S.sortRounds({ cards: whenCards([['shevedi', 'l'], ['shevdivar', 'r'], ['gadavedi', 'l'], ['gadavdivar', 'r'], ['gavedi', 'l']], false)(), zones: WHEN('вчера', 'сейчас') })) },
+    { review: true, name: 'Лента времени', run: recall.use('plans-tomorrow.timelineLevel', { cards: [{ ka: W('plans-tomorrow:tsavedi').ka, t: -1 }, { ka: W('plans-tomorrow:mivdivar').ka, t: 0 }, { ka: W('plans-tomorrow:tsaval').ka, t: 1 }] }, S.sortRounds({ cards: whenCards([['shevedi', 'l'], ['shevdivar', 'r'], ['gadavedi', 'l'], ['gadavdivar', 'r'], ['gavedi', 'l']], false)(), zones: WHEN('вчера', 'сейчас') })) },
     { name: 'Мультик: три времени', run: S.episode(EP_THREE) },
     { name: 'Куда приставка: вчера и завтра', run: F({ core: ['ვედი', 'ვალ'], dirs: 4, rounds: 6 }) },
     { name: 'Вчера, сейчас, завтра', run: H({ tense: 'mix', moves: [mv('avedi', 'L2'), mv('aval', 'L3', { from: 'L2' }), mv('chavedi', 'Y'), mv('gavdivar', 'S', { from: 'Y' }), mv('gadaval', 'X'), mv('sheval', 'SH')] }) },

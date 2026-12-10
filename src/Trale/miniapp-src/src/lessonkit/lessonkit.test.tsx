@@ -315,7 +315,7 @@ describe('финал-разговор (talkGame)', () => {
       const click = first.onclick!
       first.click(); first.click()
       // и обработчик, вызванный напрямую (нажатие успело встать в очередь), второго сообщения не даёт
-      click.call(first, new MouseEvent('click'))
+      click.call(first, new MouseEvent('click') as PointerEvent)
       expect(host.querySelectorAll('.chat .msg.me')).toHaveLength(1)
       expect(first.disabled).toBe(true)
       // следующий вопрос: кнопка новая и снова ждёт ответа
