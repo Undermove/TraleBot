@@ -55,13 +55,13 @@
 .md .py-sheet-top b { font: 800 16px var(--f-ui); letter-spacing: .02em; }
 .md .py-sheet-top span { font: 700 12px var(--f-ui); color: var(--ink-soft); }
 .md .py-sheet-top i { position: absolute; left: 12px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); box-shadow: inset 0 2px 0 rgb(var(--shadow) / .2); }
-.md .py-row { position: relative; width: 100%; min-height: clamp(52px, 10.5vh, 88px); display: grid; grid-template-columns: clamp(42px, 7.4vh, 62px) 1fr auto; align-items: center; gap: 10px; padding: 3px 12px; border: 0; border-bottom: 1.5px dashed var(--edge); background: transparent; text-align: left; font: inherit; color: inherit; cursor: pointer; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+.md .py-row { position: relative; width: 100%; min-height: clamp(52px, 10.5vh, 88px); display: grid; grid-template-columns: clamp(42px, 7.4vh, 62px) 1fr; align-items: center; gap: 10px; padding: 3px 12px; border: 0; border-bottom: 1.5px dashed var(--edge); background: transparent; text-align: left; font: inherit; color: inherit; cursor: pointer; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 .md .py-row:last-child { border-bottom: 0; }
 .md .py-row.over { background: var(--gold-wash); }
 .md .py-row .py-ic { display: grid; place-items: center; }
 .md .py-row .py-ic svg { width: clamp(38px, 7vh, 58px); height: clamp(38px, 7vh, 58px); display: block; }
 .md .py-txt { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
-.md .py-txt b { flex-basis: 100%; font: 800 clamp(19px, 2.9vh, 23px)/1.25 var(--f-ka); white-space: nowrap; }
+.md .py-txt b { flex-basis: 100%; font: 800 clamp(19px, 2.7vh, 22px)/1.25 var(--f-ka); white-space: nowrap; }
 .md .py-txt em { display: inline-block; font-style: normal; transition: transform .18s ease-in, color .3s; }
 .md .py-txt em.flip { transform: rotateX(90deg); }
 .md .py-txt em.got { color: var(--ruby); animation: md-pop .35s ease; }
@@ -73,7 +73,7 @@
 .md .py-txt small.ru { color: var(--navy); font-weight: 800; }
 .md .py-row.done { cursor: default; }
 .md .py-row.done .py-txt small.ru { color: var(--leaf); }
-.md .py-mark { min-width: 4px; }
+.md .py-mark { position: absolute; right: 8px; bottom: 5px; pointer-events: none; }
 .md .py-mark span { display: inline-block; padding: 2px 7px; border: 2px solid var(--ruby); border-radius: 6px; color: var(--ruby); font: 800 10px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-9deg); opacity: .88; animation: py-ink .3s cubic-bezier(.2, 1.8, .4, 1) both; }
 @keyframes py-ink { from { transform: rotate(-9deg) scale(1.9); opacity: 0; } }
 .md .py-ring { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; border-radius: 50%; border: 3px solid var(--ruby); pointer-events: none; animation: py-ring .55s ease-out forwards; }

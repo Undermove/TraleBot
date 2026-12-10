@@ -342,8 +342,8 @@ export function makeTrailScene(host: HTMLElement, o: TrailSceneOpts): TrailScene
       if (reduced) return
       // три залпа над морем — в верхней трети сцены
       const { W: w, H: h } = scene.size
-      for (const [u, v] of [[0.28, 0.2], [0.7, 0.14], [0.5, 0.26]]) { await sleep(520); rewards.fireworks(w * u, h * v) }
-      await sleep(900)
+      for (const [u, v, u2, v2] of [[0.28, 0.2, 0.74, 0.3], [0.7, 0.14, 0.2, 0.34], [0.5, 0.24, 0.84, 0.16]]) { await sleep(520); rewards.fireworks(w * u, h * v); rewards.fireworks(w * u2, h * v2) }
+      await sleep(1100)
     },
     pose: () => ({ at: here, x: pos[0], y: pos[1], walking: !!walk }),
     state: () => ({ been: [...been], lit: [...lit.keys()], lamps: lampsTo > 0, dusk: duskTo, painted: [...painted], prints: prints.length }),
