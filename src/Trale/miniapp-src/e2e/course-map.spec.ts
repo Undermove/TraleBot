@@ -10,7 +10,7 @@ test.use({ viewport: { width: 390, height: 844 } })
 
 const progress = {
   xp: 120, streak: 3, lastPlayedAtUtc: null, xpSpent: 20, totalTreatsGiven: 0, lastFedAtUtc: null, lastTreatIndex: null,
-  completedLessons: { 'alphabet-progressive': [1, 2], intro: [1], city: [1], cases: [1] } as Record<string, number[]>
+  completedLessons: { 'alphabet-progressive': [1, 2], intro: [1], city: [91], cases: [1] } as Record<string, number[]>
 }
 const owner = {
   authenticated: true, isPro: true, isTrialActive: false, trialDaysLeft: 0, hasAccess: true, isOwner: true,
@@ -25,7 +25,9 @@ const catalog = {
     { id: 'intro', title: 'Знакомство', emoji: '', description: '', lessons: [lesson(1, 'Привет'), lesson(2, 'Как тебя зовут')] },
     { id: 'numbers', title: 'Числа', emoji: '', description: '', lessons: [lesson(91, 'Сколько стоит')] },
     { id: 'my-day', title: 'Мой день', emoji: '', description: '', lessons: [lesson(1, 'Утро'), lesson(2, 'Вечер')] },
-    { id: 'city', title: 'Город', emoji: '', description: '', lessons: [lesson(1, 'Такси до центра'), lesson(2, 'Столик на двоих')] },
+    // Номера 91–93 — нарочно вне 1–15: уроки 1–15 настоящего модуля «По городу» открываются сразу игрой
+    // (см. тест «Город» ниже), а эти сценарии проверяют обычный путь урока: теория → практика → итог.
+    { id: 'city', title: 'Город', emoji: '', description: '', lessons: [lesson(91, 'Такси до центра'), lesson(92, 'Столик на двоих')] },
     { id: 'cases', title: 'Падежи', emoji: '', description: '', lessons: [lesson(1, 'Куда'), lesson(2, 'Где')] },
     { id: 'my-vocabulary', title: 'Мой словарь', emoji: '', description: '', lessons: [] }
   ]
@@ -203,7 +205,7 @@ test('карта: станция показывает настоящий про�
 
 test('улица: дом открывает настоящий урок, после урока прогресс виден на улице и на карте', async ({ page }) => {
   const { taps } = await setup(page)
-  const after = { ...progress, xp: 140, completedLessons: { ...progress.completedLessons, city: [1, 2] } }
+  const after = { ...progress, xp: 140, completedLessons: { ...progress.completedLessons, city: [91, 92] } }
   let completed: any = null
   await page.route('**/api/miniapp/progress/lesson-complete', async r => {
     completed = r.request().postDataJSON()
@@ -211,7 +213,7 @@ test('улица: дом открывает настоящий урок, пос�
   })
   await openMap(page)
 
-  // «Город»: его уроки — обычные уроки каталога, без своей игры.
+  // «Город»: дома улицы — уроки его модуля (здесь — обычные уроки каталога, без своей игры).
   await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
   await idle(page)
   await expect(page.getByTestId('course-map-go')).toContainText('1 из 2')
@@ -234,7 +236,7 @@ test('улица: дом открывает настоящий урок, пос�
   await page.getByRole('button', { name: 'სახლში' }).click()
   await page.getByRole('button', { name: /Проверить/i }).click()
   await page.getByRole('button', { name: /Далее/i }).click()
-  await expect.poll(() => completed).toMatchObject({ moduleId: 'city', lessonId: 2 })
+  await expect.poll(() => completed).toMatchObject({ moduleId: 'city', lessonId: 92 })
 
   // С итога урока — обратно на улицу станции: дом урока оживает, счёт растёт.
   await page.getByRole('button', { name: /к карте уроков/i }).first().click()
@@ -268,13 +270,13 @@ test('стройка на карте — только у станций, кот�
 })
 
 // Урок запущен не с улицы станции (ссылкой из пуша — так же его открывают «Сегодня» и задание дня).
-const longCity = { ...catalog, modules: catalog.modules.map((m) => m.id === 'city' ? { ...m, lessons: [...m.lessons, lesson(3, 'Счёт, пожалуйста')] } : m) }
+const longCity = { ...catalog, modules: catalog.modules.map((m) => m.id === 'city' ? { ...m, lessons: [...m.lessons, lesson(93, 'Счёт, пожалуйста')] } : m) }
 
 async function lessonByLink(page: Page, query: string) {
   await setup(page, owner, longCity)
-  const after = { ...progress, xp: 140, completedLessons: { ...progress.completedLessons, city: [1, 2] } }
+  const after = { ...progress, xp: 140, completedLessons: { ...progress.completedLessons, city: [91, 92] } }
   await page.route('**/api/miniapp/progress/lesson-complete', r => r.fulfill({ json: { xpEarned: 20, progress: after } }))
-  await page.goto(`/?playwright=1&${query}&moduleId=city&lessonId=2`)
+  await page.goto(`/?playwright=1&${query}&moduleId=city&lessonId=92`)
   await page.getByRole('button', { name: 'სახლში' }).click()
   await page.getByRole('button', { name: /Проверить/i }).click()
   await page.getByRole('button', { name: /Далее/i }).click()
@@ -316,7 +318,7 @@ test('урок не с улицы: «к карте уроков» ведёт н�
 
 test('карта выключена: тот же путь ведёт в прежний список уроков модуля', async ({ page }) => {
   await lessonByLink(page, 'coursemap=0')
-  await expect(page.getByTestId('lesson-btn-3')).toBeVisible()
+  await expect(page.getByTestId('lesson-btn-93')).toBeVisible()
   await expect(page.getByTestId('course-map')).toHaveCount(0)
 })
 
@@ -472,3 +474,40 @@ test('стенд: кнопки «сдать рубеж», «закрыть ст�
   await page.getByTestId('course-map-lab-news').click()
   await expect(page.getByTestId('course-map-news')).toBeVisible()
 })
+
+// «Город» с настоящими модулями: «По городу» (city) и «Кафе и рынок» (city-food) — собственные уроки станции.
+test('«Город» на карте ведёт в уроки «По городу» и «Кафе и рынок», прежние темы стоят на той же улице', async ({ page }) => {
+  const many = (n: number, name: string) => Array.from({ length: n }, (_, i) => lesson(i + 1, `${name} ${i + 1}`))
+  const real = { ...catalog, modules: [
+    ...catalog.modules.filter((m) => m.id !== 'city'),
+    { id: 'city', title: 'По городу', emoji: '', description: '', lessons: many(15, 'Город') },
+    { id: 'city-food', title: 'Кафе и рынок', emoji: '', description: '', lessons: many(15, 'Еда') },
+    { id: 'taxi', title: 'Такси и город', emoji: '', description: '', lessons: many(2, 'Такси') },
+    { id: 'cafe', title: 'В кафе', emoji: '', description: '', lessons: many(2, 'Кафе') },
+  ] }
+  const who = { ...owner, progress: { ...progress, completedLessons: { 'alphabet-progressive': [1, 2], city: [1] } } }
+  await setup(page, who, real as typeof catalog)
+  await openMap(page)
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
+  await idle(page)
+  const board = page.getByTestId('course-map-board')
+  await expect(board).toContainText('Город')
+  await expect(board).not.toContainText(/стро/i)
+  // 15 + 15 собственных уроков, пройден один
+  expect(await state(page, 'city')).toMatchObject({ done: 1, total: 30 })
+  await expect(page.getByTestId('course-map-go')).toContainText('1 из 30')
+  await page.getByTestId('course-map-go').click()
+  const street = page.getByTestId('course-street')
+  await expect(street).toBeVisible({ timeout: 15_000 })
+  await idle(page)
+  const houses: any[] = await page.evaluate(() => (window as any).__courseMap.hooks.street().houses())
+  expect(houses.filter((h) => h.kind === 'lesson').map((h) => h.moduleId)).toEqual([...Array(15).fill('city'), ...Array(15).fill('city-food')])
+  expect(houses.filter((h) => h.kind === 'exit').map((h) => h.moduleId).sort()).toEqual(['cafe', 'cases', 'taxi'])
+  await expect(page.getByTestId('course-house-0')).toHaveAttribute('data-state', 'done')
+  await expect(page.getByTestId('course-house-1')).toHaveAttribute('data-state', 'next')
+  // следующий дом — второй урок «По городу»: открывается сразу игрой модуля
+  await page.getByTestId('course-street-go').click()
+  await expect(page.locator('.md.city')).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByTestId('course-map')).toHaveCount(0)
+})
+

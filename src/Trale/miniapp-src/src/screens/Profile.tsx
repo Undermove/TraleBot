@@ -38,7 +38,7 @@ function pickEncouragement(streak: number, totalLessons: number): string {
 }
 
 export default function Profile({ catalog, progress, isPro, isOwner = false, telegramId, onPurchaseSuccess, navigate, focus }: Props) {
-  const course = useMemo(() => computeCourse(catalog.modules, progress.completedLessons), [catalog.modules, progress.completedLessons])
+  const course = useMemo(() => computeCourse(catalog.modules, progress.completedLessons, progress.passedExams), [catalog.modules, progress.completedLessons, progress.passedExams])
   const [showPaywall, setShowPaywall] = useState(false)
   const [activityDates, setActivityDates] = useState<Set<string>>(new Set())
   const [frozenDates, setFrozenDates] = useState<Set<string>>(new Set())

@@ -40,7 +40,7 @@ export const COURSE_LINE: Def[] = [
   st('meet', 2, 'Знакомлюсь', 'გაცნობა', 'знакомлюсь и называю цены', ['intro', 'numbers'], ['pronouns']),
   st('day', 3, 'Мой день', 'ჩემი დღე', 'рассказываю про своё утро', ['my-day'], ['present-tense']),
   { exam: 'A1' },
-  // «Город» пишется в ветках feat/city-module и feat/city-food-module: когда модули появятся в каталоге, станция откроется сама.
+  // Собственные уроки «Города» — модули «По городу» (city) и «Кафе и рынок» (city-food); прежние темы стоят на улице рядом.
   st('city', 4, 'Город', 'ქალაქი', 'доеду на такси и закажу в кафе', ['city', 'city-food'], ['cases', 'postpositions', 'cafe', 'taxi', 'shopping', 'adjectives']),
   st('past', 5, 'Что было', 'გუშინ', 'расскажу, что делал вчера', [], ['aorist', 'verb-classes']),
   st('plans', 6, 'Планы и просьбы', 'ხვალ', 'договорюсь о встрече', [], ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency']),

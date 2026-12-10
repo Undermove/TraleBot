@@ -5,6 +5,7 @@ import ProBadge from '../components/ProBadge'
 import { appEvents } from '../analytics/appEvents'
 import { MODULE_ACCENTS, MODULE_ICONS } from './moduleMeta'
 import { MODULE_PROMISES, lessonsWord, pct, type CourseState, type LevelState, type ModuleState, type StepState } from './levels'
+import { OPEN_EXAMS } from '../coursemap/line'
 import './course.css'
 
 interface Props {
@@ -104,6 +105,10 @@ export default function CourseLevels({ course, hasAccess, navigate, onPaywall }:
               <StepBlock key={s.def.code} step={s} nextId={course.nextModuleId} hasAccess={hasAccess}
                 onOpen={openModule} onStep={() => { appEvents.tap(`step-${s.def.code}`); setSheet({ kind: 'step', step: s }) }} />
             ))}
+            {/* Рубеж стоит на границе уровней: после последней ступени своего уровня. Открыт всегда, без условий. */}
+            {l.def.code === 'A1' && OPEN_EXAMS.includes(l.def.code) && (
+              <ExamCard code="A1" passedAt={course.passedExams.A1 ?? null} onOpen={() => { appEvents.tap('exam-a1'); navigate({ kind: 'exam', code: 'A1' }) }} />
+            )}
           </div>
         </section>
       ))}
@@ -112,7 +117,7 @@ export default function CourseLevels({ course, hasAccess, navigate, onPaywall }:
         <Sheet onClose={() => setSheet(null)}>
           {sheet.kind === 'level'
             ? <LevelSheet level={sheet.level} current={course.current} />
-            : <StepSheet step={sheet.step} onContinue={(m) => { setSheet(null); openModule(m) }} />}
+            : <StepSheet step={sheet.step} onOpen={(m) => { setSheet(null); openModule(m) }} />}
         </Sheet>
       )}
     </div>
@@ -128,8 +133,39 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
       <span className="cl-rule" />
     </button>
   )
+  const row = (m: ModuleState) => {
+    const id = m.module.id
+    const locked = !hasAccess && PRO_MODULE_IDS.has(id)
+    const done = m.done >= m.total
+    const next = id === nextId
+    return (
+      <button type="button" key={id} className={`cl-row${next ? ' cl-next' : ''}`} data-testid={`module-tile-${id}`} onClick={() => onOpen(m)}>
+        <span className={`cl-ic ${done ? 'cl-done' : accentOf(id)}${locked ? ' cl-locked' : ''}`}>{MODULE_ICONS[id] ?? m.module.title[0]}</span>
+        <span className="cl-tx"><b>{m.module.title}</b><span>{MODULE_PROMISES[id] ?? m.module.description}</span></span>
+        {m.byExam ? <span className="cl-exam" data-testid={`module-by-exam-${id}`}>по рубежу</span>
+          : locked ? <ProBadge /> : <Ring done={m.done} total={m.total} accent={accentOf(id)} />}
+        {next && !locked && <span className="cl-go">Продолжить · урок {m.done + 1}</span>}
+      </button>
+    )
+  }
+  const counted = s.modules.filter((m) => m.counted)
+  // Прежние модули на тему ступени: в её счёт не идут, но открыты всегда — и когда ступень уже пройдена.
+  const extra = s.modules.filter((m) => !m.counted)
+  const more = extra.length > 0 && <div className="cl-more" data-testid={`step-more-${s.def.code}`}>ещё по теме</div>
   if (s.status === 'done') {
-    return <>{head}<div className="cl-collapsed"><Tick /><span>{s.modules.map((m) => m.module.title).join(', ')} · пройдено</span></div></>
+    // Закрытая рубежом ступень не сворачивается: её уроки человек не проходил и может захотеть пройти.
+    const byExam = counted.some((m) => m.byExam)
+    return (
+      <>
+        {head}
+        {byExam ? <div className="cl-group">{counted.map(row)}</div> : (
+          <button type="button" className="cl-collapsed" data-testid={`step-done-${s.def.code}`} onClick={onStep}>
+            <Tick /><span>{counted.map((m) => m.module.title).join(', ')} · пройдено</span>
+          </button>
+        )}
+        {extra.length > 0 && <>{more}<div className="cl-group">{extra.map(row)}</div></>}
+      </>
+    )
   }
   if (s.status === 'soon') {
     return <>{head}<div className="cl-group cl-flat"><div className="cl-coming"><span className="cl-ic grey">{s.def.code.slice(-1)}</span><span><b>{s.def.soon?.title ?? s.def.title}</b>{s.def.soon?.promise ?? 'Новая ступень'}</span></div></div></>
@@ -138,20 +174,7 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
     <>
       {head}
       <div className="cl-group">
-        {s.modules.map((m) => {
-          const id = m.module.id
-          const locked = !hasAccess && PRO_MODULE_IDS.has(id)
-          const done = m.done >= m.total
-          const next = id === nextId
-          return (
-            <button type="button" key={id} className={`cl-row${next ? ' cl-next' : ''}`} data-testid={`module-tile-${id}`} onClick={() => onOpen(m)}>
-              <span className={`cl-ic ${done ? 'cl-done' : accentOf(id)}${locked ? ' cl-locked' : ''}`}>{MODULE_ICONS[id] ?? m.module.title[0]}</span>
-              <span className="cl-tx"><b>{m.module.title}</b><span>{MODULE_PROMISES[id] ?? m.module.description}</span></span>
-              {locked ? <ProBadge /> : <Ring done={m.done} total={m.total} accent={accentOf(id)} />}
-              {next && !locked && <span className="cl-go">Продолжить · урок {m.done + 1}</span>}
-            </button>
-          )
-        })}
+        {counted.map(row)}
         {s.def.soon && (
           <div className="cl-row" aria-disabled="true">
             <span className="cl-ic grey">{s.def.code.slice(-1)}</span>
@@ -160,7 +183,34 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
           </div>
         )}
       </div>
+      {extra.length > 0 && <>{more}<div className="cl-group">{extra.map(row)}</div></>}
     </>
+  )
+}
+
+/** Карточка экзамена-рубежа — та же, что стояла в прежнем списке курса после «Моего дня». */
+function ExamCard({ code, passedAt, onOpen }: { code: string; passedAt: string | null; onOpen: () => void }) {
+  return (
+    <div className="px-5 pt-6">
+      <button type="button" data-testid={`exam-card-${code}`} onClick={onOpen}
+        className="jewel-pressable w-full rounded-2xl border-[1.5px] border-jewelInk bg-navy-deep px-4 py-3.5 text-left text-cream"
+        style={{ boxShadow: '3px 3px 0 #15100A' }}>
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-[1.5px] border-jewelInk bg-gold font-sans text-[15px] font-extrabold text-jewelInk">{code}</div>
+          <div className="min-w-0 flex-1">
+            <div className="font-sans text-[17px] font-extrabold leading-tight">Рубеж {code}</div>
+            <div className="mt-0.5 font-sans text-[12.5px] font-semibold leading-snug text-cream/80" data-testid={`exam-card-${code}-status`}>
+              {passedAt
+                ? `сдан ${new Date(passedAt).toLocaleDateString('ru-RU')}`
+                : 'экзамен по всему, что выше · 30 заданий'}
+            </div>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="shrink-0 text-cream/70">
+            <path d="M8 5 L16 12 L8 19" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+      </button>
+    </div>
   )
 }
 
@@ -190,7 +240,7 @@ function Bar({ value, accent }: { value: number; accent?: string }) {
 function LevelSheet({ level: l, current }: { level: LevelState; current: StepState | null }) {
   const left = l.total - l.done
   const can = l.steps.filter((s) => s.status === 'done').flatMap((s) => s.def.learn)
-  const rest = l.steps.flatMap((s) => s.modules).filter((m) => m.done < m.total)
+  const rest = l.steps.flatMap((s) => s.modules).filter((m) => m.counted && m.done < m.total)
   return (
     <>
       <div className="cl-sh-h"><span className="cl-badge">{l.def.code}</span><div><h4>{l.def.name}</h4><small>{l.def.can}</small></div></div>
@@ -204,7 +254,7 @@ function LevelSheet({ level: l, current }: { level: LevelState; current: StepSta
       </div>
       <div className="cl-lad" data-testid="level-ladder">
         {l.steps.map((s) => (
-          <div key={s.def.code} className={`cl-r ${s.status}`}>
+          <div key={s.def.code} className={`cl-r cl-${s.status}`}>
             <span className="cl-dot">{s.status === 'done' ? '✓' : s.def.code.slice(-1)}</span>
             <div className="cl-tx"><b>{s.def.code} · {s.def.title}</b><span>{s.def.learn[0]}</span>
               {s === current && <em>Ты здесь · {s.done}/{s.total}</em>}
@@ -224,14 +274,15 @@ function LevelSheet({ level: l, current }: { level: LevelState; current: StepSta
           ))}
         </div></div>
       )}
-      <div className="cl-disc">Уровни — примерный ориентир по общей шкале (A1, A2, B1), а не сертификат.</div>
+      <div className="cl-disc">Уровни — примерный ориентир по общей шкале (A1, A2, B1, B2), а не сертификат.</div>
     </>
   )
 }
 
-function StepSheet({ step: s, onContinue }: { step: StepState; onContinue: (m: ModuleState) => void }) {
+function StepSheet({ step: s, onOpen }: { step: StepState; onOpen: (m: ModuleState) => void }) {
   const l = s.level
-  const next = s.modules.find((m) => m.done > 0 && m.done < m.total) ?? s.modules.find((m) => m.done < m.total)
+  const pool = s.modules.filter((m) => m.counted)
+  const next = pool.find((m) => m.done > 0 && m.done < m.total) ?? pool.find((m) => m.done < m.total)
   const done = s.status === 'done'
   return (
     <>
@@ -244,12 +295,16 @@ function StepSheet({ step: s, onContinue }: { step: StepState; onContinue: (m: M
       {s.def.say && <div className="cl-say"><b>{s.def.say[0]}</b><span>{s.def.say[1]}</span></div>}
       {s.modules.length > 0 && (
         <div className="cl-box"><h5>Модули ступени</h5><div className="cl-mini">
+          {/* Любой модуль ступени открывается отсюда — и пройденный, и закрытый рубежом. */}
           {s.modules.map((m) => (
-            <div className="cl-m" key={m.module.id}><span>{m.module.title}</span><Bar value={pct(m.done, m.total)} accent={accentOf(m.module.id) === 'ruby' ? 'ruby' : 'navy'} /><small>{m.done >= m.total ? '✓' : `${m.done}/${m.total}`}</small></div>
+            <button type="button" className="cl-m" key={m.module.id} data-testid={`sheet-module-${m.module.id}`} onClick={() => onOpen(m)}>
+              <span>{m.module.title}</span><Bar value={pct(m.done, m.total)} accent={accentOf(m.module.id) === 'ruby' ? 'ruby' : 'navy'} />
+              <small>{m.byExam ? 'по рубежу' : m.done >= m.total ? '✓' : `${m.done}/${m.total}`}</small>
+            </button>
           ))}
         </div></div>
       )}
-      {next && <button type="button" className="cl-cta" data-testid="step-continue" onClick={() => onContinue(next)}>Продолжить: {next.module.title}{next.done > 0 ? `, урок ${next.done + 1}` : ''}</button>}
+      {next && <button type="button" className="cl-cta" data-testid="step-continue" onClick={() => onOpen(next)}>Продолжить: {next.module.title}{next.done > 0 ? `, урок ${next.done + 1}` : ''}</button>}
     </>
   )
 }

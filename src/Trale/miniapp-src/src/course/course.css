@@ -1,9 +1,9 @@
 /* «Курс» по уровням: три веса — полоса уровня, разделитель ступени, один общий блок модулей. */
 .cl-band { position: sticky; top: var(--cl-top, 0px); z-index: 20; color: #fff; padding: 16px 20px 14px; border-top: 1.5px solid #15100A; border-bottom: 1.5px solid #15100A; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; row-gap: 8px; align-items: center; overflow: hidden; text-align: left; width: 100%; font: inherit; transition: padding .3s cubic-bezier(.3, 1.2, .4, 1); }
 .cl-band::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .13; background: repeating-linear-gradient(135deg, #fff 0 2px, transparent 2px 12px); }
-.cl-band.navy { background: #1B5FB0; } .cl-band.ruby { background: #E01A3C; } .cl-band.ink { background: #15100A; }
+.cl-band.navy { background: #1B5FB0; } .cl-band.ruby { background: #E01A3C; } .cl-band.ink { background: #15100A; } .cl-band.deep { background: #0E3F7D; }
 .cl-band .cl-lv { font-size: 54px; font-weight: 800; line-height: .85; letter-spacing: -.03em; transition: font-size .3s cubic-bezier(.3, 1.2, .4, 1); }
-.cl-band.ink .cl-lv { color: #F5B820; }
+.cl-band.ink .cl-lv, .cl-band.deep .cl-lv { color: #F5B820; }
 .cl-band .cl-nm { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .cl-band .cl-nm b { font-size: 19px; font-weight: 800; line-height: 1.1; }
 .cl-band .cl-nm span { font-size: 12px; font-weight: 700; opacity: .85; line-height: 1.3; max-height: 40px; transition: opacity .2s, max-height .3s; overflow: hidden; }
@@ -46,7 +46,9 @@
 .cl-ring small { position: absolute; inset: 0; display: grid; place-items: center; font-size: 9.5px; font-weight: 800; color: #15100A; }
 .cl-ring circle.fg { transition: stroke-dasharray 1s cubic-bezier(.3, 1.1, .4, 1); }
 .cl-pill { font-size: 10px; font-weight: 800; border: 1.5px dashed #7A6B52; color: #7A6B52; border-radius: 7px; padding: 0 6px; }
-.cl-collapsed { margin: 0 20px; display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; color: #C68F10; }
+.cl-collapsed { margin: 0 20px; display: flex; gap: 8px; align-items: center; font: inherit; font-size: 13px; font-weight: 700; color: #C68F10; background: none; border: 0; padding: 0; min-height: 44px; width: calc(100% - 40px); text-align: left; }
+.cl-exam { font-size: 11px; font-weight: 800; color: #C68F10; white-space: nowrap; }
+.cl-more { margin: 14px 20px 8px; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #7A6B52; }
 .cl-coming { padding: 12px 14px; display: flex; gap: 12px; align-items: center; color: #7A6B52; font-size: 13px; font-weight: 700; line-height: 1.35; }
 .cl-coming b { color: #3A2B1F; display: block; font-size: 14px; }
 .cl-end { font-size: 12px; color: #7A6B52; text-align: center; padding: 26px 30px 30px; line-height: 1.45; }
@@ -83,7 +85,9 @@
 .cl-box li { display: flex; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.3; }
 .cl-box li svg { flex: none; margin-top: 1px; }
 .cl-mini { display: flex; flex-direction: column; gap: 8px; }
-.cl-mini .cl-m { display: grid; grid-template-columns: minmax(0, 1fr) 90px 48px; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; }
+.cl-mini .cl-m { display: grid; grid-template-columns: minmax(0, 1fr) 90px 62px; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; }
+.cl-mini button.cl-m { font: inherit; font-size: 13px; font-weight: 700; color: #15100A; background: none; border: 0; padding: 0; min-height: 44px; width: 100%; text-align: left; }
+.cl-mini .cl-m small { white-space: nowrap; }
 .cl-mini .cl-m .cl-bar { height: 7px; }
 .cl-mini .cl-m small { text-align: right; color: #7A6B52; font-weight: 800; }
 .cl-say { background: #F5EFE0; border: 1.5px solid #E8DEC5; border-radius: 12px; padding: 10px 12px; }

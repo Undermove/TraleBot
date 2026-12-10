@@ -1,8 +1,14 @@
 import type { ModuleDto } from '../types'
+import { modulesBeforeExam } from '../coursemap/line'
 
-// Курс по уровням A1 → A2 → B1. Уровень делится на ступени-умения (roadmap курса);
+// Курс по уровням A1 → A2 → B1 → B2. Уровень делится на ступени-умения (roadmap курса);
 // пройденная ступень — ранг (A1.2), все ступени уровня — уровень (A1).
-// В ступени сначала новые модули, потом старые на ту же тему. Порядок фиксированный.
+// Уровни и ступени — те же, что на карте курса (coursemap/line.ts): уровень кончается аркой-рубежом,
+// ступень — станция. Совпадение держит тест levels.test.ts.
+// В ступени сначала её собственные модули (ids) — по ним считается ступень, ранг и уровень, их же проверяет
+// экзамен-рубеж. Потом прежние модули на ту же тему (old): они открыты, но в счёт не идут. У ступени,
+// собственных модулей которой ещё нет, считаются прежние. Порядок фиксированный.
+// Сданный рубеж закрывает собственные модули всех ступеней до него («по рубежу»), как на карте.
 // Уровни — примерный ориентир по общей шкале, не сертификат.
 
 export interface StepDef {
@@ -12,7 +18,10 @@ export interface StepDef {
   learn: string[]
   /** Живая фраза ступени: только из проверенных фраз курса. */
   say?: [string, string]
+  /** Собственные модули ступени: по ним считается ступень. */
   ids: string[]
+  /** Прежние модули на ту же тему: открыты всегда, в счёт идут, только пока у ступени нет собственных. */
+  old?: string[]
   /** Новая ступень ещё готовится — показываем как «скоро». */
   soon?: { title: string; promise: string }
 }
@@ -21,7 +30,7 @@ export interface LevelDef {
   code: string
   name: string
   can: string
-  accent: 'navy' | 'ruby' | 'ink'
+  accent: 'navy' | 'ruby' | 'ink' | 'deep'
   steps: StepDef[]
 }
 
@@ -31,35 +40,40 @@ export const LEVELS: LevelDef[] = [
     steps: [
       { code: 'A1.1', title: 'Читаю', ids: ['alphabet-progressive'],
         learn: ['читать вывески, меню и названия улиц', 'печатать по-грузински', 'узнавать каждую букву на слух'] },
-      { code: 'A1.2', title: 'Знакомлюсь', ids: ['intro', 'numbers', 'pronouns'], say: ['საიდან ხარ?', 'откуда ты?'],
+      { code: 'A1.2', title: 'Знакомлюсь', ids: ['intro', 'numbers'], old: ['pronouns'], say: ['საიდან ხარ?', 'откуда ты?'],
         learn: ['представиться и спросить имя', 'понять, откуда человек', 'понять цену и номер на слух', 'я, ты, мой, твой без путаницы'] },
-      { code: 'A1.3', title: 'Мой день', ids: ['my-day', 'present-tense'], say: ['შვიდ საათზე ვიღვიძებ', 'просыпаюсь в семь часов'],
+      { code: 'A1.3', title: 'Мой день', ids: ['my-day'], old: ['present-tense'], say: ['შვიდ საათზე ვიღვიძებ', 'просыпаюсь в семь часов'],
         learn: ['рассказать, как проходит твой день', 'назвать время: «в семь часов»', 'быть, иметь, делать в настоящем'] },
     ],
   },
   {
     code: 'A2', name: 'Живу в Грузии', can: 'город, вчера и завтра', accent: 'ruby',
     steps: [
-      { code: 'A2.1', title: 'Город', ids: ['city', 'city-food', 'taxi', 'cafe', 'shopping', 'postpositions', 'cases', 'adjectives'], say: ['სად არის ბანკი?', 'где банк?'],
+      { code: 'A2.1', title: 'Город', ids: ['city', 'city-food'], old: ['taxi', 'cafe', 'shopping', 'postpositions', 'cases', 'adjectives'], say: ['სად არის ბანკი?', 'где банк?'],
         learn: ['объяснить таксисту, куда ехать', 'заказать в кафе и купить на рынке', 'сказать, где и откуда: в, на, из'] },
-      { code: 'A2.2', title: 'Что было', ids: ['aorist', 'verb-classes'],
+      { code: 'A2.2', title: 'Что было', ids: [], old: ['aorist', 'verb-classes'],
         soon: { title: 'Что было', promise: 'Новая ступень: вчера и выходные' },
         learn: ['рассказать, что сделал вчера', 'понять рассказ про прошлое'] },
-      { code: 'A2.3', title: 'Планы и просьбы', ids: ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency'],
+      { code: 'A2.3', title: 'Планы и просьбы', ids: [], old: ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency'],
         learn: ['сказать, что сделаешь завтра', 'попросить и предложить', 'объяснить врачу, что болит'] },
     ],
   },
   {
-    code: 'B1', name: 'Свободный разговор', can: 'как было, если бы, пересказ, своё мнение', accent: 'ink',
+    code: 'B1', name: 'Свободный разговор', can: 'как было раньше и «если бы»', accent: 'ink',
     steps: [
-      { code: 'B1.1', title: 'Как было раньше', ids: ['imperfect', 'verbs-of-movement'],
+      { code: 'B1.1', title: 'Как было раньше', ids: [], old: ['imperfect', 'verbs-of-movement'],
         learn: ['рассказать про детство и привычки', 'куда, откуда и зачем идёшь'] },
-      { code: 'B1.2', title: 'Если бы…', ids: ['conditionals', 'version-vowels'],
+      { code: 'B1.2', title: 'Если бы…', ids: [], old: ['conditionals', 'version-vowels'],
         learn: ['говорить об условиях и мечтах', 'для себя или для кого-то'] },
-      { code: 'B1.3', title: 'Говорят, что…', ids: ['pronoun-declension'],
+    ],
+  },
+  {
+    code: 'B2', name: 'Пересказ и мнение', can: 'пересказываю новости, спорю, читаю газеты', accent: 'deep',
+    steps: [
+      { code: 'B2.1', title: 'Говорят, что…', ids: [], old: ['pronoun-declension'],
         soon: { title: 'Говорят, что…', promise: 'Новая ступень: пересказ' },
         learn: ['пересказать, что тебе рассказали', 'он, его, ему во всех падежах'] },
-      { code: 'B1.4', title: 'Моё мнение', ids: [],
+      { code: 'B2.2', title: 'Моё мнение', ids: [],
         soon: { title: 'Моё мнение', promise: 'Новая ступень: споры и настоящие тексты' },
         learn: ['спорить и соглашаться', 'читать настоящие тексты'] },
     ],
@@ -96,7 +110,13 @@ export const MODULE_PROMISES: Record<string, string> = {
   'pronoun-declension': 'Он, его, ему: местоимения во всех падежах',
 }
 
-export interface ModuleState { module: ModuleDto; done: number; total: number }
+export interface ModuleState {
+  module: ModuleDto; done: number; total: number
+  /** Идёт в счёт ступени, ранга и уровня. Прежний модуль рядом с собственными — нет. */
+  counted: boolean
+  /** Закрыт сданным рубежом: уроки в прогресс никто не дописывал. */
+  byExam: boolean
+}
 export type StepStatus = 'done' | 'now' | 'todo' | 'soon'
 export interface StepState { def: StepDef; level: LevelDef; modules: ModuleState[]; done: number; total: number; status: StepStatus; isLast: boolean }
 export interface LevelState { def: LevelDef; steps: StepState[]; done: number; total: number; achieved: boolean }
@@ -108,22 +128,28 @@ export interface CourseState {
   rank: { code: string; title: string; step: StepState } | null
   /** Модуль, который продолжаем: начатый и непройденный в текущей ступени, иначе первый непройденный. */
   nextModuleId: string | null
+  /** Сданные рубежи: код → дата (как отдаёт сервер в progress.passedExams). */
+  passedExams: Record<string, string>
 }
 
-export function computeCourse(modules: ModuleDto[], completed: Record<string, number[]>): CourseState {
+export function computeCourse(modules: ModuleDto[], completed: Record<string, number[]>, passedExams: Record<string, string> = {}): CourseState {
   const byId = new Map(modules.map((m) => [m.id, m]))
+  // Тот же источник, что у карты и прежнего списка: модули станций до арки сданного рубежа.
+  const closed = new Set(Object.keys(passedExams).flatMap((code) => modulesBeforeExam(code)))
   const levels: LevelState[] = LEVELS.map((def) => {
     const steps: StepState[] = def.steps.map((s, i) => {
-      const ms: ModuleState[] = s.ids
-        .map((id) => byId.get(id))
-        .filter((m): m is ModuleDto => !!m && m.lessons.length > 0)
-        .map((m) => {
-          const ids = new Set(m.lessons.map((l) => l.id))
-          const done = (completed[m.id] ?? []).filter((id) => ids.has(id)).length
-          return { module: m, done: Math.min(done, m.lessons.length), total: m.lessons.length }
-        })
-      const total = ms.reduce((a, m) => a + m.total, 0)
-      const done = ms.reduce((a, m) => a + m.done, 0)
+      const present = (ids: string[]) => ids.map((id) => byId.get(id)).filter((m): m is ModuleDto => !!m && m.lessons.length > 0)
+      const own = present(s.ids)
+      const state = (m: ModuleDto, counted: boolean): ModuleState => {
+        const byExam = counted && closed.has(m.id)
+        const ids = new Set(m.lessons.map((l) => l.id))
+        const done = byExam ? m.lessons.length : (completed[m.id] ?? []).filter((id) => ids.has(id)).length
+        return { module: m, done: Math.min(done, m.lessons.length), total: m.lessons.length, counted, byExam }
+      }
+      const ms: ModuleState[] = [...own.map((m) => state(m, true)), ...present(s.old ?? []).map((m) => state(m, own.length === 0))]
+      const counted = ms.filter((m) => m.counted)
+      const total = counted.reduce((a, m) => a + m.total, 0)
+      const done = counted.reduce((a, m) => a + m.done, 0)
       const status: StepStatus = total === 0 ? 'soon' : done >= total ? 'done' : 'todo'
       return { def: s, level: def, modules: ms, done, total, status, isLast: i === def.steps.length - 1 }
     })
@@ -148,9 +174,9 @@ export function computeCourse(modules: ModuleDto[], completed: Record<string, nu
     if (l.achieved && rank) rank = { code: l.def.code, title: l.def.name, step: rank.step }
   }
 
-  const pool = current?.modules ?? []
+  const pool = (current?.modules ?? []).filter((m) => m.counted)
   const next = pool.find((m) => m.done > 0 && m.done < m.total) ?? pool.find((m) => m.done < m.total) ?? null
-  return { levels, current, rank, nextModuleId: next?.module.id ?? null }
+  return { levels, current, rank, nextModuleId: next?.module.id ?? null, passedExams }
 }
 
 export function pct(done: number, total: number): number {

@@ -93,4 +93,19 @@ describe('линия курса из каталога', () => {
     // пока карта не сыграла праздник, рубеж для неё «не сдан»
     expect(withPassedExams({}, { A1: 'x' }, 'A1').passedExams).toEqual([])
   })
+
+  it('«Город»: «По городу» и «Кафе и рынок» — собственные уроки станции, прежние темы стоят рядом', () => {
+    expect(REGISTRY_IDS.map((m) => m.id)).toEqual(expect.arrayContaining(['city', 'city-food']))
+    const { line } = buildLine(catalogOf(REGISTRY_IDS), { city: [1, 2], 'city-food': [1] })
+    const city = stationsOf(line).find((s) => s.id === 'city')!
+    expect(city.state).toBe('open')
+    expect([...new Set(city.lessons.map((l) => l.moduleId))]).toEqual(['city', 'city-food'])
+    expect(city.total).toBe(15 + 15)
+    expect(city.done).toBe(3)
+    expect(city.exits.map((x) => x.id)).toEqual(expect.arrayContaining(['cafe', 'taxi', 'shopping', 'cases', 'postpositions', 'adjectives']))
+    // рубеж A1 «Город» не закрывает и его модули не проверяет
+    expect(modulesBeforeExam('A1')).not.toContain('city')
+    const passed = buildLine(catalogOf(REGISTRY_IDS), {}, { passedExams: ['A1'] }).line
+    expect(stationsOf(passed).find((s) => s.id === 'city')!.done).toBe(0)
+  })
 })

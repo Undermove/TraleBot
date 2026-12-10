@@ -91,8 +91,8 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
     }
   }, [isPro])
 
-  // Курс по уровням A1 → A2 → B1, ступени и ранги — course/levels.ts.
-  const course = useMemo(() => computeCourse(catalog.modules, progress.completedLessons), [catalog.modules, progress.completedLessons])
+  // Курс по уровням A1 → A2 → B1 → B2, ступени и ранги — course/levels.ts.
+  const course = useMemo(() => computeCourse(catalog.modules, progress.completedLessons, progress.passedExams), [catalog.modules, progress.completedLessons, progress.passedExams])
   // Milestone banner — shown when XP or streak crosses a threshold for the first time
   const [milestone, setMilestone] = useState<{ type: 'xp' | 'streak'; value: number } | null>(null)
   const prevProgressRef = useRef<ProgressState | null>(null)

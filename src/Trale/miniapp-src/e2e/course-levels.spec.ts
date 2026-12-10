@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-// «Курс» по уровням A1 → A2 → B1, внутри уровня ступени-умения («Читаю», «Знакомлюсь», «Город»…).
+// «Курс» по уровням A1 → A2 → B1 → B2, внутри уровня ступени-умения («Читаю», «Знакомлюсь», «Город»…).
 // Порядок фиксированный: пройденные «Числа» не уезжают вниз. На плитке — что человек получит.
 
 const lesson = (id: number) => ({ id, title: `Урок ${id}`, short: `У${id}`, theory: { title: `Урок ${id}`, goal: 'g', blocks: [] } })
@@ -12,6 +12,7 @@ const catalog = {
   modules: [
     mod('alphabet-progressive', 'Алфавит', 31), mod('numbers', 'Числа', 3), mod('intro', 'Знакомство', 33),
     mod('my-day', 'Мой день', 30), mod('pronouns', 'Местоимения', 6), mod('present-tense', 'Настоящее время', 7),
+    mod('city', 'По городу', 15), mod('city-food', 'Кафе и рынок', 15),
     mod('cases', 'Падежи', 10), mod('postpositions', 'Послелоги', 7), mod('adjectives', 'Прилагательные', 6),
     mod('cafe', 'В кафе', 7), mod('shopping', 'Магазин', 7), mod('taxi', 'Такси и город', 7),
     mod('doctor', 'У врача', 6), mod('emergency', 'SOS', 6),
@@ -81,9 +82,9 @@ async function openCourse(page: Page) {
   await expect(page.getByTestId('course-levels')).toBeVisible()
 }
 
-test('курс разбит на A1/A2/B1 и ступени, порядок фиксированный, на строке — что получишь', async ({ page }) => {
+test('курс разбит на A1/A2/B1/B2 и ступени, порядок фиксированный, на строке — что получишь', async ({ page }) => {
   await openCourse(page)
-  for (const l of ['a1', 'a2', 'b1']) await expect(page.getByTestId(`level-${l}`)).toBeVisible()
+  for (const l of ['a1', 'a2', 'b1', 'b2']) await expect(page.getByTestId(`level-${l}`)).toBeVisible()
   await expect(page.getByTestId('level-a1')).toContainText('Первые шаги')
 
   const order = await page.locator('[data-testid^="module-tile-"]').evaluateAll(els => els.map(e => e.getAttribute('data-testid')!.replace('module-tile-', '')))
@@ -153,3 +154,104 @@ test('ранг виден в профиле и на «Сегодня»; новы
   await page.getByTestId('profile-rank').click()
   await expect(page.getByTestId('course-levels')).toBeVisible()
 })
+
+// ── Согласование с тем, что уже на проде: экзамен «Рубеж A1» и карта курса ──
+
+const top = async (page: Page, id: string) => (await page.getByTestId(id).evaluate((e) => e.getBoundingClientRect().top + window.scrollY))
+
+test('граница A1: «до A1» считает четыре модуля экзамена; «Местоимения» и «Настоящее время» открыты, но в счёт не идут', async ({ page }) => {
+  // всё, что проверяет рубеж, пройдено уроками: Алфавит 31, Знакомство 33, Числа 3, Мой день 30
+  const all = (n: number) => Array.from({ length: n }, (_, i) => i + 1)
+  me.progress.completedLessons = { 'alphabet-progressive': all(31), intro: all(33), numbers: all(3), 'my-day': all(30) }
+  await openCourse(page)
+  await expect(page.getByTestId('level-a1')).toContainText('уровень пройден')
+  for (const code of ['A1.1', 'A1.2', 'A1.3']) await expect(page.getByTestId(`step-done-${code}`)).toContainText('пройдено')
+  // прежние модули ступеней на месте и открываются
+  await expect(page.getByTestId('step-more-A1.2')).toHaveText('ещё по теме')
+  await expect(page.getByTestId('module-tile-pronouns')).toContainText('0/6')
+  // «Город» — уже A2 и следующая ступень
+  expect(await top(page, 'step-Город')).toBeGreaterThan(await top(page, 'level-a2'))
+  await expect(page.getByTestId('module-tile-city')).toContainText('Продолжить · урок 1')
+  await tap(page, 'module-tile-pronouns')
+  await expect(page.getByTestId('course-levels')).toHaveCount(0)
+  await expect(page.getByTestId('lesson-btn-1')).toBeVisible()
+})
+
+test('у новичка «до A1» — 97 уроков четырёх модулей экзамена', async ({ page }) => {
+  me.progress.completedLessons = {}
+  await openCourse(page)
+  await expect(page.getByTestId('level-a1')).toContainText('97 уроков')
+  await tap(page, 'level-a1')
+  const sheet = page.getByTestId('course-sheet')
+  for (const t of ['Алфавит', 'Знакомство', 'Числа', 'Мой день']) await expect(sheet).toContainText(t)
+  await expect(sheet).not.toContainText('Местоимения')
+  await expect(sheet).not.toContainText('По городу')
+})
+
+test('карточка «Рубеж A1» стоит на границе A1 → A2 и открывает экзамен без условий', async ({ page }) => {
+  me.progress.completedLessons = {}
+  await setup(page)
+  await page.route('**/api/miniapp/exam/a1', r => r.fulfill({ json: { dev: false, state: { code: 'A1', passedAtUtc: null, attemptsLeft: 2, attemptsPerDay: 2, nextAttemptAtUtc: '2026-12-11T00:00:00Z', mistakesAllowed: 4, tasks: 30, passXp: 200, last: null } } }))
+  await page.goto('/?playwright=1')
+  await page.getByTestId('home-tab-course').click()
+  const card = page.getByTestId('exam-card-A1')
+  await expect(card).toContainText('Рубеж A1')
+  await expect(page.getByTestId('exam-card-A1-status')).toContainText('30 заданий')
+  expect((await card.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+  // ниже последней ступени A1 со всеми её модулями, выше полосы A2
+  const y = await top(page, 'exam-card-A1')
+  expect(y).toBeGreaterThan(await top(page, 'step-Мой день'))
+  expect(y).toBeGreaterThan(await top(page, 'module-tile-present-tense'))
+  expect(y).toBeLessThan(await top(page, 'level-a2'))
+  await expect(page.locator('button[data-testid^="exam-card-"]')).toHaveCount(1)
+  await tap(page, 'exam-card-A1')
+  await expect(page.getByTestId('course-levels')).toHaveCount(0)
+  await expect(page.getByTestId('exam-start')).toBeVisible()
+})
+
+test('рубеж сдан: модули A1 «по рубежу», уровень пройден, ранг в профиле A1; уроки по-прежнему открываются', async ({ page }) => {
+  me.progress.completedLessons = { intro: [1] }
+  me.progress.passedExams = { A1: '2026-12-09T10:00:00Z' }
+  await openCourse(page)
+  await expect(page.getByTestId('exam-card-A1-status')).toContainText('сдан')
+  await expect(page.getByTestId('level-a1')).toContainText('уровень пройден')
+  for (const id of ['alphabet-progressive', 'intro', 'numbers', 'my-day']) await expect(page.getByTestId(`module-by-exam-${id}`)).toHaveText('по рубежу')
+  await expect(page.locator('[data-testid^="module-by-exam-"]')).toHaveCount(4)
+  await expect(page.getByTestId('step-Мой день')).toContainText('✓ A1.3')
+  await expect(page.getByTestId('module-tile-city')).toContainText('Продолжить')
+  await tap(page, 'module-tile-my-day')
+  await expect(page.getByTestId('lesson-btn-1')).toBeVisible()
+
+  await page.goto('/?playwright=1')
+  await page.getByTestId('dashboard-profile').click()
+  await expect(page.getByTestId('profile-rank')).toContainText('A1 · Первые шаги')
+  await expect(page.getByTestId('profile-rank')).toContainText('Следующий ранг A2.1 · Город')
+})
+
+test('«Город»: «По городу» и «Кафе и рынок» первыми, прежние темы ниже; замков по порядку нет', async ({ page }) => {
+  me.progress.completedLessons = {}
+  await openCourse(page)
+  const order = await page.locator('[data-testid^="module-tile-"]').evaluateAll(els => els.map(e => e.getAttribute('data-testid')!.replace('module-tile-', '')))
+  const from = order.indexOf('city')
+  expect(order.slice(from, from + 8)).toEqual(['city', 'city-food', 'taxi', 'cafe', 'shopping', 'postpositions', 'cases', 'adjectives'])
+  expect(order[from - 1]).toBe('present-tense')
+  await expect(page.getByTestId('step-Город')).toContainText('0/30')
+  await expect(page.getByTestId('module-tile-city')).toContainText('Объяснишь таксисту, куда ехать')
+  await expect(page.getByTestId('module-tile-city-food')).toContainText('Закажешь в кафе и купишь на рынке')
+  // ни одна строка модуля не выключена: всё открывается с нуля, без экзамена и без предыдущих ступеней
+  expect(await page.locator('button[data-testid^="module-tile-"]:disabled, [data-testid^="module-tile-"][aria-disabled="true"]').count()).toBe(0)
+  await tap(page, 'module-tile-city-food')
+  await expect(page.getByTestId('module-part-1')).toContainText('Кафе')
+  await page.goto('/?playwright=1&moduleId=conditionals')
+  await expect(page.getByTestId('lesson-btn-1')).toBeVisible()
+})
+
+test('пройденная ступень: её модуль открывается из шторки ступени', async ({ page }) => {
+  me.progress.completedLessons = { 'alphabet-progressive': Array.from({ length: 31 }, (_, i) => i + 1) }
+  await openCourse(page)
+  await tap(page, 'step-done-A1.1')
+  await page.getByTestId('sheet-module-alphabet-progressive').click()
+  await expect(page.getByTestId('course-levels')).toHaveCount(0)
+  await expect(page.getByTestId('lesson-btn-1')).toBeVisible()
+})
+
