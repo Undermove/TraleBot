@@ -29,12 +29,12 @@
 .md .pd-fin b { font: 800 24px var(--f-num); } .md .pd-fin span { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
 
 /* ───── pillboxLevel: рецепт, таблетница, блистеры ───── */
-.md .pd-pillbox { flex: 1 1 auto !important; min-height: 0; display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
+.md .pd-pillbox { flex: 1 1 auto !important; min-height: 0; display: flex; flex-direction: column; gap: clamp(10px, 3dvh, 26px); justify-content: center; }
 .md .pd-pillbox > * { flex: none; }
 .md .pd-rx { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 10px 12px 10px 14px; border-radius: 6px 18px 18px 6px; background: #fff; border: 1.5px solid var(--edge); border-left: 6px solid var(--ruby); box-shadow: 0 3px 0 rgb(var(--shadow) / .08); }
 .md .pd-rx-rows { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .md .pd-rx-row { display: flex; align-items: center; gap: 8px; }
-.md .pd-rx-pill { flex: none; width: 34px; height: 34px; border-radius: 10px; } .md .pd-rx-pill svg { width: 100%; height: 100%; display: block; }
+.md .pd-rx-pill { flex: none; width: 44px; height: 44px; border-radius: 10px; } .md .pd-rx-pill svg { width: 100%; height: 100%; display: block; }
 .md .pd-rx-toks { display: flex; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
 .md .pd-rx .tok { display: inline-flex; flex-direction: column; padding: 3px 8px 2px; border-radius: 10px; background: var(--bg); border: 1px solid var(--edge); line-height: 1.1; }
 .md .pd-rx .tok b { font: 800 17px var(--f-ka); white-space: nowrap; } .md .pd-rx .tok small { font-size: 10px; font-weight: 700; color: var(--ink-hint); }

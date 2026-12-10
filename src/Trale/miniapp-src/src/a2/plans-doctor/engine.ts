@@ -62,7 +62,7 @@ const EP_HURTS: EpisodeDef = {
 const GTKIVAT = ka('ra_gtkivat').split(' ')[1].replace('?', '')
 const EP_YOU_HURT: EpisodeDef = {
   title: 'А у тебя?', cat: { x: 84 },
-  props: [{ id: 'steth', ic: 'doctor', x: 84, y: 44, w: 34 }],
+  props: [{ id: 'steth', ic: 'doctor', x: 70, y: 8, w: 34 }],
   async run(a) {
     a.at(18); a.mood('think'); a.word(ka('mtkiva'), 'мне больно', 'mtkiva')
     a.note(`Кот сегодня врач. Он хочет спросить Бомбору. ${L('მ')} — это «мне». А «тебе»?`); await a.wait(2400); a.unnote()
