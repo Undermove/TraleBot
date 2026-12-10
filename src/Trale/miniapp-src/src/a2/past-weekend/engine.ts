@@ -216,7 +216,7 @@ const PLAN: LessonFactory[] = [
 
   // 4. Они · იყვნენ
   () => ({ act: 0, title: 'Они', sub: 'იყვნენ', levels: [
-    { review: true, name: 'Из «Кто это сделал»: пришёл и ушёл', run: recall.use('past-who.caseLevel', { rounds: 2, door: true, suspects: 2 }, S.sortRounds({ cards: comeGo(), zones: Z_COME_GO })) },
+    { review: true, name: 'Из «Кто это сделал»: пришёл и ушёл', run: recall.use('past-who.caseLevel', { cases: [{ who: 'nino', verb: 'tsavida', thing: 'out', line: 'c_nino_tsavida' }, { who: 'mom', verb: 'movida', thing: 'in', line: 'c_mom_movida' }], suspects: 2 }, S.sortRounds({ cards: comeGo(), zones: Z_COME_GO })) },
     { name: 'Мультик: они', run: S.episode(EP_THEY) },
     { name: 'Поездка: едут друзья', run: tripStep({ rounds: 3, who: 'they', places: 5, ru: true }) },
     { name: 'Он или они', run: S.sortRounds({ cards: theyCards(), zones: Z_HE_THEY, intro: `На конце ${b('ნენ')} — они` }) },
@@ -280,7 +280,7 @@ const PLAN: LessonFactory[] = [
 
   // 9. Смотрел и видел
   () => { const chat = chatOf(); return { act: 1, title: 'Смотрел и видел', sub: 'ვნახე · ვუყურე', levels: [
-    { review: true, name: 'Из «Кто это сделал»: кто и что', run: recall.use('past-who.arrowLevel', { rounds: 3 }, S.sortRounds({ cards: theyCards().slice(0, 4), zones: Z_HE_THEY, hint: false })) },
+    { review: true, name: 'Из «Кто это сделал»: кто и что', run: recall.use('past-who.arrowLevel', {}, S.sortRounds({ cards: theyCards().slice(0, 4), zones: Z_HE_THEY, hint: false })) },
     { name: 'Смотрел и видел', run: S.learnRow(['vnakhe', 'pilms_vuqure', 'pilmi', 'surati']) },
     { name: 'Собери кадр: кино и театр', run: frameStep({ slots: 3, shots: [{ where: 'kino', who: 'i', what: 'film' }, { where: 'teatri', who: 'i' }, { where: 'sea', who: 'i', what: 'ball' }] }) },
     { name: 'Что ты делал в субботу?', run: S.ninoStep({ ask: ['რა გააკეთე შაბათს?', 'что ты делал в субботу?', 'ra_gaakete_shabats'], pics: ['sat', 'film'], slots: ['when', 'what', 'did'], need: ['შაბათს', 'ფილმს', 'ვუყურე'],

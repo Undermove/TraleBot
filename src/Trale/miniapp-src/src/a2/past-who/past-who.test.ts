@@ -19,18 +19,18 @@ const PIECES = ['გა', 'ვ', 'იღვიძ', 'ე', 'ა', 'ი', 'ო', 
 
 describe('past-who: план уроков', () => {
   it('15 уроков, первый шаг — разминка, соседние шаги — разные механики, записи на месте, грузинский — из материала', () => {
-    const r = checkModule(engine, DATA, { adds: ADDS, material: rows, allowFallback: true, hasClip: (d, id) => existsSync(`public/audio/${d}/${id}.m4a`) })
+    const r = checkModule(engine, DATA, { adds: ADDS, material: rows, hasClip: (d, id) => existsSync(`public/audio/${d}/${id}.m4a`) })
     expect(r.problems).toEqual([])
     expect(r.lessons).toHaveLength(15)
     expect(META.lessons).toBe(15)
     expect(engine.lessons).toBe(15)
   })
 
-  it('уроки 10 и 15 — разговор; остальные — от 3 до 6 шагов; запасные шаги — только на материале «Вчера»', () => {
+  it('уроки 10 и 15 — разговор; остальные — от 3 до 6 шагов; запасных шагов нет: «Вчера» в сборке', () => {
     const ls = lessonsOf(engine)
     expect(ls.filter(l => l.custom).map(l => l.n)).toEqual([10, 15])
     for (const l of ls.filter(x => !x.custom)) { expect(l.mechs.length).toBeGreaterThanOrEqual(3); expect(l.mechs.length).toBeLessThanOrEqual(6) }
-    expect(ls.filter(l => l.fallbacks.length).map(l => l.n)).toEqual([1, 3, 13])
+    expect(ls.filter(l => l.fallbacks.length).map(l => l.n)).toEqual([])
   })
 
   it('обе новые механики стоят в уроках и отданы для повторения', () => {

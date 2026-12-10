@@ -307,7 +307,7 @@ const PLAN: LessonFactory[] = [
 
   // 3. Когда придёшь?
   () => { const chat = kit.chatEl(); return { act: 0, title: 'Когда придёшь?', sub: ka('rodis'), levels: [
-    { review: true, name: 'Я или она', run: recall.use('past-yesterday.stampLevel', { stamps: 2, you: true }, whole(recall.myDay.meShe())) },
+    { review: true, name: 'Я или она', run: recall.use('past-yesterday.stampLevel', { rows: ['q_dalie', 'q_tsakhvedi', 'q_mokhvedi'], stamps: 4, you: true }, whole(recall.myDay.meShe())) },
     { name: 'Мультик: а ты придёшь?', run: S.episode(EP_YOU_WILL) },
     { name: 'Нино спрашивает', run: chain(kit.ninoStep(N_WHEN, chat), kit.ninoStep(N_WHERE_BE, chat)) },
     { name: 'Я или ты', run: S.sortRounds({ cards: youCards(6), zones: Z_ME_YOU, intro: 'Про себя — влево. Про тебя — вправо' }) },
@@ -325,7 +325,7 @@ const PLAN: LessonFactory[] = [
 
   // 5. Он придёт — финал части I
   () => ({ act: 0, title: 'Он придёт', sub: ka('mova'), levels: [
-    { review: true, name: 'Кто пришёл, кто ушёл', run: recall.use('past-who.caseLevel', { suspects: 2 }) },
+    { review: true, name: 'Кто пришёл, кто ушёл', run: recall.use('past-who.caseLevel', { cases: [{ who: 'nino', verb: 'tsavida', thing: 'out', line: 'c_nino_tsavida' }, { who: 'mom', verb: 'movida', thing: 'in', line: 'c_mom_movida' }], suspects: 2 }) },
     { name: 'Про Нино', run: S.learnRow(['mova', 'tsava', 'ikneba']) },
     { name: 'Я или она', run: S.sortRounds({ cards: heCards(6), zones: Z_ME_HE, intro: 'Про себя — влево. Про Нино — вправо' }) },
     { name: 'Фото от Нино', run: S.truthRounds({ cards: NINO_CARDS, rounds: 3, intro: 'Нино прислала планы. Подпись верная?' }) },
@@ -339,7 +339,7 @@ const PLAN: LessonFactory[] = [
 
   // 6. Напишу · приставка
   () => ({ act: 1, title: 'Напишу', sub: 'приставка — и завтра', levels: [
-    { review: true, name: 'Что я делаю', run: recall.use('past-yesterday.stampLevel', { stamps: 3 }, S.pairsLevel(['md:coffee', 'md:read', 'md:call'])) },
+    { review: true, name: 'Что я делаю', run: recall.use('past-yesterday.stampLevel', { rows: ['bread', 'cheese', 'coffee'], stamps: 3 }, S.pairsLevel(['md:coffee', 'md:read', 'md:call'])) },
     { name: 'Мультик: приставка', run: S.episode(EP_PREFIX) },
     { name: 'Лента: пишу, написал, напишу', run: tlStep(['vtser', 'davtsere', 'davtser', 'tsavedi', 'tsaval', 'vaketeb']) },
     { name: 'Улица: пять домов', run: weekStep({ days: 5, plans: [plan('khval', 'davtser'), plan('zeg', 'gavaketeb'), plan('shabats', 'go_sea'), plan('kviras', 'be_home')] }) },

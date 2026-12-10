@@ -20,7 +20,7 @@ describe('plans-tomorrow: уроки', () => {
   const info = lessonsOf(engine)
   it('15 уроков; первый шаг — разминка; соседние шаги — разные механики; записи на месте; слова из материала', () => {
     expect(info.length).toBe(15)
-    const r = checkModule(engine, DATA, { adds: ADDS, material: rows, allowFallback: true, hasClip: (d: string, id: string) => existsSync(`public/audio/${d}/${id}.m4a`) })
+    const r = checkModule(engine, DATA, { adds: ADDS, material: rows, hasClip: (d: string, id: string) => existsSync(`public/audio/${d}/${id}.m4a`) })
     // урок 11 — пять дней недели разом: так в плане (раздел 8.4), дни собираются из знакомых чисел
     expect(r.problems).toEqual(['урок 11: 5 новых единиц (больше 4)'])
   })

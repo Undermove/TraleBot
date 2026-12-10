@@ -286,7 +286,7 @@ const PLAN: LessonFactory[] = [
   ], end: end(PH.q_vin_movida.ka, 'Ты спрашиваешь «кто?» и отвечаешь.', ['vin', 'is', 'c_mom_movida']) }),
 
   () => ({ act: 0, title: 'Проснулся, заснул', sub: 'день кота', levels: [
-    { review: true, name: 'Из «Вчера»: штамп', run: recall.use('past-yesterday.stampLevel', { rows: ['wake', 'sleep', 'home'], stamps: 3 }, S.bubbleRounds({ pool: ['gavighvidze', 'davidzine', 'davbrundi'], n: 3, rounds: 3, listen: true })) },
+    { review: true, name: 'Из «Вчера»: штамп', run: recall.use('past-yesterday.stampLevel', { rows: ['wake', 'sleep', 'breakfast'], stamps: 3 }, S.bubbleRounds({ pool: ['gavighvidze', 'davidzine', 'davbrundi'], n: 3, rounds: 3, listen: true })) },
     { name: 'Мультик: про другого', run: S.episode(EP_HE_DID) },
     { name: 'Я или он', run: S.sortRounds({ cards: CARDS_L3(), zones: Z('я', ka('gavighvidze'), 'он', ka('gaighvidza')), fuse: true }) },
     { name: 'День кота на слух', run: S.orderLevel({ keys: ['gaighvidza', 'tsavida', 'dabrunda', 'daidzina'], listen: true, who: 'Кот', sub: 'его день — на слух', ava: 'კ' }) },
@@ -377,7 +377,7 @@ const PLAN: LessonFactory[] = [
   ], end: end(ka('c_cat_gaagho_window'), 'Ты рассказал, кто открыл окно и кто закрыл дверь.', ['gaagho', 'dakhura', 'door', 'window']) }),
 
   () => ({ act: 2, title: 'Потерял и нашёл', sub: `${ka('dakarga')} · ${ka('ipova')}`, levels: [
-    { review: true, name: 'Из «Вчера»: а ты?', run: recall.use('past-yesterday.stampLevel', { rows: ['coffee', 'tea', 'breakfast'], stamps: 3, you: true }, S.sortRounds({ cards: CARDS_YOU(), zones: ME_YOU, hint: false })) },
+    { review: true, name: 'Из «Вчера»: а ты?', run: recall.use('past-yesterday.stampLevel', { rows: ['q_dalie', 'q_shechame', 'q_iqide'], stamps: 4, you: true }, S.sortRounds({ cards: CARDS_YOU(), zones: ME_YOU, hint: false })) },
     { name: 'Три слова', run: S.learnRow(['dakarga', 'ipova', 'phone']) },
     { name: 'Два свидетеля', run: S.of('caseLevel', caseLevel, { cases: [C('nino', 'dakarga', 'phone'), C('boy', 'ipova', 'key'), C('boy', 'dakarga', 'key'), C('mom', 'ipova', 'phone')], suspects: 3, pair: true }) },
     { name: 'Я или он', run: S.sortRounds({ cards: CARDS_L13().slice(0, 6), zones: Z('я', ka('avighe'), 'он', ka('aigho')) }) },

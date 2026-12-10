@@ -307,8 +307,7 @@ const PLAN: LessonFactory[] = [
     { review: true, name: 'Кто это сделал', run: recall.use('past-who.caseLevel', { suspects: 2 }) },
     { name: 'Мультик: потерял', run: S.episode(EP_LOST) },
     { name: 'Паспорт и кошелёк', run: S.learnRow(['pasporti', 'sapule', 'davkarge', 'davikarge']) },
-    { name: 'Потерял или заблудился', run: recall.use('past-yesterday.stampLevel', { rows: ['plans-doctor:pasporti', 'plans-doctor:teleponi', 'plans-doctor:sapule'], stamps: 2 },
-      S.sortRounds({ cards: lostCards(), zones: LOST })) },
+    { name: 'Потерял или заблудился', run: S.sortRounds({ cards: lostCards(), zones: LOST }) },
     { name: 'В полиции', run: talk(chatPolice(), { ask: [ka('ra_mokhda'), 'что случилось?', 'ra_mokhda'], pics: ['passport'], slots: ['what', 'do'], need: [ka('pasporti'), ka('davkarge')],
       tiles: [[ka('pasporti'), 'what'], [ka('teleponi'), 'what'], [ka('davkarge'), 'do'], [ka('davikarge'), 'do']],
       bad: { [ka('davikarge')]: `${B('davikarge')} — «я заблудился». Вещь — ${B('davkarge')}`, [ka('teleponi')]: 'Это «телефон». На картинке паспорт' }, ru: 'Я потерял паспорт.', audio: 'pasporti_davkarge', guide: true }) }, // ⚑
@@ -354,7 +353,7 @@ const PLAN: LessonFactory[] = [
     { name: 'Нино спрашивает', run: talk(chatNino(), { ask: [ka('ra_mokhda'), 'что случилось?', 'ra_mokhda'], pics: ['passport', 'found'], slots: ['what', 'found'], need: [ka('pasporti'), ka('vipove')],
       tiles: [[ka('pasporti'), 'what'], [ka('sapule'), 'what'], [ka('vipove'), 'found'], [ka('davkarge'), 'found']],
       bad: { [ka('davkarge')]: `${B('davkarge')} — «потерял». А паспорт уже нашёлся: ${B('vipove')}`, [ka('sapule')]: 'Это «кошелёк». Бомбора нашёл паспорт' }, ru: 'Я нашёл паспорт.', audio: 'vipove' }) },
-    { name: 'Планы на неделю', run: recall.use('plans-tomorrow.weekLevel', { days: 3 }, randomStep(1)) },
+    { name: 'Планы на неделю', run: recall.use('plans-tomorrow.weekLevel', { days: 3, plans: [{ day: 'khval', act: 'go_bazaar' }, { day: 'zeg', act: 'go_sea' }, { day: 'khval', act: 'be_home' }] }, randomStep(1)) },
     { name: 'Пары: вещи', run: S.pairsLevel(['pasporti', 'sapule', 'teleponi', 'chanta', 'saelcho', 'vipove']) },
   ], { big: 'паспорт нашёлся', text: 'ვიპოვე — я нашёл. Ты прочитал целое сообщение по-грузински.', items: ['vipove', 'saelcho'] }),
 
