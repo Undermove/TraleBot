@@ -4,7 +4,7 @@ import { PRO_MODULE_IDS } from '../types'
 import ProBadge from '../components/ProBadge'
 import { appEvents } from '../analytics/appEvents'
 import { MODULE_ACCENTS, MODULE_ICONS } from './moduleMeta'
-import { MODULE_PROMISES, lessonsWord, pct, type CourseState, type LevelState, type ModuleState, type StepState } from './levels'
+import { MODULE_PROMISES, lessonsWord, levelHasExam, pct, type CourseState, type LevelState, type ModuleState, type StepState } from './levels'
 import { OPEN_EXAMS } from '../coursemap/line'
 import './course.css'
 
@@ -95,12 +95,17 @@ export default function CourseLevels({ course, hasAccess, navigate, onPaywall }:
             <span className="cl-nm"><b>{l.def.name}</b><span>{l.def.can}</span></span>
             <span className="cl-pc">
               {l.achieved ? <>✓<small>уровень пройден</small></>
+                : l.awaitsExam ? <small data-testid={`level-awaits-exam-${l.def.code}`}>ступени пройдены —<br />сдай рубеж</small>
                 : l.done ? <>{pct(l.done, l.total)}%<small>ещё {lessonsWord(l.total - l.done)}</small></>
                 : <small>{lessonsWord(l.total)}</small>}
             </span>
             <span className="cl-track"><i data-w={`${pct(l.done, l.total)}%`} /></span>
           </button>
           <div className="cl-body">
+            {/* «По рубежу» — один раз на уровень; у модулей ниже просто галочки. */}
+            {l.steps.some((s) => s.modules.some((m) => m.byExam)) && (
+              <div className="cl-note" data-testid={`level-by-exam-${l.def.code}`}>Пройдено по рубежу {l.def.code}. Уроки открыты — можно пройти любой.</div>
+            )}
             {l.steps.map((s) => (
               <StepBlock key={s.def.code} step={s} nextId={course.nextModuleId} hasAccess={hasAccess}
                 onOpen={openModule} onStep={() => { appEvents.tap(`step-${s.def.code}`); setSheet({ kind: 'step', step: s }) }} />
@@ -129,7 +134,7 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
     <button type="button" className={`cl-div cl-${s.status}`} data-testid={`step-${s.def.title}`} onClick={onStep}>
       <span className="cl-no">{s.def.code.split('.')[1]}</span>
       <span className="cl-tt"><b>{s.def.title}</b><span>{s.def.learn[0]}</span></span>
-      <span className="cl-rt">{s.status === 'done' ? `✓ ${s.def.code}` : s.status === 'soon' ? 'скоро' : `${s.done}/${s.total}`} <Chev /></span>
+      <span className="cl-rt">{s.status === 'done' ? `✓ ${s.def.code}` : s.status === 'empty' ? '' : `${s.done}/${s.total}`} <Chev /></span>
       <span className="cl-rule" />
     </button>
   )
@@ -142,7 +147,7 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
       <button type="button" key={id} className={`cl-row${next ? ' cl-next' : ''}`} data-testid={`module-tile-${id}`} onClick={() => onOpen(m)}>
         <span className={`cl-ic ${done ? 'cl-done' : accentOf(id)}${locked ? ' cl-locked' : ''}`}>{MODULE_ICONS[id] ?? m.module.title[0]}</span>
         <span className="cl-tx"><b>{m.module.title}</b><span>{MODULE_PROMISES[id] ?? m.module.description}</span></span>
-        {m.byExam ? <span className="cl-exam" data-testid={`module-by-exam-${id}`}>по рубежу</span>
+        {m.byExam ? <span className="cl-exam" data-testid={`module-by-exam-${id}`} aria-label="пройден по рубежу"><Tick /></span>
           : locked ? <ProBadge /> : <Ring done={m.done} total={m.total} accent={accentOf(id)} />}
         {next && !locked && <span className="cl-go">Продолжить · урок {m.done + 1}</span>}
       </button>
@@ -167,21 +172,13 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
       </>
     )
   }
-  if (s.status === 'soon') {
-    return <>{head}<div className="cl-group cl-flat"><div className="cl-coming"><span className="cl-ic grey">{s.def.code.slice(-1)}</span><span><b>{s.def.soon?.title ?? s.def.title}</b>{s.def.soon?.promise ?? 'Новая ступень'}</span></div></div></>
-  }
+  // Ступень без модулей: только заголовок, без пометок и без строк.
+  if (s.status === 'empty') return head
   return (
     <>
       {head}
       <div className="cl-group">
         {counted.map(row)}
-        {s.def.soon && !s.modules.some((m) => s.def.ids.includes(m.module.id)) && (
-          <div className="cl-row" aria-disabled="true">
-            <span className="cl-ic grey">{s.def.code.slice(-1)}</span>
-            <span className="cl-tx"><b style={{ color: '#7A6B52' }}>{s.def.soon.title}</b><span>{s.def.soon.promise}</span></span>
-            <span className="cl-pill">скоро</span>
-          </div>
-        )}
       </div>
       {extra.length > 0 && <>{more}<div className="cl-group">{extra.map(row)}</div></>}
     </>
@@ -248,8 +245,9 @@ function LevelSheet({ level: l, current }: { level: LevelState; current: StepSta
         <Bar value={pct(l.done, l.total)} accent={l.def.accent === 'navy' ? '' : 'navy'} />
         <div className="cl-left">
           {l.achieved ? <>Уровень <b>{l.def.code}</b> пройден</>
+            : l.awaitsExam ? <>Ступени пройдены — сдай <b>рубеж {l.def.code}</b></>
             : l.done ? <><b>{pct(l.done, l.total)}%</b> пройдено · ещё <b>{lessonsWord(left)}</b> до уровня {l.def.code}</>
-            : <>Всего {lessonsWord(l.total)}, плюс новые ступени по мере выхода</>}
+            : <>Всего {lessonsWord(l.total)}</>}
         </div>
       </div>
       <div className="cl-lad" data-testid="level-ladder">
@@ -258,11 +256,10 @@ function LevelSheet({ level: l, current }: { level: LevelState; current: StepSta
             <span className="cl-dot">{s.status === 'done' ? '✓' : s.def.code.slice(-1)}</span>
             <div className="cl-tx"><b>{s.def.code} · {s.def.title}</b><span>{s.def.learn[0]}</span>
               {s === current && <em>Ты здесь · {s.done}/{s.total}</em>}
-              {s.status === 'soon' && <em style={{ color: '#7A6B52' }}>скоро</em>}
             </div>
           </div>
         ))}
-        <div className="cl-r cl-goal"><span className="cl-dot">{l.def.code}</span><div className="cl-tx"><b>Уровень {l.def.code}</b><span>{l.def.can}</span></div></div>
+        <div className="cl-r cl-goal"><span className="cl-dot">{l.def.code}</span><div className="cl-tx"><b>Уровень {l.def.code}</b><span>{l.def.can}</span>{l.hasExam && !l.achieved && <em>после рубежа {l.def.code}</em>}</div></div>
       </div>
       {can.length > 0 && (
         <div className="cl-box"><h5>Уже умеешь</h5><ul>{can.map((x) => <li key={x}><Tick /><span>{x}</span></li>)}</ul></div>
@@ -284,26 +281,30 @@ function StepSheet({ step: s, onOpen }: { step: StepState; onOpen: (m: ModuleSta
   const pool = s.modules.filter((m) => m.counted)
   const next = pool.find((m) => m.done > 0 && m.done < m.total) ?? pool.find((m) => m.done < m.total)
   const done = s.status === 'done'
+  // Последняя ступень обещает уровень, только если уровень даётся ступенями; у уровня с экзаменом — ранг и рубеж.
+  const toLevel = s.isLast && !levelHasExam(l.code)
   return (
     <>
-      <div className="cl-sh-h"><span className="cl-badge" style={{ fontSize: 15 }}>{s.def.code}</span><div><h4>{s.def.title}</h4><small>ступень уровня {l.code} · {s.status === 'soon' ? 'скоро' : `${s.done} из ${lessonsWord(s.total)}`}</small></div></div>
-      <div className="cl-becomes" data-testid="step-becomes">
-        <span className="cl-medal">{s.isLast ? l.code : s.def.code}</span>
-        <span>{done ? 'Пройдено: ' : 'Пройдёшь — '}{s.isLast ? <>{done ? 'это ' : 'и будет '}<b>уровень {l.code}</b></> : <>{done ? 'ты ' : 'станешь '}<b>{s.def.code} · {s.def.title}</b></>}</span>
-      </div>
+      <div className="cl-sh-h"><span className="cl-badge" style={{ fontSize: 15 }}>{s.def.code}</span><div><h4>{s.def.title}</h4><small>ступень уровня {l.code}{s.status === 'empty' ? '' : ` · ${s.done} из ${lessonsWord(s.total)}`}</small></div></div>
+      {s.status !== 'empty' && (
+        <div className="cl-becomes" data-testid="step-becomes">
+          <span className="cl-medal">{toLevel ? l.code : s.def.code}</span>
+          <span>{done ? 'Пройдено: ' : 'Пройдёшь — '}{toLevel ? <>{done ? 'это ' : 'и будет '}<b>уровень {l.code}</b></> : <>{done ? 'ты ' : 'станешь '}<b>{s.def.code} · {s.def.title}</b>{s.isLast && !done ? <>, дальше рубеж {l.code}</> : null}</>}</span>
+        </div>
+      )}
       <div className="cl-box"><h5>{done ? 'Ты уже умеешь' : 'Научишься'}</h5><ul>{s.def.learn.map((x) => <li key={x}>{done ? <Tick /> : <Todo />}<span>{x}</span></li>)}</ul></div>
       {s.def.say && <div className="cl-say"><b>{s.def.say[0]}</b><span>{s.def.say[1]}</span></div>}
-      {s.modules.length > 0 && (
-        <div className="cl-box"><h5>Модули ступени</h5><div className="cl-mini">
-          {/* Любой модуль ступени открывается отсюда — и пройденный, и закрытый рубежом. */}
-          {s.modules.map((m) => (
+      {/* Любой модуль ступени открывается отсюда — и пройденный, и закрытый рубежом. Свои модули отдельно от прежних. */}
+      {[{ key: 'own', title: 'Модули ступени', list: s.modules.filter((m) => m.counted) }, { key: 'more', title: 'Ещё по теме', list: s.modules.filter((m) => !m.counted) }].filter((g) => g.list.length > 0).map((g) => (
+        <div className="cl-box" key={g.key} data-testid={`sheet-modules-${g.key}`}><h5>{g.title}</h5><div className="cl-mini">
+          {g.list.map((m) => (
             <button type="button" className="cl-m" key={m.module.id} data-testid={`sheet-module-${m.module.id}`} onClick={() => onOpen(m)}>
               <span>{m.module.title}</span><Bar value={pct(m.done, m.total)} accent={accentOf(m.module.id) === 'ruby' ? 'ruby' : 'navy'} />
-              <small>{m.byExam ? 'по рубежу' : m.done >= m.total ? '✓' : `${m.done}/${m.total}`}</small>
+              <small>{m.done >= m.total ? '✓' : `${m.done}/${m.total}`}</small><Chev />
             </button>
           ))}
         </div></div>
-      )}
+      ))}
       {next && <button type="button" className="cl-cta" data-testid="step-continue" onClick={() => onOpen(next)}>Продолжить: {next.module.title}{next.done > 0 ? `, урок ${next.done + 1}` : ''}</button>}
     </>
   )

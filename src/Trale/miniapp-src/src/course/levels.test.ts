@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { computeCourse, LEVELS, lessonsWord } from './levels'
+import { computeCourse, LEVELS, lessonsWord, levelHasExam } from './levels'
 import type { ModuleDto } from '../types'
-import { COURSE_LINE, modulesBeforeExam } from '../coursemap/line'
+import { COURSE_LINE, modulesBeforeExam, OPEN_EXAMS } from '../coursemap/line'
 
 const mod = (id: string, n: number): ModuleDto => ({ id, title: id, emoji: '', description: '', lessons: Array.from({ length: n }, (_, i) => ({ id: i + 1, title: '', short: '', theory: { title: '', goal: '', blocks: [] } })) } as unknown as ModuleDto)
 const all = LEVELS.flatMap((l) => l.steps.flatMap((s) => [...s.ids, ...(s.old ?? [])])).map((id) => mod(id, 3))
@@ -23,10 +23,10 @@ describe('computeCourse', () => {
     expect(c.levels[0].done).toBe(3 + 1 + 2)
   })
 
-  it('все ступени A1 пройдены: ранг — уровень A1', () => {
+  it('все ступени A1 пройдены уроками: ранг — последняя ступень A1.3, уровень A1 ждёт рубежа', () => {
     const c = computeCourse(all, full(LEVELS[0].steps.flatMap((s) => s.ids)))
-    expect(c.levels[0].achieved).toBe(true)
-    expect(c.rank?.code).toBe('A1')
+    expect(c.levels[0]).toMatchObject({ achieved: false, hasExam: true, awaitsExam: true })
+    expect(c.rank?.code).toBe('A1.3')
     expect(c.current?.def.code).toBe('A2.1')
   })
 
@@ -36,10 +36,10 @@ describe('computeCourse', () => {
     expect(c.rank).toBeNull()
   })
 
-  it('модулей, которых нет в каталоге, не считаем; пустая ступень — «скоро»', () => {
+  it('модулей, которых нет в каталоге, не считаем; ступень без модулей — пустая, без пометок', () => {
     const c = computeCourse([mod('alphabet-progressive', 31)], {})
     expect(c.levels[0].total).toBe(31)
-    expect(c.levels[3].steps[1].status).toBe('soon')
+    expect(c.levels[3].steps[1].status).toBe('empty')
   })
 
   it('уроки сверх каталога и чужие id не ломают счёт', () => {
@@ -88,10 +88,11 @@ describe('граница A1 — как у экзамена и карты', () =>
     expect(st.modules.filter((m) => !m.counted).map((m) => m.module.id)).toEqual(['taxi', 'cafe', 'shopping', 'postpositions', 'cases', 'adjectives'])
   })
 
-  it('четыре модуля пройдены, прежние «Местоимения» и «Настоящее время» нет — уровень A1 всё равно есть', () => {
+  it('четыре модуля пройдены, прежние «Местоимения» и «Настоящее время» нет — ступени A1 всё равно пройдены', () => {
     const c = computeCourse(all, full(EXAM_A1))
-    expect(c.levels[0].achieved).toBe(true)
-    expect(c.rank?.code).toBe('A1')
+    expect(c.levels[0].steps.every((s) => s.status === 'done')).toBe(true)
+    expect(c.levels[0].awaitsExam).toBe(true)
+    expect(c.rank?.code).toBe('A1.3')
     expect(c.current?.def.code).toBe('A2.1')
     expect(c.nextModuleId).toBe('city')
     // прежние модули никуда не делись
@@ -128,5 +129,30 @@ describe('граница A1 — как у экзамена и карты', () =>
     expect(past.status).not.toBe('done')
     expect(past.modules.filter((m) => m.counted).map((m) => m.module.id)).toEqual(['past-yesterday', 'past-who', 'past-weekend'])
     expect(past.modules.filter((m) => !m.counted).map((m) => m.module.id)).toEqual(['aorist', 'verb-classes'])
+  })
+
+  describe('уровень с экзаменом даётся только рубежом', () => {
+    it('уроки без рубежа: A1 не получен, сколько бы ни прошёл дальше', () => {
+      const c = computeCourse(all, full([...EXAM_A1, 'city', 'city-food']))
+      expect(c.levels[0].achieved).toBe(false)
+      expect(c.levels[0].awaitsExam).toBe(true)
+      // ранги ступеней идут дальше — замков нет
+      expect(c.rank?.code).toBe('A2.1')
+    })
+
+    it('рубеж сдан: уровень A1 получен, «ждёт рубежа» снято', () => {
+      const c = computeCourse(all, full(EXAM_A1), { A1: '2026-12-09T10:00:00Z' })
+      expect(c.levels[0]).toMatchObject({ achieved: true, awaitsExam: false })
+      expect(c.rank?.code).toBe('A1')
+    })
+
+    it('условие одно — открыт ли экзамен уровня: A2, B1, B2 без экзамена даются ступенями', () => {
+      expect(LEVELS.map((l) => levelHasExam(l.code))).toEqual(LEVELS.map((l) => OPEN_EXAMS.includes(l.code)))
+      expect(levelHasExam('A1')).toBe(true)
+      const a2 = LEVELS[1].steps.flatMap((s) => (s.ids.length ? s.ids : s.old ?? []))
+      const c = computeCourse(all, full([...EXAM_A1, ...a2]), { A1: '2026-12-09T10:00:00Z' })
+      expect(c.levels[1]).toMatchObject({ achieved: true, hasExam: false, awaitsExam: false })
+      expect(c.rank?.code).toBe('A2')
+    })
   })
 })

@@ -137,7 +137,7 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
     <div className={view === 'today' ? 'flex flex-col bg-cream overflow-hidden' : 'flex flex-col min-h-full bg-cream'}
       style={view === 'today' ? { height: '100dvh', paddingBottom: 'var(--safe-b)' } : undefined}>
       {view === 'course' && <Header progress={progress} eyebrow="კურსი" title="Курс" />}
-      <RankUp course={course} onNext={() => navigate({ kind: 'course' })} />
+      <RankUp course={course} onNext={() => navigate({ kind: 'course' })} onExam={() => navigate({ kind: 'exam', code: 'A1' })} />
       {view === 'today' && (<>
       {/* ══ Kilim + stats bar ══ */}
       <DashboardTopBar

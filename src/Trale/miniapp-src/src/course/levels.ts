@@ -1,5 +1,5 @@
 import type { ModuleDto } from '../types'
-import { modulesBeforeExam } from '../coursemap/line'
+import { modulesBeforeExam, OPEN_EXAMS } from '../coursemap/line'
 
 // Курс по уровням A1 → A2 → B1 → B2. Уровень делится на ступени-умения (roadmap курса);
 // пройденная ступень — ранг (A1.2), все ступени уровня — уровень (A1).
@@ -9,6 +9,8 @@ import { modulesBeforeExam } from '../coursemap/line'
 // экзамен-рубеж. Потом прежние модули на ту же тему (old): они открыты, но в счёт не идут. У ступени,
 // собственных модулей которой ещё нет, считаются прежние. Порядок фиксированный.
 // Сданный рубеж закрывает собственные модули всех ступеней до него («по рубежу»), как на карте.
+// Уровень, у которого есть экзамен-рубеж, даётся только сдачей рубежа: уроки доводят до последнего ранга ступени
+// (A1.3), дальше — «ступени пройдены — сдай рубеж». Уровень без экзамена даётся пройденными ступенями.
 // Уровни — примерный ориентир по общей шкале, не сертификат.
 
 export interface StepDef {
@@ -22,8 +24,6 @@ export interface StepDef {
   ids: string[]
   /** Прежние модули на ту же тему: открыты всегда, в счёт идут, только пока у ступени нет собственных. */
   old?: string[]
-  /** Новая ступень ещё готовится — показываем как «скоро». */
-  soon?: { title: string; promise: string }
 }
 
 export interface LevelDef {
@@ -52,9 +52,8 @@ export const LEVELS: LevelDef[] = [
       { code: 'A2.1', title: 'Город', ids: ['city', 'city-food'], old: ['taxi', 'cafe', 'shopping', 'postpositions', 'cases', 'adjectives'], say: ['სად არის ბანკი?', 'где банк?'],
         learn: ['объяснить таксисту, куда ехать', 'заказать в кафе и купить на рынке', 'сказать, где и откуда: в, на, из'] },
       // Собственные модули A2.2 и A2.3 вписаны заранее: пока модуля нет в каталоге (или в нём нет уроков), он не
-      // показывается и в счёт не идёт — ступень считается по прежним модулям, а строка «скоро» видна, пока нет ни одного своего.
+      // показывается и в счёт не идёт — ступень считается по прежним модулям.
       { code: 'A2.2', title: 'Что было', ids: ['past-yesterday', 'past-who', 'past-weekend'], old: ['aorist', 'verb-classes'],
-        soon: { title: 'Что было', promise: 'Новая ступень: вчера и выходные' },
         learn: ['рассказать, что сделал вчера', 'понять рассказ про прошлое'] },
       { code: 'A2.3', title: 'Планы и просьбы', ids: ['plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'], old: ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency'],
         learn: ['сказать, что сделаешь завтра', 'попросить и предложить', 'объяснить врачу, что болит'] },
@@ -73,10 +72,8 @@ export const LEVELS: LevelDef[] = [
     code: 'B2', name: 'Пересказ и мнение', can: 'пересказываю новости, спорю, читаю газеты', accent: 'deep',
     steps: [
       { code: 'B2.1', title: 'Говорят, что…', ids: [], old: ['pronoun-declension'],
-        soon: { title: 'Говорят, что…', promise: 'Новая ступень: пересказ' },
         learn: ['пересказать, что тебе рассказали', 'он, его, ему во всех падежах'] },
       { code: 'B2.2', title: 'Моё мнение', ids: [],
-        soon: { title: 'Моё мнение', promise: 'Новая ступень: споры и настоящие тексты' },
         learn: ['спорить и соглашаться', 'читать настоящие тексты'] },
     ],
   },
@@ -119,6 +116,9 @@ export const MODULE_PROMISES: Record<string, string> = {
   'pronoun-declension': 'Он, его, ему: местоимения во всех падежах',
 }
 
+/** Есть ли у уровня экзамен-рубеж. Единственное условие: откроется «Рубеж A2» (OPEN_EXAMS) — уровень A2 тоже станет даваться экзаменом. */
+export const levelHasExam = (code: string) => OPEN_EXAMS.includes(code)
+
 export interface ModuleState {
   module: ModuleDto; done: number; total: number
   /** Идёт в счёт ступени, ранга и уровня. Прежний модуль рядом с собственными — нет. */
@@ -126,14 +126,22 @@ export interface ModuleState {
   /** Закрыт сданным рубежом: уроки в прогресс никто не дописывал. */
   byExam: boolean
 }
-export type StepStatus = 'done' | 'now' | 'todo' | 'soon'
+/** empty — у ступени пока нет ни одного модуля: она просто есть в лестнице, без пометок и без счёта. */
+export type StepStatus = 'done' | 'now' | 'todo' | 'empty'
 export interface StepState { def: StepDef; level: LevelDef; modules: ModuleState[]; done: number; total: number; status: StepStatus; isLast: boolean }
-export interface LevelState { def: LevelDef; steps: StepState[]; done: number; total: number; achieved: boolean }
+export interface LevelState {
+  def: LevelDef; steps: StepState[]; done: number; total: number
+  /** Уровень получен: рубеж сдан, а у уровня без экзамена — пройдены все ступени. */
+  achieved: boolean
+  hasExam: boolean
+  /** Все ступени пройдены уроками, рубеж ещё не сдан: «ступени пройдены — сдай рубеж». */
+  awaitsExam: boolean
+}
 export interface CourseState {
   levels: LevelState[]
   /** Ступень, на которой человек сейчас (первая непройденная). */
   current: StepState | null
-  /** Последний полученный ранг подряд с начала курса: «A1.2» или уровень «A1». */
+  /** Последний полученный ранг подряд с начала курса: «A1.2» или уровень «A1» (уровень с экзаменом — только после рубежа). */
   rank: { code: string; title: string; step: StepState } | null
   /** Модуль, который продолжаем: начатый и непройденный в текущей ступени, иначе первый непройденный. */
   nextModuleId: string | null
@@ -159,13 +167,15 @@ export function computeCourse(modules: ModuleDto[], completed: Record<string, nu
       const counted = ms.filter((m) => m.counted)
       const total = counted.reduce((a, m) => a + m.total, 0)
       const done = counted.reduce((a, m) => a + m.done, 0)
-      const status: StepStatus = total === 0 ? 'soon' : done >= total ? 'done' : 'todo'
+      const status: StepStatus = total === 0 ? 'empty' : done >= total ? 'done' : 'todo'
       return { def: s, level: def, modules: ms, done, total, status, isLast: i === def.steps.length - 1 }
     })
     const total = steps.reduce((a, s) => a + s.total, 0)
     const done = steps.reduce((a, s) => a + s.done, 0)
-    const achieved = steps.every((s) => s.status === 'done')
-    return { def, steps, done, total, achieved }
+    const stepsDone = steps.every((s) => s.status === 'done')
+    const hasExam = levelHasExam(def.code)
+    const achieved = hasExam ? def.code in passedExams : stepsDone
+    return { def, steps, done, total, achieved, hasExam, awaitsExam: hasExam && !achieved && stepsDone }
   })
   const all = levels.flatMap((l) => l.steps)
   const current = all.find((s) => s.status === 'todo') ?? null
@@ -175,7 +185,7 @@ export function computeCourse(modules: ModuleDto[], completed: Record<string, nu
   for (const l of levels) {
     let broke = false
     for (const s of l.steps) {
-      if (s.status === 'soon') continue
+      if (s.status === 'empty') continue
       if (s.status !== 'done') { broke = true; break }
       rank = { code: s.def.code, title: s.def.title, step: s }
     }
