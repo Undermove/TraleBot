@@ -21,6 +21,8 @@ export function colored(w) {
   if (w.here && rest.startsWith(HERE.pre)) { mo = `<i class="pd-mo" style="color:${HERE.color}">${HERE.pre}</i>`; rest = rest.slice(HERE.pre.length) }
   return `<i class="pd-pre" style="color:${DIRS[w.dir].color}">${pre}</i>${mo}${rest}`
 }
+// место рядом со словом движения: по-русски — в той форме, что отвечает на «куда» или «как»
+const PLACE_RU = { garet: 'наружу', zemot: 'наверх', kvemot: 'вниз', saxlshi: 'в дом', xidze: 'по мосту' }
 const DIR_RU = { in: 'внутрь', out: 'наружу', up: 'вверх', down: 'вниз', over: 'через' }
 const store = { get: (k, d) => { try { return +(localStorage.getItem(k) ?? d) } catch { return d } }, set: (k, v) => { try { localStorage.setItem(k, String(v)) } catch {} } }
 
@@ -47,7 +49,10 @@ export const houseLevel = (kit) => (stage, opts, done) => {
   if (own) store.set('pd-build', Math.max(build, store.get('pd-build', 0)))
   const handle = $(`<button class="hs-hero" aria-label="Герой: потяни"></button>`); scene.el.append(handle)
   let alive = true
-  kit.onReset(() => { alive = false; scene.destroy(); try { if (window.__scene === hook) delete window.__scene } catch {} })
+  // экран изменил размер (повернули телефон, догрузился шрифт) — ручка героя переезжает вместе с домом
+  const hro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { if (alive && !handle.hidden) place() }) : null
+  hro?.observe(scene.el)
+  kit.onReset(() => { alive = false; hro?.disconnect(); scene.destroy(); try { if (window.__scene === hook) delete window.__scene } catch {} })
   const actorWho = who === 'cat' ? 'cat' : who === 'courier' ? 'courier' : 'bom'
   scene.actor('hero', { who: actorWho, node: moves[0].from ?? 'Y' })
 
@@ -57,7 +62,7 @@ export const houseLevel = (kit) => (stage, opts, done) => {
     const w = kit.W(m.verb)
     if (m.say) return { ka: PH[m.say].ka, ru: PH[m.say].ru, html: PH[m.say].ka.replace(w.ka, colored(w)) }
     const p = m.place ? kit.W(m.place) : null
-    return { ka: (p ? p.ka + ' ' : '') + w.ka, ru: w.ru + (p ? ' ' + p.ru : ''), html: (p ? p.ka + ' ' : '') + colored(w) }
+    return { ka: (p ? p.ka + ' ' : '') + w.ka, ru: w.ru + (p ? ' ' + (PLACE_RU[m.place] ?? p.ru) : ''), html: (p ? p.ka + ' ' : '') + colored(w) }
   }
   const speak = (m) => { if (m.say) return kit.say(m.say); if (m.place) { kit.say(m.place); later(() => alive && kit.say(m.verb), 950) } else kit.say(m.verb) }
   const modeOf = (m) => { const t = kit.W(m.verb).t; return who === 'eye' ? 'eye' : (tense === 'past' || (tense === 'mix' && t === 'past')) && t === 'past' ? 'past' : (tense === 'future' || (tense === 'mix' && t === 'future')) ? 'plan' : 'now' }
@@ -94,7 +99,7 @@ export const houseLevel = (kit) => (stage, opts, done) => {
       if (cands.length < 2) for (const n of Object.keys(NODES).filter((x) => x !== to && nodeOpen(x, build) && !cands.includes(x)).sort((p, q) => Math.hypot(NODES[p][0] - NODES[to][0], NODES[p][1] - NODES[to][1]) - Math.hypot(NODES[q][0] - NODES[to][0], NODES[q][1] - NODES[to][1])).slice(0, 2)) cands.push(n)
       for (const n of cands) armOrigin(n)
       scene.btn(from).dataset.go = '1'
-      if (first) later(() => { ghost(scene.btn(from), scene.btn(to)); tip(root.querySelector('.hs-say'), 'Он уже пришёл. Покажи, откуда: нажми место или проведи оттуда', 'below') }, 700)
+      if (first) later(() => { if (!alive || cur?.m !== m || cur.busy) return; ghost(scene.btn(from), scene.btn(to)); tip(root.querySelector('.hs-say'), 'Он уже пришёл. Покажи, откуда: нажми место или проведи оттуда', 'below') }, 700)
     } else if (mode === 'eye') {
       // он идёт from → to; где сидит кот: там, куда идут (с მო), или там, откуда уходят
       scene.actor('hero', { node: from, style: 'solid' }); handle.hidden = true
@@ -103,14 +108,14 @@ export const houseLevel = (kit) => (stage, opts, done) => {
       scene.btn(right).dataset.go = '1'
       const pulse = () => { if (alive && cur?.m === m && !cur.busy) { scene.flash(from, to, color); later(pulse, 2100) } }
       later(pulse, 500)
-      if (first) later(() => { ghost(scene.btn(right)); tip(root.querySelector('.hs-say'), w.t === 'ask' ? 'Кто зовёт? Зовёт к себе — он там, куда идти. Нажми, где он' : 'Где кот? Со словом «сюда» — там, куда идут. Нажми место', 'below') }, 900)
+      if (first) later(() => { if (!alive || cur?.m !== m || cur.busy) return; ghost(scene.btn(right)); tip(root.querySelector('.hs-say'), w.t === 'ask' ? 'Кто зовёт? Зовёт к себе — он там, куда идти. Нажми, где он' : 'Где кот? Со словом «сюда» — там, куда идут. Нажми место', 'below') }, 900)
     } else {
       if (hero !== from) scene.actor('hero', { node: from })
       scene.actor('hero', { style: mode === 'plan' ? 'plan' : 'solid' })
       handle.hidden = false; place()
       for (const n of reach(from, build)) { const b = scene.btn(n); b.classList.add('can'); b.onclick = () => attempt(n) }
       scene.btn(to).dataset.go = '1'
-      if (first) later(() => { ghost(handle, scene.btn(to)); tip(root.querySelector('.hs-say'), mode === 'plan' ? 'Это будет завтра. Проведи пунктирного Бомбору туда, куда он пойдёт' : 'Потяни героя по дому — туда, куда сказано', 'below') }, 700)
+      if (first) later(() => { if (!alive || cur?.m !== m || cur.busy) return; ghost(handle, scene.btn(to)); tip(root.querySelector('.hs-say'), mode === 'plan' ? 'Это будет завтра. Проведи пунктирного Бомбору туда, куда он пойдёт' : 'Потяни героя по дому — туда, куда сказано', 'below') }, 700)
     }
     first = false
   }
@@ -204,9 +209,9 @@ export const houseLevel = (kit) => (stage, opts, done) => {
     root.dataset.path = ''; root.dataset.to = ''
     if (lbl) return later(end, 500) // раунд смеси: без вечерней сцены
     linesEl.innerHTML = `<div class="hl sum"><div><b>Шагов по дому: ${steps}</b><span class="tr">${final ? 'праздник на крыше' : 'вечер, в доме зажгли свет'}</span></div></div>`
-    root.querySelector('.ear').hidden = true; roundEl.textContent = 'Готово'
+    root.querySelector('.ear').style.display = 'none'; roundEl.textContent = 'Готово'
     root.classList.add('fin')
-    if (build >= 3 || final) scene.actor('cat', { who: 'cat', node: build >= 3 ? 'RF' : 'Y', dx: 1.4, hidden: false })
+    if ((build >= 3 || final) && who !== 'cat') scene.actor('cat', { who: 'cat', node: build >= 3 ? 'RF' : 'Y', dx: 1.4, hidden: false })
     scene.cheer(2); scene.finish(final); fx.win()
     later(end, final ? 4200 : 2800)
   }
@@ -303,7 +308,7 @@ export const flickLevel = (kit) => (stage, opts, done) => {
       puck.style.transform = ''
       if (here) {
         // вторым движением — к коту: в слово вклеится მო
-        showPuck(`<i class="pd-pre" style="color:${DIRS[d].color}">${DIRS[d].pre}</i><span class="gap">·</span>${core}`, 'теперь — сюда, к коту')
+        showPuck(`<i class="pd-pre" style="color:${DIRS[d].color}">${DIRS[d].pre}</i><span class="gap">·</span>${core}`, 'теперь — к коту')
         Object.values(sockets).forEach((x) => x.classList.add('dim'))
         phase = 1; busy = false; cat.hidden = false; cat.dataset.go = '1'; fx.tick()
         if (n === 0) later(() => { if (phase === 1) { ghost(puck, cat); tip(cue, `Он идёт сюда. Потяни слово к коту — вклеится <b lang="ka">${HERE.pre}</b>`, 'below') } }, 500)

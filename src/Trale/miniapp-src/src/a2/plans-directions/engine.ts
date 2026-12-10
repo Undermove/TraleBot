@@ -5,6 +5,7 @@
 import { createKit } from '../../lessonkit'
 import type { EndItem, EpisodeDef, LessonFactory, Level, NinoStepDef, SortCard, TruthCard } from '../../lessonkit'
 import { META } from './meta'
+import './plans-directions.css' // цвета приставок нужны уже в первом мультике, до первой механики
 import { DATA, DIRS, HERE } from './data'
 import { ART } from './art'
 import { MECHANICS, type FlickOpts, type HouseMove, type HouseOpts } from './mechanics'
@@ -233,7 +234,7 @@ const PLAN: LessonFactory[] = [
   ], end: { big: 'კატა ოთახში შევიდა', text: 'Про него: შედის — входит, გადის — выходит; вчера — შევიდა, გავიდა.', items: [...kit.items(['shedis', 'gadis', 'shevida', 'gavida'])] } }),
 
   // 5. Войди! (финал части I). ⚑ შედი — карточка и одна просьба в доме, как в плане
-  () => { const chat = kit.chatEl('Сосед', 'сидит дома'); return { act: 0, title: 'Войди!', sub: 'просьбы у двери', levels: [
+  () => { const chat = kit.chatEl('Сосед', 'сидит дома', 'С'); return { act: 0, title: 'Войди!', sub: 'просьбы у двери', levels: [
     { review: true, name: 'Иди сюда, уходи', run: recall.use('plans-requests.doLevel', { asks: [{ verb: 'modi' }, { verb: 'tsadi' }, { verb: 'modi' }] }, S.sortRounds({ cards: thCards(), zones: TH })) },
     { name: 'Четыре просьбы', run: S.learnRow(['shemodi', 'gamodi', 'gadi', 'shedi']) },
     { name: 'Соседи зовут', run: H({ ear: true, moves: [mv('shemodi', 'Y', { from: 'S', say: 'p_ezoshi_shemodi' }), mv('gamodi', 'Y', { from: 'R1' }), mv('shedi', 'R1'), mv('gadi', 'Y'), mv('gadi', 'S')] }) },
@@ -251,7 +252,7 @@ const PLAN: LessonFactory[] = [
   ], end: { big: 'ავდივარ — ჩავდივარ', text: 'ა — вверх, ჩა — вниз. Серединка всё та же.', items: kit.items(['avdivar', 'chavdivar', 'kibe']) } }),
 
   // 7. Этажи
-  () => { const chat = kit.chatEl('Курьер', 'везёт посылку'); return { act: 1, title: 'Этажи', sub: 'лифт или лестница', levels: [
+  () => { const chat = kit.chatEl('Курьер', 'везёт посылку', 'К'); return { act: 1, title: 'Этажи', sub: 'лифт или лестница', levels: [
     { review: true, name: 'На чём или куда', run: recall.city.howWhere() },
     { name: 'Четыре слова', run: S.learnRow(['sartuli', 'liftit', 'zemot', 'kvemot']) },
     { name: 'Лифт или лестница', run: H({ moves: [mv('avdivar', 'L2', { from: 'Y', say: 'p_meore_sartulze_avdivar' }), mv('avdivar', 'R2', { from: 'R1', say: 'p_liftit_avdivar', by: 'lift', any: true }), mv('chavdivar', 'R1', { from: 'R3', place: 'liftit', by: 'lift', any: true }), mv('avdivar', 'L3', { from: 'Y', place: 'zemot', any: true }), mv('chavdivar', 'Y', { place: 'kvemot', any: true })] }) },
@@ -307,7 +308,7 @@ const PLAN: LessonFactory[] = [
   ], end: { big: 'ამოდი', text: 'Зовут к себе наверх — ამოდი, к себе вниз — ჩამოდი.', chat, items: kit.items(['amodi', 'chamodi', 'amodis', 'chamodis']) } } },
 
   // 13. Где курьер?
-  () => { const chat = kit.chatEl('Курьер', 'ищет твою дверь'); return { act: 2, title: 'Где курьер?', sub: 'объясни дорогу', levels: [
+  () => { const chat = kit.chatEl('Курьер', 'ищет твою дверь', 'К'); return { act: 2, title: 'Где курьер?', sub: 'объясни дорогу', levels: [
     { review: true, name: 'Маршрутка', run: recall.city.bus() },
     { name: 'Объясни курьеру', run: kit.mix([P.nino(N_YARD, chat), P.nino(N_UP2, chat)]) },
     { name: 'Веди курьера', run: H({ who: 'courier', moves: [mv('shemodi', 'Y', { from: 'S', say: 'p_ezoshi_shemodi' }), mv('amodi', 'L2', { say: 'p_meore_sartulze_amodi' }), mv('shemodi', 'R2', { place: 'otaxshi' })] }) },

@@ -350,7 +350,7 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
       for (let i = 0; i < Math.floor(garland); i++) { const t = (i + 0.5) / n, x = a[0] + (b[0] - a[0]) * t, y = a[1] + 4 * t * (1 - t) * u * 0.7, tw = 0.75 + 0.25 * Math.sin(now / 200 + i * 1.7); ctx.globalAlpha = 0.3 * tw; ctx.fillStyle = GARLAND[i % 5]; ctx.beginPath(); ctx.arc(x, y, u * 0.6, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(x, y, u * 0.22, 0, 7); ctx.fill() }
       if (duskTo > 0) busy = true }
     // частицы (не больше 60): искры хода и салют финала
-    parts = parts.filter((p) => { p.t += dt; if (p.t > p.life) return false; p.vy += 0.0006 * dt * u; p.x += p.vx * dt; p.y += p.vy * dt; ctx.globalAlpha = 1 - p.t / p.life; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); ctx.globalAlpha = 1; busy = true; return true })
+    parts = parts.filter((p) => { p.t += dt; if (p.t > p.life) return false; p.vy += 0.00022 * dt * u; p.x += p.vx * dt; p.y += p.vy * dt; ctx.globalAlpha = 1 - p.t / p.life; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); ctx.globalAlpha = 1; busy = true; return true })
     const ft = performance.now() - f0
     stats.times.push(ft); if (stats.times.length > 240) stats.times.shift(); stats.frames++
     if (stats.frames % 10 === 0) { const s = [...stats.times].sort((a, b) => a - b); stats.avg = s.reduce((a, b) => a + b, 0) / s.length; stats.p95 = s[Math.min(s.length - 1, Math.floor(s.length * 0.95))] }
@@ -452,7 +452,7 @@ export function makeHouse(host: HTMLElement, o: { build?: number; later?: (fn: (
     finish(party) {
       duskTo = 1; garland = 0; pop = 1
       ;[523, 659, 784, 1047, 1319].forEach((f, i) => later(() => tone(f, 0.22, 'triangle', 0.07), 300 + i * 140))
-      if (party) [0, 1, 2, 3].forEach((i) => later(() => { const [x, y] = P(1 + i * 1.7, 3 * FH + 5 + (i % 2) * 1.5, 1); sparks(x, y, 14, GARLAND[i], 2.2); tone(900 + i * 120, 0.12, 'sine', 0.05) }, 900 + i * 450))
+      if (party) [0, 1, 2, 3, 4, 5, 6, 7].forEach((i) => later(() => { const [x, y] = P(0.4 + (i * 2.3) % 6.4, 3 * FH + 2.2 + (i % 3) * 0.9, 1); sparks(x, y, 14, GARLAND[i % 5], 3.4); tone(900 + (i % 4) * 120, 0.12, 'sine', 0.05) }, 700 + i * 400))
       kick()
     },
     setBuild(b, animate) {

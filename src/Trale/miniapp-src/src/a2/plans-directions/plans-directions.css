@@ -80,7 +80,7 @@
 .md .fk-puck.bounce { animation: md-bounce .4s ease; }
 .md .fk-puck.done { width: 56%; height: 34%; margin: -17% 0 0 -28%; border-radius: 22px; border-color: var(--leaf); background: #fff; animation: md-pop .3s ease both; }
 .md .fk-puck.done .w { font-size: calc(var(--s) * .085); }
-.md .fk-cat { position: absolute; left: 50%; bottom: 0; width: 40%; margin-left: -20%; height: 26%; padding: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 20px; border: 2.5px dashed #A8780A; background: var(--gold-wash); animation: md-pop .3s ease both; z-index: 2; }
+.md .fk-cat { position: absolute; right: 0; bottom: 0; width: 34%; height: 25%; padding: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 20px; border: 2.5px dashed #A8780A; background: var(--gold-wash); animation: md-pop .3s ease both; z-index: 2; }
 .md .fk-cat[hidden] { display: none; }
 .md .fk-cat .ic { width: 42%; flex: 1; min-height: 0; } .md .fk-cat .ic svg { width: 100%; height: 100%; display: block; }
 .md .fk-cat small { font: 800 calc(var(--s) * .04)/1.2 var(--f-ui); color: #6E4E06; }
