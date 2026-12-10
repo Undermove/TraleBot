@@ -248,7 +248,7 @@ const rr = (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: n
 interface Lay { W: number; H: number; k: number; ox: number; oy: number; floor: number; stand: { x: number; y: number; w: number } }
 function layout(W: number, H: number): Lay {
   // кукла 200×300 занимает почти всю высоту; ноги стоят чуть выше низа
-  const k = Math.min((H * 0.9) / 300, (W * 0.6) / 200)
+  const k = Math.min((H * 0.9) / 300, (W * 0.78) / 200)
   const ox = W / 2 - 100 * k, oy = H * 0.965 - 296 * k
   const floor = oy + 262 * k
   return { W, H, k, ox, oy, floor, stand: { x: Math.max(30 * k, W / 2 - 150 * k), y: oy + 232 * k, w: 46 * k } }

@@ -156,7 +156,7 @@ const careLevel: Mechanic<CareOpts> = (kit: Kit) => (stage, { rounds, parts = 3,
     if (r === 0 && !lbl) kit.later(() => {
       if (over || r !== 0 || !answered || !scene) return
       const from = tray.querySelector(`.pd-tool[data-tool="${needTool()}"]`)
-      if (scene.visible(target())) { kit.ghost(from, scene.zone(target())); kit.tip(tray, twoTools ? 'Болит — грелка. Температура — градусник' : 'Перетащи грелку туда, где болит', 'above') }
+      if (scene.visible(target())) { kit.ghost(from, scene.zone(target())); kit.tip(spk, twoTools ? 'Болит — грелка. Температура — градусник' : 'Перетащи грелку туда, где болит', 'below') }
       else { kit.ghost(scene.turnBtn); kit.tip(scene.turnBtn, 'Спина сзади — поверни Бомбору', 'above') }
     }, 900)
     else if (cur === 'zurgi' && !scene.visible('zurgi') && !zurgiTip) { zurgiTip = true; kit.later(() => { if (!over && scene && !scene.visible('zurgi')) { kit.ghost(scene.turnBtn); kit.tip(scene.turnBtn, 'Спина сзади — поверни Бомбору пальцем', 'above') } }, 700) }
@@ -246,7 +246,7 @@ const pillboxLevel: Mechanic<PillboxOpts> = (kit: Kit) => (stage, { recipes, ear
       <button class="ear${ear ? ' loud' : ''}" aria-label="Послушать">${kit.EAR}</button><p class="pd-rx-ru"></p></div>`)
     const box = $(`<div class="pd-box">${CELLS.map(c => `<button class="pd-cell" data-c="${c}" aria-label="${CELL_RU[c]}"><span class="pd-lid"><span class="pd-sun">${kit.IC(CELL_IC[c])}</span></span><span class="pd-well"></span><span class="pd-sun under">${kit.IC(CELL_IC[c])}</span></button>`).join('')}</div>`)
     const bl = $(`<div class="pd-blisters">${colors.map(p => `<div class="pd-blister" data-p="${p}">${Array.from({ length: 6 }, () => `<button class="pd-pill" data-p="${p}" aria-label="таблетка"><i></i></button>`).join('')}</div>`).join('')}</div>`)
-    const root = $(`<div class="pd-pillbox${ear && !shown ? ' ear' : ''}"></div>`)
+    const root = $(`<div class="pd-pillbox${ear && !shown ? ' pd-hid' : ''}"></div>`)
     root.dataset.need = JSON.stringify(meds.length === 1 ? need[meds[0].pill] : need)
     root.append(head, rx, box, bl); stage.replaceChildren(root)
     const cells = [...box.querySelectorAll<HTMLElement>('.pd-cell')], cellOf = (c: Cell) => cells[CELLS.indexOf(c)]
@@ -254,7 +254,7 @@ const pillboxLevel: Mechanic<PillboxOpts> = (kit: Kit) => (stage, { recipes, ear
     const playAll = () => meds.flatMap(clipsOf).forEach((k, i) => kit.later(() => kit.say(k), i * 1500))
     rx.querySelector<HTMLElement>('.ear')!.onclick = () => { fx.pick(); playAll() }
     kit.later(playAll, 300)
-    const reveal = () => { shown = true; root.classList.remove('ear') }
+    const reveal = () => { shown = true; root.classList.remove('pd-hid') }
     const ruOf = (m: Recipe) => tokensOf(m).map(t => W(t.k).ru).join(', ')
 
     const left = () => { for (const p of Object.keys(need)) for (const c of CELLS) if (have[p][c] < need[p][c]) return [p, c] as const; return null }

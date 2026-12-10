@@ -42,8 +42,8 @@
 @keyframes pd-hot { 0%, 60% { background: var(--gold-fill); box-shadow: 0 0 0 4px rgb(245 184 32 / .4); transform: scale(1.08); } }
 .md .pd-rx .ear { width: 46px; height: 46px; } .md .pd-rx .ear.loud { width: 54px; height: 54px; }
 .md .pd-rx-ru { grid-column: 1 / -1; font-size: 12px; font-weight: 800; color: var(--navy); } .md .pd-rx-ru:empty { display: none; }
-.md .pd-pillbox.ear .pd-rx-toks .tok b, .md .pd-pillbox.ear .pd-rx-toks .tok small { visibility: hidden; }
-.md .pd-pillbox.ear .pd-rx-toks .tok { background: repeating-linear-gradient(135deg, var(--bg) 0 6px, var(--edge) 6px 8px); }
+.md .pd-pillbox.pd-hid .pd-rx-toks .tok b, .md .pd-pillbox.pd-hid .pd-rx-toks .tok small { visibility: hidden; }
+.md .pd-pillbox.pd-hid .pd-rx-toks .tok { background: repeating-linear-gradient(135deg, var(--bg) 0 6px, var(--edge) 6px 8px); }
 
 .md .pd-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; border-radius: 22px; background: linear-gradient(#EAF3FB, #C5DAEE); border: 2px solid #7FA3C6; box-shadow: 0 6px 0 #7FA3C6, inset 0 2px 0 #fff; perspective: 520px; }
 .md .pd-cell { position: relative; height: clamp(96px, 20dvh, 132px); padding: 0; border-radius: 14px; border: 2px solid #7FA3C6; background: linear-gradient(#9DB9D6, #D4E4F3 26%, #EDF5FB); box-shadow: inset 0 8px 12px rgb(27 63 108 / .28); transform-style: preserve-3d; }

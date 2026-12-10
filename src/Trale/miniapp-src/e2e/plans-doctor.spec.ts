@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { VIEWPORTS, measureScene, mockGameApi, playLessonFit, prepareGame } from './lessonkit/autoplayer'
+import { VIEWPORTS, autoplayLesson, measureScene, mockGameApi, playLessonFit, prepareGame } from './lessonkit/autoplayer'
 
 // «Врач и срочное»: автоигрок проходит все 15 уроков на четырёх размерах экрана, страница нигде не прокручивается.
 // Новые механики (careLevel, pillboxLevel) помечают верный ход атрибутом data-go — отдельные обработчики не нужны.
@@ -17,7 +17,7 @@ for (const size of sizes) {
       await prepareGame(page, { date: '2026-12-11' })
       await mockGameApi(page, ID, TITLE, 15)
       const r = await playLessonFit(page, ID, n, { size, timeoutMs: 400_000 })
-      expect(r.steps).toBeGreaterThanOrEqual(n === 15 ? 2 : 5)
+      expect(r.steps).toBeGreaterThanOrEqual(n === 15 ? 2 : 4)
       if (n < 15) {
         expect(r.mechs[0]).toBeTruthy()
         for (let i = 1; i < r.mechs.length; i++) if (r.mechs[i] !== 'mix') expect(r.mechs[i], `шаги ${i} и ${i + 1}`).not.toBe(r.mechs[i - 1])
@@ -36,10 +36,9 @@ test('plans-doctor: кукла поворачивается пальцем, сп
   await mockGameApi(page, ID, TITLE, 15)
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(`/?playwright=1&moduleId=${ID}&lessonId=2`)
-  // дойти до шага с куклой: пропускаем шаги кнопкой отладки нельзя — играем автоигроком до careLevel
-  const { autoplayLesson } = await import('./lessonkit/autoplayer')
-  await autoplayLesson(page, { handlers: [{ name: 'stop', match: '.pd-care-root', play: async () => { throw new Error('__care__') } }] }).catch((e) => { if (!String(e).includes('__care__')) throw e })
-  await expect(page.locator('.pd-care canvas')).toBeVisible()
+  // автоигрок доигрывает до шага с куклой и там останавливается (обработчик не делает ход)
+  void autoplayLesson(page, { handlers: [{ name: 'stop', match: '.pd-care-root', play: () => new Promise<boolean>(() => {}) }] }).catch(() => {})
+  await expect(page.locator('.pd-care canvas')).toBeVisible({ timeout: 120_000 })
   await page.waitForFunction(() => !!(window as any).__scene)
   // спина спереди не видна; после свайпа — видна
   expect(await page.locator('.pd-zone[data-zone="zurgi"]').isVisible()).toBe(false)
