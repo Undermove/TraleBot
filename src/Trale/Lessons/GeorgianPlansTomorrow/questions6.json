@@ -1,0 +1,102 @@
+{
+  "lesson_id": "plans-tomorrow-6",
+  "title": "Напишу — დავწერ",
+  "lexicon": [
+    {
+      "lemma": "დავწერ",
+      "ru": "я напишу"
+    },
+    {
+      "lemma": "გავაკეთებ",
+      "ru": "я сделаю"
+    },
+    {
+      "lemma": "ვწერ",
+      "ru": "я пишу"
+    },
+    {
+      "lemma": "დავწერე",
+      "ru": "я написал"
+    },
+    {
+      "lemma": "ვაკეთებ",
+      "ru": "я делаю"
+    },
+    {
+      "lemma": "ხვალ დავწერ",
+      "ru": "завтра напишу"
+    },
+    {
+      "lemma": "რას გააკეთებ ხვალ",
+      "ru": "что ты будешь делать завтра?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plans_tomorrow6_q01",
+      "lemma": "დავწერ",
+      "question": "Когда это: «დავწერ»?",
+      "options": [
+        "завтра — это ещё будет",
+        "вчера — это уже было",
+        "сейчас"
+      ],
+      "answer_index": 0,
+      "explanation": "«დავწერ» — я напишу.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plans_tomorrow6_q02",
+      "lemma": "დავწერ",
+      "question": "Как сказать «я напишу»?",
+      "options": [
+        "გავაკეთებ",
+        "დავწერ",
+        "დავწერე",
+        "ვწერ"
+      ],
+      "answer_index": 1,
+      "explanation": "«დავწერ» — я напишу.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plans_tomorrow6_q03",
+      "lemma": "გავაკეთებ",
+      "question": "Что значит «გავაკეთებ»?",
+      "options": [
+        "я сделаю",
+        "я делаю",
+        "я написал",
+        "я напишу"
+      ],
+      "answer_index": 0,
+      "explanation": "«გავაკეთებ» — я сделаю.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plans_tomorrow6_q04",
+      "lemma": "დავწერე",
+      "question": "Когда это: «დავწერე»?",
+      "options": [
+        "вчера — это уже было",
+        "сейчас",
+        "завтра — это ещё будет"
+      ],
+      "answer_index": 0,
+      "explanation": "«დავწერე» — я написал.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

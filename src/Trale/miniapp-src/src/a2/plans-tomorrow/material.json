@@ -1082,6 +1082,10 @@
   {
    "ka": "ნ",
    "source": "src/Trale/miniapp-src/src/lessonkit/core.ts (PEOPLE): буква в кружке Нино"
+  },
+  {
+   "ka": "შენ",
+   "source": "src/Trale/miniapp-src/src/intro/story.json: «ты» — подпись корзины «я / ты»"
   }
  ]
 }

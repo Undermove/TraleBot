@@ -4,6 +4,8 @@
 // Дела рисуются предметом-символом (письмо, будильник, сумка с хлебом), время — меткой слева сверху:
 // «часы назад» (вчера) и «лист календаря» (завтра), чтобы «пью — выпил — выпью» читались с первого взгляда.
 
+import { timed as stamp } from '../../lessonkit/timeBadge'
+
 type Stops = [number, string][]
 const lin = (id: string, stops: Stops, x2 = 0, y2 = 1) =>
   `<linearGradient id="pt-${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`
@@ -296,22 +298,12 @@ const wave = (): Pic => pic(lin('skin', [[0, '#FFE2C2'], [0.6, '#F3B98A'], [1, '
 // Нино: кружок с буквой — «он / она»
 const ninoBadge = `<circle cx="50" cy="50" r="12" fill="#F2B8A0" stroke="#15100A" stroke-width="1.6"/><text x="50" y="55.4" text-anchor="middle" font-size="15" font-weight="800" fill="#15100A" lang="ka">ნ</text>`
 
-// ───────── метка времени: «часы назад» (вчера) и «лист календаря» (завтра) — в поле 24×24 ─────────
-const BADGE = {
-  past: `<ellipse cx="12.6" cy="21.4" rx="7.4" ry="1.5" fill="#15100A" opacity=".16"/><circle cx="12" cy="12" r="9" fill="#FFFDF6" stroke="#15100A" stroke-width="1.8"/>` +
-    `<path d="M12 6.8V12l-3.4 2" fill="none" stroke="#15100A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M5.2 4.6A9.6 9.6 0 0 0 2.6 9.6" fill="none" stroke="#1B5FB0" stroke-width="2.4" stroke-linecap="round"/><path d="M1 6.4l1.5 3.9 3.8-1.6z" fill="#1B5FB0" stroke="#1B5FB0" stroke-width="1" stroke-linejoin="round"/>`,
-  future: `<ellipse cx="12.6" cy="21.6" rx="7.6" ry="1.4" fill="#15100A" opacity=".16"/><rect x="3.4" y="4.4" width="17.2" height="16" rx="2.6" fill="#FFFDF6" stroke="#15100A" stroke-width="1.8"/>` +
-    `<path d="M3.4 9.2V7a2.6 2.6 0 0 1 2.6-2.6h12A2.6 2.6 0 0 1 20.6 7v2.2z" fill="#E01A3C" stroke="#15100A" stroke-width="1.8" stroke-linejoin="round"/>` +
-    `<path d="M8 2.6v3.4M16 2.6v3.4" stroke="#15100A" stroke-width="1.9" stroke-linecap="round"/><path d="M8 14.6h7.4M12.6 11.8l2.9 2.8-2.9 2.8" fill="none" stroke="#2E8B57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
-}
 type Time = 'past' | 'future'
 
 const svg = (name: string, p: Pic, extra = '') =>
   `<svg viewBox="0 0 64 64" fill="none" stroke="none" aria-hidden="true" data-art="pt-${name}"><defs>${p.defs}</defs>${p.body}${extra}</svg>`
-/** Картинка дела с меткой времени слева сверху: сама картинка чуть меньше и сдвинута вправо-вниз. */
-const timed = (name: string, p: Pic, t: Time, extra = '') =>
-  `<svg viewBox="0 0 64 64" fill="none" stroke="none" aria-hidden="true" data-art="pt-${name}-${t}"><defs>${p.defs}</defs><g transform="translate(9 9) scale(.86)">${p.body}</g>${extra}<g transform="scale(1.08)">${BADGE[t]}</g></svg>`
+/** Картинка дела с меткой времени слева сверху — общей на весь A2 (lessonkit/timeBadge): «часы назад» или «лист календаря». */
+const timed = (name: string, p: Pic, t: Time, extra = '') => stamp(svg(name, p), t).replace(/<\/svg>\s*$/, `${extra}</svg>`)
 
 const BASE: Record<string, Pic> = {
   home: house(), sea: sea(), bazaar: bazaar(), cafe: cafe(), cinema: cinema(),
@@ -328,6 +320,7 @@ export const ART: Record<string, string> = {
   pt_she_come: timed('door', BASE.door, 'future', ninoBadge),
   pt_she_go: timed('steps', BASE.steps, 'future', ninoBadge),
   pt_she_be: timed('home', BASE.home, 'future', ninoBadge),
+  pt_she_sea: timed('sea', BASE.sea, 'future', ninoBadge),
   // время
   pt_today: svg('today', leaf(u('ruby'), sunDisc(32, 39, 6.4), GOLD)),
   pt_tomorrow: svg('tomorrow', leaf(u('leaf'), arrow(1, '#2E8B57'))),

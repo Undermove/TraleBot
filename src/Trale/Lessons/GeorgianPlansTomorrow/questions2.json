@@ -1,0 +1,111 @@
+{
+  "lesson_id": "plans-tomorrow-2",
+  "title": "Пойду — წავალ",
+  "lexicon": [
+    {
+      "lemma": "წავალ",
+      "ru": "я пойду"
+    },
+    {
+      "lemma": "მოვალ",
+      "ru": "я приду"
+    },
+    {
+      "lemma": "ზღვაზე წავალ",
+      "ru": "я пойду на море"
+    },
+    {
+      "lemma": "ბაზარში წავალ",
+      "ru": "я пойду на рынок"
+    },
+    {
+      "lemma": "კინოში წავალ",
+      "ru": "я пойду в кино"
+    },
+    {
+      "lemma": "წავედი",
+      "ru": "я пошёл"
+    },
+    {
+      "lemma": "მოვედი",
+      "ru": "я пришёл"
+    },
+    {
+      "lemma": "მივდივარ",
+      "ru": "я иду"
+    },
+    {
+      "lemma": "ხვალ ზღვაზე წავალ",
+      "ru": "завтра я пойду на море"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plans_tomorrow2_q01",
+      "lemma": "წავალ",
+      "question": "Что значит «წავალ»?",
+      "options": [
+        "я пошёл",
+        "я пойду",
+        "я иду",
+        "я приду"
+      ],
+      "answer_index": 1,
+      "explanation": "«წავალ» — я пойду.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plans_tomorrow2_q02",
+      "lemma": "მოვალ",
+      "question": "Как сказать «я приду»?",
+      "options": [
+        "მოვალ",
+        "წავალ",
+        "მოვედი",
+        "მოხვალ"
+      ],
+      "answer_index": 0,
+      "explanation": "«მოვალ» — я приду.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plans_tomorrow2_q03",
+      "lemma": "წავედი",
+      "question": "Когда это: «წავედი»?",
+      "options": [
+        "вчера — это уже было",
+        "завтра — это ещё будет",
+        "сейчас"
+      ],
+      "answer_index": 0,
+      "explanation": "«წავედი» — я пошёл.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plans_tomorrow2_q04",
+      "lemma": "ზღვაზე წავალ",
+      "question": "Как сказать «я пойду на море»?",
+      "options": [
+        "ზღვაზე ვიქნები",
+        "ზღვაზე წავალ",
+        "კინოში წავალ",
+        "ბაზარში წავალ"
+      ],
+      "answer_index": 1,
+      "explanation": "«ზღვაზე წავალ» — я пойду на море.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

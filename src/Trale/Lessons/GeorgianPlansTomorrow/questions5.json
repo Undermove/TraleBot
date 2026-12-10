@@ -1,0 +1,100 @@
+{
+  "lesson_id": "plans-tomorrow-5",
+  "title": "Он придёт — მოვა",
+  "lexicon": [
+    {
+      "lemma": "მოვა",
+      "ru": "он придёт"
+    },
+    {
+      "lemma": "წავა",
+      "ru": "он пойдёт"
+    },
+    {
+      "lemma": "იქნება",
+      "ru": "он будет"
+    },
+    {
+      "lemma": "ნინო ხვალ მოვა",
+      "ru": "Нино придёт завтра"
+    },
+    {
+      "lemma": "ნინო ზღვაზე წავა",
+      "ru": "Нино пойдёт на море"
+    },
+    {
+      "lemma": "ნინო სახლში იქნება",
+      "ru": "Нино будет дома"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plans_tomorrow5_q01",
+      "lemma": "მოვა",
+      "question": "Что значит «მოვა»?",
+      "options": [
+        "он пойдёт",
+        "он придёт",
+        "ты придёшь",
+        "я приду"
+      ],
+      "answer_index": 1,
+      "explanation": "«მოვა» — он придёт.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plans_tomorrow5_q02",
+      "lemma": "წავა",
+      "question": "Как сказать «он пойдёт»?",
+      "options": [
+        "წახვალ",
+        "მოვა",
+        "წავალ",
+        "წავა"
+      ],
+      "answer_index": 3,
+      "explanation": "«წავა» — он пойдёт.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plans_tomorrow5_q03",
+      "lemma": "იქნება",
+      "question": "Что значит «იქნება»?",
+      "options": [
+        "он будет",
+        "я был",
+        "ты будешь",
+        "я буду"
+      ],
+      "answer_index": 0,
+      "explanation": "«იქნება» — он будет.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plans_tomorrow5_q04",
+      "lemma": "ნინო ხვალ მოვა",
+      "question": "Что значит «ნინო ხვალ მოვა»?",
+      "options": [
+        "Нино придёт завтра",
+        "Нино пойдёт на море",
+        "я приду завтра",
+        "Нино будет дома"
+      ],
+      "answer_index": 0,
+      "explanation": "«ნინო ხვალ მოვა» — Нино придёт завтра.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

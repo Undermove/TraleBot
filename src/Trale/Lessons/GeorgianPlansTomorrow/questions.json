@@ -1,0 +1,103 @@
+{
+  "lesson_id": "plans-tomorrow-1",
+  "title": "Буду дома — ვიქნები",
+  "lexicon": [
+    {
+      "lemma": "ხვალ",
+      "ru": "завтра"
+    },
+    {
+      "lemma": "ზეგ",
+      "ru": "послезавтра"
+    },
+    {
+      "lemma": "ვიქნები",
+      "ru": "я буду"
+    },
+    {
+      "lemma": "სახლში ვიქნები",
+      "ru": "я буду дома"
+    },
+    {
+      "lemma": "სახლში ვიყავი",
+      "ru": "я был дома"
+    },
+    {
+      "lemma": "სახლში ვარ",
+      "ru": "я дома"
+    },
+    {
+      "lemma": "ხვალ სახლში ვიქნები",
+      "ru": "завтра я буду дома"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plans_tomorrow1_q01",
+      "lemma": "ხვალ",
+      "question": "Что значит «ხვალ»?",
+      "options": [
+        "завтра",
+        "сегодня",
+        "послезавтра",
+        "вчера"
+      ],
+      "answer_index": 0,
+      "explanation": "«ხვალ» — завтра.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plans_tomorrow1_q02",
+      "lemma": "სახლში ვიქნები",
+      "question": "Как сказать «я буду дома»?",
+      "options": [
+        "ზღვაზე ვიქნები",
+        "სახლში ვარ",
+        "სახლში ვიქნები",
+        "სახლში ვიყავი"
+      ],
+      "answer_index": 2,
+      "explanation": "«სახლში ვიქნები» — я буду дома.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plans_tomorrow1_q03",
+      "lemma": "ვიქნები",
+      "question": "Когда это: «ვიქნები»?",
+      "options": [
+        "сейчас",
+        "завтра — это ещё будет",
+        "вчера — это уже было"
+      ],
+      "answer_index": 1,
+      "explanation": "«ვიქნები» — я буду.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plans_tomorrow1_q04",
+      "lemma": "ზეგ",
+      "question": "Что значит «ზეგ»?",
+      "options": [
+        "сегодня",
+        "послезавтра",
+        "вчера",
+        "завтра"
+      ],
+      "answer_index": 1,
+      "explanation": "«ზეგ» — послезавтра.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 1
+    }
+  ]
+}
