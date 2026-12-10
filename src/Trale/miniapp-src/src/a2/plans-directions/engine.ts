@@ -284,8 +284,8 @@ const PLAN: LessonFactory[] = [
     { review: true, name: 'Из дома — на второй этаж', run: H({ chain: 2, moves: [mv('gavdivar', 'Y', { from: 'R1', say: 'p_saxlidan_gavdivar' }), mv('avdivar', 'L2', { say: 'p_meore_sartulze_avdivar' })] }) },
     { name: 'Четыре слова', run: S.learnRow(['saxuravi', 'saxuravze', 'aivani', 'aivanze']) },
     { name: 'Где он был: на слух', run: H({ chain: 3, ear: true, tense: 'mix', moves: [mv('gavedi', 'L2', { from: 'R2', place: 'aivanze' }), mv('avedi', 'RF', { place: 'saxuravze' }), mv('chavedi', 'Y', { place: 'ezoshi' })] }) },
-    { name: 'Смесь', run: kit.mix([FP({ core: ['ვდივარ', 'ვედი', 'ვალ'], dirs: 5, rounds: 2 }), P.sort(meCards([['avdivar', 'l'], ['adis', 'r']]), ME), P.nino(N_BALCONY, chat), recall.random()]) },
-    { name: 'Три вопроса', run: kit.mix([P.nino(N_ROOF, chat), P.nino(N_CALLOUT, chat), P.nino({ ...N_SHOP, guide: false }, chat)]) },
+    { name: 'Смесь', run: kit.mix([FP({ core: ['ვდივარ', 'ვედი', 'ვალ'], dirs: 5, rounds: 2 }), P.sort(meCards([['avdivar', 'l'], ['adis', 'r']]), ME), P.nino(N_BALCONY, chat), P.nino(N_CALLOUT, chat), recall.random()]) },
+    { name: 'Куда идёшь?', run: S.ninoStep(N_ROOF, chat) },
   ], end: { big: 'სახურავზე ავდივარ', text: 'Дом достроен до крыши. Ты ходишь по нему в трёх временах.', chat, items: kit.items(['saxuravi', 'saxuravze', 'aivani', 'aivanze']) } } },
 
   // 11. Сюда · მო внутри

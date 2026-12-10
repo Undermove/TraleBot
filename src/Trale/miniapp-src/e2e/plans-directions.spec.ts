@@ -6,7 +6,6 @@ import { VIEWPORTS, measureScene, mockGameApi, playLessonFit, prepareGame } from
 // Ходы по дому и шайбу автоигрок делает по меткам data-go (общий порядок набора), свои обработчики не нужны.
 
 const ID = 'plans-directions', TITLE = 'Туда и обратно'
-test.describe.configure({ mode: 'serial' })
 
 for (const size of VIEWPORTS) {
   for (let n = 1; n <= 15; n++) {
@@ -15,7 +14,7 @@ for (const size of VIEWPORTS) {
       await prepareGame(page, { date: '2026-12-10' })
       await mockGameApi(page, ID, TITLE, 15)
       const r = await playLessonFit(page, ID, n, { size, timeoutMs: 280_000 })
-      expect(r.steps).toBeGreaterThanOrEqual(n === 15 ? 4 : 4)
+      expect(r.steps).toBeGreaterThanOrEqual(4)
       for (let i = 1; i < r.mechs.length; i++) expect(r.mechs[i] === r.mechs[i - 1] && r.mechs[i] !== 'talk', `соседние шаги: ${r.mechs.join(', ')}`).toBe(false)
       await expect(page.locator('#level-next')).toBeInViewport()
       const said: string[] = await page.evaluate(() => (window as any).__lkSaid)
