@@ -39,6 +39,7 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         "past-who",
         "past-weekend",
         "plans-tomorrow",
+        "plans-directions",
         "adjectives",
         "cases",
         "conditionals",
