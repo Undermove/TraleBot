@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { existsSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 // @ts-ignore
 import { resolve } from 'node:path'
+import { CITY_HOME_DATA } from '../a2/city-home/data'
 import MATERIAL from './a2.material.json'
 import { FIXTURE_RU } from './a2.fixture'
 import { CAN_DO_A2, GAPS, MODULE_TITLES, QA, REQUESTS, TALKS, TEXTS } from './a2.content'
@@ -37,7 +38,7 @@ const cityStrings: string[] = [
 ] as string[]
 /** Материал: строки таблиц плана, строки «Города» и данные модулей A2 — целиком и по словам. */
 // плюс данные влитых модулей A2: их грузинский сверен с материалом в тестах самих модулей (a2/<id>/material.json)
-const moduleStrings: string[] = A2_MODULES.flatMap((m) => [...Object.values(m.WORDS), ...Object.values(m.PHRASES)].map((e) => e.ka))
+const moduleStrings: string[] = [...A2_MODULES, CITY_HOME_DATA].flatMap((m) => [...Object.values(m.WORDS), ...Object.values(m.PHRASES)].map((e) => e.ka))
 const WHOLE = new Set<string>([...rows.map((r) => r.ka), ...cityStrings, ...moduleStrings])
 const WORDS = new Set<string>([...WHOLE].flatMap((s) => tokens(s)))
 const FLAGGED = new Set(rows.filter((r) => r.flag === 'F').map((r) => r.ka))

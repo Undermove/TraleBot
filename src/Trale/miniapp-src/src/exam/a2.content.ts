@@ -271,7 +271,7 @@ export const TALKS: readonly Talk[] = [
 
 /** Названия модулей A2 — для «что повторить». */
 export const MODULE_TITLES: Readonly<Record<string, string>> = {
-  'city': 'По городу', 'city-food': 'Кафе и рынок',
+  'city': 'По городу', 'city-food': 'Кафе и рынок', 'city-home': 'Дом и адрес',
   'past-yesterday': 'Вчера', 'past-who': 'Кто это сделал', 'past-weekend': 'Выходные',
   'plans-tomorrow': 'Завтра', 'plans-requests': 'Сделай, пожалуйста', 'plans-directions': 'Туда и обратно', 'plans-doctor': 'Врач и срочное',
 }
@@ -280,6 +280,7 @@ export const MODULE_TITLES: Readonly<Record<string, string>> = {
 export const CAN_DO_A2: readonly { title: string; text: string; mods: readonly string[] }[] = [
   { title: 'Доеду на такси', text: 'назову место и попрошу остановить', mods: ['city'] },
   { title: 'Закажу в кафе и куплю на рынке', text: 'попрошу, спрошу цену и счёт', mods: ['city-food'] },
+  { title: 'Назову адрес и встречу курьера', text: 'улица, квартира, этаж; опишу квартиру', mods: ['city-home'] },
   { title: 'Расскажу о вчерашнем дне', text: 'где был, что делал, что купил', mods: ['past-yesterday'] },
   { title: 'Скажу, кто что сделал', text: 'и пойму такой рассказ про других', mods: ['past-who'] },
   { title: 'Расскажу про выходные', text: 'с кем, куда ездили и как всё прошло', mods: ['past-weekend'] },
