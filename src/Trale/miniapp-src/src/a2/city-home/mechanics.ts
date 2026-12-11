@@ -119,6 +119,8 @@ export const furnishLevel: Mechanic<FurnishOpts> = (kit: Kit) => (stage, o, done
     }))
     root.dataset.need = JSON.stringify({ thing: a.thing, big: a.big !== false, old: !!a.old, room: a.room })
     spk.set(t.ka, '', key, { hide: !!ear })
+    // фраза видна — пол названной комнаты мягко светится; на слух — только после верной вещи
+    F.aim(ear ? null : a.room)
     busy = false; markGo(); startFuse()
     if (first && !lbl) {
       first = false
@@ -138,7 +140,7 @@ export const furnishLevel: Mechanic<FurnishOpts> = (kit: Kit) => (stage, o, done
       kit.tip(spk.el, why, 'below'); kit.say(R.key)
       return false
     }
-    picked = c
+    picked = c; F.aim(R.a.room)
     tray.querySelectorAll('.hcard').forEach(x => x.classList.toggle('sel', x === el))
     kit.fx.pick(); markGo()
     return true
@@ -159,7 +161,7 @@ export const furnishLevel: Mechanic<FurnishOpts> = (kit: Kit) => (stage, o, done
     busy = true; stop(); kit.untip(); kit.unghost(); markGo()
     streak++; i++; kit.fx.ok(); count()
     spk.reveal(R.t.ka); spk.ru(R.t.ru)
-    tray.querySelector('.hcard.sel')?.classList.add('gone')
+    tray.querySelector('.hcard.sel')?.classList.add('gone'); F.aim(null)
     await F.place({ k: FURN[R.a.thing], big: R.a.big !== false, old: !!R.a.old, room: R.a.room })
     if (M.dead()) return
     F.hop(); if (streak >= 3) F.sparkle(R.a.room, 16)

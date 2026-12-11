@@ -112,7 +112,7 @@ const again = shadow(32, 59, 18) + `<path d="M50 32 a18 18 0 1 1 -7 -14.2" fill=
 const paper = `<path d="M12 8 h30 l10 10 v38 h-40z" fill="url(#pr-china)" ${S(1.3, '#A8987C')}/><path d="M42 8 v10 h10" fill="#E6DCC6" ${S(1.3, '#A8987C')}/><path d="M18 26 h22 M18 33 h26 M18 40 h18" stroke="#8C97A6" stroke-width="2.2" stroke-linecap="round"/>`
 
 /** Мама Нино и Нино — фигурки для кухни и мультиков (viewBox 120×220, ноги на нижнем крае). */
-const person = (name: string, o: { dress: string; dressEdge: string; hair: string; apron?: boolean; bun?: boolean }) =>
+export const person = (name: string, o: { dress: string; dressEdge: string; hair: string; apron?: boolean; bun?: boolean }) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 220" fill="none" stroke="none" aria-hidden="true" data-art="pr-${name}"><defs>${DEFS}` +
   lin(`pr-${name}-dress`, [[0, o.dress], [1, o.dressEdge]]) + `</defs>` +
   `<ellipse cx="60" cy="213" rx="36" ry="5.5" fill="#3A2412" opacity=".2"/>` +

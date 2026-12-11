@@ -5,7 +5,8 @@
 
    Мир меняется от прогресса: обставленная квартира хранится между уроками (localStorage), коробки переезда
    в гостиной тают с каждой поставленной вещью, обставленная комната загорается тёплым светом, кот занимает диван
-   (или кровать), в конце части — новоселье: гирлянда, гости, конфетти.
+   (или кровать), в конце части — новоселье: тёплый свет из окон, гирлянда, гости (мама Нино входит в дверь
+   с цветами, соседка с подарком), конфетти.
 
    Правила сцен (раздел 2.3 плана): один холст (lessonkit/scene/iso → createScene); неподвижное — пол, стены,
    перегородки, расставленная мебель, коробки — один раз в слой; в кадре только живое (падающая вещь, Бомбора, кот,
@@ -15,6 +16,8 @@ import { createScene, isoCamera, sceneSpeed } from '../../lessonkit/scene/iso'
 import { makeRewards } from '../../lessonkit/scene/reward'
 import { isoBombora, catBody } from '../../lessonkit/puppets'
 import { DIM, EDGE, canvasPen, drawThing } from './furniture'
+// гости новоселья — те же Нино и мама Нино, что на кухне «Сделай, пожалуйста»; соседка — та же кукла в другом платье
+import { ART, person } from '../plans-requests/art'
 
 const A = Math.SQRT1_2
 const WX = 6, WY = 5, WALL = 1.9, PART = 0.5
@@ -30,6 +33,7 @@ export const ROOM_IDS = Object.keys(ROOMS)
 const PARTS = [[0, 2.6, 1.15, 2.6], [2.0, 2.6, 4.35, 2.6], [5.15, 2.6, 6, 2.6], [3.2, 0, 3.2, 0.8], [3.2, 1.75, 3.2, 2.6], [3.6, 2.6, 3.6, 3.35], [3.6, 4.2, 3.6, 5]]
 export const KINDS = Object.keys(DIM)
 const KEY = 'tralebot.cityHome.flat.v1'
+const NEIGHBOUR = person('sosedi', { dress: '#3F7FD0', dressEdge: '#1F4A85', hair: '#B5651D' })
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v))
 const lerp = (a, b, t) => a + (b - a) * t
 const backOut = t => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2
@@ -80,7 +84,9 @@ export interface Flat {
   shake(room: string): void
   /** Свет в комнате (обставлена) и кот на диване. */
   light(room: string, on?: boolean): void
-  /** Новоселье: вечер, гирлянды, гости, конфетти. */
+  /** Подсветить пол комнаты (мягкое свечение контура): куда ставить. null — снять. */
+  aim(room: string | null): void
+  /** Новоселье: тёплый свет, гирлянды, гости, конфетти. */
   party(): Promise<void>
   hop(): void
   sparkle(room: string, n?: number): void
@@ -114,7 +120,9 @@ export function makeFlat(host: HTMLElement, o: FlatOpts = {}): Flat {
   }
   assign()
   const lit = new Set(ROOM_IDS.filter(r => list.some(t => t.room === r)))
-  let cam = null, falling = null, party = 0, glowT = 0, demo = false
+  let cam = null, falling = null, party = 0, glowT = 0, demo = false, aimRoom = null, aimT = 0
+  const guests = []
+  let wall = WALL
   const shakes = {}, sparks = []
   const bom = { x: 2.4, y: 3.4, hop: 0, dir: 1, step: 0, walk: null }
   const cat = { at: null, t: 1 }
@@ -154,11 +162,21 @@ export function makeFlat(host: HTMLElement, o: FlatOpts = {}): Flat {
       g.restore()
     }
     // стены: левая (x = 0) и правая (y = 0), с окнами и входной дверью
-    poly(g, [P(0, 0, 0), P(0, WY, 0), P(0, WY, WALL), P(0, 0, WALL)], '#FBEBCB', EDGE, 1.4)
-    poly(g, [P(0, 0, 0), P(WX, 0, 0), P(WX, 0, WALL), P(0, 0, WALL)], '#F3DBB0', EDGE, 1.4)
-    poly(g, [P(0, 0, WALL), P(0, WY, WALL), P(-0.14, WY, WALL), P(-0.14, -0.14, WALL), P(WX, -0.14, WALL), P(WX, 0, WALL)], '#E9D2A4', EDGE, 1.2)
-    const winL = (y0, y1) => { poly(g, [P(0, y0, 0.8), P(0, y1, 0.8), P(0, y1, 1.6), P(0, y0, 1.6)], '#BFE3F7', EDGE, 1.4); poly(g, [P(0, (y0 + y1) / 2, 0.8), P(0, (y0 + y1) / 2, 1.6)], null, '#FFFFFF', 2) }
-    const winR = (x0, x1) => { poly(g, [P(x0, 0, 0.8), P(x1, 0, 0.8), P(x1, 0, 1.6), P(x0, 0, 1.6)], '#BFE3F7', EDGE, 1.4); poly(g, [P((x0 + x1) / 2, 0, 0.8), P((x0 + x1) / 2, 0, 1.6)], null, '#FFFFFF', 2) }
+    poly(g, [P(0, 0, 0), P(0, WY, 0), P(0, WY, wall), P(0, 0, wall)], '#FBEBCB', EDGE, 1.4)
+    poly(g, [P(0, 0, 0), P(WX, 0, 0), P(WX, 0, wall), P(0, 0, wall)], '#F3DBB0', EDGE, 1.4)
+    poly(g, [P(0, 0, wall), P(0, WY, wall), P(-0.14, WY, wall), P(-0.14, -0.14, wall), P(WX, -0.14, wall), P(WX, 0, wall)], '#E9D2A4', EDGE, 1.2)
+    // на новоселье за окнами закат: стёкла тёплые, от окон на пол ложатся светлые пятна
+    const glass = party ? '#FFD98A' : '#BFE3F7'
+    if (party) {
+      g.save(); g.globalAlpha = 0.28; g.fillStyle = '#FFE7A0'
+      for (const [y0, y1] of [[0.7, 1.9], [3.2, 4.4]]) poly(g, [P(0, y0), P(0, y1), P(1.3, y1 + 0.35), P(1.3, y0 + 0.35)], '#FFE7A0', null)
+      for (const [x0, x1] of [[0.9, 2.2], [3.6, 4.5]]) poly(g, [P(x0, 0), P(x1, 0), P(x1 + 0.35, 1.3), P(x0 + 0.35, 1.3)], '#FFE7A0', null)
+      g.restore()
+    }
+    const halo = pts => { if (!party) return; g.save(); g.globalAlpha = 0.35; poly(g, pts, null, '#FFC860', 7); g.restore() }
+    const z0 = 0.8, z1 = 1.6 + (wall - WALL) * 0.55
+    const winL = (y0, y1) => { const q = [P(0, y0, z0), P(0, y1, z0), P(0, y1, z1), P(0, y0, z1)]; halo(q); poly(g, q, glass, EDGE, 1.4); poly(g, [P(0, (y0 + y1) / 2, z0), P(0, (y0 + y1) / 2, z1)], null, '#FFFFFF', 2) }
+    const winR = (x0, x1) => { const q = [P(x0, 0, z0), P(x1, 0, z0), P(x1, 0, z1), P(x0, 0, z1)]; halo(q); poly(g, q, glass, EDGE, 1.4); poly(g, [P((x0 + x1) / 2, 0, z0), P((x0 + x1) / 2, 0, z1)], null, '#FFFFFF', 2) }
     winL(0.7, 1.9); winL(3.2, 4.4); winR(0.9, 2.2); winR(3.6, 4.5)
     poly(g, [P(5.0, 0, 0), P(5.75, 0, 0), P(5.75, 0, 1.45), P(5.0, 0, 1.45)], '#B9783A', EDGE, 1.4)
     const [kx, ky] = P(5.62, 0, 0.72); g.fillStyle = '#F5D27A'; g.beginPath(); g.arc(kx, ky, 2.2, 0, 7); g.fill()
@@ -187,6 +205,35 @@ export function makeFlat(host: HTMLElement, o: FlatOpts = {}): Flat {
     const [x, y] = thingXY(sofa), k = sofa.big === false ? 0.72 : 1
     return [x + 0.15 * k, y + 0.05, DIM[sofa.k][2] * k * 0.55]
   }
+  // гость: SVG-кукла ростом h (в клетках), подпрыгивает при ходьбе и радуется; в руках цветы или подарок
+  function drawGuest(g, q, time) {
+    const img = q.img
+    if (!img.complete || !img.naturalWidth) return false
+    const h = cam.s * q.h, w = h * 120 / 220, bob = q.walk ? Math.abs(Math.sin(time * 9)) * cam.s * 0.06 : Math.max(0, Math.sin(time * 4 + q.ph)) * cam.s * 0.04
+    const [X, Y0] = P(q.x, q.y), Y = Y0 - bob
+    g.save(); g.globalAlpha = q.a
+    g.globalAlpha = q.a * 0.2; g.fillStyle = '#3A2412'; g.beginPath(); g.ellipse(X, Y0, w * 0.32, w * 0.1, 0, 0, 7); g.fill(); g.globalAlpha = q.a
+    g.drawImage(img, X - w / 2, Y - h, w, h)
+    const hx = X, hy = Y - h * 0.31
+    if (q.hold === 'flowers') {
+      // букет: бумажный кулёк и три цветка над руками
+      const u = h * 0.06
+      poly(g, [[hx - u * 0.5, hy + u * 1.4], [hx - u * 2, hy - u * 1.2], [hx + u * 2, hy - u * 1.2], [hx + u * 0.5, hy + u * 1.4]], '#FFF4DE', EDGE, 1.1)
+      g.strokeStyle = '#2E8B57'; g.lineWidth = 1.4
+      for (const [dx, dy, c] of [[-1.3, -2.6, '#E01A3C'], [0.1, -3.3, '#F5B820'], [1.4, -2.5, '#F0506C']]) {
+        g.beginPath(); g.moveTo(hx, hy - u); g.lineTo(hx + dx * u, hy + dy * u); g.stroke()
+        g.fillStyle = c; g.beginPath(); g.arc(hx + dx * u, hy + dy * u, u * 0.95, 0, 7); g.fill(); g.strokeStyle = EDGE; g.lineWidth = 1; g.stroke(); g.strokeStyle = '#2E8B57'; g.lineWidth = 1.4
+        g.fillStyle = '#FFE08A'; g.beginPath(); g.arc(hx + dx * u, hy + dy * u, u * 0.32, 0, 7); g.fill()
+      }
+    } else if (q.hold === 'gift') {
+      const b = h * 0.2
+      g.fillStyle = '#E01A3C'; g.strokeStyle = EDGE; g.lineWidth = 1.2; g.fillRect(hx - b / 2, hy - b * 0.75, b, b * 0.8); g.strokeRect(hx - b / 2, hy - b * 0.75, b, b * 0.8)
+      g.fillStyle = '#F5B820'; g.fillRect(hx - b * 0.08, hy - b * 0.75, b * 0.16, b * 0.8)
+      g.beginPath(); g.ellipse(hx - b * 0.16, hy - b * 0.82, b * 0.16, b * 0.09, -0.4, 0, 7); g.ellipse(hx + b * 0.16, hy - b * 0.82, b * 0.16, b * 0.09, 0.4, 0, 7); g.fill(); g.stroke()
+    }
+    g.restore()
+    return true
+  }
   function frame(g, dt, time, size) {
     let moving = false
     // свет в обставленных комнатах — тёплое пятно на полу
@@ -195,8 +242,19 @@ export function makeFlat(host: HTMLElement, o: FlatOpts = {}): Flat {
       const r = ROOMS[id], [cx, cy] = P((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2)
       const rad = cam.s * Math.min(r.x1 - r.x0, r.y1 - r.y0) * 0.75
       const gr = g.createRadialGradient(cx, cy, 2, cx, cy, rad)
-      gr.addColorStop(0, `rgba(255,214,90,${0.34 * glowT})`); gr.addColorStop(1, 'rgba(255,214,90,0)')
+      gr.addColorStop(0, `rgba(255,214,90,${(party ? 0.46 : 0.34) * glowT})`); gr.addColorStop(1, 'rgba(255,214,90,0)')
       g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy, rad, rad * cam.SIN, 0, 0, 7); g.fill()
+    }
+    // куда ставить: пол комнаты мягко светится по контуру (первые секунды пульсирует, потом горит ровно)
+    if (aimRoom) {
+      aimT += dt; const pulse = aimT < 2.4 ? 0.5 + 0.5 * Math.sin(aimT * 6) : 0.75
+      if (aimT < 2.4) moving = true
+      const r = ROOMS[aimRoom], in_ = 0.06, q = [P(r.x0 + in_, r.y0 + in_), P(r.x1 - in_, r.y0 + in_), P(r.x1 - in_, r.y1 - in_), P(r.x0 + in_, r.y1 - in_)]
+      g.save(); g.lineJoin = 'round'
+      g.globalAlpha = 0.16 + 0.1 * pulse; poly(g, q, '#FFE08A', null)
+      g.globalAlpha = 0.22 + 0.2 * pulse; poly(g, q, null, '#F5B820', 9)
+      g.globalAlpha = 0.6 + 0.4 * pulse; poly(g, q, null, '#F5B820', 2.6)
+      g.restore()
     }
     // промах: комната вздрагивает красным
     for (const [id, s] of Object.entries(shakes)) {
@@ -237,16 +295,19 @@ export function makeFlat(host: HTMLElement, o: FlatOpts = {}): Flat {
       if (w.p >= 1) { bom.walk = null; bom.step = 0; w.done?.() }
     }
     if (bom.hop > 0) { bom.hop = Math.max(0, bom.hop - dt * 2.6); moving = true }
-    const [bx, by] = P(bom.x, bom.y, Math.sin(bom.hop * Math.PI) * 0.35)
-    bomSprite.draw(g, bx, by, bom.dir, bom.step, cam.s / 34)
-    // новоселье: гости и лёгкое покачивание гирлянды
-    if (party) {
-      moving = true
-      const [gx, gy] = P(2.1, 1.6)
-      g.fillStyle = '#FFFDF6'; g.strokeStyle = EDGE; g.lineWidth = 1.2
-      for (let i = 0; i < 2; i++) { const [px, py] = P(1.4 + i * 0.9, 1.55 + i * 0.2), b = Math.sin(time * 6 + i) * 2; bomSprite.draw(g, px, py - Math.max(0, b), i ? 1 : 0, 0, cam.s / 40) }
-      void gx; void gy
+    // Бомбора и гости — по глубине (дальние раньше)
+    const people = [{ d: bom.x + bom.y, f: () => { const [bx, by] = P(bom.x, bom.y, Math.sin(bom.hop * Math.PI) * 0.35); bomSprite.draw(g, bx, by, bom.dir, bom.step, cam.s / 34) } }]
+    for (const q of guests) {
+      if (q.walk) {
+        const w = q.walk; w.p = Math.min(1, w.p + dt / w.dur); moving = true
+        q.x = lerp(w.x0, w.x1, w.p); q.y = lerp(w.y0, w.y1, w.p)
+        if (w.p >= 1) { q.walk = null; w.done?.() }
+      }
+      if (q.a < 1) { q.a = Math.min(1, q.a + dt * 3); moving = true }
+      people.push({ d: q.x + q.y, f: () => { if (!drawGuest(g, q, time)) moving = true } })
     }
+    people.sort((a, b) => a.d - b.d).forEach(p => p.f())
+    if (party) moving = true
     // искры
     for (let i = sparks.length - 1; i >= 0; i--) {
       const s = sparks[i]; s.t += dt
@@ -270,7 +331,13 @@ export function makeFlat(host: HTMLElement, o: FlatOpts = {}): Flat {
   }
   const scene = createScene(wrap, {
     reduced, className: 'hcv',
-    layout(size) { cam = isoCamera(size.W, size.H, { w: WX, d: WY, up: WALL, sin: 0.56, pad: 8 }); placeHots() },
+    layout(size) {
+      // высокое поле (390×844): смотрим чуть сверху — квартира выше и занимает высоту, а не плавает посередине
+      // и стены выше: окна крупнее, сверху меньше пустоты
+      const k = size.H / Math.max(1, size.W), sin = k > 1 ? clamp(0.56 + (k - 1) * 0.36, 0.56, 0.74) : 0.56
+      wall = k > 1 ? clamp(WALL + (k - 1) * 2.2, WALL, 2.9) : WALL
+      cam = isoCamera(size.W, size.H, { w: WX, d: WY, up: wall, sin, pad: 8 }); placeHots()
+    },
     paint, frame,
   })
   const R = makeRewards(scene, {})
@@ -329,19 +396,33 @@ export function makeFlat(host: HTMLElement, o: FlatOpts = {}): Flat {
     shake(room) { shakes[room] = 1; tone(160, 0.14, 'square', 0.06, 110); scene.touch() },
     light(room, on = true) { if (on) lit.add(room); else lit.delete(room); glowT = 0; scene.repaint() },
     async party() {
-      party = 1; R.dusk(true)
-      const [a, b, c] = [P(0, 0.3, WALL), P(0, WY - 0.3, WALL), P(WX - 0.3, 0, WALL)]
+      // не вечерняя дымка, а наоборот: квартира теплее и ярче — закат в окнах, свет во всех комнатах
+      party = 1; aimRoom = null; wrap.parentElement?.classList.add('hparty')
+      const [a, b, c] = [P(0, 0.3, wall), P(0, WY - 0.3, wall), P(WX - 0.3, 0, wall)]
       R.garland(a, b, 9); R.garland(a, c, 10)
       for (const id of ROOM_IDS) lit.add(id)
+      // гости: Нино и соседка с подарком уже в гостиной, мама Нино входит в дверь (кв. 12) с цветами
+      const guest = (img, h, x, y, hold, a0 = 0) => { const q = { img, h, x, y, hold, a: reduced ? 1 : a0, ph: guests.length * 1.7, walk: null }; guests.push(q); return q }
+      guest(svgImage(ART.nino), 1.4, 1.75, 1.95, null)
+      guest(svgImage(NEIGHBOUR), 1.5, 2.65, 2.2, 'gift')
+      const mama = guest(svgImage(ART.mama), 1.5, 5.37, 0.12, 'flowers')
       glowT = 0; scene.repaint(); tone(523, 0.12, 'triangle', 0.1); setTimeout(() => tone(659, 0.12, 'triangle', 0.1), 140); setTimeout(() => tone(784, 0.2, 'triangle', 0.1), 280)
+      const enter = new Promise(res => {
+        if (reduced) { mama.x = 4.15; mama.y = 1.8; return res() }
+        mama.walk = { x0: 5.37, y0: 0.12, x1: 4.15, y1: 1.8, p: 0, dur: 1.3 / sceneSpeed(), done: res }
+      })
+      void walkTo(4.85, 2.15)
+      scene.touch()
       await new Promise(r => setTimeout(r, reduced ? 50 : 700 / sceneSpeed()))
       const [fx, fy] = P(3, 2.5, 1.4); R.fireworks(fx, fy); R.confettiOver()
-      await new Promise(r => setTimeout(r, reduced ? 50 : 900 / sceneSpeed()))
+      await enter; bom.hop = 1; bom.dir = 1; scene.touch()
+      await new Promise(r => setTimeout(r, reduced ? 50 : 400 / sceneSpeed()))
     },
+    aim(room) { if (room === aimRoom) return; aimRoom = room && ROOMS[room] ? room : null; aimT = 0; scene.touch() },
     hop() { bom.hop = 1; scene.touch() },
     sparkle,
     things: () => list.map(t => ({ ...t })),
-    state: () => ({ things: list.map(({ k, big, old, room }) => ({ k, big, old, room })), lit: [...lit], boxes: boxesLeft(), party: !!party, size: [scene.size.W, scene.size.H] }),
+    state: () => ({ aim: aimRoom, guests: guests.length, things: list.map(({ k, big, old, room }) => ({ k, big, old, room })), lit: [...lit], boxes: boxesLeft(), party: !!party, size: [scene.size.W, scene.size.H] }),
     pose: () => `bom@${bom.x.toFixed(1)},${bom.y.toFixed(1)} things=${list.length} lit=${lit.size}`,
     demo(on) { demo = on; if (on) { void walkTo(4.5, 3.6).then(() => walkTo(1.2, 1.2)).then(() => walkTo(2.4, 3.4)) } scene.touch() },
     destroy() { scene.destroy(); wrap.remove() },

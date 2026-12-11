@@ -9,11 +9,12 @@
 
 /* квартира */
 .md .hhost { position: relative; flex: 1 1 auto; min-height: 150px; max-height: calc((min(100vw, 440px) - 32px) * 0.95); border-radius: 18px; overflow: hidden; background: radial-gradient(120% 90% at 50% 10%, #FFF8E8, #F2DDB4); border: 2px solid var(--ink); }
+.md .hhost.hparty { background: radial-gradient(120% 90% at 50% 15%, #FFF3D2, #F8CF8C 70%, #EFAE66); transition: background .6s; }
 .md .hscene { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
 .md .hscene canvas { display: block; }
 .md .hhot { position: absolute; z-index: 2; padding: 0; margin: 0; border: 0; background: transparent; touch-action: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
 .md .hhot:focus-visible { outline: 2px solid var(--navy); }
-.md .hhot[data-go] { background: rgb(245 184 32 / .16); }
+/* куда ставить — светится пол комнаты на холсте (Flat.aim), сама кнопка прозрачная */
 .md .hsign { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; padding: 2px 7px; border-radius: 10px; background: rgb(255 253 246 / .92); border: 1.5px solid var(--ink); pointer-events: none; line-height: 1.05; white-space: nowrap; }
 .md .hsign b { font: 800 13px var(--f-ka); }
 .md .hsign small { font: 600 10px var(--f-ui); color: var(--ink-hint); }
@@ -80,3 +81,15 @@
 .md .hcongrats small { font: 600 13px var(--f-ui); color: var(--ink-hint); }
 /* фраза из двух слов («მესამე სართულზე») в мультике не вылезает за край: переносится по словам */
 .md .tword:has(> i.pre + b.sp) { flex-wrap: wrap; justify-content: center; max-width: 100%; font-size: 30px; }
+/* высокий экран (390×844 и выше): квартира и домофон занимают всю высоту под фразой, без пустоты внизу */
+@media (min-height: 760px) {
+  .md .hhost { max-height: none; }
+  .md .hbox { max-height: none; margin: 0; }
+  .md .hkey { font-size: 22px; }
+  .md .hfloor { width: 56px; height: 56px; font-size: 22px; }
+  .md .hbtns { gap: 10px; }
+  .md .htower { flex-basis: 72px; }
+  .md .htray { min-height: 88px; }
+  .md .hcard { width: 88px; height: 88px; }
+  .md .hpurse { padding: 4px 0 2px; }
+}
