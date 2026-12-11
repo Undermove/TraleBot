@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { skillsLine } from './skills'
 import type { Screen } from '../types'
 import { PRO_MODULE_IDS } from '../types'
 import ProBadge from '../components/ProBadge'
@@ -147,7 +148,7 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
     return (
       <button type="button" key={id} className={`cl-row${next ? ' cl-next' : ''}`} data-testid={`module-tile-${id}`} onClick={() => onOpen(m)}>
         <span className={`cl-ic ${done ? 'cl-done' : accentOf(id)}${locked ? ' cl-locked' : ''}`}>{MODULE_ICONS[id] ?? m.module.title[0]}</span>
-        <span className="cl-tx"><b>{m.module.title}</b><span>{MODULE_PROMISES[id] ?? m.module.description}</span></span>
+        <span className="cl-tx"><b>{m.module.title}</b><span>{skillsLine(id) ?? MODULE_PROMISES[id] ?? m.module.description}</span></span>
         {m.byExam ? <span className="cl-exam" data-testid={`module-by-exam-${id}`} aria-label="пройден по рубежу"><Tick /></span>
           : locked ? <ProBadge /> : <Ring done={m.done} total={m.total} accent={accentOf(id)} />}
         {next && !locked && <span className="cl-go">Продолжить · урок {m.done + 1}</span>}

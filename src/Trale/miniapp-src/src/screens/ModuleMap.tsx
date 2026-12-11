@@ -1,4 +1,5 @@
 import React from 'react'
+import { MODULE_SKILLS } from '../course/skills'
 import Header from '../components/Header'
 import KilimProgress from '../components/KilimProgress'
 import ModulePhraseBanner from '../components/ModulePhraseBanner'
@@ -146,9 +147,18 @@ export default function ModuleMap({
               <div className="font-sans text-[22px] font-extrabold text-jewelInk leading-tight">
                 {module.title}
               </div>
-              <div className="mt-1 font-sans text-[13px] text-jewelInk-mid leading-snug">
-                {module.description}
-              </div>
+              {MODULE_SKILLS[module.id] ? (
+                <div className="mt-2 font-sans text-[13px] text-jewelInk-mid leading-snug" data-testid="module-skills">
+                  <div className="font-bold text-jewelInk">Ты научишься</div>
+                  <ul className="mt-1 space-y-0.5">
+                    {MODULE_SKILLS[module.id].map((t) => <li key={t}>· {t}</li>)}
+                  </ul>
+                </div>
+              ) : (
+                <div className="mt-1 font-sans text-[13px] text-jewelInk-mid leading-snug">
+                  {module.description}
+                </div>
+              )}
             </div>
           </div>
 

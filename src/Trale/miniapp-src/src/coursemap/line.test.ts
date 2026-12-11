@@ -21,11 +21,14 @@ describe('линия курса из каталога', () => {
     expect(REGISTRY_IDS.map((m) => m.id)).toContain('alphabet-progressive')
   })
 
-  it('каждый модуль каталога достижим с карты и ни один не остался без места в таблице', () => {
+  it('каждый модуль каталога стоит в таблице; старые темы видны только на станциях без своих уроков', () => {
     const { line, unplaced } = buildLine(catalogOf(REGISTRY_IDS), {})
     const reachable = reachableModules(line)
-    for (const m of REGISTRY_IDS) expect(reachable.has(m.id), `модуль ${m.id} не виден с карты`).toBe(true)
     expect(unplaced).toEqual([])
+    for (const st of stationsOf(line)) if (st.lessons.length) expect(st.exits, `на улице «${st.title}» остались старые темы`).toEqual([])
+    // свои модули станций видны всегда, старые темы станций с новыми уроками — нет (решение юзера 11.12)
+    for (const d of COURSE_LINE) if (!('exam' in d)) for (const id of d.main) if (REGISTRY_IDS.some((m) => m.id === id)) expect(reachable.has(id), id).toBe(true)
+    expect(reachable.has('pronouns')).toBe(false)
     // Каждый модуль стоит ровно на одной станции.
     const seen = stationsOf(line).flatMap((s) => [...new Set(s.lessons.map((l) => l.moduleId)), ...s.exits.map((x) => x.id)])
     expect(new Set(seen).size).toBe(seen.length)
@@ -33,16 +36,18 @@ describe('линия курса из каталога', () => {
     expect(reachable.has('my-vocabulary')).toBe(false)
   })
 
-  it('уроков на карте столько же, сколько в каталоге', () => {
+  it('уроков на карте столько же, сколько у видимых с карты модулей', () => {
     const { line } = buildLine(catalogOf(REGISTRY_IDS), {})
+    const reachable = reachableModules(line)
     const onMap = stationsOf(line).reduce((s, st) => s + st.lessons.length + st.exits.reduce((a, x) => a + x.total, 0), 0)
-    expect(onMap).toBe(REGISTRY_IDS.reduce((s, m) => s + m.lessons, 0))
+    expect(onMap).toBe(REGISTRY_IDS.filter((m) => reachable.has(m.id)).reduce((s, m) => s + m.lessons, 0))
   })
 
-  it('незнакомый модуль ложится старой темой на запасную станцию и попадает в unplaced', () => {
+  it('незнакомый модуль попадает в unplaced; на запасной станции свои уроки, поэтому на улицу он не встаёт', () => {
     const { line, unplaced } = buildLine(catalogOf([...REGISTRY_IDS, { id: 'brand-new', lessons: 3 }]), {})
     expect(unplaced).toEqual(['brand-new'])
-    expect(stationOfModule(line, 'brand-new')?.id).toBe(FALLBACK_STATION)
+    expect(stationsOf(line).find((s) => s.id === FALLBACK_STATION)!.lessons.length).toBeGreaterThan(0)
+    expect(stationOfModule(line, 'brand-new')).toBeNull()
   })
 
   it('десять станций по лестнице и четыре рубежа', () => {
@@ -61,7 +66,7 @@ describe('линия курса из каталога', () => {
     expect(meet.done).toBe(4)
     expect(meet.lessons[0]).toMatchObject({ moduleId: 'intro', lessonId: 1, passed: true })
     expect(meet.lessons[33]).toMatchObject({ moduleId: 'numbers', lessonId: 1, passed: true })
-    expect(meet.exits).toEqual([{ id: 'pronouns', title: 'pronouns', ka: 'ნაცვალსახელები', done: 2, total: 6 }])
+    expect(meet.exits).toEqual([])
   })
 
   it('станция без своих уроков строится, но её старые темы открыты; пройденной она не считается', () => {
@@ -94,7 +99,7 @@ describe('линия курса из каталога', () => {
     expect(withPassedExams({}, { A1: 'x' }, 'A1').passedExams).toEqual([])
   })
 
-  it('«Город»: «По городу» и «Кафе и рынок» — собственные уроки станции, прежние темы стоят рядом', () => {
+  it('«Город»: «По городу» и «Кафе и рынок» — собственные уроки станции, прежних тем на улице нет', () => {
     expect(REGISTRY_IDS.map((m) => m.id)).toEqual(expect.arrayContaining(['city', 'city-food']))
     const { line } = buildLine(catalogOf(REGISTRY_IDS), { city: [1, 2], 'city-food': [1] })
     const city = stationsOf(line).find((s) => s.id === 'city')!
@@ -102,7 +107,7 @@ describe('линия курса из каталога', () => {
     expect([...new Set(city.lessons.map((l) => l.moduleId))]).toEqual(['city', 'city-food'])
     expect(city.total).toBe(15 + 15)
     expect(city.done).toBe(3)
-    expect(city.exits.map((x) => x.id)).toEqual(expect.arrayContaining(['cafe', 'taxi', 'shopping', 'cases', 'postpositions', 'adjectives']))
+    expect(city.exits).toEqual([])
     // рубеж A1 «Город» не закрывает и его модули не проверяет
     expect(modulesBeforeExam('A1')).not.toContain('city')
     const passed = buildLine(catalogOf(REGISTRY_IDS), {}, { passedExams: ['A1'] }).line

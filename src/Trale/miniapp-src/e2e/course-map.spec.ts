@@ -10,7 +10,7 @@ test.use({ viewport: { width: 390, height: 844 } })
 
 const progress = {
   xp: 120, streak: 3, lastPlayedAtUtc: null, xpSpent: 20, totalTreatsGiven: 0, lastFedAtUtc: null, lastTreatIndex: null,
-  completedLessons: { 'alphabet-progressive': [1, 2], intro: [1], city: [91], cases: [1] } as Record<string, number[]>
+  completedLessons: { 'alphabet-progressive': [1, 2], intro: [1], city: [91], imperfect: [1] } as Record<string, number[]>
 }
 const owner = {
   authenticated: true, isPro: true, isTrialActive: false, trialDaysLeft: 0, hasAccess: true, isOwner: true,
@@ -28,7 +28,8 @@ const catalog = {
     // Номера 91–93 — нарочно вне 1–15: уроки 1–15 настоящего модуля «По городу» открываются сразу игрой
     // (см. тест «Город» ниже), а эти сценарии проверяют обычный путь урока: теория → практика → итог.
     { id: 'city', title: 'Город', emoji: '', description: '', lessons: [lesson(91, 'Такси до центра'), lesson(92, 'Столик на двоих')] },
-    { id: 'cases', title: 'Падежи', emoji: '', description: '', lessons: [lesson(1, 'Куда'), lesson(2, 'Где')] },
+    // прежняя тема на станции без своих уроков («Как было раньше»): на улицах станций с новыми уроками старых тем нет
+    { id: 'imperfect', title: 'Прошедшее длительное', emoji: '', description: '', lessons: [lesson(1, 'Куда'), lesson(2, 'Где')] },
     { id: 'my-vocabulary', title: 'Мой словарь', emoji: '', description: '', lessons: [] }
   ]
 }
@@ -199,15 +200,15 @@ test('карта: станция показывает настоящий про�
   await expect(page.getByTestId('course-map-go')).toBeHidden()
 
   // Запретов нет: на станцию любого уровня можно зайти.
-  await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('before'))
   await idle(page)
   await page.getByTestId('course-map-go').click()
   await expect(page.getByTestId('course-street')).toBeVisible()
   await idle(page)
-  await expect(page.getByTestId('course-street')).toContainText('Падежи')
+  await expect(page.getByTestId('course-street')).toContainText('Прошедшее длительное')
   
 
-  await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-open', 'cmap-station-day', 'cmap-street-city']))
+  await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-open', 'cmap-station-day', 'cmap-street-before']))
 })
 
 test('улица: дом открывает настоящий урок, после урока прогресс виден на улице и на карте', async ({ page }) => {
@@ -385,16 +386,16 @@ test('платный урок без доступа: с улицы, как и в
 test('тема на улице: дом ведёт в прежний модуль целиком, «Назад» возвращает на улицу станции', async ({ page }) => {
   const { taps } = await setup(page)
   await openMap(page)
-  await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('before'))
   await idle(page)
   await page.getByTestId('course-map-go').click()
   await expect(page.getByTestId('course-street')).toBeVisible()
   await idle(page)
-  // Дома 0 и 1 — уроки «Города», дом 2 — тема «Падежи» (пройден 1 урок из 2).
+  // У станции «Как было раньше» своих уроков нет: на её улице одна прежняя тема (пройден 1 урок из 2).
   const houses = await page.evaluate(() => (window as any).__courseMap.hooks.street().houses())
-  expect(houses.map((h: any) => [h.kind, h.moduleId])).toEqual([['lesson', 'city'], ['lesson', 'city'], ['exit', 'cases']])
-  await page.evaluate(() => (window as any).__courseMap.hooks.street().focus(2))
-  await expect(page.getByTestId('course-street-title')).toContainText('Падежи')
+  expect(houses.map((h: any) => [h.kind, h.moduleId])).toEqual([['exit', 'imperfect']])
+  await page.evaluate(() => (window as any).__courseMap.hooks.street().focus(0))
+  await expect(page.getByTestId('course-street-title')).toContainText('Прошедшее длительное')
   await expect(page.getByTestId('course-street-go')).toHaveText('Продолжить тему')
   await page.getByTestId('course-street-go').click()
   // Прежний экран модуля со всеми его уроками.
@@ -403,8 +404,8 @@ test('тема на улице: дом ведёт в прежний модуль
   await page.evaluate(() => (window as any).__back.handler?.())
   await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
   await expect(page.getByTestId('course-street')).toBeVisible()
-  await expect(page.getByTestId('course-street-title')).toContainText('Падежи')
-  await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-old-city']))
+  await expect(page.getByTestId('course-street-title')).toContainText('Прошедшее длительное')
+  await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-old-before']))
 })
 
 test('«что нового» про карту: один раз, с одной кнопкой, которая ведёт на карту', async ({ page }) => {
@@ -523,7 +524,7 @@ test('стенд: кнопки «сдать рубеж», «закрыть ст�
 })
 
 // «Город» с настоящими модулями: «По городу» (city) и «Кафе и рынок» (city-food) — собственные уроки станции.
-test('«Город» на карте ведёт в уроки «По городу» и «Кафе и рынок», прежние темы стоят на той же улице', async ({ page }) => {
+test('«Город» на карте ведёт в уроки «По городу» и «Кафе и рынок», прежних тем на улице нет', async ({ page }) => {
   const many = (n: number, name: string) => Array.from({ length: n }, (_, i) => lesson(i + 1, `${name} ${i + 1}`))
   const real = { ...catalog, modules: [
     ...catalog.modules.filter((m) => m.id !== 'city'),
@@ -549,7 +550,11 @@ test('«Город» на карте ведёт в уроки «По город�
   await idle(page)
   const houses: any[] = await page.evaluate(() => (window as any).__courseMap.hooks.street().houses())
   expect(houses.filter((h) => h.kind === 'lesson').map((h) => h.moduleId)).toEqual([...Array(15).fill('city'), ...Array(15).fill('city-food')])
-  expect(houses.filter((h) => h.kind === 'exit').map((h) => h.moduleId).sort()).toEqual(['cafe', 'cases', 'taxi'])
+  // старых тем на улице станции с новыми уроками нет (решение юзера 11.12)
+  expect(houses.filter((h) => h.kind === 'exit')).toEqual([])
+  // под названием урока — чему научишься в его модуле
+  await expect(page.getByTestId('course-street-learn')).toContainText('Научишься спросить дорогу до банка')
+  await shot(page, '9-street-learn')
   await expect(page.getByTestId('course-house-0')).toHaveAttribute('data-state', 'done')
   await expect(page.getByTestId('course-house-1')).toHaveAttribute('data-state', 'next')
   // номер урока — внутри своего модуля: первый урок «Кафе и рынок» не «Урок 16», а «Кафе и рынок · урок 1»

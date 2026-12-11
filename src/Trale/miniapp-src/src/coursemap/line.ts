@@ -1,3 +1,4 @@
+import { skillsLine } from '../course/skills'
 import type { CatalogDto, ModuleDto } from '../types'
 
 // Курс как одна линия для карты: десять ступеней программы (лестница владельца от 02.12.2026) и четыре арки-рубежа.
@@ -9,7 +10,7 @@ import type { CatalogDto, ModuleDto } from '../types'
 // из ModuleMap.tsx. Новых грузинских слов здесь не добавлять.
 
 /** n — номер урока внутри своего модуля: у второго модуля станции счёт начинается заново. */
-export interface LineLesson { key: string; moduleId: string; moduleTitle: string; n: number; lessonId: number; title: string; passed: boolean }
+export interface LineLesson { key: string; moduleId: string; moduleTitle: string; learn?: string; n: number; lessonId: number; title: string; passed: boolean }
 export interface LineExit { id: string; title: string; ka: string; done: number; total: number }
 export interface LineStation {
   kind: 'station'
@@ -133,12 +134,13 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
       const done = new Set(completedLessons[id] ?? [])
       return m.lessons.map((l, i) => {
         const key = lessonKey(id, l.id)
-        return { key, moduleId: id, moduleTitle: m.title, n: i + 1, lessonId: l.id, title: l.title, passed: closed || (forced ? key !== forced.except : done.has(l.id)) }
+        return { key, moduleId: id, moduleTitle: m.title, learn: skillsLine(id) ?? undefined, n: i + 1, lessonId: l.id, title: l.title, passed: closed || (forced ? key !== forced.except : done.has(l.id)) }
       })
     })
-    const olds = [...d.old, ...(d.id === FALLBACK_STATION ? unplaced : [])]
-    const exits = olds.flatMap((id) => { const m = byId.get(id); return m ? [exit(m)] : [] })
     const open = lessons.length > 0
+    // старые темы стоят на улице только у станций без своих уроков: где есть новые уроки, старые не показываем (решение юзера 11.12)
+    const olds = open ? [] : [...d.old, ...(d.id === FALLBACK_STATION ? unplaced : [])]
+    const exits = olds.flatMap((id) => { const m = byId.get(id); return m ? [exit(m)] : [] })
     const done = lessons.filter((l) => l.passed).length
     line.push({
       kind: 'station', id: d.id, n: d.n, title: d.title, ka: d.ka, can: d.can,
