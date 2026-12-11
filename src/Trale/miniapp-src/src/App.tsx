@@ -6,6 +6,7 @@ import { defaultProgress, onProgressPublished, progressFromDto } from './progres
 import { onOpenLessonModule } from './verbs/family/nav'
 import { resolveEntryScreen, hasEarnedXp, findFirstLesson, lessonEntry } from './entryFlow'
 import { landingFromProfile, landingFromUrl, landingScreen } from './seoLanding'
+import { parseDeepLink } from './deepLink'
 import { api } from './api'
 import Dashboard from './screens/Dashboard'
 import ModuleMap from './screens/ModuleMap'
@@ -92,37 +93,6 @@ const VOCAB_LOCKED: ReadonlySet<'vocab'> = new Set(['vocab'])
 /** Нижний отступ телефона из корня документа. Через переменную, а не чтением значения: Telegram присылает отступ
  * уже после первого показа, и прочитанное один раз число устаревало — кнопки словаря уезжали под панель вкладок. */
 const ROOT_SAFE_BOTTOM = 'var(--safe-b-root)'
-
-// Deep-link routing: a push opens the WebApp at e.g.
-// ?screen=practice&moduleId=…&lessonId=… (or ?screen=feed). Resolve that to a
-// concrete screen — validated against the catalog — so the notification lands on
-// the actual lesson / dashboard, not just "the app".
-function parseDeepLink(catalog: CatalogDto): Screen | null {
-  try {
-    const p = new URLSearchParams(window.location.search)
-    const target = p.get('screen')
-    const moduleId = p.get('moduleId')
-    const lessonIdRaw = p.get('lessonId')
-    const lessonId = lessonIdRaw ? parseInt(lessonIdRaw, 10) : null
-
-    if (target === 'feed') return { kind: 'dashboard' } // Bombora is fed on the dashboard
-    if (target === 'vocabulary') return { kind: 'vocabulary-list' }
-    // ?screen=daily — кнопка сообщения бота о задании дня.
-    if (target === 'daily') return { kind: 'daily' }
-    if (target === 'course') return { kind: 'course' }
-    if (moduleId) {
-      const mod = catalog.modules.find((m) => m.id === moduleId)
-      if (!mod) return null
-      if (lessonId != null && Number.isFinite(lessonId) && mod.lessons.some((l) => l.id === lessonId)) {
-        return { kind: 'practice', moduleId, lessonId }
-      }
-      return { kind: 'module', moduleId }
-    }
-    return null
-  } catch {
-    return null
-  }
-}
 
 /** Отложенные попытки вернуть прокрутку экрана админки. */
 const scrollRetries: ReturnType<typeof setTimeout>[] = []

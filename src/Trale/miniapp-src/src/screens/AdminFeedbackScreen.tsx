@@ -40,7 +40,7 @@ const TITLE = (view: View) => (typeof view === 'object' ? ('thread' in view ? '�
 const SEGMENTS = [{ id: 'threads' as const, name: 'Сообщения' }, { id: 'surveys' as const, name: 'Опросы' }, { id: 'paywall' as const, name: 'Экран покупки' }]
 
 const isThread = (view: View): view is FeedbackThreadView => typeof view === 'object' && 'thread' in view
-const KIND: Record<AdminFeedbackItem['kind'], string> = { message: 'письмо автору', survey: 'ответ в опросе', paywall: 'экран покупки' }
+const KIND: Record<AdminFeedbackItem['kind'], string> = { message: 'письмо автору', survey: 'ответ в опросе', paywall: 'экран покупки', frequency: 'что мешает заниматься' }
 
 const pct = (part: number, whole: number) => (whole > 0 ? `${Math.round((100 * part) / whole)}%` : '—')
 

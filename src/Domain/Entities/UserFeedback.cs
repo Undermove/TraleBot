@@ -45,7 +45,26 @@ public enum UserFeedbackKind
     /// <summary>An answer to one question of a survey broadcast. One row per person per question.</summary>
     Survey = 1,
     /// <summary>Free text from the "Написать автору" screen of the mini-app.</summary>
-    Message = 2
+    Message = 2,
+    /// <summary>"Что мешает заниматься чаще?" on the lesson result screen, asked once of people who study on
+    /// several days (<see cref="StudyFrequencyOptions"/>). The row appears when the question is shown.</summary>
+    StudyFrequency = 3
+}
+
+/// <summary>Answers to "Что мешает заниматься чаще?" — stored as codes, shown in Russian by the mini-app.</summary>
+public static class StudyFrequencyOptions
+{
+    public const string NoTime = "freq_time";
+    public const string Forget = "freq_forget";
+    public const string Boring = "freq_boring";
+    public const string TooHard = "freq_hard";
+    public const string Done = "freq_done";
+    /// <summary>In the person's own words — they are in <see cref="UserFeedback.Text"/>.</summary>
+    public const string Other = "freq_other";
+    /// <summary>«Не сейчас»: the question is not shown again.</summary>
+    public const string Skip = "freq_skip";
+
+    public static readonly IReadOnlyList<string> All = [NoTime, Forget, Boring, TooHard, Done, Other, Skip];
 }
 
 /// <summary>Answers to "Что смутило?" — stored as codes, shown in Russian by the mini-app.</summary>

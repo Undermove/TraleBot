@@ -88,6 +88,79 @@ public class UserFeedbackService(ITraleDbContext db, ILoggerFactory loggerFactor
         return FeedbackOutcome.Saved;
     }
 
+    /// <summary>"Что мешает заниматься чаще?" goes to people who studied on at least this many different days…</summary>
+    public const int StudyQuestionMinDays = 2;
+
+    /// <summary>…within this many last days.</summary>
+    public const int StudyQuestionWindowDays = 14;
+
+    /// <summary>
+    /// Whether "Что мешает заниматься чаще?" may be shown to this person: has done lessons, studied on
+    /// <see cref="StudyQuestionMinDays"/>+ different days (UTC) within the last <see cref="StudyQuestionWindowDays"/>
+    /// days (the mini-app's activity log, the same as the streak calendar) and has never been shown it.
+    /// </summary>
+    public async Task<bool> IsStudyQuestionDueAsync(Guid userId, DateTime nowUtc, CancellationToken ct)
+    {
+        if (await db.UserFeedback.AnyAsync(f => f.UserId == userId && f.Kind == UserFeedbackKind.StudyFrequency, ct))
+            return false;
+
+        var progress = await db.MiniAppUserProgresses.AsNoTracking()
+            .Where(p => p.UserId == userId)
+            .Select(p => new { p.CompletedLessonsJson, p.ActivityDaysJson })
+            .FirstOrDefaultAsync(ct);
+        if (progress == null || progress.CompletedLessonsJson is "{}" or "null" or "") return false;
+
+        var since = nowUtc.Date.AddDays(-(StudyQuestionWindowDays - 1));
+        var days = Application.MiniApp.Queries.GetActivityDaysQuery.ParseActivityDays(progress.ActivityDaysJson)
+            .Where(d => d >= since)
+            .Select(d => d.Date)
+            .Distinct()
+            .Count();
+        return days >= StudyQuestionMinDays;
+    }
+
+    /// <summary>
+    /// The lesson result screen opened. Returns the id of the question to show, or null when it is not due
+    /// (<see cref="IsStudyQuestionDueAsync"/>). The row is written here, at the show: once per person ever,
+    /// whether they answer or not.
+    /// </summary>
+    public async Task<Guid?> OfferStudyQuestionAsync(Guid userId, DateTime nowUtc, CancellationToken ct)
+    {
+        await using var transaction = await db.BeginTransactionAsync(ct);
+        await db.LockUserFeedbackAsync(userId, ct);
+        if (!await IsStudyQuestionDueAsync(userId, nowUtc, ct)) return null;
+
+        var question = new UserFeedback
+        {
+            Id = Guid.NewGuid(), UserId = userId, Kind = UserFeedbackKind.StudyFrequency, CreatedAtUtc = nowUtc
+        };
+        db.UserFeedback.Add(question);
+        await db.SaveChangesAsync(ct);
+        await transaction.CommitAsync(ct);
+        return question.Id;
+    }
+
+    /// <summary>The answer to a question given out by <see cref="OfferStudyQuestionAsync"/>: a code of
+    /// <see cref="StudyFrequencyOptions"/>; the person's words are kept only with «Другое».</summary>
+    public async Task<FeedbackOutcome> AnswerStudyQuestionAsync(
+        Guid userId, Guid questionId, string? option, string? text, CancellationToken ct)
+    {
+        if (option == null || !StudyFrequencyOptions.All.Contains(option)) return FeedbackOutcome.UnknownOption;
+        text = option == StudyFrequencyOptions.Other ? Clean(text) : null;
+        if (text is { Length: > MaxTextLength }) return FeedbackOutcome.TooLong;
+
+        var question = await db.UserFeedback.FirstOrDefaultAsync(
+            f => f.Id == questionId && f.UserId == userId && f.Kind == UserFeedbackKind.StudyFrequency, ct);
+        if (question == null) return FeedbackOutcome.NotFound;
+
+        question.Option = option;
+        question.Text = text;
+        question.UpdatedAtUtc = DateTime.UtcNow;
+        await db.SaveChangesAsync(ct);
+        _logger.LogInformation("Study question: answer of {User} — {Option}", userId, option);
+        return FeedbackOutcome.Saved;
+    }
+
     private static string? Join(string? first, string? second) =>
         first == null ? second : second == null ? first : $"{first}\n{second}"[..Math.Min(first.Length + 1 + second.Length, MaxTextLength)];
 

@@ -83,7 +83,7 @@ public class GetActivityDaysQuery(ITraleDbContext db)
 
     // ActivityDaysJson is a JSON array of ISO-8601 UTC timestamps written by the
     // mini-app on each played day. Malformed/empty json yields no dates.
-    private static List<DateTime> ParseActivityDays(string? json)
+    internal static List<DateTime> ParseActivityDays(string? json)
     {
         if (string.IsNullOrWhiteSpace(json)) return new();
         try
