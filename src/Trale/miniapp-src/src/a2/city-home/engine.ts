@@ -65,11 +65,11 @@ const EP_ROOM_IN: EpisodeDef = {
     await a.morph({ add: 'ში', to: 'ოთახში', toRu: 'в комнате', toA: 'otakhshi', drag: `Теперь комната: прилепи <b lang="ka">ში</b>` })
     await a.move(50); a.cat('happy')
     a.word('სამზარეულო', 'кухня', 'samzareulo', false)
-    await a.morph({ add: 'ში', to: 'სამზარეულოში', toRu: 'в кухне', toA: 'samzareuloshi', drag: `Кухня кончается на <b lang="ka">ო</b>: прилепи <b lang="ka">ში</b>, ничего не отпадёт` })
+    await a.morph({ add: 'ში', to: 'სამზარეულოში', toRu: 'на кухне', toA: 'samzareuloshi', drag: `Кухня кончается на <b lang="ka">ო</b>: прилепи <b lang="ka">ში</b>, ничего не отпадёт` })
     a.mood('cheer'); a.note(`<b lang="ka">ში</b> — «в». На <b lang="ka">ი</b> слово теряет <b lang="ka">ი</b>, на <b lang="ka">ო</b> и <b lang="ka">ა</b> — нет.`); await a.wait(3200)
   },
 }
-// Урок 8: описание стоит перед вещью и не меняется: большой стол, большая кровать, большое окно — одно დიდი.
+// Урок 8: описание стоит перед вещью и не меняется по роду: большой стол, большая кровать, большое окно — одно დიდი.
 const EP_KIND: EpisodeDef = {
   title: 'Какой?',
   props: [{ id: 'table', ic: 'f_table', x: 66, y: 6, w: 70 }, { id: 'bed', ic: 'f_bed', x: 66, y: 6, w: 74, off: true }, { id: 'win', ic: 'panjara', x: 70, y: 34, w: 54, off: true }],
@@ -247,7 +247,7 @@ const PLAN: LessonFactory[] = [
     { name: 'Квартира: большой или маленький', run: furnish({ asks: [F('magida', 'kitchen', { big: true }), F('magida', 'room', { big: false }), F('satsoli', 'bedroom', { big: true }), F('skami', 'room', { big: false })] }) },
     { name: 'Большой или маленький', run: S.sortRounds({ cards: bigSmall(), zones: BIG_SMALL, intro: 'Посмотри на вещь: она большая или маленькая?' }) },
     { name: 'Нино спрашивает', run: S.ninoStep(N_KIND, chat()) },
-  ], end: { big: 'დიდი მაგიდა', text: 'Описание — перед вещью и не меняется: დიდი стол, დიდი кровать.', items: [...kit.items(['didi', 'patara', 'rogori']), item('didiMagida', 'f_table')] } }),
+  ], end: { big: 'დიდი მაგიდა', text: 'Описание — перед вещью и не меняется по роду: დიდი стол, დიდი кровать.', items: [...kit.items(['didi', 'patara', 'rogori']), item('didiMagida', 'f_table')] } }),
 
   () => ({ act: 1, title: 'Новый и старый', sub: 'ახალი, ძველი', levels: [
     { review: true, name: 'Из «Кафе и рынка»: дёшево или дорого', run: recall.cityFood.cheap() },

@@ -33,7 +33,7 @@ const WORDS: Record<string, Word> = {
   sadzinebeli: { ka: 'საძინებელი', ru: 'спальня', tags: T },
   abazana: { ka: 'აბაზანა', ru: 'ванная', tags: T },
   otakhshi: { ka: 'ოთახში', ru: 'в комнате', ic: 'otakhi' },
-  samzareuloshi: { ka: 'სამზარეულოში', ru: 'в кухне', ic: 'samzareulo' },
+  samzareuloshi: { ka: 'სამზარეულოში', ru: 'на кухне', ic: 'samzareulo' },
   sadzinebelshi: { ka: 'საძინებელში', ru: 'в спальне', ic: 'sadzinebeli' },
   abazanashi: { ka: 'აბაზანაში', ru: 'в ванной', ic: 'abazana' },
   magida: { ka: 'მაგიდა', ru: 'стол', ic: 'f_table', a: 'plans-requests:magida', tags: T },
@@ -79,7 +79,7 @@ export interface FurnishAsk { thing: string; room: string; big?: boolean; old?: 
 const adjOf = (a: FurnishAsk) => a.big === true ? 'didi' : a.big === false ? 'patara' : a.old === true ? 'dzveli' : a.old === false ? 'akhali' : ''
 /** Ключ записи просьбы: «комната в …» (only) или «f_вещь_комната[_прилагательное]». */
 export const furnishKey = (a: FurnishAsk): string => a.only ? ROOM_OF[a.room].in : ['f', a.thing, a.room, adjOf(a)].filter(Boolean).join('_')
-// «В кухне большой стол»: სამზარეულოში არის დიდი მაგიდა ⚑ (образец — «სამზარეულოში არის მაგიდა», «Ирбахи» A1, с. 133)
+// «На кухне большой стол»: სამზარეულოში არის დიდი მაგიდა ⚑ (образец — «სამზარეულოში არის მაგიდა», «Ирбахи» A1, с. 133)
 const furnishText = (a: FurnishAsk): PhraseData => {
   const adj = adjOf(a), w = WORDS[a.thing], r = WORDS[ROOM_OF[a.room].in]
   return { ka: `${r.ka} არის ${adj ? WORDS[adj].ka + ' ' : ''}${w.ka}`, ru: `${r.ru} — ${adj ? WORDS[adj].ru + ' ' : ''}${w.ru}`.replace(/ большой (кровать)/, ' большая $1').replace(/ маленький (кровать)/, ' маленькая $1').replace(/ новый (кровать)/, ' новая $1').replace(/ старый (кровать)/, ' старая $1') }
