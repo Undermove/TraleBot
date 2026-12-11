@@ -140,24 +140,24 @@ const EP_DAYS: EpisodeDef = {
     a.split([[{ t: 'ორ', kind: 'pre', ru: 'два' }, { t: 'შაბათი', kind: 'mid', ru: 'пн' }], [{ t: 'სამ', kind: 'pre', ru: 'три' }, { t: 'შაბათი', kind: 'mid', ru: 'вт' }]])
     await a.wait(2400)
     a.split([[{ t: 'ოთხ', kind: 'pre', ru: 'четыре' }, { t: 'შაბათი', kind: 'mid', ru: 'ср' }], [{ t: 'ხუთ', kind: 'pre', ru: 'пять' }, { t: 'შაბათი', kind: 'mid', ru: 'чт' }]])
-    a.note(`Числа ты знаешь — дни уже тоже. Особняком только пятница: ${`<b lang="ka">${DATA.WORDS.paraskevs.nom}</b>`}.`); await a.wait(2800)
+    a.note(`Числа ты знаешь — дни уже тоже. Особняком пятница и воскресенье: ${`<b lang="ka">${DATA.WORDS.paraskevs.nom}</b>`}, ${`<b lang="ka">${DATA.WORDS.kviras.nom}</b>`}.`); await a.wait(2800)
     a.unnote(); a.word(DATA.WORDS.khutshabats.nom as string, 'четверг')
     await a.morph({ add: 'ს', to: ka('khutshabats'), toRu: 'в четверг', toA: 'khutshabats', drag: 'А «в четверг»? Прилепи <b lang="ka">ს</b> на конец' })
     a.note(`«Когда?» — с ${'<b lang="ka">ს</b>'} на конце: ${b('shabats')}, ${b('kviras')}, ${b('khutshabats')}.`)
   },
 }
-// Урок 12: არ — не хочу или просто нет; ვერ — не могу
+// Урок 12: არ — просто «не»; ვერ — не могу
 const EP_CANT: EpisodeDef = {
   title: 'Не смогу', calendar: 1, cat: { x: 86 },
   props: [{ id: 'busy', ic: 'pt_busy', x: 60, y: 6, w: 78, off: true }],
   async run(a) {
     a.at(26); a.word(ka('moval'), 'я приду', 'moval'); a.catSay(`<b lang="ka">${ka('rodis_mokhval')}</b>`, 'rodis_mokhval'); await a.wait(1500)
     await a.prefix({ add: 'არ', to: ka('ar_moval'), toRu: 'я не приду', toA: 'ar_moval', space: true, drag: 'Бомбора занят. Прилепи <b lang="ka">არ</b> — «не»' })
-    a.catHush(); a.cat('sad'); a.note(`${b('ar_moval')} — «не приду». Звучит как «не хочу» — кот загрустил.`); await a.wait(2400)
+    a.catHush(); a.cat('sad'); a.note(`${b('ar_moval')} — «не приду»: просто «не», сам так решил. Кот загрустил.`); await a.wait(2400)
     a.unnote(); a.show('busy'); a.pose('point'); a.word(ka('moval'), 'я приду')
     await a.prefix({ add: 'ვერ', to: ka('ver_moval'), toRu: 'я не смогу прийти', toA: 'ver_moval', space: true, choice: ['არ', 'არა', 'ვერ'],
-      why: { 'არ': 'Так снова выйдет «не хочу». А у Бомборы гора дел — он не может', 'არა': '<b lang="ka">არა</b> — это «нет» отдельным словом. Перед действием его не ставят' }, drag: 'У Бомборы гора дел. Как сказать «не могу»?' })
-    a.cat('happy'); a.pose('rest'); a.note('<b lang="ka">არ</b> — не хочу или просто нет. <b lang="ka">ვერ</b> — не могу. Так отказывают вежливо.'); await a.wait(2600)
+      why: { 'არ': 'Так снова выйдет просто «не приду». А у Бомборы гора дел — он не может', 'არა': '<b lang="ka">არა</b> — это «нет» отдельным словом. Перед действием его не ставят' }, drag: 'У Бомборы гора дел. Как сказать «не могу»?' })
+    a.cat('happy'); a.pose('rest'); a.note('<b lang="ka">არ</b> — просто «не»: не приду. <b lang="ka">ვერ</b> — не могу. Так отказывают вежливо.'); await a.wait(2600)
     a.unnote()
     await a.prefix({ add: 'სამწუხაროდ,', to: ka('sorry_cant'), toRu: 'к сожалению, не смогу прийти', toA: 'sorry_cant', space: true, drag: 'Ещё вежливее: прилепи «к сожалению» в начало' })
     a.cat('cheer')
@@ -192,7 +192,7 @@ const heCards = (n: number) => pick([
 const gap = (k: string, noun: string) => ka(k).replace(noun, `${noun.replace(/ს$/, '')}<span class="gap"></span>`)
 const sCards = (): SortCard[] => kit.shuffle([
   { ic: 'pt_cup', frame: gap('qavas_vsvam', 'ყავას'), ru: 'я пью кофе', side: 'l' as const, why: `Сейчас — с <b lang="ka">ს</b>: ${b('qavas_vsvam')}`, audio: 'qavas_vsvam' },
-  { ic: 'pt_cup_p', frame: gap('qava_davlie', 'ყავა'), ru: 'я выпил кофе', side: 'r' as const, why: `Сделал — и <b lang="ka">ს</b> отпала: ${b('qava_davlie')}`, audio: 'qava_davlie' },
+  { ic: 'pt_cup_p', frame: gap('qava_davlie', 'ყავა'), ru: 'я выпил кофе', side: 'r' as const, why: `Сделал — вещь как в словаре: ${b('qava_davlie')}`, audio: 'qava_davlie' },
   { ic: 'pt_cup_f', frame: gap('qavas_davlev', 'ყავას'), ru: 'я выпью кофе', side: 'l' as const, why: `Завтра вещь снова с <b lang="ka">ს</b>, как сейчас: ${b('qavas_davlev')}`, audio: 'qavas_davlev' },
   { ic: 'pt_letter', frame: gap('tserils_vtser', 'წერილს'), ru: 'я пишу письмо', side: 'l' as const, why: `Сейчас — с <b lang="ka">ს</b>: ${b('tserils_vtser')}`, audio: 'tserils_vtser' },
   { ic: 'pt_letter_f', frame: gap('tserils_davtser', 'წერილს'), ru: 'я напишу письмо', side: 'l' as const, why: `Завтра вещь снова с <b lang="ka">ს</b>: ${b('tserils_davtser')}`, audio: 'tserils_davtser' },
@@ -236,7 +236,7 @@ const N_SAT: NinoStepDef = { cue: 'В субботу отдыхаю', pics: ['md
   bad: { 'კვირას': `${b('kviras')} — в воскресенье. Нужна суббота`, 'ვმუშაობ': 'Это «работаю». А на картинке отдых' }, ru: 'В субботу отдыхаю.', audio: 'md:rest' }
 const N_SORRY: NinoStepDef = { ask: [P_.q_shevkhvdet.ka, 'встретимся завтра?', 'q_shevkhvdet'], cue: 'Не сможешь. Откажи вежливо', slots: ['pol', 'no', 'go'], need: ['სამწუხაროდ', 'ვერ', 'მოვალ'],
   tiles: [['სამწუხაროდ', 'pol'], ['ვერ', 'no'], ['არ', 'no'], ['არა', 'no'], ['მოვალ', 'go']],
-  bad: { 'არ': `${b('ar_moval')} — «не приду»: звучит как «не хочу». Вежливо — <b lang="ka">ვერ</b>`, 'არა': '<b lang="ka">არა</b> — «нет» отдельным словом. Перед действием — <b lang="ka">ვერ</b>' },
+  bad: { 'არ': `${b('ar_moval')} — просто «не приду». Вежливо — <b lang="ka">ვერ</b>: не могу`, 'არა': '<b lang="ka">არა</b> — «нет» отдельным словом. Перед действием — <b lang="ka">ვერ</b>' },
   ru: 'К сожалению, не смогу прийти.', audio: 'sorry_cant', reply: [ka('rodis_mokhval'), 'когда придёшь?'] }
 const N_NOTIME: NinoStepDef = { cue: 'Объясни: у меня нет времени', slots: ['what', 'no', 'verb'], need: ['დრო', 'არ', 'მაქვს'],
   tiles: [['დრო', 'what'], ['არ', 'no'], ['ვერ', 'no'], ['არა', 'no'], ['მაქვს', 'verb']],
@@ -407,7 +407,7 @@ const PLAN: LessonFactory[] = [
     { name: 'Нино зовёт в гости', run: chain(kit.ninoStep(N_SORRY, chat), kit.ninoStep(N_NOTIME, chat)) },
     { name: 'Улица: когда смогу', run: weekStep({ days: 7, plans: [plan('otkhshabats', 'ver_moval'), plan('khutshabats', 'moval'), plan('paraskevs', 'ver_moval'), plan('shabats', 'moval')] }) },
     { name: 'Приду или нет', run: S.sortRounds({ cards: canCards(6), zones: Z_CAN, intro: 'Придёт — влево. Не придёт — вправо' }) },
-  ], end: { big: ka('sorry_cant'), text: 'Ты умеешь отказать вежливо: не «не хочу», а «не могу».', items: kit.items(['ar_moval', 'ver_moval', 'samtsukharod', 'dro_ar']) } } },
+  ], end: { big: ka('sorry_cant'), text: 'Ты умеешь отказать вежливо: не просто «не приду», а «не могу».', items: kit.items(['ar_moval', 'ver_moval', 'samtsukharod', 'dro_ar']) } } },
 
   // 13. Встретимся?
   () => { const chat = kit.chatEl('Нино', 'договариваемся о встрече'); return { act: 2, title: 'Встретимся?', sub: ka('shevkhvdet'), levels: [

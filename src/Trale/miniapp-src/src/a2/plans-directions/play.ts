@@ -232,7 +232,7 @@ for (const [k, w] of Object.entries(DATA.WORDS)) {
   const core = Object.keys(CORES).find((c) => CORES[c].t === w.t && CORES[c].who === w.who)
   if (core) FORMS[`${core}|${w.dir}|${w.here ? 1 : 0}`] = k
 }
-// ⚑ შედი — только там, где стоит в плане (урок 5, карточка и просьба в доме); в шайбу не попадает
+// შედი — только там, где стоит в плане (урок 5, карточка и просьба в доме); в шайбу не попадает
 delete FORMS['დი|in|0']
 export const formOf = (core, dir, here = false) => FORMS[`${core}|${dir}|${here ? 1 : 0}`] ?? null
 const SETS = { 2: ['in', 'out'], 4: ['in', 'out', 'up', 'down'], 5: ['in', 'out', 'up', 'down', 'over'] }

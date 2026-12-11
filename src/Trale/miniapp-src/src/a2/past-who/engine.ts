@@ -139,7 +139,7 @@ const EP_NO_MA: EpisodeDef = {
     await a.prefix({ add: WHO.nino.ka, to: ka('c_nino_tsavida'), toRu: 'Нино ушла', toA: 'c_nino_tsavida', space: true, choice: [WHO.nino.m, WHO.nino.ka],
       why: { [WHO.nino.m]: 'Значок не прилип: «ушла» — без значка' }, drag: 'Нино ушла. Какое слово встанет в начало?' })
     a.gone('nino')
-    a.note('Ушёл, пришёл, вернулся, был — без значка. У остальных дел значок нужен: купил, съел, открыл, проснулся.')
+    a.note('Ушёл, пришёл, вернулся, был — без значка. У дел из этого урока — купил, съел, выпил, открыл, проснулся, заснул — значок нужен.')
     await a.wait(2200); a.unnote()
     a.gone('bag'); a.word(ka('movida'), '…пришла', 'movida')
     await a.prefix({ add: WHO.mom.ka, to: ka('c_mom_movida'), toRu: 'мама пришла', toA: 'c_mom_movida', space: true, choice: [WHO.mom.ka, WHO.mom.m],
@@ -148,7 +148,7 @@ const EP_NO_MA: EpisodeDef = {
     await a.prefix({ add: WHO.nino.m, to: ka('c_nino_dalia'), toRu: 'Нино выпила', toA: 'c_nino_dalia', space: true, choice: [WHO.nino.ka, WHO.nino.m],
       why: { [WHO.nino.ka]: '«Выпила» — это дело: нужен значок' }, drag: 'А теперь: Нино выпила' })
     a.cat('cheer')
-    a.note('Ушёл, пришёл, вернулся, был — без значка. Остальные дела — со значком.')
+    a.note('Ушёл, пришёл, вернулся, был — без значка. У дел из этого урока — купил, съел, выпил, открыл, проснулся, заснул — значок нужен.')
   },
 }
 
@@ -194,7 +194,9 @@ const pair = (l: string, r: string, whyL: string, whyR: string): SortCard[] => [
 const meHe = (pairs: [string, string][]) => pairs.flatMap(([l, r]) => pair(l, r, `«${W[l].ru}»: про себя — с <b lang="ka">ვ</b>`, `«${W[r].ru}»: про другого`))
 const Z = (lc: string, l: string, rc: string, r: string) => ({ l: { cap: lc, ka: l }, r: { cap: rc, ka: r } })
 const ME_SHE = Z('я', ka('tsavedi'), 'она', ka('tsavida')), ME_HE = Z('я', ka('tsavedi'), 'он', ka('tsavida'))
-const CARDS_L1 = () => kit.shuffle(meHe([['tsavedi', 'tsavida'], ['movedi', 'movida'], ['viqavi', 'iqo']]))
+// «ушёл / пришёл»: ვ есть и в წავიდა — различает конец: про себя на ე, про другого на ა
+const endEA = (pairs: [string, string][]) => pairs.flatMap(([l, r]) => pair(l, r, `«${W[l].ru}»: про себя — на <b lang="ka">ე</b>`, `«${W[r].ru}»: про другого — на <b lang="ka">ა</b>`))
+const CARDS_L1 = () => kit.shuffle([...endEA([['tsavedi', 'tsavida'], ['movedi', 'movida']]), ...meHe([['viqavi', 'iqo']])])
 const CARDS_L3 = () => kit.shuffle(meHe([['gavighvidze', 'gaighvidza'], ['davidzine', 'daidzina'], ['davbrundi', 'dabrunda']]))
 const CARDS_L13 = () => kit.shuffle(meHe([['avighe', 'aigho'], ['davde', 'dado'], ['gavaghe', 'gaagho'], ['davkhure', 'dakhura']]))
 const PLAIN_MARK = Z('просто слово', WHO.cat.ka, 'кто сделал', WHO.cat.m)
@@ -418,7 +420,7 @@ const RULES = {
   fix: {
     [ka('movedi')]: [ka('movida'), 'Про другого — на конце <b lang="ka">ა</b>', 'he'], [ka('tsavedi')]: [ka('tsavida'), 'Про другого — на конце <b lang="ka">ა</b>', 'he'],
     [ka('viqavi')]: [ka('iqo'), 'Про другого — <b lang="ka">იყო</b>', 'he'], 'შევჭამე': [ka('shechama'), 'Про другого — без <b lang="ka">ვ</b> и на <b lang="ka">ა</b>', 'he'],
-    'ვიყიდე': [ka('iqida'), 'Про другого — без <b lang="ka">ვ</b> и на <b lang="ka">ა</b>', 'he'], 'პურს': [ka('bread'), 'Сделал — и <b lang="ka">ს</b> отпала', 's'],
+    'ვიყიდე': [ka('iqida'), 'Про другого — без <b lang="ka">ვ</b> и на <b lang="ka">ა</b>', 'he'], 'პურს': [ka('bread'), `Сделал — вещь как в словаре: <b lang="ka">${ka('bread')}</b>`, 's'],
   },
   ru: {
     ...Object.fromEntries(PEOPLE.flatMap(p => [[p.ka, p.ru], [p.m, p.ru]])), ...Object.fromEntries(Object.values(DID).map(d => [d[0], d[1]])),

@@ -54,6 +54,7 @@ const WORDS: Record<string, Word> = {
   retsepti: { ka: 'რეცეპტი', ru: 'рецепт', ic: 'recipe', tags: doc },
   // запись «По городу» — заново не озвучивается
   aptiaqi: { ka: 'აფთიაქი', ru: 'аптека', ic: 'pharmacy', a: 'city:pharmacy', tags: doc },
+  aptiaqi_akhlosaa: { ka: 'აფთიაქი ახლოსაა', ru: 'аптека рядом', ic: 'pharmacy' }, // ответ прохожего в уроке 13
   eqimi: { ka: 'ექიმი', ru: 'врач', ic: 'doctor', tags: doc },
   mchirdeba: { ka: 'მჭირდება', ru: 'мне нужно', ic: 'medicine' },
   eqimi_mchirdeba: { ka: 'ექიმი მჭირდება', ru: 'мне нужен врач', ic: 'doctor', tags: doc },
@@ -75,7 +76,6 @@ const WORDS: Record<string, Word> = {
   // ───── часть III: срочно ─────
   davkarge: { ka: 'დავკარგე', ru: 'я потерял', ic: 'lost', tags: urgent },
   dakarga: { ka: 'დაკარგა', ru: 'он потерял', ic: 'lost' },
-  davikarge: { ka: 'დავიკარგე', ru: 'я заблудился', ic: 'lostmap', tags: urgent },
   vipove: { ka: 'ვიპოვე', ru: 'я нашёл', ic: 'found', tags: urgent },
   pasporti: { ka: 'პასპორტი', ru: 'паспорт', ic: 'passport', tags: urgent },
   sapule: { ka: 'საფულე', ru: 'кошелёк', ic: 'wallet', tags: urgent },
@@ -92,7 +92,7 @@ const WORDS: Record<string, Word> = {
   gamoidzakhet_politsia: { ka: 'გამოიძახეთ პოლიცია', ru: 'вызовите полицию', ic: 'police', tags: urgent },
   saelcho: { ka: 'საელჩო', ru: 'посольство', ic: 'embassy', tags: urgent },
   ar_mesmis: { ka: 'არ მესმის', ru: 'я не понимаю', ic: 'nounder', tags: urgent },
-  nela_gtkhovt: { ka: 'ნელა, გთხოვთ', ru: 'медленнее, пожалуйста', ic: 'slow', tags: urgent }, // ⚑
+  nela_gtkhovt: { ka: 'ნელა, გთხოვთ', ru: 'медленно, пожалуйста', ic: 'slow', tags: urgent }, // ⚑
   nela: { ka: 'ნელა', ru: 'медленно', ic: 'slow' },
   chkara: { ka: 'ჩქარა', ru: 'быстро', ic: 'again' },
   gtkhovt: { ka: 'გთხოვთ', ru: 'пожалуйста', ic: 'thanks' },
@@ -129,7 +129,7 @@ const QUESTIONS: QuestionData[] = [
   { ka: 'რა გტკივათ?', ru: 'что у вас болит?', audio: 'ra_gtkivat', answer: ['ყელი', 'მტკივა'], traps: ['თავი', 'გტკივა', 'მინდა'] },
   { ka: 'სიცხე გაქვთ?', ru: 'у вас температура?', audio: 'sitskhe_gakvt', answer: ['კი', 'სიცხე', 'მაქვს'], traps: ['გაქვს', 'მტკივა'] },
   { ka: '', ru: 'Тебе плохо на улице. Попроси вызвать скорую', answer: ['გამოიძახეთ', 'სასწრაფო', 'გთხოვთ'], traps: ['პოლიცია', 'მომეცით'] },
-  { ka: '', ru: 'Скажи: я потерял телефон', answer: ['ტელეფონი', 'დავკარგე'], traps: ['პასპორტი', 'დავიკარგე', 'დაკარგა'] },
+  { ka: '', ru: 'Скажи: я потерял телефон', answer: ['ტელეფონი', 'დავკარგე'], traps: ['პასპორტი', 'დაკარგა'] },
   { ka: '', ru: 'Прохожий говорит быстро и непонятно. Что скажешь?', answer: ['არ მესმის', 'ნელა', 'გთხოვთ'], traps: ['ჩქარა', 'კარგი'] },
 ]
 

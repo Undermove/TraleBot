@@ -121,7 +121,7 @@ const EP_LETS: EpisodeDef = {
     a.show('cup'); await a.move(46); a.mood('cheer')
     a.note(`${b('modi')} в начале — «давай». Запомни фразу целиком.`); await a.wait(3000); a.unnote()
     a.word('შევხვდეთ', 'давай встретимся', 'shevkhvdet')
-    a.note(`Знакомое из «Завтра»: ${b('shevkhvdet')} — «давай встретимся». Хвост тот же, что у <b lang="ka">დავლიოთ</b>.`); await a.wait(3200)
+    a.note(`Знакомое из «Завтра»: ${b('shevkhvdet')} — «давай встретимся». Та же форма «давай мы…», что у <b lang="ka">დავლიოთ</b>: на конце <b lang="ka">თ</b>.`); await a.wait(3200)
   },
 }
 
@@ -185,9 +185,9 @@ const N_GIVE_PLS: NinoStepDef = { cue: 'Ты в гостях у мамы Нин�
 const N_BREAD: NinoStepDef = { cue: 'Оставь Нино записку: «купи хлеб»', pics: ['puri'], slots: ['what', 'ask'], need: ['პური', 'იყიდე'], // ⚑ პური იყიდე
   tiles: [['პური', 'what'], ['ყველი', 'what'], ['იყიდე', 'ask'], ['ვიყიდე', 'ask']], bad: { 'ყველი': 'Это «сыр». Нужен хлеб', 'ვიყიდე': `${b('viqide')} — «я купил». Просьба — ${b('iqide')}` },
   ru: 'Купи хлеб', audio: 'puriIqide', intro: 'Сначала — что, потом — просьба' }
-const N_CALL: NinoStepDef = { cue: 'И ещё строчка: «позвони маме»', pics: ['dareke'], slots: ['who', 'ask'], need: ['დედას', 'დარეკე'], // ⚑ დედას დარეკე
-  tiles: [['დედას', 'who'], ['ნინო', 'who'], ['დარეკე', 'ask'], ['მოამზადე', 'ask']], bad: { 'ნინო': 'Нино — это кому пишем. Позвонить надо маме', 'მოამზადე': `${b('moamzade')} — «приготовь». Позвони — ${b('dareke')}` },
-  ru: 'Позвони маме', audio: 'dedasDareke', reply: ['კარგი!', 'хорошо!'] }
+const N_CALL: NinoStepDef = { cue: 'И ещё строчка: «позвони маме»', pics: ['dareke'], slots: ['who', 'ask'], need: ['დედას', 'დაურეკე'],
+  tiles: [['დედას', 'who'], ['ნინო', 'who'], ['დაურეკე', 'ask'], ['მოამზადე', 'ask']], bad: { 'ნინო': 'Нино — это кому пишем. Позвонить надо маме', 'მოამზადე': `${b('moamzade')} — «приготовь». Позвони маме — <b lang="ka">დაურეკე</b>` },
+  ru: 'Позвони маме', audio: 'dedasDaureke', reply: ['კარგი!', 'хорошо!'] }
 const N_STAY: NinoStepDef = { cue: 'Нино собирается уходить. Попроси остаться', pics: ['nuMidikhar'], slots: ['no', 'do'], need: ['ნუ', 'მიდიხარ'],
   tiles: [['ნუ', 'no'], ['არ', 'no'], ['მიდიხარ', 'do'], ['წადი', 'do']], bad: { 'არ': `<b lang="ka">არ</b> — «не» в рассказе. В просьбе — ${b('nu')}`, 'წადი': `После ${b('nu')} — «уходишь»: <b lang="ka">მიდიხარ</b>` },
   ru: 'Не уходи', audio: 'nuMidikhar', reply: ['კარგი!', 'хорошо!'], intro: 'Сначала — «не», потом — «уходишь»' }
@@ -219,8 +219,8 @@ const tlCards = ([['gushin_davlie', -1], ['akhla_vsvam', 0], ['khval_davlev', 1]
 /* ───────── «Подпись верная?» — три строчки записки ───────── */
 const noteCards: TruthCard[] = [
   { ic: 'iqide', ka: 'პური იყიდე', truth: true, ru: 'Да: «купи хлеб»', why: `${b('iqide')} — «купи». Подпись верная`, audio: 'puriIqide' },
-  { ic: 'moamzade', ka: 'დედას დარეკე', truth: false, ru: `На картинке готовят: ${b('moamzade')}`, why: `<b lang="ka">დედას დარეკე</b> — «позвони маме», а на картинке готовят` },
-  { ic: 'dareke', ka: 'დედას დარეკე', truth: true, ru: 'Да: «позвони маме»', why: `${b('dareke')} — «позвони». Подпись верная`, audio: 'dedasDareke' },
+  { ic: 'moamzade', ka: 'დედას დაურეკე', truth: false, ru: `На картинке готовят: ${b('moamzade')}`, why: `<b lang="ka">დედას დაურეკე</b> — «позвони маме», а на картинке готовят` },
+  { ic: 'dareke', ka: 'დედას დაურეკე', truth: true, ru: 'Да: «позвони маме»', why: `<b lang="ka">დაურეკე</b> — «позвони» кому-то: маме. Подпись верная`, audio: 'dedasDaureke' },
 ]
 
 // Финал модуля: стол накрывается, гости собираются — награда перед разговором

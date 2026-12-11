@@ -75,7 +75,7 @@ const WORDS: Record<string, Word> = {
   chamodis: v('ჩამოდის', 'он спускается сюда', 'down', 'now', 'he', true),
   chamovida: v('ჩამოვიდა', 'он спустился сюда', 'down', 'past', 'he', true),
   // ───── просьбы ─────
-  // ⚑ შედი — в источниках не найдено, по образцу ადი, ჩადი, გადი (план, 15.3 п. 1). Стоит только там, где в плане: урок 5.
+  // შედი — подтверждена (Викисловарь: შედის, повелительное). Стоит там, где в плане: урок 5.
   shedi: v('შედი', 'войди', 'in', 'ask', 'you'),
   gadi: v('გადი', 'выйди', 'out', 'ask', 'you'),
   adi: v('ადი', 'поднимись', 'up', 'ask', 'you'),
@@ -117,7 +117,7 @@ const WORDS: Record<string, Word> = {
   maghaziashi: { ka: 'მაღაზიაში', ru: 'в магазин', ic: 'shop', a: 'city:shopL' },
   saxlidan: { ka: 'სახლიდან', ru: 'из дома', ic: 'home', a: 'city:homeF' },
   saxlshi: { ka: 'სახლში', ru: 'домой, в дом', ic: 'home', a: 'city:homeL' },
-  kuchaze: { ka: 'ქუჩაზე', ru: 'на улицу', ic: 'street', a: 'city:streetL' },
+  kuchaze: { ka: 'ქუჩაზე', ru: 'на улице', ic: 'street', a: 'city:streetL' },
   gushin: { ka: 'გუშინ', ru: 'вчера', ic: 'badge_p' },
   xval: { ka: 'ხვალ', ru: 'завтра', ic: 'badge_f' },
 }

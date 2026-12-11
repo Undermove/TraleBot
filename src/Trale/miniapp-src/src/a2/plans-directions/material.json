@@ -254,6 +254,20 @@
    "source": "verbs.json: მოდის · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+7)"
   },
   {
+   "ka": "მოვედი",
+   "tr": "мовэди",
+   "ru": "я пришёл",
+   "status": "✔ проверка 11.12",
+   "source": "https://en.wiktionary.org/wiki/მოდის (მოვდივარ, მოვედი, მოვალ); verbs.json: მოდის · aorist · я"
+  },
+  {
+   "ka": "მოვალ",
+   "tr": "мовал",
+   "ru": "я приду",
+   "status": "✔ проверка 11.12",
+   "source": "https://en.wiktionary.org/wiki/მოდის (მოვდივარ, მოვედი, მოვალ); verbs.json: მოდის · future · я"
+  },
+  {
    "ka": "მიდის",
    "tr": "мидис",
    "ru": "он идёт (туда)",
@@ -271,8 +285,8 @@
    "ka": "შედი",
    "tr": "шэди",
    "ru": "войди",
-   "status": "⚑ проверить носителем",
-   "source": "в источниках не найдено; по образцу ადი, ჩადი, გადი (Викисловарь, Tatoeba) от შედის (verbs.json)"
+   "status": "✔ проверка 11.12",
+   "source": "https://en.wiktionary.org/wiki/შედის (imperative: შედი); «Детальное описание уровней владения груз. языком», detail.pdf, стр. 168: «შედი მობაილბანკში.»"
   },
   {
    "ka": "გადი",

@@ -141,13 +141,16 @@ export function installEpisode(k) {
         const rest = to ?? [...word.querySelectorAll('b')].filter(b => b !== v).map(b => b.classList.contains('sp') ? ' ' : b.textContent).join('')
         if (toRu) { settle(rest, rest, toRu, toA); await wait(1300) } else { word.innerHTML = letters(rest); tru.textContent = cyr(rest) }
       },
-      // ученик смахивает последнюю букву слова (в субтитре из двух слов — слова номер o.word, по умолчанию первого)
-      dropLast: async (hint, { word: n = 0, to, toRu, toA } = {}) => {
+      // ученик смахивает последнюю букву слова (в субтитре из двух слов — слова номер o.word, по умолчанию первого);
+      // с o.into буква не улетает, а превращается в другую (ხაჭაპურს → ხაჭაპური)
+      dropLast: async (hint, { word: n = 0, to, toRu, toA, into } = {}) => {
         if (!word.querySelector('b')) word.innerHTML = letters(word.textContent)
         const bs = [...word.querySelectorAll('b')]; let w = 0, v = null
         bs.forEach((b, j) => { if (b.classList.contains('sp')) { w++; return } if (w === n && (j === bs.length - 1 || bs[j + 1].classList.contains('sp'))) v = b })
         v.classList.add('drop', 'glow')
-        await onWord(hint, v); v.classList.remove('glow'); v.classList.add('off'); haptic('soft'); await wait(650)
+        await onWord(hint, v); v.classList.remove('glow')
+        if (into) { v.classList.remove('drop'); v.textContent = into; v.classList.add('glow'); fx.tick() } else v.classList.add('off')
+        haptic('soft'); await wait(650)
         const rest = to ?? bs.filter(b => b !== v).map(b => b.classList.contains('sp') ? ' ' : b.textContent).join('')
         if (toRu) { settle(rest, rest, toRu, toA); await wait(1300) } else { word.innerHTML = letters(rest); tru.textContent = cyr(rest) }
       },

@@ -1,6 +1,6 @@
 // Модуль «Туда и обратно» (plans-directions) — раздел 10 плана A2. Грузится лениво, когда ученик открывает урок.
 // Памятка строителю — lessonkit/README.md. Грузинский — только из таблицы материала (material.json рядом).
-// ⚑ — фразы и формы, которые покажут носителю: все они лежат в data.ts (PHRASES и слово shedi) и помечены там же;
+// ⚑ — фразы и формы, которые покажут носителю: все они лежат в data.ts (PHRASES) и помечены там же;
 // составные «место + движение» в ходах по дому (ეზოში შევდივარ, აივანზე გავედი …) собираются из двух слов таблицы — тоже ⚑.
 import { createKit } from '../../lessonkit'
 import type { EndItem, EpisodeDef, LessonFactory, Level, NinoStepDef, SortCard, TruthCard } from '../../lessonkit'
@@ -137,7 +137,7 @@ const EP_THREE: EpisodeDef = {
     a.word('ვალ', '…завтра')
     await a.prefix({ add: 'შე', to: 'შევალ', toRu: 'я войду', toA: 'sheval', drag: 'Завтра он войдёт. И снова она' })
     a.split([[pc('შე', 'pre d-in'), mid('ვედი', 'вчера')], [pc('შე', 'pre d-in'), mid('ვდივარ', 'сейчас')], [pc('შე', 'pre d-in'), mid('ვალ', 'завтра')]])
-    a.note(`Приставка не меняется. Меняется серединка — как у ${b('წავედი')} — ${b('მივდივარ')} — ${b('წავალ')}.`); await a.wait(3600); a.unnote()
+    a.note(`Приставка не меняется. Меняется серединка — как у ${b('მოვედი')} — ${b('მოვდივარ')} — ${b('მოვალ')}.`); await a.wait(3600); a.unnote()
     a.word('ვალ', '…завтра')
     await a.prefix({ add: 'ა', to: 'ავალ', toRu: 'я поднимусь', toA: 'aval', choice: ['ა', 'ჩა', 'გა'], why: { 'ჩა': `${b('ჩა')} — вниз`, 'გა': `${b('გა')} — наружу` }, drag: 'Сам: завтра он поднимется. Какая приставка?' })
   },
@@ -233,7 +233,7 @@ const PLAN: LessonFactory[] = [
     { name: 'Куда приставка: он', run: F({ core: 'დის', dirs: 2, rounds: 4 }) },
   ], end: { big: 'კატა ოთახში შევიდა', text: 'Про него: შედის — входит, გადის — выходит; вчера — შევიდა, გავიდა.', items: [...kit.items(['shedis', 'gadis', 'shevida', 'gavida'])] } }),
 
-  // 5. Войди! (финал части I). ⚑ შედი — карточка и одна просьба в доме, как в плане
+  // 5. Войди! (финал части I). შედი — карточка и одна просьба в доме, как в плане
   () => { const chat = kit.chatEl('Сосед', 'сидит дома', 'С'); return { act: 0, title: 'Войди!', sub: 'просьбы у двери', levels: [
     { review: true, name: 'Иди сюда, уходи', run: recall.use('plans-requests.doLevel', { asks: [{ verb: 'come' }, { verb: 'go' }, { verb: 'come' }] }, S.sortRounds({ cards: thCards(), zones: TH })) },
     { name: 'Четыре просьбы', run: S.learnRow(['shemodi', 'gamodi', 'gadi', 'shedi']) },

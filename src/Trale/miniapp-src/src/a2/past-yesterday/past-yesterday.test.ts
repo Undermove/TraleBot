@@ -12,7 +12,8 @@ import { checkModule, lessonsOf } from '../../lessonkit/testkit'
 import material from './material.json'
 
 const KA = /[ა-ჿ]+/g
-const known = new Set<string>([...material.rows, ...material.repo].flatMap((r) => r.ka.match(KA) ?? []))
+// ი — буква в мультиках «ს станет ი» (ხაჭაპურს → ხაჭაპური), не слово
+const known = new Set<string>([...[...material.rows, ...material.repo].flatMap((r) => r.ka.match(KA) ?? []), 'ი'])
 const ADDS = [3, 3, 2, 2, 3, 3, 4, 4, 3, 2, 3, 4, 4, 0, 0]
 const clip = (dir: string, id: string) => existsSync(`public/audio/${dir}/${id}.m4a`)
 

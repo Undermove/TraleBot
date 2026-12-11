@@ -187,7 +187,7 @@ export interface EpisodeActions {
   /** Ученик убирает букву номер i (с нуля) из середины слова. */
   cutAt(i: number, hint: string, o?: { to?: string; toRu?: string; toA?: string }): Promise<void>
   /** Ученик смахивает ПОСЛЕДНЮЮ букву (слова номер o.word в субтитре, по умолчанию первого). */
-  dropLast(hint: string, o?: { word?: number; to?: string; toRu?: string; toA?: string }): Promise<void>
+  dropLast(hint: string, o?: { word?: number; to?: string; toRu?: string; toA?: string; into?: string }): Promise<void>
   /** Ученик тянет солнце в окне: назад — «вчера», вперёд (o.dir = 1) — «завтра»; календарь перелистывается. */
   rewind(hint: string, o?: { dir?: -1 | 1; label?: string }): Promise<void>
   swap(o: { hint: string; to: string; toRu: string; toA?: string }): Promise<void>

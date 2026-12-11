@@ -751,11 +751,11 @@
    "src": "src/Trale/miniapp-src/src/city/engine.ts"
   },
   {
-   "ka": "საღამოს დედას დარეკე.",
-   "tr": "сагхамос дэдас дарэк’э.",
-   "ru": "",
-   "status": "⚑ проверить носителем",
-   "src": "საღამოს ← src/Trale/miniapp-src/src/city/engine.ts (+22) ; დედას ← src/Trale/miniapp-src/src/myday/engine.ts (+12) ; დარეკე ← verbs.json: რეკავს · aorist · ты"
+   "ka": "საღამოს დედას დაურეკე.",
+   "tr": "сагхамос дэдас даурэк’э.",
+   "ru": "вечером позвони маме",
+   "status": "✔ проверка 11.12",
+   "src": "кому звонят — с უ: დაურეკე. Tatoeba #8483110 «სასწრაფოდ დაურეკე ტომს!»; Aghmarti A2 (geofl.ge), стр. 75 и 144: «თიკას დავურეკავ»"
   },
   {
    "ka": "დედას ვურეკავ",

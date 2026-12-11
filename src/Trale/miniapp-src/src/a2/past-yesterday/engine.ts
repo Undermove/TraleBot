@@ -114,14 +114,14 @@ const EP_DRANK: EpisodeDef = {
     await a.swap({ hint: 'Чашка пустая. Нажми на слово', to: 'დავლიე', toRu: 'я выпил', toA: 'davlie' })
     a.note(`Слово другое, но узор тот же: приставка ${ka('და')} и ${ka('ე')} на конце.`); await a.wait(3200); a.unnote()
     a.word('ყავას ვსვამ', 'пью кофе'); await a.wait(600)
-    await a.dropLast(`Выпил — и ${ka('ს')} у кофе отпадает. Смахни её`, { word: 0, to: 'ყავა დავლიე', toRu: 'я выпил кофе', toA: 'p_coffee' })
-    a.note(`Сделал — и ${ka('ს')} отпала: ${ka('ყავას ვსვამ')}, но ${ka('ყავა დავლიე')}.`); await a.wait(3600); a.unnote()
+    await a.dropLast(`Выпил — и кофе снова как в словаре: ${ka('ყავა')}. Смахни ${ka('ს')}`, { word: 0, to: 'ყავა დავლიე', toRu: 'я выпил кофе', toA: 'p_coffee' })
+    a.note(`Сделал — вещь как в словаре: ${ka('ყავას ვსვამ')}, но ${ka('ყავა დავლიე')}.`); await a.wait(3600); a.unnote()
     // второй заход — без подсказок
     a.gone('empty'); a.show('khach'); a.word('ხაჭაპურს ვჭამ', 'ем хачапури', 'md:khach'); await a.wait(700)
     await a.drag('khach', 'pup', 'А теперь хачапури')
     a.gone('khach'); a.mood('cheer'); a.pose('jump')
-    await a.dropLast(`Съел. Смахни ${ka('ს')} сам`, { word: 0, to: 'ხაჭაპური შევჭამე', toRu: 'я съел хачапури', toA: 'p_khach' })
-    a.note(`${ka('ვჭამ')} — ем, ${ka('შევჭამე')} — съел. И снова без ${ka('ს')}.`); await a.wait(2800)
+    await a.dropLast(`Съел. Нажми на ${ka('ს')} — она станет ${ka('ი')}`, { word: 0, to: 'ხაჭაპური შევჭამე', toRu: 'я съел хачапури', toA: 'p_khach', into: 'ი' })
+    a.note(`${ka('ვჭამ')} — ем, ${ka('შევჭამე')} — съел. Вещь как в словаре: ${ka('ხაჭაპურს')} → ${ka('ხაჭაპური')}.`); await a.wait(2800)
   },
 }
 const EP_BOUGHT: EpisodeDef = {
@@ -134,8 +134,8 @@ const EP_BOUGHT: EpisodeDef = {
     a.word('ვყიდულობ', 'покупаю')
     await a.swap({ hint: 'Бомбора идёт домой с хлебом. Нажми на слово', to: 'ვიყიდე', toRu: 'я купил', toA: 'viqide' })
     a.word('პურს ვყიდულობ', 'покупаю хлеб'); await a.wait(600)
-    await a.dropLast(`Купил — смахни ${ka('ს')}`, { word: 0, to: 'პური ვიყიდე', toRu: 'я купил хлеб', toA: 'p_bread' })
-    a.note(`${ka('ვყიდულობ')} — покупаю, ${ka('ვიყიდე')} — купил. И снова без ${ka('ს')}.`); await a.wait(3200)
+    await a.dropLast(`Купил — ${ka('ს')} станет ${ka('ი')}. Нажми на неё`, { word: 0, to: 'პური ვიყიდე', toRu: 'я купил хлеб', toA: 'p_bread', into: 'ი' })
+    a.note(`${ka('ვყიდულობ')} — покупаю, ${ka('ვიყიდე')} — купил. Хлеб как в словаре: ${ka('პურს')} → ${ka('პური')}.`); await a.wait(3200)
   },
 }
 const EP_YOU_DID: EpisodeDef = {
@@ -454,10 +454,10 @@ const RULES: ReviewRules = {
   topics: { where: '«Был дома» и «Где ты был?»', went: '«Пошёл» и «Пришёл»', drank: '«Выпил и съел»', bought: '«Купил»', day: '«Работал и отдыхал»', you: '«А ты?»', city: 'модуль «По городу»' },
   praise: 'Ты рассказал про вчера без ошибок.',
   checks: [
-    // сделал — и -ს у предмета отпала: ყავას დავლიე → ყავა დავლიე
+    // сделал — вещь как в словаре: ყავას დავლიე → ყავა დავლიე, პურს ვიყიდე → პური ვიყიდე
     (words, out, fixes, topics) => {
       if (!words.some((w) => DID_I.includes(w))) return
-      words.forEach((w, i) => { if (NO_S[w]) { out[i] = `<s>${w}</s> <ins>${NO_S[w]}</ins>`; fixes.push(`Сделал — и ${ka('ს')} отпала: ${ka(NO_S[w])}`); topics.add(w === 'პურს' ? 'bought' : 'drank') } })
+      words.forEach((w, i) => { if (NO_S[w]) { out[i] = `<s>${w}</s> <ins>${NO_S[w]}</ins>`; fixes.push(`Сделал — вещь как в словаре: ${ka(NO_S[w])}`); topics.add(w === 'პურს' ? 'bought' : 'drank') } })
     },
     // «вчера» + «сейчас»: გუშინ … ვარ → ვიყავი
     (words, out, fixes, topics) => {

@@ -219,6 +219,13 @@
    "source": "src/Trale/miniapp-src/src/city/engine.ts (+9)"
   },
   {
+   "ka": "აფთიაქი ახლოსაა",
+   "tr": "аптиаки ахлосаа",
+   "ru": "аптека рядом",
+   "status": "✔ проверка 11.12",
+   "source": "Aghmarti A2 (geofl.ge), a2book.pdf, стр. 16: «ზღვა ძალიან ახლოსაა»; Tatoeba #7750145: «… ახლოსაა»"
+  },
+  {
    "ka": "ექიმი",
    "tr": "экими",
    "ru": "врач",
@@ -303,13 +310,6 @@
    "source": "src/Trale/MiniApp/MiniAppContentProvider.cs"
   },
   {
-   "ka": "დავიკარგე",
-   "tr": "давик’аргэ",
-   "ru": "я заблудился",
-   "status": "✔",
-   "source": "src/Trale/Lessons/GeorgianVocabEmergency/questions5.json (+3)"
-  },
-  {
    "ka": "პასპორტი",
    "tr": "п’асп’орт’и",
    "ru": "паспорт",
@@ -375,7 +375,7 @@
   {
    "ka": "ნელა, გთხოვთ",
    "tr": "нэла, гтховт",
-   "ru": "медленнее, пожалуйста",
+   "ru": "медленно, пожалуйста",
    "status": "⚑ проверить носителем",
    "source": "ნელა ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+2) ; გთხოვთ ← src/Trale/miniapp-src/src/city/engine.ts (+12)"
   },

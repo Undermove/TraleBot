@@ -95,25 +95,23 @@ const EP_NEED: EpisodeDef = {
     a.note(`Что нужно — впереди и как в словаре: ${B('tsamali')}, ${B('eqimi')}.`); await a.wait(3000)
   },
 }
-// Урок 11: «он потерял» → «я потерял» → одна буква — и «я заблудился»
-const DAV = ka('davkarge'), DAVI = ka('davikarge')
+// Урок 11: «он потерял» → «я потерял»: ვ — я, ე на конце — прошлое
+const DAV = ka('davkarge')
 const EP_LOST: EpisodeDef = {
   title: 'Потерял', scene: 'street', cat: { x: 90 },
-  props: [{ id: 'pass', ic: 'passport', x: 64, y: 8, w: 36 }, { id: 'map', ic: 'lostmap', x: 64, y: 8, w: 44, off: true }],
+  props: [{ id: 'pass', ic: 'passport', x: 64, y: 8, w: 36 }],
   async run(a) {
     a.at(26); a.mood('think'); a.word(ka('dakarga'), 'он потерял', 'dakarga', true)
     a.note(`Знакомое: ${B('dakarga')} — он потерял. А если потерял я сам?`); await a.wait(2400); a.unnote()
     await a.morph({ add: 'ე', to: DAV, toRu: 'я потерял', toA: 'davkarge', drag: `Про себя — на конце ${L('ე')}: прилепи` })
     a.split([{ t: DAV.slice(0, 2), kind: 'dim' }, { t: DAV[2], kind: 'pre', ru: 'я' }, { t: DAV.slice(3, -1), kind: 'dim' }, { t: DAV.slice(-1), kind: 'end' }], 'я потерял')
-    a.note(`Про себя — с ${L('ვ')} внутри и на ${L('ე')}.`); await a.wait(3000); a.unnote()
+    a.note(`${L('ვ')} — это «я», ${L('ე')} на конце — прошлое.`); await a.wait(3000); a.unnote()
     a.word(DAV, 'я потерял')
     await a.tap('pass', 'Что потерял Бомбора? Нажми на паспорт')
     a.gone('pass'); a.say(ka('pasporti_davkarge'), 'pasporti_davkarge'); a.word(ka('pasporti_davkarge'), 'я потерял паспорт') // ⚑
     a.note(`Вещь — как в словаре: ${B('pasporti')}.`); await a.wait(2800); a.unnote(); a.hush()
     a.word(DAV, 'я потерял')
-    await a.swap({ hint: 'Одна буква меняет смысл. Нажми на слово', to: DAVI, toRu: 'я заблудился', toA: 'davikarge' })
-    a.show('map'); a.split([{ t: DAVI.slice(0, 3), kind: 'dim' }, { t: DAVI[3], kind: 'pre', ru: 'сам' }, { t: DAVI.slice(4), kind: 'dim' }], 'я заблудился')
-    a.note(`${B('davkarge')} — потерял вещь. ${B('davikarge')} — потерялся сам.`); await a.wait(3400)
+    a.note(`${B('dakarga')} — он потерял. ${B('davkarge')} — я потерял.`); await a.wait(3400)
   },
 }
 
@@ -157,12 +155,12 @@ const politeCards = (): SortCard[] => kit.shuffle<SortCard>([
   { ic: 'fever', frame: ka('sitskhe_gakvt'), ru: '', side: 'r', audio: 'sitskhe_gakvt', why: `${B('gakvt')} — с ${L('თ')}: вежливо` },
   { ic: 'phone', frame: ka('gakvs'), ru: '', side: 'l', audio: 'gakvs', why: `${B('gakvs')} — без ${L('თ')}: другу` },
 ])
-// «потерял вещь / потерялся сам»
-const LOST = { l: { cap: 'потерял вещь', ka: ka('davkarge') }, r: { cap: 'потерялся сам', ka: ka('davikarge') } }
+// «я потерял / он потерял»
+const LOST = { l: { cap: 'я потерял', ka: ka('davkarge') }, r: { cap: 'он потерял', ka: ka('dakarga') } }
 const lostCards = (): SortCard[] => kit.shuffle<SortCard>([
-  { ic: 'passport', frame: `${ka('pasporti')} ${gap}`, ru: 'я потерял паспорт', side: 'l', audio: 'pasporti_davkarge', why: `Вещь потерял: ${B('davkarge')}` },
-  { ic: 'lostmap', frame: gap, ru: 'я заблудился', side: 'r', audio: 'davikarge', why: `Потерялся сам — с ${L('ი')}: ${B('davikarge')}` },
-  { ic: 'phone', frame: `${ka('teleponi')} ${gap}`, ru: 'я потерял телефон', side: 'l', audio: 'teleponi_davkarge', why: `Вещь потерял: ${B('davkarge')}` },
+  { ic: 'passport', frame: `${ka('pasporti')} ${gap}`, ru: 'я потерял паспорт', side: 'l', audio: 'pasporti_davkarge', why: `Про себя — с ${L('ვ')} и на ${L('ე')}: ${B('davkarge')}` },
+  { ic: 'lost', frame: gap, ru: 'он потерял', side: 'r', audio: 'dakarga', why: `Про другого — ${B('dakarga')}` },
+  { ic: 'phone', frame: `${ka('teleponi')} ${gap}`, ru: 'я потерял телефон', side: 'l', audio: 'teleponi_davkarge', why: `Про себя — с ${L('ვ')} и на ${L('ე')}: ${B('davkarge')}` },
 ])
 // «скорая / полиция» по ситуации
 const WHO_HELPS = { l: { cap: 'скорая', ka: ka('sastsrapo') }, r: { cap: 'полиция', ka: ka('politsia') } }
@@ -306,12 +304,12 @@ const PLAN: LessonFactory[] = [
   () => lesson(2, 'Потерял', 'დავკარგე — я потерял', [
     { review: true, name: 'Кто это сделал', run: recall.use('past-who.caseLevel', { suspects: 2 }) },
     { name: 'Мультик: потерял', run: S.episode(EP_LOST) },
-    { name: 'Паспорт и кошелёк', run: S.learnRow(['pasporti', 'sapule', 'davkarge', 'davikarge']) },
-    { name: 'Потерял или заблудился', run: S.sortRounds({ cards: lostCards(), zones: LOST }) },
+    { name: 'Паспорт и кошелёк', run: S.learnRow(['pasporti', 'sapule', 'davkarge', 'teleponi_davkarge']) },
+    { name: 'Я или он', run: S.sortRounds({ cards: lostCards(), zones: LOST }) },
     { name: 'В полиции', run: talk(chatPolice(), { ask: [ka('ra_mokhda'), 'что случилось?', 'ra_mokhda'], pics: ['passport'], slots: ['what', 'do'], need: [ka('pasporti'), ka('davkarge')],
-      tiles: [[ka('pasporti'), 'what'], [ka('teleponi'), 'what'], [ka('davkarge'), 'do'], [ka('davikarge'), 'do']],
-      bad: { [ka('davikarge')]: `${B('davikarge')} — «я заблудился». Вещь — ${B('davkarge')}`, [ka('teleponi')]: 'Это «телефон». На картинке паспорт' }, ru: 'Я потерял паспорт.', audio: 'pasporti_davkarge', guide: true }) }, // ⚑
-  ], { big: ka('pasporti_davkarge'), text: 'დავკარგე — потерял вещь. დავიკარგე — потерялся сам.', items: ['davkarge', 'pasporti', 'sapule', 'davikarge'] }),
+      tiles: [[ka('pasporti'), 'what'], [ka('teleponi'), 'what'], [ka('davkarge'), 'do'], [ka('dakarga'), 'do']],
+      bad: { [ka('dakarga')]: `${B('dakarga')} — «он потерял». Про себя — ${B('davkarge')}`, [ka('teleponi')]: 'Это «телефон». На картинке паспорт' }, ru: 'Я потерял паспорт.', audio: 'pasporti_davkarge', guide: true }) }, // ⚑
+  ], { big: ka('pasporti_davkarge'), text: 'დავკარგე — я потерял: ვ — я, ე на конце — прошлое.', items: ['davkarge', 'pasporti', 'sapule', 'teleponi_davkarge'] }),
 
   () => lesson(2, 'Помогите!', 'как спокойно позвать на помощь', [
     { review: true, name: 'Сделай, что просят', run: recall.use('plans-requests.doLevel', { asks: [{ verb: 'give', thing: 'tsqali' }, { verb: 'give', thing: 'qveli' }, { verb: 'give', thing: 'marili' }], polite: true }, S.catchLevel({ pool: ['pasporti', 'sapule', 'teleponi', 'chanta'], rounds: 3 })) },
@@ -336,10 +334,10 @@ const PLAN: LessonFactory[] = [
       { cue: 'Прохожий сказал что-то очень быстро. Скажи, что не понял', slots: ['say'], need: [ka('ar_mesmis')], tiles: [[ka('ar_mesmis'), 'say'], [ka('kargi'), 'say'], [ka('madloba'), 'say']],
         bad: { [ka('kargi')]: `${B('kargi')} — «хорошо». Но ты же не понял`, [ka('madloba')]: `${B('madloba')} — «спасибо». Сначала скажи, что не понял` }, ru: 'Я не понимаю.', audio: 'ar_mesmis', guide: true },
       { cue: 'Попроси говорить медленнее', slots: ['speed', 'pol'], need: [ka('nela'), ka('gtkhovt')], tiles: [[ka('nela'), 'speed'], [ka('chkara'), 'speed'], [ka('gtkhovt'), 'pol'], [ka('madloba'), 'pol']],
-        bad: { [ka('chkara')]: `${B('chkara')} — «быстро». Тебе нужно ${B('nela')} — медленно`, [ka('madloba')]: `${B('madloba')} — «спасибо». В просьбе — ${B('gtkhovt')}` }, ru: 'Медленнее, пожалуйста.', audio: 'nela_gtkhovt' }, // ⚑
+        bad: { [ka('chkara')]: `${B('chkara')} — «быстро». Тебе нужно ${B('nela')} — медленно`, [ka('madloba')]: `${B('madloba')} — «спасибо». В просьбе — ${B('gtkhovt')}` }, ru: 'Медленно, пожалуйста.', audio: 'nela_gtkhovt' }, // ⚑
       { cue: 'И попроси повторить', slots: ['say'], need: [ka('kidev_ertkhel')], tiles: [[ka('kidev_ertkhel'), 'say'], [ka('nela'), 'say'], [ka('ar_mesmis'), 'say']],
         bad: { [ka('nela')]: `${B('nela')} — «медленно». Повторить — ${B('kidev_ertkhel')}`, [ka('ar_mesmis')]: 'Это ты уже сказал. Теперь попроси ещё раз' }, ru: 'Ещё раз.', audio: 'kidev_ertkhel',
-        reply: [`${ka('aptiaqi')} ${ka('city:near')}`, 'аптека близко — теперь понятно'] }) },
+        reply: [ka('aptiaqi_akhlosaa'), 'аптека рядом — теперь понятно'] }) },
     { name: 'Такси: на слух', run: recall.city.taxi({ rides: 1, ear: true }) },
     { name: 'Что сказать — на слух', run: S.bubbleRounds({ pool: ['ar_mesmis', 'nela_gtkhovt', 'kidev_ertkhel', 'mitkharit'], n: 3, rounds: 3, listen: true, hint: false }) },
     { name: 'Случайное повторение', run: randomStep() },
@@ -378,7 +376,6 @@ const PLAN: LessonFactory[] = [
         topics: { hurt: '«Что у тебя болит?»', lost: '«Потерял»', slow: '«Ещё раз, пожалуйста»', help: '«Помогите!»', fever: '«Температура»' },
         fix: {
           [ka('gtkiva')]: [ka('mtkiva'), `${B('gtkiva')} — «у тебя болит». Про себя — ${B('mtkiva')}`, 'hurt'],
-          [ka('davikarge')]: [ka('davkarge'), `${B('davikarge')} — «я заблудился». Потерял вещь — ${B('davkarge')}`, 'lost'],
           [ka('dakarga')]: [ka('davkarge'), `${B('dakarga')} — «он потерял». Про себя — ${B('davkarge')}`, 'lost'],
           [ka('chkara')]: [ka('nela'), `${B('chkara')} — «быстро». Просишь медленнее — ${B('nela')}`, 'slow'],
           [ka('gakvs')]: [ka('makvs'), `${B('gakvs')} — «у тебя есть». Про себя — ${B('makvs')}`, 'fever'],
@@ -386,7 +383,7 @@ const PLAN: LessonFactory[] = [
         checks: [(words, _out, fixes, topics) => {
           if (has(words, 'gamoidzakhet') && has(words, 'politsia') && !has(words, 'sastsrapo')) { fixes.push(`Тебе нехорошо — нужна скорая: ${B('gamoidzakhet_sastsrapo')}`); topics.add('help') }
           if (has(words, 'sastsrapo') && has(words, 'momecit')) { fixes.push(`${B('momecit')} — «дайте». Скорую вызывают: ${B('gamoidzakhet')}`); topics.add('help') }
-          if (has(words, 'pasporti') && (has(words, 'davkarge') || has(words, 'davikarge') || has(words, 'dakarga'))) { fixes.push(`Просили про телефон: ${B('teleponi_davkarge')}`); topics.add('lost') }
+          if (has(words, 'pasporti') && (has(words, 'davkarge') || has(words, 'dakarga'))) { fixes.push(`Просили про телефон: ${B('teleponi_davkarge')}`); topics.add('lost') }
           if (has(words, 'minda') && (has(words, 'qeli') || has(words, 'tavi'))) { fixes.push(`${B('minda')} — «хочу». Болит — ${B('mtkiva')}`); topics.add('hurt') }
           if (has(words, 'sitskhe') && has(words, 'mtkiva')) { fixes.push(`Температура не «болит», она «есть»: ${B('sitskhe_makvs')}`); topics.add('fever') }
         }],
