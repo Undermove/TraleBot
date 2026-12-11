@@ -137,6 +137,15 @@ async function openOldCourse(page: Page) {
   await expect(page.getByTestId('module-tile-intro')).toBeVisible()
 }
 
+test('ссылка ?screen=exam (кнопка рассылки «Сдать „Рубеж A1“») открывает экзамен сразу, без оплаты и без уроков', async ({ page }) => {
+  await setup(page)
+  await page.goto('/?screen=exam&playwright=1')
+
+  await expect(page.getByTestId('exam-intro')).toBeVisible()
+  await expect(page.getByTestId('exam-rules')).toContainText('30 заданий')
+  await expect(page.getByTestId('exam-start')).toBeVisible()
+})
+
 test('вход из прежнего «Курса»: карточка «Рубеж A1» после «Моего дня», экзамен открыт без оплаты и без уроков', async ({ page }) => {
   test.skip(process.env.VITE_COURSE_LAB === '1', 'в сборке стенда карта включена владельцу сразу')
   const srv = await setup(page)

@@ -7,6 +7,7 @@ import { CatalogDto, QuizQuestion, Screen } from '../types'
 import LessonVerbsLine from '../verbs/lesson/LessonVerbsLine'
 import type { VerbFormHitDto } from '../verbs/types'
 import { lessonPassed, mistakesAllowed } from '../lessonPass'
+import StudyFrequencyQuestion from '../components/StudyFrequencyQuestion'
 
 interface Props {
   catalog: CatalogDto
@@ -133,6 +134,9 @@ export default function Result({
       </div>
 
       <div className="mn-kilim opacity-70" />
+
+      {/* Урок засчитан — человек в хорошем настроении: один раз спрашиваем, что мешает заниматься чаще (решает сервер). */}
+      {isGreat && moduleId !== 'vocabulary' && <StudyFrequencyQuestion />}
 
       {/* Action bar */}
       <div

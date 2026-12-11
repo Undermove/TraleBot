@@ -967,6 +967,21 @@ export interface PaywallFollowUp {
   percent?: number | null
 }
 
+/** «Что мешает заниматься чаще?» — один раз на экране итога урока тем, кто занимается в разные дни (решает сервер). */
+export const STUDY_FREQUENCY_OPTIONS = [
+  { id: 'freq_time', label: 'Нет времени' },
+  { id: 'freq_forget', label: 'Забываю' },
+  { id: 'freq_boring', label: 'Скучно — одно и то же' },
+  { id: 'freq_hard', label: 'Слишком сложно' },
+  { id: 'freq_done', label: 'Уже всё нужное прошёл' }
+] as const
+
+export type StudyFrequencyOption = (typeof STUDY_FREQUENCY_OPTIONS)[number]['id'] | 'freq_other' | 'freq_skip'
+
+/** Подпись ответа для владельца. */
+export const studyFrequencyLabel = (code: string) =>
+  STUDY_FREQUENCY_OPTIONS.find(o => o.id === code)?.label ?? (code === 'freq_other' ? 'Другое' : code === 'freq_skip' ? 'Не сейчас' : code)
+
 export const feedback = {
   /** Экран покупки открылся: есть ли вопрос, который стоит задать, если его закроют не купив. Ничего не записывает. */
   paywallQuestionDue: () => request<{ due: boolean }>('/api/miniapp/feedback/paywall-question'),
@@ -979,6 +994,11 @@ export const feedback = {
   /** Кнопка сообщения со скидкой после «Дорого» (`offer=discount`): включает разовую скидку. null — не дана. */
   paywallDiscount: () =>
     request<{ ok: boolean; endsAtUtc: string | null }>('/api/miniapp/feedback/paywall-discount', { method: 'POST' }),
+  /** Открылся экран итога урока. Сервер решает, задать ли «Что мешает заниматься чаще?» (один раз), и запоминает показ. */
+  studyQuestion: () => request<{ show: boolean; id: string | null }>('/api/miniapp/feedback/study-question', { method: 'POST' }),
+  /** Ответ на «Что мешает заниматься чаще?»; text — только у «Другое». «Не сейчас» — freq_skip. */
+  studyAnswer: (id: string, option: StudyFrequencyOption, text?: string) =>
+    request<{ ok: boolean }>('/api/miniapp/feedback/study-answer', { method: 'POST', body: JSON.stringify({ id, option, text: text ?? null }) }),
   /** «Написать автору». campaign — имя опроса, из которого пришли кнопкой «Написать подробнее». */
   send: (text: string, campaign?: string | null) =>
     request<{ ok: boolean }>('/api/miniapp/feedback', { method: 'POST', body: JSON.stringify({ text, campaign: campaign ?? null }) }),
@@ -989,7 +1009,7 @@ export const feedback = {
 export interface AdminFeedbackItem {
   /** По нему владелец отвечает именно на этот текст. */
   id?: string
-  kind: 'paywall' | 'survey' | 'message'
+  kind: 'paywall' | 'survey' | 'message' | 'frequency'
   campaignKey: string | null
   questionId?: string | null
   option: string | null
