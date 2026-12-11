@@ -74,7 +74,7 @@ public static class CourseExamRules
     /// <summary>Modules of the level A2 (the stations between the arches A1 and A2).</summary>
     public static readonly IReadOnlyList<string> A2Modules = new[]
     {
-        "city", "city-food", "past-yesterday", "past-who", "past-weekend", "plans-tomorrow", "plans-requests", "plans-directions", "plans-doctor"
+        "city", "city-food", "city-home", "past-yesterday", "past-who", "past-weekend", "plans-tomorrow", "plans-requests", "plans-directions", "plans-doctor"
     };
 
     public static readonly ExamSpec A1Spec = new(A1, Parts, Tasks, AttemptsPerDay, MistakesAllowed, PassXp, A1Modules, null);
