@@ -50,6 +50,11 @@ const PHRASE_MAP: Record<string, ModulePhrase> = {
     georgian: 'ყავა მინდა',
     translation: 'Хочу кофе',
   },
+  // Дом и адрес
+  'city-home': {
+    georgian: 'ეს არის ჩემი მისამართი',
+    translation: 'Вот мой адрес',
+  },
   'past-weekend': {
     georgian: 'მეგობრებთან ერთად ზღვაზე ვიყავით',
     translation: 'Мы были на море вместе с друзьями',

@@ -41,8 +41,8 @@ export const COURSE_LINE: Def[] = [
   st('meet', 2, 'Знакомлюсь', 'გაცნობა', 'знакомлюсь и называю цены', ['intro', 'numbers'], ['pronouns']),
   st('day', 3, 'Мой день', 'ჩემი დღე', 'рассказываю про своё утро', ['my-day'], ['present-tense']),
   { exam: 'A1' },
-  // Собственные уроки «Города» — модули «По городу» (city) и «Кафе и рынок» (city-food); прежние темы стоят на улице рядом.
-  st('city', 4, 'Город', 'ქალაქი', 'доеду на такси и закажу в кафе', ['city', 'city-food'], ['cases', 'postpositions', 'cafe', 'taxi', 'shopping', 'adjectives']),
+  // Собственные уроки «Города» — модули «По городу» (city), «Кафе и рынок» (city-food) и «Дом и адрес» (city-home); прежние темы стоят на улице рядом.
+  st('city', 4, 'Город', 'ქალაქი', 'доеду на такси и закажу в кафе', ['city', 'city-food', 'city-home'], ['cases', 'postpositions', 'cafe', 'taxi', 'shopping', 'adjectives']),
   // Модули A2.2 и A2.3 вписаны заранее: станция откроется сама, когда модуль появится в каталоге с уроками.
   st('past', 5, 'Что было', 'გუშინ', 'расскажу, что делал вчера', ['past-yesterday', 'past-who', 'past-weekend'], ['aorist', 'verb-classes']),
   st('plans', 6, 'Планы и просьбы', 'ხვალ', 'договорюсь о встрече', ['plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'], ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency']),

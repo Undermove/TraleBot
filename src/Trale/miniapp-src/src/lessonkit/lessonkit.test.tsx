@@ -30,15 +30,17 @@ vi.mock('../api', () => ({
 const api = vi.mocked(mocked)
 
 const SEVEN = ['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor']
+// модули на общем наборе: «Дом и адрес» (A2.1, третий «Города») и семь модулей A2.2–A2.3
+const KIT = ['city-home', ...SEVEN]
 const lessons = (n: number) => Array.from({ length: n }, (_, i) => ({ id: i + 1, title: `Урок ${i + 1}`, short: '', theory: { title: '', goal: '', blocks: [] } }))
 const mod = (id: string, n: number) => ({ id, title: id, emoji: '', description: '', lessons: lessons(n) }) as unknown as ModuleDto
 const catalogOf = (mods: ModuleDto[]) => ({ botUsername: 'TraleBot', miniAppEnabled: true, modules: mods }) as unknown as CatalogDto
-const OLD = LEVELS.flatMap((l) => l.steps.flatMap((s) => [...s.ids, ...(s.old ?? [])])).filter((id) => !SEVEN.includes(id))
+const OLD = LEVELS.flatMap((l) => l.steps.flatMap((s) => [...s.ids, ...(s.old ?? [])])).filter((id) => !KIT.includes(id))
 
-describe('реестры: семь модулей A2 вписаны заранее', () => {
+describe('реестры: модули A2 на общем наборе вписаны заранее', () => {
   it('порядок курса и описания', () => {
-    expect(A2_MODULE_IDS).toEqual(SEVEN)
-    expect(COURSE_ORDER.slice(-7)).toEqual(SEVEN)
+    expect(A2_MODULE_IDS).toEqual(KIT)
+    expect(COURSE_ORDER.slice(-8)).toEqual(KIT)
     for (const m of A2_MODULES) {
       expect(m.parts).toHaveLength(3)
       expect(MODULE_SECTIONS[m.id].map((s) => s.from)).toEqual([1, 6, 11])
@@ -78,10 +80,10 @@ describe('пустой модуль ученику не виден', () => {
   })
 
   it('экран уровней: модуля нет в каталоге или в нём нет уроков — его нет в ступени, ступень считается по прежним', () => {
-    for (const extra of [[], SEVEN.map((id) => mod(id, 0))]) {
+    for (const extra of [[], KIT.map((id) => mod(id, 0))]) {
       const c = computeCourse([...OLD.map((id) => mod(id, 3)), ...extra], { aorist: [1, 2, 3], 'verb-classes': [1, 2, 3] })
       const shown = c.levels.flatMap((l) => l.steps.flatMap((s) => s.modules.map((m) => m.module.id)))
-      for (const id of SEVEN) expect(shown).not.toContain(id)
+      for (const id of KIT) expect(shown).not.toContain(id)
       const past = c.levels[1].steps[1]
       expect(past.def.code).toBe('A2.2')
       expect(past.status).toBe('done')
@@ -97,10 +99,10 @@ describe('пустой модуль ученику не виден', () => {
   })
 
   it('карта: пустого модуля нет ни уроками станции, ни старой темой; собранный — уроки станции', () => {
-    for (const extra of [[], SEVEN.map((id) => mod(id, 0))]) {
+    for (const extra of [[], KIT.map((id) => mod(id, 0))]) {
       const { line, unplaced } = buildLine(catalogOf([...OLD.map((id) => mod(id, 3)), ...extra]), {})
       const seen = reachableModules(line)
-      for (const id of SEVEN) expect(seen.has(id)).toBe(false)
+      for (const id of KIT) expect(seen.has(id)).toBe(false)
       expect(unplaced).toEqual([])
       expect(stationsOf(line).find((s) => s.id === 'past')).toMatchObject({ state: 'building', lessons: [] })
     }

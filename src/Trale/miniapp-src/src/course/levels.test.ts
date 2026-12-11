@@ -79,12 +79,12 @@ describe('граница A1 — как у экзамена и карты', () =>
     expect(c.levels[0].steps.flatMap((s) => s.modules.filter((m) => m.counted).map((m) => m.module.id))).toEqual(EXAM_A1)
   })
 
-  it('«Город» — первая ступень A2: «По городу» и «Кафе и рынок» свои, прежние темы рядом и открыты', () => {
+  it('«Город» — первая ступень A2: «По городу», «Кафе и рынок» и «Дом и адрес» свои, прежние темы рядом и открыты', () => {
     const city = LEVELS[1].steps[0]
     expect(city.code).toBe('A2.1')
-    expect(city.ids).toEqual(['city', 'city-food'])
+    expect(city.ids).toEqual(['city', 'city-food', 'city-home'])
     const st = computeCourse(all, {}).levels[1].steps[0]
-    expect(st.total).toBe(2 * 3)
+    expect(st.total).toBe(3 * 3)
     expect(st.modules.filter((m) => !m.counted).map((m) => m.module.id)).toEqual(['taxi', 'cafe', 'shopping', 'postpositions', 'cases', 'adjectives'])
   })
 
@@ -133,7 +133,7 @@ describe('граница A1 — как у экзамена и карты', () =>
 
   describe('уровень с экзаменом даётся только рубежом', () => {
     it('уроки без рубежа: A1 не получен, сколько бы ни прошёл дальше', () => {
-      const c = computeCourse(all, full([...EXAM_A1, 'city', 'city-food']))
+      const c = computeCourse(all, full([...EXAM_A1, 'city', 'city-food', 'city-home']))
       expect(c.levels[0].achieved).toBe(false)
       expect(c.levels[0].awaitsExam).toBe(true)
       // ранги ступеней идут дальше — замков нет

@@ -19,6 +19,9 @@ import { BASE_ICONS } from './icons'
 import { hourKa } from './mechanics'
 
 // ───────── Семь модулей A2: по одной строке на модуль (данные, картинки, механики) ─────────
+import { DATA as cityHome } from '../a2/city-home/data'
+import { ART as cityHomeArt } from '../a2/city-home/art'
+import * as cityHomeMech from '../a2/city-home/mechanics'
 import { DATA as pastYesterday } from '../a2/past-yesterday/data'
 import { ART as pastYesterdayArt } from '../a2/past-yesterday/art'
 import * as pastYesterdayMech from '../a2/past-yesterday/mechanics'
@@ -42,6 +45,7 @@ import { ART as plansDoctorArt } from '../a2/plans-doctor/art'
 import * as plansDoctorMech from '../a2/plans-doctor/mechanics'
 
 const A2 = [
+  [cityHome, cityHomeArt, cityHomeMech],
   [pastYesterday, pastYesterdayArt, pastYesterdayMech],
   [pastWho, pastWhoArt, pastWhoMech],
   [pastWeekend, pastWeekendArt, pastWeekendMech],

@@ -2,7 +2,7 @@
 import { A2_MODULES } from '../lessonkit/modules'
 
 export const MODULE_ICONS: Record<string, string> = {
-  'alphabet-progressive': 'ა', 'alphabet': 'ა', 'numbers': '①', 'my-day': 'დ', 'city': 'ქ', 'city-food': 'ყ',
+  'alphabet-progressive': 'ა', 'alphabet': 'ა', 'numbers': '①', 'my-day': 'დ', 'city': 'ქ', 'city-food': 'ყ', 'city-home': 'ბ',
   'postpositions': 'შ', 'adjectives': 'ლ',
   'past-yesterday': 'გ', 'past-who': 'ვ', 'past-weekend': 'შ',
   'plans-tomorrow': 'ხ', 'plans-requests': 'გ', 'plans-directions': 'შ', 'plans-doctor': 'ე',
@@ -29,7 +29,7 @@ export const MODULE_GEO: Record<string, string> = {
 }
 
 export const MODULE_ACCENTS: Record<string, 'navy' | 'ruby' | 'gold'> = {
-  'alphabet': 'navy', 'my-day': 'ruby', 'city': 'gold', 'city-food': 'ruby', 'verbs-of-movement': 'ruby', 'cases': 'navy',
+  'alphabet': 'navy', 'my-day': 'ruby', 'city': 'gold', 'city-food': 'ruby', 'city-home': 'navy', 'verbs-of-movement': 'ruby', 'cases': 'navy',
   'pronouns': 'ruby', 'present-tense': 'navy', 'cafe': 'gold',
   'taxi': 'ruby', 'doctor': 'ruby', 'shopping': 'gold',
   'intro': 'navy', 'emergency': 'ruby', 'my-vocabulary': 'gold',
