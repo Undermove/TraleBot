@@ -130,7 +130,8 @@ test('пройденная ступень свёрнута; последняя �
   await expect(page.getByTestId('step-becomes')).not.toContainText('уровень A1')
   await page.getByTestId('course-sheet-veil').click({ position: { x: 10, y: 10 } })
   await tap(page, 'step-Планы и просьбы')
-  await expect(page.getByTestId('step-becomes')).toContainText('будет уровень A2')
+  // у A2 теперь свой рубеж — последняя ступень обещает его так же, как у A1
+  await expect(page.getByTestId('step-becomes')).toContainText('станешь A2.3 · Планы и просьбы, дальше рубеж A2')
 })
 
 test('ранг виден в профиле и на «Сегодня»; новый ранг — праздник один раз', async ({ page }) => {
@@ -209,7 +210,8 @@ test('карточка «Рубеж A1» стоит на границе A1 → A
   expect(y).toBeGreaterThan(await top(page, 'step-Мой день'))
   expect(y).toBeGreaterThan(await top(page, 'module-tile-present-tense'))
   expect(y).toBeLessThan(await top(page, 'level-a2'))
-  await expect(page.locator('button[data-testid^="exam-card-"]')).toHaveCount(1)
+  // рубежей два: A1 и A2
+  await expect(page.locator('button[data-testid^="exam-card-"]')).toHaveCount(2)
   await tap(page, 'exam-card-A1')
   await expect(page.getByTestId('course-levels')).toHaveCount(0)
   await expect(page.getByTestId('exam-start')).toBeVisible()
