@@ -20,7 +20,7 @@ describe('plans-requests', () => {
     const { default: engine, ADDS } = await import('./engine')
     const { DATA } = await import('./data')
     const r = checkModule(engine, DATA, {
-      adds: ADDS, material: rows, allowFallback: true,
+      adds: ADDS, material: rows,
       hasClip: (d, id) => CLIPS.includes(`/public/audio/${d}/${id}.m4a`),
     })
     expect(r.problems).toEqual([])

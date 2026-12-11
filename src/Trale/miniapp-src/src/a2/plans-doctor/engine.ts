@@ -214,7 +214,7 @@ const PLAN: LessonFactory[] = [
 
   () => lesson(0, 'Руки, ноги, спина', 'ещё три слова про тело', [
     // чужая механика по имени; пока «Сделай, пожалуйста» не в сборке — запасной шаг на своих словах
-    { review: true, name: 'Сделай, что просят', run: recall.use('plans-requests.doLevel', { rounds: 3 }, S.catchLevel({ pool: P3, rounds: 3 })) },
+    { review: true, name: 'Сделай, что просят', run: recall.use('plans-requests.doLevel', { asks: [{ verb: 'give', thing: 'tsqali' }, { verb: 'sit' }, { verb: 'give', thing: 'qveli' }] }, S.catchLevel({ pool: P3, rounds: 3 })) },
     { name: 'Рука, нога, спина', run: S.learnRow(['kheli', 'pekhi', 'zurgi', 'aq_mtkiva']) },
     { name: 'Подпиши', run: S.labelLevel(['kheli', 'pekhi', 'zurgi', 'tavi']) },
     { name: 'Спина — сзади', run: careStep({ rounds: 5, parts: 6, turn: true }) },
@@ -284,7 +284,7 @@ const PLAN: LessonFactory[] = [
   () => lesson(1, 'Выпейте и отдохните', 'что говорит врач', [
     { review: true, name: 'Другу или вежливо', run: S.sortRounds({ cards: politeCards(), zones: POLITE, intro: 'Вежливо — с თ на конце' }) },
     { name: 'Что назначил врач', run: S.learnRow(['daliet', 'tsqali_daliet', 'daisvenet', 'chamis_shemdeg']) },
-    { name: 'Сделай, что просит врач', run: recall.use('plans-requests.doLevel', { polite: true, rounds: 3 }, S.bubbleRounds({ pool: ['tsqali_daliet', 'daisvenet', 'chamis_shemdeg'], n: 3, rounds: 3, listen: true, hint: false })) },
+    { name: 'Сделай, что просит врач', run: recall.use('plans-requests.doLevel', { asks: [{ verb: 'give', thing: 'tsqali' }, { verb: 'give', thing: 'qveli' }, { verb: 'give', thing: 'marili' }], polite: true }, S.bubbleRounds({ pool: ['tsqali_daliet', 'daisvenet', 'chamis_shemdeg'], n: 3, rounds: 3, listen: true, hint: false })) },
     { name: 'Утром и вечером', run: pillStep({ ear: true, recipes: [{ pill: 'white', when: ['m', 'e'], n: 1 }, { pill: 'blue', when: ['e'], n: 2, after: true }, { pill: 'pink', when: ['m'], n: 1, after: true }] }) },
     { name: 'Назначения по порядку', run: S.orderLevel({ keys: ['tsqali_daliet', 'erti_abi', 'daisvenet'], listen: true, who: 'Врач', sub: 'говорит, что делать', ava: 'ე' }) },
   ], { big: 'понимаешь назначения', text: 'დალიეთ, დაისვენეთ — вежливые просьбы с თ на конце.', items: ['daliet', 'tsqali_daliet', 'daisvenet', 'chamis_shemdeg'] }),
@@ -314,7 +314,7 @@ const PLAN: LessonFactory[] = [
   ], { big: ka('pasporti_davkarge'), text: 'დავკარგე — потерял вещь. დავიკარგე — потерялся сам.', items: ['davkarge', 'pasporti', 'sapule', 'davikarge'] }),
 
   () => lesson(2, 'Помогите!', 'как спокойно позвать на помощь', [
-    { review: true, name: 'Сделай, что просят', run: recall.use('plans-requests.doLevel', { polite: true, rounds: 3 }, S.catchLevel({ pool: ['pasporti', 'sapule', 'teleponi', 'chanta'], rounds: 3 })) },
+    { review: true, name: 'Сделай, что просят', run: recall.use('plans-requests.doLevel', { asks: [{ verb: 'give', thing: 'tsqali' }, { verb: 'give', thing: 'qveli' }, { verb: 'give', thing: 'marili' }], polite: true }, S.catchLevel({ pool: ['pasporti', 'sapule', 'teleponi', 'chanta'], rounds: 3 })) },
     { name: 'Позвать на помощь', run: S.learnRow(['damekhmaret', 'politsia', 'gamoidzakhet_sastsrapo', 'gamoidzakhet_politsia']) },
     { name: 'Скорая или полиция', run: S.sortRounds({ cards: helpCards(), zones: WHO_HELPS }) },
     { name: 'Попроси прохожего', run: talk(chatStreet(),

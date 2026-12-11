@@ -35,8 +35,8 @@ function stepsOf(engine: GameEngine): { n: number; step: Step }[] {
 }
 
 describe('A2 после слияния', () => {
-  it('влиты шесть модулей; plans-requests ждёт своей очереди', () => {
-    expect(MERGED).toEqual(['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-directions', 'plans-doctor'])
+  it('влиты все семь модулей', () => {
+    expect(MERGED).toEqual(['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'])
   })
 
   it('ни один recall.use не уходит в запасной шаг, если модуль механики уже влит', () => {
@@ -49,9 +49,7 @@ describe('A2 после слияния', () => {
       else waiting.push(`${id}:${n}:${step.run.wants}`)
     }
     expect(bad).toEqual([])
-    // запасные шаги остались только там, где механика живёт в ещё не влитом модуле
-    expect(waiting.every((w) => /:plans-requests\.(doLevel|queueLevel)$/.test(w)), waiting.join(', ')).toBe(true)
-    expect(waiting).toHaveLength(6)
+    expect(waiting).toEqual([])
   })
 
   it('имена механик не повторяются между модулями и взяты из плана', () => {
@@ -61,13 +59,13 @@ describe('A2 после слияния', () => {
     for (const { id, name } of names) { if (seen.has(name)) dup.push(`${name}: ${seen.get(name)} и ${id}`); seen.set(name, id) }
     expect(dup).toEqual([])
     for (const id of MERGED) expect(Object.keys((MECHANICS as Record<string, object>)[id]).length, id).toBeGreaterThan(0)
-    for (const name of ['past-yesterday.trailLevel', 'past-yesterday.stampLevel', 'past-who.caseLevel', 'past-who.arrowLevel', 'plans-tomorrow.weekLevel', 'plans-tomorrow.timelineLevel'])
+    for (const name of ['past-yesterday.trailLevel', 'past-yesterday.stampLevel', 'past-who.caseLevel', 'past-who.arrowLevel', 'plans-tomorrow.weekLevel', 'plans-tomorrow.timelineLevel', 'plans-requests.doLevel', 'plans-requests.queueLevel'])
       expect(mechanicOf(name), name).toBeTruthy()
   })
 
   it('обязательные параметры чужих механик переданы: без них механика падает на первом же кадре', () => {
-    // чего механика не переживёт без значения: stampLevel — rows, timelineLevel — cards, weekLevel — plans
-    const MUST: Record<string, string> = { 'past-yesterday.stampLevel': 'rows', 'plans-tomorrow.timelineLevel': 'cards', 'plans-tomorrow.weekLevel': 'plans' }
+    // чего механика не переживёт без значения: stampLevel — rows, timelineLevel — cards, weekLevel — plans, doLevel — asks, queueLevel — goal
+    const MUST: Record<string, string> = { 'past-yesterday.stampLevel': 'rows', 'plans-tomorrow.timelineLevel': 'cards', 'plans-tomorrow.weekLevel': 'plans', 'plans-requests.doLevel': 'asks', 'plans-requests.queueLevel': 'goal' }
     const bad: string[] = []
     let calls = 0
     for (const id of MERGED) {

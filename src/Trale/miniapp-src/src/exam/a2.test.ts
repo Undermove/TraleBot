@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 // @ts-ignore — тесты идут в Node, а типов Node в мини-аппе нет
-import { existsSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 // @ts-ignore
 import { resolve } from 'node:path'
 import MATERIAL from './a2.material.json'
@@ -248,6 +248,13 @@ describe('Рубеж A2: грузинский только из материал
   it('свои записи экзамена озвучены', () => {
     const missing = Object.keys(ownClips()).filter((id) => !existsSync(audioFile(`/audio/exam-a2/${id}.m4a`)))
     expect(missing.length, `не озвучено: ${missing.slice(0, 5).join(', ')}`).toBe(0)
+  })
+
+  it('в папке записей экзамена нет лишнего: только то, что звучит', () => {
+    const own = ownClips()
+    // @ts-ignore
+    const files: string[] = readdirSync(audioFile('/audio/exam-a2')).filter((f: string) => f.endsWith('.m4a'))
+    expect(files.filter((f) => !own[f.slice(0, -4)])).toEqual([])
   })
 })
 

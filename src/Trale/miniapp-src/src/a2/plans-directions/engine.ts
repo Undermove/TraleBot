@@ -235,7 +235,7 @@ const PLAN: LessonFactory[] = [
 
   // 5. Войди! (финал части I). ⚑ შედი — карточка и одна просьба в доме, как в плане
   () => { const chat = kit.chatEl('Сосед', 'сидит дома', 'С'); return { act: 0, title: 'Войди!', sub: 'просьбы у двери', levels: [
-    { review: true, name: 'Иди сюда, уходи', run: recall.use('plans-requests.doLevel', { asks: [{ verb: 'modi' }, { verb: 'tsadi' }, { verb: 'modi' }] }, S.sortRounds({ cards: thCards(), zones: TH })) },
+    { review: true, name: 'Иди сюда, уходи', run: recall.use('plans-requests.doLevel', { asks: [{ verb: 'come' }, { verb: 'go' }, { verb: 'come' }] }, S.sortRounds({ cards: thCards(), zones: TH })) },
     { name: 'Четыре просьбы', run: S.learnRow(['shemodi', 'gamodi', 'gadi', 'shedi']) },
     { name: 'Соседи зовут', run: H({ ear: true, moves: [mv('shemodi', 'Y', { from: 'S', say: 'p_ezoshi_shemodi' }), mv('gamodi', 'Y', { from: 'R1' }), mv('shedi', 'R1'), mv('gadi', 'Y'), mv('gadi', 'S')] }) },
     { name: 'Смесь', run: kit.mix([FP({ core: 'ვდივარ', dirs: 2, rounds: 2 }), P.nino(N_COMEOUT, chat), HP({ moves: [mv('shevdivar', 'R1', { from: 'Y', say: 'p_otaxshi_shevdivar' })] }), recall.random()]) },
@@ -291,7 +291,7 @@ const PLAN: LessonFactory[] = [
 
   // 11. Сюда · მო внутри
   () => ({ act: 2, title: 'Сюда', sub: 'მო внутри слова', levels: [
-    { review: true, name: 'Иди сюда, уходи', run: recall.use('plans-requests.doLevel', { asks: [{ verb: 'modi' }, { verb: 'tsadi' }] }, S.sortRounds({ cards: thCards(), zones: TH, hint: false })) },
+    { review: true, name: 'Иди сюда, уходи', run: recall.use('plans-requests.doLevel', { asks: [{ verb: 'come' }, { verb: 'go' }] }, S.sortRounds({ cards: thCards(), zones: TH, hint: false })) },
     { name: 'Мультик: сюда', run: S.episode(EP_HERE) },
     { name: 'Где кот?', run: H({ who: 'eye', moves: [mv('shemodis', 'R1', { from: 'Y' }), mv('shedis', 'R2', { from: 'L2' }), mv('gamodis', 'Y', { from: 'R1' }), mv('gadis', 'L2', { from: 'R2' }), mv('shemodis', 'Y', { from: 'S' })] }) },
     { name: 'Туда или сюда', run: S.sortRounds({ cards: htCards(), zones: HT, hint: false, intro: `Есть ${b('მო')} внутри — сюда` }) },
@@ -312,7 +312,7 @@ const PLAN: LessonFactory[] = [
     { review: true, name: 'Маршрутка', run: recall.city.bus() },
     { name: 'Объясни курьеру', run: kit.mix([P.nino(N_YARD, chat), P.nino(N_UP2, chat)]) },
     { name: 'Веди курьера', run: H({ who: 'courier', moves: [mv('shemodi', 'Y', { from: 'S', say: 'p_ezoshi_shemodi' }), mv('amodi', 'L2', { say: 'p_meore_sartulze_amodi' }), mv('shemodi', 'R2', { place: 'otaxshi' })] }) },
-    { name: 'Команды по порядку', run: recall.use('plans-requests.queueLevel', { len: 3 }, S.bubbleRounds({ pool: ['city:left', 'city:right', 'city:straight', 'amodi', 'chamodi'], n: 3, rounds: 4, listen: true, hint: false })) },
+    { name: 'Команды по порядку', run: recall.use('plans-requests.queueLevel', { goal: 'comeCheese', len: 3 }, S.bubbleRounds({ pool: ['city:left', 'city:right', 'city:straight', 'amodi', 'chamodi'], n: 3, rounds: 4, listen: true, hint: false })) },
     { name: 'Повторение', run: kit.mix([recall.random(), FP({ core: ['დის', 'დი'], dirs: 4, here: true, rounds: 2 })]) },
   ], end: { big: 'курьер дошёл', text: 'Ты объяснил дорогу: во двор, на второй этаж, в комнату.', chat, items: [phrase('p_ezoshi_shemodi', 'd_in_a_h'), phrase('p_meore_sartulze_amodi', 'd_up_a_h')] } } },
 

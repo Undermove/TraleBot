@@ -61,6 +61,28 @@ const PHRASE_MAP: Record<string, ModulePhrase> = {
     translation: 'Где ты был вчера?',
   },
 
+  // Остальные модули A2: фразы взяты из data.ts самих модулей
+  'past-who': {
+    georgian: 'ვინ იყიდა პური?',
+    translation: 'Кто купил хлеб?',
+  },
+  'plans-tomorrow': {
+    georgian: 'ხვალ შევხვდებით?',
+    translation: 'Завтра увидимся?',
+  },
+  'plans-requests': {
+    georgian: 'მოდი აქ!',
+    translation: 'Иди сюда!',
+  },
+  'plans-directions': {
+    georgian: 'ლიფტი არ მუშაობს.',
+    translation: 'Лифт не работает.',
+  },
+  'plans-doctor': {
+    georgian: 'რა გტკივათ?',
+    translation: 'Что у вас болит?',
+  },
+
   // Фаза 3: Грамматика
   'pronouns': {
     georgian: 'მე, შენ, ის — ჩვენ',

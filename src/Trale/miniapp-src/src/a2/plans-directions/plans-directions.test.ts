@@ -23,7 +23,6 @@ describe('plans-directions: данные и план уроков', () => {
       adds: [3, 4, 2, 4, 3, 3, 4, 3, 4, 2, 4, 4, 0, 0, 0],
       material: [...material.rows.map((x) => x.ka), ...material.section10],
       // чужие механики (trailLevel, caseLevel, doLevel, queueLevel, timelineLevel, tripLevel) приходят после слияния веток
-      allowFallback: true,
       hasClip: (d, id) => existsSync(join(process.cwd(), 'public/audio', d, `${id}.m4a`)),
     })
     expect(r.problems).toEqual([])

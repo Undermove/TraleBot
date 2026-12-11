@@ -18,7 +18,7 @@ const KA = /[ა-ჿ]+/g
 
 describe('plans-doctor', () => {
   it('15 уроков собраны по правилам набора', () => {
-    const r = checkModule(engine, DATA, { adds: ADDS, material: MATERIAL, allowFallback: true, hasClip: (d: string, id: string) => existsSync(`public/audio/${d}/${id}.m4a`) })
+    const r = checkModule(engine, DATA, { adds: ADDS, material: MATERIAL, hasClip: (d: string, id: string) => existsSync(`public/audio/${d}/${id}.m4a`) })
     expect(r.problems).toEqual([])
     expect(r.lessons).toHaveLength(15)
     expect(ADDS.reduce((a, b) => a + b, 0)).toBe(48)
