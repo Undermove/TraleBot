@@ -1,0 +1,88 @@
+{
+  "lesson_id": "plans-requests-4",
+  "title": "Садись и подожди — დაჯექი",
+  "lexicon": [
+    {
+      "lemma": "დაჯექი",
+      "ru": "садись"
+    },
+    {
+      "lemma": "დაჯექით",
+      "ru": "садитесь"
+    },
+    {
+      "lemma": "დაიცადე",
+      "ru": "подожди"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansrequests4_q01",
+      "lemma": "დაჯექი",
+      "question": "Что значит «დაჯექი»?",
+      "options": [
+        "подожди",
+        "скажите мне",
+        "садись",
+        "дайте мне"
+      ],
+      "answer_index": 2,
+      "explanation": "«დაჯექი» — садись.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests4_q02",
+      "lemma": "დაჯექით",
+      "question": "Как сказать «садитесь»?",
+      "options": [
+        "დაიცადე",
+        "დაჯექით",
+        "მითხარით",
+        "გთხოვთ"
+      ],
+      "answer_index": 1,
+      "explanation": "«დაჯექით» — садитесь.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests4_q03",
+      "lemma": "დაიცადე",
+      "question": "Что значит «დაიცადე»?",
+      "options": [
+        "садись",
+        "садитесь",
+        "подожди",
+        "прошу вас, пожалуйста"
+      ],
+      "answer_index": 2,
+      "explanation": "«დაიცადე» — подожди.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests4_q04",
+      "lemma": "დაჯექი",
+      "question": "Как сказать «садись»?",
+      "options": [
+        "მაჩვენეთ",
+        "დაიცადე",
+        "დაჯექი",
+        "მითხარით"
+      ],
+      "answer_index": 2,
+      "explanation": "«დაჯექი» — садись.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

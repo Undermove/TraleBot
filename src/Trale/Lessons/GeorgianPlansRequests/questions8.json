@@ -1,0 +1,108 @@
+{
+  "lesson_id": "plans-requests-8",
+  "title": "Открой и закрой — გააღე, დახურე",
+  "lexicon": [
+    {
+      "lemma": "გააღე",
+      "ru": "открой"
+    },
+    {
+      "lemma": "დახურე",
+      "ru": "закрой"
+    },
+    {
+      "lemma": "კარი",
+      "ru": "дверь"
+    },
+    {
+      "lemma": "ფანჯარა",
+      "ru": "окно"
+    },
+    {
+      "lemma": "კარი გააღე",
+      "ru": "открой дверь"
+    },
+    {
+      "lemma": "კარი დახურე",
+      "ru": "закрой дверь"
+    },
+    {
+      "lemma": "ფანჯარა გააღე",
+      "ru": "открой окно"
+    },
+    {
+      "lemma": "ფანჯარა დახურე",
+      "ru": "закрой окно"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansrequests8_q01",
+      "lemma": "დახურე",
+      "question": "Как попросить закрыть дверь?",
+      "options": [
+        "ფანჯარა გააღე",
+        "კარი დახურე",
+        "ფანჯარა დახურე",
+        "კარი გააღე"
+      ],
+      "answer_index": 1,
+      "explanation": "«კარი დახურე» — закрой дверь.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests8_q02",
+      "lemma": "გააღე",
+      "question": "Как сказать «открой»?",
+      "options": [
+        "გააღე",
+        "კარი",
+        "დახურე",
+        "ფანჯარა"
+      ],
+      "answer_index": 0,
+      "explanation": "«გააღე» — открой.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests8_q03",
+      "lemma": "კარი",
+      "question": "Что значит «კარი»?",
+      "options": [
+        "открой",
+        "окно",
+        "закрой",
+        "дверь"
+      ],
+      "answer_index": 3,
+      "explanation": "«კარი» — дверь.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests8_q04",
+      "lemma": "ფანჯარა",
+      "question": "Как сказать «окно»?",
+      "options": [
+        "კარი",
+        "გააღე",
+        "დახურე",
+        "ფანჯარა"
+      ],
+      "answer_index": 3,
+      "explanation": "«ფანჯარა» — окно.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "lesson_id": "plans-requests-10",
+  "title": "Купи и позвони — იყიდე",
+  "lexicon": [
+    {
+      "lemma": "იყიდე",
+      "ru": "купи"
+    },
+    {
+      "lemma": "დარეკე",
+      "ru": "позвони"
+    },
+    {
+      "lemma": "მოამზადე",
+      "ru": "приготовь"
+    },
+    {
+      "lemma": "პური იყიდე",
+      "ru": "купи хлеб"
+    },
+    {
+      "lemma": "დედას დარეკე",
+      "ru": "позвони маме"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansrequests10_q01",
+      "lemma": "იყიდე",
+      "question": "Что значит «იყიდე»?",
+      "options": [
+        "позвони",
+        "позвони маме",
+        "приготовь",
+        "купи"
+      ],
+      "answer_index": 3,
+      "explanation": "«იყიდე» — купи.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests10_q02",
+      "lemma": "დარეკე",
+      "question": "Как сказать «позвони»?",
+      "options": [
+        "დარეკე",
+        "მოამზადე",
+        "პური იყიდე",
+        "იყიდე"
+      ],
+      "answer_index": 0,
+      "explanation": "«დარეკე» — позвони.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests10_q03",
+      "lemma": "მოამზადე",
+      "question": "Что значит «მოამზადე»?",
+      "options": [
+        "купи хлеб",
+        "позвони",
+        "приготовь",
+        "купи"
+      ],
+      "answer_index": 2,
+      "explanation": "«მოამზადე» — приготовь.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests10_q04",
+      "lemma": "პური იყიდე",
+      "question": "Как сказать «купи хлеб»?",
+      "options": [
+        "დარეკე",
+        "დედას დარეკე",
+        "მოამზადე",
+        "პური იყიდე"
+      ],
+      "answer_index": 3,
+      "explanation": "«პური იყიდე» — купи хлеб.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    }
+  ]
+}
