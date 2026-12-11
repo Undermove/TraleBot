@@ -33,7 +33,8 @@ public class DailyReturnNotificationServiceTests : CommandTestsBase
 
     private async Task<User> SeedEligibleUser(
         string completedLessonsJson = """{"alphabet-progressive":[1,2,3]}""",
-        bool notificationsEnabled = true)
+        bool notificationsEnabled = true,
+        int daysSinceLastPlayed = 2)
     {
         var user = Create.User().Build();
         user.TelegramId = TestTelegramId;
@@ -45,7 +46,7 @@ public class DailyReturnNotificationServiceTests : CommandTestsBase
         {
             Id = Guid.NewGuid(),
             UserId = user.Id,
-            LastPlayedAtUtc = DateTime.UtcNow.AddDays(-2),
+            LastPlayedAtUtc = DateTime.UtcNow.AddDays(-daysSinceLastPlayed),
             CompletedLessonsJson = completedLessonsJson,
             Xp = 0, XpSpent = 0, Streak = 0, Hearts = 0, MaxHearts = 0,
             CreatedAtUtc = DateTime.UtcNow.AddDays(-2),
@@ -198,6 +199,22 @@ public class DailyReturnNotificationServiceTests : CommandTestsBase
 
         await _sut.DispatchAsync(CancellationToken.None);
 
+        VerifyPushSent(Times.Never());
+    }
+
+    [Test]
+    public async Task DispatchAsync_AwayTenDays_GetsThePush()
+    {
+        await SeedEligibleUser(daysSinceLastPlayed: 10);
+        await _sut.DispatchAsync(CancellationToken.None);
+        VerifyPushSent(Times.Once());
+    }
+
+    [Test]
+    public async Task DispatchAsync_AwayMoreThanAMonth_StaysQuiet()
+    {
+        await SeedEligibleUser(daysSinceLastPlayed: 31);
+        await _sut.DispatchAsync(CancellationToken.None);
         VerifyPushSent(Times.Never());
     }
 }

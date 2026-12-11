@@ -9,7 +9,7 @@ namespace Application.Notifications;
 
 /// <summary>
 /// Targets the D1+ return push (epic #940). Eligible = started at least one lesson,
-/// hasn't played in &gt;30h, is active and opted in — capped to once per 7 days via
+/// hasn't played in &gt;30h but did within the last 30 days, is active and opted in — capped to once per 7 days via
 /// <see cref="NotificationTrigger"/>. Picks the least-progressed module, deep-links to
 /// its next lesson, and chooses the copy variant by spendable XP (enough → "feed",
 /// otherwise → "earn"). Resolved as <see cref="IDailyReturnNotificationService"/>;
@@ -26,15 +26,20 @@ public class DailyReturnNotificationService(
     private const int CheapestTreatXp = 10; // mirrors FeedTreatService.TreatPrices[0]
     private static readonly TimeSpan EligibilityThreshold = TimeSpan.FromDays(1) + TimeSpan.FromHours(6);
     private static readonly TimeSpan CooldownPeriod = TimeSpan.FromDays(7);
+    // Gone longer than this → no weekly push: on 2026-12-10 80 of 90 recipients had been away
+    // for 30+ days and none of them came back.
+    private static readonly TimeSpan MaxAbsence = TimeSpan.FromDays(30);
 
     public async Task DispatchAsync(CancellationToken ct)
     {
         var now = DateTime.UtcNow;
         var cutoff = now - EligibilityThreshold;
+        var goneCutoff = now - MaxAbsence;
 
         var progressList = await db.MiniAppUserProgresses
             .Where(p => p.LastPlayedAtUtc != null
                      && p.LastPlayedAtUtc < cutoff
+                     && p.LastPlayedAtUtc >= goneCutoff
                      && p.CompletedLessonsJson != "{}"
                      && p.CompletedLessonsJson != "null")
             .ToListAsync(ct);
