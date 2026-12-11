@@ -19,10 +19,14 @@ for (const n of LESSONS) {
     page.on('console', m => { if (m.type() === 'error') console.log(`[урок ${n}] console.error: ${m.text()}`) })
     let i = 0
     const snap = async (tag: string) => page.screenshot({ path: `${OUT}/L${String(n).padStart(2, '0')}-${String(++i).padStart(3, '0')}-${tag}.png` })
+    // награда механики живёт полторы секунды между ходами — ловим её отдельным наблюдателем
+    let over = false
+    const watch = (async () => { while (!over) { try { if (await page.locator('.md .kreward').isVisible()) { await page.waitForTimeout(450); await snap('reward'); await page.waitForTimeout(1300) } else await page.waitForTimeout(120) } catch { /* страница закрылась */ } } })()
     await playLessonFit(page, 'plans-requests', n, { size: [390, 844], stuckMs: 60_000, timeoutMs: 880_000, onTick: async (p, at) => {
       await snap(`s${at.step + 1}-${at.mech}`)
       if (/doLevel|queueLevel|episode|feast|mix|end/.test(at.mech)) { await p.waitForTimeout(700); await snap(`s${at.step + 1}-${at.mech}-b`); await p.waitForTimeout(900); await snap(`s${at.step + 1}-${at.mech}-c`) }
     } })
     await page.waitForTimeout(1500); await snap('end-late')
+    over = true; await watch
   })
 }
