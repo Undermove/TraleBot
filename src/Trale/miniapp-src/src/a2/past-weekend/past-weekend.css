@@ -111,6 +111,8 @@
   .md .pw-say { min-height: 52px; padding: 5px 8px 5px 6px; } .md .pw-who { width: 40px; height: 40px; } .md .pw-who svg { width: 38px; height: 38px; }
   .md .pw-album { height: 38px; } .md .pw-cap { min-height: 48px; padding: 5px 6px 5px 12px; }
   .md .pw-tray { gap: 6px; }
+  /* «Собери кадр»: на 360×560 страница была длиннее экрана на 7 px, на 320×600 — на 2 px */
+  .md .pw-frame { --ph: min(66vw, 28dvh, 280px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .md .pw-spot:not(:disabled)::before, .md .pw-pol.big, .md .pw-pol.in, .md .pw-frame.live .pw-slot svg { animation: none; }

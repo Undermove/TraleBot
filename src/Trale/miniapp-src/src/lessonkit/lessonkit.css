@@ -71,9 +71,9 @@
   /* «Штамп»: листок не прижат к низу, строки выше, картинки и слова крупнее */
   .md.lk .stage.fill > .py-sheet { margin-top: 0; }
   .md.lk .stage.fill > .py-tray { margin-bottom: 0; }
-  .md.lk .py-row { min-height: clamp(88px, 14.5vh, 132px); grid-template-columns: 74px 1fr; }
-  .md.lk .py-row .py-ic svg { width: 70px; height: 70px; }
-  .md.lk .py-txt b { font-size: 24px; }
+  .md.lk .py-row { min-height: clamp(88px, 14.5vh, 132px); grid-template-columns: min(74px, 19vw) 1fr; }
+  .md.lk .py-row .py-ic svg { width: min(70px, 18vw); height: min(70px, 18vw); }
+  .md.lk .py-txt b { font-size: min(24px, 6vw); }
   .md.lk .py-txt small { font-size: 13px; }
   /* «Лента времени»: лента выше, ось остаётся посередине */
   .md.lk .tl-tape { height: clamp(212px, 46dvh, 420px); --ax: 46%; }
