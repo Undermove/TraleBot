@@ -1,0 +1,92 @@
+{
+ "lesson_id": "city-home-9",
+ "title": "Новый и старый — ახალი, ძველი",
+ "lexicon": [
+  {
+   "lemma": "ახალი",
+   "ru": "новый"
+  },
+  {
+   "lemma": "ძველი",
+   "ru": "старый"
+  },
+  {
+   "lemma": "ლამაზი",
+   "ru": "красивый"
+  },
+  {
+   "lemma": "ახალი ბინა",
+   "ru": "новая квартира"
+  }
+ ],
+ "questions": [
+  {
+   "id": "cityhome9_q01",
+   "lemma": "ახალი",
+   "question": "Что значит «ახალი»?",
+   "options": [
+    "дверь",
+    "улица",
+    "стол",
+    "новый"
+   ],
+   "answer_index": 3,
+   "explanation": "«ახალი» — новый.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "cityhome9_q02",
+   "lemma": "ძველი",
+   "question": "Что значит «ძველი»?",
+   "options": [
+    "шкаф",
+    "я живу",
+    "квартира",
+    "старый"
+   ],
+   "answer_index": 3,
+   "explanation": "«ძველი» — старый.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "cityhome9_q03",
+   "lemma": "ლამაზი",
+   "question": "Что значит «ლამაზი»?",
+   "options": [
+    "поздравляю с новым домом!",
+    "красивый",
+    "я живу",
+    "квартира"
+   ],
+   "answer_index": 1,
+   "explanation": "«ლამაზი» — красивый.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "cityhome9_q04",
+   "lemma": "ახალი ბინა",
+   "question": "Что значит «ახალი ბინა»?",
+   "options": [
+    "новая квартира",
+    "спальня",
+    "поднимайся",
+    "кухня"
+   ],
+   "answer_index": 0,
+   "explanation": "«ახალი ბინა» — новая квартира.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  }
+ ]
+}

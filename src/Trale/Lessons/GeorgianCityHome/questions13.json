@@ -1,0 +1,71 @@
+{
+ "lesson_id": "city-home-13",
+ "title": "Поднимайся — ამოდი",
+ "lexicon": [
+  {
+   "lemma": "ამოდი",
+   "ru": "поднимайся"
+  },
+  {
+   "lemma": "ქვემოთ",
+   "ru": "внизу"
+  },
+  {
+   "lemma": "სადარბაზო",
+   "ru": "подъезд"
+  }
+ ],
+ "questions": [
+  {
+   "id": "cityhome13_q01",
+   "lemma": "ამოდი",
+   "question": "Что значит «ამოდი»?",
+   "options": [
+    "в кухне — стол",
+    "поднимайся",
+    "на первом этаже",
+    "мой"
+   ],
+   "answer_index": 1,
+   "explanation": "«ამოდი» — поднимайся.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "cityhome13_q02",
+   "lemma": "ქვემოთ",
+   "question": "Что значит «ქვემოთ»?",
+   "options": [
+    "внизу",
+    "спальня",
+    "на третьем этаже",
+    "холодильник"
+   ],
+   "answer_index": 0,
+   "explanation": "«ქვემოთ» — внизу.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "cityhome13_q03",
+   "lemma": "სადარბაზო",
+   "question": "Что значит «სადარბაზო»?",
+   "options": [
+    "квартира",
+    "подъезд",
+    "в кухне",
+    "большой стол"
+   ],
+   "answer_index": 1,
+   "explanation": "«სადარბაზო» — подъезд.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  }
+ ]
+}
