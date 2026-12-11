@@ -144,6 +144,8 @@ public partial class MiniAppContentProvider : IMiniAppContentProvider, ITraleMin
                 BuildCityModule(),
                 // Phase 2.9: Cafe and market — მინდა, ვყიდულობ, prices
                 BuildCityFoodModule(),
+                // Phase 2.95: Home and address — третий модуль «Города» (MiniAppContentProvider.CityHome.cs)
+                BuildCityHomeModule(),
                 // A2.2 «Что было» и A2.3 «Планы и просьбы»: каждый модуль живёт в своём файле
                 // MiniAppContentProvider.<Module>.cs и попадает в каталог, только когда у него есть уроки
                 // и файлы вопросов (см. OnlyBuilt). Строитель модуля эти строки не трогает.

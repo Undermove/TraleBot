@@ -10,7 +10,7 @@ public class ModulesByLessonFilesTests
 {
     private static readonly string[] A2 =
     [
-        "past-yesterday", "past-who", "past-weekend", "plans-tomorrow", "plans-requests", "plans-directions", "plans-doctor"
+        "city-home", "past-yesterday", "past-who", "past-weekend", "plans-tomorrow", "plans-requests", "plans-directions", "plans-doctor"
     ];
 
     private static readonly MiniAppContentProvider Content = new();
@@ -39,7 +39,7 @@ public class ModulesByLessonFilesTests
     }
 
     [Test]
-    public void All_seven_A2_modules_are_registered_ahead_in_course_order() =>
+    public void All_A2_lesson_file_modules_are_registered_ahead_in_course_order() =>
         ModuleRegistry.LessonFileModuleIds.ShouldBe(A2);
 
     [TestCaseSource(nameof(A2))]

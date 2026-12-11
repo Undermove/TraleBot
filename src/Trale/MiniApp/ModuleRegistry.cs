@@ -56,6 +56,7 @@ public static class ModuleRegistry
     /// </summary>
     private static readonly ModuleDefinition[] ByLessonFiles =
     [
+        new("city-home", "Lessons/GeorgianCityHome", 15),
         new("past-yesterday", "Lessons/GeorgianPastYesterday", 15),
         new("past-who", "Lessons/GeorgianPastWho", 15),
         new("past-weekend", "Lessons/GeorgianPastWeekend", 15),

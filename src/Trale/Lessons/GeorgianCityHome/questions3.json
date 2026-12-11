@@ -1,0 +1,71 @@
+{
+ "lesson_id": "city-home-3",
+ "title": "Домофон — ბინა 12",
+ "lexicon": [
+  {
+   "lemma": "კარი",
+   "ru": "дверь"
+  },
+  {
+   "lemma": "გასაღები",
+   "ru": "ключ"
+  },
+  {
+   "lemma": "ბინა თორმეტი",
+   "ru": "квартира 12"
+  }
+ ],
+ "questions": [
+  {
+   "id": "cityhome3_q01",
+   "lemma": "კარი",
+   "question": "Что значит «კარი»?",
+   "options": [
+    "дверь",
+    "в кухне — стол",
+    "телевизор",
+    "улица"
+   ],
+   "answer_index": 0,
+   "explanation": "«კარი» — дверь.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 1
+  },
+  {
+   "id": "cityhome3_q02",
+   "lemma": "გასაღები",
+   "question": "Что значит «გასაღები»?",
+   "options": [
+    "кухня",
+    "ключ",
+    "я живу",
+    "старый"
+   ],
+   "answer_index": 1,
+   "explanation": "«გასაღები» — ключ.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 1
+  },
+  {
+   "id": "cityhome3_q03",
+   "lemma": "ბინა თორმეტი",
+   "question": "Что значит «ბინა თორმეტი»?",
+   "options": [
+    "номер",
+    "кухня",
+    "диван",
+    "квартира 12"
+   ],
+   "answer_index": 3,
+   "explanation": "«ბინა თორმეტი» — квартира 12.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 1
+  }
+ ]
+}

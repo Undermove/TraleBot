@@ -1,0 +1,664 @@
+{
+ "note": "Снимок раздела 16.8 плана A2 (plan): строки таблицы материала «Дом и адрес», в том числе добавленные 11.12.2026 по источникам. Грузинский модуля берётся только отсюда.",
+ "plan": [
+  {
+   "ka": "ბინა",
+   "tr": "бина",
+   "ru": "квартира",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianVerbClasses/questions6.json (+3)"
+  },
+  {
+   "ka": "სახლი",
+   "tr": "сахли",
+   "ru": "дом",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+34)"
+  },
+  {
+   "ka": "ოთახი",
+   "tr": "отахи",
+   "ru": "комната",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/intro/story.json (+4)"
+  },
+  {
+   "ka": "სამზარეულო",
+   "tr": "самзарэуло",
+   "ru": "кухня",
+   "status": "✔¹",
+   "src": "Tatoeba #13684480: «ასეთი სამზარეულო მინდა.»"
+  },
+  {
+   "ka": "საძინებელი",
+   "tr": "садзинэбэли",
+   "ru": "спальня",
+   "status": "✔¹",
+   "src": "Tatoeba #8478691: «ჩვენ მაღლა ოთხი საძინებელი გვაქვს.»"
+  },
+  {
+   "ka": "აბაზანა",
+   "tr": "абазана",
+   "ru": "ванная",
+   "status": "✔¹",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA019.HTM"
+  },
+  {
+   "ka": "მისამართი",
+   "tr": "мисамарти",
+   "ru": "адрес",
+   "status": "✔",
+   "src": "Tatoeba #8482873: «მე არ ვიცი მისი მისამართი.» ; https://www.goethe-verlag.com/book2/RU/RUKA/RUKA062.HTM"
+  },
+  {
+   "ka": "ქუჩა",
+   "tr": "куча",
+   "ru": "улица",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+9)"
+  },
+  {
+   "ka": "ნომერი",
+   "tr": "номэри",
+   "ru": "номер",
+   "status": "✔¹",
+   "src": "Tatoeba #8463833: «მე არ მაქვს ტომის ნომერი.»"
+  },
+  {
+   "ka": "სართული",
+   "tr": "сартули",
+   "ru": "этаж",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json"
+  },
+  {
+   "ka": "კარი",
+   "tr": "к’ари",
+   "ru": "дверь",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianCases/questions10.json (+6)"
+  },
+  {
+   "ka": "ფანჯარა",
+   "tr": "панджара",
+   "ru": "окно",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianConditionals/questions4.json"
+  },
+  {
+   "ka": "მაგიდა",
+   "tr": "магида",
+   "ru": "стол",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "სკამი",
+   "tr": "ск’ами",
+   "ru": "стул",
+   "status": "✔¹",
+   "src": "https://en.wiktionary.org/wiki/სკამი"
+  },
+  {
+   "ka": "საწოლი",
+   "tr": "сац’оли",
+   "ru": "кровать",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianPostpositions/questions3.json"
+  },
+  {
+   "ka": "დიდი",
+   "tr": "диди",
+   "ru": "большой",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions14.json (+14)"
+  },
+  {
+   "ka": "პატარა",
+   "tr": "п’ат’ара",
+   "ru": "маленький",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions5.json (+4)"
+  },
+  {
+   "ka": "ახალი",
+   "tr": "ахали",
+   "ru": "новый",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianVocabCafe/questions4.json (+16)"
+  },
+  {
+   "ka": "ძველი",
+   "tr": "дзвэли",
+   "ru": "старый",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianVocabShopping/questions7.json (+7)"
+  },
+  {
+   "ka": "ლამაზი",
+   "tr": "ламази",
+   "ru": "красивый",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianVocabIntro/words.json (+10)"
+  },
+  {
+   "ka": "როგორი?",
+   "tr": "рогори?",
+   "ru": "какой?",
+   "status": "✔¹",
+   "src": "Tatoeba #8457406: «როგორი ლამაზი ხარ შენ!»"
+  },
+  {
+   "ka": "სად ცხოვრობ?",
+   "tr": "сад цховроб?",
+   "ru": "где ты живёшь?",
+   "status": "✔",
+   "src": "Tatoeba #2750881: «„სად ცხოვრობ?“ „მე ტოკიოში ვცხოვრობ.“» ; src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "ვცხოვრობ",
+   "tr": "вцховроб",
+   "ru": "я живу",
+   "status": "✔",
+   "src": "verbs.json: ცხოვრობს · present · я ; src/Trale/miniapp-src/src/intro/story.json (+17)"
+  },
+  {
+   "ka": "მაქვს",
+   "tr": "маквс",
+   "ru": "у меня есть",
+   "status": "✔",
+   "src": "verbs.json: აქვს · present · я ; src/Trale/miniapp-src/src/intro/story.json (+13)"
+  },
+  {
+   "ka": "კურიერი",
+   "tr": "к’уриэри",
+   "ru": "курьер",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions3.json"
+  },
+  {
+   "ka": "ლიფტი",
+   "tr": "липт’и",
+   "ru": "лифт",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+3)"
+  },
+  {
+   "ka": "გასაღები",
+   "tr": "гасагхэби",
+   "ru": "ключ",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/intro/story.json (+4)"
+  },
+  {
+   "ka": "პირველ სართულზე",
+   "tr": "п’ирвэл сартулзэ",
+   "ru": "на первом этаже",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions2.json"
+  },
+  {
+   "ka": "მესამე სართულზე",
+   "tr": "мэсамэ сартулзэ",
+   "ru": "на третьем этаже",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions7.json"
+  },
+  {
+   "ka": "ტელევიზორი",
+   "tr": "т’элэвизори",
+   "ru": "телевизор",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianPresentTense/questions7.json"
+  },
+  {
+   "ka": "ჩემი",
+   "tr": "чэми",
+   "ru": "мой",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/intro/story.json (+52) ; https://www.goethe-verlag.com/book2/RU/RUKA/RUKA062.HTM"
+  },
+  {
+   "ka": "შენი",
+   "tr": "шэни",
+   "ru": "твой",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianVocabIntro/words.json (+13)"
+  },
+  {
+   "ka": "ჩემი სახლი",
+   "tr": "чэми сахли",
+   "ru": "мой дом",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianPronouns/questions3.json"
+  },
+  {
+   "ka": "ახალი ბინა",
+   "tr": "ахали бина",
+   "ru": "новая квартира",
+   "status": "⚑ проверить носителем",
+   "src": "ახალი ← src/Trale/Lessons/GeorgianVocabCafe/questions4.json (+16) ; ბინა ← src/Trale/Lessons/GeorgianVerbClasses/questions6.json (+3)"
+  },
+  {
+   "ka": "დიდი ოთახი",
+   "tr": "диди отахи",
+   "ru": "большая комната",
+   "status": "⚑ проверить носителем",
+   "src": "დიდი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions14.json (+14) ; ოთახი ← src/Trale/miniapp-src/src/intro/story.json (+4)"
+  },
+  {
+   "ka": "რომელი მისამართია?",
+   "tr": "ромэли мисамартиа?",
+   "ru": "какой адрес?",
+   "status": "✔¹",
+   "src": "https://tatoeba.org/en/sentences/show/10119046"
+  },
+  {
+   "ka": "ეს არის ჩემი მისამართი",
+   "tr": "эс арис чэми мисамарти",
+   "ru": "вот мой адрес",
+   "status": "✔¹",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA062.HTM"
+  },
+  {
+   "ka": "დივანი",
+   "tr": "дивани",
+   "ru": "диван",
+   "status": "✔",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA019.HTM («იქ არის დივანი და სავარძელი.»); https://en.wiktionary.org/wiki/დივანი; «ირბახი» A1 (geofl.ge, 2013), с. 133"
+  },
+  {
+   "ka": "მაცივარი",
+   "tr": "мацивари",
+   "ru": "холодильник",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მაცივარი; «ირბახი» A1 (geofl.ge, 2013), с. 133; «ირბახი» A2 (geofl.ge, 2014), с. 99, 101"
+  },
+  {
+   "ka": "კარადა",
+   "tr": "к’арада",
+   "ru": "шкаф",
+   "status": "✔",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA054.HTM («კარადა და კომოდი მჭირდება.»); «ირბახი» A2 (geofl.ge, 2014), с. 49, 99"
+  },
+  {
+   "ka": "ოთახში",
+   "tr": "отахши",
+   "ru": "в комнате",
+   "status": "✔",
+   "src": "Tatoeba #2926301: «ამ ოთახში ვიღაც არის.» (https://tatoeba.org/en/sentences/show/2926301); «ირბახი» A2 (geofl.ge, 2014), с. 25"
+  },
+  {
+   "ka": "სამზარეულოში",
+   "tr": "самзарэулоши",
+   "ru": "в кухне, на кухне",
+   "status": "✔",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA021.HTM (заголовок «На кухне = სამზარეულოში»); Tatoeba #2789155 (https://tatoeba.org/en/sentences/show/2789155)"
+  },
+  {
+   "ka": "საძინებელში",
+   "tr": "садзинэбэлши",
+   "ru": "в спальне",
+   "status": "✔",
+   "src": "Tatoeba #13551959: «საძინებელში ვარ.» (https://tatoeba.org/en/sentences/show/13551959); «ირბახი» A1 (geofl.ge, 2013), с. 133"
+  },
+  {
+   "ka": "აბაზანაში",
+   "tr": "абазанаши",
+   "ru": "в ванной",
+   "status": "✔",
+   "src": "Tatoeba #2923178: «აბაზანაში ვარ.» (https://tatoeba.org/en/sentences/show/2923178); «ირბახი» A2 (geofl.ge, 2014), с. 49"
+  },
+  {
+   "ka": "სამზარეულოში არის მაგიდა",
+   "tr": "самзарэулоши арис магида",
+   "ru": "на кухне — стол",
+   "status": "✔¹",
+   "src": "«ირბახი» A1 (geofl.ge, 2013), с. 133 («სამზარეულოში არის მაგიდა, სკამები, გაზქურა, მაცივარი…»)"
+  },
+  {
+   "ka": "პირველი",
+   "tr": "п’ирвэли",
+   "ru": "первый",
+   "status": "✔",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA063.HTM («პირველი თვე არის იანვარი.»); https://en.wiktionary.org/wiki/პირველი"
+  },
+  {
+   "ka": "მესამე",
+   "tr": "мэсамэ",
+   "ru": "третий",
+   "status": "✔",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA063.HTM; https://en.wiktionary.org/wiki/მესამე (неизменяемое)"
+  },
+  {
+   "ka": "მეორე სართულზე",
+   "tr": "мэорэ сартулзэ",
+   "ru": "на втором этаже",
+   "status": "✔",
+   "src": "«ქართული ენის ფლობის დონეთა დეტალური სასწავლო აღწერილობა» (2020), с. 46 («მე ამ კორპუსში ვცხოვრობ მეორე სართულზე.»); «ირბახი» A2 (geofl.ge, 2014), с. 70"
+  },
+  {
+   "ka": "მეხუთე სართულზე",
+   "tr": "мэхутэ сартулзэ",
+   "ru": "на пятом этаже",
+   "status": "✔",
+   "src": "«ირბახი» A2 (geofl.ge, 2014), с. 101 («…მეხუთე სართულზე.»); «ქართული ენის ფლობის დონეთა დეტალური სასწავლო აღწერილობა» (2020), с. 70"
+  },
+  {
+   "ka": "რომელ სართულზე?",
+   "tr": "ромэл сартулзэ?",
+   "ru": "на каком этаже?",
+   "status": "✔¹",
+   "src": "«ქართული ენის ფლობის დონეთა დეტალური სასწავლო აღწერილობა» (2020), с. 128 («უკაცრავად, რომელ სართულზეა…»)"
+  },
+  {
+   "ka": "მე ამ კორპუსში ვცხოვრობ მეორე სართულზე.",
+   "tr": "мэ ам к’орп’усши вцховроб мэорэ сартулзэ.",
+   "ru": "я живу в этом доме, на втором этаже",
+   "status": "✔¹",
+   "src": "«ქართული ენის ფლობის დონეთა დეტალური სასწავლო აღწერილობა» (2020), с. 46"
+  },
+  {
+   "ka": "რა არის თქვენი მისამართი?",
+   "tr": "ра арис тквэни мисамарти?",
+   "ru": "какой у вас адрес?",
+   "status": "✔¹",
+   "src": "«ირბახი» A2 (geofl.ge, 2014), с. 11"
+  },
+  {
+   "ka": "მისამართი: შავთელის ქუჩა 13.",
+   "tr": "мисамарти: шавтэлис куча 13.",
+   "ru": "адрес: улица Шавтели, 13",
+   "status": "✔¹",
+   "src": "«ირბახი» A2 (geofl.ge, 2014), с. 74"
+  },
+  {
+   "ka": "აქ ჩემი ბინაა.",
+   "tr": "ак чэми бинаа.",
+   "ru": "вот моя квартира",
+   "status": "✔¹",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA019.HTM"
+  },
+  {
+   "ka": "აქ არის სამზარეულო და აბაზანა.",
+   "tr": "ак арис самзарэуло да абазана.",
+   "ru": "здесь кухня и ванная",
+   "status": "✔¹",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA019.HTM"
+  },
+  {
+   "ka": "ეს ჩემი სახლია.",
+   "tr": "эс чэми сахлиа.",
+   "ru": "это мой дом",
+   "status": "✔",
+   "src": "Tatoeba #8953771 (https://tatoeba.org/en/sentences/show/8953771); «ირბახი» A1 (geofl.ge, 2013), с. 133"
+  },
+  {
+   "ka": "შენი სახლი",
+   "tr": "шэни сахли",
+   "ru": "твой дом",
+   "status": "✔¹",
+   "src": "Tatoeba #8090978: «სადაა შენი სახლი?» (https://tatoeba.org/en/sentences/show/8090978)"
+  },
+  {
+   "ka": "ჩემი ოთახი",
+   "tr": "чэми отахи",
+   "ru": "моя комната",
+   "status": "✔",
+   "src": "«ირბახი» A2 (geofl.ge, 2014), с. 141 («…მიყვარს ჩემი ოთახი»); Tatoeba #8477449 (https://tatoeba.org/en/sentences/show/8477449)"
+  },
+  {
+   "ka": "ჩვენი",
+   "tr": "чвэни",
+   "ru": "наш",
+   "status": "✔",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA068.HTM («ჩვენ – ჩვენი»); https://www.goethe-verlag.com/book2/RU/RUKA/RUKA019.HTM"
+  },
+  {
+   "ka": "ვინ არის?",
+   "tr": "вин арис?",
+   "ru": "кто там? / кто это?",
+   "status": "✔",
+   "src": "Tatoeba #13938224 (https://tatoeba.org/en/sentences/show/13938224); «ირბახი» A2 (geofl.ge, 2014), с. 35, 142"
+  },
+  {
+   "ka": "თქვენი შეკვეთა",
+   "tr": "тквэни шэк’вэта",
+   "ru": "ваш заказ",
+   "status": "✔¹",
+   "src": "«ქართული ენის ფლობის დონეთა დეტალური სასწავლო აღწერილობა» (2020), с. 38, 60, 107 («თქვენი შეკვეთა მიღებულია.»)"
+  },
+  {
+   "ka": "ქვემოთ",
+   "tr": "квэмот",
+   "ru": "внизу",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ქვემოთ; https://www.goethe-verlag.com/book2/RU/RUKA/RUKA081.HTM"
+  },
+  {
+   "ka": "ამოდი",
+   "tr": "амоди",
+   "ru": "поднимись, поднимайся",
+   "status": "✔¹",
+   "src": "https://en.wiktionary.org/wiki/ამოდი (2-е лицо, повелительное от ამოვა)"
+  },
+  {
+   "ka": "სადარბაზო",
+   "tr": "садарбазо",
+   "ru": "подъезд",
+   "status": "✔",
+   "src": "«ირბახი» A2 (geofl.ge, 2014), с. 22, 141; https://www.ganmarteba.ge/search/სადარბაზო"
+  },
+  {
+   "ka": "მობრძანდით",
+   "tr": "мобрдзандит",
+   "ru": "входите, добро пожаловать",
+   "status": "✔",
+   "src": "Tatoeba #348094 (https://tatoeba.org/en/sentences/show/348094); https://en.wiktionary.org/wiki/მობრძანდით; «ირბახი» A1 (geofl.ge, 2013), с. 147"
+  },
+  {
+   "ka": "დაბრძანდით",
+   "tr": "дабрдзандит",
+   "ru": "садитесь, пожалуйста",
+   "status": "✔",
+   "src": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA019.HTM («Садитесь! = დაბრძანდით!»); Tatoeba #8468203 (https://tatoeba.org/en/sentences/show/8468203)"
+  },
+  {
+   "ka": "მობრძანდით, დაბრძანდით.",
+   "tr": "мобрдзандит, дабрдзандит.",
+   "ru": "проходите, садитесь",
+   "status": "✔¹",
+   "src": "«ირბახი» A2 (geofl.ge, 2014), с. 91, 146"
+  },
+  {
+   "ka": "კეთილი იყოს თქვენი მობრძანება!",
+   "tr": "к’этили икъос тквэни мобрдзанэба!",
+   "ru": "добро пожаловать!",
+   "status": "✔",
+   "src": "Tatoeba #348095 (https://tatoeba.org/en/sentences/show/348095); «ქართული ენის ფლობის დონეთა დეტალური სასწავლო აღწერილობა» (2020), с. 30"
+  },
+  {
+   "ka": "ახალ სახლს გილოცავ!",
+   "tr": "ахал сахлс гилоцав!",
+   "ru": "поздравляю с новым домом!",
+   "status": "✔¹",
+   "src": "«ირბახი» A2 (geofl.ge, 2014), с. 107"
+  },
+  {
+   "ka": "ბათუმში ვცხოვრობ",
+   "tr": "батумши вцховроб",
+   "ru": "я живу в Батуми",
+   "status": "⚑ проверить носителем",
+   "src": "модель «მე ტოკიოში ვცხოვრობ» — Tatoeba #2750881 (https://tatoeba.org/en/sentences/show/2750881); ბათუმში ← src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "მესამე სართულზე ვცხოვრობ.",
+   "tr": "мэсамэ сартулзэ вцховроб.",
+   "ru": "я живу на третьем этаже",
+   "status": "⚑ проверить носителем",
+   "src": "модель «ვცხოვრობ მეათე სართულზე» — «ქართული ენის ფლობის დონეთა დეტალური სასწავლო აღწერილობა» (2020), с. 32; მესამე სართულზე — «ირბახი» A2 (geofl.ge, 2014), с. 100"
+  },
+  {
+   "ka": "ბინა თორმეტი",
+   "tr": "бина тормэт’и",
+   "ru": "квартира 12 (и так ბინა სამი, ხუთი, შვიდი, რვა, ცხრა, ჩვიდმეტი)",
+   "status": "⚑ проверить носителем",
+   "src": "модель «ბინა 17» в адресе — «ქართული ენის ფლობის დონეთა დეტალური სასწავლო აღწერილობა» (2020), с. 53; числа словом ← src/Trale/miniapp-src/src/numbers/engine.ts (numWord)"
+  },
+  {
+   "ka": "ბინა თორმეტი, მესამე სართულზე",
+   "tr": "бина тормэт’и, мэсамэ сартулзэ",
+   "ru": "квартира 12, третий этаж",
+   "status": "⚑ проверить носителем",
+   "src": "обе части выше; образец «…ბინა 17» — «ქართული ენის ფლობის დონეთა დეტალური სასწავლო აღწერილობა» (2020), с. 53"
+  },
+  {
+   "ka": "სამზარეულოში არის დიდი მაგიდა",
+   "tr": "самзарэулоши арис диди магида",
+   "ru": "на кухне — большой стол (и так для вещей и комнат модуля, с დიდი / პატარა / ახალი / ძველი)",
+   "status": "⚑ проверить носителем",
+   "src": "модель «სამზარეულოში არის მაგიდა» — «ირბახი» A1 (geofl.ge, 2013), с. 133; описание перед вещью — «დიდი სარკე», «ირბახი» A2 (geofl.ge, 2014), с. 101"
+  },
+  {
+   "ka": "დიდი მაგიდა",
+   "tr": "диди магида",
+   "ru": "большой стол",
+   "status": "⚑ проверить носителем",
+   "src": "модель «დიდი სარკე» — «ირბახი» A2 (geofl.ge, 2014), с. 101; «დიდი ბინა» — «ირბახი» A2 (geofl.ge, 2014), с. 12"
+  },
+  {
+   "ka": "დიდი საწოლი",
+   "tr": "диди сац’оли",
+   "ru": "большая кровать",
+   "status": "⚑ проверить носителем",
+   "src": "то же"
+  },
+  {
+   "ka": "დიდი ფანჯარა",
+   "tr": "диди панджара",
+   "ru": "большое окно",
+   "status": "⚑ проверить носителем",
+   "src": "то же; «ფართო ფანჯარა» — «ირბახი» A2 (geofl.ge, 2014), с. 25"
+  },
+  {
+   "ka": "ეს შენი სახლია?",
+   "tr": "эс шэни сахлиа?",
+   "ru": "это твой дом?",
+   "status": "⚑ проверить носителем",
+   "src": "модель «ეს თქვენი ჩანთაა?» — «ქართული ენის ფლობის დონეთა დეტალური სასწავლო აღწერილობა» (2020), с. 70; «შენი სახლი» — Tatoeba #8090978 (https://tatoeba.org/en/sentences/show/8090978)"
+  },
+  {
+   "ka": "ქვემოთ ვარ.",
+   "tr": "квэмот вар.",
+   "ru": "я внизу",
+   "status": "⚑ проверить носителем",
+   "src": "модель «საძინებელში ვარ.» — Tatoeba #13551959 (https://tatoeba.org/en/sentences/show/13551959); ქვემოთ — https://en.wiktionary.org/wiki/ქვემოთ"
+  },
+  {
+   "ka": "ლიფტი არ მუშაობს.",
+   "tr": "липт’и ар мушаобс.",
+   "ru": "лифт не работает",
+   "status": "⚑ проверить носителем",
+   "src": "только наш текст: src/Trale/Lessons/GeorgianPlansDirections/questions14.json; модель «ეს სალარო არ მუშაობს?» — «ქართული ენის ფლობის დონეთა დეტალური სასწავლო აღწერილობა» (2020), с. 36"
+  },
+  {
+   "ka": "ქუჩაზე",
+   "tr": "кучазэ",
+   "ru": "на улице",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ბათუმი",
+   "tr": "батуми",
+   "ru": "Батуми",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ბათუმში",
+   "tr": "батумши",
+   "ru": "в Батуми",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "სამი",
+   "tr": "сами",
+   "ru": "три",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/numbers/engine.ts"
+  },
+  {
+   "ka": "ხუთი",
+   "tr": "хути",
+   "ru": "пять",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/numbers/engine.ts"
+  },
+  {
+   "ka": "შვიდი",
+   "tr": "швиди",
+   "ru": "семь",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/numbers/engine.ts"
+  },
+  {
+   "ka": "რვა",
+   "tr": "рва",
+   "ru": "восемь",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/numbers/engine.ts"
+  },
+  {
+   "ka": "ცხრა",
+   "tr": "цхра",
+   "ru": "девять",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/numbers/engine.ts"
+  },
+  {
+   "ka": "თორმეტი",
+   "tr": "тормэт’и",
+   "ru": "двенадцать",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/numbers/engine.ts"
+  },
+  {
+   "ka": "ჩვიდმეტი",
+   "tr": "чвидмэт’и",
+   "ru": "семнадцать",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/numbers/engine.ts"
+  },
+  {
+   "ka": "ანგარიში",
+   "tr": "ангариши",
+   "ru": "счёт",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "გთხოვთ",
+   "tr": "гтховт",
+   "ru": "пожалуйста (вежл.)",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "მენიუ",
+   "tr": "мэниу",
+   "ru": "меню",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "მადლობა",
+   "tr": "мадлоба",
+   "ru": "спасибо",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  }
+ ],
+ "repo": []
+}

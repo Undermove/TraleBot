@@ -11,6 +11,7 @@ import { PLANS_TOMORROW_DATA } from '../a2/plans-tomorrow/data'
 import { PLANS_REQUESTS_DATA } from '../a2/plans-requests/data'
 import { PLANS_DIRECTIONS_DATA } from '../a2/plans-directions/data'
 import { PLANS_DOCTOR_DATA } from '../a2/plans-doctor/data'
+import { CITY_HOME_DATA } from '../a2/city-home/data'
 import { GAPS, MIXUPS, PLACES, POLITE, QA, REACT, REQUESTS, TALKS, TEXTS, THINGS, TIMES, VERBS, WHO, type Gap, type Qa, type ReadText, type Talk, type Verb } from './a2.content'
 import { geoOpt, permutations, ruOpt, seeded, shuffle, uniqBy, type AnyTask, type BuildTask, type ChoiceTask, type DigitsTask, type FixTask, type MatchTask, type Option, type PartScoreOf, type Rng, type TypeTask } from './core'
 
@@ -152,7 +153,8 @@ export const A2_FIXTURE_IDS: readonly string[] = A2_MODULE_IDS.filter((id) => !R
 export const A2_MODULES: ModuleData[] = A2_MODULE_IDS.map((id) => REAL_MODULES.find((m) => m.id === id) ?? FIXTURE_MODULES.find((m) => m.id === id)!)
 // Индекс: сначала настоящие данные (их перевод и запись главнее), затем заглушка всех семи — она добирает строки плана,
 // которых в данных влитых модулей нет (см. тест «чего экзамену не хватает в данных модулей»).
-const INDEX = buildIndex([...A2_MODULES, ...FIXTURE_MODULES.filter((m) => !A2_FIXTURE_IDS.includes(m.id))])
+// «Дом и адрес» (A2.1, на общем наборе): его слова и фразы с записями идут в индекс и в общий запас заданий, как у семи модулей A2.2–A2.3.
+const INDEX = buildIndex([...A2_MODULES, CITY_HOME_DATA, ...FIXTURE_MODULES.filter((m) => !A2_FIXTURE_IDS.includes(m.id))])
 const entry = (ka: string): Entry | undefined => INDEX.get(ka)
 const must = (ka: string): Entry => {
   const e = INDEX.get(ka)
