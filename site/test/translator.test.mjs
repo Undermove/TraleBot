@@ -154,7 +154,8 @@ test('script: transcribes by the mini-app table and finds phrases; calls no API'
   assert.equal(first(thanks.ka).ru, thanks.ru, 'a Georgian query finds the entry too')
   // a verb is found by its dictionary gloss, a noun in another case — by its stem
   assert.ok(t.search(entries, 'идти', 10).some((e) => normRu(e.ru) === 'я иду'))
-  assert.equal(normRu(first('воды').ru), 'вода')
+  // «воды» находит «вода» по основе; фраза с самим словом «воды» («выпейте воды» из урока A2) может стоять выше
+  assert.ok(t.search(entries, 'воды', 5).some((e) => normRu(e.ru) === 'вода'))
   // one row per Georgian string, and nothing for nonsense
   const many = t.search(entries, 'хочу', 0)
   assert.equal(new Set(many.map((e) => e.bka)).size, many.length)

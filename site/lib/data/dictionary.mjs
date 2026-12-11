@@ -90,7 +90,7 @@ function introAudio(repoRoot) {
  */
 export function loadDictionary(repoRoot, dataFiles, { theory, verbs }) {
   const entries = []
-  const seen = new Set()
+  const seen = new Map()
   const stats = {}
   const audioByKa = lessonAudio(repoRoot, dataFiles.lessons)
   const audioByPhrase = introAudio(repoRoot)
@@ -101,10 +101,18 @@ export function loadDictionary(repoRoot, dataFiles, { theory, verbs }) {
     if (!usable(ka, ru)) return
     // «хочу», «хочу (мне хочется)» and «хочу (3 класс)» for the same word are one entry: the first wins.
     const keys = [normRu(ru), normRu(ru.replace(/\s*\([^()]*\)/g, ''))].filter(Boolean).map((k) => `${bareKa(ka)}|${k}`)
-    if (keys.some((k) => seen.has(k))) return
-    for (const k of keys) seen.add(k)
+    const twin = keys.map((k) => seen.get(k)).find(Boolean)
+    if (twin) {
+      // the same word met again: the first entry stays, but takes over what only the later one knows
+      // (a lesson's «я иду» and the verb catalog's «я иду» with its gloss «идти» and verb page are one entry)
+      if (extra.keys && !twin.keys) twin.keys = extra.keys
+      if (extra.verb && !twin.verb) twin.verb = extra.verb
+      return
+    }
     const audio = extra.audio || audioByKa.get(bareKa(ka))
-    entries.push({ ru, ka, ...(audio ? { audio } : {}), ...(extra.keys ? { keys: extra.keys } : {}), ...(extra.verb ? { verb: extra.verb } : {}), src, kind })
+    const entry = { ru, ka, ...(audio ? { audio } : {}), ...(extra.keys ? { keys: extra.keys } : {}), ...(extra.verb ? { verb: extra.verb } : {}), src, kind }
+    for (const k of keys) seen.set(k, entry)
+    entries.push(entry)
     stats[kind] = (stats[kind] || 0) + 1
   }
 
