@@ -1,4 +1,4 @@
-import { PAYWALL_DECLINE_OPTIONS, PAYWALL_NOT_NOW_REASONS, type AdminFeedbackItem, type FeedbackOptionCount, type FeedbackThreadStatus } from '../../api'
+import { PAYWALL_DECLINE_OPTIONS, PAYWALL_NOT_NOW_REASONS, studyFrequencyLabel, type AdminFeedbackItem, type FeedbackOptionCount, type FeedbackThreadStatus } from '../../api'
 import { when } from '../../admin/words'
 
 export { audienceName, day, when } from '../../admin/words'
@@ -62,7 +62,7 @@ export function Answers({ items, empty, tag, onOpenUser, onReply }: {
           </div>
           {tag?.(r) && <div className="font-sans text-[11px] text-navy font-bold">{tag(r)}</div>}
           {r.option && (
-            <div className="font-sans text-[13px] font-bold text-jewelInk">{r.kind === 'paywall' ? paywallLabel(r.option) : r.option}</div>
+            <div className="font-sans text-[13px] font-bold text-jewelInk">{r.kind === 'paywall' ? paywallLabel(r.option) : r.kind === 'frequency' ? studyFrequencyLabel(r.option) : r.option}</div>
           )}
           {r.text && <div className="font-sans text-[14px] text-jewelInk whitespace-pre-wrap break-words">{r.text}</div>}
           {r.text && onReply && (

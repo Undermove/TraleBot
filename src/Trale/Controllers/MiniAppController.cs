@@ -753,6 +753,44 @@ public class MiniAppController : Controller
         return Ok(new { ok = endsAt != null, endsAtUtc = endsAt });
     }
 
+    /// <summary>The lesson result screen opened. The server decides whether to ask "Что мешает заниматься чаще?":
+    /// once per person ever, to whoever studied on 2+ days of the last 14 — and remembers the show.</summary>
+    [HttpPost("feedback/study-question")]
+    public async Task<IActionResult> StudyQuestion(
+        [FromServices] Application.Feedback.UserFeedbackService feedback, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        if (user == null)
+        {
+            return Unauthorized(new { error = "not_authenticated" });
+        }
+
+        var questionId = await feedback.OfferStudyQuestionAsync(user.Id, DateTime.UtcNow, ct);
+        return Ok(new { show = questionId != null, id = questionId });
+    }
+
+    public class StudyAnswerRequest
+    {
+        public Guid Id { get; set; }
+        /// <summary>freq_time | freq_forget | freq_boring | freq_hard | freq_done | freq_other | freq_skip</summary>
+        public string? Option { get; set; }
+        public string? Text { get; set; }
+    }
+
+    [HttpPost("feedback/study-answer")]
+    public async Task<IActionResult> StudyAnswer(
+        [FromBody] StudyAnswerRequest request,
+        [FromServices] Application.Feedback.UserFeedbackService feedback, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        if (user == null)
+        {
+            return Unauthorized(new { error = "not_authenticated" });
+        }
+
+        return FeedbackResult(await feedback.AnswerStudyQuestionAsync(user.Id, request.Id, request.Option, request.Text, ct));
+    }
+
     public class FeedbackMessageRequest
     {
         public string? Text { get; set; }

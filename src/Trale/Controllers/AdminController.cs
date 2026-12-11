@@ -865,7 +865,7 @@ public class AdminController : Controller
 
     // ---- Feedback: what people answered at the paywall, in surveys and wrote themselves. ----
 
-    /// <param name="kind">paywall | survey | message — only such answers in <c>recent</c>.</param>
+    /// <param name="kind">paywall | survey | message | frequency — only such answers in <c>recent</c>.</param>
     /// <param name="campaign">Only what belongs to this survey campaign in <c>recent</c>.</param>
     [HttpGet("feedback")]
     public async Task<IActionResult> Feedback(
@@ -879,6 +879,7 @@ public class AdminController : Controller
             "paywall" => Domain.Entities.UserFeedbackKind.PaywallDecline,
             "survey" => Domain.Entities.UserFeedbackKind.Survey,
             "message" => Domain.Entities.UserFeedbackKind.Message,
+            "frequency" => Domain.Entities.UserFeedbackKind.StudyFrequency,
             _ => null
         };
         var overview = await feedback.GetOverviewAsync(take, onlyKind, campaign, ct);
@@ -1025,6 +1026,7 @@ public class AdminController : Controller
     {
         Domain.Entities.UserFeedbackKind.PaywallDecline => "paywall",
         Domain.Entities.UserFeedbackKind.Survey => "survey",
+        Domain.Entities.UserFeedbackKind.StudyFrequency => "frequency",
         _ => "message"
     };
 
