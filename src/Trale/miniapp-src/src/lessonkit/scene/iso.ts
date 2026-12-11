@@ -27,7 +27,8 @@ export const sceneSpeed = () => (typeof window !== 'undefined' && window.__fast 
 // Замер кадра: последние 240 кадров всех сцен страницы
 function stats(): SceneStats {
   if (typeof window === 'undefined') return null
-  if (!window.__sceneStats) {
+  // другая сцена (маршрутка «Выходных», дом, кабинет) кладёт сюда свой замер без push — тогда заводим свой
+  if (typeof window.__sceneStats?.push !== 'function') {
     const ms = []
     const st = {
       frames: 0, avg: 0, p95: 0,

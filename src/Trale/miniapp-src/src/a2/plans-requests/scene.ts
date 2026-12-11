@@ -38,7 +38,8 @@ const ease = { out: t => 1 - (1 - t) ** 3, inOut: t => (t < 0.5 ? 4 * t * t * t 
 // Замер кадра: последние 240 кадров всех сцен страницы (та же форма, что в lessonkit/scene/iso.ts)
 function stats() {
   if (typeof window === 'undefined') return null
-  if (!window.__sceneStats) {
+  // другая сцена (маршрутка «Выходных», дом, кабинет) кладёт сюда свой замер без push — тогда заводим свой
+  if (typeof window.__sceneStats?.push !== 'function') {
     const ms = []
     const st = {
       frames: 0, avg: 0, p95: 0,
