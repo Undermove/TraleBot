@@ -9,7 +9,7 @@ export type Screen =
   | { kind: 'daily'; extra?: boolean; start?: boolean }
   | { kind: 'module'; moduleId: string }
   /** Экзамен-рубеж курса («Рубеж A1»): открыт всем, без оплаты и без пройденных уроков. */
-  | { kind: 'exam'; code: 'A1' }
+  | { kind: 'exam'; code: 'A1' | 'A2' }
   | { kind: 'lesson-theory'; moduleId: string; lessonId: number }
   /** fromStart — урок начинается прямо здесь, без стартового экрана (первый заход новичка: из знакомства и с праздника урока). */
   | { kind: 'practice'; moduleId: string; lessonId: number; fromStart?: boolean }
@@ -155,7 +155,9 @@ export interface AlphabetLetterDto {
 
 // Modules that require Pro access. Free modules: alphabet-progressive, verbs-of-movement, my-vocabulary.
 export const PRO_MODULE_IDS: ReadonlySet<string> = new Set([
-  'intro', 'numbers', 'my-day',
+  'intro', 'numbers', 'my-day', 'city', 'city-food', 'city-home',
+  // модули A2 (план уровня A2): вписаны заранее, сами модули появляются в каталоге по мере сборки
+  'past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor',
   'pronouns', 'present-tense', 'cases', 'postpositions', 'adjectives',
   'cafe', 'shopping', 'taxi', 'doctor', 'emergency',
   'verb-classes', 'version-vowels', 'preverbs', 'imperfect', 'aorist',

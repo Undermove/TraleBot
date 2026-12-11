@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-doctor-1",
+  "title": "Болит голова — მტკივა",
+  "lexicon": [
+    {
+      "lemma": "თავი",
+      "ru": "голова"
+    },
+    {
+      "lemma": "ყელი",
+      "ru": "горло"
+    },
+    {
+      "lemma": "მუცელი",
+      "ru": "живот"
+    },
+    {
+      "lemma": "თავი მტკივა",
+      "ru": "у меня болит голова"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansdoctor1_q01",
+      "lemma": "თავი",
+      "question": "Что значит «თავი»?",
+      "options": [
+        "горло",
+        "голова",
+        "живот",
+        "у меня болит голова"
+      ],
+      "answer_index": 1,
+      "explanation": "«თავი» (тави) — голова.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdoctor1_q02",
+      "lemma": "ყელი",
+      "question": "Как сказать «горло»?",
+      "options": [
+        "ყელი",
+        "თავი",
+        "მუცელი",
+        "თავი მტკივა"
+      ],
+      "answer_index": 0,
+      "explanation": "«ყელი» (къэли) — горло.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdoctor1_q03",
+      "lemma": "მუცელი",
+      "question": "Что значит «მუცელი»?",
+      "options": [
+        "голова",
+        "горло",
+        "у меня болит голова",
+        "живот"
+      ],
+      "answer_index": 3,
+      "explanation": "«მუცელი» (муцэли) — живот.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdoctor1_q04",
+      "lemma": "თავი მტკივა",
+      "question": "Как сказать «у меня болит голова»?",
+      "options": [
+        "თავი",
+        "ყელი",
+        "თავი მტკივა",
+        "მუცელი"
+      ],
+      "answer_index": 2,
+      "explanation": "«თავი მტკივა» (тави мт’к’ива) — у меня болит голова.",
+      "tags": [
+        "plans-doctor"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

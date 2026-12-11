@@ -1,0 +1,92 @@
+{
+  "lesson_id": "past-yesterday-13",
+  "title": "А ты? — დალიე",
+  "lexicon": [
+    {
+      "lemma": "დალიე",
+      "ru": "ты выпил"
+    },
+    {
+      "lemma": "შეჭამე",
+      "ru": "ты съел"
+    },
+    {
+      "lemma": "წახვედი",
+      "ru": "ты пошёл"
+    },
+    {
+      "lemma": "მოხვედი",
+      "ru": "ты пришёл"
+    }
+  ],
+  "questions": [
+    {
+      "id": "pasty13_q01",
+      "lemma": "დალიე",
+      "question": "Как сказать «ты выпил»?",
+      "options": [
+        "წახვედი",
+        "მოხვედი",
+        "დალიე",
+        "შეჭამე"
+      ],
+      "answer_index": 2,
+      "explanation": "«დალიე» (далиэ) — ты выпил.",
+      "tags": [
+        "past-yesterday"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pasty13_q02",
+      "lemma": "შეჭამე",
+      "question": "Что значит «შეჭამე»?",
+      "options": [
+        "ты съел",
+        "ты пошёл",
+        "ты пришёл",
+        "ты выпил"
+      ],
+      "answer_index": 0,
+      "explanation": "«შეჭამე» (шэч’амэ) — ты съел.",
+      "tags": [
+        "past-yesterday"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pasty13_q03",
+      "lemma": "წახვედი",
+      "question": "Как сказать «ты пошёл»?",
+      "options": [
+        "დალიე",
+        "შეჭამე",
+        "წახვედი",
+        "მოხვედი"
+      ],
+      "answer_index": 2,
+      "explanation": "«წახვედი» (ц’ахвэди) — ты пошёл.",
+      "tags": [
+        "past-yesterday"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "pasty13_q04",
+      "lemma": "მოხვედი",
+      "question": "Что значит «მოხვედი»?",
+      "options": [
+        "ты пришёл",
+        "ты выпил",
+        "ты съел",
+        "ты пошёл"
+      ],
+      "answer_index": 0,
+      "explanation": "«მოხვედი» (мохвэди) — ты пришёл.",
+      "tags": [
+        "past-yesterday"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

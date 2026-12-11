@@ -1,8 +1,10 @@
 import React from 'react'
+import { MODULE_SKILLS } from '../course/skills'
 import Header from '../components/Header'
 import KilimProgress from '../components/KilimProgress'
 import ModulePhraseBanner from '../components/ModulePhraseBanner'
 import { CatalogDto, ProgressState, Screen } from '../types'
+import { MODULE_SECTIONS } from '../lessonkit/acts'
 
 interface Props {
   catalog: CatalogDto
@@ -43,6 +45,8 @@ export default function ModuleMap({
     'alphabet': 'ანბანი',
     'numbers': 'რიცხვები',
     'my-day': 'ჩემი დღე',
+    'city': 'ქალაქი',
+    'city-food': 'კაფე და ბაზარი',
     'postpositions': 'თანდებულები',
     'adjectives': 'ზედსართავები',
     'verb-classes': 'ზმნის კლასები',
@@ -71,6 +75,8 @@ export default function ModuleMap({
     'alphabet': 'navy',
     'numbers': 'gold',
     'my-day': 'ruby',
+    'city': 'gold',
+    'city-food': 'ruby',
     'postpositions': 'navy',
     'adjectives': 'gold',
     'verb-classes': 'navy',
@@ -113,7 +119,12 @@ export default function ModuleMap({
   const ROW_GAP = lessons.length > 8 ? 18 : 28
   const STEP_Y = CIRCLE_SIZE + ROW_GAP
   const SIDE_OFFSET = lessons.length > 8 ? 44 : 52
-  const totalHeight = (lessons.length - 1) * STEP_Y + CIRCLE_SIZE
+  // Длинный модуль делится на части: над первым уроком части — её название, ниже всё сдвигается
+  const sections = MODULE_SECTIONS[module.id] ?? []
+  const SECTION_H = sections.length ? 40 : 0
+  const sectionsBefore = (idx: number) => sections.filter((s) => s.from <= idx + 1).length
+  const topOf = (idx: number) => idx * STEP_Y + sectionsBefore(idx) * SECTION_H
+  const totalHeight = topOf(lessons.length - 1) + CIRCLE_SIZE
 
   return (
     <div className="flex flex-col min-h-full bg-cream">
@@ -136,9 +147,18 @@ export default function ModuleMap({
               <div className="font-sans text-[22px] font-extrabold text-jewelInk leading-tight">
                 {module.title}
               </div>
-              <div className="mt-1 font-sans text-[13px] text-jewelInk-mid leading-snug">
-                {module.description}
-              </div>
+              {MODULE_SKILLS[module.id] ? (
+                <div className="mt-2 font-sans text-[13px] text-jewelInk-mid leading-snug" data-testid="module-skills">
+                  <div className="font-bold text-jewelInk">Ты научишься</div>
+                  <ul className="mt-1 space-y-0.5">
+                    {MODULE_SKILLS[module.id].map((t) => <li key={t}>· {t}</li>)}
+                  </ul>
+                </div>
+              ) : (
+                <div className="mt-1 font-sans text-[13px] text-jewelInk-mid leading-snug">
+                  {module.description}
+                </div>
+              )}
             </div>
           </div>
 
@@ -182,9 +202,9 @@ export default function ModuleMap({
               const nextIsEven = (idx + 1) % 2 === 0
               const centerX = 170
               const x1 = centerX + (isEven ? -SIDE_OFFSET : SIDE_OFFSET)
-              const y1 = idx * STEP_Y + CIRCLE_SIZE / 2
+              const y1 = topOf(idx) + CIRCLE_SIZE / 2
               const x2 = centerX + (nextIsEven ? -SIDE_OFFSET : SIDE_OFFSET)
-              const y2 = (idx + 1) * STEP_Y + CIRCLE_SIZE / 2
+              const y2 = topOf(idx + 1) + CIRCLE_SIZE / 2
 
               // Quadratic bezier for a gentle curve
               const cpX = (x1 + x2) / 2
@@ -209,12 +229,25 @@ export default function ModuleMap({
             })}
           </svg>
 
+          {/* Part titles of a long module */}
+          {sections.map((s, i) => (
+            <div
+              key={`part-${s.from}`}
+              data-testid={`module-part-${i + 1}`}
+              className="absolute left-0 right-0 flex items-center gap-2"
+              style={{ top: (s.from - 1) * STEP_Y + i * SECTION_H, height: SECTION_H - 10 }}
+            >
+              <span className="mn-eyebrow text-jewelInk-mid whitespace-nowrap">часть {i + 1} · {s.title}</span>
+              <span className="flex-1 border-t border-dashed border-jewelInk/25" />
+            </div>
+          ))}
+
           {/* Lesson circles + labels */}
           {lessons.map((lesson, idx) => {
             const isDone = completed.has(lesson.id)
             const isCurrent = lesson.id === firstIncomplete
             const isEven = idx % 2 === 0
-            const topY = idx * STEP_Y
+            const topY = topOf(idx)
 
             // Circle positioning: even = left of center, odd = right
             const circleLeft = isEven

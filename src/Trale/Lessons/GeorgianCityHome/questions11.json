@@ -1,0 +1,109 @@
+{
+ "lesson_id": "city-home-11",
+ "title": "Моё и твоё — ჩემი, შენი",
+ "lexicon": [
+  {
+   "lemma": "ჩემი",
+   "ru": "мой"
+  },
+  {
+   "lemma": "შენი",
+   "ru": "твой"
+  },
+  {
+   "lemma": "ჩვენი",
+   "ru": "наш"
+  },
+  {
+   "lemma": "ეს ჩემი სახლია",
+   "ru": "это мой дом"
+  }
+ ],
+ "questions": [
+  {
+   "id": "cityhome11_q01",
+   "lemma": "ჩემი",
+   "question": "Что значит «ჩემი»?",
+   "options": [
+    "адрес",
+    "мой",
+    "улица",
+    "шкаф"
+   ],
+   "answer_index": 1,
+   "explanation": "«ჩემი» — мой.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "cityhome11_q02",
+   "lemma": "შენი",
+   "question": "Что значит «შენი»?",
+   "options": [
+    "на пятом этаже",
+    "твой",
+    "диван",
+    "поднимайся"
+   ],
+   "answer_index": 1,
+   "explanation": "«შენი» — твой.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "cityhome11_q03",
+   "lemma": "ჩვენი",
+   "question": "Что значит «ჩვენი»?",
+   "options": [
+    "маленький",
+    "наш",
+    "красивый",
+    "большой"
+   ],
+   "answer_index": 1,
+   "explanation": "«ჩვენი» — наш.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "cityhome11_q04",
+   "lemma": "ეს ჩემი სახლია",
+   "question": "Что значит «ეს ჩემი სახლია»?",
+   "options": [
+    "шкаф",
+    "улица",
+    "кухня",
+    "это мой дом"
+   ],
+   "answer_index": 3,
+   "explanation": "«ეს ჩემი სახლია» — это мой дом.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "cityhome11_q05",
+   "lemma": "შენი",
+   "question": "«Твой дом» — это…",
+   "options": [
+    "სახლი შენი",
+    "ჩვენი სახლი",
+    "ჩემი სახლი",
+    "შენი სახლი"
+   ],
+   "answer_index": 3,
+   "explanation": "Твой — შენი, перед словом: შენი სახლი.",
+   "tags": [
+    "city-home"
+   ],
+   "difficulty": 2
+  }
+ ]
+}

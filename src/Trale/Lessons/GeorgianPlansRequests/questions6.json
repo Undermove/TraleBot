@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-requests-6",
+  "title": "Выпей, съешь — დალიე",
+  "lexicon": [
+    {
+      "lemma": "დალიე",
+      "ru": "выпей"
+    },
+    {
+      "lemma": "შეჭამე",
+      "ru": "съешь"
+    },
+    {
+      "lemma": "გააკეთე",
+      "ru": "сделай"
+    },
+    {
+      "lemma": "ჩაი დალიე!",
+      "ru": "выпей чай!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansrequests6_q01",
+      "lemma": "დალიე",
+      "question": "«დალიე!» — это…",
+      "options": [
+        "отказ: «не пей»",
+        "вопрос о завтра",
+        "рассказ о себе: «я выпил»",
+        "просьба: «выпей!»"
+      ],
+      "answer_index": 3,
+      "explanation": "«Ты выпил» и «выпей!» — одно и то же слово.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests6_q02",
+      "lemma": "შეჭამე",
+      "question": "Как сказать «съешь»?",
+      "options": [
+        "გააკეთე",
+        "ჩაი დალიე!",
+        "დალიე",
+        "შეჭამე"
+      ],
+      "answer_index": 3,
+      "explanation": "«შეჭამე» — съешь.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests6_q03",
+      "lemma": "გააკეთე",
+      "question": "Что значит «გააკეთე»?",
+      "options": [
+        "сделай",
+        "выпей чай!",
+        "съешь",
+        "выпей"
+      ],
+      "answer_index": 0,
+      "explanation": "«გააკეთე» — сделай.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests6_q04",
+      "lemma": "ჩაი დალიე!",
+      "question": "Как сказать «выпей чай!»",
+      "options": [
+        "შეჭამე",
+        "მითხარი",
+        "ჩაი დალიე!",
+        "გააკეთე"
+      ],
+      "answer_index": 2,
+      "explanation": "«ჩაი დალიე!» — выпей чай!.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

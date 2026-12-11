@@ -1,0 +1,96 @@
+{
+  "lesson_id": "plans-requests-9",
+  "title": "На кухне — დანა, თეფში",
+  "lexicon": [
+    {
+      "lemma": "დანა",
+      "ru": "нож"
+    },
+    {
+      "lemma": "ჩანგალი",
+      "ru": "вилка"
+    },
+    {
+      "lemma": "კოვზი",
+      "ru": "ложка"
+    },
+    {
+      "lemma": "თეფში",
+      "ru": "тарелка"
+    },
+    {
+      "lemma": "თეფში მაგიდაზე დადე",
+      "ru": "положи тарелку на стол"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansrequests9_q01",
+      "lemma": "დანა",
+      "question": "Как сказать «нож»?",
+      "options": [
+        "კოვზი",
+        "დანა",
+        "ჩანგალი",
+        "თეფში"
+      ],
+      "answer_index": 1,
+      "explanation": "«დანა» — нож.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests9_q02",
+      "lemma": "ჩანგალი",
+      "question": "Что значит «ჩანგალი»?",
+      "options": [
+        "ложка",
+        "нож",
+        "вилка",
+        "тарелка"
+      ],
+      "answer_index": 2,
+      "explanation": "«ჩანგალი» — вилка.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests9_q03",
+      "lemma": "კოვზი",
+      "question": "Как сказать «ложка»?",
+      "options": [
+        "თეფში",
+        "დანა",
+        "ჩანგალი",
+        "კოვზი"
+      ],
+      "answer_index": 3,
+      "explanation": "«კოვზი» — ложка.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests9_q04",
+      "lemma": "თეფში",
+      "question": "Что значит «თეფში»?",
+      "options": [
+        "ложка",
+        "вилка",
+        "тарелка",
+        "нож"
+      ],
+      "answer_index": 2,
+      "explanation": "«თეფში» — тарелка.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

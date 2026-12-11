@@ -1,3 +1,4 @@
+import { skillsLine } from '../course/skills'
 import type { CatalogDto, ModuleDto } from '../types'
 
 // Курс как одна линия для карты: десять ступеней программы (лестница владельца от 02.12.2026) и четыре арки-рубежа.
@@ -8,7 +9,8 @@ import type { CatalogDto, ModuleDto } from '../types'
 // Названия станций и грузинские подписи — из прототипа (motion-lab …/course/_shared/line.js), подписи старых тем —
 // из ModuleMap.tsx. Новых грузинских слов здесь не добавлять.
 
-export interface LineLesson { key: string; moduleId: string; lessonId: number; title: string; passed: boolean }
+/** n — номер урока внутри своего модуля: у второго модуля станции счёт начинается заново. */
+export interface LineLesson { key: string; moduleId: string; moduleTitle: string; learn?: string; n: number; lessonId: number; title: string; passed: boolean }
 export interface LineExit { id: string; title: string; ka: string; done: number; total: number }
 export interface LineStation {
   kind: 'station'
@@ -40,10 +42,11 @@ export const COURSE_LINE: Def[] = [
   st('meet', 2, 'Знакомлюсь', 'გაცნობა', 'знакомлюсь и называю цены', ['intro', 'numbers'], ['pronouns']),
   st('day', 3, 'Мой день', 'ჩემი დღე', 'рассказываю про своё утро', ['my-day'], ['present-tense']),
   { exam: 'A1' },
-  // «Город» пишется в ветках feat/city-module и feat/city-food-module: когда модули появятся в каталоге, станция откроется сама.
-  st('city', 4, 'Город', 'ქალაქი', 'доеду на такси и закажу в кафе', ['city', 'city-food'], ['cases', 'postpositions', 'cafe', 'taxi', 'shopping', 'adjectives']),
-  st('past', 5, 'Что было', 'გუშინ', 'расскажу, что делал вчера', [], ['aorist', 'verb-classes']),
-  st('plans', 6, 'Планы и просьбы', 'ხვალ', 'договорюсь о встрече', [], ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency']),
+  // Собственные уроки «Города» — модули «По городу» (city), «Кафе и рынок» (city-food) и «Дом и адрес» (city-home); прежние темы стоят на улице рядом.
+  st('city', 4, 'Город', 'ქალაქი', 'доеду на такси и закажу в кафе', ['city', 'city-food', 'city-home'], ['cases', 'postpositions', 'cafe', 'taxi', 'shopping', 'adjectives']),
+  // Модули A2.2 и A2.3 вписаны заранее: станция откроется сама, когда модуль появится в каталоге с уроками.
+  st('past', 5, 'Что было', 'გუშინ', 'расскажу, что делал вчера', ['past-yesterday', 'past-who', 'past-weekend'], ['aorist', 'verb-classes']),
+  st('plans', 6, 'Планы и просьбы', 'ხვალ', 'договорюсь о встрече', ['plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'], ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency']),
   { exam: 'A2' },
   st('before', 7, 'Как было раньше', 'ადრე', 'расскажу, как жил раньше', [], ['imperfect', 'verbs-of-movement']),
   st('if', 8, 'Если бы…', 'თუ', 'порассуждаю «а если бы»', [], ['conditionals', 'version-vowels']),
@@ -81,7 +84,7 @@ export function withPassedExams(o: LineOverrides, passed: Record<string, string>
 }
 
 /** Рубежи, которые уже можно сдавать: у их арок на карте есть кнопка. Остальные экзамены ещё готовятся. */
-export const OPEN_EXAMS: readonly string[] = ['A1']
+export const OPEN_EXAMS: readonly string[] = ['A1', 'A2']
 
 /** Модули станций до арки рубежа: сданный рубеж показывает их пройденными и в прежнем списке курса. */
 export function modulesBeforeExam(code: string): string[] {
@@ -129,14 +132,15 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
       const m = byId.get(id)
       if (!m) return []
       const done = new Set(completedLessons[id] ?? [])
-      return m.lessons.map((l) => {
+      return m.lessons.map((l, i) => {
         const key = lessonKey(id, l.id)
-        return { key, moduleId: id, lessonId: l.id, title: l.title, passed: closed || (forced ? key !== forced.except : done.has(l.id)) }
+        return { key, moduleId: id, moduleTitle: m.title, learn: skillsLine(id) ?? undefined, n: i + 1, lessonId: l.id, title: l.title, passed: closed || (forced ? key !== forced.except : done.has(l.id)) }
       })
     })
-    const olds = [...d.old, ...(d.id === FALLBACK_STATION ? unplaced : [])]
-    const exits = olds.flatMap((id) => { const m = byId.get(id); return m ? [exit(m)] : [] })
     const open = lessons.length > 0
+    // старые темы стоят на улице только у станций без своих уроков: где есть новые уроки, старые не показываем (решение юзера 11.12)
+    const olds = open ? [] : [...d.old, ...(d.id === FALLBACK_STATION ? unplaced : [])]
+    const exits = olds.flatMap((id) => { const m = byId.get(id); return m ? [exit(m)] : [] })
     const done = lessons.filter((l) => l.passed).length
     line.push({
       kind: 'station', id: d.id, n: d.n, title: d.title, ka: d.ka, can: d.can,

@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-requests-11",
+  "title": "Не надо — ნუ",
+  "lexicon": [
+    {
+      "lemma": "ნუ",
+      "ru": "не (делай)"
+    },
+    {
+      "lemma": "ნუ ჭამ",
+      "ru": "не ешь"
+    },
+    {
+      "lemma": "ნუ წერ",
+      "ru": "не пиши"
+    },
+    {
+      "lemma": "ნუ მიდიხარ",
+      "ru": "не уходи"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansrequests11_q01",
+      "lemma": "ნუ მიდიხარ",
+      "question": "Что значит «ნუ მიდიხარ»?",
+      "options": [
+        "уходи",
+        "не уходи",
+        "не ешь",
+        "не пиши"
+      ],
+      "answer_index": 1,
+      "explanation": "«ნუ მიდიხარ» — не уходи.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plansrequests11_q02",
+      "lemma": "ნუ",
+      "question": "Что значит «ნუ»?",
+      "options": [
+        "позвони",
+        "скажи мне",
+        "не (делай)",
+        "стол"
+      ],
+      "answer_index": 2,
+      "explanation": "«ნუ» — не (делай).",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plansrequests11_q03",
+      "lemma": "ნუ ჭამ",
+      "question": "Как сказать «не ешь»?",
+      "options": [
+        "დაბრძანდით",
+        "ნუ მიდიხარ",
+        "ნუ წერ",
+        "ნუ ჭამ"
+      ],
+      "answer_index": 3,
+      "explanation": "«ნუ ჭამ» — не ешь.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plansrequests11_q04",
+      "lemma": "ნუ წერ",
+      "question": "Что значит «ნუ წერ»?",
+      "options": [
+        "не уходи",
+        "не пиши",
+        "выпей чай!",
+        "не ешь"
+      ],
+      "answer_index": 1,
+      "explanation": "«ნუ წერ» — не пиши.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

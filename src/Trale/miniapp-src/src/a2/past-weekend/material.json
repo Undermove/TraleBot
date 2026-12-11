@@ -1,0 +1,810 @@
+{
+ "from": "a2-plan.md, раздел 16.3 (past-weekend)",
+ "rows": [
+  {
+   "ka": "ვიყავით",
+   "tr": "викъавит",
+   "ru": "мы были",
+   "status": "✔¹",
+   "source": "verbs.json: არის · aorist · мы"
+  },
+  {
+   "ka": "იყავით",
+   "tr": "икъавит",
+   "ru": "вы были",
+   "status": "✔",
+   "source": "verbs.json: არის · aorist · вы ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+1)"
+  },
+  {
+   "ka": "იყვნენ",
+   "tr": "икъвнэн",
+   "ru": "они были",
+   "status": "✔",
+   "source": "verbs.json: არის · aorist · они ; src/Trale/Lessons/GeorgianImperfect/questions6.json"
+  },
+  {
+   "ka": "წავედით",
+   "tr": "ц’авэдит",
+   "ru": "мы пошли",
+   "status": "✔",
+   "source": "verbs.json: მიდის · aorist · мы ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+5)"
+  },
+  {
+   "ka": "მოვედით",
+   "tr": "мовэдит",
+   "ru": "мы пришли",
+   "status": "✔",
+   "source": "verbs.json: მოდის · aorist · мы ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions6.json (+3)"
+  },
+  {
+   "ka": "წავიდნენ",
+   "tr": "ц’авиднэн",
+   "ru": "они ушли",
+   "status": "✔",
+   "source": "verbs.json: მიდის · aorist · они ; src/Trale/Lessons/GeorgianAorist/questions.json (+2)"
+  },
+  {
+   "ka": "მოვიდნენ",
+   "tr": "мовиднэн",
+   "ru": "они пришли",
+   "status": "✔",
+   "source": "verbs.json: მოდის · aorist · они ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json (+4)"
+  },
+  {
+   "ka": "გავაკეთეთ",
+   "tr": "гавак’этэт",
+   "ru": "мы сделали",
+   "status": "✔¹",
+   "source": "verbs.json: აკეთებს · aorist · мы"
+  },
+  {
+   "ka": "დავლიეთ",
+   "tr": "давлиэт",
+   "ru": "мы выпили",
+   "status": "✔¹",
+   "source": "verbs.json: სვამს · aorist · мы"
+  },
+  {
+   "ka": "შევჭამეთ",
+   "tr": "шэвч’амэт",
+   "ru": "мы съели",
+   "status": "✔¹",
+   "source": "verbs.json: ჭამს · aorist · мы"
+  },
+  {
+   "ka": "ვიყიდეთ",
+   "tr": "викъидэт",
+   "ru": "мы купили",
+   "status": "✔¹",
+   "source": "verbs.json: ყიდულობს · aorist · мы"
+  },
+  {
+   "ka": "ვითამაშეთ",
+   "tr": "витамашэт",
+   "ru": "мы поиграли",
+   "status": "✔",
+   "source": "verbs.json: თამაშობს · aorist · мы ; src/Trale/Lessons/GeorgianImperfect/questions5.json"
+  },
+  {
+   "ka": "ვიცეკვეთ",
+   "tr": "вицэк’вэт",
+   "ru": "мы потанцевали",
+   "status": "✔¹",
+   "source": "verbs.json: ცეკვავს · aorist · мы"
+  },
+  {
+   "ka": "ვიმღერეთ",
+   "tr": "вимгхэрэт",
+   "ru": "мы спели",
+   "status": "✔¹",
+   "source": "verbs.json: მღერის · aorist · мы"
+  },
+  {
+   "ka": "დავისვენეთ",
+   "tr": "дависвэнэт",
+   "ru": "мы отдохнули",
+   "status": "✔¹",
+   "source": "verbs.json: ისვენებს · aorist · мы"
+  },
+  {
+   "ka": "დავბრუნდით",
+   "tr": "давбрундит",
+   "ru": "мы вернулись",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions6.json"
+  },
+  {
+   "ka": "დავინახე",
+   "tr": "давинахэ",
+   "ru": "я увидел",
+   "status": "✔¹",
+   "source": "verbs.json: ხედავს · aorist · я"
+  },
+  {
+   "ka": "დავინახეთ",
+   "tr": "давинахэт",
+   "ru": "мы увидели",
+   "status": "✔¹",
+   "source": "verbs.json: ხედავს · aorist · мы"
+  },
+  {
+   "ka": "ვნახე",
+   "tr": "внахэ",
+   "ru": "я увидел, посмотрел",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions6.json (+1)"
+  },
+  {
+   "ka": "არ ვიყავი",
+   "tr": "ар викъави",
+   "ru": "я не был",
+   "status": "✔¹",
+   "source": "Tatoeba #8467671: «მე არ ვიყავი მთვრალი.»"
+  },
+  {
+   "ka": "არ წავედი",
+   "tr": "ар ц’авэди",
+   "ru": "я не пошёл",
+   "status": "✔¹",
+   "source": "src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "შაბათს",
+   "tr": "шабатс",
+   "ru": "в субботу",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+8)"
+  },
+  {
+   "ka": "კვირას",
+   "tr": "к’вирас",
+   "ru": "в воскресенье",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+9)"
+  },
+  {
+   "ka": "შაბათ-კვირას",
+   "tr": "шабат-к’вирас",
+   "ru": "на выходных",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+2)"
+  },
+  {
+   "ka": "შაბათ-კვირა",
+   "tr": "шабат-к’вира",
+   "ru": "выходные",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/შაბათ-კვირა"
+  },
+  {
+   "ka": "მეგობრებთან ერთად",
+   "tr": "мэгобрэбтан эртад",
+   "ru": "вместе с друзьями",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/9081281 (только форма, без перевода)"
+  },
+  {
+   "ka": "ერთად",
+   "tr": "эртад",
+   "ru": "вместе",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions4.json (+5) ; https://tatoeba.org/en/sentences/show/9081281 (только форма, без перевода)"
+  },
+  {
+   "ka": "მარტო",
+   "tr": "март’о",
+   "ru": "один",
+   "status": "✔¹",
+   "source": "Tatoeba #8086467: «მე ვცხოვრობ აქ მარტო.»"
+  },
+  {
+   "ka": "მთაში",
+   "tr": "мташи",
+   "ru": "в горы, в горах",
+   "status": "✔¹",
+   "source": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA026.HTM"
+  },
+  {
+   "ka": "მთა",
+   "tr": "мта",
+   "ru": "гора",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+5)"
+  },
+  {
+   "ka": "სოფელში",
+   "tr": "сопэлши",
+   "ru": "в деревню",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json (+1)"
+  },
+  {
+   "ka": "სოფელი",
+   "tr": "сопэли",
+   "ru": "деревня",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/სოფელი"
+  },
+  {
+   "ka": "ზღვაზე",
+   "tr": "згхвазэ",
+   "ru": "на море",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+11)"
+  },
+  {
+   "ka": "ტყეში",
+   "tr": "т’къэши",
+   "ru": "в лес",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/7749608"
+  },
+  {
+   "ka": "კინოში",
+   "tr": "к’иноши",
+   "ru": "в кино",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+4)"
+  },
+  {
+   "ka": "თეატრში",
+   "tr": "тэат’рши",
+   "ru": "в театр",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+2)"
+  },
+  {
+   "ka": "ამინდი",
+   "tr": "аминди",
+   "ru": "погода",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json (+4)"
+  },
+  {
+   "ka": "კარგი ამინდი იყო",
+   "tr": "к’арги аминди икъо",
+   "ru": "была хорошая погода",
+   "status": "⚑ проверить носителем",
+   "source": "კარგი ← src/Trale/miniapp-src/src/city/engine.ts (+18) ; ამინდი ← src/Trale/Lessons/GeorgianConditionals/questions.json (+4) ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "თბილი ამინდი იყო",
+   "tr": "тбили аминди икъо",
+   "ru": "была тёплая погода",
+   "status": "✔¹",
+   "source": "Tatoeba #2852609: «დღეს თბილი ამინდი იყო.»"
+  },
+  {
+   "ka": "ცივი ამინდი იყო",
+   "tr": "циви аминди икъо",
+   "ru": "была холодная погода",
+   "status": "⚑ проверить носителем",
+   "source": "ცივი ← src/Trale/Lessons/GeorgianVocabCafe/questions5.json (+9) ; ამინდი ← src/Trale/Lessons/GeorgianConditionals/questions.json (+4) ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "კარგი იყო",
+   "tr": "к’арги икъо",
+   "ru": "было хорошо",
+   "status": "⚑ проверить носителем",
+   "source": "კარგი ← src/Trale/miniapp-src/src/city/engine.ts (+18) ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "ძალიან",
+   "tr": "дзалиан",
+   "ru": "очень",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+13)"
+  },
+  {
+   "ka": "ძალიან კარგი იყო",
+   "tr": "дзалиан к’арги икъо",
+   "ru": "было очень хорошо",
+   "status": "⚑ проверить носителем",
+   "source": "ძალიან ← src/Trale/miniapp-src/src/intro/story.json (+13) ; კარგი ← src/Trale/miniapp-src/src/city/engine.ts (+18) ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "გემრიელი იყო",
+   "tr": "гэмриэли икъо",
+   "ru": "было вкусно",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabCafe/questions5.json"
+  },
+  {
+   "ka": "ლამაზი",
+   "tr": "ламази",
+   "ru": "красивый",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabIntro/words.json (+10)"
+  },
+  {
+   "ka": "საინტერესო",
+   "tr": "саинт’эрэсо",
+   "ru": "интересный",
+   "status": "✔¹",
+   "source": "Tatoeba #8482881: «რა იპოვეთ თქვენ ასეთი საინტერესო ტომში?»"
+  },
+  {
+   "ka": "როგორ იყო?",
+   "tr": "рогор икъо?",
+   "ru": "как было?",
+   "status": "⚑ проверить носителем",
+   "source": "როგორ ← src/Trale/miniapp-src/src/intro/story.json (+19) ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "რა გააკეთეთ?",
+   "tr": "ра гаак’этэт?",
+   "ru": "что вы делали?",
+   "status": "✔¹",
+   "source": "Tatoeba #13298618: «რა? თქვენ რა გააკეთეთ?»"
+  },
+  {
+   "ka": "სად იყავით?",
+   "tr": "сад икъавит?",
+   "ru": "где вы были?",
+   "status": "✔¹",
+   "source": "Tatoeba #8953686: «სად იყავით თქვენ მთელი ეს დრო?»"
+  },
+  {
+   "ka": "ფილმს ვუყურე",
+   "tr": "пилмс вукъурэ",
+   "ru": "я посмотрел фильм",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts"
+  },
+  {
+   "ka": "ვუყურე",
+   "tr": "вукъурэ",
+   "ru": "я посмотрел",
+   "status": "✔¹",
+   "source": "verbs.json: უყურებს · aorist · я"
+  },
+  {
+   "ka": "ფეხბურთი ვითამაშე",
+   "tr": "пэхбурти витамашэ",
+   "ru": "я поиграл в футбол",
+   "status": "✔¹",
+   "source": "Tatoeba #13706903: «გუშინ ფეხბურთი ვითამაშე.»"
+  },
+  {
+   "ka": "ღვინო დავლიეთ",
+   "tr": "гхвино давлиэт",
+   "ru": "мы выпили вина",
+   "status": "⚑ проверить носителем",
+   "source": "ღვინო ← src/Trale/miniapp-src/src/city/engine.ts (+20) ; დავლიეთ ← verbs.json: სვამს · aorist · мы"
+  },
+  {
+   "ka": "მწვადი",
+   "tr": "мц’вади",
+   "ru": "шашлык",
+   "status": "✔",
+   "source": "src/Trale/Lessons/Treasures/treasures.json (+1)"
+  },
+  {
+   "ka": "სურათი",
+   "tr": "сурати",
+   "ru": "фото, картина",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianCases/questions2.json"
+  },
+  {
+   "ka": "ჩვენ",
+   "tr": "чвэн",
+   "ru": "мы",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabTaxi/questions7.json (+30)"
+  },
+  {
+   "ka": "თქვენ",
+   "tr": "тквэн",
+   "ru": "вы",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbClasses/questions6.json (+19)"
+  },
+  {
+   "ka": "ისინი",
+   "tr": "исини",
+   "ru": "они",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbClasses/questions6.json (+23)"
+  },
+  {
+   "ka": "მეგობრები",
+   "tr": "мэгобрэби",
+   "ru": "друзья",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json (+4)"
+  },
+  {
+   "ka": "ქუთაისში",
+   "tr": "кутаисши",
+   "ru": "в Кутаиси",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+9)"
+  },
+  {
+   "ka": "თბილისში",
+   "tr": "тбилисши",
+   "ru": "в Тбилиси",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+15)"
+  },
+  {
+   "ka": "ბათუმში",
+   "tr": "батумши",
+   "ru": "в Батуми",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+14)"
+  },
+  {
+   "ka": "ფეხბურთი",
+   "tr": "пэхбурти",
+   "ru": "футбол",
+   "status": "✔¹",
+   "source": "Tatoeba #13706903: «გუშინ ფეხბურთი ვითამაშე.»"
+  },
+  {
+   "ka": "ფილმი",
+   "tr": "пилми",
+   "ru": "фильм",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+6)"
+  },
+  {
+   "ka": "გემრიელი",
+   "tr": "гэмриэли",
+   "ru": "вкусный",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+6)"
+  },
+  {
+   "ka": "გემრიელია",
+   "tr": "гэмриэлиа",
+   "ru": "вкусно",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "თბილი",
+   "tr": "тбили",
+   "ru": "тёплый",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/Treasures/treasures.json"
+  },
+  {
+   "ka": "ცივი",
+   "tr": "циви",
+   "ru": "холодный",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabCafe/questions5.json (+9)"
+  },
+  {
+   "ka": "კარგი",
+   "tr": "к’арги",
+   "ru": "хороший",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+18)"
+  },
+  {
+   "ka": "ცუდი",
+   "tr": "цуди",
+   "ru": "плохой",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions4.json (+3)"
+  },
+  {
+   "ka": "ზაფხული",
+   "tr": "запхули",
+   "ru": "лето",
+   "status": "✔¹",
+   "source": "Tatoeba #8475516: «იყო ზაფხული, და ამინდი იყო თბილი.»"
+  },
+  {
+   "ka": "წვიმა",
+   "tr": "ц’вима",
+   "ru": "дождь",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "მზე",
+   "tr": "мзэ",
+   "ru": "солнце",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json (+3)"
+  },
+  {
+   "ka": "-თ",
+   "tr": "-т",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+17)"
+  },
+  {
+   "ka": "არ",
+   "tr": "ар",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+31) ; https://tatoeba.org/en/sentences/show/8467844"
+  },
+  {
+   "ka": "შაბათს ზღვაზე წავედით",
+   "tr": "шабатс згхвазэ ц’авэдит",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "შაბათს ← src/Trale/miniapp-src/src/myday/engine.ts (+8) ; ზღვაზე ← src/Trale/miniapp-src/src/city/engine.ts (+11) ; წავედით ← verbs.json: მიდის · aorist · мы"
+  },
+  {
+   "ka": "ზღვაზე ფეხბურთი ვითამაშეთ",
+   "tr": "згхвазэ пэхбурти витамашэт",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ზღვაზე ← src/Trale/miniapp-src/src/city/engine.ts (+11) ; ფეხბურთი ← Tatoeba #13706903: «გუშინ ფეხბურთი ვითამაშე.» ; ვითამაშეთ ← verbs.json: თამაშობს · aorist · мы"
+  },
+  {
+   "ka": "ვიყავი",
+   "tr": "викъави",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: არის · aorist · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+5)"
+  },
+  {
+   "ka": "თ",
+   "tr": "т",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+17)"
+  },
+  {
+   "ka": "მომეცით",
+   "tr": "момэцит",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "წამიყვანეთ",
+   "tr": "ц’амикъванэт",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+5)"
+  },
+  {
+   "ka": "წავედი",
+   "tr": "ц’авэди",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: მიდის · aorist · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+9)"
+  },
+  {
+   "ka": "იყავი",
+   "tr": "икъави",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: არის · aorist · ты ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+2)"
+  },
+  {
+   "ka": "ზღვაზე ვიყავით",
+   "tr": "згхвазэ викъавит",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ზღვაზე ← src/Trale/miniapp-src/src/city/engine.ts (+11) ; ვიყავით ← verbs.json: არის · aorist · мы"
+  },
+  {
+   "ka": "ვ",
+   "tr": "в",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+37)"
+  },
+  {
+   "ka": "იყო",
+   "tr": "икъо",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: არის · aorist · он ; src/Trale/Lessons/GeorgianVocabCafe/questions5.json (+3)"
+  },
+  {
+   "ka": "წავიდა",
+   "tr": "ц’авида",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: მიდის · aorist · он ; src/Trale/Lessons/GeorgianAorist/questions4.json (+14)"
+  },
+  {
+   "ka": "ნენ",
+   "tr": "нэн",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions5.json (+4)"
+  },
+  {
+   "ka": "ა",
+   "tr": "а",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+44)"
+  },
+  {
+   "ka": "მოვიდა",
+   "tr": "мовида",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: მოდის · aorist · он ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+18)"
+  },
+  {
+   "ka": "შევჭამე",
+   "tr": "шэвч’амэ",
+   "ru": "",
+   "status": "✔¹",
+   "source": "verbs.json: ჭამს · aorist · я"
+  },
+  {
+   "ka": "დავლიე",
+   "tr": "давлиэ",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: სვამს · aorist · я ; src/Trale/Lessons/GeorgianAorist/questions6.json (+3)"
+  },
+  {
+   "ka": "ვითამაშე",
+   "tr": "витамашэ",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: თამაშობს · aorist · я ; src/Trale/Lessons/GeorgianImperfect/questions3.json"
+  },
+  {
+   "ka": "ზღვაზე ვიყავი",
+   "tr": "згхвазэ викъави",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ზღვაზე ← src/Trale/miniapp-src/src/city/engine.ts (+11) ; ვიყავი ← verbs.json: არის · aorist · я"
+  },
+  {
+   "ka": "ზღვაზე არ ვიყავი",
+   "tr": "згхвазэ ар викъави",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ზღვაზე ← src/Trale/miniapp-src/src/city/engine.ts (+11) ; არ ← src/Trale/miniapp-src/src/myday/engine.ts (+31) ; ვიყავი ← verbs.json: არის · aorist · я"
+  },
+  {
+   "ka": "შაბათს სოფელში წავედით",
+   "tr": "шабатс сопэлши ц’авэдит",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "შაბათს ← src/Trale/miniapp-src/src/myday/engine.ts (+8) ; სოფელში ← src/Trale/Lessons/GeorgianImperfect/questions3.json (+1) ; წავედით ← verbs.json: მიდის · aorist · мы"
+  },
+  {
+   "ka": "გუშინ სად იყავი?",
+   "tr": "гушин сад икъави?",
+   "ru": "",
+   "status": "✔¹",
+   "source": "src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "მეგობრები ზღვაზე იყვნენ",
+   "tr": "мэгобрэби згхвазэ икъвнэн",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "მეგობრები ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json (+4) ; ზღვაზე ← src/Trale/miniapp-src/src/city/engine.ts (+11) ; იყვნენ ← verbs.json: არის · aorist · они"
+  },
+  {
+   "ka": "მწვადი შევჭამეთ",
+   "tr": "мц’вади шэвч’амэт",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "მწვადი ← src/Trale/Lessons/Treasures/treasures.json (+1) ; შევჭამეთ ← verbs.json: ჭამს · aorist · мы"
+  },
+  {
+   "ka": "არ იყო",
+   "tr": "ар икъо",
+   "ru": "",
+   "status": "✔¹",
+   "source": "Tatoeba #8371180: «ეს ცუდი არ იყო.»"
+  },
+  {
+   "ka": "არა",
+   "tr": "ара",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+20)"
+  },
+  {
+   "ka": "კინოში არ ვიყავი",
+   "tr": "к’иноши ар викъави",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "კინოში ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+4) ; არ ← src/Trale/miniapp-src/src/myday/engine.ts (+31) ; ვიყავი ← verbs.json: არის · aorist · я"
+  },
+  {
+   "ka": "რა გააკეთე შაბათს?",
+   "tr": "ра гаак’этэ шабатс?",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "რა ← src/Trale/miniapp-src/src/city/engine.ts (+46) ; გააკეთე ← verbs.json: აკეთებს · aorist · ты ; შაბათს ← src/Trale/miniapp-src/src/myday/engine.ts (+8)"
+  },
+  {
+   "ka": "წავიკითხე",
+   "tr": "ц’авик’итхэ",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: კითხულობს · aorist · я ; src/Trale/Lessons/GeorgianImperfect/questions4.json (+2)"
+  },
+  {
+   "ka": "შაბათს ფილმს ვუყურე",
+   "tr": "шабатс пилмс вукъурэ",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "შაბათს ← src/Trale/miniapp-src/src/myday/engine.ts (+8) ; ფილმს ← src/Trale/miniapp-src/src/myday/engine.ts (+4) ; ვუყურე ← verbs.json: უყურებს · aorist · я"
+  },
+  {
+   "ka": "ძალიან გემრიელი იყო",
+   "tr": "дзалиан гэмриэли икъо",
+   "ru": "",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabCafe/questions5.json"
+  },
+  {
+   "ka": "შაბათს თბილი ამინდი იყო",
+   "tr": "шабатс тбили аминди икъо",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "შაბათს ← src/Trale/miniapp-src/src/myday/engine.ts (+8) ; თბილი ← src/Trale/Lessons/Treasures/treasures.json ; ამინდი ← src/Trale/Lessons/GeorgianConditionals/questions.json (+4)"
+  },
+  {
+   "ka": "შაბათს მეგობრებთან ერთად ზღვაზე წავედით.",
+   "tr": "шабатс мэгобрэбтан эртад згхвазэ ц’авэдит.",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "შაბათს ← src/Trale/miniapp-src/src/myday/engine.ts (+8) ; მეგობრებთან ← https://tatoeba.org/en/sentences/show/9081281 (только форма, без перевода) ; ერთად ← src/Trale/Lessons/GeorgianImperfect/questions4.json (+5)"
+  },
+  {
+   "ka": "ფეხბურთი ვითამაშეთ.",
+   "tr": "пэхбурти витамашэт.",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ფეხბურთი ← Tatoeba #13706903: «გუშინ ფეხბურთი ვითამაშე.» ; ვითამაშეთ ← verbs.json: თამაშობს · aorist · мы"
+  },
+  {
+   "ka": "საღამოს მწვადი შევჭამეთ.",
+   "tr": "сагхамос мц’вади шэвч’амэт.",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "საღამოს ← src/Trale/miniapp-src/src/city/engine.ts (+22) ; მწვადი ← src/Trale/Lessons/Treasures/treasures.json (+1) ; შევჭამეთ ← verbs.json: ჭამს · aorist · мы"
+  },
+  {
+   "ka": "კვირას სახლში ვიყავი.",
+   "tr": "к’вирас сахлши викъави.",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "კვირას ← src/Trale/miniapp-src/src/myday/engine.ts (+9) ; სახლში ← src/Trale/miniapp-src/src/city/engine.ts (+32) ; ვიყავი ← verbs.json: არის · aorist · я"
+  },
+  {
+   "ka": "ზღვა",
+   "tr": "згхва",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+13)"
+  },
+  {
+   "ka": "ღვინო",
+   "tr": "гхвино",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+20)"
+  },
+  {
+   "ka": "მეგობრებთან",
+   "tr": "мэгобрэбтан",
+   "ru": "",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/9081281 (только форма, без перевода)"
+  },
+  {
+   "ka": "ვარ",
+   "tr": "вар",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: არის · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+36)"
+  }
+ ]
+}

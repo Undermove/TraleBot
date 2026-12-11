@@ -1,0 +1,92 @@
+{
+  "lesson_id": "past-weekend-4",
+  "title": "Они — იყვნენ",
+  "lexicon": [
+    {
+      "lemma": "იყვნენ",
+      "ru": "они были"
+    },
+    {
+      "lemma": "წავიდნენ",
+      "ru": "они уехали"
+    },
+    {
+      "lemma": "მოვიდნენ",
+      "ru": "они приехали"
+    },
+    {
+      "lemma": "მეგობრები",
+      "ru": "друзья"
+    }
+  ],
+  "questions": [
+    {
+      "id": "pastweekend4_q01",
+      "lemma": "იყვნენ",
+      "question": "Как сказать «они были»?",
+      "options": [
+        "იყვნენ",
+        "წავიდნენ",
+        "მოვიდნენ",
+        "მეგობრები"
+      ],
+      "answer_index": 0,
+      "explanation": "«იყვნენ» (икъвнэн) — они были.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend4_q02",
+      "lemma": "წავიდნენ",
+      "question": "Что значит «წავიდნენ»?",
+      "options": [
+        "они уехали",
+        "они приехали",
+        "друзья",
+        "они были"
+      ],
+      "answer_index": 0,
+      "explanation": "«წავიდნენ» (ц’авиднэн) — они уехали.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend4_q03",
+      "lemma": "მოვიდნენ",
+      "question": "Как сказать «они приехали»?",
+      "options": [
+        "მოვიდნენ",
+        "მეგობრები",
+        "იყვნენ",
+        "წავიდნენ"
+      ],
+      "answer_index": 0,
+      "explanation": "«მოვიდნენ» (мовиднэн) — они приехали.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend4_q04",
+      "lemma": "მეგობრები",
+      "question": "Что значит «მეგობრები»?",
+      "options": [
+        "друзья",
+        "они были",
+        "они уехали",
+        "они приехали"
+      ],
+      "answer_index": 0,
+      "explanation": "«მეგობრები» (мэгобрэби) — друзья.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

@@ -39,6 +39,55 @@ const PHRASE_MAP: Record<string, ModulePhrase> = {
     translation: 'Утром пью кофе',
   },
 
+  // По городу
+  'city': {
+    georgian: 'წამიყვანეთ სადგურზე',
+    translation: 'Отвезите на вокзал',
+  },
+
+  // Кафе и рынок
+  'city-food': {
+    georgian: 'ყავა მინდა',
+    translation: 'Хочу кофе',
+  },
+  // Дом и адрес
+  'city-home': {
+    georgian: 'ეს არის ჩემი მისამართი',
+    translation: 'Вот мой адрес',
+  },
+  'past-weekend': {
+    georgian: 'მეგობრებთან ერთად ზღვაზე ვიყავით',
+    translation: 'Мы были на море вместе с друзьями',
+  },
+
+  // Вчера (A2)
+  'past-yesterday': {
+    georgian: 'გუშინ სად იყავი?',
+    translation: 'Где ты был вчера?',
+  },
+
+  // Остальные модули A2: фразы взяты из data.ts самих модулей
+  'past-who': {
+    georgian: 'ვინ იყიდა პური?',
+    translation: 'Кто купил хлеб?',
+  },
+  'plans-tomorrow': {
+    georgian: 'ხვალ შევხვდებით?',
+    translation: 'Завтра увидимся?',
+  },
+  'plans-requests': {
+    georgian: 'მოდი აქ!',
+    translation: 'Иди сюда!',
+  },
+  'plans-directions': {
+    georgian: 'ლიფტი არ მუშაობს.',
+    translation: 'Лифт не работает.',
+  },
+  'plans-doctor': {
+    georgian: 'რა გტკივათ?',
+    translation: 'Что у вас болит?',
+  },
+
   // Фаза 3: Грамматика
   'pronouns': {
     georgian: 'მე, შენ, ის — ჩვენ',

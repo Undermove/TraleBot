@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-directions-2",
+  "title": "Двор и улица — Туда и обратно",
+  "lexicon": [
+    {
+      "lemma": "ეზო",
+      "ru": "двор"
+    },
+    {
+      "lemma": "ეზოში",
+      "ru": "во двор"
+    },
+    {
+      "lemma": "გარეთ",
+      "ru": "снаружи"
+    },
+    {
+      "lemma": "შიგნით",
+      "ru": "внутри"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansdir2_q01",
+      "lemma": "ეზო",
+      "question": "Что значит «ეზო»?",
+      "options": [
+        "комната",
+        "этаж",
+        "двор",
+        "балкон"
+      ],
+      "answer_index": 2,
+      "explanation": "«ეზო» (эзо) — двор.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir2_q02",
+      "lemma": "შიგნით",
+      "question": "Как сказать «внутри»?",
+      "options": [
+        "გარეთ",
+        "ზემოთ",
+        "ქვემოთ",
+        "შიგნით"
+      ],
+      "answer_index": 3,
+      "explanation": "«შიგნით» (шигнит) — внутри.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir2_q03",
+      "lemma": "გარეთ",
+      "question": "Что значит «გარეთ»?",
+      "options": [
+        "снаружи",
+        "внутри",
+        "наверх",
+        "вниз"
+      ],
+      "answer_index": 0,
+      "explanation": "«გარეთ» (гарэт) — снаружи.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir2_q04",
+      "lemma": "სახლიდან გავდივარ",
+      "question": "Как сказать «выхожу из дома»?",
+      "options": [
+        "ოთახში შევდივარ",
+        "სახლიდან გავდივარ",
+        "ქუჩაზე გადავდივარ",
+        "მეორე სართულზე ავდივარ"
+      ],
+      "answer_index": 1,
+      "explanation": "«სახლიდან გავდივარ» (сахлидан гавдивар) — выхожу из дома.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

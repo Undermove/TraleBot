@@ -1,0 +1,242 @@
+// @ts-nocheck — подписи в types.ts (RecallApi).
+/* Повторение (раздел 4.3 плана A2): реестр материала прошлых модулей и чужих механик по имени.
+
+   — vocOf(id): слова, картинки и записи любого модуля. Ключ с префиксом («md:coffee», «city:cafe»,
+     «past-yesterday:wake») понимает любая механика набора.
+   — recall.use('past-yesterday.stampLevel', opts): чужая механика на её родном материале. Пока модуля в сборке
+     нет — запасной шаг с меткой fallback (урок играбелен, тесты зелёные); после слияния подстановка исчезает сама.
+   — recall.pick(tags, n): n ключей прошлого материала; recall.random(): случайный раунд в родной механике.
+
+   Модули A2 сюда ничего не дописывают: строки всех семи уже стоят ниже, модуль наполняет свои файлы
+   a2/<id>/data.ts (слова), art.ts (картинки) и mechanics.ts (новые механики и раунды для random). */
+import { CITY_DATA, borrowCity } from '../city/engine'
+import { MY_DAY_DATA } from '../myday/engine'
+import { numWord } from '../numbers/engine'
+import { PHRASES as INTRO_PHRASES } from '../intro/story'
+import { INTRO_AUDIO } from '../intro/audio'
+import { LESSON_WORDS, WORD_AUDIO } from '../alphabet/games/data'
+import { BASE_ICONS } from './icons'
+import { hourKa } from './mechanics'
+
+// ───────── Семь модулей A2: по одной строке на модуль (данные, картинки, механики) ─────────
+import { DATA as cityHome } from '../a2/city-home/data'
+import { ART as cityHomeArt } from '../a2/city-home/art'
+import * as cityHomeMech from '../a2/city-home/mechanics'
+import { DATA as pastYesterday } from '../a2/past-yesterday/data'
+import { ART as pastYesterdayArt } from '../a2/past-yesterday/art'
+import * as pastYesterdayMech from '../a2/past-yesterday/mechanics'
+import { DATA as pastWho } from '../a2/past-who/data'
+import { ART as pastWhoArt } from '../a2/past-who/art'
+import * as pastWhoMech from '../a2/past-who/mechanics'
+import { DATA as pastWeekend } from '../a2/past-weekend/data'
+import { ART as pastWeekendArt } from '../a2/past-weekend/art'
+import * as pastWeekendMech from '../a2/past-weekend/mechanics'
+import { DATA as plansTomorrow } from '../a2/plans-tomorrow/data'
+import { ART as plansTomorrowArt } from '../a2/plans-tomorrow/art'
+import * as plansTomorrowMech from '../a2/plans-tomorrow/mechanics'
+import { DATA as plansRequests } from '../a2/plans-requests/data'
+import { ART as plansRequestsArt } from '../a2/plans-requests/art'
+import * as plansRequestsMech from '../a2/plans-requests/mechanics'
+import { DATA as plansDirections } from '../a2/plans-directions/data'
+import { ART as plansDirectionsArt } from '../a2/plans-directions/art'
+import * as plansDirectionsMech from '../a2/plans-directions/mechanics'
+import { DATA as plansDoctor } from '../a2/plans-doctor/data'
+import { ART as plansDoctorArt } from '../a2/plans-doctor/art'
+import * as plansDoctorMech from '../a2/plans-doctor/mechanics'
+
+const A2 = [
+  [cityHome, cityHomeArt, cityHomeMech],
+  [pastYesterday, pastYesterdayArt, pastYesterdayMech],
+  [pastWho, pastWhoArt, pastWhoMech],
+  [pastWeekend, pastWeekendArt, pastWeekendMech],
+  [plansTomorrow, plansTomorrowArt, plansTomorrowMech],
+  [plansRequests, plansRequestsArt, plansRequestsMech],
+  [plansDirections, plansDirectionsArt, plansDirectionsMech],
+  [plansDoctor, plansDoctorArt, plansDoctorMech],
+]
+
+/** Порядок курса: повторять можно только то, что стоит раньше своего модуля. */
+export const COURSE_ORDER = ['alphabet', 'intro', 'numbers', 'my-day', 'city', 'city-food', ...A2.map(([d]) => d.id)]
+const A1 = new Set(['alphabet', 'intro', 'numbers', 'my-day'])
+
+/** Префикс записи → папка в public/audio (если она не совпадает с префиксом). */
+export const AUDIO_DIR = { md: 'myday', intro: 'intro-story', num: 'numbers/n', abc: 'alphabet-words' }
+
+// ───────── Материал готовых модулей — из их же данных, ничего не перепечатано ─────────
+const MD = MY_DAY_DATA
+const mdWords = { ...MD.ACT, ...MD.TIME, ...Object.fromEntries(Object.keys(MD.HOURS).map(h => ['h' + h, { ka: hourKa(h), ru: `в ${h}` }])) }
+const introWords = Object.fromEntries(Object.values(INTRO_PHRASES).filter(p => INTRO_AUDIO[p.id]).map(p => [p.id, { ka: p.geo, ru: p.ru }]))
+const numWords = Object.fromEntries(Array.from({ length: 99 }, (_, i) => [String(i + 1), { ka: numWord(i + 1), ru: String(i + 1) }]))
+const abcWords = Object.fromEntries(LESSON_WORDS.flat().filter(([geo]) => WORD_AUDIO[geo]).map(([geo, ru]) => [WORD_AUDIO[geo].replace(/^.*\/|\.m4a$/g, ''), { ka: geo, ru }]))
+
+const VOCS = {
+  md: { id: 'md', words: mdWords, icons: BASE_ICONS },
+  city: { id: 'city', words: CITY_DATA.WORD, icons: BASE_ICONS },
+  intro: { id: 'intro', words: introWords, icons: BASE_ICONS },
+  num: { id: 'num', words: numWords, icons: BASE_ICONS },
+  abc: { id: 'abc', words: abcWords, icons: BASE_ICONS },
+}
+for (const [data, art] of A2) VOCS[data.id] = { id: data.id, words: data.WORDS, icons: { ...BASE_ICONS, ...art } }
+/** Слова, картинки и записи модуля по префиксу ключа. */
+export const vocOf = id => VOCS[id] ?? null
+/** Для тестов и особых случаев (демо-урок, экзамен): добавить свой набор слов в реестр. */
+export const registerVoc = (id, words, icons = {}) => { VOCS[id] = { id, words, icons: { ...BASE_ICONS, ...icons } } }
+
+/** Механики модулей по имени: «past-yesterday.stampLevel». */
+export const MECHANICS = Object.fromEntries(A2.map(([d, , m]) => [d.id, m.MECHANICS ?? {}]))
+export const mechanicOf = name => { const i = name.indexOf('.'); return MECHANICS[name.slice(0, i)]?.[name.slice(i + 1)] ?? null }
+
+// ───────── Колоды: тег → ключи (с префиксом), из какого модуля ─────────
+const keys = (p, list) => list.map(x => `${p}:${x}`)
+const TRAPS = /[თტკქპფწცჭჩ]/
+const P = Object.keys(CITY_DATA.PLACES)
+const has = k => !!CITY_DATA.WORD[k]
+export const DECKS = [
+  // A1
+  { tag: 'letters', from: 'alphabet', keys: keys('abc', Object.keys(abcWords).filter(k => TRAPS.test(abcWords[k].ka))) },
+  { tag: 'greet', from: 'intro', keys: keys('intro', ['gamarjoba', 'gagimarjos', 'nakhvamdis', 'rogor', 'kargad_madloba', 'ra_gkvia', 'saidan', 'madloba'].filter(k => introWords[k])) },
+  { tag: 'numbers', from: 'numbers', keys: keys('num', Object.keys(numWords)) },
+  { tag: 'clock', from: 'my-day', keys: keys('md', Object.keys(MD.HOURS).map(h => 'h' + h)) },
+  { tag: 'day', from: 'my-day', keys: keys('md', Object.keys(MD.ACT)) },
+  // A2.1
+  { tag: 'places', from: 'city', keys: keys('city', P) },
+  { tag: 'where', from: 'city', keys: keys('city', P.map(k => k + 'L').filter(has)) },
+  { tag: 'from', from: 'city', keys: keys('city', [...P.map(k => k + 'F'), ...P.map(k => k + 'T')].filter(has)) },
+  { tag: 'how', from: 'city', keys: keys('city', ['taxiI', 'busI', 'metroI', 'feetI']) },
+  { tag: 'taxi', from: 'city', keys: keys('city', ['left', 'straight', 'right', 'stopP']) },
+  { tag: 'food', from: 'city-food', keys: keys('city', [...Object.keys(CITY_DATA.FOOD), ...Object.keys(CITY_DATA.MARKET)]) },
+  { tag: 'prices', from: 'city-food', keys: keys('city', Object.keys(CITY_DATA.NUM).map(n => 'lari_' + n)) },
+]
+// Модули A2: теги — из поля tags слова, без него — id модуля
+for (const [data] of A2) {
+  const by = {}
+  for (const [k, w] of Object.entries(data.WORDS)) for (const t of (w.tags ?? [data.id])) (by[t] ??= []).push(`${data.id}:${k}`)
+  for (const [t, list] of Object.entries(by)) DECKS.push({ tag: t, from: data.id, keys: list })
+}
+/** Теги, которые обязаны всплывать до конца A2 (раздел 4.3): тест плана уроков сверяется с этим списком. */
+export const MUST_RECALL = ['letters', 'greet', 'numbers', 'clock', 'day', 'places', 'where', 'taxi', 'food', 'prices']
+
+// ───────── Воспроизводимая случайность: сид — дата и номер урока ─────────
+const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) } return h >>> 0 }
+const rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+const today = () => { try { return window.__lkDate ?? new Date().toISOString().slice(0, 10) } catch { return '1970-01-01' } }
+const seededShuffle = (a, r) => a.map(x => [r(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1])
+
+/** Что уже пройдено к модулю id и с каким весом: прошлый модуль 40%, остальные A2 35%, A1 25%. */
+export function pastOf(id, have = m => true) {
+  const at = COURSE_ORDER.indexOf(id)
+  const past = (at < 0 ? COURSE_ORDER : COURSE_ORDER.slice(0, at)).filter(have)
+  const prev = [...past].reverse().find(m => !A1.has(m)) ?? null
+  return { past, groups: [[0.4, past.filter(m => m === prev)], [0.35, past.filter(m => m !== prev && !A1.has(m))], [0.25, past.filter(m => A1.has(m))]] }
+}
+// взвешенный выбор группы; пустые группы отдают свой вес остальным
+const weighted = (groups, r) => {
+  const live = groups.filter(([, list]) => list.length), total = live.reduce((s, [w]) => s + w, 0)
+  let x = r() * total
+  for (const [w, list] of live) { if ((x -= w) < 0) return list }
+  return live[live.length - 1]?.[1] ?? []
+}
+
+export function pickKeys(moduleId, tags, n, { lesson = 0, date = today() } = {}) {
+  const r = rng(hash(`${date}|${moduleId}|${lesson}|${(tags ?? []).join()}`))
+  const decks = DECKS.filter(d => d.keys.length && (!tags || tags.includes(d.tag)))
+  const { groups } = pastOf(moduleId, m => decks.some(d => d.from === m))
+  const pools = groups.map(([w, mods]) => [w, seededShuffle([...new Set(decks.filter(d => mods.includes(d.from)).flatMap(d => d.keys))], r)])
+  const out = []
+  while (out.length < n) {
+    const pool = weighted(pools.map(([w, list]) => [w, list.filter(k => !out.includes(k))]), r)
+    if (!pool.length) break
+    out.push(pool[0])
+  }
+  return out
+}
+
+// Шаг, который годится и шагом урока (stage, done), и раундом смеси (stage, lbl, done)
+const both = (mech, run, extra) => Object.assign((s, a, b) => b ? run(s, a, b) : run(s, undefined, a), { mech }, extra)
+
+let cityLoan = null
+
+export function installRecall(k) {
+  // Шаги «Города» играет его собственный движок: ему на время дают корень нашей игры. Записи и слова — его.
+  const city = () => {
+    if (cityLoan?.root === k.root()) return cityLoan.b
+    const root = k.root(), b = borrowCity(root), down = () => { void b.unlock() }
+    root.addEventListener('pointerdown', down, { capture: true })
+    cityLoan = { root, b }
+    k.onReset(() => { root.removeEventListener('pointerdown', down, { capture: true }); b.release(); cityLoan = null })
+    return b
+  }
+  const md = () => k.scope('md')
+  const one = (lbl, o) => lbl ? { ...o, lbl } : o
+  const cityStep = (mech, run) => (o = {}) => both(mech, (s, lbl, d) => run(city(), s, one(lbl, o), d))
+  const ME_ZONES = { l: { cap: 'про меня', ka: 'მე' }, r: { cap: 'про Нино', ka: 'ის' } }
+  const meCards = (pool, n) => { const next = k.deck(pool); return Array.from({ length: n }, () => {
+    const key = next(), me = Math.random() < 0.5, A = mdWords[key]
+    return { ic: 'md:' + key, frame: me ? A.ka : A.she, side: me ? 'l' : 'r', audio: me ? 'md:' + key : '',
+      why: me ? `<b lang="ka">${A.ka}</b> — «я ${A.ru}». Про Нино было бы <b lang="ka">${A.she}</b>` : `<b lang="ka">${A.she}</b> — «она ${A.sru}». Про себя — <b lang="ka">${A.ka}</b>` } }) }
+  const MORNING = ['wake', 'dress', 'coffee', 'tea', 'breakfast', 'towork']
+
+  const api = {
+    use(name, opts = {}, fallback) {
+      const M = mechanicOf(name), mod = name.slice(0, name.indexOf('.')), mech = name.slice(name.indexOf('.') + 1)
+      if (M) return both(mech, (s, lbl, d) => M(k.scope(mod))(s, one(lbl, opts), d))
+      // чужого модуля в сборке ещё нет: запасной шаг на знакомом материале — свой или три картинки на слух
+      const fb = fallback ?? ((s, lbl, d) => k.bubbleRounds(s, { pool: api.pick(null, 4), n: 3, rounds: lbl ? 1 : 3, listen: true, hint: false, lbl }, d))
+      return both(fallback?.mech ?? 'bubbleRounds', (s, lbl, d) => fb.length >= 3 ? fb(s, lbl ?? (() => ''), d) : fb(s, d), { fallback: true, wants: name })
+    },
+    part: (name, opts, fallback) => api.use(name, opts, fallback),
+    pick: (tags, n, o = {}) => pickKeys(k.id, tags, n, { lesson: k.lessonNo(), ...o }),
+    random(o = {}) {
+      // выбор делается, когда раунд начинается: сид — дата, модуль, номер урока и место раунда в уроке
+      let made = null
+      const make = () => {
+        const r = rng(hash(`rnd|${o.date ?? today()}|${k.id}|${o.lesson ?? k.lessonNo()}|${o.n ?? 0}`))
+        const have = Object.keys(ROUNDS)
+        const { groups } = pastOf(k.id, m => have.includes(m))
+        const mod = weighted(groups, r)
+        const from = mod[Math.floor(r() * mod.length)]
+        const list = ROUNDS[from]
+        return list?.length ? list[Math.floor(r() * list.length)](r) : api.use('none.none')
+      }
+      return both('recall', (s, lbl, d) => (made ??= make())(s, lbl ?? (() => 'Повторение'), d))
+    },
+    city: {
+      taxi: cityStep('taxiLevel', (b, s, o, d) => b.steps.taxiLevel(s, { rides: 1, ...o }, d)),
+      where: cityStep('whereRounds', (b, s, o, d) => b.steps.whereRounds(s, { rounds: o.lbl ? 1 : 2, ...o }, d)),
+      bus: cityStep('busLevel', (b, s, o, d) => b.steps.busLevel(s, { goal: 2, pool: ['home', 'center', 'station'], ...o }, d)),
+      sign: cityStep('signLevel', (b, s, o, d) => b.steps.signLevel(s, { pairs: o.lbl ? [['home', 'center']] : [['home', 'center'], ['sea', 'station']], ...o }, d)),
+      shiZe: cityStep('sortRounds', (b, s, o, d) => b.steps.sortRounds(s, { cards: b.cards.szCards(o.n ?? (o.lbl ? 1 : 4)), zones: b.zones.SZ_ZONES, hint: !o.lbl, ...o }, d)),
+      howWhere: cityStep('sortRounds', (b, s, o, d) => b.steps.sortRounds(s, { cards: b.cards.hwCards(o.n ?? (o.lbl ? 1 : 4)), zones: b.zones.HW_ZONES, hint: !o.lbl, ...o }, d)),
+      fromTo: cityStep('sortRounds', (b, s, o, d) => b.steps.sortRounds(s, { cards: b.cards.ftCards(o.n ?? (o.lbl ? 1 : 4)), zones: b.zones.FT_ZONES, hint: !o.lbl, ...o }, d)),
+    },
+    cityFood: {
+      // orders — что просит гость: [['f_coffee'], ['f_khach', 'f_wine']]; buy — покупки на рынке: ['f_cheese']
+      counter: cityStep('counterLevel', (b, s, o, d) => b.steps.counterLevel(s, { ...o,
+        orders: o.buy ? o.buy.map(x => b.buy(x)) : (o.orders ?? (o.lbl ? [['f_coffee']] : [['f_coffee'], ['f_khach']])).map(it => b.order(it)), ...(o.buy ? { goods: b.GOODS } : {}) }, d)),
+      price: cityStep('priceLevel', (b, s, o, d) => b.steps.priceLevel(s, { rounds: o.lbl ? [['f_coffee']] : [['f_coffee'], ['f_tea', 'f_water']], ...o }, d)),
+      cheap: cityStep('cheapLevel', (b, s, o, d) => b.steps.cheapLevel(s, { rounds: o.lbl ? 1 : 3, ...o }, d)),
+      wantBuy: cityStep('sortRounds', (b, s, o, d) => b.steps.sortRounds(s, { cards: b.cards.wbCards(o.n ?? (o.lbl ? 1 : 4)), zones: b.zones.WB_ZONES, hint: !o.lbl, ...o }, d)),
+    },
+    myDay: {
+      order: (o = {}) => both('orderLevel', (s, lbl, d) => md().orderLevel(s, { keys: ['wake', 'coffee', 'towork'], sub: 'пишет, что делает утром', ...o }, d)),
+      hand: (o = {}) => both('handRounds', (s, lbl, d) => md().handRounds(s, { rounds: lbl ? 1 : 2, hint: !lbl, ...one(lbl, o) }, d)),
+      truth: (o = {}) => both('truthRounds', (s, lbl, d) => md().truthRounds(s, { pool: MORNING, rounds: lbl ? 1 : 2, intro: 'Нино прислала фото и подписала. Подпись правдивая?', ...one(lbl, o) }, d)),
+      meShe: (o = {}) => both('sortRounds', (s, lbl, d) => k.sortRounds(s, { cards: meCards(o.pool ?? MORNING, o.n ?? (lbl ? 1 : 4)), zones: ME_ZONES, hint: !lbl, ...one(lbl, o) }, d)),
+    },
+  }
+
+  // Раунды случайного повторения: тема → её родная механика. Модули A2 добавляют свои через RECALL в mechanics.ts
+  const pickOf = (r, list) => list[Math.floor(r() * list.length)]
+  const ROUNDS = {
+    'my-day': [() => api.myDay.hand(), () => api.myDay.truth(), () => api.myDay.meShe()],
+    city: [() => api.city.taxi({ fuse: 4000 }), () => api.city.where(), () => api.city.shiZe(), () => api.city.howWhere(), () => api.city.fromTo(),
+      r => api.city.sign({ pairs: [pickOf(r, [['home', 'center'], ['sea', 'station'], ['bazaar', 'sea'], ['busstop', 'home']])] })],
+    'city-food': [() => api.cityFood.wantBuy(), r => api.cityFood.price({ rounds: [[pickOf(r, ['f_coffee', 'f_khach', 'f_tea', 'f_wine'])]] }),
+      r => api.cityFood.counter({ orders: [[pickOf(r, ['f_coffee', 'f_khinkali', 'f_beer', 'f_khach'])]] })],
+  }
+  for (const [d, , m] of A2) {
+    const list = Object.values(m.RECALL ?? {}).map(f => () => { const p = f(k.scope(d.id)); return both(p.mech ?? 'recall', (s, lbl, done) => p(s, lbl, done)) })
+    if (list.length) ROUNDS[d.id] = list
+  }
+  return api
+}

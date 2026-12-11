@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-requests-2",
+  "title": "Дай мне — მომეცი",
+  "lexicon": [
+    {
+      "lemma": "მომეცი",
+      "ru": "дай мне"
+    },
+    {
+      "lemma": "მაჩვენე",
+      "ru": "покажи мне"
+    },
+    {
+      "lemma": "მითხარი",
+      "ru": "скажи мне"
+    },
+    {
+      "lemma": "წყალი მომეცი",
+      "ru": "дай мне воды"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansrequests2_q01",
+      "lemma": "მომეცი",
+      "question": "Что значит «მომეცი»?",
+      "options": [
+        "дай мне",
+        "покажи мне",
+        "скажи мне",
+        "иди сюда!"
+      ],
+      "answer_index": 0,
+      "explanation": "«მომეცი» — дай мне.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests2_q02",
+      "lemma": "მაჩვენე",
+      "question": "Как сказать «покажи мне»?",
+      "options": [
+        "მომეცი",
+        "მითხარი",
+        "წყალი მომეცი",
+        "მაჩვენე"
+      ],
+      "answer_index": 3,
+      "explanation": "«მაჩვენე» — покажи мне.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests2_q03",
+      "lemma": "მითხარი",
+      "question": "Что значит «მითხარი»?",
+      "options": [
+        "покажи мне",
+        "дай мне воды",
+        "дай мне",
+        "скажи мне"
+      ],
+      "answer_index": 3,
+      "explanation": "«მითხარი» — скажи мне.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests2_q04",
+      "lemma": "წყალი მომეცი",
+      "question": "Как сказать «дай мне воды»?",
+      "options": [
+        "მითხარი",
+        "მოდი აქ!",
+        "მაჩვენე",
+        "წყალი მომეცი"
+      ],
+      "answer_index": 3,
+      "explanation": "«წყალი მომეცი» — дай мне воды.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

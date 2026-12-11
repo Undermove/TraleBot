@@ -1,0 +1,263 @@
+/* Экзамен «Рубеж A2». Экран задания занимает ровно высоту окна и не прокручивается:
+   шапка и кнопка стоят на месте, середина сжимается под низкие экраны (см. @media по высоте внизу). */
+
+.xa {
+  --ink: #15100A; --cream: #FBF6EC; --tile: #FDFAEF; --deep: #F5EFE0; --navy: #1B5FB0; --night: #0E3F7D;
+  --gold: #F5B820; --ruby: #E01A3C; --hint: #7A6B52; --mid: #5A4735;
+  --gap: 12px; --pad: 18px; --bpad: 10px; --prompt: 17px; --geo: 22px; --opt: 50px; --btn: 54px;
+  font-family: 'Manrope', 'Noto Sans Georgian', sans-serif; color: var(--ink); background: var(--cream);
+}
+.xa-fit { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+.xa-scroll { min-height: 100dvh; display: flex; flex-direction: column; padding-bottom: calc(var(--safe-b) + 20px); }
+.xa [lang='ka'] { font-family: 'Noto Sans Georgian', 'Manrope', sans-serif; }
+
+/* ── шапка задания ── */
+.xa-head { background: var(--night); color: var(--cream); padding-top: var(--safe-t); flex: none; }
+.xa-head-in { padding: 8px 14px 9px; }
+.xa-head-row { display: flex; align-items: center; gap: 10px; }
+.xa-x { width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(251, 246, 236, .5); border-radius: 11px; color: var(--cream); }
+.xa-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.xa-part { font-size: 17px; font-weight: 800; line-height: 1.15; }
+.xa-count { margin-left: auto; text-align: right; font-size: 12px; font-weight: 700; line-height: 1.25; color: rgba(251, 246, 236, .85); }
+.xa-count b { display: block; font-size: 15px; font-weight: 800; color: var(--cream); font-variant-numeric: tabular-nums; }
+.xa-segs { display: flex; gap: 3px; margin-top: 8px; }
+.xa-segs i { flex: 1; height: 6px; border-radius: 3px; background: rgba(251, 246, 236, .25); }
+.xa-segs i.ok { background: var(--gold); }
+.xa-segs i.no { background: #F0506C; }
+.xa-segs i.now { background: var(--cream); }
+.xa-left { display: flex; align-items: center; gap: 7px; margin-top: 7px; font-size: 12px; font-weight: 700; color: rgba(251, 246, 236, .92); }
+.xa-dots { display: flex; gap: 4px; }
+.xa-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid rgba(251, 246, 236, .5); }
+.xa-dots i.on { background: var(--gold); border-color: var(--gold); }
+
+/* ── середина ── */
+.xa-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); padding: 14px var(--pad) var(--bpad); overflow: hidden; }
+.xa-kind { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--hint); margin-bottom: -6px; }
+.xa-prompt { font-size: var(--prompt); font-weight: 800; line-height: 1.25; text-wrap: balance; }
+.xa-card { border: 1.5px solid var(--ink); border-radius: 16px; background: var(--tile); box-shadow: 3px 3px 0 var(--ink); padding: 12px 14px; }
+.xa-stem { text-align: center; font-size: calc(var(--geo) + 4px); font-weight: 700; line-height: 1.3; }
+.xa-text { font-size: 15.5px; font-weight: 600; line-height: 1.5; }
+.xa-text-title { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ruby); margin-bottom: 4px; }
+.xa-hint { font-size: 12.5px; font-weight: 600; color: var(--hint); }
+.xa-ru { font-size: 16px; font-weight: 800; text-align: center; }
+.xa-grow { flex: 1; min-height: 0; }
+
+.xa-claim { font-size: calc(var(--prompt) + 1px); font-weight: 800; line-height: 1.25; text-align: center; text-wrap: balance; }
+/* то, чем отвечают, стоит внизу — под большим пальцем, рядом с кнопкой */
+.xa-opts, .xa-chips, .xa-tray, .xa-digits { margin-top: auto; }
+.xa-opts { display: flex; flex-direction: column; gap: 9px; }
+.xa-opts.row { flex-direction: row; }
+.xa-opts.row .xa-opt { flex: 1; text-align: center; padding: 6px 4px; }
+.xa-opt { min-height: var(--opt); border: 1.5px solid var(--ink); border-radius: 14px; background: var(--tile); box-shadow: 2px 2px 0 var(--ink); padding: 8px 14px; text-align: left; font-size: 15.5px; font-weight: 700; line-height: 1.25; transition: transform 80ms, box-shadow 80ms, background 100ms; }
+.xa-opt[lang='ka'] { font-size: 18px; }
+.xa-opt:active { transform: translate(2px, 2px); box-shadow: none; }
+.xa-opt.picked { background: var(--navy); color: var(--cream); }
+.xa-opt.right { background: var(--gold); box-shadow: none; }
+.xa-opt.wrong { background: #F7D4DB; border-color: var(--ruby); box-shadow: none; }
+.xa-opt.dim { opacity: .45; box-shadow: none; }
+
+/* слушаю */
+.xa-listen { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 0; }
+.xa-ear { width: 76px; height: 76px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--gold); box-shadow: 3px 3px 0 var(--ink); display: flex; align-items: center; justify-content: center; position: relative; transition: transform 80ms, box-shadow 80ms; }
+.xa-ear:active { transform: translate(3px, 3px); box-shadow: none; }
+.xa-ear:disabled { background: var(--deep); box-shadow: none; color: var(--hint); }
+.xa-ear.sm { width: 44px; height: 44px; box-shadow: 2px 2px 0 var(--ink); flex: none; }
+.xa-ear.playing::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--gold); animation: xa-ring 1s ease-out infinite; }
+@keyframes xa-ring { from { transform: scale(.9); opacity: .9; } to { transform: scale(1.25); opacity: 0; } }
+.xa-talk { display: flex; gap: 5px; }
+.xa-talk i { width: 22px; height: 5px; border-radius: 3px; background: rgba(21, 16, 10, .18); }
+.xa-talk i.on { background: var(--navy); }
+
+/* набор */
+.xa-field { min-height: 48px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--tile); box-shadow: inset 2px 2px 0 rgba(21, 16, 10, .08); padding: 6px 12px; font-size: var(--geo); font-weight: 700; }
+.xa-field .w { color: var(--mid); }
+.xa-slot { min-width: 70px; min-height: 34px; padding: 0 8px; border-bottom: 2.5px solid var(--navy); display: inline-flex; align-items: center; justify-content: center; }
+.xa-slot:empty::before { content: '…'; color: var(--hint); font-weight: 600; }
+.xa-caret::after { content: ''; width: 2px; height: 1.1em; background: var(--navy); margin-left: 1px; animation: xa-blink 1s steps(2) infinite; }
+@keyframes xa-blink { 50% { opacity: 0; } }
+.xa-kbd { margin: 0 calc(var(--pad) * -1) calc(var(--bpad) * -1); flex: none; }
+.xa-shift { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.xa-shift .from { font-size: var(--geo); font-weight: 700; }
+.xa-shift .to { border: 1.5px solid var(--ink); border-radius: 999px; background: var(--gold); padding: 3px 12px; font-size: 13px; font-weight: 800; }
+.xa-digits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 270px; margin-left: auto; margin-right: auto; }
+.xa-digits button { height: 46px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--tile); box-shadow: 2px 2px 0 var(--ink); font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.xa-digits button:active { transform: translate(2px, 2px); box-shadow: none; }
+
+/* реплика Нино */
+.xa-say { display: flex; align-items: flex-start; gap: 9px; }
+.xa-ava { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--ruby); color: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; }
+.xa-bubble { flex: 1; min-width: 0; border: 1.5px solid var(--ink); border-radius: 16px 16px 16px 5px; background: var(--tile); box-shadow: 3px 3px 0 var(--ink); padding: 8px 12px; }
+.xa-bubble .who { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--hint); }
+.xa-bubble .ka { font-size: 19px; font-weight: 700; line-height: 1.3; }
+.xa-veil { font-size: 13px; font-weight: 700; color: var(--navy); text-decoration: underline; min-height: 28px; }
+
+/* плитки */
+.xa-answer { min-height: 54px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; border: 1.5px dashed rgba(21, 16, 10, .5); border-radius: 14px; background: var(--deep); padding: 7px 10px; }
+.xa-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.xa-tile { min-height: 44px; padding: 4px 13px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--tile); box-shadow: 2px 2px 0 var(--ink); font-size: 18px; font-weight: 700; }
+.xa-tile:active { transform: translate(2px, 2px); box-shadow: none; }
+.xa-tile.used { color: transparent; background: var(--deep); border-color: rgba(21, 16, 10, .2); box-shadow: none; }
+.xa-tile.put { background: var(--navy); color: var(--cream); box-shadow: none; min-height: 40px; }
+.xa-timer { height: 8px; border-radius: 4px; background: rgba(21, 16, 10, .12); overflow: hidden; }
+.xa-timer i { display: block; height: 100%; border-radius: 4px; background: var(--navy); transition: width 250ms linear, background 250ms; }
+.xa-timer.low i { background: var(--ruby); }
+.xa-timer-row { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--mid); font-variant-numeric: tabular-nums; }
+.xa-timer-row .xa-timer { flex: 1; }
+
+/* соотнести */
+.xa-match { display: flex; flex-direction: column; gap: 7px; }
+.xa-pair { border: 1.5px solid var(--ink); border-radius: 13px; background: var(--tile); padding: 6px 12px; text-align: left; min-height: 52px; }
+.xa-pair.on { box-shadow: 3px 3px 0 var(--navy); border-color: var(--navy); }
+.xa-pair .ka { font-size: 17px; font-weight: 700; line-height: 1.25; display: block; }
+.xa-pair .ru { font-size: 13px; font-weight: 700; color: var(--navy); display: block; min-height: 17px; }
+.xa-pair .ru.none { color: var(--hint); font-weight: 600; }
+.xa-pair.right { background: #F9EAC1; }
+.xa-pair.wrong { background: #F7D4DB; border-color: var(--ruby); }
+.xa-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.xa-chip { min-height: 44px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--cream); box-shadow: 2px 2px 0 var(--ink); padding: 4px 9px; font-size: 13.5px; font-weight: 700; line-height: 1.2; text-align: left; }
+.xa-chip.used { opacity: .4; box-shadow: none; }
+
+/* найди ошибку */
+.xa-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.xa-word { min-height: 46px; min-width: 52px; padding: 4px 12px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--tile); box-shadow: 2px 2px 0 var(--ink); font-size: 19px; font-weight: 700; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
+.xa-word.on { border-color: var(--navy); box-shadow: 3px 3px 0 var(--navy); }
+.xa-word .old { font-size: 12px; font-weight: 600; color: var(--hint); text-decoration: line-through; line-height: 1; }
+
+/* ── низ: кнопка и разбор ответа ── */
+.xa-foot { flex: none; padding: 8px var(--pad) calc(var(--safe-b) + 12px); border-top: 1px solid rgba(21, 16, 10, .1); background: var(--cream); }
+.xa-btn { width: 100%; min-height: var(--btn); border: 1.5px solid var(--ink); border-radius: 13px; box-shadow: 3px 3px 0 var(--ink); background: var(--navy); color: var(--cream); font-size: 16px; font-weight: 800; transition: transform 80ms, box-shadow 80ms; }
+.xa-btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.xa-btn:disabled { opacity: .4; pointer-events: none; }
+.xa-btn.ruby { background: var(--ruby); }
+.xa-btn.gold { background: var(--gold); color: var(--ink); }
+.xa-link { min-height: 46px; width: 100%; font-size: 15px; font-weight: 700; color: var(--mid); }
+.xa-fb { position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; padding: 12px var(--pad) calc(var(--safe-b) + 12px); border-top: 1.5px solid var(--ink); background: #F9EAC1; animation: xa-up 180ms cubic-bezier(.2, 1, .3, 1) both; }
+.xa-fb.bad { background: #F7D4DB; border-top-color: var(--ruby); }
+@keyframes xa-up { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+.xa-fb h3 { font-size: 16px; font-weight: 800; }
+.xa-fb .ka { font-size: 19px; font-weight: 700; line-height: 1.3; white-space: pre-line; }
+.xa-fb .tr, .xa-fb .ru { font-size: 13px; font-weight: 600; color: var(--mid); }
+.xa-fb .end { font-size: 13px; font-weight: 800; color: #A61026; margin-top: 4px; }
+.xa-fb .xa-btn { margin-top: 10px; }
+
+/* ── экран перед частью и между частями ── */
+.xa-scene { flex: none; border-bottom: 1.5px solid var(--ink); display: block; width: 100%; height: auto; }
+.xa-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px var(--pad) 8px; overflow: hidden; }
+.xa-title { font-size: 28px; font-weight: 800; line-height: 1.1; }
+.xa-lead { font-size: 15.5px; font-weight: 600; line-height: 1.4; color: var(--mid); }
+.xa-facts { display: flex; flex-direction: column; border: 1.5px solid var(--ink); border-radius: 16px; background: var(--tile); }
+.xa-facts > * { padding: 9px 14px; }
+.xa-facts > * + * { border-top: 1px solid rgba(21, 16, 10, .1); }
+.xa-facts b { display: block; font-size: 15px; font-weight: 800; }
+.xa-facts span { display: block; font-size: 13px; font-weight: 600; color: var(--hint); }
+
+.xa-skills { border: 1.5px solid var(--ink); border-radius: 16px; background: var(--tile); }
+.xa-skill { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 9px 14px; }
+.xa-skill + .xa-skill { border-top: 1px solid rgba(21, 16, 10, .1); }
+.xa-skill .name { font-size: 15px; font-weight: 800; }
+.xa-skill .name small { font-size: 12px; font-weight: 600; color: var(--hint); margin-left: 6px; }
+.xa-skill .num { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.xa-skill .bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: rgba(21, 16, 10, .1); position: relative; overflow: visible; }
+.xa-skill .bar i { display: block; height: 100%; border-radius: 4px; background: var(--navy); }
+.xa-skill .bar u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.xa-skill.ok .bar i { background: var(--gold); }
+.xa-skill.no .bar i { background: var(--ruby); }
+.xa-skill.no .num { color: var(--ruby); }
+.xa-skill .tag { grid-column: 1 / -1; font-size: 12.5px; font-weight: 700; color: var(--mid); }
+.xa-skill.none .num, .xa-skill.none .tag { color: var(--hint); }
+
+.xa-hero { background: var(--night); color: var(--cream); padding-top: var(--safe-t); text-align: center; position: relative; }
+.xa-hero-in { padding: 14px 20px 20px; display: flex; flex-direction: column; align-items: center; }
+.xa-hero h1 { font-size: 30px; font-weight: 800; line-height: 1.15; margin-top: 2px; }
+.xa-hero p { font-size: 14px; font-weight: 600; line-height: 1.35; color: rgba(251, 246, 236, .85); max-width: 310px; margin-top: 4px; }
+.xa-back { position: absolute; left: 14px; top: calc(var(--safe-t) + 18px); }
+.xa-page { display: flex; flex-direction: column; gap: 14px; padding: 18px var(--pad) 0; position: relative; z-index: 1; }
+.xa-cando li { display: flex; gap: 9px; font-size: 14.5px; line-height: 1.35; }
+.xa-cando li + li { margin-top: 9px; }
+.xa-cando b { font-weight: 800; }
+.xa-note { border: 1.5px solid rgba(21, 16, 10, .3); border-radius: 16px; background: var(--deep); padding: 11px 14px; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.xa-two { display: flex; gap: 10px; }
+.xa-two > div { flex: 1; border: 1.5px solid var(--ink); border-radius: 16px; box-shadow: 2px 2px 0 var(--ink); background: var(--tile); padding: 11px 8px; text-align: center; }
+.xa-two b { display: block; font-size: 23px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.xa-two span { display: block; font-size: 12px; font-weight: 700; margin-top: 4px; }
+.xa-review { display: flex; min-height: 50px; align-items: center; justify-content: space-between; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--tile); box-shadow: 2px 2px 0 var(--ink); padding: 0 14px; font-size: 15px; font-weight: 800; text-align: left; width: 100%; }
+.xa-review span { font-size: 13px; font-weight: 700; color: var(--navy); }
+.xa-dev { border: 1px dashed rgba(21, 16, 10, .4); border-radius: 12px; padding: 7px 10px; }
+.xa-dev button { min-height: 38px; border: 1px solid rgba(21, 16, 10, .3); border-radius: 9px; background: #fff; padding: 0 10px; font-size: 12.5px; font-weight: 700; margin: 4px 6px 0 0; }
+
+.xa-sheet { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; padding: 0 14px calc(var(--safe-b-root, 0px) + 16px); background: rgba(21, 16, 10, .55); }
+.xa-sheet > div { width: 100%; max-width: 420px; border: 1.5px solid var(--ink); border-radius: 24px; background: var(--cream); box-shadow: 3px 3px 0 var(--ink); padding: 18px; }
+.xa-sheet h2 { font-size: 20px; font-weight: 800; }
+.xa-sheet p { font-size: 15px; line-height: 1.4; color: var(--mid); margin: 6px 0 14px; }
+
+/* ── низкие экраны: всё плотнее, ничего не прячется ── */
+@media (max-height: 720px) {
+  .xa { --gap: 9px; --prompt: 16px; --geo: 20px; --opt: 44px; --btn: 48px; --bpad: 6px; }
+  .xa-body { padding-top: 10px; }
+  .xa-ear { width: 62px; height: 62px; }
+  .xa-text { font-size: 14.5px; line-height: 1.42; }
+  .xa-card { padding: 9px 12px; }
+  .xa-opt { font-size: 14.5px; padding: 6px 12px; }
+  .xa-opt[lang='ka'] { font-size: 17px; }
+  .xa-pair { min-height: 46px; padding: 4px 10px; }
+  .xa-pair .ka { font-size: 16px; }
+  .xa-chip { min-height: 40px; font-size: 13px; }
+  .xa-tile { min-height: 40px; font-size: 17px; }
+  .xa-word { min-height: 42px; font-size: 18px; }
+  .xa-digits button { height: 40px; }
+  .xa-foot { padding-top: 6px; padding-bottom: calc(var(--safe-b) + 9px); }
+  .xa-title { font-size: 24px; }
+  .xa-lead { font-size: 14.5px; }
+  .xa-mid { gap: 9px; padding-top: 12px; }
+}
+@media (max-height: 610px) {
+  .xa { --gap: 7px; --prompt: 15px; --geo: 19px; --opt: 40px; --btn: 44px; }
+  .xa-head-in { padding: 5px 12px 6px; }
+  .xa-x { width: 36px; height: 36px; }
+  .xa-segs { margin-top: 5px; }
+  .xa-left { margin-top: 5px; }
+  .xa-kind { display: none; }
+  .xa-body { padding-top: 8px; }
+  .xa-ear { width: 54px; height: 54px; }
+  .xa-text { font-size: 13.5px; line-height: 1.38; }
+  .xa-answer { min-height: 46px; }
+  .xa-field { min-height: 42px; }
+  .xa-bubble .ka { font-size: 17px; }
+  .xa-ava { width: 34px; height: 34px; font-size: 15px; }
+  .xa-fb { padding-top: 9px; }
+  .xa-facts > * { padding: 6px 12px; }
+  .xa-skill { padding: 6px 12px; }
+}
+@media (max-width: 340px) {
+  .xa { --pad: 12px; }
+  .xa-tile { padding: 4px 10px; }
+  .xa-chip { font-size: 12.5px; padding: 4px 7px; }
+  .xa-left { font-size: 11.5px; white-space: nowrap; }
+  .xa-words { gap: 5px; }
+  .xa-word { min-height: 40px; min-width: 44px; padding: 3px 8px; font-size: 16px; }
+}
+/* Высокий экран (390×844 и выше): между условием и ответами оставалось 350–500 px пустоты — условие стояло под шапкой,
+   ответы у кнопки. Теперь задание распределяется по высоте: всё крупнее, варианты ответа выше, а то, что слушают и
+   читают (запись, текст, реплика, поле), стоит посередине свободного места. Ответы остаются под большим пальцем. */
+@media (min-height: 760px) {
+  .xa { --gap: 16px; --prompt: 20px; --geo: 25px; --opt: 62px; --btn: 58px; }
+  .xa-body { padding-top: 22px; }
+  .xa-body > :not(.xa-kind):not(.xa-prompt):not(.xa-timer-row):not(.xa-opts):not(.xa-chips):not(.xa-tray):not(.xa-digits):not(.xa-grow):not(.xa-kbd) { margin-block: auto; }
+  .xa-opts { gap: 12px; }
+  .xa-opts:not(.row) .xa-opt { font-size: 17px; padding: 10px 16px; }
+  .xa-opt[lang='ka'] { font-size: 20px; }
+  .xa-ear:not(.sm) { width: 104px; height: 104px; }
+  .xa-ear:not(.sm) svg { transform: scale(1.3); }
+  .xa-listen { gap: 10px; }
+  .xa-text { font-size: 17px; line-height: 1.55; }
+  .xa-card { padding: 16px 18px; }
+  .xa-tile { min-height: 50px; font-size: 20px; padding: 6px 15px; }
+  .xa-tray { gap: 10px; }
+  .xa-answer { min-height: 62px; }
+  .xa-pair { min-height: 60px; }
+  .xa-chip { min-height: 50px; font-size: 15px; }
+  .xa-word { min-height: 52px; font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xa-fb, .xa-ear.playing::after, .xa-caret::after { animation: none; }
+}

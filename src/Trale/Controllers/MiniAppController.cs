@@ -2145,6 +2145,41 @@ public class MiniAppController : Controller
             : Ok(new { passed = result.Passed, xpEarned = result.XpEarned, progress = result.Progress, state = result.State });
     }
 
+    public class ExamPartMarksDto
+    {
+        public string Id { get; set; } = "";
+        public List<bool> Marks { get; set; } = new();
+    }
+
+    public class ExamSaveRequest
+    {
+        public Guid AttemptId { get; set; }
+        public List<ExamPartMarksDto> Parts { get; set; } = new();
+    }
+
+    /// <summary>
+    /// An exam taken by parts («Рубеж A2»): saves the answers given so far, so the attempt can be continued;
+    /// the report that ends the last part ends the attempt — the answer says whether the exam is passed.
+    /// </summary>
+    [HttpPost("exam/{code}/save")]
+    public async Task<IActionResult> SaveExam(
+        string code, [FromBody] ExamSaveRequest request, [FromServices] CourseExamService exams, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        if (user == null) return Unauthorized(new { error = "not_authenticated" });
+        if (CourseExamRules.Normalize(code) is not { } exam) return NotFound();
+        if (request?.Parts == null || request.Parts.Count > 10 || request.Parts.Any(p => p.Marks == null || p.Marks.Count > 100))
+        {
+            return BadRequest(new { error = "invalid_result" });
+        }
+
+        var parts = request.Parts.Select(p => new ExamPartMarks(p.Id, p.Marks)).ToList();
+        var result = await exams.SaveAsync(user.Id, exam, request.AttemptId, parts, DateTime.UtcNow, ct);
+        return result == null
+            ? BadRequest(new { error = "invalid_result" })
+            : Ok(new { finished = result.Finished, passed = result.Passed, xpEarned = result.XpEarned, progress = result.Progress, state = result.State });
+    }
+
     /// <summary>Local stand only: <c>reset-attempts</c>, <c>pass</c>, <c>reset-pass</c>.</summary>
     [HttpPost("exam/{code}/dev")]
     public async Task<IActionResult> ExamDev(
@@ -2166,6 +2201,9 @@ public class MiniAppController : Controller
             case "reset-attempts": await exams.DevResetAttemptsAsync(user.Id, exam, now, ct); break;
             case "pass": await exams.DevSetPassedAsync(user.Id, exam, true, now, ct); break;
             case "reset-pass": await exams.DevSetPassedAsync(user.Id, exam, false, now, ct); break;
+            case "pass-part":
+                if (!await exams.DevPassPartAsync(user.Id, exam, now, ct)) return BadRequest(new { error = "invalid_action" });
+                break;
             default: return BadRequest(new { error = "invalid_action" });
         }
 

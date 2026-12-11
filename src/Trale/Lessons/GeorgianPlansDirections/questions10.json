@@ -1,0 +1,92 @@
+{
+  "lesson_id": "plans-directions-10",
+  "title": "Крыша и балкон — Туда и обратно",
+  "lexicon": [
+    {
+      "lemma": "სახურავი",
+      "ru": "крыша"
+    },
+    {
+      "lemma": "სახურავზე",
+      "ru": "на крышу"
+    },
+    {
+      "lemma": "აივანი",
+      "ru": "балкон"
+    },
+    {
+      "lemma": "აივანზე",
+      "ru": "на балкон"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansdir10_q01",
+      "lemma": "სახურავი",
+      "question": "Что значит «სახურავი»?",
+      "options": [
+        "крыша",
+        "балкон",
+        "этаж",
+        "лестница"
+      ],
+      "answer_index": 0,
+      "explanation": "«სახურავი» (сахурави) — крыша.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir10_q02",
+      "lemma": "აივანზე",
+      "question": "Как сказать «на балкон»?",
+      "options": [
+        "სახურავზე",
+        "აივანზე",
+        "ეზოში",
+        "ოთახში"
+      ],
+      "answer_index": 1,
+      "explanation": "«აივანზე» (аиванзэ) — на балкон.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir10_q03",
+      "lemma": "სახურავზე",
+      "question": "Что значит «სახურავზე»?",
+      "options": [
+        "на балкон",
+        "на мост",
+        "на крышу",
+        "во двор"
+      ],
+      "answer_index": 2,
+      "explanation": "«სახურავზე» (сахуравзэ) — на крышу.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir10_q04",
+      "lemma": "აივანი",
+      "question": "Как сказать «балкон»?",
+      "options": [
+        "სახურავი",
+        "ოთახი",
+        "ეზო",
+        "აივანი"
+      ],
+      "answer_index": 3,
+      "explanation": "«აივანი» (аивани) — балкон.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

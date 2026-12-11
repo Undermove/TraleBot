@@ -54,6 +54,8 @@ import { appEvents } from './analytics/appEvents'
 import { needsPurchase } from './paidGate'
 import CourseMapScreen from './coursemap/CourseMapScreen'
 import ExamScreen from './exam/ExamScreen'
+// Экзамен A2 несёт с собой весь материал уровня — грузится, только когда его открывают.
+const ExamA2Screen = React.lazy(() => import('./exam/ExamA2Screen'))
 import CourseMapNews, { forgetCourseMapNews, noteNewcomer, shouldShowCourseMapNews } from './coursemap/CourseMapNews'
 import { COURSE_LAB, courseMapOn } from './coursemap/flag'
 import { courseSession } from './coursemap/session'
@@ -600,14 +602,23 @@ export default function App() {
             />
           </>
         )
-      case 'exam':
+      case 'exam': {
         // «Повторить»: с картой — к станции модуля, без неё — к его урокам (платные остаются платными: navigate).
-        return <ExamScreen setProgress={setProgress} navigate={navigate}
-          onReview={(moduleId) => {
-            const station = mapOn ? ownStationOf(moduleId) : null
-            if (station) { courseSession.forgetTrip(); courseSession.rememberStation(station); navigate({ kind: 'course' }) }
-            else navigate({ kind: 'module', moduleId })
-          }} />
+        const onReview = (moduleId: string) => {
+          const station = mapOn ? ownStationOf(moduleId) : null
+          if (station) { courseSession.forgetTrip(); courseSession.rememberStation(station); navigate({ kind: 'course' }) }
+          else navigate({ kind: 'module', moduleId })
+        }
+        if (screen.code === 'A2') {
+          return (
+            <React.Suspense fallback={<div className="flex min-h-[100dvh] items-center justify-center bg-cream"><LoaderLetter /></div>}>
+              <ExamA2Screen setProgress={setProgress} navigate={navigate} onReview={onReview}
+                hasModule={(id) => !!catalog?.modules.some((m) => m.id === id && m.lessons.length > 0)} />
+            </React.Suspense>
+          )
+        }
+        return <ExamScreen setProgress={setProgress} navigate={navigate} onReview={onReview} />
+      }
       case 'module':
         return <ModuleMap catalog={catalog} moduleId={screen.moduleId} progress={progress} navigate={navigate} />
       case 'lesson-theory':

@@ -1,0 +1,87 @@
+{
+  "lesson_id": "plans-tomorrow-8",
+  "title": "Прочитаю, приготовлю, позвоню — დავრეკავ",
+  "lexicon": [
+    {
+      "lemma": "წავიკითხავ",
+      "ru": "я прочитаю"
+    },
+    {
+      "lemma": "მოვამზადებ",
+      "ru": "я приготовлю"
+    },
+    {
+      "lemma": "დავრეკავ",
+      "ru": "я позвоню"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plans_tomorrow8_q01",
+      "lemma": "წავიკითხავ",
+      "question": "Что значит «წავიკითხავ»?",
+      "options": [
+        "я напишу",
+        "я позвоню",
+        "я приготовлю",
+        "я прочитаю"
+      ],
+      "answer_index": 3,
+      "explanation": "«წავიკითხავ» — я прочитаю.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plans_tomorrow8_q02",
+      "lemma": "მოვამზადებ",
+      "question": "Как сказать «я приготовлю»?",
+      "options": [
+        "დავრეკავ",
+        "მოვამზადებ",
+        "გავაკეთებ",
+        "წავიკითხავ"
+      ],
+      "answer_index": 1,
+      "explanation": "«მოვამზადებ» — я приготовлю.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plans_tomorrow8_q03",
+      "lemma": "დავრეკავ",
+      "question": "Что значит «დავრეკავ»?",
+      "options": [
+        "я позвоню",
+        "я приготовлю",
+        "я прочитаю",
+        "я напишу"
+      ],
+      "answer_index": 0,
+      "explanation": "«დავრეკავ» — я позвоню.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plans_tomorrow8_q04",
+      "lemma": "დავრეკავ",
+      "question": "Когда это: «დავრეკავ»?",
+      "options": [
+        "вчера — это уже было",
+        "завтра — это ещё будет",
+        "сейчас"
+      ],
+      "answer_index": 1,
+      "explanation": "«დავრეკავ» — я позвоню.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

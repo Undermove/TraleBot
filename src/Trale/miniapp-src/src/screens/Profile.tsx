@@ -7,6 +7,8 @@ import AlphabetGrid from '../components/AlphabetGrid'
 import LetterPopover from '../components/LetterPopover'
 import BomboraSays from '../components/BomboraSays'
 import ReferralCard from '../components/ReferralCard'
+import { RankCard } from '../course/RankParts'
+import { computeCourse } from '../course/levels'
 import { Snowflake } from '../components/Snowflake'
 import { resetSaysMemory } from '../bomboraSays'
 import { AlphabetLetterDto, CatalogDto, ProgressState, Screen } from '../types'
@@ -36,6 +38,7 @@ function pickEncouragement(streak: number, totalLessons: number): string {
 }
 
 export default function Profile({ catalog, progress, isPro, isOwner = false, telegramId, onPurchaseSuccess, navigate, focus }: Props) {
+  const course = useMemo(() => computeCourse(catalog.modules, progress.completedLessons, progress.passedExams), [catalog.modules, progress.completedLessons, progress.passedExams])
   const [showPaywall, setShowPaywall] = useState(false)
   const [activityDates, setActivityDates] = useState<Set<string>>(new Set())
   const [frozenDates, setFrozenDates] = useState<Set<string>>(new Set())
@@ -170,6 +173,9 @@ export default function Profile({ catalog, progress, isPro, isOwner = false, tel
             cornerBadge={isPro}
           />
         </div>
+
+        {/* Ранг по уровням курса: A1.2 · Знакомлюсь и сколько до следующего */}
+        <RankCard course={course} onOpen={() => navigate({ kind: 'course' })} />
 
         {/* Referral — invite friends, get bonus */}
         <ReferralCard focus={focus === 'invite'} />

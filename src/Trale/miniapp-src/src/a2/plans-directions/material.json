@@ -1,0 +1,909 @@
+{
+ "note": "Снимок таблицы 16.6 плана A2 (rows) и грузинских кусочков из раздела 10 плана, которых нет в таблице (section10). Собрано скриптом, не перепечатано.",
+ "rows": [
+  {
+   "ka": "შევდივარ",
+   "tr": "шэвдивар",
+   "ru": "я вхожу",
+   "status": "✔",
+   "source": "verbs.json: შედის · present · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions3.json (+1)"
+  },
+  {
+   "ka": "შედის",
+   "tr": "шэдис",
+   "ru": "он входит",
+   "status": "✔",
+   "source": "verbs.json: შედის · present · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+6)"
+  },
+  {
+   "ka": "შევედი",
+   "tr": "шэвэди",
+   "ru": "я вошёл",
+   "status": "✔",
+   "source": "verbs.json: შედის · aorist · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json (+2)"
+  },
+  {
+   "ka": "შევიდა",
+   "tr": "шэвида",
+   "ru": "он вошёл",
+   "status": "✔",
+   "source": "verbs.json: შედის · aorist · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions12.json (+12)"
+  },
+  {
+   "ka": "შევალ",
+   "tr": "шэвал",
+   "ru": "я войду",
+   "status": "✔",
+   "source": "verbs.json: შედის · future · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+1)"
+  },
+  {
+   "ka": "გავდივარ",
+   "tr": "гавдивар",
+   "ru": "я выхожу",
+   "status": "✔¹",
+   "source": "verbs.json: გადის · present · я"
+  },
+  {
+   "ka": "გადის",
+   "tr": "гадис",
+   "ru": "он выходит",
+   "status": "✔",
+   "source": "verbs.json: გადის · present · он ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+8)"
+  },
+  {
+   "ka": "გავედი",
+   "tr": "гавэди",
+   "ru": "я вышел",
+   "status": "✔",
+   "source": "verbs.json: გადის · aorist · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json (+2)"
+  },
+  {
+   "ka": "გავიდა",
+   "tr": "гавида",
+   "ru": "он вышел",
+   "status": "✔",
+   "source": "verbs.json: გადის · aorist · он ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+9)"
+  },
+  {
+   "ka": "გავალ",
+   "tr": "гавал",
+   "ru": "я выйду",
+   "status": "✔",
+   "source": "verbs.json: გადის · future · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+1)"
+  },
+  {
+   "ka": "ავდივარ",
+   "tr": "авдивар",
+   "ru": "я поднимаюсь",
+   "status": "✔",
+   "source": "verbs.json: ადის · present · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+2)"
+  },
+  {
+   "ka": "ადის",
+   "tr": "адис",
+   "ru": "он поднимается",
+   "status": "✔",
+   "source": "verbs.json: ადის · present · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+6)"
+  },
+  {
+   "ka": "ავედი",
+   "tr": "авэди",
+   "ru": "я поднялся",
+   "status": "✔",
+   "source": "verbs.json: ადის · aorist · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+5)"
+  },
+  {
+   "ka": "ავიდა",
+   "tr": "авида",
+   "ru": "он поднялся",
+   "status": "✔",
+   "source": "verbs.json: ადის · aorist · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json (+8)"
+  },
+  {
+   "ka": "ავალ",
+   "tr": "авал",
+   "ru": "я поднимусь",
+   "status": "✔",
+   "source": "verbs.json: ადის · future · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+2)"
+  },
+  {
+   "ka": "ჩავდივარ",
+   "tr": "чавдивар",
+   "ru": "я спускаюсь",
+   "status": "✔¹",
+   "source": "verbs.json: ჩადის · present · я"
+  },
+  {
+   "ka": "ჩადის",
+   "tr": "чадис",
+   "ru": "он спускается",
+   "status": "✔",
+   "source": "verbs.json: ჩადის · present · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+6)"
+  },
+  {
+   "ka": "ჩავედი",
+   "tr": "чавэди",
+   "ru": "я спустился",
+   "status": "✔",
+   "source": "verbs.json: ჩადის · aorist · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions2.json (+1)"
+  },
+  {
+   "ka": "ჩავიდა",
+   "tr": "чавида",
+   "ru": "он спустился",
+   "status": "✔",
+   "source": "verbs.json: ჩადის · aorist · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json (+9)"
+  },
+  {
+   "ka": "ჩავალ",
+   "tr": "чавал",
+   "ru": "я спущусь",
+   "status": "✔",
+   "source": "verbs.json: ჩადის · future · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+1)"
+  },
+  {
+   "ka": "გადავდივარ",
+   "tr": "гадавдивар",
+   "ru": "я перехожу",
+   "status": "✔",
+   "source": "verbs.json: გადადის · present · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions3.json"
+  },
+  {
+   "ka": "გადადის",
+   "tr": "гададис",
+   "ru": "он переходит",
+   "status": "✔",
+   "source": "verbs.json: გადადის · present · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+4)"
+  },
+  {
+   "ka": "გადავედი",
+   "tr": "гадавэди",
+   "ru": "я перешёл",
+   "status": "✔",
+   "source": "verbs.json: გადადის · aorist · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json (+1)"
+  },
+  {
+   "ka": "გადავიდა",
+   "tr": "гадавида",
+   "ru": "он перешёл",
+   "status": "✔",
+   "source": "verbs.json: გადადის · aorist · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json (+7)"
+  },
+  {
+   "ka": "გადავალ",
+   "tr": "гадавал",
+   "ru": "я перейду",
+   "status": "✔",
+   "source": "verbs.json: გადადის · future · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+1)"
+  },
+  {
+   "ka": "შემოდის",
+   "tr": "шэмодис",
+   "ru": "он входит (сюда)",
+   "status": "✔",
+   "source": "verbs.json: შემოდის · present · он ; site/data/verb-slugs.json"
+  },
+  {
+   "ka": "შემოვიდა",
+   "tr": "шэмовида",
+   "ru": "он вошёл (сюда)",
+   "status": "✔¹",
+   "source": "verbs.json: შემოდის · aorist · он"
+  },
+  {
+   "ka": "გამოდის",
+   "tr": "гамодис",
+   "ru": "он выходит (сюда)",
+   "status": "✔",
+   "source": "verbs.json: გამოდის · present · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+6)"
+  },
+  {
+   "ka": "გამოვიდა",
+   "tr": "гамовида",
+   "ru": "он вышел (сюда)",
+   "status": "✔",
+   "source": "verbs.json: გამოდის · aorist · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions12.json (+1)"
+  },
+  {
+   "ka": "ამოდის",
+   "tr": "амодис",
+   "ru": "он поднимается (сюда)",
+   "status": "✔",
+   "source": "verbs.json: ამოდის · present · он ; site/data/verb-slugs.json"
+  },
+  {
+   "ka": "ამოვიდა",
+   "tr": "амовида",
+   "ru": "он поднялся (сюда)",
+   "status": "✔¹",
+   "source": "verbs.json: ამოდის · aorist · он"
+  },
+  {
+   "ka": "ჩამოდის",
+   "tr": "чамодис",
+   "ru": "он спускается (сюда)",
+   "status": "✔",
+   "source": "verbs.json: ჩამოდის · present · он ; site/data/verb-slugs.json"
+  },
+  {
+   "ka": "ჩამოვიდა",
+   "tr": "чамовида",
+   "ru": "он спустился (сюда)",
+   "status": "✔",
+   "source": "verbs.json: ჩამოდის · aorist · он ; src/Trale/Lessons/GeorgianPostpositions/questions5.json (+1)"
+  },
+  {
+   "ka": "გადმოდის",
+   "tr": "гадмодис",
+   "ru": "он переходит (сюда)",
+   "status": "✔",
+   "source": "verbs.json: გადმოდის · present · он ; site/data/verb-slugs.json"
+  },
+  {
+   "ka": "მივდივარ",
+   "tr": "мивдивар",
+   "ru": "иду (туда)",
+   "status": "✔",
+   "source": "verbs.json: მიდის · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+29)"
+  },
+  {
+   "ka": "მოვდივარ",
+   "tr": "мовдивар",
+   "ru": "иду (сюда)",
+   "status": "✔",
+   "source": "verbs.json: მოდის · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "მოვედი",
+   "tr": "мовэди",
+   "ru": "я пришёл",
+   "status": "✔ проверка 11.12",
+   "source": "https://en.wiktionary.org/wiki/მოდის (მოვდივარ, მოვედი, მოვალ); verbs.json: მოდის · aorist · я"
+  },
+  {
+   "ka": "მოვალ",
+   "tr": "мовал",
+   "ru": "я приду",
+   "status": "✔ проверка 11.12",
+   "source": "https://en.wiktionary.org/wiki/მოდის (მოვდივარ, მოვედი, მოვალ); verbs.json: მოდის · future · я"
+  },
+  {
+   "ka": "მიდის",
+   "tr": "мидис",
+   "ru": "он идёт (туда)",
+   "status": "✔",
+   "source": "verbs.json: მიდის · present · он ; src/Trale/miniapp-src/src/city/engine.ts (+28)"
+  },
+  {
+   "ka": "მოდის",
+   "tr": "модис",
+   "ru": "он идёт (сюда)",
+   "status": "✔",
+   "source": "verbs.json: მოდის · present · он ; src/Trale/miniapp-src/src/city/engine.ts (+15)"
+  },
+  {
+   "ka": "შედი",
+   "tr": "шэди",
+   "ru": "войди",
+   "status": "✔ проверка 11.12",
+   "source": "https://en.wiktionary.org/wiki/შედის (imperative: შედი); «Детальное описание уровней владения груз. языком», detail.pdf, стр. 168: «შედი მობაილბანკში.»"
+  },
+  {
+   "ka": "გადი",
+   "tr": "гади",
+   "ru": "выйди",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json ; https://tatoeba.org/en/sentences/show/6218095"
+  },
+  {
+   "ka": "ადი",
+   "tr": "ади",
+   "ru": "поднимись",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/ადი"
+  },
+  {
+   "ka": "ჩადი",
+   "tr": "чади",
+   "ru": "спустись",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/ჩადი"
+  },
+  {
+   "ka": "გადადი",
+   "tr": "гадади",
+   "ru": "перейди",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/8468181 (значение «отойди»; «перейди» не подтверждено)"
+  },
+  {
+   "ka": "შემოდი",
+   "tr": "шэмоди",
+   "ru": "войди (сюда)",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/8470908"
+  },
+  {
+   "ka": "გამოდი",
+   "tr": "гамоди",
+   "ru": "выйди (сюда)",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/8468163"
+  },
+  {
+   "ka": "ამოდი",
+   "tr": "амоди",
+   "ru": "поднимись (сюда)",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/ამოდი"
+  },
+  {
+   "ka": "ჩამოდი",
+   "tr": "чамоди",
+   "ru": "спустись (сюда)",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/ჩამოდი"
+  },
+  {
+   "ka": "ოთახი",
+   "tr": "отахи",
+   "ru": "комната",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+4)"
+  },
+  {
+   "ka": "ოთახში",
+   "tr": "отахши",
+   "ru": "в комнату",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+10)"
+  },
+  {
+   "ka": "ეზო",
+   "tr": "эзо",
+   "ru": "двор",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/ეზო"
+  },
+  {
+   "ka": "ეზოში",
+   "tr": "эзоши",
+   "ru": "во двор",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json (+3)"
+  },
+  {
+   "ka": "კიბე",
+   "tr": "к’ибэ",
+   "ru": "лестница",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json"
+  },
+  {
+   "ka": "კიბეზე",
+   "tr": "к’ибэзэ",
+   "ru": "по лестнице, на лестнице",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/კიბე (таблица форм)"
+  },
+  {
+   "ka": "ლიფტი",
+   "tr": "липт’и",
+   "ru": "лифт",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+3)"
+  },
+  {
+   "ka": "ლიფტით",
+   "tr": "липт’ит",
+   "ru": "на лифте",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json (+2)"
+  },
+  {
+   "ka": "სართული",
+   "tr": "сартули",
+   "ru": "этаж",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json"
+  },
+  {
+   "ka": "მეორე სართულზე",
+   "tr": "мэорэ сартулзэ",
+   "ru": "на втором этаже",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPreverbs/questions2.json"
+  },
+  {
+   "ka": "პირველი",
+   "tr": "п’ирвэли",
+   "ru": "первый",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianNumbers/questions11.json (+3)"
+  },
+  {
+   "ka": "მეორე",
+   "tr": "мэорэ",
+   "ru": "второй",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianNumbers/questions11.json (+3)"
+  },
+  {
+   "ka": "მესამე",
+   "tr": "мэсамэ",
+   "ru": "третий",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianNumbers/questions11.json (+4)"
+  },
+  {
+   "ka": "ხიდი",
+   "tr": "хиди",
+   "ru": "мост",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabTaxi/questions5.json (+5)"
+  },
+  {
+   "ka": "ხიდზე",
+   "tr": "хидзэ",
+   "ru": "на мосту, на мост",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions3.json (+1)"
+  },
+  {
+   "ka": "სახურავი",
+   "tr": "сахурави",
+   "ru": "крыша",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPostpositions/questions.json"
+  },
+  {
+   "ka": "სახურავზე",
+   "tr": "сахуравзэ",
+   "ru": "на крышу",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+4)"
+  },
+  {
+   "ka": "აივანი",
+   "tr": "аивани",
+   "ru": "балкон",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/აივანი"
+  },
+  {
+   "ka": "აივანზე",
+   "tr": "аиванзэ",
+   "ru": "на балкон",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions2.json (+1)"
+  },
+  {
+   "ka": "ზემოთ",
+   "tr": "зэмот",
+   "ru": "наверх, наверху",
+   "status": "✔¹",
+   "source": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA019.HTM"
+  },
+  {
+   "ka": "ქვემოთ",
+   "tr": "квэмот",
+   "ru": "вниз, внизу",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+3)"
+  },
+  {
+   "ka": "შიგნით",
+   "tr": "шигнит",
+   "ru": "внутри",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/8543947"
+  },
+  {
+   "ka": "გარეთ",
+   "tr": "гарэт",
+   "ru": "снаружи, на улицу",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+4)"
+  },
+  {
+   "ka": "ქუჩაზე გადავდივარ",
+   "tr": "кучазэ гадавдивар",
+   "ru": "перехожу улицу",
+   "status": "⚑ проверить носителем",
+   "source": "ქუჩაზე ← src/Trale/miniapp-src/src/city/engine.ts (+14) ; გადავდივარ ← verbs.json: გადადის · present · я"
+  },
+  {
+   "ka": "ოთახში შევდივარ",
+   "tr": "отахши шэвдивар",
+   "ru": "вхожу в комнату",
+   "status": "⚑ проверить носителем",
+   "source": "ოთახში ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+10) ; შევდივარ ← verbs.json: შედის · present · я"
+  },
+  {
+   "ka": "სახლიდან გავდივარ",
+   "tr": "сахлидан гавдивар",
+   "ru": "выхожу из дома",
+   "status": "⚑ проверить носителем",
+   "source": "სახლიდან ← src/Trale/miniapp-src/src/city/engine.ts (+15) ; გავდივარ ← verbs.json: გადის · present · я"
+  },
+  {
+   "ka": "მაღაზიაში შევედი",
+   "tr": "магхазиаши шэвэди",
+   "ru": "я вошёл в магазин",
+   "status": "⚑ проверить носителем",
+   "source": "მაღაზიაში ← src/Trale/miniapp-src/src/city/engine.ts (+13) ; შევედი ← verbs.json: შედის · aorist · я"
+  },
+  {
+   "ka": "სახლიდან გავედი",
+   "tr": "сахлидан гавэди",
+   "ru": "я вышел из дома",
+   "status": "⚑ проверить носителем",
+   "source": "სახლიდან ← src/Trale/miniapp-src/src/city/engine.ts (+15) ; გავედი ← verbs.json: გადის · aorist · я"
+  },
+  {
+   "ka": "სად",
+   "tr": "сад",
+   "ru": "где, куда",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+24)"
+  },
+  {
+   "ka": "საიდან",
+   "tr": "саидан",
+   "ru": "откуда",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+10)"
+  },
+  {
+   "ka": "მაღაზია",
+   "tr": "магхазиа",
+   "ru": "магазин",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+5)"
+  },
+  {
+   "ka": "ქუჩა",
+   "tr": "куча",
+   "ru": "улица",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+9)"
+  },
+  {
+   "ka": "გადავედით",
+   "tr": "гадавэдит",
+   "ru": "мы перешли",
+   "status": "✔",
+   "source": "verbs.json: გადადის · aorist · мы ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions10.json"
+  },
+  {
+   "ka": "ავიდნენ",
+   "tr": "авиднэн",
+   "ru": "они поднялись",
+   "status": "✔",
+   "source": "verbs.json: ადის · aorist · они ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+2)"
+  },
+  {
+   "ka": "შევიდნენ",
+   "tr": "шэвиднэн",
+   "ru": "они вошли",
+   "status": "✔",
+   "source": "verbs.json: შედის · aorist · они ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions6.json"
+  },
+  {
+   "ka": "მარცხნივ",
+   "tr": "марцхнив",
+   "ru": "налево",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+8)"
+  },
+  {
+   "ka": "მარჯვნივ",
+   "tr": "марджвнив",
+   "ru": "направо",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+9)"
+  },
+  {
+   "ka": "პირდაპირ",
+   "tr": "п’ирдап’ир",
+   "ru": "прямо",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+8)"
+  },
+  {
+   "ka": "ზემოთ — ქვემოთ",
+   "tr": "зэмот — квэмот",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ზემოთ ← https://www.goethe-verlag.com/book2/RU/RUKA/RUKA019.HTM ; ქვემოთ ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+3)"
+  },
+  {
+   "ka": "მო",
+   "tr": "мо",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions6.json (+18)"
+  },
+  {
+   "ka": "წავედი",
+   "tr": "ц’авэди",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: მიდის · aorist · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+9)"
+  },
+  {
+   "ka": "მეორე სართულზე ავდივარ",
+   "tr": "мэорэ сартулзэ авдивар",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "მეორე ← src/Trale/Lessons/GeorgianNumbers/questions11.json (+3) ; სართულზე ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+7) ; ავდივარ ← verbs.json: ადის · present · я"
+  },
+  {
+   "ka": "შე",
+   "tr": "шэ",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabCafe/questions6.json (+24)"
+  },
+  {
+   "ka": "გა",
+   "tr": "га",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions6.json (+20)"
+  },
+  {
+   "ka": "ა",
+   "tr": "а",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+44)"
+  },
+  {
+   "ka": "ჩა",
+   "tr": "ча",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions4.json (+16)"
+  },
+  {
+   "ka": "გადა",
+   "tr": "гада",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+6)"
+  },
+  {
+   "ka": "ვედი",
+   "tr": "вэди",
+   "ru": "",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json"
+  },
+  {
+   "ka": "ვალ",
+   "tr": "вал",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+2)"
+  },
+  {
+   "ka": "დი",
+   "tr": "ди",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions.json (+4)"
+  },
+  {
+   "ka": "ავიღე",
+   "tr": "авигхэ",
+   "ru": "",
+   "status": "✔¹",
+   "source": "verbs.json: იღებს · aorist · я"
+  },
+  {
+   "ka": "ჩავიცვი",
+   "tr": "чавицви",
+   "ru": "",
+   "status": "✔¹",
+   "source": "verbs.json: იცვამს · aorist · я"
+  },
+  {
+   "ka": "მოდი",
+   "tr": "моди",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions6.json (+7) ; https://tatoeba.org/en/sentences/show/8500230"
+  },
+  {
+   "ka": "ვდივარ",
+   "tr": "вдивар",
+   "ru": "",
+   "status": "✔¹",
+   "source": "verbs.raw.json: დის · present · я"
+  },
+  {
+   "ka": "წავალ",
+   "tr": "ц’авал",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: მიდის · future · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+3)"
+  },
+  {
+   "ka": "-დან",
+   "tr": "-дан",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+12)"
+  },
+  {
+   "ka": "სად იყავი?",
+   "tr": "сад икъави?",
+   "ru": "",
+   "status": "✔",
+   "source": "Tatoeba #8953686: «სად იყავით თქვენ მთელი ეს დრო?» ; src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "დის",
+   "tr": "дис",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.raw.json: დის · present · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+3)"
+  },
+  {
+   "ka": "კატა ოთახში შევიდა",
+   "tr": "к’ат’а отахши шэвида",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "კატა ← src/Trale/miniapp-src/src/intro/story.json (+16) ; ოთახში ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+10) ; შევიდა ← verbs.json: შედის · aorist · он"
+  },
+  {
+   "ka": "ტაქსით",
+   "tr": "т’аксит",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+6)"
+  },
+  {
+   "ka": "ფეხით",
+   "tr": "пэхит",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+12)"
+  },
+  {
+   "ka": "ლიფტით ავდივარ",
+   "tr": "липт’ит авдивар",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ლიფტით ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json (+2) ; ავდივარ ← verbs.json: ადის · present · я"
+  },
+  {
+   "ka": "წადი",
+   "tr": "ц’ади",
+   "ru": "",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "კარგი!",
+   "tr": "к’арги!",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+18)"
+  },
+  {
+   "ka": "ეზოში შემოდი",
+   "tr": "эзоши шэмоди",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ეზოში ← src/Trale/Lessons/GeorgianImperfect/questions3.json (+3) ; შემოდი ← https://tatoeba.org/en/sentences/show/8470908"
+  },
+  {
+   "ka": "მეორე სართულზე ამოდი",
+   "tr": "мэорэ сартулзэ амоди",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "მეორე ← src/Trale/Lessons/GeorgianNumbers/questions11.json (+3) ; სართულზე ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+7) ; ამოდი ← https://en.wiktionary.org/wiki/ამოდი"
+  },
+  {
+   "ka": "-ით",
+   "tr": "-ит",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+13)"
+  },
+  {
+   "ka": "ლიფტი არ მუშაობს.",
+   "tr": "липт’и ар мушаобс.",
+   "ru": "",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions3.json"
+  },
+  {
+   "ka": "მუშაობს",
+   "tr": "мушаобс",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+14)"
+  },
+  {
+   "ka": "კარი გააღე.",
+   "tr": "к’ари гаагхэ.",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "კარი ← src/Trale/Lessons/GeorgianCases/questions10.json (+6) ; გააღე ← verbs.json: აღებს · aorist · ты"
+  },
+  {
+   "ka": "მე აივანზე ვარ.",
+   "tr": "мэ аиванзэ вар.",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "მე ← src/Trale/miniapp-src/src/city/engine.ts (+79) ; აივანზე ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions2.json (+1) ; ვარ ← verbs.json: არის · present · я"
+  },
+  {
+   "ka": "მაღაზიაში",
+   "tr": "магхазиаши",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+13)"
+  },
+  {
+   "ka": "ხვალ",
+   "tr": "хвал",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; https://www.goethe-verlag.com/book2/RU/RUKA/RUKA005.HTM"
+  },
+  {
+   "ka": "სახლიდან",
+   "tr": "сахлидан",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+15)"
+  },
+  {
+   "ka": "ქუჩაზე",
+   "tr": "кучазэ",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+14)"
+  },
+  {
+   "ka": "სახლში",
+   "tr": "сахлши",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+32) ; https://tatoeba.org/en/sentences/show/8090990"
+  },
+  {
+   "ka": "კატა სახურავზე ავიდა",
+   "tr": "к’ат’а сахуравзэ авида",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "კატა ← src/Trale/miniapp-src/src/intro/story.json (+16) ; სახურავზე ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+4) ; ავიდა ← verbs.json: ადის · aorist · он"
+  },
+  {
+   "ka": "გუშინ",
+   "tr": "гушин",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/words.json (+13)"
+  },
+  {
+   "ka": "სახლში გავდივარ",
+   "tr": "сахлши гавдивар",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "სახლში ← src/Trale/miniapp-src/src/city/engine.ts (+32) ; გავდივარ ← verbs.json: გადის · present · я"
+  }
+ ],
+ "section10": [
+  "შემო",
+  "გამო",
+  "ამო",
+  "ჩამო",
+  "მი",
+  "წა"
+ ]
+}

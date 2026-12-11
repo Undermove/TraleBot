@@ -384,6 +384,8 @@ const PEEK = 46;
 // one line about the place behind every arch: only the place itself, never who speaks which language there
 const PLACE = { A1: 'Дальше Тбилиси: большой город и метро', A2: 'Дальше Мцхета и Кутаиси: старые столицы', B1: 'Дальше горы: сванские башни и перевалы', B2: 'Казбеги: конец линии, выше только горы' };
 const SAY = { read: ['Читаю', 'вывески и меню без переводчика'], meet: ['Знакомлюсь', 'и называю цены без запинки'], day: ['Рассказываю', 'про своё утро по-грузински'] };
+// how long the exam of an arch takes — under its button
+const EXAM_TIME = { A1: 'около 10 минут', A2: 'около 25 минут' };
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const words = (acc, rest) => `<span class="cm-acc">${acc}</span> ${rest}`;
 const times = (k) => `${k} ${k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14) ? 'раза' : 'раз'}`;
@@ -405,7 +407,7 @@ function paintBoard(n, dir = 1, soft = false) {
     big = `Рубеж ${d.code}`;
     const place = `<span class="cm-pl">${PLACE[d.code]}</span>`;
     if (d.passed) { ru = 'сдан'; can = words('Сдан.', 'Станции до арки пройдены') + place; btn = { t: 'Рубеж сдан', n: 'можно ехать дальше', cls: 'calm' }; }
-    else if (examOpen(d)) { ru = 'экзамен'; can = words('Экзамен открыт.', 'Проверка всего, что было до арки') + place; btn = { t: 'Сдать рубеж', n: 'около 10 минут', cls: '' }; p = 1; }
+    else if (examOpen(d)) { ru = 'экзамен'; can = words('Экзамен открыт.', 'Проверка всего, что было до арки') + place; btn = { t: 'Сдать рубеж', n: EXAM_TIME[d.code] || '', cls: '' }; p = 1; }
     else { ru = 'конец уровня'; const [head, ...rest] = PLACE[d.code].split(': '); can = words(`${head}:`, rest.join(': ')); btn = null; }
   }
   { const sg = SEG[n.lvl], st = board.style; st.setProperty('--seg', sg.c); st.setProperty('--seg-deep', sg.deep); st.setProperty('--seg-light', sg.fill); st.setProperty('--seg-btn', sg.btn); }

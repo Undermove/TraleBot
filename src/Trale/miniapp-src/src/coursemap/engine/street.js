@@ -60,6 +60,7 @@ const CSS = `
 .sh-tick.foc{height:18px}
 .sh-thumb{position:absolute;left:0;top:0;height:22px;border:1.5px solid #15100A;border-radius:7px;pointer-events:none;will-change:transform}
 .sh-cnt{font-size:12px;font-weight:800;color:#5A4735;white-space:nowrap}
+.sh-learn{margin-top:2px;font-size:12.5px;line-height:16px;font-weight:600;color:#6B5A40;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.sh-learn[hidden]{display:none}
 .sh-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:8px;min-height:42px;font-size:16px;line-height:21px;font-weight:800;letter-spacing:-.01em}
 .sh-t i{font-style:normal;color:#7A6B52;font-weight:700}
 .sh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;min-height:46px}
@@ -374,7 +375,11 @@ export function createStreet(root, opts = {}) {
   // ---- the houses of this street
   const mix = MIX[st.id] || MIX._;
   const houses = [];
-  if (open) st.lessons.forEach((l, i) => houses.push({ kind: 'lesson', li: i, n: i + 1, lesson: l, theme: null, label: l.title || `Урок ${i + 1}` }));
+  // The number of a lesson is its number inside its own module: the second module of a station starts from 1 again
+  // and is named («Кафе и рынок · урок 1»), the first one stays a plain «Урок N».
+  const firstModule = open && st.lessons[0] ? st.lessons[0].moduleId : null;
+  if (open) st.lessons.forEach((l, i) => { const n = l.n || i + 1, own = !l.moduleId || l.moduleId === firstModule;
+    houses.push({ kind: 'lesson', li: i, n, lesson: l, theme: null, label: l.title || `Урок ${n}`, tag: own || !l.moduleTitle ? `Урок ${n}` : `${l.moduleTitle} · урок ${n}` }); });
   (st.exits || []).forEach((ex) => houses.push({ kind: 'exit', ex, label: ex.title }));
   const passedSet = new Set(); if (open) st.lessons.forEach((l, i) => { if (l.passed) passedSet.add(i); });
   houses.forEach((h, k) => {
@@ -400,7 +405,7 @@ export function createStreet(root, opts = {}) {
   const sh = root.appendChild(el(`<div class="sh" data-no-swipe data-testid="course-street">${DEFS}<i class="sh-sun"></i><div class="sh-far"></div><div class="sh-name"><b></b><span></span></div><div class="sh-hills"></div><div class="sh-low"></div><div class="sh-strip"></div><div class="sh-fg"></div>
     <div class="sh-top"><button class="sh-back" type="button" data-testid="course-street-back"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg>К карте</button><button class="sh-snd" type="button"></button></div>
     <div class="sh-toast"></div>
-    <div class="sh-panel"><div class="sh-mm" role="slider" aria-label="Дома улицы по порядку" aria-valuemin="1"><div class="sh-ticks"></div><span class="sh-cnt"></span></div><div class="sh-t" data-testid="course-street-title"></div><div class="sh-row"><span class="sh-s"><u></u><b></b></span><button class="sh-go" type="button" data-testid="course-street-go"></button></div></div></div>`));
+    <div class="sh-panel"><div class="sh-mm" role="slider" aria-label="Дома улицы по порядку" aria-valuemin="1"><div class="sh-ticks"></div><span class="sh-cnt"></span></div><div class="sh-t" data-testid="course-street-title"></div><div class="sh-learn" data-testid="course-street-learn"></div><div class="sh-row"><span class="sh-s"><u></u><b></b></span><button class="sh-go" type="button" data-testid="course-street-go"></button></div></div></div>`));
   const $ = (s) => sh.querySelector(s);
   const strip = $('.sh-strip'), farEl = $('.sh-far'), hillsEl = $('.sh-hills'), nameEl = $('.sh-name'), fg = $('.sh-fg'), ticksEl = $('.sh-ticks'), toast = $('.sh-toast'), goBtn = $('.sh-go'), sndBtn = $('.sh-snd'), mm = $('.sh-mm');
   nameEl.firstChild.textContent = st.ka;
@@ -453,7 +458,7 @@ export function createStreet(root, opts = {}) {
     const d = sk.P.door;
     sl.glow.style.display = show ? '' : 'none';
     if (show) { const g = 70 * S, gs = sl.glow.style; gs.left = `${(d.x + d.w / 2) * S - g / 2}px`; gs.top = `${(d.y0 - d.h * .45) * S - g / 2}px`; gs.width = gs.height = `${g}px`; }
-    sl.hit.setAttribute('aria-label', `${h.kind === 'lesson' ? `Урок ${h.n}. ` : ''}${h.label}`);
+    sl.hit.setAttribute('aria-label', `${h.kind === 'lesson' ? `${h.tag}. ` : ''}${h.label}`);
     sl.state = state; sl.hit.dataset.state = state;
     if (levelPassed && !sl.gar) addGarland(sl, 1);
   }
@@ -606,7 +611,8 @@ export function createStreet(root, opts = {}) {
   function paintPanel() {
     const h = houses[focusK]; if (!h) return;
     const s = stateOf(h), t = $('.sh-t'), ss = $('.sh-s');
-    t.innerHTML = h.kind === 'lesson' ? `<i>Урок ${h.n} · </i>${esc(h.label)}` : `<i>Тема · </i>${esc(h.ex.title)}${h.ex.ka ? ` <span style="font-family:var(--font-ka)">${esc(h.ex.ka)}</span>` : ''}`;
+    t.innerHTML = h.kind === 'lesson' ? `<i>${esc(h.tag)} · </i>${esc(h.label)}` : `<i>Тема · </i>${esc(h.ex.title)}${h.ex.ka ? ` <span style="font-family:var(--font-ka)">${esc(h.ex.ka)}</span>` : ''}`;
+    { const le = $('.sh-learn'), tx = h.kind === 'lesson' ? h.lesson.learn || '' : ''; le.textContent = tx; le.hidden = !tx; }
     ss.className = `sh-s ${s === 'part' ? 'done' : s}`;
     ss.lastChild.textContent = h.kind === 'exit' ? `${h.ex.done} из ${h.ex.total} ${plural(h.ex.total)}` : s === 'done' ? 'Пройден' : s === 'next' ? 'Следующий по порядку' : 'Не пройден';
     goBtn.textContent = h.kind === 'exit' ? (h.ex.done >= h.ex.total ? 'Открыть ещё раз' : h.ex.done > 0 ? 'Продолжить тему' : 'Открыть тему') : s === 'done' ? 'Пройти ещё раз' : s === 'next' && passedSet.size > 0 ? 'Продолжить' : 'Начать';

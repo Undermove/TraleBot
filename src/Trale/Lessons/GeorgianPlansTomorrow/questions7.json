@@ -1,0 +1,115 @@
+{
+  "lesson_id": "plans-tomorrow-7",
+  "title": "Выпью, съем, куплю — დავლევ",
+  "lexicon": [
+    {
+      "lemma": "დავლევ",
+      "ru": "я выпью"
+    },
+    {
+      "lemma": "შევჭამ",
+      "ru": "я съем"
+    },
+    {
+      "lemma": "ვიყიდი",
+      "ru": "я куплю"
+    },
+    {
+      "lemma": "დავლიე",
+      "ru": "я выпил"
+    },
+    {
+      "lemma": "ვსვამ",
+      "ru": "я пью"
+    },
+    {
+      "lemma": "ვჭამ",
+      "ru": "я ем"
+    },
+    {
+      "lemma": "ვიყიდე",
+      "ru": "я купил"
+    },
+    {
+      "lemma": "ვყიდულობ",
+      "ru": "я покупаю"
+    },
+    {
+      "lemma": "ხვალ პურს ვიყიდი",
+      "ru": "завтра я куплю хлеб"
+    },
+    {
+      "lemma": "ყავას დავლევ",
+      "ru": "я выпью кофе"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plans_tomorrow7_q01",
+      "lemma": "დავლევ",
+      "question": "Что значит «დავლევ»?",
+      "options": [
+        "я пью",
+        "я выпью",
+        "я съем",
+        "я выпил"
+      ],
+      "answer_index": 1,
+      "explanation": "«დავლევ» — я выпью.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plans_tomorrow7_q02",
+      "lemma": "ვიყიდი",
+      "question": "Как сказать «я куплю»?",
+      "options": [
+        "ვიყიდი",
+        "ვიყიდე",
+        "დავლევ",
+        "ვყიდულობ"
+      ],
+      "answer_index": 0,
+      "explanation": "«ვიყიდი» — я куплю.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plans_tomorrow7_q03",
+      "lemma": "ვიყიდე",
+      "question": "Когда это: «ვიყიდე»?",
+      "options": [
+        "сейчас",
+        "вчера — это уже было",
+        "завтра — это ещё будет"
+      ],
+      "answer_index": 1,
+      "explanation": "«ვიყიდე» — я купил.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "plans_tomorrow7_q04",
+      "lemma": "შევჭამ",
+      "question": "Как сказать «я съем»?",
+      "options": [
+        "დავლევ",
+        "შევჭამ",
+        "ვიყიდი",
+        "ვჭამ"
+      ],
+      "answer_index": 1,
+      "explanation": "«შევჭამ» — я съем.",
+      "tags": [
+        "plans-tomorrow"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

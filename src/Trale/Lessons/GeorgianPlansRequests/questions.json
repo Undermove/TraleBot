@@ -1,0 +1,88 @@
+{
+  "lesson_id": "plans-requests-1",
+  "title": "Иди сюда — მოდი",
+  "lexicon": [
+    {
+      "lemma": "მოდი",
+      "ru": "иди сюда"
+    },
+    {
+      "lemma": "წადი",
+      "ru": "иди, уходи"
+    },
+    {
+      "lemma": "მოდი აქ!",
+      "ru": "иди сюда!"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansrequests1_q01",
+      "lemma": "მოდი",
+      "question": "Что значит «მო» в начале слова «მოდი»?",
+      "options": [
+        "сюда",
+        "прочь",
+        "не",
+        "пожалуйста"
+      ],
+      "answer_index": 0,
+      "explanation": "მო — сюда, წა — прочь: «მოდი» — иди сюда, «წადი» — уходи.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests1_q02",
+      "lemma": "წადი",
+      "question": "Что значит «წადი»?",
+      "options": [
+        "иди сюда",
+        "чай",
+        "иди, уходи",
+        "хлеб"
+      ],
+      "answer_index": 2,
+      "explanation": "«წადი» — иди, уходи.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests1_q03",
+      "lemma": "მოდი აქ!",
+      "question": "Как сказать «иди сюда!»",
+      "options": [
+        "ჩაი",
+        "პური",
+        "წადი",
+        "მოდი აქ!"
+      ],
+      "answer_index": 3,
+      "explanation": "«მოდი აქ!» — иди сюда!.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansrequests1_q04",
+      "lemma": "მოდი",
+      "question": "Что значит «მოდი»?",
+      "options": [
+        "хлеб",
+        "чай",
+        "иди, уходи",
+        "иди сюда"
+      ],
+      "answer_index": 3,
+      "explanation": "«მოდი» — иди сюда.",
+      "tags": [
+        "plans-requests"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

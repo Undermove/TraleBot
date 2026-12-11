@@ -110,6 +110,23 @@
       <Content Update="Lessons\GeorgianMyDay\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
+      <Content Update="Lessons\GeorgianCity\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <Content Update="Lessons\GeorgianCityFood\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <Content Update="Lessons\GeorgianCityHome\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <!-- A2: все модули «Что было» (GeorgianPast…) и «Планы и просьбы» (GeorgianPlans…) одной маской,
+           чтобы новый модуль не правил этот файл. Пока папок нет, маски ничего не находят. -->
+      <Content Update="Lessons\GeorgianPast*\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <Content Update="Lessons\GeorgianPlans*\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
       <Content Update="Lessons\GeorgianPostpositions\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>

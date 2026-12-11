@@ -1,0 +1,1091 @@
+{
+ "note": "Снимок таблицы материала модуля plans-tomorrow (план A2, раздел 16.4) — скопирован скриптом, не перепечатан. plan — строки других таблиц плана, repo — строки из файлов репозитория (часы и слова прошлых модулей для разминок и ловушек).",
+ "table": [
+  {
+   "ka": "ხვალ",
+   "tr": "хвал",
+   "ru": "завтра",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; https://www.goethe-verlag.com/book2/RU/RUKA/RUKA005.HTM"
+  },
+  {
+   "ka": "ზეგ",
+   "tr": "зэг",
+   "ru": "послезавтра",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/11166889"
+  },
+  {
+   "ka": "მალე",
+   "tr": "малэ",
+   "ru": "скоро",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianFutureTense/questions2.json (+3)"
+  },
+  {
+   "ka": "ახლა",
+   "tr": "ахла",
+   "ru": "сейчас",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianFutureTense/questions4.json (+8)"
+  },
+  {
+   "ka": "როდის",
+   "tr": "родис",
+   "ru": "когда",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions7.json (+3)"
+  },
+  {
+   "ka": "როდის?",
+   "tr": "родис?",
+   "ru": "когда?",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions7.json (+3)"
+  },
+  {
+   "ka": "ვიქნები",
+   "tr": "викнэби",
+   "ru": "я буду",
+   "status": "✔",
+   "source": "verbs.json: არის · future · я ; src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "იქნები",
+   "tr": "икнэби",
+   "ru": "ты будешь",
+   "status": "✔¹",
+   "source": "verbs.json: არის · future · ты"
+  },
+  {
+   "ka": "იქნება",
+   "tr": "икнэба",
+   "ru": "он будет",
+   "status": "✔",
+   "source": "verbs.json: არის · future · он ; src/Trale/Lessons/GeorgianConditionals/questions5.json (+3)"
+  },
+  {
+   "ka": "ხვალ სად იქნები?",
+   "tr": "хвал сад икнэби?",
+   "ru": "где ты будешь завтра?",
+   "status": "⚑ проверить носителем",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; სად ← src/Trale/miniapp-src/src/city/engine.ts (+24) ; იქნები ← verbs.json: არის · future · ты"
+  },
+  {
+   "ka": "სახლში ვიქნები",
+   "tr": "сахлши викнэби",
+   "ru": "я буду дома",
+   "status": "✔¹",
+   "source": "Tatoeba #8464755: «მე ნუთუ ხვალ სახლში ვიქნები.»"
+  },
+  {
+   "ka": "წავალ",
+   "tr": "ц’авал",
+   "ru": "я пойду",
+   "status": "✔",
+   "source": "verbs.json: მიდის · future · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+3)"
+  },
+  {
+   "ka": "წახვალ",
+   "tr": "ц’ахвал",
+   "ru": "ты пойдёшь",
+   "status": "✔",
+   "source": "verbs.json: მიდის · future · ты ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+2)"
+  },
+  {
+   "ka": "წავა",
+   "tr": "ц’ава",
+   "ru": "он пойдёт",
+   "status": "✔",
+   "source": "verbs.json: მიდის · future · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+3)"
+  },
+  {
+   "ka": "მოვალ",
+   "tr": "мовал",
+   "ru": "я приду",
+   "status": "✔",
+   "source": "verbs.json: მოდის · future · я ; src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5)"
+  },
+  {
+   "ka": "მოხვალ",
+   "tr": "мохвал",
+   "ru": "ты придёшь",
+   "status": "✔",
+   "source": "verbs.json: მოდის · future · ты ; src/Trale/Lessons/GeorgianConditionals/questions5.json (+9)"
+  },
+  {
+   "ka": "მოვა",
+   "tr": "мова",
+   "ru": "он придёт",
+   "status": "✔",
+   "source": "verbs.json: მოდის · future · он ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+5)"
+  },
+  {
+   "ka": "როდის მოხვალ?",
+   "tr": "родис мохвал?",
+   "ru": "когда ты придёшь?",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPronouns/questions4.json"
+  },
+  {
+   "ka": "ხვალ მოვალ",
+   "tr": "хвал мовал",
+   "ru": "я приду завтра",
+   "status": "⚑ проверить носителем",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; მოვალ ← verbs.json: მოდის · future · я"
+  },
+  {
+   "ka": "გავაკეთებ",
+   "tr": "гавак’этэб",
+   "ru": "я сделаю",
+   "status": "✔",
+   "source": "verbs.json: აკეთებს · future · я ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+2)"
+  },
+  {
+   "ka": "გააკეთებ",
+   "tr": "гаак’этэб",
+   "ru": "ты сделаешь",
+   "status": "✔¹",
+   "source": "verbs.json: აკეთებს · future · ты"
+  },
+  {
+   "ka": "რას გააკეთებ ხვალ?",
+   "tr": "рас гаак’этэб хвал?",
+   "ru": "что ты будешь делать завтра?",
+   "status": "⚑ проверить носителем",
+   "source": "რას ← src/Trale/miniapp-src/src/city/engine.ts (+6) ; გააკეთებ ← verbs.json: აკეთებს · future · ты ; ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15)"
+  },
+  {
+   "ka": "დავწერ",
+   "tr": "давц’эр",
+   "ru": "я напишу",
+   "status": "✔",
+   "source": "verbs.json: წერს · future · я ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+4)"
+  },
+  {
+   "ka": "დავლევ",
+   "tr": "давлэв",
+   "ru": "я выпью",
+   "status": "✔¹",
+   "source": "verbs.json: სვამს · future · я"
+  },
+  {
+   "ka": "შევჭამ",
+   "tr": "шэвч’ам",
+   "ru": "я съем",
+   "status": "✔",
+   "source": "verbs.json: ჭამს · future · я ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+3)"
+  },
+  {
+   "ka": "ვიყიდი",
+   "tr": "викъиди",
+   "ru": "я куплю",
+   "status": "✔",
+   "source": "verbs.json: ყიდულობს · future · я ; src/Trale/Lessons/GeorgianConditionals/questions4.json (+6)"
+  },
+  {
+   "ka": "წავიკითხავ",
+   "tr": "ц’авик’итхав",
+   "ru": "я прочитаю",
+   "status": "✔",
+   "source": "verbs.json: კითხულობს · future · я ; src/Trale/Lessons/GeorgianFutureTense/questions2.json (+1)"
+  },
+  {
+   "ka": "დავრეკავ",
+   "tr": "даврэк’ав",
+   "ru": "я позвоню",
+   "status": "✔¹",
+   "source": "verbs.json: რეკავს · future · я"
+  },
+  {
+   "ka": "მოვამზადებ",
+   "tr": "мовамзадэб",
+   "ru": "я приготовлю",
+   "status": "✔¹",
+   "source": "verbs.json: ამზადებს · future · я"
+  },
+  {
+   "ka": "დავბრუნდები",
+   "tr": "давбрундэби",
+   "ru": "я вернусь",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianFutureTense/questions4.json (+2)"
+  },
+  {
+   "ka": "ვისწავლი",
+   "tr": "висц’авли",
+   "ru": "я выучу",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianFutureTense/questions4.json (+1)"
+  },
+  {
+   "ka": "დავისვენებ",
+   "tr": "дависвэнэб",
+   "ru": "я отдохну",
+   "status": "✔¹",
+   "source": "verbs.json: ისვენებს · future · я"
+  },
+  {
+   "ka": "გავიღვიძებ",
+   "tr": "гавигхвидзэб",
+   "ru": "я проснусь",
+   "status": "✔¹",
+   "source": "verbs.json: იღვიძებს · future · я"
+  },
+  {
+   "ka": "დავიძინებ",
+   "tr": "давидзинэб",
+   "ru": "я засну",
+   "status": "✔¹",
+   "source": "verbs.json: იძინებს · future · я"
+  },
+  {
+   "ka": "ვითამაშებ",
+   "tr": "витамашэб",
+   "ru": "я поиграю",
+   "status": "✔¹",
+   "source": "verbs.json: თამაშობს · future · я"
+  },
+  {
+   "ka": "დავინახავ",
+   "tr": "давинахав",
+   "ru": "я увижу",
+   "status": "✔¹",
+   "source": "verbs.json: ხედავს · future · я"
+  },
+  {
+   "ka": "ორშაბათი",
+   "tr": "оршабати",
+   "ru": "понедельник",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/utils/georgianDays.ts (+2)"
+  },
+  {
+   "ka": "სამშაბათი",
+   "tr": "самшабати",
+   "ru": "вторник",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/utils/georgianDays.ts (+2)"
+  },
+  {
+   "ka": "ოთხშაბათი",
+   "tr": "отхшабати",
+   "ru": "среда",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/utils/georgianDays.ts (+2)"
+  },
+  {
+   "ka": "ხუთშაბათი",
+   "tr": "хутшабати",
+   "ru": "четверг",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/utils/georgianDays.ts (+2)"
+  },
+  {
+   "ka": "პარასკევი",
+   "tr": "п’араск’эви",
+   "ru": "пятница",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/utils/georgianDays.ts (+2)"
+  },
+  {
+   "ka": "შაბათი",
+   "tr": "шабати",
+   "ru": "суббота",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+3)"
+  },
+  {
+   "ka": "კვირა",
+   "tr": "к’вира",
+   "ru": "воскресенье",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+4)"
+  },
+  {
+   "ka": "ორშაბათს",
+   "tr": "оршабатс",
+   "ru": "в понедельник",
+   "status": "✔¹",
+   "source": "Tatoeba #8468662: «ჩვენ ყოველ ორშაბათს დავდივართ ბოსტონში.»"
+  },
+  {
+   "ka": "სამშაბათს",
+   "tr": "самшабатс",
+   "ru": "во вторник",
+   "status": "✔¹",
+   "source": "Tatoeba #8470892: «მე მოვალ სამშაბათს.»"
+  },
+  {
+   "ka": "ოთხშაბათს",
+   "tr": "отхшабатс",
+   "ru": "в среду",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/Wednesday (блок переводов)"
+  },
+  {
+   "ka": "ხუთშაბათს",
+   "tr": "хутшабатс",
+   "ru": "в четверг",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/Thursday (блок переводов)"
+  },
+  {
+   "ka": "პარასკევს",
+   "tr": "п’араск’эвс",
+   "ru": "в пятницу",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/Friday (блок переводов)"
+  },
+  {
+   "ka": "კარგი",
+   "tr": "к’арги",
+   "ru": "хорошо",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+18)"
+  },
+  {
+   "ka": "კარგი!",
+   "tr": "к’арги!",
+   "ru": "хорошо!",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+18)"
+  },
+  {
+   "ka": "შევხვდეთ",
+   "tr": "шэвхвдэт",
+   "ru": "давай встретимся",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "სად შევხვდეთ?",
+   "tr": "сад шэвхвдэт?",
+   "ru": "где встретимся?",
+   "status": "⚑ проверить носителем",
+   "source": "სად ← src/Trale/miniapp-src/src/city/engine.ts (+24) ; შევხვდეთ ← src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "ხვალ შევხვდებით",
+   "tr": "хвал шэвхвдэбит",
+   "ru": "завтра встретимся",
+   "status": "✔¹",
+   "source": "https://www.goethe-verlag.com/book2/RU/RUKA/RUKA005.HTM"
+  },
+  {
+   "ka": "ნახვამდის",
+   "tr": "нахвамдис",
+   "ru": "до свидания",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+23)"
+  },
+  {
+   "ka": "ხვალამდე",
+   "tr": "хваламдэ",
+   "ru": "до завтра",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/ხვალამდე"
+  },
+  {
+   "ka": "დრო",
+   "tr": "дро",
+   "ru": "время",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbClasses/questions6.json (+4)"
+  },
+  {
+   "ka": "დრო არ მაქვს",
+   "tr": "дро ар маквс",
+   "ru": "у меня нет времени",
+   "status": "⚑ проверить носителем",
+   "source": "დრო ← src/Trale/Lessons/GeorgianVerbClasses/questions6.json (+4) ; არ ← src/Trale/miniapp-src/src/myday/engine.ts (+31) ; მაქვს ← verbs.json: აქვს · present · я"
+  },
+  {
+   "ka": "დრო მაქვს",
+   "tr": "дро маквс",
+   "ru": "у меня есть время",
+   "status": "⚑ проверить носителем",
+   "source": "დრო ← src/Trale/Lessons/GeorgianVerbClasses/questions6.json (+4) ; მაქვს ← verbs.json: აქვს · present · я"
+  },
+  {
+   "ka": "შვიდ საათზე",
+   "tr": "швид саатзэ",
+   "ru": "в семь часов",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts"
+  },
+  {
+   "ka": "რომელ საათზე?",
+   "tr": "ромэл саатзэ?",
+   "ru": "во сколько?",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts"
+  },
+  {
+   "ka": "კინოში წავალ",
+   "tr": "к’иноши ц’авал",
+   "ru": "я пойду в кино",
+   "status": "⚑ проверить носителем",
+   "source": "კინოში ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+4) ; წავალ ← verbs.json: მიდის · future · я"
+  },
+  {
+   "ka": "ზღვაზე წავალ",
+   "tr": "згхвазэ ц’авал",
+   "ru": "я пойду на море",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "დღეს საღამოს",
+   "tr": "дгхэс сагхамос",
+   "ru": "сегодня вечером",
+   "status": "✔¹",
+   "source": "Tatoeba #10361950: «მე მაქვს გეგმები დღეს საღამოს.»"
+  },
+  {
+   "ka": "ხვალ დილით",
+   "tr": "хвал дилит",
+   "ru": "завтра утром",
+   "status": "⚑ проверить носителем",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; დილით ← src/Trale/miniapp-src/src/myday/engine.ts (+20)"
+  },
+  {
+   "ka": "ხვალ საღამოს",
+   "tr": "хвал сагхамос",
+   "ru": "завтра вечером",
+   "status": "✔",
+   "source": "Tatoeba #8471463: «ხვალ საღამოს მე მაქვს შეხვედრა.» ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json"
+  },
+  {
+   "ka": "იქნებიან",
+   "tr": "икнэбиан",
+   "ru": "они будут",
+   "status": "✔¹",
+   "source": "verbs.json: არის · future · они"
+  },
+  {
+   "ka": "ვიქნებით",
+   "tr": "викнэбит",
+   "ru": "мы будем",
+   "status": "✔",
+   "source": "verbs.json: არის · future · мы ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json"
+  },
+  {
+   "ka": "წავალთ",
+   "tr": "ц’авалт",
+   "ru": "мы пойдём",
+   "status": "✔",
+   "source": "verbs.json: მიდის · future · мы ; src/Trale/Lessons/GeorgianConditionals/questions2.json (+5)"
+  },
+  {
+   "ka": "მოვალთ",
+   "tr": "мовалт",
+   "ru": "мы придём",
+   "status": "✔",
+   "source": "verbs.json: მოდის · future · мы ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+1)"
+  },
+  {
+   "ka": "არ მოვალ",
+   "tr": "ар мовал",
+   "ru": "я не приду",
+   "status": "⚑ проверить носителем",
+   "source": "არ ← src/Trale/miniapp-src/src/myday/engine.ts (+31) ; მოვალ ← verbs.json: მოდის · future · я"
+  },
+  {
+   "ka": "ვერ მოვალ",
+   "tr": "вэр мовал",
+   "ru": "я не смогу прийти",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json"
+  },
+  {
+   "ka": "ვერ",
+   "tr": "вэр",
+   "ru": "не (не могу)",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5)"
+  },
+  {
+   "ka": "სამწუხაროდ",
+   "tr": "самц’ухарод",
+   "ru": "к сожалению",
+   "status": "✔",
+   "source": "Tatoeba #8090904: «სამწუხაროდ, ფული არ მაქვს.» ; https://tatoeba.org/en/sentences/show/7749900"
+  },
+  {
+   "ka": "დაწერ",
+   "tr": "дац’эр",
+   "ru": "ты напишешь",
+   "status": "✔",
+   "source": "verbs.json: წერს · future · ты ; src/Trale/Lessons/GeorgianFutureTense/questions.json (+1)"
+  },
+  {
+   "ka": "დაწერს",
+   "tr": "дац’эрс",
+   "ru": "он напишет",
+   "status": "✔",
+   "source": "verbs.json: წერს · future · он ; src/Trale/Lessons/GeorgianFutureTense/questions4.json (+2)"
+  },
+  {
+   "ka": "იყიდი",
+   "tr": "икъиди",
+   "ru": "ты купишь",
+   "status": "✔¹",
+   "source": "verbs.json: ყიდულობს · future · ты"
+  },
+  {
+   "ka": "დალევ",
+   "tr": "далэв",
+   "ru": "ты выпьешь",
+   "status": "✔¹",
+   "source": "verbs.json: სვამს · future · ты"
+  },
+  {
+   "ka": "შეჭამ",
+   "tr": "шэч’ам",
+   "ru": "ты съешь",
+   "status": "✔¹",
+   "source": "verbs.json: ჭამს · future · ты"
+  },
+  {
+   "ka": "ვწერ",
+   "tr": "вц’эр",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: წერს · present · я ; src/Trale/Lessons/GeorgianVerbClasses/questions.json (+18)"
+  },
+  {
+   "ka": "ხვალ ბაზარში წავალ",
+   "tr": "хвал базарши ц’авал",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; ბაზარში ← src/Trale/miniapp-src/src/city/engine.ts (+5) ; წავალ ← verbs.json: მიდის · future · я"
+  },
+  {
+   "ka": "გუშინ დავლიე",
+   "tr": "гушин давлиэ",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "გუშინ ← src/Trale/Lessons/GeorgianAlphabetProgressive/words.json (+13) ; დავლიე ← verbs.json: სვამს · aorist · я"
+  },
+  {
+   "ka": "ახლა ვსვამ",
+   "tr": "ахла всвам",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ახლა ← src/Trale/Lessons/GeorgianFutureTense/questions4.json (+8) ; ვსვამ ← verbs.json: სვამს · present · я"
+  },
+  {
+   "ka": "ხვალ დავლევ",
+   "tr": "хвал давлэв",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; დავლევ ← verbs.json: სვამს · future · я"
+  },
+  {
+   "ka": "გუშინ",
+   "tr": "гушин",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/words.json (+13)"
+  },
+  {
+   "ka": "დავლიე",
+   "tr": "давлиэ",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: სვამს · aorist · я ; src/Trale/Lessons/GeorgianAorist/questions6.json (+3)"
+  },
+  {
+   "ka": "ვსვამ",
+   "tr": "всвам",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: სვამს · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+28)"
+  },
+  {
+   "ka": "დილით",
+   "tr": "дилит",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+20)"
+  },
+  {
+   "ka": "საღამოს",
+   "tr": "сагхамос",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+22)"
+  },
+  {
+   "ka": "სახლში ვიყავი",
+   "tr": "сахлши викъави",
+   "ru": "",
+   "status": "✔¹",
+   "source": "Tatoeba #8189632: «სახლში ვიყავი.»"
+  },
+  {
+   "ka": "სახლში ვარ",
+   "tr": "сахлши вар",
+   "ru": "",
+   "status": "✔",
+   "source": "Tatoeba #2750868: «მე სახლში ვარ.» ; src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "ვიყავი",
+   "tr": "викъави",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: არის · aorist · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+5)"
+  },
+  {
+   "ka": "ვარ",
+   "tr": "вар",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: არის · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+36)"
+  },
+  {
+   "ka": "ხვალ სახლში ვიქნები",
+   "tr": "хвал сахлши викнэби",
+   "ru": "",
+   "status": "✔¹",
+   "source": "Tatoeba #8464755: «მე ნუთუ ხვალ სახლში ვიქნები.»"
+  },
+  {
+   "ka": "წავედი",
+   "tr": "ц’авэди",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: მიდის · aorist · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+9)"
+  },
+  {
+   "ka": "მივდივარ",
+   "tr": "мивдивар",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: მიდის · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+29)"
+  },
+  {
+   "ka": "წა",
+   "tr": "ц’а",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianFutureTense/questions2.json (+17)"
+  },
+  {
+   "ka": "მოვედი",
+   "tr": "мовэди",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: მოდის · aorist · я ; src/Trale/Lessons/GeorgianConditionals/questions4.json (+10)"
+  },
+  {
+   "ka": "და",
+   "tr": "да",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+60)"
+  },
+  {
+   "ka": "ე",
+   "tr": "э",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+14)"
+  },
+  {
+   "ka": "ვაკეთებ",
+   "tr": "вак’этэб",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: აკეთებს · present · я ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+11)"
+  },
+  {
+   "ka": "გა",
+   "tr": "га",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions6.json (+20)"
+  },
+  {
+   "ka": "ვყიდულობ",
+   "tr": "вкъидулоб",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: ყიდულობს · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "ვიყიდე",
+   "tr": "викъидэ",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: ყიდულობს · aorist · я ; src/Trale/Lessons/GeorgianConditionals/questions4.json (+3)"
+  },
+  {
+   "ka": "ვჭამ",
+   "tr": "вч’ам",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: ჭამს · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+20)"
+  },
+  {
+   "ka": "შე",
+   "tr": "шэ",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabCafe/questions6.json (+24)"
+  },
+  {
+   "ka": "ვ",
+   "tr": "в",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+37)"
+  },
+  {
+   "ka": "ხვ",
+   "tr": "хв",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+4)"
+  },
+  {
+   "ka": "მოხვედი",
+   "tr": "мохвэди",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: მოდის · aorist · ты ; src/Trale/Lessons/GeorgianConditionals/questions6.json (+9)"
+  },
+  {
+   "ka": "არ",
+   "tr": "ар",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+31) ; https://tatoeba.org/en/sentences/show/8467844"
+  },
+  {
+   "ka": "ხვალ ზღვაზე წავალ",
+   "tr": "хвал згхвазэ ц’авал",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; ზღვაზე ← src/Trale/miniapp-src/src/city/engine.ts (+11) ; წავალ ← verbs.json: მიდის · future · я"
+  },
+  {
+   "ka": "ხვალ საღამოს მოვალ",
+   "tr": "хвал сагхамос мовал",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; საღამოს ← src/Trale/miniapp-src/src/city/engine.ts (+22) ; მოვალ ← verbs.json: მოდის · future · я"
+  },
+  {
+   "ka": "ნინო ხვალ მოვა",
+   "tr": "нино хвал мова",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ნინო ← src/Trale/miniapp-src/src/city/engine.ts (+16) ; ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; მოვა ← verbs.json: მოდის · future · он"
+  },
+  {
+   "ka": "დავწერე",
+   "tr": "давц’эрэ",
+   "ru": "",
+   "status": "✔",
+   "source": "verbs.json: წერს · aorist · я ; src/Trale/Lessons/GeorgianImperfect/questions4.json (+4)"
+  },
+  {
+   "ka": "ხვალ დავწერ",
+   "tr": "хвал давц’эр",
+   "ru": "",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianFutureTense/questions.json"
+  },
+  {
+   "ka": "ხვალ პურს ვიყიდი",
+   "tr": "хвал п’урс викъиди",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; პურს ← src/Trale/miniapp-src/src/city/engine.ts (+6) ; ვიყიდი ← verbs.json: ყიდულობს · future · я"
+  },
+  {
+   "ka": "ს",
+   "tr": "с",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+46)"
+  },
+  {
+   "ka": "შვიდ საათზე გავიღვიძებ",
+   "tr": "швид саатзэ гавигхвидзэб",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "შვიდ ← src/Trale/miniapp-src/src/myday/engine.ts (+14) ; საათზე ← src/Trale/miniapp-src/src/myday/engine.ts (+22) ; გავიღვიძებ ← verbs.json: იღვიძებს · future · я"
+  },
+  {
+   "ka": "ყავას ვსვამ",
+   "tr": "къавас всвам",
+   "ru": "",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ყავა დავლიე",
+   "tr": "къава давлиэ",
+   "ru": "",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPostpositions/questions4.json"
+  },
+  {
+   "ka": "ყავას დავლევ",
+   "tr": "къавас давлэв",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ყავას ← src/Trale/miniapp-src/src/city/engine.ts (+17) ; დავლევ ← verbs.json: სვამს · future · я"
+  },
+  {
+   "ka": "შაბათს",
+   "tr": "шабатс",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+8)"
+  },
+  {
+   "ka": "კვირას",
+   "tr": "к’вирас",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+9)"
+  },
+  {
+   "ka": "არა",
+   "tr": "ара",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/intro/story.json (+20)"
+  },
+  {
+   "ka": "სამწუხაროდ, ვერ მოვალ",
+   "tr": "самц’ухарод, вэр мовал",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "სამწუხაროდ ← Tatoeba #8090904: «სამწუხაროდ, ფული არ მაქვს.» ; ვერ ← src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5) ; მოვალ ← verbs.json: მოდის · future · я"
+  },
+  {
+   "ka": "ხვალ შევხვდეთ?",
+   "tr": "хвал шэвхвдэт?",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; შევხვდეთ ← src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "კაფეში",
+   "tr": "к’апэши",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+5)"
+  },
+  {
+   "ka": "წერილს დავწერ",
+   "tr": "ц’эрилс давц’эр",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "წერილს ← src/Trale/Lessons/GeorgianVerbClasses/questions.json (+15) ; დავწერ ← verbs.json: წერს · future · я"
+  },
+  {
+   "ka": "წერილს ვწერ",
+   "tr": "ц’эрилс вц’эр",
+   "ru": "",
+   "status": "✔",
+   "source": "Tatoeba #2852629: «ჩემს ქალიშვილს წერილს ვწერ.» ; src/Trale/Lessons/GeorgianImperfect/questions4.json"
+  },
+  {
+   "ka": "ხვალ ააშენებს ის მას",
+   "tr": "хвал аашэнэбс ис мас",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; ააშენებს ← verbs.json: აშენებს · future · он ; ის ← src/Trale/miniapp-src/src/myday/engine.ts (+71)"
+  },
+  {
+   "ka": "გუშინ ააშენა მან ის",
+   "tr": "гушин аашэна ман ис",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "გუშინ ← src/Trale/Lessons/GeorgianAlphabetProgressive/words.json (+13) ; ააშენა ← verbs.json: აშენებს · aorist · он ; მან ← src/Trale/Lessons/GeorgianAorist/questions4.json (+14)"
+  },
+  {
+   "ka": "ბაზარში წავალ",
+   "tr": "базарши ц’авал",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ბაზარში ← src/Trale/miniapp-src/src/city/engine.ts (+5) ; წავალ ← verbs.json: მიდის · future · я"
+  },
+  {
+   "ka": "სამწუხაროდ, ხვალ ვერ მოვალ.",
+   "tr": "самц’ухарод, хвал вэр мовал.",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "სამწუხაროდ ← Tatoeba #8090904: «სამწუხაროდ, ფული არ მაქვს.» ; ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+15) ; ვერ ← src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5)"
+  },
+  {
+   "ka": "ხუთშაბათს მოვალ.",
+   "tr": "хутшабатс мовал.",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "ხუთშაბათს ← https://en.wiktionary.org/wiki/Thursday (блок переводов) ; მოვალ ← verbs.json: მოდის · future · я"
+  },
+  {
+   "ka": "მე მოვალ სამშაბათს",
+   "tr": "мэ мовал самшабатс",
+   "ru": "",
+   "status": "✔¹",
+   "source": "Tatoeba #8470892: «მე მოვალ სამშაბათს.»"
+  },
+  {
+   "ka": "კარგი! რომელ საათზე?",
+   "tr": "к’арги! ромэл саатзэ?",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "კარგი ← src/Trale/miniapp-src/src/city/engine.ts (+18) ; რომელ ← src/Trale/miniapp-src/src/myday/engine.ts (+4) ; საათზე ← src/Trale/miniapp-src/src/myday/engine.ts (+22)"
+  },
+  {
+   "ka": "შვიდ საათზე. ნახვამდის!",
+   "tr": "швид саатзэ. нахвамдис!",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "შვიდ ← src/Trale/miniapp-src/src/myday/engine.ts (+14) ; საათზე ← src/Trale/miniapp-src/src/myday/engine.ts (+22) ; ნახვამდის ← src/Trale/miniapp-src/src/intro/story.json (+23)"
+  },
+  {
+   "ka": "სახლში",
+   "tr": "сахлши",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+32) ; https://tatoeba.org/en/sentences/show/8090990"
+  },
+  {
+   "ka": "ბაზარში",
+   "tr": "базарши",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+5)"
+  },
+  {
+   "ka": "მერე",
+   "tr": "мэрэ",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+2)"
+  },
+  {
+   "ka": "დავისვენე",
+   "tr": "дависвэнэ",
+   "ru": "",
+   "status": "✔¹",
+   "source": "verbs.json: ისვენებს · aorist · я"
+  },
+  {
+   "ka": "შვიდ",
+   "tr": "швид",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+14)"
+  },
+  {
+   "ka": "საათზე",
+   "tr": "саатзэ",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (+22)"
+  },
+  {
+   "ka": "საათი",
+   "tr": "саати",
+   "ru": "",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts"
+  },
+  {
+   "ka": "შვიდი",
+   "tr": "швиди",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+15)"
+  },
+  {
+   "ka": "ზღვაზე",
+   "tr": "згхвазэ",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (+11)"
+  },
+  {
+   "ka": "არა მოვალ",
+   "tr": "ара мовал",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "არა ← src/Trale/miniapp-src/src/intro/story.json (+20) ; მოვალ ← verbs.json: მოდის · future · я"
+  }
+ ],
+ "plan": [
+  {
+   "ka": "გუშინ ბაზარში წავედი",
+   "source": "план, раздел 16.1 (past-yesterday): «გუშინ ბაზარში წავედი.» ⚑"
+  }
+ ],
+ "repo": [
+  {
+   "ka": "რვა საათზე",
+   "source": "src/Trale/miniapp-src/src/lessonkit/mechanics.ts (HOURS, hourKa) — часы «Моего дня»"
+  },
+  {
+   "ka": "ცხრა საათზე",
+   "source": "src/Trale/miniapp-src/src/lessonkit/mechanics.ts (HOURS, hourKa) — часы «Моего дня»"
+  },
+  {
+   "ka": "ათ საათზე",
+   "source": "src/Trale/miniapp-src/src/lessonkit/mechanics.ts (HOURS, hourKa) — часы «Моего дня»"
+  },
+  {
+   "ka": "თერთმეტ საათზე",
+   "source": "src/Trale/miniapp-src/src/lessonkit/mechanics.ts (HOURS, hourKa) — часы «Моего дня»"
+  },
+  {
+   "ka": "ვისვენებ",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (ACT)"
+  },
+  {
+   "ka": "ვმუშაობ",
+   "source": "src/Trale/miniapp-src/src/myday/engine.ts (ACT)"
+  },
+  {
+   "ka": "ორ",
+   "source": "src/Trale/miniapp-src/src/lessonkit/mechanics.ts (HOURS): число перед «часов»"
+  },
+  {
+   "ka": "სამ",
+   "source": "src/Trale/miniapp-src/src/lessonkit/mechanics.ts (HOURS): число перед «часов»"
+  },
+  {
+   "ka": "ოთხ",
+   "source": "src/Trale/miniapp-src/src/lessonkit/mechanics.ts (HOURS): число перед «часов»"
+  },
+  {
+   "ka": "ხუთ",
+   "source": "src/Trale/miniapp-src/src/lessonkit/mechanics.ts (HOURS): число перед «часов»"
+  },
+  {
+   "ka": "კაფე",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (PLACES)"
+  },
+  {
+   "ka": "კაფედან",
+   "source": "src/Trale/miniapp-src/src/city/engine.ts (PLACES)"
+  },
+  {
+   "ka": "ნ",
+   "source": "src/Trale/miniapp-src/src/lessonkit/core.ts (PEOPLE): буква в кружке Нино"
+  },
+  {
+   "ka": "შენ",
+   "source": "src/Trale/miniapp-src/src/intro/story.json: «ты» — подпись корзины «я / ты»"
+  }
+ ]
+}

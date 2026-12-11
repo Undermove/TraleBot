@@ -33,13 +33,23 @@ public class LessonTheoryQuestionCoverageTests : TestBase
     private static readonly string[] VocabularyModuleIds =
     {
         "intro",
+        "city",
+        "city-food",
+        "city-home",
+        "past-yesterday",
+        "past-who",
+        "past-weekend",
+        "plans-tomorrow",
+        "plans-directions",
         "adjectives",
         "cases",
         "conditionals",
         "numbers",
         "present-tense",
         "pronouns",
-        "pronoun-declension"
+        "pronoun-declension",
+        "plans-doctor",
+        "plans-requests"
     };
 
     [Test]

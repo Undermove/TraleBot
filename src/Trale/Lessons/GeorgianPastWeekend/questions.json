@@ -1,0 +1,92 @@
+{
+  "lesson_id": "past-weekend-1",
+  "title": "Мы были — ვიყავით",
+  "lexicon": [
+    {
+      "lemma": "ვიყავით",
+      "ru": "мы были"
+    },
+    {
+      "lemma": "წავედით",
+      "ru": "мы поехали"
+    },
+    {
+      "lemma": "ერთად",
+      "ru": "вместе"
+    },
+    {
+      "lemma": "ზღვაზე ვიყავით",
+      "ru": "мы были на море"
+    }
+  ],
+  "questions": [
+    {
+      "id": "pastweekend1_q01",
+      "lemma": "ვიყავით",
+      "question": "Как сказать «мы были»?",
+      "options": [
+        "წავედით",
+        "ერთად",
+        "ზღვაზე ვიყავით",
+        "ვიყავით"
+      ],
+      "answer_index": 3,
+      "explanation": "«ვიყავით» (викъавит) — мы были.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend1_q02",
+      "lemma": "წავედით",
+      "question": "Что значит «წავედით»?",
+      "options": [
+        "вместе",
+        "мы были на море",
+        "мы были",
+        "мы поехали"
+      ],
+      "answer_index": 3,
+      "explanation": "«წავედით» (ц’авэдит) — мы поехали.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend1_q03",
+      "lemma": "ერთად",
+      "question": "Как сказать «вместе»?",
+      "options": [
+        "ზღვაზე ვიყავით",
+        "ვიყავით",
+        "წავედით",
+        "ერთად"
+      ],
+      "answer_index": 3,
+      "explanation": "«ერთად» (эртад) — вместе.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "pastweekend1_q04",
+      "lemma": "ზღვაზე ვიყავით",
+      "question": "Что значит «ზღვაზე ვიყავით»?",
+      "options": [
+        "мы были",
+        "мы поехали",
+        "вместе",
+        "мы были на море"
+      ],
+      "answer_index": 3,
+      "explanation": "«ზღვაზე ვიყავით» (згхвазэ викъавит) — мы были на море.",
+      "tags": [
+        "past-weekend"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

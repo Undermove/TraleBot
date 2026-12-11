@@ -9,7 +9,7 @@ namespace Trale.MiniApp;
 /// Serves catalog, theory and content for the Kutya Georgian mini-app.
 /// All content lives here so the front-end doesn't hard-code it.
 /// </summary>
-public class MiniAppContentProvider : IMiniAppContentProvider, ITraleMiniAppContentProvider
+public partial class MiniAppContentProvider : IMiniAppContentProvider, ITraleMiniAppContentProvider
 {
     private readonly CatalogDto _catalog;
     private readonly Dictionary<int, List<AlphabetLetterDto>> _alphabetLessonLetters;
@@ -130,7 +130,7 @@ public class MiniAppContentProvider : IMiniAppContentProvider, ITraleMiniAppCont
     {
         return new CatalogDto
         {
-            Modules = new List<ModuleDto>
+            Modules = OnlyBuilt(new List<ModuleDto>
             {
                 // Phase 1: Alphabet
                 BuildAlphabetProgressiveModule(),
@@ -140,6 +140,22 @@ public class MiniAppContentProvider : IMiniAppContentProvider, ITraleMiniAppCont
                 BuildNumbersModule(),
                 // Phase 2.7: My day — first own sentences
                 BuildMyDayModule(),
+                // Phase 2.8: Around the city — ში/ზე, ით, დან, მდე, taxi and minibus
+                BuildCityModule(),
+                // Phase 2.9: Cafe and market — მინდა, ვყიდულობ, prices
+                BuildCityFoodModule(),
+                // Phase 2.95: Home and address — третий модуль «Города» (MiniAppContentProvider.CityHome.cs)
+                BuildCityHomeModule(),
+                // A2.2 «Что было» и A2.3 «Планы и просьбы»: каждый модуль живёт в своём файле
+                // MiniAppContentProvider.<Module>.cs и попадает в каталог, только когда у него есть уроки
+                // и файлы вопросов (см. OnlyBuilt). Строитель модуля эти строки не трогает.
+                BuildPastYesterdayModule(),
+                BuildPastWhoModule(),
+                BuildPastWeekendModule(),
+                BuildPlansTomorrowModule(),
+                BuildPlansRequestsModule(),
+                BuildPlansDirectionsModule(),
+                BuildPlansDoctorModule(),
                 // Phase 3: Basic Grammar
                 BuildPronounsModule(),
                 BuildPresentTenseModule(),
@@ -165,8 +181,36 @@ public class MiniAppContentProvider : IMiniAppContentProvider, ITraleMiniAppCont
                 BuildVerbsOfMovementModule(),
                 // Personal
                 BuildMyVocabularyModule()
-            }
+            }, ModuleRegistry.Get)
         };
+    }
+
+    /// <summary>
+    /// The catalog without modules that are not built yet. It concerns only the modules that
+    /// <see cref="ModuleRegistry"/> keeps by lesson files (A2): such a module shows the lessons that have
+    /// both a description here and a questions file, and is not in the catalog at all while there are none.
+    /// Every other module passes as it is.
+    /// </summary>
+    public static List<ModuleDto> OnlyBuilt(IEnumerable<ModuleDto> modules, Func<string, ModuleDefinition?> registry)
+    {
+        var built = new List<ModuleDto>();
+        foreach (var module in modules)
+        {
+            if (!ModuleRegistry.ExistsByLessonFiles(module.Id))
+            {
+                built.Add(module);
+                continue;
+            }
+
+            var withQuestions = registry(module.Id)?.MaxLessons ?? 0;
+            module.Lessons = module.Lessons.Where(l => l.Id >= 1 && l.Id <= withQuestions).ToList();
+            if (module.Lessons.Count > 0)
+            {
+                built.Add(module);
+            }
+        }
+
+        return built;
     }
 
     private static ModuleDto BuildAlphabetProgressiveModule()
@@ -367,6 +411,98 @@ public class MiniAppContentProvider : IMiniAppContentProvider, ITraleMiniAppCont
                     new List<TheoryBlockDto> { List("ორმოცდაათი — 50", "სამოცდათერთმეტი — 71", "ოთხმოცდაექვსი — 86", "ოთხმოცდაცხრამეტი — 99") }),
                 Lesson(11, "100+, порядковые, дни", "ორასი, პირველი, ორშაბათი", "Большие числа, порядковые, дни", "Сотни, порядковые, дни недели.",
                     new List<TheoryBlockDto> { List("ასი — 100", "ორასი — 200", "სამასი — 300", "ათასი — 1000", "მილიონი — миллион"), Paragraph("Порядковые — приставка მე- + суффикс -ე:"), List("პირველი — 1-й", "მეორე — 2-й", "მესამე — 3-й", "მეოთხე — 4-й", "მეხუთე — 5-й"), List("ორშაბათი — пн", "სამშაბათი — вт", "ოთხშაბათი — ср", "ხუთშაბათი — чт", "პარასკევი — пт", "შაბათი — сб", "კვირა — вс"), Paragraph("Числа в покупках: ლარი — лари (валюта Грузии)."), Example("რამდენი ღირს?", "Сколько стоит?"), Example("ათი ლარი", "Десять лари") })
+            }
+        };
+    }
+
+    // Уроки 1–15 — игры в мини-аппе (city/engine.ts): правило показывает мультик внутри игры,
+    // здесь — список слов и фраз урока (их же спрашивает короткая проверка). Урок 15 — финал модуля.
+    private static ModuleDto BuildCityModule()
+    {
+        return new ModuleDto
+        {
+            Id = "city",
+            Title = "По городу",
+            Emoji = "🚕",
+            Description = "წამიყვანეთ სადგურზე — такси, маршрутка, откуда и докуда",
+            Lessons = new List<LessonDto>
+            {
+                Lesson(1, "Кафе, аптека, банк", "კაფე, აფთიაქი", "Первые места", "ში — и «где», и «куда».",
+                    new List<TheoryBlockDto> { List("კაფე — кафе", "აფთიაქი — аптека", "ბანკი — банк", "ცენტრი — центр") }),
+                Lesson(2, "Гостиница, музей, рынок", "სასტუმრო, ბაზარი", "Ещё четыре места", "Восемь мест города.",
+                    new List<TheoryBlockDto> { List("სასტუმრო — гостиница", "მუზეუმი — музей", "ბაზარი — рынок", "სადგური — вокзал") }),
+                Lesson(3, "Где ты?", "სად ხარ?", "Где ты", "Место с ში + ვარ.",
+                    new List<TheoryBlockDto> { List("სად ხარ? — где ты?", "კაფეში ვარ — я в кафе", "ბანკში ვარ — я в банке", "ბაზარში ვარ — я на рынке") }),
+                Lesson(4, "На вокзал, на площадь", "სადგურზე", "ზე — «на»", "На вокзал, на площадь, на улицу — ზე.",
+                    new List<TheoryBlockDto> { List("სადგურზე — на вокзал", "გაჩერებაზე — на остановку", "მოედანზე — на площадь", "ქუჩაზე — на улицу") }),
+                Lesson(5, "Где это?", "ახლოს, შორს", "Близко или далеко", "სად არის…? — где…?",
+                    new List<TheoryBlockDto> { List("აქ — здесь", "იქ — там", "ახლოს არის — близко", "შორს არის — далеко") }),
+                Lesson(6, "На чём едем", "ტაქსით", "Такси, автобус, метро", "თ на конце — «на чём».",
+                    new List<TheoryBlockDto> { List("ტაქსით — на такси", "ავტობუსით — на автобусе", "მეტროთი — на метро", "ფეხით — пешком") }),
+                Lesson(7, "Такси: куда едем", "წამიყვანეთ…", "Куда едем", "წამიყვანეთ — отвезите.",
+                    new List<TheoryBlockDto> { List("წამიყვანეთ აფთიაქში — отвезите в аптеку", "წამიყვანეთ სადგურზე — отвезите на вокзал", "წამიყვანეთ პარკში — отвезите в парк") }),
+                Lesson(8, "Такси: повороты", "მარჯვნივ, მარცხნივ", "Направо, налево, прямо", "Слушаешь пассажира и рулишь.",
+                    new List<TheoryBlockDto> { List("მარჯვნივ — направо", "მარცხნივ — налево", "პირდაპირ — прямо") }),
+                Lesson(9, "Такси: стоп", "აქ გააჩერეთ", "Остановите здесь", "Довезти пассажира до места.",
+                    new List<TheoryBlockDto> { List("აქ გააჩერეთ — остановите здесь", "აქ — здесь", "მარჯვნივ — направо") }),
+                Lesson(10, "Смена в такси", "ტაქსით მივდივარ", "Быстрее и без перевода", "Сказать, на чём едешь.",
+                    new List<TheoryBlockDto> { List("ტაქსით მივდივარ — еду на такси", "მეტროთი მივდივარ — еду на метро", "პირდაპირ — прямо") }),
+                Lesson(11, "Из дома", "სახლიდან", "დან — «из»", "ი остаётся + დან.",
+                    new List<TheoryBlockDto> { List("სახლიდან — из дома", "ცენტრიდან — из центра", "სადგურიდან — с вокзала", "პარკიდან — из парка") }),
+                Lesson(12, "До центра", "ცენტრამდე", "მდე — «до»", "ი → ა + მდე.",
+                    new List<TheoryBlockDto> { List("ცენტრამდე — до центра", "სადგურამდე — до вокзала", "სახლამდე — до дома") }),
+                Lesson(13, "С моря и до моря", "ზღვიდან, ზღვამდე", "Слова на -ა", "ზღვა → ზღვიდან, ზღვამდე; ბაზარი → ბაზრიდან.",
+                    new List<TheoryBlockDto> { List("ზღვიდან — с моря", "ზღვამდე — до моря", "გაჩერებიდან — с остановки", "ბაზრიდან — с рынка") }),
+                Lesson(14, "Касса вокзала", "თბილისიდან ბათუმამდე", "Из Тбилиси в Батуми", "Иду оттуда — მოვდივარ.",
+                    new List<TheoryBlockDto> { List("თბილისიდან — из Тбилиси", "ბათუმამდე — до Батуми", "ქუთაისი — Кутаиси", "ბაზრიდან მოვდივარ — иду с рынка") }),
+                Lesson(15, "Где я и куда еду", "финал", "Финал модуля", "Такси и маршрутка на слух, ответы Нино по-грузински.",
+                    new List<TheoryBlockDto> { List("სადგურზე მივდივარ — иду на вокзал", "სახლიდან ცენტრამდე — из дома до центра", "წამიყვანეთ სადგურზე — отвезите на вокзал", "ბაზრიდან მოვდივარ — иду с рынка") })
+            }
+        };
+    }
+
+    // Вторая часть «Города»: уроки 1–15 — игры в мини-аппе (city/engine.ts, модуль city-food): кафе, рынок,
+    // прогулка с Нино; урок 15 — финал «Встреча в центре». Здесь — слова и фразы урока для короткой проверки.
+    private static ModuleDto BuildCityFoodModule()
+    {
+        return new ModuleDto
+        {
+            Id = "city-food",
+            Title = "Кафе и рынок",
+            Emoji = "☕",
+            Description = "ყავა მინდა, პურს ვყიდულობ — заказать, спросить цену, купить",
+            Lessons = new List<LessonDto>
+            {
+                Lesson(1, "Кафе: заказы", "ყავა, გთხოვთ", "За стойкой", "Заказ — название и გთხოვთ.",
+                    new List<TheoryBlockDto> { List("ხინკალი — хинкали", "ლუდი — пиво", "ყავა, გთხოვთ — кофе, пожалуйста", "ხაჭაპური — хачапури") }),
+                Lesson(2, "Хочу кофе", "ყავა მინდა", "Хочу", "После მინდა — без ს.",
+                    new List<TheoryBlockDto> { List("ყავა მინდა — хочу кофе", "ხაჭაპური მინდა — хочу хачапури", "წყალი მინდა — хочу воду") }),
+                Lesson(3, "Меню и счёт", "ანგარიში, გთხოვთ", "Меню, счёт, спасибо", "და — «и».",
+                    new List<TheoryBlockDto> { List("მენიუ — меню", "ანგარიში — счёт", "მადლობა — спасибо", "ანგარიში, გთხოვთ — счёт, пожалуйста") }),
+                Lesson(4, "Сколько стоит", "რამდენი ღირს?", "Цены в лари", "Ответ ценой по-грузински.",
+                    new List<TheoryBlockDto> { List("რამდენი ღირს? — сколько стоит?", "ხუთი ლარი — 5 лари", "სამი ლარი — 3 лари", "ცხრა ლარი — 9 лари") }),
+                Lesson(5, "Час пик", "ძვირია, იაფია", "Дорого, дёшево, вкусно", "Всё в кафе — быстрее.",
+                    new List<TheoryBlockDto> { List("ძვირია — дорого", "იაფია — дёшево", "გემრიელია — вкусно") }),
+                Lesson(6, "Рынок", "მომეცით პური", "Хлеб, сыр, фрукты, молоко", "მომეცით …, გთხოვთ — дайте …, пожалуйста.",
+                    new List<TheoryBlockDto> { List("პური — хлеб", "ყველი — сыр", "ხილი — фрукты", "რძე — молоко") }),
+                Lesson(7, "Покупаю", "პურს ვყიდულობ", "Хочу и покупаю", "Покупаешь — ს возвращается.",
+                    new List<TheoryBlockDto> { List("პურს ვყიდულობ — покупаю хлеб", "პური მინდა — хочу хлеб", "ყველს ვყიდულობ — покупаю сыр") }),
+                Lesson(8, "Торг", "ძვირია!", "Где дешевле", "Цены до двадцати.",
+                    new List<TheoryBlockDto> { List("თხუთმეტი ლარი — 15 лари", "ძვირია — дорого", "იაფია — дёшево", "ოცი ლარი — 20 лари") }),
+                Lesson(9, "На рынок и обратно", "ბაზრიდან მოვდივარ", "Рынок и маршрутка", "Туда — მივდივარ, оттуда — მოვდივარ.",
+                    new List<TheoryBlockDto> { List("ბაზრიდან მოვდივარ — иду с рынка", "მომეცით ხილი, გთხოვთ — дайте фрукты, пожалуйста", "იაფია — дёшево") }),
+                Lesson(10, "Список Нино", "რძე, ყველი, ხილი", "Рынок, потом кафе", "Всё без перевода.",
+                    new List<TheoryBlockDto> { List("რძე — молоко", "ყველი — сыр", "ჩაი მინდა — хочу чай") }),
+                Lesson(11, "Дорога по переписке", "მარჯვნივ", "Читаешь без перевода", "Повороты и места — текстом.",
+                    new List<TheoryBlockDto> { List("მარჯვნივ — направо", "მარცხნივ — налево", "ავტობუსით მივდივარ — еду на автобусе") }),
+                Lesson(12, "Всё на слух", "პური, ხინკალი", "Без текста", "Такси, маршрутка, рынок на слух.",
+                    new List<TheoryBlockDto> { List("პური — хлеб", "ხინკალი — хинкали", "აქ გააჩერეთ — остановите здесь") }),
+                Lesson(13, "Нино в городе", "ნინო ბაზარში", "Читаем текст", "Пять предложений про день Нино.",
+                    new List<TheoryBlockDto> { List("ბაზარში პურს და ყველს ყიდულობს. — На рынке покупает хлеб и сыр.", "ყველი ძვირია, პური იაფია. — Сыр дорогой, хлеб дешёвый.", "საღამოს ტაქსით სახლში მიდის. — Вечером едет домой на такси.") }),
+                Lesson(14, "Скоростной микс", "ყველს ვყიდულობ", "Всё, что знаешь", "На скорость.",
+                    new List<TheoryBlockDto> { List("ყველს ვყიდულობ — покупаю сыр", "ლუდი — пиво", "რძე — молоко") }),
+                Lesson(15, "Встреча в центре", "финал", "Финал модуля", "Такси, маршрутка, кафе и вопросы Нино по-грузински.",
+                    new List<TheoryBlockDto> { List("ყავა მინდა — хочу кофе", "ხუთი ლარი — 5 лари", "პურს ვყიდულობ — покупаю хлеб", "ანგარიში, გთხოვთ — счёт, пожалуйста") })
             }
         };
     }

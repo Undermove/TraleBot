@@ -52,7 +52,7 @@ export default function Header({ progress, onBack, title, eyebrow, variant = 'de
   }
 
   return (
-    <div className="sticky top-0 z-30 bg-cream/95 backdrop-blur-sm">
+    <div className="sticky top-0 z-30 bg-cream/95 backdrop-blur-sm" data-app-header>
       {/* Kilim signature — appears on every screen that uses Header */}
       <div style={{ paddingTop: 'var(--safe-t)' }}>
         <div className="mn-kilim" />

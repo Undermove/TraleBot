@@ -1,0 +1,90 @@
+{
+  "lesson_id": "plans-directions-9",
+  "title": "Вчера, сейчас, завтра — Туда и обратно",
+  "lexicon": [
+    {
+      "lemma": "ავედი",
+      "ru": "я поднялся"
+    },
+    {
+      "lemma": "ჩავედი",
+      "ru": "я спустился"
+    },
+    {
+      "lemma": "შევალ",
+      "ru": "я войду"
+    },
+    {
+      "lemma": "გავალ",
+      "ru": "я выйду"
+    }
+  ],
+  "questions": [
+    {
+      "id": "plansdir9_q01",
+      "lemma": "გადავალ",
+      "question": "Когда: «გადავალ»?",
+      "options": [
+        "вчера",
+        "сейчас",
+        "завтра"
+      ],
+      "answer_index": 2,
+      "explanation": "«გადავალ» (гадавал) — я перейду. Серединка «ვალ» (вал) — завтра.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir9_q02",
+      "lemma": "ავედი",
+      "question": "Когда: «ავედი»?",
+      "options": [
+        "сейчас",
+        "вчера",
+        "завтра"
+      ],
+      "answer_index": 1,
+      "explanation": "«ავედი» (авэди) — я поднялся. Серединка «ვედი» (вэди) — вчера.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir9_q03",
+      "lemma": "შევალ",
+      "question": "Как сказать «я войду»?",
+      "options": [
+        "შევედი",
+        "შევდივარ",
+        "გავალ",
+        "შევალ"
+      ],
+      "answer_index": 3,
+      "explanation": "«შევალ» (шэвал) — я войду.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "plansdir9_q04",
+      "lemma": "ჩავალ",
+      "question": "Куда движение: «ჩავალ»?",
+      "options": [
+        "вниз",
+        "вверх",
+        "внутрь",
+        "наружу"
+      ],
+      "answer_index": 0,
+      "explanation": "«ჩავალ» (чавал) — я спущусь. Приставка «ჩა» (ча) — вниз.",
+      "tags": [
+        "plans-directions"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

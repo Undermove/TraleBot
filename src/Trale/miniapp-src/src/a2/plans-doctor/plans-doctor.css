@@ -1,0 +1,90 @@
+/* Модуль «Врач и срочное»: две новые механики (careLevel, pillboxLevel). Классы — с префиксом pd-, корень — .md
+   (стили «Моего дня» и «Города» уже подключены). Механики могут играться и в чужих модулях (recall.use). */
+
+/* ───── careLevel: кукла Бомборы на кушетке ───── */
+.md .pd-care-root { flex: 1 1 auto !important; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.md .pd-care-root > * { flex: none; }
+.md .pd-care-root > .pd-mid { flex: 1 1 auto; min-height: 150px; position: relative; }
+.md .pd-care { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; border: 1.5px solid var(--edge); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; animation: md-pop .3s ease both; }
+.md .pd-care canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.md .pd-zone { position: absolute; padding: 0; border: 0; border-radius: 50%; background: transparent; }
+.md .pd-zone:focus-visible { outline: none; }
+.md .pd-turn { position: absolute; right: 10px; bottom: 10px; width: 48px; height: 48px; padding: 9px; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); box-shadow: 0 4px 0 rgb(var(--shadow) / .22); display: grid; place-items: center; transition: transform .1s; }
+.md .pd-turn svg { width: 100%; height: 100%; }
+.md .pd-turn:active { transform: translateY(3px) rotate(40deg); box-shadow: 0 1px 0 rgb(var(--shadow) / .22); }
+.md .pd-turn.glow { background: var(--gold-fill); animation: pd-glow .7s ease-in-out infinite alternate; }
+@keyframes pd-glow { to { box-shadow: 0 0 0 8px rgb(245 184 32 / .35), 0 4px 0 rgb(var(--shadow) / .22); transform: scale(1.08); } }
+.md .pd-spk .ava { overflow: hidden; background: var(--gold-wash); }
+.md .pd-spk .ava svg { width: 38px; height: 38px; display: block; }
+.md .pd-spk .ava.pd-ava-you { background: #C9DBF0; } .md .pd-spk .ava.pd-ava-he { background: #F2B8A0; }
+.md .pd-spk .sbub { min-height: 52px; justify-content: center; }
+.md .pd-tray { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 68px; }
+.md .pd-tray.answers { flex-wrap: wrap; gap: 6px; }
+.md .pd-tray.answers .chip { padding: 6px 9px 5px; } .md .pd-tray.answers .chip b { font-size: 16px; }
+.md .pd-tool { width: 68px; height: 68px; padding: 6px; border-radius: 20px; border: 1.5px solid var(--edge); background: var(--surface); box-shadow: 0 4px 0 var(--edge); touch-action: none; transition: transform .1s, box-shadow .1s, border-color .1s; }
+.md .pd-tool svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.md .pd-tool.sel { border-color: var(--navy); box-shadow: 0 4px 0 var(--navy); }
+.md .pd-tool.lift { z-index: 30; box-shadow: 0 14px 22px rgb(var(--shadow) / .28); border-color: transparent; background: transparent; }
+.md .pd-fin { display: flex; flex-direction: column; align-items: center; line-height: 1.2; animation: md-pop .4s cubic-bezier(.2, 1.5, .4, 1) both; }
+.md .pd-fin b { font: 800 24px var(--f-num); } .md .pd-fin span { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+
+/* ───── pillboxLevel: рецепт, таблетница, блистеры ───── */
+.md .pd-pillbox { flex: 1 1 auto !important; min-height: 0; display: flex; flex-direction: column; gap: clamp(10px, 3dvh, 26px); justify-content: center; }
+.md .pd-pillbox > * { flex: none; }
+.md .pd-pillbox > .round { margin-bottom: auto; } .md .pd-pillbox > .pd-blisters { margin-bottom: auto; }
+.md .pd-rx { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 10px 12px 10px 14px; border-radius: 6px 18px 18px 6px; background: #fff; border: 1.5px solid var(--edge); border-left: 6px solid var(--ruby); box-shadow: 0 3px 0 rgb(var(--shadow) / .08); }
+.md .pd-rx-rows { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.md .pd-rx-row { display: flex; align-items: center; gap: 8px; }
+.md .pd-rx-pill { flex: none; width: 44px; height: 44px; border-radius: 10px; } .md .pd-rx-pill svg { width: 100%; height: 100%; display: block; }
+.md .pd-rx-toks { display: flex; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
+.md .pd-rx .tok { display: inline-flex; flex-direction: column; padding: 3px 8px 2px; border-radius: 10px; background: var(--bg); border: 1px solid var(--edge); line-height: 1.1; }
+.md .pd-rx .tok b { font: 800 17px var(--f-ka); white-space: nowrap; } .md .pd-rx .tok small { font-size: 10px; font-weight: 700; color: var(--ink-hint); }
+.md .pd-rx .tok.hot, .md .pd-rx-pill.hot { animation: pd-hot 1.1s ease both; }
+@keyframes pd-hot { 0%, 60% { background: var(--gold-fill); box-shadow: 0 0 0 4px rgb(245 184 32 / .4); transform: scale(1.08); } }
+.md .pd-rx .ear { width: 46px; height: 46px; } .md .pd-rx .ear.loud { width: 54px; height: 54px; }
+.md .pd-rx-ru { grid-column: 1 / -1; font-size: 12px; font-weight: 800; color: var(--navy); } .md .pd-rx-ru:empty { display: none; }
+.md .pd-pillbox.pd-hid .pd-rx-toks .tok b, .md .pd-pillbox.pd-hid .pd-rx-toks .tok small { visibility: hidden; }
+.md .pd-pillbox.pd-hid .pd-rx-toks .tok { background: repeating-linear-gradient(135deg, var(--bg) 0 6px, var(--edge) 6px 8px); }
+
+.md .pd-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; border-radius: 22px; background: linear-gradient(#EAF3FB, #C5DAEE); border: 2px solid #7FA3C6; box-shadow: 0 6px 0 #7FA3C6, inset 0 2px 0 #fff; perspective: 520px; }
+.md .pd-cell { position: relative; height: clamp(96px, 20dvh, 132px); padding: 0; border-radius: 14px; border: 2px solid #7FA3C6; background: linear-gradient(#9DB9D6, #D4E4F3 26%, #EDF5FB); box-shadow: inset 0 8px 12px rgb(27 63 108 / .28); transform-style: preserve-3d; }
+.md .pd-cell.over { border-color: var(--navy); box-shadow: inset 0 8px 12px rgb(27 63 108 / .28), 0 0 0 4px rgb(27 95 176 / .25); }
+.md .pd-cell .pd-sun.under { position: absolute; left: 50%; top: 6px; width: 30px; height: 30px; margin-left: -15px; opacity: .55; }
+.md .pd-cell .pd-sun svg { width: 100%; height: 100%; display: block; }
+.md .pd-well { position: absolute; left: 6px; right: 6px; bottom: 8px; display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: 4px; }
+.md .pd-dot { width: 26px; height: 18px; border-radius: 50%; animation: pd-dropin .32s cubic-bezier(.3, 1.6, .5, 1) both; box-shadow: 0 2px 2px rgb(27 63 108 / .3); }
+.md .pd-dot.white, .md .pd-pill[data-p="white"] i { background: radial-gradient(circle at 34% 28%, #fff, #F2F2EC 55%, #B5B2A0); border: 1px solid #A9A693; }
+.md .pd-dot.pink, .md .pd-pill[data-p="pink"] i { background: radial-gradient(circle at 34% 28%, #FFD6DF, #F06A8A 55%, #A82A4C); border: 1px solid #A82A4C; }
+.md .pd-dot.blue, .md .pd-pill[data-p="blue"] i { background: radial-gradient(circle at 34% 28%, #DDEEFD, #5B9BE0 55%, #245C9C); border: 1px solid #245C9C; }
+@keyframes pd-dropin { from { transform: translateY(-46px) scale(1.2); opacity: 0; } }
+/* крышка: открыта — откинута назад; захлопывается с настоящим поворотом */
+.md .pd-lid { position: absolute; inset: -2px; border-radius: 14px; border: 2px solid #5E88B0; background: linear-gradient(160deg, #F7FBFE, #C9DEF1 60%, #A9C6E2); display: grid; place-items: center; transform-origin: 50% 0; transform: rotateX(112deg); opacity: 0; transition: transform .34s cubic-bezier(.5, 0, .3, 1.3), opacity .12s; pointer-events: none; backface-visibility: hidden; z-index: 3; box-shadow: inset 0 2px 0 #fff, 0 3px 0 #5E88B0; }
+.md .pd-lid .pd-sun { width: 44px; height: 44px; }
+.md .pd-cell.shut .pd-lid { transform: rotateX(0); opacity: 1; }
+.md .pd-cell.nope { animation: pd-nope .4s ease; }
+@keyframes pd-nope { 25% { transform: translateX(-5px) rotate(-2deg); } 75% { transform: translateX(5px) rotate(2deg); } }
+.md .pd-pillbox.won .pd-box { animation: md-pop .4s cubic-bezier(.2, 1.5, .4, 1); }
+
+.md .pd-blisters { display: flex; gap: 8px; justify-content: center; }
+.md .pd-blister { flex: 1 1 0; max-width: 130px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 8px 7px; border-radius: 12px; background: repeating-linear-gradient(135deg, #E9EEF3 0 5px, #D5DCE4 5px 10px); border: 1.5px solid #9AA7B5; box-shadow: 0 3px 0 #9AA7B5, inset 0 1px 0 #fff; }
+.md .pd-pill { position: relative; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 1.5px solid #AEB9C6; background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / .95), rgb(255 255 255 / .35) 60%, rgb(120 140 165 / .35)); touch-action: none; display: grid; place-items: center; }
+.md .pd-pill i { display: block; width: 74%; height: 54%; border-radius: 50%; transition: transform .12s; }
+.md .pd-pill.pop i, .md .pd-pill.sel i { transform: translateY(-4px) scale(1.18); box-shadow: 0 5px 6px rgb(var(--shadow) / .3); }
+.md .pd-pill.sel { border-color: var(--navy); box-shadow: 0 0 0 3px rgb(27 95 176 / .3); }
+.md .pd-pill.lift { z-index: 30; border-color: transparent; background: transparent; }
+.md .pd-pill.used { background: radial-gradient(circle at 50% 55%, #C3CCD6, #E3E8EE 70%); border-style: dashed; pointer-events: none; }
+.md .pd-pill.used i { visibility: hidden; }
+.md .pd-pill.roll i { animation: pd-roll .5s ease; }
+@keyframes pd-roll { 30% { transform: translate(14px, -22px) rotate(160deg); } 70% { transform: translate(-6px, -4px) rotate(320deg); } }
+
+@media (max-height: 620px) {
+  .md .pd-tool { width: 58px; height: 58px; } .md .pd-tray { min-height: 58px; }
+  .md .pd-pillbox { gap: 7px; } .md .pd-rx { padding: 7px 10px 7px 12px; } .md .pd-rx .tok b { font-size: 16px; }
+  .md .pd-pill i { width: 70%; }
+}
+@media (max-width: 340px) {
+  .md .pd-rx .tok b { font-size: 15px; } .md .pd-rx .tok { padding: 3px 6px 2px; } .md .pd-blister { gap: 4px; padding: 6px 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md .pd-lid { transition: none; } .md .pd-dot, .md .pd-pill.roll i, .md .pd-turn.glow, .md .pd-cell.nope { animation: none; }
+}

@@ -1,0 +1,92 @@
+{
+  "lesson_id": "city-5",
+  "title": "Где это? — ქალაქი",
+  "lexicon": [
+    {
+      "lemma": "აქ",
+      "ru": "здесь"
+    },
+    {
+      "lemma": "იქ",
+      "ru": "там"
+    },
+    {
+      "lemma": "ახლოს არის",
+      "ru": "близко"
+    },
+    {
+      "lemma": "შორს არის",
+      "ru": "далеко"
+    }
+  ],
+  "questions": [
+    {
+      "id": "city5_q01",
+      "lemma": "აქ",
+      "question": "Как сказать «здесь»?",
+      "options": [
+        "აქ",
+        "შორს არის",
+        "იქ",
+        "ახლოს არის"
+      ],
+      "answer_index": 0,
+      "explanation": "«აქ» (ак) — здесь.",
+      "tags": [
+        "city"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "city5_q02",
+      "lemma": "იქ",
+      "question": "Что значит «იქ»?",
+      "options": [
+        "далеко",
+        "там",
+        "здесь",
+        "близко"
+      ],
+      "answer_index": 1,
+      "explanation": "«იქ» (ик) — там.",
+      "tags": [
+        "city"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "city5_q03",
+      "lemma": "ახლოს არის",
+      "question": "Как сказать «близко»?",
+      "options": [
+        "შორს არის",
+        "ახლოს არის",
+        "იქ",
+        "აქ"
+      ],
+      "answer_index": 1,
+      "explanation": "«ახლოს არის» (ахлос арис) — близко.",
+      "tags": [
+        "city"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "city5_q04",
+      "lemma": "შორს არის",
+      "question": "Что значит «შორს არის»?",
+      "options": [
+        "близко",
+        "здесь",
+        "там",
+        "далеко"
+      ],
+      "answer_index": 3,
+      "explanation": "«შორს არის» (шорс арис) — далеко.",
+      "tags": [
+        "city"
+      ],
+      "difficulty": 1
+    }
+  ]
+}
