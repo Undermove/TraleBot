@@ -35,7 +35,7 @@
 @keyframes h-pop { from { transform: translateY(20px) scale(.8); opacity: 0; } }
 
 /* домофон и лифт */
-.md .hbox { position: relative; flex: 1 1 auto; min-height: 0; display: flex; gap: 10px; align-items: stretch; justify-content: center; padding: 8px; border-radius: 18px; border: 2px solid var(--ink); background: linear-gradient(160deg, #F7E3BC, #E3BE84); overflow: hidden; }
+.md .hbox { position: relative; flex: 1 1 auto; min-height: 0; max-height: 440px; margin: auto 0; display: flex; gap: 10px; align-items: stretch; justify-content: center; padding: 8px; border-radius: 18px; border: 2px solid var(--ink); background: linear-gradient(160deg, #F7E3BC, #E3BE84); overflow: hidden; }
 .md .hpanel, .md .hlift { flex: 0 1 230px; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 18px; background: linear-gradient(145deg, #F4F6F8 0%, #C9D1DA 55%, #9AA5B2 100%); border: 2px solid var(--ink); box-shadow: inset 2px 2px 0 #FFFFFF, inset -3px -3px 0 rgb(0 0 0 / .14), 0 5px 0 var(--ink); }
 .md .hpanel[hidden], .md .hlift[hidden] { display: none; }
 .md .hscreen { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px; border-radius: 10px; background: linear-gradient(#141A1F, #263038); box-shadow: inset 0 3px 6px rgb(0 0 0 / .6); }
@@ -75,3 +75,8 @@
   .md .htray { min-height: 64px; }
   .md .hcard { width: 64px; height: 64px; }
 }
+.md .hcongrats { margin: 4px 0 0; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; animation: md-stick .4s .9s cubic-bezier(.2, 1.6, .4, 1) both; }
+.md .hcongrats b { font: 800 22px var(--f-ka); color: var(--ruby); }
+.md .hcongrats small { font: 600 13px var(--f-ui); color: var(--ink-hint); }
+/* фраза из двух слов («მესამე სართულზე») в мультике не вылезает за край: переносится по словам */
+.md .tword:has(> i.pre + b.sp) { flex-wrap: wrap; justify-content: center; max-width: 100%; font-size: 30px; }

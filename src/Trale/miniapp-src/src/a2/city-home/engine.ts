@@ -44,7 +44,7 @@ const EP_FLOOR: EpisodeDef = {
     a.note(`Знакомое из «По городу»: <b lang="ka">ზე</b> на конце — «на».`); await a.wait(2400); a.unnote()
     a.word('სართული', 'этаж', 'sartuli', true)
     await a.morph({ add: 'ზე', to: 'სართულზე', toRu: 'на этаже', drag: `Прилепи <b lang="ka">ზე</b> к слову «этаж» — <b lang="ka">ი</b> отвалится` })
-    await a.move(64); a.mood('happy')
+    await a.move(48); a.mood('happy')
     await a.prefix({ add: 'მესამე', to: 'მესამე სართულზე', toRu: 'на третьем этаже', toA: 'mesameSartulze', space: true, choice: ['მესამე', 'პირველი'],
       why: { 'პირველი': `<b lang="ka">პირველი</b> — «первый». Лифт едет на третий — <b lang="ka">მესამე</b>` }, drag: 'Лифт едет на третий. Поставь номер перед словом' })
     a.mood('cheer'); a.note('Номер этажа — перед словом. Хвостик <b lang="ka">ზე</b> — у слова «этаж».'); await a.wait(3000); a.unnote()
@@ -170,7 +170,7 @@ const addrCards: TruthCard[] = [
 // Новоселье в квартире Нино: гирлянды, свет во всех комнатах, салют — награда в конце части II и в финале
 const housewarm = (title: string): Step => Object.assign((stage: HTMLElement, done: () => void) => {
   stage.replaceChildren(); kit.fill(stage)
-  const root = kit.$(`<div class="hfu"><div class="round">${title}</div><div class="hhost"></div></div>`)
+  const root = kit.$(`<div class="hfu"><div class="round">${title}</div><div class="hhost"></div><p class="hcongrats"><b lang="ka">${ka('akhalSakhlsGilotsav')}</b><small>${kit.cyr(ka('akhalSakhlsGilotsav'))} — поздравляю с новым домом!</small></p></div>`)
   stage.append(root)
   const M = mountFlat(kit, root.querySelector('.hhost') as HTMLElement, {})
   M.ready.then(async (Fl: any) => {

@@ -31,10 +31,10 @@ test('city-home: квартира плавная на медленном тел�
   await prepareGame(page, { fast: false, date: '2026-12-11' })
   await mockGameApi(page, ID, TITLE, 15)
   await page.setViewportSize({ width: 390, height: 844 })
-  // седьмой урок: после разминки — квартира (furnishLevel)
+  // восьмой урок начинается с квартиры (разминка furnishLevel); сначала кладём «прошлую» расстановку
   await page.goto(`/?playwright=1&moduleId=${ID}&lessonId=7`)
   await page.evaluate(() => localStorage.setItem('tralebot.cityHome.flat.v1', JSON.stringify([{ k: 'sofa', big: true, room: 'room' }, { k: 'table', big: true, room: 'kitchen' }])))
-  await page.goto(`/?playwright=1&moduleId=${ID}&lessonId=6`)
+  await page.goto(`/?playwright=1&moduleId=${ID}&lessonId=8`)
   await page.waitForFunction(() => !!(window as any).__scene?.flat, null, { timeout: 60_000 })
   const st = await page.evaluate(() => (window as any).__scene.flat.state())
   expect(st.things.map((t: any) => t.k)).toEqual(expect.arrayContaining(['sofa', 'table']))

@@ -223,7 +223,7 @@ export const addressLevel: Mechanic<AddressOpts> = (kit: Kit) => (stage, o, done
     C = calls[i]; typed = ''; phase = mode === 'floor' ? 'floor' : 'apt'
     key = addrKey(C, mode); T = textOf(kit, key)
     panel.hidden = phase !== 'apt'; lift.hidden = phase !== 'floor'
-    led.className = 'hled'; tower.forEach(x => x.classList.remove('on', 'here'))
+    led.className = 'hled'; tower.forEach(x => x.classList.remove('on', 'here')); box.querySelector('.hcab').classList.remove('go')
     root.dataset.need = JSON.stringify({ apt: C.apt ?? null, floor: C.floor ?? null, mode })
     spk.set(T.ka, '', key, { hide: !!ear })
     busy = false; t0 = performance.now(); show()
@@ -284,7 +284,7 @@ export const addressLevel: Mechanic<AddressOpts> = (kit: Kit) => (stage, o, done
     }
     if (streak >= 3) kit.burst(box.querySelector('.htower'), 14)
     await kit.wait(900)
-    box.querySelector('.hpar').classList.remove('fly'); box.querySelector('.hcab').classList.remove('go')
+    box.querySelector('.hpar').classList.remove('fly')
     if (i < total) return round()
     if (!lbl) {
       const el = $(`<div class="hreward"><span class="ic">${kit.IC(tips ? 'kurieri' : 'domofon')}</span><b>${tips ? 'Все посылки дома' : 'Дверь открыта'}</b><small>${tips ? `Чаевые: ${coins} ₾` : `Звонков без ошибки подряд: ${streak}`}</small></div>`)
