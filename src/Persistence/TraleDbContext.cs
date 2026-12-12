@@ -51,6 +51,7 @@ public class TraleDbContext : DbContext, ITraleDbContext
     public DbSet<FeedbackReply> FeedbackReplies { get; set; } = null!;
     public DbSet<CardPaymentRequest> CardPaymentRequests { get; set; } = null!;
     public DbSet<PaywallFollowUp> PaywallFollowUps { get; set; } = null!;
+    public DbSet<GiftCode> GiftCodes { get; set; } = null!;
 
     public async Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
     {
@@ -63,6 +64,47 @@ public class TraleDbContext : DbContext, ITraleDbContext
         if (!Database.IsNpgsql()) return;
         await Database.ExecuteSqlInterpolatedAsync(
             $"SELECT pg_advisory_xact_lock(hashtextextended({"user-feedback:" + userId}, 0))", cancellationToken);
+    }
+
+    public async Task<bool> TryRedeemGiftAsync(Guid giftId, Guid userId, DateTime redeemedAtUtc, CancellationToken cancellationToken)
+    {
+        if (Database.IsNpgsql())
+        {
+            var affected = await Database.ExecuteSqlInterpolatedAsync($"""
+                UPDATE "GiftCodes"
+                SET "RedeemedByUserId" = {userId}, "RedeemedAtUtc" = {redeemedAtUtc}
+                WHERE "Id" = {giftId} AND "RedeemedByUserId" IS NULL AND "PaidAtUtc" IS NOT NULL
+                """, cancellationToken);
+            return affected == 1;
+        }
+
+        // Non-relational providers (EF in-memory unit tests): single-threaded, no atomicity needed.
+        var gift = await GiftCodes.FirstOrDefaultAsync(g => g.Id == giftId, cancellationToken);
+        if (gift is not { RedeemedByUserId: null, PaidAtUtc: not null }) return false;
+        gift.RedeemedByUserId = userId;
+        gift.RedeemedAtUtc = redeemedAtUtc;
+        await SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
+    public async Task<bool> TryMarkGiftPaidAsync(Guid giftId, string chargeId, DateTime paidAtUtc, CancellationToken cancellationToken)
+    {
+        if (Database.IsNpgsql())
+        {
+            var affected = await Database.ExecuteSqlInterpolatedAsync($"""
+                UPDATE "GiftCodes"
+                SET "PaidAtUtc" = {paidAtUtc}, "PaymentChargeId" = {chargeId}
+                WHERE "Id" = {giftId} AND "PaidAtUtc" IS NULL
+                """, cancellationToken);
+            return affected == 1;
+        }
+
+        var gift = await GiftCodes.FirstOrDefaultAsync(g => g.Id == giftId, cancellationToken);
+        if (gift is not { PaidAtUtc: null }) return false;
+        gift.PaidAtUtc = paidAtUtc;
+        gift.PaymentChargeId = chargeId;
+        await SaveChangesAsync(cancellationToken);
+        return true;
     }
 
     public async Task<bool> TryDecideCardPaymentAsync(
@@ -297,6 +339,7 @@ public class TraleDbContext : DbContext, ITraleDbContext
         modelBuilder.ApplyConfiguration(new WaitlistEntryConfiguration());
         modelBuilder.ApplyConfiguration(new CardPaymentRequestConfiguration());
         modelBuilder.ApplyConfiguration(new PaywallFollowUpConfiguration());
+        modelBuilder.ApplyConfiguration(new GiftCodeConfiguration());
     }
     
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

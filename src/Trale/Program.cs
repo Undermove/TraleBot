@@ -61,6 +61,8 @@ builder.Services.AddHostedService<ReturnPushWorker>();
 builder.Services.AddHostedService<HourlyNotificationWorker>();
 builder.Services.AddHostedService<CampaignSendWorker>();
 builder.Services.AddSingleton(new Application.MiniApp.PriceSchedule());
+// New Year promo «Подари грузинский»: until 7 January 2027, 23:59 Tbilisi.
+builder.Services.AddSingleton(new Application.Gifts.GiftPromo());
 builder.Services.AddHostedService<FinishTranslationsOnShutdown>();
 
 // The address is 1402 everywhere (Docker, k8s, the dev bot). A second local instance — the real

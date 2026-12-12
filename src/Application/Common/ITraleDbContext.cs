@@ -42,6 +42,7 @@ public interface ITraleDbContext
     DbSet<FeedbackReply> FeedbackReplies { get; }
     DbSet<CardPaymentRequest> CardPaymentRequests { get; }
     DbSet<PaywallFollowUp> PaywallFollowUps { get; }
+    DbSet<GiftCode> GiftCodes { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
     EntityEntry Entry(object entity);
@@ -96,6 +97,19 @@ public interface ITraleDbContext
     /// "not asked yet" or "still under the limit".
     /// </summary>
     Task LockUserFeedbackAsync(Guid userId, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Atomically gives a paid, not yet redeemed gift to <paramref name="userId"/>. Returns <c>true</c> only for
+    /// the one caller that made the mark — only that caller may add the days. Two taps, two devices or two
+    /// people with the same link cannot redeem it twice.
+    /// </summary>
+    Task<bool> TryRedeemGiftAsync(Guid giftId, Guid userId, DateTime redeemedAtUtc, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Atomically marks a gift paid by <paramref name="chargeId"/>. Returns <c>true</c> only for the caller that
+    /// made the mark — the one that gives the buyer the bonus days.
+    /// </summary>
+    Task<bool> TryMarkGiftPaidAsync(Guid giftId, string chargeId, DateTime paidAtUtc, CancellationToken cancellationToken);
 
     /// <summary>
     /// Atomically moves a pending card payment request to <paramref name="status"/>. Returns <c>true</c>

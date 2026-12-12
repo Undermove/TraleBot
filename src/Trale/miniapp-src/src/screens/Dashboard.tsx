@@ -7,6 +7,7 @@ import { computeCourse } from '../course/levels'
 import ProPaywall, { PaywallTrigger } from '../components/ProPaywall'
 import ReferralExtensionCta from '../components/ReferralExtensionCta'
 import DashboardTopBar from '../components/DashboardTopBar'
+import GiftBanner from '../gift/GiftBanner'
 import OnboardingSpotlight from '../components/OnboardingSpotlight'
 import MilestoneBanner, { XP_MILESTONES, STREAK_MILESTONES } from '../components/MilestoneBanner'
 import TreatShop from '../components/TreatShop'
@@ -148,6 +149,9 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
 
       {/* ══ Заморозка спасла серию — одна строка, один раз ══ */}
       <StreakFreezeNote lastFrozenDay={progress.lastFrozenDay} freezesLeft={progress.streakFreezes ?? 0} />
+
+      {/* ══ Акция «Подари грузинский» — до 7 января, с отсчётом; после конца акции её нет ══ */}
+      <div className="px-5 pt-2 empty:hidden"><GiftBanner where="home" onOpen={() => navigate({ kind: 'gift' })} /></div>
 
       {/* ══ Contextual onboarding spotlight (one at a time, time-spread by the backend).
             Highlights the real element to tap so the user learns the actual gesture. ══ */}

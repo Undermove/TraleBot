@@ -32,6 +32,13 @@ public class ActivateProStars : IRequest<ActivateProStarsResult>
                 return ActivateProStarsResult.UserNotFound;
             }
 
+            // A gift is paid for someone else (GiftService), never Pro for the payer.
+            if (Gifts.GiftService.TryParseStarsPayload(request.Payload, out _))
+            {
+                _logger.LogWarning("Gift payload {Payload} reached ActivateProStars; nothing activated", request.Payload);
+                return ActivateProStarsResult.AlreadyPro;
+            }
+
             var planInfo = request.Payload != null ? SubscriptionPlans.ByPayload(request.Payload) : null;
             var now = DateTime.UtcNow;
             var wasAlreadyPro = user.IsPro;

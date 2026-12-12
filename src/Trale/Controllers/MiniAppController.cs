@@ -7,6 +7,7 @@ using Application.Common;
 using Application.Common.Interfaces.MiniApp;
 using Application.DailyTask;
 using Application.Exams;
+using Application.Gifts;
 using Application.MiniApp;
 using Application.MiniApp.Commands;
 using Application.MiniApp.Queries;
@@ -237,7 +238,7 @@ public class MiniAppController : Controller
     }
 
     [HttpGet("plans")]
-    public async Task<IActionResult> GetPlans([FromServices] PriceSchedule prices, CancellationToken ct)
+    public async Task<IActionResult> GetPlans([FromServices] PriceSchedule prices, [FromServices] GiftPromo giftPromo, CancellationToken ct)
     {
         // Resolve caller so whitelisted test users see the 1⭐ test price in the
         // plan cards, matching what Purchase() will then charge them. Anonymous /
@@ -253,11 +254,12 @@ public class MiniAppController : Controller
         {
             id = p.Plan.ToString(),
             payloadId = p.PayloadId,
-            stars = applyTestPricing ? TestPricingStars : quote.Price(p),
+            // While the gift promo runs, half a year and a year cost no more than the gift price (GiftPromo.SelfPrice).
+            stars = applyTestPricing ? TestPricingStars : giftPromo.SelfPrice(p.Plan, quote.Price(p), now),
             // The price for everyone after the rise — a card shows it crossed out when this person pays less.
             regularStars = SubscriptionPlans.RaisedPrice(p),
             // This person's price without the discount after «Дорого» — crossed out while the discount runs.
-            fullStars = applyTestPricing ? TestPricingStars : quote.FullPrice(p),
+            fullStars = applyTestPricing ? TestPricingStars : Math.Max(quote.FullPrice(p), giftPromo.SelfPrice(p.Plan, quote.Price(p), now)),
             durationDays = p.DurationDays,
             title = p.Title,
             description = p.Description
@@ -273,7 +275,10 @@ public class MiniAppController : Controller
             offerEndsAtUtc = quote.OfferEndsAtUtc,
             // The one-time discount after «Дорого» (PaywallFollowUpService); null — none running.
             discountEndsAtUtc = quote.DiscountEndsAtUtc,
-            discountPercent = PriceSchedule.DeclineDiscountPercent
+            discountPercent = PriceSchedule.DeclineDiscountPercent,
+            // The gift promo: until when (a banner with the countdown on the paywall); null after it.
+            giftPromoEndsAtUtc = giftPromo.IsOn(now) ? giftPromo.EndsAtUtc : (DateTime?)null,
+            serverNowUtc = now
         });
     }
 
@@ -323,7 +328,8 @@ public class MiniAppController : Controller
     }
 
     [HttpPost("purchase")]
-    public async Task<IActionResult> Purchase([FromBody] PurchaseRequest req, [FromServices] PriceSchedule prices, CancellationToken ct)
+    public async Task<IActionResult> Purchase([FromBody] PurchaseRequest req, [FromServices] PriceSchedule prices,
+        [FromServices] GiftPromo giftPromo, CancellationToken ct)
     {
         var user = await ResolveUserAsync(ct);
         if (user == null)
@@ -350,8 +356,9 @@ public class MiniAppController : Controller
 
         // The price is decided here, from what the server knows — old prices, the old-prices offer, the discount
         // after «Дорого» and its end — never from the client.
-        var quote = await prices.QuoteAsync(_dbContext, user, DateTime.UtcNow, ct);
-        plan = plan with { StarsPrice = quote.Price(plan) };
+        var now = DateTime.UtcNow;
+        var quote = await prices.QuoteAsync(_dbContext, user, now, ct);
+        plan = plan with { StarsPrice = giftPromo.SelfPrice(plan.Plan, quote.Price(plan), now) };
 
         if (TestPricingTelegramIds.Contains(user.TelegramId))
         {
@@ -412,6 +419,150 @@ public class MiniAppController : Controller
         {
             _logger.LogWarning(e, "Could not record the Stars invoice of user {UserId}", userId);
         }
+    }
+
+    // ---- New Year promo «Подари грузинский»: Pro as a gift for someone else (GiftService). ----
+
+    /// <summary>The promo now: whether it runs, until when, the gift plans with their prices.</summary>
+    [HttpGet("gifts/promo")]
+    public async Task<IActionResult> GiftPromoInfo([FromServices] GiftPromo promo, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        var now = DateTime.UtcNow;
+        var testPricing = user != null && TestPricingTelegramIds.Contains(user.TelegramId);
+        return Ok(new
+        {
+            active = promo.IsOn(now),
+            endsAtUtc = promo.EndsAtUtc,
+            newYearUtc = promo.NewYearUtc,
+            canOpenAtNewYear = promo.CanOpenAtNewYear(now),
+            serverNowUtc = now,
+            bonusDays = GiftService.GiverBonusDays,
+            maxWishLength = GiftService.MaxWishLength,
+            plans = GiftPromo.Plans.Select(p => new
+            {
+                id = p.ToString(),
+                title = GiftPromo.Title(p),
+                days = GiftPromo.Days(p),
+                stars = testPricing ? TestPricingStars : GiftPromo.Stars(p),
+            }),
+        });
+    }
+
+    public class GiftPurchaseRequest
+    {
+        public string Plan { get; set; } = string.Empty;
+        public string? Wish { get; set; }
+        public bool OpenAtNewYear { get; set; }
+    }
+
+    /// <summary>A Stars invoice for a gift: the order is made first, the invoice carries its id only.</summary>
+    [HttpPost("gifts/purchase")]
+    public async Task<IActionResult> GiftPurchase([FromBody] GiftPurchaseRequest req, [FromServices] GiftService gifts, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        if (user == null) return Unauthorized(new { error = "not_authenticated" });
+        if (!Enum.TryParse<SubscriptionPlan>(req.Plan, true, out var plan)) return BadRequest(new { error = "invalid_plan" });
+
+        var initData = Request.Headers.TryGetValue(InitDataHeader, out var values) ? values.ToString() : null;
+        var order = await gifts.CreateOrderAsync(user, plan, req.Wish, req.OpenAtNewYear,
+            TelegramInitDataValidator.TryGetFirstName(initData), DateTime.UtcNow, ct);
+        if (order.Outcome == CreateGiftOutcome.PromoOver) return Conflict(new { error = "promo_over" });
+        if (order.Outcome != CreateGiftOutcome.Created) return BadRequest(new { error = "invalid_plan" });
+
+        var gift = order.Gift!;
+        var stars = TestPricingTelegramIds.Contains(user.TelegramId) ? TestPricingStars : GiftPromo.Stars(plan);
+        try
+        {
+            var title = $"Подарок: {GiftPromo.Title(plan)} Pro";
+            var link = await _telegramBotClient.CreateInvoiceLinkAsync(
+                title: title,
+                description: $"{GiftPromo.Title(plan)} грузинского в TraleBot — в подарок. Тебе +{GiftService.GiverBonusDays} дней Pro.",
+                payload: GiftService.StarsPayload(gift.Id),
+                providerToken: "",
+                currency: "XTR",
+                prices: new[] { new LabeledPrice(title, stars) },
+                cancellationToken: ct);
+            _metrics.InvoiceCreated.Add(1, new KeyValuePair<string, object?>("plan", "gift_" + plan));
+            _logger.LogInformation("Gift invoice link created for user {UserId}, gift {GiftId}", user.Id, gift.Id);
+            return Ok(new { ok = true, invoiceLink = link, giftId = gift.Id });
+        }
+        catch (Exception ex)
+        {
+            _metrics.PurchaseFailed.Add(1, new KeyValuePair<string, object?>("stage", "gift_invoice_create"));
+            _logger.LogError(ex, "Failed to create a gift invoice link for user {UserId}", user.Id);
+            return StatusCode(500, new { error = "invoice_failed" });
+        }
+    }
+
+    /// <summary>The gifts this person paid for, with their links — to send them again and see which were opened.</summary>
+    [HttpGet("gifts/mine")]
+    public async Task<IActionResult> MyGifts([FromServices] GiftService gifts, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        if (user == null) return Unauthorized(new { error = "not_authenticated" });
+        var mine = await gifts.PaidByAsync(user.Id, ct);
+        return Ok(new
+        {
+            shareText = GiftService.ShareText,
+            gifts = mine.Select(g => new
+            {
+                id = g.Id,
+                code = g.Code,
+                link = GiftService.Link(_botConfig.BotName, g.Code),
+                plan = g.Plan.ToString(),
+                title = GiftPromo.Title(g.Plan),
+                days = g.Days,
+                wish = g.Wish,
+                opensAtUtc = g.OpensAtUtc,
+                paidAtUtc = g.PaidAtUtc,
+                redeemed = g.RedeemedByUserId != null,
+            }),
+        });
+    }
+
+    public class GiftRedeemRequest
+    {
+        public string? Code { get; set; }
+    }
+
+    /// <summary>
+    /// The receiver opens the gift. <c>status</c>: redeemed, already-yours (opened before — the same screen again),
+    /// not-yet (opens at <c>opensAtUtc</c>), own (the buyer's own link), used, not-found.
+    /// </summary>
+    [HttpPost("gifts/redeem")]
+    public async Task<IActionResult> RedeemGift([FromBody] GiftRedeemRequest req, [FromServices] GiftService gifts, CancellationToken ct)
+    {
+        var user = await ResolveUserAsync(ct);
+        if (user == null) return Unauthorized(new { error = "not_authenticated" });
+        var now = DateTime.UtcNow;
+        var result = await gifts.RedeemAsync(user, req.Code, now, ct);
+        var g = result.Gift;
+        return Ok(new
+        {
+            status = result.Outcome switch
+            {
+                RedeemGiftOutcome.Redeemed => "redeemed",
+                RedeemGiftOutcome.AlreadyYours => "already-yours",
+                RedeemGiftOutcome.NotYetOpen => "not-yet",
+                RedeemGiftOutcome.OwnGift => "own",
+                RedeemGiftOutcome.Used => "used",
+                _ => "not-found",
+            },
+            // Who and what — only to whom the gift is (or will be) given.
+            gift = g == null || result.Outcome is RedeemGiftOutcome.Used ? null : new
+            {
+                fromName = g.BuyerName,
+                plan = g.Plan.ToString(),
+                title = GiftPromo.Title(g.Plan),
+                days = g.Days,
+                wish = result.Outcome is RedeemGiftOutcome.NotYetOpen ? null : g.Wish,
+                opensAtUtc = g.OpensAtUtc,
+                link = result.Outcome == RedeemGiftOutcome.OwnGift ? GiftService.Link(_botConfig.BotName, g.Code) : null,
+            },
+            accessUntilUtc = result.AccessUntilUtc,
+            serverNowUtc = now,
+        });
     }
 
     public class TreatRequest
@@ -2487,6 +2638,8 @@ public class MiniAppController : Controller
             var startParam = TelegramInitDataValidator.TryGetStartParam(initData);
             if (startParam != null)
             {
+                // A gift link (startapp=gift_<code>) is recorded as the gift, not its code.
+                if (Application.Gifts.GiftService.CodeFromLink(startParam) != null) startParam = "gift";
                 await _acquisitionRecorder.ExecuteAsync(user.Id, startParam, ct);
             }
         }

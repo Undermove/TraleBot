@@ -21,6 +21,9 @@ export interface PayState {
   botUsername?: string
   currencies: Currency[]
   plans: PayPlan[]
+  // The New Year promo «Подари грузинский»: gift prices and until when; absent after the promo.
+  giftPlans?: { plan: string; title: string; currency: Currency; price: number }[]
+  giftPromo?: { endsAtUtc: string; newYearUtc: string; canOpenAtNewYear: boolean } | null
   oldPrices: boolean
   session: { name?: string | null; username?: string | null } | null
   knownUser: boolean
@@ -32,6 +35,8 @@ export interface PayState {
     amount: string
     status: 'pending' | 'approved' | 'rejected'
     receiptSent: boolean
+    isGift?: boolean
+    giftLink?: string | null
   } | null
   transfer: { phone: string; bank: string; recipient: string } | null
   transferGel: { iban: string; bank: string; recipient: string } | null
@@ -83,6 +88,7 @@ const ERRORS: Record<string, string> = {
   bad_type: 'Нужен чек в JPG, PNG, WEBP или PDF.',
   no_request: 'Сначала выберите тариф.',
   unknown_currency: 'Такой способ оплаты не поддерживается.',
+  promo_over: 'Акция «Подари грузинский» закончилась.',
 }
 
 const SYMBOL: Record<Currency, string> = { RUB: '₽', GEL: '₾' }
@@ -236,7 +242,9 @@ function Body({ state, busy, run, choosing, setChoosing, setError }: BodyProps) 
       <>
         <Card>
           <Title>Чек получен</Title>
-          <Text>Включим доступ в течение нескольких часов — сообщение придёт в бот.</Text>
+          <Text>{r.isGift
+            ? 'Проверим перевод в течение нескольких часов — ссылка на подарок придёт в бот.'
+            : 'Включим доступ в течение нескольких часов — сообщение придёт в бот.'}</Text>
           <Text muted>{r.planTitle} · {r.amount} {SYMBOL[r.currency] ?? '₽'}</Text>
         </Card>
         {logout}
@@ -255,7 +263,16 @@ function Body({ state, busy, run, choosing, setChoosing, setError }: BodyProps) 
 
   return (
     <>
-      {r?.status === 'approved' && !choosing && (
+      {r?.status === 'approved' && !choosing && r.isGift && r.giftLink && (
+        <Card>
+          <Title>Подарок оплачен</Title>
+          <Text>Отправьте эту ссылку тому, кому дарите. Вам — +30 дней Pro.</Text>
+          <div data-testid="pay-gift-link">
+            <CopyRow label="Ссылка на подарок" value={r.giftLink} copy={r.giftLink} />
+          </div>
+        </Card>
+      )}
+      {r?.status === 'approved' && !choosing && !r.isGift && (
         <Card>
           <Title>Pro включён</Title>
           <Text>{state.proUntilUtc ? `Доступ открыт до ${ddmmyyyy(state.proUntilUtc)}.` : 'Доступ открыт.'} Продлить можно здесь же.</Text>
@@ -327,11 +344,41 @@ function Login({ bot, run }: { bot: string; run: BodyProps['run'] }) {
 
 function Plans({ state, busy, run }: Pick<BodyProps, 'state' | 'busy' | 'run'>) {
   const [currency, setCurrency] = useState<Currency>(() => initialCurrency(state))
-  const plans = state.plans.filter((p) => p.currency === currency)
+  const promo = state.giftPromo ?? null
+  const [gift, setGift] = useState(() => !!promo && /^gift$/i.test(new URLSearchParams(window.location.search).get('for') ?? ''))
+  const [wish, setWish] = useState('')
+  const [atNewYear, setAtNewYear] = useState(false)
+  const giftPlans = (state.giftPlans ?? []).filter((p) => p.currency === currency)
+  const plans: PayPlan[] = gift
+    ? giftPlans.map((p) => ({ ...p, regularPrice: p.price }))
+    : state.plans.filter((p) => p.currency === currency)
   const [picked, setPicked] = useState(state.request?.plan ?? plans.find((p) => p.plan === 'Year')?.plan ?? plans[0]?.plan)
+  const chosen = plans.some((p) => p.plan === picked) ? picked : plans.find((p) => p.plan === 'Year')?.plan ?? plans[0]?.plan
   const offered = state.currencies ?? []
   return (
     <Card>
+      {promo && giftPlans.length > 0 && (
+        <>
+          <Title>Кому</Title>
+          <div className="flex gap-2 mt-3 mb-1" role="radiogroup" aria-label="Кому">
+            {[false, true].map((g) => (
+              <button
+                key={String(g)}
+                type="button"
+                role="radio"
+                aria-checked={g === gift}
+                data-testid={g ? 'pay-for-gift' : 'pay-for-self'}
+                onClick={() => setGift(g)}
+                className={`flex-1 rounded-xl border-[1.5px] px-4 min-h-[52px] font-sans text-[15px] font-extrabold text-jewelInk ${g === gift ? 'border-jewelInk bg-gold-wash' : 'border-cream-edge bg-cream-tile'}`}
+              >
+                {g ? 'В подарок' : 'Себе'}
+              </button>
+            ))}
+          </div>
+          <Text muted>«Подари грузинский» — до 7 января. Тому, кому дарите, придёт ссылка, вам — +30 дней Pro.</Text>
+          <div className="h-4" />
+        </>
+      )}
       {offered.length > 1 && (
         <>
           <Title>Какой картой платите</Title>
@@ -354,7 +401,7 @@ function Plans({ state, busy, run }: Pick<BodyProps, 'state' | 'busy' | 'run'>) 
       <Title>Выберите тариф</Title>
       <div className="flex flex-col gap-2 mt-3" role="radiogroup" aria-label="Тариф">
         {plans.map((p) => {
-          const active = p.plan === picked
+          const active = p.plan === chosen
           const cheaper = p.price < p.regularPrice
           return (
             <button
@@ -374,13 +421,35 @@ function Plans({ state, busy, run }: Pick<BodyProps, 'state' | 'busy' | 'run'>) 
           )
         })}
       </div>
-      {state.oldPrices && plans.some((p) => p.price < p.regularPrice) && (
+      {!gift && state.oldPrices && plans.some((p) => p.price < p.regularPrice) && (
         <Text muted>Для вас — старые цены.</Text>
+      )}
+      {gift && (
+        <div className="mt-4">
+          <label className="font-sans text-[14px] font-bold text-jewelInk-mid" htmlFor="pay-gift-wish">Пожелание — по желанию</label>
+          <textarea
+            id="pay-gift-wish"
+            data-testid="pay-gift-wish"
+            maxLength={140}
+            rows={3}
+            value={wish}
+            onChange={(e) => setWish(e.target.value.slice(0, 140))}
+            className="mt-2 w-full rounded-xl border-[1.5px] border-cream-edge bg-white px-3 py-2 font-sans text-[15px] text-jewelInk"
+          />
+          {promo?.canOpenAtNewYear && (
+            <label className="mt-3 flex items-center gap-3 min-h-[44px] font-sans text-[15px] text-jewelInk">
+              <input type="checkbox" data-testid="pay-gift-newyear" checked={atNewYear} onChange={(e) => setAtNewYear(e.target.checked)} className="h-5 w-5" />
+              Открыть в полночь 31 декабря
+            </label>
+          )}
+        </div>
       )}
       <button
         type="button"
-        disabled={busy || !picked}
-        onClick={() => run(() => postJson('/api/pay/request', { plan: picked, currency }))}
+        disabled={busy || !chosen}
+        onClick={() => run(() => postJson('/api/pay/request', gift
+          ? { plan: chosen, currency, gift: true, wish: wish.trim() || null, openAtNewYear: atNewYear }
+          : { plan: chosen, currency }))}
         className="jewel-btn jewel-btn-gold w-full mt-4"
       >
         Дальше

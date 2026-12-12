@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Application.CardPayments;
+using Application.Gifts;
 using Application.MiniApp;
 using Domain.Entities;
 using Infrastructure.Telegram;
@@ -22,7 +23,7 @@ namespace Trale.Controllers;
 /// lari by IBAN) and a plan, transfer the exact sum, upload the receipt. The owner approves in the bot (<c>CardPaymentDecisionCommand</c>). Nothing of this
 /// is shown inside Telegram: there Pro is sold for Stars only.
 /// </summary>
-public class PayController(CardPaymentService payments, BotConfiguration bot, IWebHostEnvironment env) : Controller
+public class PayController(CardPaymentService payments, GiftService gifts, BotConfiguration bot, IWebHostEnvironment env) : Controller
 {
     public const string CookieName = "tb_pay";
     public const long MaxReceiptBytes = 10 * 1024 * 1024;
@@ -69,7 +70,8 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
     }
 
     /// <summary><paramref name="Currency"/>: "RUB" or "GEL"; empty — rubles (the page before lari).</summary>
-    public record CreateRequest(string Plan, string? Currency = null);
+    /// <param name="Gift">Pays for a gift (promo «Подари грузинский»), with an optional <paramref name="Wish"/> and opening at New Year.</param>
+    public record CreateRequest(string Plan, string? Currency = null, bool Gift = false, string? Wish = null, bool OpenAtNewYear = false);
 
     [HttpPost("/api/pay/request")]
     public async Task<IActionResult> Create([FromBody] CreateRequest body, CancellationToken ct)
@@ -81,7 +83,8 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
         if (!string.IsNullOrWhiteSpace(body.Currency) && !CardCurrency.TryParse(body.Currency, out currency))
             return BadRequest(new { error = "unknown_currency" });
 
-        var result = await payments.CreateAsync(session.TelegramId, plan, currency, session.Name, session.Username,
+        var gift = body.Gift ? new CardGiftOrder(body.Wish, body.OpenAtNewYear) : null;
+        var result = await payments.CreateAsync(session.TelegramId, plan, currency, gift, session.Name, session.Username,
             DateTime.UtcNow, Random.Shared, ct);
         return result.Outcome switch
         {
@@ -89,6 +92,7 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
             CreateCardPaymentOutcome.UnknownUser => Conflict(new { error = "unknown_user" }),
             CreateCardPaymentOutcome.UnknownPlan => BadRequest(new { error = "unknown_plan" }),
             CreateCardPaymentOutcome.AlreadyLifetime => Conflict(new { error = "already_lifetime" }),
+            CreateCardPaymentOutcome.PromoOver => Conflict(new { error = "promo_over" }),
             _ => Ok(await BuildStateAsync(session, ct))
         };
     }
@@ -152,7 +156,10 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
                 ? await payments.UsesOldPricesAsync(user, now, ct)
                 : !payments.Schedule.HasRisen(now);
         var currencies = available ? payments.Currencies : [];
-        var plans = currencies.SelectMany(c => payments.Plans(oldPrices, c)).ToList();
+        var plans = currencies.SelectMany(c => payments.PlansAt(oldPrices, c, now)).ToList();
+        var giftPlans = currencies.SelectMany(c => payments.GiftPlans(c, now)).ToList();
+        var promo = payments.GiftPromo;
+        var gift = request?.GiftCodeId is { } giftId ? await gifts.FindAsync(giftId, ct) : null;
 
         return new
         {
@@ -168,6 +175,11 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
                 // The price for everyone after the rise — shown crossed out when this person pays less.
                 regularPrice = p.RegularPriceRub,
             }),
+            // The gift promo: plans with gift prices, until when; empty after the promo.
+            giftPlans = giftPlans.Select(p => new { plan = p.Plan.ToString(), title = p.Title, currency = p.Currency, price = p.PriceRub }),
+            giftPromo = promo.IsOn(now)
+                ? new { endsAtUtc = promo.EndsAtUtc, newYearUtc = promo.NewYearUtc, canOpenAtNewYear = promo.CanOpenAtNewYear(now) }
+                : null,
             oldPrices,
             session = session == null ? null : new { name = session.Name, username = session.Username },
             knownUser = user != null,
@@ -184,6 +196,9 @@ public class PayController(CardPaymentService payments, BotConfiguration bot, IW
                     receiptSent = request.ReceiptUploadedAtUtc != null,
                     createdAtUtc = request.CreatedAtUtc,
                     decidedAtUtc = request.DecidedAtUtc,
+                    isGift = request.GiftCodeId != null,
+                    // The link to send, once the gift is paid.
+                    giftLink = gift?.PaidAtUtc != null ? GiftService.Link(bot.BotName, gift.Code) : null,
                 },
             // The transfer details only to someone logged in, and only while paying by card is on.
             transfer = available && user != null && currencies.Contains(CardCurrency.Rub)

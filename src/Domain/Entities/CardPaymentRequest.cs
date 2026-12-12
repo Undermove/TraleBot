@@ -19,6 +19,12 @@ public class CardPaymentRequest
     public SubscriptionPlan Plan { get; set; }
 
     /// <summary>
+    /// The person pays for a gift (<see cref="GiftCode"/>, not paid yet), not for themselves: approving makes the
+    /// gift's code work and gives the buyer the bonus days instead of the plan. Null — Pro for themselves.
+    /// </summary>
+    public Guid? GiftCodeId { get; set; }
+
+    /// <summary>
     /// "RUB" (СБП) or "GEL" (IBAN, a Georgian bank). <see cref="PriceRub"/> and <see cref="AmountKopecks"/>
     /// are in this currency: whole units and hundredths (rubles/kopecks, lari/tetri).
     /// </summary>

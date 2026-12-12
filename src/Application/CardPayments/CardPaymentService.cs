@@ -1,5 +1,6 @@
 using Application.Admin;
 using Application.Common;
+using Application.Gifts;
 using Application.MiniApp;
 using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -10,7 +11,10 @@ namespace Application.CardPayments;
 /// <summary>A plan as sold for <paramref name="Currency"/>: prices in its whole units.</summary>
 public record CardPaymentPlan(SubscriptionPlan Plan, string Title, int PriceRub, int RegularPriceRub, string Currency = CardCurrency.Rub);
 
-public enum CreateCardPaymentOutcome { Created, Existing, Unavailable, UnknownUser, UnknownPlan, ReceiptAlreadySent, AlreadyLifetime }
+public enum CreateCardPaymentOutcome { Created, Existing, Unavailable, UnknownUser, UnknownPlan, ReceiptAlreadySent, AlreadyLifetime, PromoOver }
+
+/// <summary>The request pays for a gift (promo «Подари грузинский»): the wish and whether it opens at New Year.</summary>
+public record CardGiftOrder(string? Wish, bool OpenAtNewYear);
 
 public record CreateCardPaymentResult(CreateCardPaymentOutcome Outcome, CardPaymentRequest? Request = null);
 
@@ -32,13 +36,16 @@ public class CardPaymentService(
     PriceSchedule schedule,
     GrantProService grantPro,
     ICardPaymentMessenger messenger,
-    ILoggerFactory loggerFactory)
+    ILoggerFactory loggerFactory,
+    GiftService gifts)
 {
     /// <summary>The currency of a payment made before lari were taken.</summary>
     public const string Currency = CardCurrency.Rub;
     public const string ApprovedText = "Pro включён до {0}. Спасибо!";
     public const string ApprovedForeverText = "Pro включён навсегда. Спасибо!";
     public const string RejectedText = "Не нашли перевод. Напишите в поддержку: t.me/TraleBotSupport";
+    public const string GiftApprovedText =
+        "Подарок оплачен, спасибо! Отправь эту ссылку тому, кому даришь:\n{0}\n\nА тебе от нас +30 дней Pro.";
 
     /// <summary>How long a receipt waits before the owner is reminded of it, once.</summary>
     public static readonly TimeSpan ReminderAfter = TimeSpan.FromHours(6);
@@ -59,6 +66,27 @@ public class CardPaymentService(
     public CardPaymentOptions Options => options;
 
     public PriceSchedule Schedule => schedule;
+
+    /// <summary>
+    /// The plans with this person's prices now: like <see cref="Plans"/>, but while the gift promo runs half a year
+    /// and a year cost no more than the gift price (<see cref="GiftPromo.SelfPrice"/>).
+    /// </summary>
+    public IReadOnlyList<CardPaymentPlan> PlansAt(bool oldPrices, string currency, DateTime nowUtc) =>
+        Plans(oldPrices, currency)
+            .Select(p => p with { PriceRub = gifts.Promo.SelfPrice(p.Plan, p.PriceRub, nowUtc, currency) })
+            .ToList();
+
+    /// <summary>The gift plans with their prices in <paramref name="currency"/> while the promo runs; empty after it.</summary>
+    public IReadOnlyList<CardPaymentPlan> GiftPlans(string currency, DateTime nowUtc) =>
+        !gifts.Promo.IsOn(nowUtc)
+            ? []
+            : GiftPromo.Plans
+                .Select(p => new CardPaymentPlan(p, GiftPromo.Title(p), GiftPromo.CardPrice(currency, p),
+                    options.Price(currency, p, oldPrices: false), currency))
+                .Where(p => p.PriceRub > 0)
+                .ToList();
+
+    public GiftPromo GiftPromo => gifts.Promo;
 
     /// <summary>The plans with their prices in <paramref name="currency"/> — the old ones when <paramref name="oldPrices"/>.</summary>
     public IReadOnlyList<CardPaymentPlan> Plans(bool oldPrices, string currency = CardCurrency.Rub) =>
@@ -110,11 +138,21 @@ public class CardPaymentService(
     /// the currency may still be changed (the sum changes with them, at the prices decided when the request
     /// was made); after the receipt the request stays as it is until the owner decides.
     /// </summary>
+    public Task<CreateCardPaymentResult> CreateAsync(long telegramId, SubscriptionPlan plan, string currency,
+        string? displayName, string? username, DateTime nowUtc, Random random, CancellationToken ct) =>
+        CreateAsync(telegramId, plan, currency, null, displayName, username, nowUtc, random, ct);
+
+    /// <summary>
+    /// Same, for a gift when <paramref name="gift"/> is given: the gift price of the promo, and an unpaid
+    /// <see cref="GiftCode"/> the request points at — approving the request makes it work.
+    /// </summary>
     public async Task<CreateCardPaymentResult> CreateAsync(long telegramId, SubscriptionPlan plan, string currency,
-        string? displayName, string? username, DateTime nowUtc, Random random, CancellationToken ct)
+        CardGiftOrder? gift, string? displayName, string? username, DateTime nowUtc, Random random, CancellationToken ct)
     {
         if (!IsAvailable || !Currencies.Contains(currency)) return new(CreateCardPaymentOutcome.Unavailable);
         if (!Order.Contains(plan) || options.Price(currency, plan, oldPrices: false) <= 0) return new(CreateCardPaymentOutcome.UnknownPlan);
+        if (gift != null && !gifts.Promo.IsOn(nowUtc)) return new(CreateCardPaymentOutcome.PromoOver);
+        if (gift != null && GiftPromo.CardPrice(currency, plan) <= 0) return new(CreateCardPaymentOutcome.UnknownPlan);
 
         var user = await FindUserAsync(telegramId, ct);
         if (user == null) return new(CreateCardPaymentOutcome.UnknownUser);
@@ -125,13 +163,25 @@ public class CardPaymentService(
         if (pending != null)
         {
             if (pending.ReceiptUploadedAtUtc != null) return new(CreateCardPaymentOutcome.ReceiptAlreadySent, pending);
-            if (pending.Plan == plan && pending.Currency == currency) return new(CreateCardPaymentOutcome.Existing, pending);
+            if (gift == null && pending.GiftCodeId == null && pending.Plan == plan && pending.Currency == currency)
+                return new(CreateCardPaymentOutcome.Existing, pending);
         }
 
         // Fixed when the request is first made: changing the plan or the currency later keeps the person's prices and the date.
         var oldPrices = pending?.UsesOldPrices ?? await UsesOldPricesAsync(user, nowUtc, ct);
-        var price = options.Price(currency, plan, oldPrices);
+        var price = gift != null
+            ? GiftPromo.CardPrice(currency, plan)
+            : gifts.Promo.SelfPrice(plan, options.Price(currency, plan, oldPrices), nowUtc, currency);
         if (price <= 0) return new(CreateCardPaymentOutcome.UnknownPlan);
+
+        // A gift: the order the request pays for, made anew each time — the wish may have changed.
+        Guid? giftCodeId = null;
+        if (gift != null)
+        {
+            var order = await gifts.CreateOrderAsync(user, plan, gift.Wish, gift.OpenAtNewYear, displayName, nowUtc, ct);
+            if (order.Outcome != CreateGiftOutcome.Created) return new(CreateCardPaymentOutcome.PromoOver);
+            giftCodeId = order.Gift!.Id;
+        }
 
         for (var attempt = 0; ; attempt++)
         {
@@ -150,6 +200,7 @@ public class CardPaymentService(
                 UsesOldPrices = oldPrices,
             };
             request.Plan = plan;
+            request.GiftCodeId = giftCodeId;
             request.Currency = currency;
             request.PriceRub = price;
             request.AmountKopecks = amount;
@@ -205,6 +256,11 @@ public class CardPaymentService(
         if (decision != CardPaymentDecision.Done) return decision;
 
         var user = request!.User;
+        if (request.GiftCodeId is { } giftId)
+        {
+            return await ApproveGiftAsync(request, giftId, nowUtc, ct);
+        }
+
         // Dated by the request, not by the approval: whoever asked before the rise keeps the old prices for good
         // (PriceSchedule.KeepsOldPricesAsync). Saved together with the access by the grant below.
         db.Payments.Add(new Payment
@@ -230,6 +286,27 @@ public class CardPaymentService(
         await SafelyAsync(() => messenger.SendTextAsync(user.TelegramId, ApprovedMessage(user), null, ct), "approval to the user");
         await EditOwnerAsync(request, $"✅ Подтверждено {Local(nowUtc):dd.MM HH:mm}", ct);
         _logger.LogInformation("Card payment {RequestId} approved: {Plan} for {TelegramId}", request.Id, request.Plan, user.TelegramId);
+        return CardPaymentDecision.Done;
+    }
+
+    /// <summary>A gift paid by card: the code starts to work and the buyer gets the bonus days (<see cref="GiftService"/>).</summary>
+    private async Task<CardPaymentDecision> ApproveGiftAsync(CardPaymentRequest request, Guid giftId, DateTime nowUtc, CancellationToken ct)
+    {
+        var user = request.User;
+        var paid = await gifts.CompletePurchaseAsync(giftId, $"card:{request.Id}", checked((int)request.AmountKopecks),
+            request.Currency, nowUtc, ct, purchasedAtUtc: request.CreatedAtUtc);
+        if (paid.Gift == null)
+        {
+            _logger.LogError("Card payment {RequestId} approved, but its gift {GiftId} is not there", request.Id, giftId);
+        }
+        else
+        {
+            var text = string.Format(GiftApprovedText, GiftService.Link(owner.BotName, paid.Gift.Code));
+            await SafelyAsync(() => messenger.SendTextAsync(user.TelegramId, text, null, ct), "gift approval to the user");
+        }
+
+        await EditOwnerAsync(request, $"✅ Подтверждено {Local(nowUtc):dd.MM HH:mm}", ct);
+        _logger.LogInformation("Card payment {RequestId} approved: gift {Plan} by {TelegramId}", request.Id, request.Plan, user.TelegramId);
         return CardPaymentDecision.Done;
     }
 
@@ -279,13 +356,13 @@ public class CardPaymentService(
         var plan = SubscriptionPlans.ByPlan(request.Plan)?.Title ?? request.Plan.ToString();
         var sum = $"{CardPaymentAmounts.Format(request.AmountKopecks)} {CardCurrency.Symbol(request.Currency)}";
         if (request.Currency == CardCurrency.Gel) sum += " (лари, IBAN)";
-        var caption = $"{who} · {plan} · {sum}";
+        var caption = request.GiftCodeId != null ? $"{who} · подарок, {plan} · {sum}" : $"{who} · {plan} · {sum}";
         return AtOldPrice(request) ? caption + " · по старой цене" : caption;
     }
 
     /// <summary>Made after the rise at a price below the raised one — the owner sees why the sum is lower.</summary>
     public bool AtOldPrice(CardPaymentRequest request) =>
-        request.UsesOldPrices && schedule.HasRisen(request.CreatedAtUtc)
+        request.GiftCodeId == null && request.UsesOldPrices && schedule.HasRisen(request.CreatedAtUtc)
                               && request.PriceRub < options.Price(request.Currency, request.Plan, oldPrices: false);
 
     private static string ApprovedMessage(User user) =>

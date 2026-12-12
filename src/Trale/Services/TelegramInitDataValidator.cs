@@ -80,6 +80,25 @@ public static class TelegramInitDataValidator
         return null;
     }
 
+    /// <summary>The person's first name from initData — call only after <see cref="ValidateAndGetUserId"/>.</summary>
+    public static string? TryGetFirstName(string? initData)
+    {
+        if (string.IsNullOrWhiteSpace(initData)) return null;
+        var userJson = HttpUtility.ParseQueryString(initData)["user"];
+        if (string.IsNullOrEmpty(userJson)) return null;
+        try
+        {
+            using var doc = JsonDocument.Parse(userJson);
+            return doc.RootElement.TryGetProperty("first_name", out var name) && name.ValueKind == JsonValueKind.String
+                ? name.GetString()
+                : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
     /// <summary>
     /// Extracts the mini-app start_param (from a t.me/bot/app?startapp=... deep-link)
     /// out of initData. Does NOT validate the hash — call only after
