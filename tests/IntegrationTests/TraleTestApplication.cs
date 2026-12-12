@@ -54,6 +54,11 @@ public class TraleTestApplication : WebApplicationFactory<Program>
 			services.RemoveAll<IPrometheusResolver>();
 			services.AddSingleton<IPrometheusResolver, PrometheusResolverFake>();
 
+			// The New Year gift promo is off unless a test turns it on: its prices would otherwise
+			// replace the regular ones while it runs by the real clock.
+			services.RemoveAll<Application.Gifts.GiftPromo>();
+			services.AddSingleton(new Application.Gifts.GiftPromo { EndsAtUtc = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc) });
+
 			// The campaign sender would send, from every test application at once, campaigns that a test
 			// sends itself; a test that needs it adds it back.
 			foreach (var worker in services.Where(d => d.ImplementationType == typeof(Trale.HostedServices.CampaignSendWorker)).ToList())

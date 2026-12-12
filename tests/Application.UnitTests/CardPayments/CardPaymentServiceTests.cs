@@ -26,6 +26,8 @@ public class CardPaymentServiceTests : CommandTestsBase
     private readonly List<(int MessageId, string Caption)> _edits = [];
     private readonly List<string> _receiptCaptions = [];
     private CardPaymentOptions _options = null!;
+    // The gift promo is off in these tests (it ended before them) — the gift tests turn it on.
+    private Application.Gifts.GiftPromo _promo = new() { EndsAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc) };
     private long _nextTelegramId = 77_000_000;
 
     [SetUp]
@@ -35,6 +37,7 @@ public class CardPaymentServiceTests : CommandTestsBase
         _edits.Clear();
         _receiptCaptions.Clear();
         _options = Options();
+        _promo = new() { EndsAtUtc = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc) };
     }
 
     private static CardPaymentOptions Options(string keepOld = "") => new()
@@ -64,7 +67,8 @@ public class CardPaymentServiceTests : CommandTestsBase
             .Returns(Task.CompletedTask);
         return new CardPaymentService(Context, _options, new CardPaymentOwner(Owner),
             new PriceSchedule { RiseAtUtc = RiseAt }, new GrantProService(Context, NullLoggerFactory.Instance),
-            messenger.Object, NullLoggerFactory.Instance);
+            messenger.Object, NullLoggerFactory.Instance,
+            new Application.Gifts.GiftService(Context, _promo, NullLoggerFactory.Instance));
     }
 
     private async Task<User> Learner(Action<User>? setup = null)
@@ -519,5 +523,82 @@ public class CardPaymentServiceTests : CommandTestsBase
 
         (await Service().RemindOwnerAsync(BeforeRise.AddHours(12), CancellationToken.None)).ShouldBe(0);
         _texts.ShouldBeEmpty();
+    }
+
+    // ── Gift promo «Подари грузинский» ───────────────────────────────────────
+
+    private static readonly DateTime DuringPromo = new(2026, 12, 20, 10, 0, 0, DateTimeKind.Utc);
+
+    [Test]
+    public async Task A_gift_by_card_costs_the_gift_price_and_points_at_an_unpaid_gift()
+    {
+        _promo = new();
+        var user = await Learner();
+
+        var result = await Service().CreateAsync(user.TelegramId, SubscriptionPlan.Year, CardCurrency.Rub,
+            new CardGiftOrder("С праздником!", false), "Анна", "anna", DuringPromo, new Random(1), CancellationToken.None);
+
+        result.Outcome.ShouldBe(CreateCardPaymentOutcome.Created);
+        result.Request!.PriceRub.ShouldBe(1790);
+        var gift = await Context.GiftCodes.SingleAsync(g => g.Id == result.Request.GiftCodeId);
+        gift.PaidAtUtc.ShouldBeNull();
+        gift.Wish.ShouldBe("С праздником!");
+        gift.BuyerName.ShouldBe("Анна");
+    }
+
+    [Test]
+    public async Task During_the_promo_a_year_for_oneself_by_card_costs_no_more_than_the_gift_price()
+    {
+        _promo = new();
+
+        var rub = await Request(await Learner(), SubscriptionPlan.Year, DuringPromo);
+        var lari = (await Service().CreateAsync((await Learner()).TelegramId, SubscriptionPlan.HalfYear, CardCurrency.Gel,
+            "Анна", "anna", DuringPromo, new Random(1), CancellationToken.None)).Request!;
+
+        rub.PriceRub.ShouldBe(1790);
+        rub.GiftCodeId.ShouldBeNull();
+        lari.PriceRub.ShouldBe(33);
+    }
+
+    [Test]
+    public async Task After_the_promo_a_gift_by_card_is_refused()
+    {
+        var user = await Learner();
+
+        var result = await Service().CreateAsync(user.TelegramId, SubscriptionPlan.Year, CardCurrency.Rub,
+            new CardGiftOrder(null, false), "Анна", "anna", AfterRise, new Random(1), CancellationToken.None);
+
+        result.Outcome.ShouldBe(CreateCardPaymentOutcome.PromoOver);
+    }
+
+    [Test]
+    public async Task Approving_a_gift_paid_by_card_makes_the_code_work_and_gives_the_buyer_30_days()
+    {
+        _promo = new();
+        var user = await Learner();
+        var sut = Service();
+        var request = (await sut.CreateAsync(user.TelegramId, SubscriptionPlan.HalfYear, CardCurrency.Rub,
+            new CardGiftOrder(null, true), "Анна", "anna", DuringPromo, new Random(1), CancellationToken.None)).Request!;
+        (await sut.AttachReceiptAsync(user.TelegramId, new MemoryStream([1, 2, 3]), "r.jpg", ReceiptKind.Photo,
+            DuringPromo.AddMinutes(5), CancellationToken.None)).ShouldBe(ReceiptOutcome.Sent);
+        _receiptCaptions.Single().ShouldContain("подарок");
+
+        var decision = await Service().ApproveAsync(request.Id, Owner, DuringPromo.AddHours(1), CancellationToken.None);
+
+        decision.ShouldBe(CardPaymentDecision.Done);
+        var gift = await Context.GiftCodes.AsNoTracking().SingleAsync();
+        gift.PaidAtUtc.ShouldBe(DuringPromo.AddHours(1));
+        gift.PaymentChargeId.ShouldBe($"card:{request.Id}");
+        gift.Days.ShouldBe(180);
+        gift.OpensAtUtc.ShouldBe(Application.Gifts.GiftPromo.DefaultOpensAtUtc);
+        var buyer = await Context.Users.AsNoTracking().SingleAsync(u => u.Id == user.Id);
+        buyer.IsPro.ShouldBeTrue();
+        buyer.SubscribedUntil.ShouldBe(DuringPromo.AddHours(1).AddDays(30));
+        var payment = await Context.Payments.SingleAsync();
+        payment.PayloadId.ShouldBe("Gift_Pro_HalfYear");
+        payment.Currency.ShouldBe("RUB");
+        payment.PurchasedAtUtc.ShouldBe(DuringPromo);
+        _texts.ShouldContain(t => t.To == user.TelegramId && t.Text.Contains($"https://t.me/trale_bot?start=gift_{gift.Code}"));
+        _edits.Single().Caption.ShouldContain("Подтверждено");
     }
 }

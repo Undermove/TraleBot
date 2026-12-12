@@ -163,5 +163,6 @@ public static class CardCurrency
     public static string Symbol(string currency) => currency == Gel ? "₾" : "₽";
 }
 
-/// <summary>Who approves card payments: the bot owner (<c>BotConfiguration.OwnerTelegramId</c>).</summary>
-public record CardPaymentOwner(long TelegramId);
+/// <summary>Who approves card payments: the bot owner (<c>BotConfiguration.OwnerTelegramId</c>); and the bot's
+/// username, for the link of a gift paid by card.</summary>
+public record CardPaymentOwner(long TelegramId, string BotName = "trale_bot");

@@ -76,7 +76,8 @@ public static class DependencyInjection
         services.AddSingleton(configuration.GetSection(Application.CardPayments.CardPaymentOptions.Section)
             .Get<Application.CardPayments.CardPaymentOptions>() ?? new Application.CardPayments.CardPaymentOptions());
         services.AddSingleton(provider => new Application.CardPayments.CardPaymentOwner(
-            provider.GetRequiredService<BotConfiguration>().OwnerTelegramId is var owner and not 0 ? owner : DefaultOwnerTelegramId));
+            provider.GetRequiredService<BotConfiguration>().OwnerTelegramId is var owner and not 0 ? owner : DefaultOwnerTelegramId,
+            provider.GetRequiredService<BotConfiguration>().BotName));
         services.AddScoped<Application.CardPayments.ICardPaymentMessenger, TelegramCardPaymentMessenger>();
         // After the secrets above are registered: every log record is masked before it reaches a provider.
         services.AddLogSecretRedaction();

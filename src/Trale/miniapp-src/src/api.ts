@@ -264,7 +264,10 @@ export const api = {
     offerEndsAtUtc?: string | null
     /** Разовая скидка после ответа «Дорого» — до этого момента; null — скидки нет. */
     discountEndsAtUtc?: string | null
-    discountPercent?: number }>('/api/miniapp/plans'),
+    discountPercent?: number
+    /** Акция «Подари грузинский» — до этого момента; null — акции нет. */
+    giftPromoEndsAtUtc?: string | null
+    serverNowUtc?: string }>('/api/miniapp/plans'),
 
   purchase: (plan: string) =>
     request<{ ok: boolean; alreadyPro?: boolean; invoiceLink?: string }>('/api/miniapp/purchase', {
@@ -1236,4 +1239,64 @@ export const adminFeedback = {
   /** Один опрос: воронка и ответы по вопросам. segment — вариант первого вопроса: остальные вопросы считаются только у выбравших его. */
   survey: (key: string, segment?: string | null) =>
     request<AdminSurveyResultsDto>(`/api/admin/feedback/surveys/${encodeURIComponent(key)}${segment ? `?segment=${encodeURIComponent(segment)}` : ''}`)
+}
+
+// ---- Акция «Подари грузинский»: Pro в подарок (src/gift/). ----
+
+export interface GiftPromoDto {
+  active: boolean
+  endsAtUtc: string
+  /** Полночь Нового года по Тбилиси — подарок можно открыть только тогда. */
+  newYearUtc: string
+  canOpenAtNewYear: boolean
+  serverNowUtc: string
+  bonusDays: number
+  maxWishLength: number
+  plans: Array<{ id: 'HalfYear' | 'Year' | string; title: string; days: number; stars: number }>
+}
+
+export interface MyGiftDto {
+  id: string
+  code: string
+  link: string
+  plan: string
+  title: string
+  days: number
+  wish: string | null
+  opensAtUtc: string | null
+  paidAtUtc: string
+  redeemed: boolean
+}
+
+export type GiftRedeemStatus = 'redeemed' | 'already-yours' | 'not-yet' | 'own' | 'used' | 'not-found'
+
+export interface GiftRedeemDto {
+  status: GiftRedeemStatus
+  gift: {
+    fromName: string | null
+    plan: string
+    title: string
+    days: number
+    wish: string | null
+    opensAtUtc: string | null
+    /** Только своему подарку: ссылка, чтобы отправить её. */
+    link: string | null
+  } | null
+  accessUntilUtc: string | null
+  serverNowUtc: string
+}
+
+export const gifts = {
+  promo: () => request<GiftPromoDto>('/api/miniapp/gifts/promo'),
+  purchase: (plan: string, wish: string, openAtNewYear: boolean) =>
+    request<{ ok: boolean; invoiceLink?: string; giftId?: string }>('/api/miniapp/gifts/purchase', {
+      method: 'POST',
+      body: JSON.stringify({ plan, wish, openAtNewYear })
+    }),
+  mine: () => request<{ shareText: string; gifts: MyGiftDto[] }>('/api/miniapp/gifts/mine'),
+  redeem: (code: string) =>
+    request<GiftRedeemDto>('/api/miniapp/gifts/redeem', {
+      method: 'POST',
+      body: JSON.stringify({ code })
+    }),
 }

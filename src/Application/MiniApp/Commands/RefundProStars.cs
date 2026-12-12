@@ -42,7 +42,9 @@ public class RefundProStars : IRequest<RefundProStarsResult>
             {
                 payment = await dbContext.Payments
                     // Stars only: a card payment (RUB) is not refunded through Telegram.
-                    .Where(p => p.UserId == user.Id && p.RefundedAtUtc == null && p.Currency == "XTR")
+                    // Not a gift: refunding it would take the buyer's own Pro away (GiftService.PaymentPayloadPrefix).
+                    .Where(p => p.UserId == user.Id && p.RefundedAtUtc == null && p.Currency == "XTR"
+                                && !p.PayloadId.StartsWith("Gift_Pro_"))
                     .OrderByDescending(p => p.PurchasedAtUtc)
                     .FirstOrDefaultAsync(ct);
             }

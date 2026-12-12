@@ -1,3 +1,4 @@
+using Application.Gifts;
 using Application.MiniApp;
 using Application.MiniApp.Commands;
 using Application.Verbs;
@@ -72,6 +73,8 @@ public class StartCommand(
         var commandWithArgs = request.Text.Split(' ');
         var referralRecorded = false;
         string? verbsSectionTag = null;
+        // t.me/<bot>?start=gift_<code>: someone was given Pro (promo «Подари грузинский») — the button opens the gift.
+        string? giftCode = null;
         // The link is from a page of the site (seo_…): the button opens what the page was about. See SeoLanding.
         SeoLanding? landing = null;
         string? landingVerb = null;
@@ -83,7 +86,13 @@ public class StartCommand(
                 verbsSectionTag = RecordAcquisitionSourceService.Sanitize(arg);
             }
 
-            if (arg.StartsWith(ReferralPrefix, StringComparison.OrdinalIgnoreCase))
+            giftCode = GiftService.CodeFromLink(arg);
+            if (giftCode != null)
+            {
+                // The source is the gift as such, not its code: first touch only, as for any tag.
+                await acquisitionRecorder.ExecuteAsync(user!.Id, GiftSource, token);
+            }
+            else if (arg.StartsWith(ReferralPrefix, StringComparison.OrdinalIgnoreCase))
             {
                 if (long.TryParse(arg.AsSpan(ReferralPrefix.Length), out var referrerTelegramId))
                 {
@@ -137,6 +146,17 @@ public class StartCommand(
         var miniAppUrl = botConfig.MiniAppEnabled && !string.IsNullOrEmpty(botConfig.HostAddress)
             ? $"{botConfig.NormalizedHost()}/{miniAppQuery}"
             : null;
+
+        if (giftCode != null && miniAppUrl != null)
+        {
+            var giftUrl = $"{botConfig.NormalizedHost()}/?screen=gift-open&code={giftCode}";
+            await client.SendTextMessageAsync(
+                request.UserTelegramId,
+                GiftText(request.UserName, isNewUser),
+                replyMarkup: new InlineKeyboardMarkup(InlineKeyboardButton.WithWebApp("Открыть подарок", new WebAppInfo { Url = giftUrl })),
+                cancellationToken: token);
+            return;
+        }
 
         if (landing != null && miniAppUrl != null)
         {
@@ -248,6 +268,17 @@ $@"გამარჯობა снова, {request.UserName}! 👋
             cancellationToken: token);
 
         await client.SendQuizQuestion(request, sharedQuizCreated.FirstQuestion, token);
+    }
+
+    /// <summary>The acquisition source of whoever came by a gift link.</summary>
+    public const string GiftSource = "gift";
+
+    public static string GiftText(string? name, bool isNewUser)
+    {
+        var hello = string.IsNullOrWhiteSpace(name) ? "გამარჯობა!" : $"გამარჯობა, {name}!";
+        return isNewUser
+            ? $"{hello} Тебе подарили грузинский — Pro в TraleBot, мини-аппе для изучения грузинского.\n\nЖми кнопку и открывай подарок."
+            : $"{hello} Тебе подарок — Pro в TraleBot. Жми кнопку и открывай.";
     }
 
     private static bool ContainsArguments(string[] args)

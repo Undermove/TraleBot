@@ -210,3 +210,39 @@ test('?card=ge opens on the Georgian card', async ({ page }) => {
   await expect(page.getByRole('radio', { name: 'Грузинская карта (₾)' })).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByRole('radio', { name: /1 месяц/ })).toContainText('7 ₾')
 })
+
+test('during «Подари грузинский» Pro can be paid as a gift; once approved the page shows the link', async ({ page }) => {
+  const giftState = {
+    ...loggedIn,
+    giftPlans: [
+      { plan: 'HalfYear', title: '6 месяцев', currency: 'RUB', price: 990 },
+      { plan: 'Year', title: '1 год', currency: 'RUB', price: 1790 },
+    ],
+    giftPromo: { endsAtUtc: '2027-01-07T20:00:00Z', newYearUtc: '2026-12-31T20:00:00Z', canOpenAtNewYear: true },
+  }
+  let requested: unknown = null
+  await mock(page, giftState, {
+    '/api/pay/request': (route) => {
+      requested = route.request().postDataJSON()
+      return { ...giftState, transfer, request: { id: 'r3', plan: 'Year', planTitle: '1 год', currency: 'RUB', amount: '1790,37', status: 'pending', receiptSent: false, isGift: true } }
+    },
+  })
+  await page.goto('/pay')
+
+  await page.getByTestId('pay-for-gift').click()
+  await expect(page.getByRole('radio', { name: /1 год/ })).toContainText('1 790 ₽')
+  await expect(page.getByRole('radio', { name: /6 месяцев/ })).toContainText('990 ₽')
+  await page.getByTestId('pay-gift-wish').fill('С Новым годом!')
+  await page.getByTestId('pay-gift-newyear').check()
+  await shot(page, '6-gift-plans')
+  await page.getByRole('button', { name: 'Дальше' }).click()
+  expect(requested).toEqual({ plan: 'Year', currency: 'RUB', gift: true, wish: 'С Новым годом!', openAtNewYear: true })
+  await expect(page.getByText(/Переведите 1790,37 ₽/)).toBeVisible()
+
+  await page.unrouteAll({ behavior: 'ignoreErrors' })
+  await mock(page, { ...giftState, request: { id: 'r3', plan: 'Year', planTitle: '1 год', currency: 'RUB', amount: '1790,37', status: 'approved', receiptSent: true, isGift: true, giftLink: 'https://t.me/trale_bot?start=gift_AB3K9MZQ' } })
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Подарок оплачен' })).toBeVisible()
+  await expect(page.getByTestId('pay-gift-link')).toContainText('https://t.me/trale_bot?start=gift_AB3K9MZQ')
+  await shot(page, '7-gift-approved')
+})

@@ -62,6 +62,10 @@ import { courseSession } from './coursemap/session'
 import { buildLine, ownStationOf, withPassedExams } from './coursemap/line'
 import { loadLab } from './coursemap/lab/labState'
 import { shouldShowTodayIntro } from './today/TodayIntro'
+import GiftBuyScreen from './gift/GiftBuyScreen'
+import GiftOpenScreen from './gift/GiftOpenScreen'
+import { parseGiftLink } from './gift/giftLogic'
+import { onOpenGift } from './gift/promo'
 
 function isInsideTelegram(): boolean {
   if (new URLSearchParams(window.location.search).get('playwright') === '1') return true
@@ -107,6 +111,8 @@ export default function App() {
   const navigateRef = useRef<(s: Screen) => void>(() => {})
   navigateRef.current = navigate
   useEffect(() => onOpenLessonModule(moduleId => navigateRef.current({ kind: 'module', moduleId })), [])
+  // Баннер «Подари грузинский» в шторке покупки: шторку закрываем, открываем экран подарка.
+  useEffect(() => onOpenGift(() => { setPaywallFor(null); navigateRef.current({ kind: 'gift' }) }), [])
   const [catalog, setCatalog] = useState<CatalogDto | null>(null)
   const [authenticated, setAuthenticated] = useState(false)
   const [loadError, setLoadError] = useState(false)
@@ -224,9 +230,14 @@ export default function App() {
           ? { kind: 'survey', key: surveyKey }
           : null
         // ?screen=admin-… — экран админки; кто не владелец, тому сервер ничего не отдаст, и экран скажет «Нет доступа».
+        // ?screen=gift (кнопка рассылки), ?screen=gift-open&code=… (кнопка бота) или startapp=gift_<код> — подарок.
+        // Уровень не нужен: получатель часто совсем новенький, а знакомство он пройдёт после конверта.
+        const giftLink = meData?.authenticated
+          ? parseGiftLink(query, (window as any).Telegram?.WebApp?.initDataUnsafe?.start_param)
+          : null
         const adminScreen = meData?.authenticated ? parseAdminLink(query) : null
         if (adminScreen && isAdminScreen(adminScreen)) enterAdmin(adminScreen)
-        const deepLink = landingTarget ?? verbLink?.screen ?? reviewLink ?? adminScreen ?? feedbackLink ?? surveyLink ?? (hasLevel ? sectionLink ?? inviteLink ?? parseDeepLink(catalogData) : null)
+        const deepLink = landingTarget ?? verbLink?.screen ?? reviewLink ?? adminScreen ?? feedbackLink ?? surveyLink ?? giftLink ?? (hasLevel ? sectionLink ?? inviteLink ?? parseDeepLink(catalogData) : null)
         if (deepLink) {
           // Consume the params so a later refresh/back doesn't re-force the deep-link.
           // Адрес экрана админки остаётся в строке — его можно скопировать и открыть снова.
@@ -274,6 +285,22 @@ export default function App() {
   }
   const entryScreen = () => resolveEntryScreen({ hasLevel: userLevel !== null, progress, catalog: catalog!, level: userLevel })
 
+  /** «Начать первый урок» после подарка: новичок — обычное знакомство, кто учился — следующий урок. */
+  function startAfterGift() {
+    if (userLevel === null || !hasEarnedXp(progress)) { navigate(entryScreen()); return }
+    const next = findFirstLesson(catalog!, progress.completedLessons)
+    navigate(next ? lessonEntry(next.moduleId, next.lessonId, progress) : entryScreen())
+  }
+
+  /** Доступ поменялся не покупкой в шторке (подарок открыт, дарящему +30 дней): перечитать профиль. */
+  function refreshAccess() {
+    api.me().then((meData) => {
+      setIsPro(meData.isPro ?? false)
+      setIsTrialActive((meData as any).isTrialActive ?? false)
+      setTrialDaysLeft((meData as any).trialDaysLeft ?? 0)
+    }).catch(() => {})
+  }
+
   function handleProPurchaseSuccess() {
     api.me().then((meData) => {
       if (meData.isPro) {
@@ -320,6 +347,10 @@ export default function App() {
       }
       if (screen.kind === 'module' || screen.kind === 'exam') {
         setScreen({ kind: 'course' })
+      } else if (screen.kind === 'gift') {
+        setScreen(entryScreen())
+      } else if (screen.kind === 'gift-open') {
+        startAfterGift()
       } else if (screen.kind === 'profile' || screen.kind === 'daily') {
         setScreen({ kind: 'dashboard' })
       } else if (screen.kind === 'feedback') {
@@ -535,6 +566,10 @@ export default function App() {
           />
         )
       }
+      case 'gift':
+        return <GiftBuyScreen giftId={screen.giftId} onBack={() => navigate(entryScreen())} onPurchaseSuccess={refreshAccess} />
+      case 'gift-open':
+        return <GiftOpenScreen code={screen.code} onRedeemed={refreshAccess} onStart={startAfterGift} />
       case 'onboarding':
         return (
           <Onboarding

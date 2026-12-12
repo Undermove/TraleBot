@@ -5,6 +5,8 @@ import PaywallDeclineQuestion from './PaywallDeclineQuestion'
 import PaywallFollowUpSheet, { useCountdown } from './PaywallFollowUp'
 import { api, feedback, type PaywallFollowUp } from '../api'
 import { appEvents } from '../analytics/appEvents'
+import GiftBanner from '../gift/GiftBanner'
+import { openGift } from '../gift/promo'
 
 export type PaywallTrigger = 'module' | 'vocabulary_limit'
 
@@ -344,6 +346,11 @@ export default function ProPaywall({ trigger, onClose, onPurchaseSuccess, onAskQ
             </div>
           ) : (
           <>
+          {/* Акция «Подари грузинский»: баннер с отсчётом — тап закрывает шторку и открывает экран подарка */}
+          {state !== 'error' && !compact && (
+            <GiftBanner where="paywall" onOpen={() => { dismiss(); setTimeout(openGift, 230) }} />
+          )}
+
           {/* Mascot + gold star */}
           {!compact && <div className="flex flex-col items-center gap-2 pt-2">
             {state === 'error' ? (
