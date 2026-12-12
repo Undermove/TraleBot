@@ -239,7 +239,7 @@ function GiftReady({ gift, shareText, bonusDays, onMore, onBack }: {
   gift: MyGiftDto; shareText: string; bonusDays: number; onMore: () => void; onBack: () => void
 }) {
   const [copied, setCopied] = useState(false)
-  const cardUrl = `${window.location.origin}/gift/card.jpg`
+  const cardUrl = `${window.location.origin}/gift/card.jpg?v=2`
 
   function saveCard() {
     const tg = (window as any).Telegram?.WebApp

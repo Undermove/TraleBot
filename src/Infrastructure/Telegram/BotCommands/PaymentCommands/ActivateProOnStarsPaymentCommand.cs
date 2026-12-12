@@ -103,7 +103,7 @@ public class ActivateProOnStarsPaymentCommand(
         try
         {
             if (string.IsNullOrEmpty(botConfig.HostAddress)) throw new InvalidOperationException("no host for the card picture");
-            await client.SendPhotoAsync(request.UserTelegramId, InputFile.FromUri($"{botConfig.NormalizedHost()}/gift/card.jpg"),
+            await client.SendPhotoAsync(request.UserTelegramId, InputFile.FromUri($"{botConfig.NormalizedHost()}/gift/card.jpg?v=2"),
                 caption: caption, replyMarkup: button, cancellationToken: token);
         }
         catch (Exception e) when (e is not OperationCanceledException)
