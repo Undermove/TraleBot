@@ -328,10 +328,15 @@ const garlands = [];
 // ---- the name plates (DOM): they follow their place on the ground
 const TICK = '<svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.3L18.5 7"/></svg>';
 const plates = [];
+// the top of a puck stands ~40 units over the ground: a station plate hangs above it
+const PLATE_Z = 54, NEAR_PLATES = 3;
 const plate = (html, x, f, z, n = null) => { const e = labs.appendChild(el(`<div class="cm-lw cm-off">${html}</div>`)); const p = { e, lab: e.firstChild, x, f, z, n, on: false, w: 0, h: 0, sx: 0, sy: 0, k: 1 }; plates.push(p); return p; };
 plate('<span class="cm-lab cm-L cm-start">Старт</span>', 24, -12, 2);
 stations.forEach((n) => {
-  n.plate = plate(`<span class="cm-lab cm-C cm-st" data-st="${n.id}"><b>${n.d.ka}</b><span>${n.d.title}</span></span>`, n.px, n.f, 30, n);   // over the puck, not beside it: the houses and the boat stay in view
+  // over the puck, not beside it: the houses and the boat stay in view. High enough (z) to leave the number on the puck readable.
+  // The Georgian name is said once per station: on its first stop; the other stops of the station show only their part (line.ts).
+  const ka = n.id === progOf(n.d) ? `<b>${n.d.ka}</b>` : '';
+  n.plate = plate(`<span class="cm-lab cm-C cm-st${ka ? '' : ' cm-part'}" data-st="${n.id}">${ka}<span>${n.d.title}</span></span>`, n.px, n.f, PLATE_Z, n);
 });
 exams.forEach((n) => { const xf = n.lvl < 3 ? `<i class="cm-xf" aria-label="пересадка"><i style="border-color:${SEG[n.lvl].c}"></i><i style="border-color:${SEG[n.lvl + 1].c}"></i></i>` : ''; n.plate = plate(`<span class="cm-lab cm-L cm-ex"><b>${xf}Рубеж ${n.code}${TICK}</b><span></span></span>`, 40, n.f - 1, n.gate.ay - 34, n); });
 const measure = () => plates.forEach((p) => { p.w = p.lab.offsetWidth; p.h = p.lab.offsetHeight; });
@@ -1051,11 +1056,18 @@ function placePlates() {
   }
   // Stops stand close (line.ts), so far away their plates would pile up: a plate that covers a nearer one (or the selected arch)
   // steps aside until the camera comes closer. Nearer plates are bigger (k), they win. The selected station has no plate (map.css).
-  const shown = plates.filter((p) => p.on).sort((a, b) => (b.n === sel) - (a.n === sel) || b.k - a.k), kept = [];
+  // Only the nearest few station plates are named at all (NEAR_PLATES); the far ones are pucks with numbers. A plate never lies
+  // on the puck of another station, nearer or farther: every number on the line stays readable.
+  const shown = plates.filter((p) => p.on).sort((a, b) => (b.n === sel) - (a.n === sel) || b.k - a.k), kept = [], pucks = [];
+  for (const n of stations) { if (n === sel || n.f > cam.f + XFAR || !proj(n.px, n.f, 0) || py < HOR) continue; pucks.push({ n, r: [px - 19 * ps, py - 36 * ps, px + 19 * ps, py - 10 * ps] }); }   // the face of the puck, where its number is
+  const hits = (r, q) => r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3];
+  let named = 0;
   for (const p of shown) {
     if (p.n && p.n === sel && p.n.d.kind === 'station') { p.hid = false; p.e.style.opacity = p.op.toFixed(2); continue; }
     const w = (p.n && p.n === sel ? p.lab.offsetWidth : p.w) * p.k, h = p.h * p.k, side = p.side || 0, x0 = side > 0 ? p.sx : side < 0 ? p.sx - w : p.sx - w / 2;
-    const r = [x0 + 2, p.sy - h + 2, x0 + w - 2, p.sy - 2], hid = !!w && kept.some((q) => r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3]);
+    const st = p.n && p.n.d.kind === 'station', r = [x0 + 2, p.sy - h + 2, x0 + w - 2, p.sy - 2];
+    // only the NEAR_PLATES nearest stations may be named; one of them that does not fit stays unnamed, a farther one does not take its turn
+    const hid = !!w && ((st && named++ >= NEAR_PLATES) || kept.some((q) => hits(r, q)) || pucks.some((q) => q.n !== p.n && hits(r, q.r)));
     if (!hid) kept.push(r);
     p.hid = hid; p.e.style.opacity = hid ? '0' : p.op.toFixed(2);
   }
