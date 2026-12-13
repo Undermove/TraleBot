@@ -6,6 +6,11 @@ import type { CatalogDto, ModuleDto } from '../types'
 // лексика) стоят на улице станции отдельными домами — «старыми темами». Ни один модуль каталога не пропадает:
 // чего нет в таблице ниже, ложится на станцию FALLBACK_STATION и попадает в `unplaced` (см. тест line.test.ts).
 //
+// Остановки (13.12.2026): станция программы с большими модулями делится на несколько остановок по ~10–15 уроков, чтобы кружок
+// закрывался за одну-две недели при уроке в день. Модуль режется ровными кусками (STOP_MAX), остановка — это модуль или его часть.
+// Первая остановка носит id станции (на него завязаны память карты, аналитика и сценарии), следующие — `${id}-2`, `${id}-3`…
+// Уроки, их порядок и счёт внутри модуля (n) не меняются: меняется только то, на какой точке карты стоит урок.
+//
 // Названия станций и грузинские подписи — из прототипа (motion-lab …/course/_shared/line.js), подписи старых тем —
 // из ModuleMap.tsx. Новых грузинских слов здесь не добавлять.
 
@@ -14,8 +19,13 @@ export interface LineLesson { key: string; moduleId: string; moduleTitle: string
 export interface LineExit { id: string; title: string; ka: string; done: number; total: number }
 export interface LineStation {
   kind: 'station'
+  /** id остановки: у первой остановки станции — id станции, у следующих — `${station}-2`, `${station}-3`… */
   id: string
+  /** Станция программы (строка COURSE_LINE), к которой относится остановка. */
+  program: string
+  /** Номер остановки по всей линии — цифра на кружке. */
   n: number
+  /** У станции из одной остановки — название станции; иначе — модуль остановки («Алфавит · 2», «Кафе и рынок»). */
   title: string
   ka: string
   /** «Что я смогу» — одна строка карточки станции. */
@@ -55,6 +65,17 @@ export const COURSE_LINE: Def[] = [
   st('mind', 10, 'Моё мнение', 'ჩემი აზრი', 'поспорю и прочту газету', [], []),
   { exam: 'B2' },
 ]
+
+/** Больше стольких уроков на одной остановке не бывает: модуль длиннее делится на ровные части. */
+export const STOP_MAX = 15
+/** Модуль короче этого не стоит отдельной остановкой, если влезает к соседу слева: огрызков в 2–3 урока на карте нет. */
+export const STOP_MIN = 10
+
+/** Длины частей модуля из n уроков: ровные куски не длиннее STOP_MAX (31 → 11+10+10, 30 → 15+15, 11 → 11). */
+export function stopSizes(n: number): number[] {
+  const k = Math.max(1, Math.ceil(n / STOP_MAX)), base = Math.floor(n / k), extra = n % k
+  return Array.from({ length: k }, (_, i) => base + (i < extra ? 1 : 0))
+}
 
 /** Куда ложится модуль, которого нет в таблице: текущий передний край курса. */
 export const FALLBACK_STATION = 'city'
@@ -118,6 +139,7 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
   const codes = COURSE_LINE.flatMap((d) => ('exam' in d ? [d.exam] : []))
   const lastPassed = Math.max(-1, ...codes.map((c, i) => (passed.has(c) ? i : -1)))
   let level = 0
+  let stopN = 0
 
   const line: LineItem[] = [{ kind: 'start', id: 'start', title: 'Старт' }]
   for (const d of COURSE_LINE) {
@@ -127,33 +149,47 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
       continue
     }
     const closed = level <= lastPassed
-    const forced = overrides.forced?.[d.id]
-    const lessons: LineLesson[] = d.main.flatMap((id) => {
+    // остановки станции: каждый свой модуль — одна или несколько ровных частей подряд
+    const stops: { title: string; lessons: LineLesson[] }[] = []
+    for (const id of d.main) {
       const m = byId.get(id)
-      if (!m) return []
+      if (!m) continue
       const done = new Set(completedLessons[id] ?? [])
-      return m.lessons.map((l, i) => {
-        const key = lessonKey(id, l.id)
-        return { key, moduleId: id, moduleTitle: m.title, learn: skillsLine(id) ?? undefined, n: i + 1, lessonId: l.id, title: l.title, passed: closed || (forced ? key !== forced.except : done.has(l.id)) }
-      })
-    })
-    const open = lessons.length > 0
+      const all = m.lessons.map((l, i): LineLesson => ({ key: lessonKey(id, l.id), moduleId: id, moduleTitle: m.title, learn: skillsLine(id) ?? undefined, n: i + 1, lessonId: l.id, title: l.title, passed: done.has(l.id) }))
+      const prev = stops[stops.length - 1]
+      if (prev && all.length < STOP_MIN && prev.lessons.length + all.length <= STOP_MAX) { prev.title = `${prev.title} и ${m.title}`; prev.lessons.push(...all); continue }
+      const sizes = stopSizes(all.length)
+      let from = 0
+      sizes.forEach((size, k) => { stops.push({ title: sizes.length > 1 ? `${m.title} · ${k + 1}` : m.title, lessons: all.slice(from, from + size) }); from += size })
+    }
     // старые темы стоят на улице только у станций без своих уроков: где есть новые уроки, старые не показываем (решение юзера 11.12)
-    const olds = open ? [] : [...d.old, ...(d.id === FALLBACK_STATION ? unplaced : [])]
+    if (stops.length) {
+      stops.forEach((stop, k) => {
+        const id = k ? `${d.id}-${k + 1}` : d.id
+        const forced = overrides.forced?.[id]
+        const lessons = stop.lessons.map((l) => ({ ...l, passed: closed || (forced ? l.key !== forced.except : l.passed) }))
+        line.push({
+          kind: 'station', id, program: d.id, n: ++stopN, title: stops.length > 1 ? stop.title : d.title, ka: d.ka, can: d.can,
+          state: 'open', done: lessons.filter((l) => l.passed).length, total: lessons.length, lessons, exits: [],
+        })
+      })
+      continue
+    }
+    // станция без своих уроков: одна остановка, её уроки — старые темы на улице
+    const olds = [...d.old, ...(d.id === FALLBACK_STATION ? unplaced : [])]
     const exits = olds.flatMap((id) => { const m = byId.get(id); return m ? [exit(m)] : [] })
-    const done = lessons.filter((l) => l.passed).length
     line.push({
-      kind: 'station', id: d.id, n: d.n, title: d.title, ka: d.ka, can: d.can,
-      state: open ? 'open' : 'building',
+      kind: 'station', id: d.id, program: d.id, n: ++stopN, title: d.title, ka: d.ka, can: d.can,
+      state: 'building',
       // у станции без своих уроков «один урок впереди»: движку нужен ненулевой знаменатель, а пройденной она не считается
-      done: open ? done : closed ? 1 : 0, total: open ? lessons.length : 1,
-      lessons, exits,
+      done: closed ? 1 : 0, total: 1,
+      lessons: [], exits,
     })
   }
   return { line, unplaced }
 }
 
-/** Станция, для которой модуль — свой (его уроки стоят домами на её улице), а не старая тема. */
+/** Станция, для которой модуль — свой (его уроки стоят домами на её улице), а не старая тема. Её id — это id её первой остановки. */
 export function ownStationOf(moduleId: string): string | null {
   for (const d of COURSE_LINE) if (!('exam' in d) && d.main.includes(moduleId)) return d.id
   return null
