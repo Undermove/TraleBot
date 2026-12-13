@@ -286,6 +286,59 @@ public class AdminSectionsTests : TestBase
         (await Admin(HttpMethod.Get, "users/1")).Code.Should().Be(HttpStatusCode.NotFound);
     }
 
+    // ── Карта курса для одного человека ──────────────────────────────────────
+
+    private async Task<bool> MeSaysCourseMap(User person)
+    {
+        var (code, me) = await Call(person.TelegramId, HttpMethod.Get, "/api/miniapp/me");
+        code.Should().Be(HttpStatusCode.OK);
+        return me.GetProperty("courseMap").GetBoolean();
+    }
+
+    [Test]
+    public async Task The_owner_switches_the_course_map_on_and_off_for_one_person_and_the_mini_app_learns_it()
+    {
+        var person = await AddUser(10);
+        var other = await AddUser(10);
+
+        (await MeSaysCourseMap(person)).Should().BeFalse("off by default");
+        (await Get($"users/{person.TelegramId}")).GetProperty("courseMapEnabled").GetBoolean().Should().BeFalse();
+
+        for (var i = 0; i < 2; i++)
+        {
+            var (code, body) = await Admin(HttpMethod.Put, $"users/{person.TelegramId}/course-map", new { on = true });
+            code.Should().Be(HttpStatusCode.OK, "switching on again changes nothing and is not an error");
+            body.GetProperty("on").GetBoolean().Should().BeTrue();
+        }
+        (await MeSaysCourseMap(person)).Should().BeTrue();
+        (await Get($"users/{person.TelegramId}")).GetProperty("courseMapEnabled").GetBoolean().Should().BeTrue();
+        (await MeSaysCourseMap(other)).Should().BeFalse("only the chosen person gets the map");
+        var (_, me) = await Call(person.TelegramId, HttpMethod.Get, "/api/miniapp/me");
+        me.GetProperty("isOwner").GetBoolean().Should().BeFalse("the map brings none of the owner's tools");
+
+        (await Admin(HttpMethod.Put, $"users/{person.TelegramId}/course-map", new { on = false })).Code.Should().Be(HttpStatusCode.OK);
+        (await MeSaysCourseMap(person)).Should().BeFalse();
+        (await Admin(HttpMethod.Put, "users/1/course-map", new { on = true })).Code.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Test]
+    public async Task Nobody_but_the_owner_can_switch_the_course_map_on()
+    {
+        var person = await AddUser(10);
+        var paying = await AddUser(100, u => Subscribed(u, 20));
+
+        foreach (var who in new[] { person, paying })
+        {
+            (await Call(who.TelegramId, HttpMethod.Put, $"/api/admin/users/{person.TelegramId}/course-map", new { on = true }))
+                .Code.Should().Be(HttpStatusCode.NotFound);
+        }
+        using var anonymous = _app.CreateClient();
+        (await anonymous.PutAsJsonAsync($"/api/admin/users/{person.TelegramId}/course-map", new { on = true }))
+            .StatusCode.Should().Be(HttpStatusCode.NotFound);
+
+        (await MeSaysCourseMap(person)).Should().BeFalse();
+    }
+
     // ── Оплаты ───────────────────────────────────────────────────────────────
 
     [Test]

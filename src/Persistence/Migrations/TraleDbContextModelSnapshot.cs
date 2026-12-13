@@ -1190,6 +1190,9 @@ namespace Persistence.Migrations
                     b.Property<DateTime?>("BonusAccessUntilUtc")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("CourseMapEnabled")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("InitialLanguageSet")
                         .HasColumnType("boolean");
 

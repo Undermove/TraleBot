@@ -152,6 +152,7 @@ public static class DependencyInjection
         services.AddScoped<Gifts.GiftService>();
         services.AddScoped<CardPayments.ICardPaymentReminderService, CardPayments.CardPaymentReminderService>();
         services.AddScoped<RevokeProService>();
+        services.AddScoped<CourseMapAccessService>();
         services.AddScoped<BroadcastService>();
         services.AddScoped<BroadcastCampaignService>();
         services.AddScoped<Application.Feedback.UserFeedbackService>();

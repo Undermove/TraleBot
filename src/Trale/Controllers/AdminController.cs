@@ -518,6 +518,24 @@ public class AdminController : Controller
         return ok ? Ok(new { ok = true }) : NotFound(new { error = "user_not_found" });
     }
 
+    public class CourseMapRequest
+    {
+        public bool On { get; set; }
+    }
+
+    /// <summary>
+    /// Switches the new course map («Курс» as a map instead of the list of modules) on or off for one person,
+    /// on all their devices. Sets the value, so repeating the request changes nothing.
+    /// </summary>
+    [HttpPut("users/{telegramId:long}/course-map")]
+    public async Task<IActionResult> SetCourseMap(long telegramId, [FromBody] CourseMapRequest req,
+        [FromServices] CourseMapAccessService courseMap, CancellationToken ct)
+    {
+        if (!await IsOwnerAsync(ct)) return NotFound();
+        var found = await courseMap.ExecuteAsync(telegramId, req.On, ct);
+        return found ? Ok(new { ok = true, on = req.On }) : NotFound(new { error = "user_not_found" });
+    }
+
     public class TestReturnPushRequest
     {
         public string? ModuleName { get; set; }

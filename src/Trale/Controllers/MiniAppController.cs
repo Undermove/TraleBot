@@ -223,6 +223,8 @@ public class MiniAppController : Controller
             subscribedUntil = result.SubscribedUntil,
             hasAccess = result.IsPro || result.IsTrialActive,
             isOwner = result.IsOwner,
+            // The owner switched the new course map on for this person (admin user card) — on all their devices.
+            courseMap = result.CourseMap,
             onboardingHint = result.OnboardingHint,
             // A first-time visitor from a page of the site: what to open instead of the common first step (seoLanding.ts).
             landing = result.Landing == null ? null : new

@@ -78,6 +78,7 @@ public class GetUserDetailQuery(ITraleDbContext db)
             Access = GetAdminUsersQuery.AccessOf(user, now).ToString(),
             AccessUntilUtc = user.HasActivePro(now) ? user.SubscribedUntil : user.HasActiveTrial(now) ? user.TrialEndsAtUtc : null,
             NotificationsEnabled = user.NotificationsEnabled,
+            CourseMapEnabled = user.CourseMapEnabled,
             LastStudiedAtUtc = lastStudied,
             LessonsCompleted = lessons,
             QuizzesStarted = await db.Quizzes.CountAsync(q => q.UserId == user.Id, ct),
@@ -137,6 +138,8 @@ public class UserDetailDto
     /// <summary>When the access they have now ends; null — no access, or it never ends.</summary>
     public DateTime? AccessUntilUtc { get; init; }
     public bool NotificationsEnabled { get; init; }
+    /// <summary>The owner switched the new course map on for this person.</summary>
+    public bool CourseMapEnabled { get; init; }
     /// <summary>The latest dated trace of studying (<see cref="UserActivity"/>); null — none.</summary>
     public DateTime? LastStudiedAtUtc { get; init; }
     public int LessonsCompleted { get; init; }

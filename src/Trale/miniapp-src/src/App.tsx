@@ -124,6 +124,8 @@ export default function App() {
   const [trialDaysLeft, setTrialDaysLeft] = useState(0)
   const [shouldShowReferralExtensionCta, setShouldShowReferralExtensionCta] = useState(false)
   const [isOwner, setIsOwner] = useState(false)
+  // Владелец включил этому человеку карту курса в админке (флаг на сервере).
+  const [courseMapGranted, setCourseMapGranted] = useState(false)
   const [telegramId, setTelegramId] = useState<number | null>(null)
   const [showProSuccessToast, setShowProSuccessToast] = useState(false)
   const [vocabularyCount, setVocabularyCount] = useState<number>(0)
@@ -133,8 +135,8 @@ export default function App() {
   // Платный экран, куда человек шёл без доступа: поверх текущего экрана открыт экран покупки, после оплаты идём сюда.
   const [paywallFor, setPaywallFor] = useState<Screen | null>(null)
   useEffect(() => appEvents.screen(screen.kind), [screen.kind])
-  // Новая карта на вкладке «Курс»: только владельцу и только за его тумблером (coursemap/flag.ts).
-  const mapOn = courseMapOn(isOwner)
+  // Новая карта на вкладке «Курс»: владельцу — за его тумблером, остальным — если владелец включил (coursemap/flag.ts).
+  const mapOn = courseMapOn(isOwner, courseMapGranted)
   // «Что нового» про карту — один раз тем, кто учился до неё; после прошлого «что нового», а не вместе с ним.
   const [mapNews, setMapNews] = useState(false)
   useEffect(() => {
@@ -180,6 +182,7 @@ export default function App() {
           setTrialDaysLeft((meData as any).trialDaysLeft ?? 0)
           setShouldShowReferralExtensionCta((meData as any).shouldShowReferralExtensionCta ?? false)
           setIsOwner((meData as any).isOwner ?? false)
+          setCourseMapGranted(meData.courseMap ?? false)
           setTelegramId((meData as any).telegramId ?? null)
           setVocabularyCount((meData as any).vocabularyCount ?? 0)
           setOnboardingHint((meData as any).onboardingHint ?? null)

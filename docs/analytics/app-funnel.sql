@@ -55,3 +55,10 @@ ORDER BY first_day DESC, opens DESC;
 -- 3) Куда ходят: показы экранов и шторки покупки за период, разные люди.
 -- SELECT "Event", "Target", count(*) AS shows, count(DISTINCT "UserId") AS people
 -- FROM ev WHERE "Event" IN ('screen', 'paywall') GROUP BY 1, 2 ORDER BY people DESC;
+
+-- 4) Карта курса: нажатия на карте (tap cmap-*) — отдельно владелец и люди, которым он включил карту
+--    в админке (Users."CourseMapEnabled"). Список модулей событий cmap-* не шлёт.
+-- SELECT CASE WHEN u."TelegramId" = 309149393 THEN 'owner' WHEN u."CourseMapEnabled" THEN 'granted' ELSE 'other' END AS who,
+--        e."Target", count(*) AS taps, count(DISTINCT e."UserId") AS people
+-- FROM ev e JOIN "Users" u ON u."Id" = e."UserId"
+-- WHERE e."Event" = 'tap' AND e."Target" LIKE 'cmap-%' GROUP BY 1, 2 ORDER BY 1, taps DESC;
