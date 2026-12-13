@@ -4,6 +4,7 @@ import { api, adminSections, type AdminJobsDto } from '../api'
 import { adminBack } from '../admin/adminNav'
 import type { Screen } from '../types'
 import { courseMapToggle, setCourseMapToggle } from '../coursemap/flag'
+import Switch from '../components/admin/Switch'
 
 // «Система» — служебное: фоновые задачи, тестовые пуши самому себе и старая разовая рассылка по сегменту. Ничего здесь не уходит людям без отдельного подтверждения.
 
@@ -45,21 +46,17 @@ export default function AdminSystemScreen({ navigate }: Props) {
     <AdminPage title="Система" section="админка · ещё" onBack={() => navigate(adminBack())} phase={phase} onRetry={load} testId="admin-system">
       {jobs && (
         <>
-          <div className="mn-eyebrow mb-2">Новое — только тебе</div>
+          <div className="mn-eyebrow mb-2">Новое — тебе</div>
           <div className="jewel-tile px-4 py-3 mb-5" data-testid="system-course-map">
             <div className="relative z-[1] flex items-center gap-3">
               <div className="flex-1 min-w-0">
                 <div className="font-sans text-[15px] font-extrabold text-jewelInk leading-tight">Карта на вкладке «Курс»</div>
                 <div className="font-sans text-[12px] text-jewelInk-mid mt-0.5">
-                  Путешествие по Грузии вместо списка модулей. Видно только тебе и только в этом браузере; у всех остальных вкладка прежняя.
+                  Путешествие по Грузии вместо списка модулей. Тебе — по этому тумблеру и только в этом браузере. Другим людям карту включают в их карточке (Люди → человек).
                 </div>
               </div>
-              <button type="button" role="switch" aria-checked={courseMap} aria-label="Карта на вкладке «Курс»" data-testid="system-course-map-toggle"
-                onClick={() => { setCourseMapToggle(!courseMap); setCourseMap(!courseMap) }}
-                className={`relative shrink-0 w-[52px] h-[44px] flex items-center`}>
-                <span className={`block w-[52px] h-[30px] rounded-full border-[1.5px] border-jewelInk transition-colors ${courseMap ? 'bg-navy' : 'bg-cream-deep'}`} />
-                <span className="absolute top-[10px] w-[24px] h-[24px] rounded-full bg-white border-[1.5px] border-jewelInk transition-all" style={{ left: courseMap ? 25 : 3 }} />
-              </button>
+              <Switch on={courseMap} label="Карта на вкладке «Курс»" testId="system-course-map-toggle"
+                onChange={on => { setCourseMapToggle(on); setCourseMap(on) }} />
             </div>
           </div>
 

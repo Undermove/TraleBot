@@ -3,11 +3,13 @@ import AdminPage, { Empty, Figure, NavTile, phaseOf, type AdminPhase } from '../
 import { api, type AdminUserAccess, type AdminUserDetail } from '../api'
 import { ACCESS, PLAN, ago, dayYear, fmt, paymentAmount, sourceName, when } from '../admin/words'
 import { adminBack } from '../admin/adminNav'
+import Switch from '../components/admin/Switch'
 import type { Screen } from '../types'
 
 // Карточка человека: когда и откуда пришёл, какой у него доступ, чем занимался и когда в последний раз,
 // что платил, что отвечал в опросах — и переписка с ним (владелец может написать первым).
-// Выдать или отозвать подписку можно здесь же, с подтверждением.
+// Выдать или отозвать подписку можно здесь же, с подтверждением. Здесь же владелец включает человеку новую карту
+// на вкладке «Курс» — на сервере, на всех его устройствах.
 
 interface Props {
   telegramId: number
@@ -33,6 +35,12 @@ export default function AdminUserScreen({ telegramId, navigate }: Props) {
     setBusy(true)
     setNote(null)
     try { await act(); setNote(done); await load() } catch { setNote('Не получилось — попробуй ещё раз.') } finally { setBusy(false) }
+  }
+
+  async function setCourseMap(on: boolean) {
+    setBusy(true)
+    setNote(null)
+    try { await api.adminSetCourseMap(telegramId, on); await load() } catch { setNote('Не получилось — попробуй ещё раз.') } finally { setBusy(false) }
   }
 
   const access = (user?.access ? user.access[0].toLowerCase() + user.access.slice(1) : 'ended') as AdminUserAccess
@@ -66,6 +74,21 @@ export default function AdminUserScreen({ telegramId, navigate }: Props) {
               testId="user-write" name="Написать" about={user.writtenTexts ? `Переписка: текстов от человека — ${user.writtenTexts}` : 'Человек ещё ничего не писал — можно написать первым'}
               onOpen={() => navigate({ kind: 'admin-feedback', view: { thread: telegramId } })}
             />
+          </div>
+
+          <div className="jewel-tile px-4 py-3 mb-5" data-testid="user-course-map">
+            <div className="relative z-[1] flex items-center gap-3">
+              <div className="flex-1 min-w-0">
+                <div className="font-sans text-[15px] font-extrabold text-jewelInk leading-tight">Карта курса</div>
+                <div className="font-sans text-[12px] text-jewelInk-mid mt-0.5">
+                  {user.courseMapEnabled
+                    ? 'На вкладке «Курс» у человека карта вместо списка модулей — на всех его устройствах.'
+                    : 'На вкладке «Курс» у человека список модулей. Включи — увидит карту при следующем открытии.'}
+                </div>
+              </div>
+              <Switch on={user.courseMapEnabled ?? false} label="Карта курса" testId="user-course-map-toggle" disabled={busy}
+                onChange={on => void setCourseMap(on)} />
+            </div>
           </div>
 
           <div className="mn-eyebrow mb-2">Чем занимался</div>

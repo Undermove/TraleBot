@@ -1,5 +1,6 @@
-// Новая карта на вкладке «Курс» — пока только владельцу и только если он сам включил её тумблером
-// (админка → «Ещё» → «Система»). Всем остальным и по умолчанию — прежний список модулей (Dashboard).
+// Новая карта на вкладке «Курс» — владельцу, если он сам включил её тумблером (админка → «Ещё» → «Система»),
+// и тем, кому владелец включил её в карточке человека в админке (флаг на сервере, приходит в /me как courseMap,
+// действует на всех устройствах человека). Всем остальным — прежний список модулей (Dashboard).
 //
 // Сборка стенда (VITE_COURSE_LAB=1, см. scripts/local-stand/README.md) включает карту владельцу сразу.
 // Для e2e: ?coursemap=1 / ?coursemap=0 в адресе перекрывают тумблер на время сессии (тоже только владельцу).
@@ -29,9 +30,12 @@ export function setCourseMapToggle(on: boolean) {
   try { localStorage.setItem(KEY, on ? '1' : '0') } catch { /* нет хранилища — останется выключенной */ }
 }
 
-/** Показывать ли карту вместо списка модулей. */
-export function courseMapOn(isOwner: boolean): boolean {
-  if (!isOwner) return false
+/**
+ * Показывать ли карту вместо списка модулей — единственная точка решения.
+ * Владелец — по своему тумблеру (и ?coursemap); остальные — по флагу, который владелец поставил им на сервере.
+ */
+export function courseMapOn(isOwner: boolean, grantedByOwner: boolean): boolean {
+  if (!isOwner) return grantedByOwner
   if (forced === '1') return true
   if (forced === '0') return false
   return courseMapToggle()

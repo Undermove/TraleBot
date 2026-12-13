@@ -16,7 +16,7 @@ import AdminBroadcastsScreen from '../AdminBroadcastsScreen'
 
 vi.mock('../../api', async () => ({
   ...(await vi.importActual<typeof import('../../api')>('../../api')),
-  api: { adminUserDetail: vi.fn(), adminGrantPro: vi.fn(), adminRevokePro: vi.fn(), adminStats: vi.fn(), adminSignups: vi.fn() },
+  api: { adminUserDetail: vi.fn(), adminGrantPro: vi.fn(), adminRevokePro: vi.fn(), adminSetCourseMap: vi.fn(), adminStats: vi.fn(), adminSignups: vi.fn() },
   adminSections: { overview: vi.fn(), users: vi.fn(), payments: vi.fn(), jobs: vi.fn() },
   adminCampaigns: { list: vi.fn(), audiences: vi.fn(), prepare: vi.fn(), send: vi.fn(), status: vi.fn() }
 }))
@@ -250,6 +250,35 @@ describe('AdminUserScreen', () => {
     await userEvent.click(within(screen.getByTestId('user-grant')).getByRole('button', { name: '1 год' }))
     await waitFor(() => expect(screen.getByTestId('user-note').textContent).toBe('Выдано: 1 год.'))
     expect(api.adminGrantPro).toHaveBeenCalledWith(5000000100, 'Year')
+  })
+
+  it('the owner switches the course map on for the person and off again; the switch shows what the server says', async () => {
+    api.adminUserDetail.mockResolvedValueOnce({ ...card, courseMapEnabled: false }).mockResolvedValueOnce({ ...card, courseMapEnabled: true })
+      .mockResolvedValueOnce({ ...card, courseMapEnabled: false })
+    api.adminSetCourseMap.mockResolvedValue({ ok: true, on: true })
+    render(<AdminUserScreen telegramId={5000000100} navigate={navigate} />)
+
+    const toggle = await screen.findByTestId('user-course-map-toggle')
+    expect(toggle.getAttribute('aria-checked')).toBe('false')
+    expect(screen.getByTestId('user-course-map').textContent).toContain('список модулей')
+    await userEvent.click(toggle)
+    expect(api.adminSetCourseMap).toHaveBeenLastCalledWith(5000000100, true)
+    await waitFor(() => expect(screen.getByTestId('user-course-map-toggle').getAttribute('aria-checked')).toBe('true'))
+    expect(screen.getByTestId('user-course-map').textContent).toContain('на всех его устройствах')
+
+    await userEvent.click(screen.getByTestId('user-course-map-toggle'))
+    expect(api.adminSetCourseMap).toHaveBeenLastCalledWith(5000000100, false)
+    await waitFor(() => expect(screen.getByTestId('user-course-map-toggle').getAttribute('aria-checked')).toBe('false'))
+  })
+
+  it('says so when the course map could not be switched', async () => {
+    api.adminUserDetail.mockResolvedValue({ ...card, courseMapEnabled: false })
+    api.adminSetCourseMap.mockRejectedValue(new Error('500'))
+    render(<AdminUserScreen telegramId={5000000100} navigate={navigate} />)
+
+    await userEvent.click(await screen.findByTestId('user-course-map-toggle'))
+    await waitFor(() => expect(screen.getByTestId('user-note').textContent).toBe('Не получилось — попробуй ещё раз.'))
+    expect(screen.getByTestId('user-course-map-toggle').getAttribute('aria-checked')).toBe('false')
   })
 })
 

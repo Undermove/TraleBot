@@ -84,6 +84,7 @@ public class GetMiniAppProfile : IRequest<GetMiniAppProfileResult>
                 SubscribedUntil = user.SubscribedUntil,
                 IsOwner = isOwner,
                 NotificationsEnabled = user.NotificationsEnabled,
+                CourseMap = user.CourseMapEnabled,
                 OnboardingHint = onboardingHint,
                 UiHintsSeen = OnboardingState.UiHintsSeen(progress.OnboardingHintsJson)
             };
@@ -110,6 +111,8 @@ public class GetMiniAppProfileResult
     public DateTime? SubscribedUntil { get; init; }
     public bool IsOwner { get; init; }
     public bool NotificationsEnabled { get; init; }
+    /// <summary>The owner switched the course map on for this person (see <see cref="Domain.Entities.User.CourseMapEnabled"/>).</summary>
+    public bool CourseMap { get; init; }
     /// <summary>Active contextual-onboarding hint key for this user, or null. See Application.Onboarding.</summary>
     public string? OnboardingHint { get; init; }
 

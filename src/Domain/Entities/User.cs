@@ -37,6 +37,11 @@ public class User
     // toggled from the mini-app Profile. The daily-return dispatch skips users
     // who turn this off.
     public bool NotificationsEnabled { get; set; } = true;
+    /// <summary>
+    /// The owner switched on the new course map (the «Курс» tab as a map instead of the list of modules)
+    /// for this person from the admin user card. Off by default; the owner himself uses his own toggle.
+    /// </summary>
+    public bool CourseMapEnabled { get; set; }
     public DateTime? ProPurchasedAtUtc { get; set; }
     public SubscriptionPlan? SubscriptionPlan { get; set; }
 
