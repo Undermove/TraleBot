@@ -485,11 +485,10 @@ test.describe('Подарок дня → занятие → распаковка
     await page.getByTestId('gift-reveal-close').click()
     await page.getByTestId('gift-done').click()
     await expect(page.getByTestId('daily-finale')).toBeVisible()
-    await expect(page.getByTestId('daily-finale-say')).toContainText('пройди новое и получи второй подарок')
-    await expect(page.getByTestId('daily-second').getByRole('button')).toHaveText('Пройди новое и получи второй подарок')
-    // «Новое» здесь — формы глагола: оно никуда не делось, просто ссылкой под кнопкой.
-    await expect(page.getByTestId('daily-offer-link')).toBeVisible()
-    await page.getByTestId('daily-second').getByRole('button').click()
+    // «Новое» (здесь формы глагола) и есть дорога ко второму подарку: главная кнопка ведёт на него, отдельной кнопки про урок нет.
+    await expect(page.getByTestId('daily-offer')).toHaveAttribute('data-kind', 'forms')
+    await expect(page.getByTestId('daily-second')).toHaveCount(0)
+    await page.getByTestId('daily-finale').getByRole('button', { name: CLEAN.offer.button }).click()
     await expect(page.getByTestId('daily-finale')).toHaveCount(0)
   })
 

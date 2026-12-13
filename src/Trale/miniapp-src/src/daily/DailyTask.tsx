@@ -220,8 +220,8 @@ function Finale({ task, onOffer, onHome, onExtra, extraState, second }: {
   const errors = result?.errors ?? 0
   const extras = task.extras ?? 0
   const offer = task.offer && !task.offerTaken ? task.offer : null
-  // «Новое» — урок курса: он и есть дорога ко второму подарку. Иначе главная кнопка — урок за подарком, «новое» — ссылкой.
-  const lead = second && offer?.kind !== 'lesson' ? second : null
+  // «Новое» (урок, формы, проверка) — и есть дорога ко второму подарку: главная кнопка ведёт на него. Подарок уже готов или «нового» нет — главная кнопка про подарок или следующий урок курса.
+  const lead = second && (second.ready || !offer) ? second : null
   const extraLabel = `Сыграть ещё раунд · +${EXTRA_XP} опыта`
   const say = extraState === 'none' ? 'На сегодня повторено всё, что открыто. Завтра будет новое задание.'
     : extraState === 'failed' ? 'Связь пропала, раунд не загрузился. Нажми ещё раз.'
