@@ -329,16 +329,25 @@ const garlands = [];
 const TICK = '<svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.3L18.5 7"/></svg>';
 const plates = [];
 // the top of a puck stands ~40 units over the ground: a station plate hangs above it
-const PLATE_Z = 54, NEAR_PLATES = 3;
+// A station plate stands BESIDE its puck, level with its face, with a little tail pointing at it (map.css .cm-side): on the side
+// away from the line, or on the other one when that side is taken. SIDE_X — from the centre of the puck to the tail, SIDE_Z — its face.
+const SIDE_X = 31, SIDE_Z = 28, NEAR_PLATES = 6, TAIL = 7;
 const plate = (html, x, f, z, n = null) => { const e = labs.appendChild(el(`<div class="cm-lw cm-off">${html}</div>`)); const p = { e, lab: e.firstChild, x, f, z, n, on: false, w: 0, h: 0, sx: 0, sy: 0, k: 1 }; plates.push(p); return p; };
 plate('<span class="cm-lab cm-L cm-start">Старт</span>', 24, -12, 2);
 stations.forEach((n) => {
-  // over the puck, not beside it: the houses and the boat stay in view. High enough (z) to leave the number on the puck readable.
   // The Georgian name is said once per station: on its first stop; the other stops of the station show only their part (line.ts).
   const ka = n.id === progOf(n.d) ? `<b>${n.d.ka}</b>` : '';
-  n.plate = plate(`<span class="cm-lab cm-C cm-st${ka ? '' : ' cm-part'}" data-st="${n.id}">${ka}<span>${n.d.title}</span></span>`, n.px, n.f, PLATE_Z, n);
+  n.plate = plate(`<span class="cm-lab cm-L cm-st cm-side${ka ? '' : ' cm-part'}" data-st="${n.id}">${ka}<span>${n.d.title}</span></span>`, n.px, n.f, SIDE_Z, n);
+  n.plate.side = 1; n.plate.pref = n.px >= n.x ? 1 : -1;   // the line runs through n.x: the free side of the puck is the other one
 });
 exams.forEach((n) => { const xf = n.lvl < 3 ? `<i class="cm-xf" aria-label="пересадка"><i style="border-color:${SEG[n.lvl].c}"></i><i style="border-color:${SEG[n.lvl + 1].c}"></i></i>` : ''; n.plate = plate(`<span class="cm-lab cm-L cm-ex"><b>${xf}Рубеж ${n.code}${TICK}</b><span></span></span>`, 40, n.f - 1, n.gate.ay - 34, n); });
+// where a plate is on screen [x0, y0, x1, y1]: a station plate is centred on its anchor vertically (beside its puck), others stand on it
+function plateRect(p, side = p.side, sx = p.sx, sy = p.sy) {
+  const w = p.w * p.k, h = p.h * p.k;
+  if (p.lab.classList.contains('cm-side')) { const t = TAIL * p.k, x0 = side > 0 ? sx + t : sx - t - w; return [x0, sy - h / 2, x0 + w, sy + h / 2]; }
+  const x0 = side > 0 ? sx : side < 0 ? sx - w : sx - w / 2;
+  return [x0, sy - h, x0 + w, sy];
+}
 const measure = () => plates.forEach((p) => { p.w = p.lab.offsetWidth; p.h = p.lab.offsetHeight; });
 // an exam that can be taken right now (opts.exams — its codes); the other arches are just the border of a level
 const examOpen = (d) => Array.isArray(opts.exams) && opts.exams.includes(d.code);
@@ -416,7 +425,10 @@ function paintBoard(n, dir = 1, soft = false) {
     const k = left(d);
     big = d.ka; ru = d.title;
     const say = SAY[d.program || d.id] || [cap(d.can.split(' ')[0]), d.can.split(' ').slice(1).join(' ')];
-    can = k ? words(say[0], say[1]) : words('Уже умею:', d.can);
+    // a stop says what this part of the module gives (line.ts learn); a station without lessons of its own — the line of the station
+    const list = (a) => a.join('; ');   // the skills have their own commas and «и» inside: «заказать еду и попросить счёт; купить на рынке…»
+    // the card has two lines: the first two skills (the street lists the rest)
+    can = d.learn && d.learn.length ? words(k ? 'Научишься' : 'Уже умеешь', list(d.learn.slice(0, 2))) : k ? words(say[0], say[1]) : words('Уже умею:', d.can);
     if (isOpen(n)) { btn = { t: k === 0 ? 'Повторить' : d.done === 0 ? 'Начать' : `Урок ${d.done + 1}`, n: `${d.done} из ${d.total}`, cls: '' }; p = d.done / d.total; }
     else {
       // no lessons of its own: the themes on its street are its lessons
@@ -526,7 +538,7 @@ function pick(cx, cy) {
   let best = null, bs = 1e9;
   const tryRect = (x0, y0, x1, y1, ref, bias = 0) => { const dx = Math.max(x0 - cx, 0, cx - x1), dy = Math.max(y0 - cy, 0, cy - y1), d = Math.hypot(dx, dy); if (d > 22) return; const sc = d * 3 + 0.1 * Math.hypot((x0 + x1) / 2 - cx, (y0 + y1) / 2 - cy) + bias; if (sc < bs) { bs = sc; best = ref; } };
   const lo = LO, hi = cam.f + 2100;
-  for (const p of plates) { if (!p.on || p.hid || !p.n) continue; const w = p.w * p.k, h = p.h * p.k, c = p.lab.classList, x0 = c.contains('cm-L') ? p.sx : c.contains('cm-R') ? p.sx - w : p.sx - w / 2; tryRect(x0, p.sy - h, x0 + w, p.sy, { id: p.n.id }, -4 - p.k * 12); }
+  for (const p of plates) { if (!p.on || p.hid || !p.n) continue; const r = plateRect(p); tryRect(r[0], r[1], r[2], r[3], { id: p.n.id }, -4 - p.k * 12); }
   for (const o of statics) {
     if (o.f < lo || o.f > hi || !proj(o.x, o.f, 0) || py < HOR + 24 || py > CH + 60) continue;
     if (o.kind === 'S') tryRect(px - 27 * ps, py - 40 * ps, px + 27 * ps, py + 6 * ps, { id: o.n.id }, -4);
@@ -536,7 +548,19 @@ function pick(cx, cy) {
   }
   return best;
 }
-view.addEventListener('click', (e) => { const r = view.getBoundingClientRect(), hit = pick(e.clientX - r.left, e.clientY - r.top); if (!hit) return; if (hit.toy) poke(hit.toy); else go(hit.id); });
+const tapAt = (x, y) => { const r = view.getBoundingClientRect(), hit = pick(x - r.left, y - r.top); if (!hit) return; if (hit.toy) poke(hit.toy); else go(hit.id); };
+// A tap is read from the pointer itself, not from `click`: iOS drops the click of a touch that stopped a flying scroll, or that came
+// while the camera was still gliding (we move scrollTop), or when the finger slid a few pixels — the tap «did not take».
+// A real swipe is not a tap: the scroller takes it and sends pointercancel. `click` stays for the mouse and the keyboard.
+let tap0 = null, tapped = 0;
+view.addEventListener('pointerdown', (e) => { tap0 = e.isPrimary && e.button <= 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() } : null; }, { passive: true });
+view.addEventListener('pointercancel', () => { tap0 = null; }, { passive: true });
+view.addEventListener('pointerup', (e) => {
+  const t = tap0; tap0 = null;
+  if (!t || t.id !== e.pointerId || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 16 || performance.now() - t.t > 800) return;
+  tapped = performance.now(); tapAt(t.x, t.y);
+}, { passive: true });
+view.addEventListener('click', (e) => { if (performance.now() - tapped < 700) return; tapAt(e.clientX, e.clientY); });
 ['wheel', 'touchstart'].forEach((ev) => view.addEventListener(ev, () => { camGoal = null; }, { passive: true }));
 listen(window, 'pointerdown', () => sound.unlock(), { passive: true });
 $('snd').addEventListener('click', (e) => { sound.unlock(); sound.setOn(!sound.on); e.currentTarget.classList.toggle('cm-mute', !sound.on); e.currentTarget.setAttribute('aria-pressed', String(sound.on)); if (sound.on) sound.note(4); if (opts.onSound) opts.onSound(sound.on); });
@@ -1047,30 +1071,40 @@ function placePlates() {
     const ok = proj(p.x, p.f, p.z) && ps > 0.27 && py > HOR + 26 && py < CH + 80 && px > -160 && px < VW + 160 && where === 'map';
     if (ok !== p.on) { p.on = ok; p.e.classList.toggle('cm-off', !ok); }
     if (!ok) continue;
-    const k = clamp(ps * 1.02, 0.46, p.n && p.n.gate ? 0.86 : p.n ? 0.8 : 1.04), v = p.n ? p.n.bump.value : 0;
+    const k = clamp(ps * 1.02, 0.46, p.n && p.n.gate ? 0.86 : p.n ? 0.8 : 1.04);
     if (p.side === undefined && p.lab) p.side = p.lab.classList.contains('cm-R') ? -1 : p.lab.classList.contains('cm-L') ? 1 : 0;
+    p.k = k; p.op = clamp((ps - 0.27) / 0.08);
+    if (p.lab.classList.contains('cm-side')) { p.ay = py; continue; }   // a station plate: its side is chosen below
     if (p.w) { const w = (p.n && p.n === sel ? p.lab.offsetWidth : p.w) * k; if (p.side > 0) px = Math.min(px, VW - 6 - w); else if (p.side < 0) px = Math.max(px, 6 + w); else px = clamp(px, 6 + w / 2, VW - 6 - w / 2); }   // a plate never leaves the screen sideways
-    p.sx = px; p.sy = py; p.k = k;
-    p.e.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) scale(${(k * (1 + v * 0.02)).toFixed(4)}) rotate(${(v * 0.7).toFixed(2)}deg)`;
-    p.op = clamp((ps - 0.27) / 0.08);
+    p.sx = px; p.sy = py;
   }
-  // Stops stand close (line.ts), so far away their plates would pile up: a plate that covers a nearer one (or the selected arch)
-  // steps aside until the camera comes closer. Nearer plates are bigger (k), they win. The selected station has no plate (map.css).
-  // Only the nearest few station plates are named at all (NEAR_PLATES); the far ones are pucks with numbers. A plate never lies
-  // on the puck of another station, nearer or farther: every number on the line stays readable.
-  const shown = plates.filter((p) => p.on).sort((a, b) => (b.n === sel) - (a.n === sel) || b.k - a.k), kept = [], pucks = [];
-  for (const n of stations) { if (n === sel || n.f > cam.f + XFAR || !proj(n.px, n.f, 0) || py < HOR) continue; pucks.push({ n, r: [px - 19 * ps, py - 36 * ps, px + 19 * ps, py - 10 * ps] }); }   // the face of the puck, where its number is
+  // Every station near enough is named (the NEAR_PLATES nearest and always the selected one), and its plate is clearly its own:
+  // beside the puck, with a tail. A plate never lies on the face of a puck (every number stays readable) nor on a nearer plate;
+  // when its own side is taken it tries the other side, and only when both are taken it waits until the camera comes closer.
+  const pucks = [];
+  for (const n of stations) { if (n.f > cam.f + XFAR || !proj(n.px, n.f, 0) || py < HOR) continue; pucks.push({ n, r: [px - 21 * ps, py - 38 * ps, px + 21 * ps, py - 8 * ps] }); }   // the face of the puck, where its number is
   const hits = (r, q) => r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3];
+  const free = (p, r) => r[0] > 4 && r[2] < VW - 4 && r[1] > HOR + 20 && !kept.some((q) => hits(r, q)) && !pucks.some((q) => q.n !== p.n && hits(r, q.r));
+  const shown = plates.filter((p) => p.on && p.w).sort((a, b) => (b.n === sel) - (a.n === sel) || b.k - a.k), kept = [];
   let named = 0;
   for (const p of shown) {
-    if (p.n && p.n === sel && p.n.d.kind === 'station') { p.hid = false; p.e.style.opacity = p.op.toFixed(2); continue; }
-    const w = (p.n && p.n === sel ? p.lab.offsetWidth : p.w) * p.k, h = p.h * p.k, side = p.side || 0, x0 = side > 0 ? p.sx : side < 0 ? p.sx - w : p.sx - w / 2;
-    const st = p.n && p.n.d.kind === 'station', r = [x0 + 2, p.sy - h + 2, x0 + w - 2, p.sy - 2];
-    // only the NEAR_PLATES nearest stations may be named; one of them that does not fit stays unnamed, a farther one does not take its turn
-    const hid = !!w && ((st && named++ >= NEAR_PLATES) || kept.some((q) => hits(r, q)) || pucks.some((q) => q.n !== p.n && hits(r, q.r)));
-    if (!hid) kept.push(r);
-    p.hid = hid; p.e.style.opacity = hid ? '0' : p.op.toFixed(2);
+    let r = null;
+    if (p.lab.classList.contains('cm-side')) {
+      const n = p.n;
+      if (n === sel || named < NEAR_PLATES) {
+        for (const side of [p.pref, -p.pref]) {
+          if (!proj(n.px + side * SIDE_X, n.f, SIDE_Z)) continue;
+          const c = plateRect(p, side, px, py);
+          if (free(p, c)) { r = c; if (side !== p.side) { p.side = side; p.lab.classList.toggle('cm-L', side > 0); p.lab.classList.toggle('cm-R', side < 0); } p.sx = px; p.sy = py; break; }
+        }
+        if (n !== sel) named++;
+      }
+    } else { const c = plateRect(p); if (free(p, c)) r = c; }
+    p.hid = !r;
+    if (r) { kept.push(r); const v = p.n ? p.n.bump.value : 0; p.e.style.transform = `translate3d(${p.sx.toFixed(1)}px,${p.sy.toFixed(1)}px,0) scale(${(p.k * (1 + v * 0.02)).toFixed(4)}) rotate(${(v * 0.7).toFixed(2)}deg)`; }
+    p.e.style.opacity = r ? p.op.toFixed(2) : '0';
   }
+  for (const p of plates) if (p.on && !p.w) p.e.style.opacity = '0';
 }
 function placeCars(dt) {
   const c = T.c;
@@ -1096,7 +1130,8 @@ const hooks = {
     for (const fy of [0.45, 0.3, 0.6, 0.75, 0.15]) for (const fx of [0, -0.18, 0.18]) { const p = onScreen(x + fx * w * k, y - fy * h * k), hit = p && pick(p[0], p[1]); if (hit && hit.toy === name) return p; } return null; },
   toyState: (name) => ({ t: toys[name].st.t, w: toys[name].st.w || 0 }),
   // where to tap a node: its plate, its puck, its gate, or a house of its quarter
-  point: (id) => { const n = N[id]; if (!n || !n.plate || !n.plate.on || n.plate.hid) return null; const p = n.plate, c = p.lab.classList, w = p.w * p.k, h = p.h * p.k; return onScreen(c.contains('cm-L') ? p.sx + w / 2 : c.contains('cm-R') ? p.sx - w / 2 : p.sx, p.sy - h / 2); },
+  point: (id) => { const n = N[id]; if (!n || !n.plate || !n.plate.on || n.plate.hid) return null; const r = plateRect(n.plate); return onScreen((r[0] + r[2]) / 2, (r[1] + r[3]) / 2); },
+  plateSide: (id) => { const n = N[id]; return n && n.plate && n.plate.on && !n.plate.hid ? n.plate.side : 0; },
   puck: (id) => { const n = N[id]; return n && n.px !== undefined && proj(n.px, n.f, 14) ? onScreen(px, py) : null; },
   gate: (code) => { const n = N[`exam-${code}`]; return n && proj(-62, n.f, 30) ? onScreen(px, py) : null; },
   house: (id) => { const n = N[id]; if (!n) return null; for (const it of n.items) { if (it.tree || !proj(it.x, it.f, 10) || ps < 0.34) continue; const p = onScreen(px, py); if (p && pick(p[0], p[1]) && pick(p[0], p[1]).id === id) return p; } return null; },

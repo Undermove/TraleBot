@@ -211,6 +211,44 @@ test('карта: станция показывает настоящий про�
   await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-open', 'cmap-station-day', 'cmap-street-before']))
 })
 
+// Тап, который iOS не превращает в click (палец съехал на несколько точек, или тап пришёл, пока камера ещё едет):
+// карта читает тап из pointerdown/pointerup сама. Табличка точки тоже ведёт к своей точке. Карточка говорит, чему научит точка.
+test('карта: тап со сдвигом пальца и во время езды попадает в точку; табличка ведёт к своей точке', async ({ page }) => {
+  await setup(page)
+  await openMap(page)
+  const board = page.getByTestId('course-map-board')
+  // только pointer-события, без click — как на iOS, когда click съеден; палец съехал на 9 px
+  const tapNoClick = async (x: number, y: number, dx = 9) => page.evaluate(([x, y, dx]) => {
+    const v = document.querySelector('[data-cm="view"]')!, o = { bubbles: true, pointerId: 7, isPrimary: true, pointerType: 'touch', button: 0 }
+    v.dispatchEvent(new PointerEvent('pointerdown', { ...o, clientX: x, clientY: y }))
+    v.dispatchEvent(new PointerEvent('pointerup', { ...o, clientX: x + dx, clientY: y - dx / 2 }))
+  }, [x, y, dx])
+  const at = await map<[number, number]>(page, 'puck', 'day')
+  await tapNoClick(at[0], at[1])
+  await expect.poll(() => map(page, 'at')).toBe('day')
+  await idle(page)
+  await expect(board).toContainText('Научишься')
+  // тап во время езды: транспорт ещё едет к «Знакомлюсь», а палец уже снова на «Мой день»
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('meet'))
+  await page.waitForTimeout(150)
+  const back = await map<[number, number]>(page, 'puck', 'day')
+  await tapNoClick(back[0], back[1], 4)
+  await expect.poll(() => map(page, 'at'), { timeout: 15_000 }).toBe('day')
+  await idle(page)
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('meet'))
+  await idle(page)
+  // свайп — не тап: палец ушёл далеко
+  const far = await map<[number, number]>(page, 'puck', 'day')
+  await tapNoClick(far[0], far[1], 60)
+  await page.waitForTimeout(400)
+  expect(await map(page, 'at')).toBe('meet')
+  // табличка точки кликабельна и ведёт к своей точке
+  const pt = await map<[number, number] | null>(page, 'point', 'day')
+  expect(pt).not.toBeNull()
+  await page.mouse.click(pt![0], pt![1])
+  await expect.poll(() => map(page, 'at')).toBe('day')
+})
+
 test('улица: дом открывает настоящий урок, после урока прогресс виден на улице и на карте', async ({ page }) => {
   const { taps } = await setup(page)
   const after = { ...progress, xp: 140, completedLessons: { ...progress.completedLessons, city: [91, 92] } }
@@ -235,7 +273,12 @@ test('улица: дом открывает настоящий урок, пос�
   await expect(page.getByTestId('course-street-title')).toContainText('Столик на двоих')
   await shot(page, '3-street')
 
-  await page.getByTestId('course-street-go').click()
+  // дом выбирают первым тапом и открывают вторым — сразу, не дожидаясь, пока улица доедет; сдвиг пальца на 9 px — всё ещё тап
+  await page.getByTestId('course-house-0').click({ force: true })   // дома на улице всегда чуть дышат: «стабильными» они не бывают
+  const h1 = (await page.getByTestId('course-house-1').boundingBox())!
+  await page.mouse.move(h1.x + h1.width / 2, h1.y + h1.height / 2); await page.mouse.down(); await page.mouse.move(h1.x + h1.width / 2 + 9, h1.y + h1.height / 2, { steps: 3 }); await page.mouse.up()
+  await expect(page.getByTestId('course-street-title')).toContainText('Столик на двоих')
+  await page.getByTestId('course-house-1').click({ force: true })
   // Настоящий экран урока — тот же, что из списка уроков модуля.
   await expect(page.getByRole('button', { name: /к практике/i })).toBeVisible({ timeout: 10_000 })
   await expect(page.getByTestId('course-map')).toHaveCount(0)

@@ -1,4 +1,4 @@
-import { skillsLine } from '../course/skills'
+import { partSkills, skillsLine } from '../course/skills'
 import type { CatalogDto, ModuleDto } from '../types'
 
 // Курс как одна линия для карты: десять ступеней программы (лестница владельца от 02.12.2026) и четыре арки-рубежа.
@@ -30,6 +30,8 @@ export interface LineStation {
   ka: string
   /** «Что я смогу» — одна строка карточки станции. */
   can: string
+  /** Чему научится человек на этой точке (её часть модуля): «Научишься: …» / «Уже умеешь: …» на карточке. Пусто — строка станции (can). */
+  learn: string[]
   /** open — у станции есть свои уроки; building — своих уроков нет, её уроки — темы на её улице (exits). Вид на карте одинаковый. */
   state: 'open' | 'building'
   done: number
@@ -150,17 +152,17 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
     }
     const closed = level <= lastPassed
     // остановки станции: каждый свой модуль — одна или несколько ровных частей подряд
-    const stops: { title: string; lessons: LineLesson[] }[] = []
+    const stops: { title: string; lessons: LineLesson[]; learn: string[] }[] = []
     for (const id of d.main) {
       const m = byId.get(id)
       if (!m) continue
       const done = new Set(completedLessons[id] ?? [])
       const all = m.lessons.map((l, i): LineLesson => ({ key: lessonKey(id, l.id), moduleId: id, moduleTitle: m.title, learn: skillsLine(id) ?? undefined, n: i + 1, lessonId: l.id, title: l.title, passed: done.has(l.id) }))
       const prev = stops[stops.length - 1]
-      if (prev && all.length < STOP_MIN && prev.lessons.length + all.length <= STOP_MAX) { prev.title = `${prev.title} и ${m.title}`; prev.lessons.push(...all); continue }
+      if (prev && all.length < STOP_MIN && prev.lessons.length + all.length <= STOP_MAX) { prev.title = `${prev.title} и ${m.title}`; prev.lessons.push(...all); prev.learn.push(...(partSkills(id, 0, 1) ?? [])); continue }
       const sizes = stopSizes(all.length)
       let from = 0
-      sizes.forEach((size, k) => { stops.push({ title: sizes.length > 1 ? `${m.title} · ${k + 1}` : m.title, lessons: all.slice(from, from + size) }); from += size })
+      sizes.forEach((size, k) => { stops.push({ title: sizes.length > 1 ? `${m.title} · ${k + 1}` : m.title, lessons: all.slice(from, from + size), learn: [...(partSkills(id, k, sizes.length) ?? [])] }); from += size })
     }
     // старые темы стоят на улице только у станций без своих уроков: где есть новые уроки, старые не показываем (решение юзера 11.12)
     if (stops.length) {
@@ -169,7 +171,7 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
         const forced = overrides.forced?.[id]
         const lessons = stop.lessons.map((l) => ({ ...l, passed: closed || (forced ? l.key !== forced.except : l.passed) }))
         line.push({
-          kind: 'station', id, program: d.id, n: ++stopN, title: stops.length > 1 ? stop.title : d.title, ka: d.ka, can: d.can,
+          kind: 'station', id, program: d.id, n: ++stopN, title: stops.length > 1 ? stop.title : d.title, ka: d.ka, can: d.can, learn: stop.learn,
           state: 'open', done: lessons.filter((l) => l.passed).length, total: lessons.length, lessons, exits: [],
         })
       })
@@ -179,7 +181,7 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
     const olds = [...d.old, ...(d.id === FALLBACK_STATION ? unplaced : [])]
     const exits = olds.flatMap((id) => { const m = byId.get(id); return m ? [exit(m)] : [] })
     line.push({
-      kind: 'station', id: d.id, program: d.id, n: ++stopN, title: d.title, ka: d.ka, can: d.can,
+      kind: 'station', id: d.id, program: d.id, n: ++stopN, title: d.title, ka: d.ka, can: d.can, learn: [],
       state: 'building',
       // у станции без своих уроков «один урок впереди»: движку нужен ненулевой знаменатель, а пройденной она не считается
       done: closed ? 1 : 0, total: 1,

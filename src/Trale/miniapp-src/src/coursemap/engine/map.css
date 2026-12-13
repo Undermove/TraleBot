@@ -40,7 +40,14 @@
 .cm-lab span { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: var(--ink-mid); }
 .cm-lab em { font-family: var(--font-ui); font-style: normal; display: inline-block; margin-left: 7px; padding: 1px 6px 2px; border-radius: 6px; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6F4E00; background: var(--gold-light); vertical-align: 4px; }
 .cm-lab.cm-st { padding: 4px 10px 5px; border-radius: 12px; transition: opacity .18s; } .cm-lab.cm-st b { font-size: 18px; } .cm-lab.cm-st span { font-size: 11.5px; }
-.cm-lab.cm-st.cm-sel { opacity: 0; }   /* выбранная станция названа на карточке; её табличка только закрывала бы карту */
+/* табличка станции — сбоку от кружка, на уровне его цифры, с хвостиком к нему (map.js: SIDE_X, TAIL) */
+.cm-lab.cm-side { bottom: auto; top: 0; transform: translateY(-50%); }
+.cm-lab.cm-side.cm-L { left: 7px; right: auto; text-align: left; } .cm-lab.cm-side.cm-R { right: 7px; left: auto; text-align: right; }
+.cm-lab.cm-side::before { content: ''; position: absolute; top: 50%; margin-top: -6px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.cm-lab.cm-side.cm-L::before { left: -7px; border-right: 8px solid rgba(255,254,249,.96); }
+.cm-lab.cm-side.cm-R::before { right: -7px; border-left: 8px solid rgba(255,254,249,.96); }
+.cm-lab.cm-st.cm-part.cm-sel span { color: var(--cream); }
+.cm-lab.cm-side.cm-sel.cm-L::before { border-right-color: var(--ink); } .cm-lab.cm-side.cm-sel.cm-R::before { border-left-color: var(--ink); }
 .cm-lab.cm-sel { background: var(--ink); color: var(--cream); box-shadow: 0 8px 12px -6px rgba(21,16,10,.55); }
 .cm-lab.cm-sel em { display: none; }
 .cm-lab.cm-sel b { color: var(--cream); } .cm-lab.cm-sel span { color: rgba(251,246,236,.72); }

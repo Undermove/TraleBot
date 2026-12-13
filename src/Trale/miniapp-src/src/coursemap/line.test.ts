@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { CatalogDto } from '../types'
 // @ts-ignore — тесты идут в Node, а типов Node в мини-аппе нет
 import { readFileSync } from 'node:fs'
+import { PART_SKILLS } from '../course/skills'
 import { buildLine, COURSE_LINE, FALLBACK_STATION, modulesBeforeExam, ownStationOf, reachableModules, STOP_MAX, stationOfModule, stationsOf, stopSizes, withPassedExams } from './line'
 
 // Список модулей берём из настоящего реестра бэкенда: появится новый модуль — тест проверит, что он виден с карты.
@@ -88,6 +89,22 @@ describe('линия курса из каталога', () => {
     }
     // уроки одной остановки — из одного модуля
     for (const s of stationsOf(line)) expect(new Set(s.lessons.map((l) => l.moduleId)).size, s.id).toBeLessThanOrEqual(1)
+  })
+
+  it('каждая точка со своими уроками говорит, чему научит именно она; разбитый модуль — своей строкой на каждую часть', () => {
+    const { line } = buildLine(catalogOf(REGISTRY_IDS), {})
+    for (const st of stationsOf(line)) if (st.lessons.length) expect(st.learn.length, `${st.id}: нет «Научишься»`).toBeGreaterThan(0)
+    for (const st of stationsOf(line)) if (!st.lessons.length) expect(st.learn).toEqual([])
+    // части одного модуля учат разному
+    for (const program of new Set(stationsOf(line).map((s) => s.program))) {
+      const own = stationsOf(line).filter((s) => s.program === program && s.lessons.length).map((s) => s.learn.join('|'))
+      expect(new Set(own).size, program).toBe(own.length)
+    }
+    // строки частей заданы ровно под то, на сколько частей режется модуль
+    for (const [id, parts] of Object.entries(PART_SKILLS)) {
+      const m = REGISTRY_IDS.find((r) => r.id === id)
+      if (m) expect(stopSizes(m.lessons).length, id).toBe(parts.length)
+    }
   })
 
   it('короткий модуль встаёт к соседу слева, если вместе не больше 15 уроков', () => {
