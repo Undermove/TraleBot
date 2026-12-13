@@ -3,14 +3,14 @@
 // Свои заливки и обводки у каждой фигуры — классы f-* и общий контур чернилами здесь не нужны.
 // id градиентов с префиксом fa-<имя>-: одинаковые картинки на экране ссылаются на одинаковые определения.
 
-const art = (name: string, defs: string, body: string) =>
+export const art = (name: string, defs: string, body: string) =>
   `<svg viewBox="0 0 64 64" fill="none" stroke="none" aria-hidden="true" data-art="${name}"><defs>${defs}</defs>${body}</svg>`
 
-const lin = (id: string, stops: [number, string][], x2 = 0, y2 = 1) =>
+export const lin = (id: string, stops: [number, string][], x2 = 0, y2 = 1) =>
   `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`
-const rad = (id: string, stops: [number, string][], cx = 0.38, cy = 0.3, r = 0.85) =>
+export const rad = (id: string, stops: [number, string][], cx = 0.38, cy = 0.3, r = 0.85) =>
   `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</radialGradient>`
-const shadow = (cx = 32, cy = 58, rx = 22) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="3.5" fill="#3A2412" opacity=".22"/>`
+export const shadow = (cx = 32, cy = 58, rx = 22) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="3.5" fill="#3A2412" opacity=".22"/>`
 const PLATE = 'fa-plate'
 const plateDef = rad(PLATE, [[0, '#FFFFFF'], [0.75, '#F3EDE0'], [1, '#C9BDA6']], 0.5, 0.42, 0.6)
 
