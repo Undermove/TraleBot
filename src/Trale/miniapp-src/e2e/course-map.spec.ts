@@ -523,8 +523,8 @@ test('стенд: кнопки «сдать рубеж», «закрыть ст�
   await expect(page.getByTestId('course-map-news')).toBeVisible()
 })
 
-// «Город» с настоящими модулями: «По городу» (city) и «Кафе и рынок» (city-food) — собственные уроки станции.
-test('«Город» на карте ведёт в уроки «По городу» и «Кафе и рынок», прежних тем на улице нет', async ({ page }) => {
+// «Город» с настоящими модулями: «По городу» (city) и «Кафе и рынок» (city-food) — две остановки станции, по 15 уроков.
+test('«Город» на карте — остановки «По городу» и «Кафе и рынок», прежних тем на улице нет', async ({ page }) => {
   const many = (n: number, name: string) => Array.from({ length: n }, (_, i) => lesson(i + 1, `${name} ${i + 1}`))
   const real = { ...catalog, modules: [
     ...catalog.modules.filter((m) => m.id !== 'city'),
@@ -536,20 +536,25 @@ test('«Город» на карте ведёт в уроки «По город�
   const who = { ...owner, progress: { ...progress, completedLessons: { 'alphabet-progressive': [1, 2], city: [1] } } }
   await setup(page, who, real as typeof catalog)
   await openMap(page)
-  await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
+  // у каждой остановки свои 15 уроков: кружок закрывается за две недели, а не за месяц
+  expect(await state(page, 'city')).toMatchObject({ done: 1, total: 15 })
+  expect(await state(page, 'city-2')).toMatchObject({ done: 0, total: 15 })
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('city-2'))
   await idle(page)
   const board = page.getByTestId('course-map-board')
-  await expect(board).toContainText('Город')
+  await expect(board).toContainText('Кафе и рынок')
+  await expect(page.getByTestId('course-map-go')).toContainText('0 из 15')
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
+  await idle(page)
+  await expect(board).toContainText('По городу')
   await expect(board).not.toContainText(/стро/i)
-  // 15 + 15 собственных уроков, пройден один
-  expect(await state(page, 'city')).toMatchObject({ done: 1, total: 30 })
-  await expect(page.getByTestId('course-map-go')).toContainText('1 из 30')
+  await expect(page.getByTestId('course-map-go')).toContainText('1 из 15')
   await page.getByTestId('course-map-go').click()
   const street = page.getByTestId('course-street')
   await expect(street).toBeVisible({ timeout: 15_000 })
   await idle(page)
   const houses: any[] = await page.evaluate(() => (window as any).__courseMap.hooks.street().houses())
-  expect(houses.filter((h) => h.kind === 'lesson').map((h) => h.moduleId)).toEqual([...Array(15).fill('city'), ...Array(15).fill('city-food')])
+  expect(houses.filter((h) => h.kind === 'lesson').map((h) => h.moduleId)).toEqual(Array(15).fill('city'))
   // старых тем на улице станции с новыми уроками нет (решение юзера 11.12)
   expect(houses.filter((h) => h.kind === 'exit')).toEqual([])
   // под названием урока — чему научишься в его модуле
@@ -557,10 +562,7 @@ test('«Город» на карте ведёт в уроки «По город�
   await shot(page, '9-street-learn')
   await expect(page.getByTestId('course-house-0')).toHaveAttribute('data-state', 'done')
   await expect(page.getByTestId('course-house-1')).toHaveAttribute('data-state', 'next')
-  // номер урока — внутри своего модуля: первый урок «Кафе и рынок» не «Урок 16», а «Кафе и рынок · урок 1»
   await expect(page.getByTestId('course-street-title')).toHaveText('Урок 2 · Город 2')
-  await page.evaluate(() => (window as any).__courseMap.hooks.street().focus(15))
-  await expect(page.getByTestId('course-street-title')).toHaveText('Кафе и рынок · урок 1 · Еда 1')
   await page.evaluate(() => (window as any).__courseMap.hooks.street().focus(14))
   await expect(page.getByTestId('course-street-title')).toHaveText('Урок 15 · Город 15')
   await page.evaluate(() => (window as any).__courseMap.hooks.street().focus(1))

@@ -373,7 +373,7 @@ export function createStreet(root, opts = {}) {
   const sound = createSound(opts.sound !== false);
   const seed0 = hash(st.id);
   // ---- the houses of this street
-  const mix = MIX[st.id] || MIX._;
+  const mix = MIX[st.program || st.id] || MIX._;
   const houses = [];
   // The number of a lesson is its number inside its own module: the second module of a station starts from 1 again
   // and is named («Кафе и рынок · урок 1»), the first one stays a plain «Урок N».

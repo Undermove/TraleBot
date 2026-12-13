@@ -99,9 +99,23 @@ const XFAR = +QS.get('far') || 1750;
 
 // ---- the line: x across, f forward (away from the viewer). It slaloms between stations; exam gates stand in the middle.
 const L = opts.line;
-const SX = 64, STEP = 300, RAD = 30, K = 2.4;              // K ground units fly by per scrolled px
+const SX = 64, STEP = 300, SUB = 220, RAD = 30, K = 2.4;   // K ground units fly by per scrolled px
+// a station of the programme may come as several stops (line.ts): its stops stand closer together (SUB) than two stations (STEP)
+const progOf = (d) => (d.kind === 'station' ? d.program || d.id : d.id);
 const F = {}, X = {};
-{ let f = 0, side = -1; L.forEach((d, i) => { if (i) f += d.kind === 'exam' || L[i - 1].kind === 'exam' ? STEP + 20 : STEP; if (i === 1) f -= 40; F[d.id] = f; X[d.id] = d.kind === 'station' ? side * SX : 0; if (d.kind === 'station') side = -side; }); }
+{ let f = 0, side = -1; L.forEach((d, i) => { if (i) f += d.kind === 'exam' || L[i - 1].kind === 'exam' ? STEP + 20 : progOf(d) === progOf(L[i - 1]) ? SUB : STEP; if (i === 1) f -= 40; F[d.id] = f; X[d.id] = d.kind === 'station' ? side * SX : 0; if (d.kind === 'station') side = -side; }); }
+// The scenery (sights, the sea, the river, the avenues) was placed by hand for one stop per station, 300 apart. With more stops
+// the line is longer: WF takes a place of that hand-made layout to the real line, piecewise between the stations and the arches.
+const WF = (() => {
+  const a = [[0, 0]]; let f0 = 0, i = 1;
+  while (i < L.length) {
+    const d = L[i], g = progOf(d); let j = i, sum = 0;
+    while (j < L.length && progOf(L[j]) === g) { sum += F[L[j].id]; j++; }
+    f0 += d.kind === 'exam' || L[i - 1].kind === 'exam' ? STEP + 20 : STEP; if (i === 1) f0 -= 40;
+    a.push([f0, sum / (j - i)]); i = j;
+  }
+  return (f) => { if (f <= a[0][0]) return f - a[0][0] + a[0][1]; for (let k = 1; k < a.length; k++) if (f <= a[k][0]) return lerp(a[k - 1][1], a[k][1], (f - a[k - 1][0]) / (a[k][0] - a[k - 1][0])); const z = a[a.length - 1]; return f - z[0] + z[1]; };
+})();
 { let i = 0; for (const d of L) { if (d.kind === 'exam') break; if (d.kind === 'station') X[d.id] = i++ % 2 ? 4 : 40; } }
 const F_END = F['exam-B2'], FMIN = 0, FMAX = F_END + 120, MAXS = Math.round((FMAX - FMIN) / K);
 scene.style.height = `calc(var(--cm-h, 100%) + ${MAXS}px)`;
@@ -167,16 +181,17 @@ const segOfS = (s) => (s < SR[0][1] ? 0 : s < SR[1][1] ? 1 : s < SR[2][1] ? 2 : 
 // shore sweeps left across the line — the boat lands there and the metro goes on.
 const BAY_A = F['exam-A1'] - 82, BAY_B = F['exam-A1'] + 2;
 const coastX = (f) => { const w = 7 * Math.sin(f / 130) + 4 * Math.sin(f / 47), t = clamp((f - BAY_A) / (BAY_B - BAY_A)), u = t * t * (3 - 2 * t); return lerp(92 + w, -330 + w, u) - (f > BAY_B ? ((f - BAY_B) / 9) ** 2 : 0); };
-const SEA_END = 1640, COAST = mkPoly(Array.from({ length: 301 }, (_, i) => { const f = -740 + i * 8; return [coastX(f), f]; }));
+const SEA_END = WF(1640), COAST = mkPoly(Array.from({ length: Math.ceil((SEA_END + 20 + 740) / 8) + 1 }, (_, i) => { const f = -740 + i * 8; return [coastX(f), f]; }));
 // where the line comes ashore
 const SHORE_S = (() => { const { X: lx, F: lf, C, n } = LINE_PL; for (let i = 0; i < n; i++) if (lf[i] > 400 && lx[i] > coastX(lf[i]) + 3) return C[i]; return 0; })();
 const RIVER_PTS = (() => {
-  const q = [[640, 1270], [520, 1300], [330, 1390], [212, 1500], [190, 1650], [192, 1850], [198, 2050], [220, 2220], [330, 2350], [560, 2430], [700, 2450]], out = [];
+  const q = [[640, 1270], [520, 1300], [330, 1390], [212, 1500], [190, 1650], [192, 1850], [198, 2050], [220, 2220], [330, 2350], [560, 2430], [700, 2450]].map(([x, f]) => [x, WF(f)]), out = [];
   for (let i = 1; i < q.length - 2; i++) for (let k = 0; k < 10; k++) { const t = k / 10, p0 = q[i - 1], p1 = q[i], p2 = q[i + 1], p3 = q[i + 2], cr = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t); out.push([cr(p0[0], p1[0], p2[0], p3[0]), cr(p0[1], p1[1], p2[1], p3[1])]); }
   return out;
 })();
 const RIVER = mkPoly(RIVER_PTS);
-const riverDist = (x, f) => { if (f < 1220 || f > 2500) return 1e9; let m = 1e9; for (const [rx, rf] of RIVER_PTS) { const d = Math.hypot(rx - x, rf - f); if (d < m) m = d; } return m; };
+const RIV_A = WF(1220), RIV_B = WF(2500), RIV_DA = WF(1250), RIV_DB = WF(2470);
+const riverDist = (x, f) => { if (f < RIV_A || f > RIV_B) return 1e9; let m = 1e9; for (const [rx, rf] of RIVER_PTS) { const d = Math.hypot(rx - x, rf - f); if (d < m) m = d; } return m; };
 
 // ---- the sights (each is a toy) and where they stand
 const LETTERS = [...new Set(L.flatMap((d) => [d.ka || '', ...(d.exits || []).map((x) => x.ka)]).join('').replace(/\s/g, ''))];
@@ -186,9 +201,9 @@ const SIGHTS = [
   ['tower', -206, 1690, 92], ['bridge', 190, 1640, 0], ['baths', -158, 1945, 50], ['narikala', -208, 2265, 96],
   ['sveti', -170, 2905, 80], ['jvari', 206, 2890, 92], ['bagrati', 206, 3205, 92],
   ['svan', -164, 3545, 66], ['gergeti', 212, 4150, 112],
-].map(([id, x, f, r]) => ({ id, x, f, r, lm: LM[id], st: { t: -1, a: 0, w: 0 }, sp: null }));
+].map(([id, x, f, r]) => ({ id, x, f: WF(f), r, lm: LM[id], st: { t: -1, a: 0, w: 0 }, sp: null }));
 const toys = Object.fromEntries(SIGHTS.map((s) => [s.id, s]));
-const boat = { id: 'boat', x: -330, f: 520, st: { t: -1 }, sp: art.boatSprite(true) };
+const boat = { id: 'boat', x: -330, f: WF(520), st: { t: -1 }, sp: art.boatSprite(true) };
 toys.boat = boat;
 
 // ---- the town: a street grid of houses and trees. Everything is a sprite; `q` is the station whose lessons colour it.
@@ -220,7 +235,7 @@ function free(x, f, r) {
   for (const s of SIGHTS) if (s.r && Math.hypot(s.x - x, (s.f - f) * 1.15) < s.r + r) return false;
   return true;
 }
-const COLS = [150, 196, 262, 310, 362, 424, 490], ROW = 58, AVE = 229;
+const COLS = [150, 196, 262, 310, 362, 424, 490], ROW = 58, AVE = 229, AVE_A = WF(1250), AVE_B = WF(2500), AVE_C = WF(1500);
 const streets = [];                                         // cross streets {f, x0, x1}
 {
   const DROP = [0.1, 0.08, 0.3, 0.56];
@@ -258,8 +273,8 @@ const streets = [];                                         // cross streets {f,
   for (let i = 0; i < 7; i++) { const f = ZB[2] + 60 + i * 150, side = i % 2 ? 1 : -1; statics.push({ kind: 'd', x: side * (470 + rnd() * 60), f, far: true, sp: art.hill(250, 130 + Math.round(rnd() * 60), 60 + i, ['#DAD8CC', '#BDBAAA', '#A3A091'], 0.36) }); }
   // the beach: umbrellas on the sand, small sails out at sea
   const UMB = ['#E01A3C', '#F5B820', '#1B5FB0', '#FFFFFF'].map((c) => art.umbrella(c));
-  for (let f = -120, i = 0; f < 1040; f += 52, i++) { if (rnd() < 0.3) continue; statics.push({ kind: 'd', x: coastX(f) + 7 + rnd() * 9, f, sp: UMB[i % 4] }); }
-  const sail = art.boatSprite(false); [[-300, 150], [-440, 860], [-270, 1160], [-520, 420]].forEach(([x, f], i) => statics.push({ kind: 'd', x, f, sp: sail, bob: i + 1 }));
+  for (let f = -120, i = 0; f < WF(1040); f += 52, i++) { if (rnd() < 0.3) continue; statics.push({ kind: 'd', x: coastX(f) + 7 + rnd() * 9, f, sp: UMB[i % 4] }); }
+  const sail = art.boatSprite(false); [[-300, 150], [-440, 860], [-270, 1160], [-520, 420]].forEach(([x, f], i) => statics.push({ kind: 'd', x, f: WF(f), sp: sail, bob: i + 1 }));
 }
 // every house and tree belongs to the station of its stretch that is nearest; nearest ones bloom first
 {
@@ -395,7 +410,7 @@ function paintBoard(n, dir = 1, soft = false) {
   if (d.kind === 'station') {
     const k = left(d);
     big = d.ka; ru = d.title;
-    const say = SAY[d.id] || [cap(d.can.split(' ')[0]), d.can.split(' ').slice(1).join(' ')];
+    const say = SAY[d.program || d.id] || [cap(d.can.split(' ')[0]), d.can.split(' ').slice(1).join(' ')];
     can = k ? words(say[0], say[1]) : words('Уже умею:', d.can);
     if (isOpen(n)) { btn = { t: k === 0 ? 'Повторить' : d.done === 0 ? 'Начать' : `Урок ${d.done + 1}`, n: `${d.done} из ${d.total}`, cls: '' }; p = d.done / d.total; }
     else {
@@ -506,7 +521,7 @@ function pick(cx, cy) {
   let best = null, bs = 1e9;
   const tryRect = (x0, y0, x1, y1, ref, bias = 0) => { const dx = Math.max(x0 - cx, 0, cx - x1), dy = Math.max(y0 - cy, 0, cy - y1), d = Math.hypot(dx, dy); if (d > 22) return; const sc = d * 3 + 0.1 * Math.hypot((x0 + x1) / 2 - cx, (y0 + y1) / 2 - cy) + bias; if (sc < bs) { bs = sc; best = ref; } };
   const lo = LO, hi = cam.f + 2100;
-  for (const p of plates) { if (!p.on || !p.n) continue; const w = p.w * p.k, h = p.h * p.k, c = p.lab.classList, x0 = c.contains('cm-L') ? p.sx : c.contains('cm-R') ? p.sx - w : p.sx - w / 2; tryRect(x0, p.sy - h, x0 + w, p.sy, { id: p.n.id }, -4 - p.k * 12); }
+  for (const p of plates) { if (!p.on || p.hid || !p.n) continue; const w = p.w * p.k, h = p.h * p.k, c = p.lab.classList, x0 = c.contains('cm-L') ? p.sx : c.contains('cm-R') ? p.sx - w : p.sx - w / 2; tryRect(x0, p.sy - h, x0 + w, p.sy, { id: p.n.id }, -4 - p.k * 12); }
   for (const o of statics) {
     if (o.f < lo || o.f > hi || !proj(o.x, o.f, 0) || py < HOR + 24 || py > CH + 60) continue;
     if (o.kind === 'S') tryRect(px - 27 * ps, py - 40 * ps, px + 27 * ps, py + 6 * ps, { id: o.n.id }, -4);
@@ -664,9 +679,9 @@ function drawGround(now) {
   }
   // streets
   for (const s of streets) { if (s.f < LO + 8 || s.f > HI) continue; quad(s.x0, s.f - 6.5, s.x1, s.f + 6.5, '#FBF7EC'); }
-  quad(AVE - 7, Math.max(LO, -380), AVE + 7, Math.min(HI, 1250), '#FBF7EC'); quad(AVE - 7, Math.max(LO, 2500), AVE + 7, Math.min(HI, F_END + 500), '#FBF7EC'); quad(-AVE - 7, Math.max(LO, 1500), -AVE + 7, Math.min(HI, F_END + 500), '#FBF7EC');
+  quad(AVE - 7, Math.max(LO, -380), AVE + 7, Math.min(HI, AVE_A), '#FBF7EC'); quad(AVE - 7, Math.max(LO, AVE_B), AVE + 7, Math.min(HI, F_END + 500), '#FBF7EC'); quad(-AVE - 7, Math.max(LO, AVE_C), -AVE + 7, Math.min(HI, F_END + 500), '#FBF7EC');
   // the river sunk between its banks
-  if (HI > 1250 && LO < 2470) { strip(RIVER, 40, 0, '#DDD0B4'); strip(RIVER, 33, 0, '#9FC3EA', 0, -3); strip(RIVER, 26, -3, '#BBD6F2', 0, -3); strip(RIVER, 3, -15 + Math.sin(now / 1500) * 2, 'rgba(255,255,255,.6)'); }
+  if (HI > RIV_DA && LO < RIV_DB) { strip(RIVER, 40, 0, '#DDD0B4'); strip(RIVER, 33, 0, '#9FC3EA', 0, -3); strip(RIVER, 26, -3, '#BBD6F2', 0, -3); strip(RIVER, 3, -15 + Math.sin(now / 1500) * 2, 'rgba(255,255,255,.6)'); }
   // platforms of the stations
   drawPiers(quad);
   for (const n of stations) { if (n.lvl === 0 || n.f < LO || n.f > HI || !proj((n.x + n.px) / 2, n.f - 2, 0)) continue; const rx = 54 * ps, ry = 31 * ps * 0.66; c.fillStyle = '#D8CCB1'; c.beginPath(); c.ellipse(px, py + 3.2 * ps, rx, ry, 0, 0, 7); c.fill(); c.fillStyle = '#FFFEFA'; c.beginPath(); c.ellipse(px, py, rx, ry, 0, 0, 7); c.fill(); }
@@ -881,8 +896,8 @@ function gGround(now) {
     }
   }
   for (const s of streets) { if (s.f < LO + 8 || s.f > HI) continue; gQuad(s.x0, s.f - 6.5, s.x1, s.f + 6.5, '#FBF7EC'); }
-  gQuad(AVE - 7, Math.max(LO, -380), AVE + 7, Math.min(HI, 1250), '#FBF7EC'); gQuad(AVE - 7, Math.max(LO, 2500), AVE + 7, Math.min(HI, F_END + 500), '#FBF7EC'); gQuad(-AVE - 7, Math.max(LO, 1500), -AVE + 7, Math.min(HI, F_END + 500), '#FBF7EC');
-  if (HI > 1250 && LO < 2470) { gStrip(RIVER, 40, 0, '#DDD0B4'); gStrip(RIVER, 33, 0, '#9FC3EA', 0, -3, 0, 1e9, true); gStrip(RIVER, 26, -3, '#BBD6F2', 0, -3); gStrip(RIVER, 3, -15 + Math.sin(now / 1500) * 2, 'rgba(255,255,255,.6)'); }
+  gQuad(AVE - 7, Math.max(LO, -380), AVE + 7, Math.min(HI, AVE_A), '#FBF7EC'); gQuad(AVE - 7, Math.max(LO, AVE_B), AVE + 7, Math.min(HI, F_END + 500), '#FBF7EC'); gQuad(-AVE - 7, Math.max(LO, AVE_C), -AVE + 7, Math.min(HI, F_END + 500), '#FBF7EC');
+  if (HI > RIV_DA && LO < RIV_DB) { gStrip(RIVER, 40, 0, '#DDD0B4'); gStrip(RIVER, 33, 0, '#9FC3EA', 0, -3, 0, 1e9, true); gStrip(RIVER, 26, -3, '#BBD6F2', 0, -3); gStrip(RIVER, 3, -15 + Math.sin(now / 1500) * 2, 'rgba(255,255,255,.6)'); }
   drawPiers(gQuad);
   { const c0 = rgba('#D8CCB1'), c1 = rgba('#FFFEFA'); for (const n of stations) { if (n.lvl === 0 || n.f < LO || n.f > HI || !proj((n.x + n.px) / 2, n.f - 2, 0)) continue; const rx = 54 * ps, ry = 31 * ps * 0.66; gDisc(px, py + 3.2 * ps, rx, ry, c0); gDisc(px, py, rx, ry, c1); } }
   for (const e of exams) { if (e.f < LO || e.f > HI) continue; gQuad(-100, e.f - 16, 100, e.f + 14, '#FBF7EC'); }
@@ -1032,7 +1047,17 @@ function placePlates() {
     if (p.w) { const w = (p.n && p.n === sel ? p.lab.offsetWidth : p.w) * k; if (p.side > 0) px = Math.min(px, VW - 6 - w); else if (p.side < 0) px = Math.max(px, 6 + w); else px = clamp(px, 6 + w / 2, VW - 6 - w / 2); }   // a plate never leaves the screen sideways
     p.sx = px; p.sy = py; p.k = k;
     p.e.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) scale(${(k * (1 + v * 0.02)).toFixed(4)}) rotate(${(v * 0.7).toFixed(2)}deg)`;
-    p.e.style.opacity = clamp((ps - 0.27) / 0.08).toFixed(2);
+    p.op = clamp((ps - 0.27) / 0.08);
+  }
+  // Stops stand close (line.ts), so far away their plates would pile up: a plate that covers a nearer one (or the selected arch)
+  // steps aside until the camera comes closer. Nearer plates are bigger (k), they win. The selected station has no plate (map.css).
+  const shown = plates.filter((p) => p.on).sort((a, b) => (b.n === sel) - (a.n === sel) || b.k - a.k), kept = [];
+  for (const p of shown) {
+    if (p.n && p.n === sel && p.n.d.kind === 'station') { p.hid = false; p.e.style.opacity = p.op.toFixed(2); continue; }
+    const w = (p.n && p.n === sel ? p.lab.offsetWidth : p.w) * p.k, h = p.h * p.k, side = p.side || 0, x0 = side > 0 ? p.sx : side < 0 ? p.sx - w : p.sx - w / 2;
+    const r = [x0 + 2, p.sy - h + 2, x0 + w - 2, p.sy - 2], hid = !!w && kept.some((q) => r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3]);
+    if (!hid) kept.push(r);
+    p.hid = hid; p.e.style.opacity = hid ? '0' : p.op.toFixed(2);
   }
 }
 function placeCars(dt) {
@@ -1059,7 +1084,7 @@ const hooks = {
     for (const fy of [0.45, 0.3, 0.6, 0.75, 0.15]) for (const fx of [0, -0.18, 0.18]) { const p = onScreen(x + fx * w * k, y - fy * h * k), hit = p && pick(p[0], p[1]); if (hit && hit.toy === name) return p; } return null; },
   toyState: (name) => ({ t: toys[name].st.t, w: toys[name].st.w || 0 }),
   // where to tap a node: its plate, its puck, its gate, or a house of its quarter
-  point: (id) => { const n = N[id]; if (!n || !n.plate || !n.plate.on) return null; const p = n.plate, c = p.lab.classList, w = p.w * p.k, h = p.h * p.k; return onScreen(c.contains('cm-L') ? p.sx + w / 2 : c.contains('cm-R') ? p.sx - w / 2 : p.sx, p.sy - h / 2); },
+  point: (id) => { const n = N[id]; if (!n || !n.plate || !n.plate.on || n.plate.hid) return null; const p = n.plate, c = p.lab.classList, w = p.w * p.k, h = p.h * p.k; return onScreen(c.contains('cm-L') ? p.sx + w / 2 : c.contains('cm-R') ? p.sx - w / 2 : p.sx, p.sy - h / 2); },
   puck: (id) => { const n = N[id]; return n && n.px !== undefined && proj(n.px, n.f, 14) ? onScreen(px, py) : null; },
   gate: (code) => { const n = N[`exam-${code}`]; return n && proj(-62, n.f, 30) ? onScreen(px, py) : null; },
   house: (id) => { const n = N[id]; if (!n) return null; for (const it of n.items) { if (it.tree || !proj(it.x, it.f, 10) || ps < 0.34) continue; const p = onScreen(px, py); if (p && pick(p[0], p[1]) && pick(p[0], p[1]).id === id) return p; } return null; },
