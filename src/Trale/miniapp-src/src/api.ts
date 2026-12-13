@@ -557,7 +557,7 @@ export function saveDailyResult(report: import('./daily/types').DailyReportDto) 
   return request<import('./daily/types').DailySavedDto>('/api/miniapp/daily-task/result', { method: 'POST', body: JSON.stringify(report) })
 }
 
-/** «Новое» после занятия: открыли (формы, урок) или чем закончилась минутная проверка. */
+/** «Новое» после занятия — минутная проверка модуля закончилась. Урок и формы засчитываются там, где их сохраняют. */
 export function reportDailyOffer(report: import('./daily/types').DailyOfferReportDto) {
   return request<{ task: import('./daily/types').DailyTaskDto }>('/api/miniapp/daily-task/offer', { method: 'POST', body: JSON.stringify(report) })
 }

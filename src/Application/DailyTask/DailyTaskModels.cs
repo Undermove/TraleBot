@@ -35,6 +35,15 @@ public record DailyNew(
     public const string Check = "check";
 }
 
+/// <summary>What the mini-app reports about the "new" (POST daily-task/offer).</summary>
+public static class DailyOfferOutcome
+{
+    /// <summary>Tapped to open. Sent by mini-apps built before 14.12.2026; counts nothing.</summary>
+    public const string Opened = "opened";
+    public const string Passed = "passed";
+    public const string Failed = "failed";
+}
+
 public record DailyResult(int Errors, int XpEarned, int Streak);
 
 public record DailyTaskDto
@@ -59,6 +68,7 @@ public record DailyTaskDto
     public DailyNew? Next { get; init; }
     /// <summary>What is actually offered after the result; null — nothing new today.</summary>
     public DailyNew? Offer { get; init; }
+    /// <summary>The "new" is done (not just opened) — see <see cref="DailyOfferTracker"/>.</summary>
     public bool OfferTaken { get; init; }
     public DailyResult? Result { get; init; }
     /// <summary>The extra round being played after the task (a task of its own without warm-up and "new").</summary>

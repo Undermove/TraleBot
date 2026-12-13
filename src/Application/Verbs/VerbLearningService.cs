@@ -62,7 +62,8 @@ public class VerbLearningService(
     VerbProgressService formProgress,
     DictionaryVerbsQuery dictionaryVerbs,
     IProgressCalculator progressCalculator,
-    VerbFamilyQuery families)
+    VerbFamilyQuery families,
+    ILearningMilestones milestones)
 {
     public const int MaxPlanLength = 16_000;
 
@@ -224,6 +225,7 @@ public class VerbLearningService(
                 var miniApp = await MiniAppHelpers.LoadOrCreateProgressAsync(dbContext, user.Id, ct);
                 progressCalculator.CreditPractice(miniApp, xpEarned);
                 userProgress = progressCalculator.SerializeProgress(miniApp);
+                await milestones.VerbSessionFinishedAsync(user.Id, lemma, now, ct);
             }
         }
 

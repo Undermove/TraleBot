@@ -90,7 +90,7 @@ export interface DailyTaskDto {
   next: DailyNew | null
   /** После итога: что предложено на самом деле; null — нового сегодня нет. */
   offer: DailyNew | null
-  /** Предложение уже открывали или проверку уже прошли — повторно не зовём. */
+  /** «Новое» пройдено (урок сохранён пройденным, сессия глагола доиграна, проверка закончилась) — сервер отмечает сам. */
   offerTaken: boolean
   result: DailyResult | null
   /** Сколько раундов сверх задания уже сыграно сегодня. */
@@ -122,7 +122,8 @@ export interface DailySavedDto {
 }
 
 /** POST /api/miniapp/daily-task/offer: предложение открыли, либо итог минутной проверки. */
+/** Чем закончилась минутная проверка модуля. Урок и формы сервер засчитывает сам, когда их прошли. */
 export interface DailyOfferReportDto {
   day: string
-  outcome: 'opened' | 'passed' | 'failed'
+  outcome: 'passed' | 'failed'
 }

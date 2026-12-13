@@ -20,7 +20,7 @@ public class DailyTaskState
     /// <summary>Mistakes in the last finished game.</summary>
     public int LastErrors { get; set; }
 
-    /// <summary>What "new" was opened last: "forms" or "lesson" — the next offer alternates.</summary>
+    /// <summary>What "new" was done last: "forms" or "lesson" (a module check counts as a lesson) — the next offer alternates.</summary>
     public string? LastNew { get; set; }
 
     /// <summary>JSON array of form keys ("v:lemma:tense:person") missed in the last game.</summary>

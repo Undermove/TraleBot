@@ -26,7 +26,7 @@ public class DailyTaskReminderServiceTests : CommandTestsBase
     {
         var catalog = new Mock<ICourseCatalog>();
         catalog.Setup(c => c.Modules()).Returns([]);
-        var daily = new DailyTaskService(Context, new VerbProgressService(Context), Mock.Of<IProgressCalculator>(), catalog.Object);
+        var daily = new DailyTaskService(Context, new VerbProgressService(Context), Mock.Of<IProgressCalculator>(), catalog.Object, new DailyOfferTracker(Context));
         return new DailyTaskReminderService(Context, daily, new DailyTaskAudience(everyone, [Owner], pushEveryone), _sender.Object, NullLoggerFactory.Instance);
     }
 
@@ -198,7 +198,7 @@ public class DailyTaskReminderServiceTests : CommandTestsBase
         Reminded(owner, Times.Never());
 
         var daily = Sut();
-        var task = await new DailyTaskService(Context, new VerbProgressService(Context), Mock.Of<IProgressCalculator>(), Mock.Of<ICourseCatalog>(c => c.Modules() == new List<CourseModule>()))
+        var task = await new DailyTaskService(Context, new VerbProgressService(Context), Mock.Of<IProgressCalculator>(), Mock.Of<ICourseCatalog>(c => c.Modules() == new List<CourseModule>()), new DailyOfferTracker(Context))
             .GetAsync(owner, Evening.AddHours(-3), false, CancellationToken.None);
         var state = Context.DailyTaskStates.Single(s => s.UserId == owner.Id);
         state.TaskJson = System.Text.Json.JsonSerializer.Serialize(task with { Done = true }, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));

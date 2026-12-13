@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { appEvents } from '../analytics/appEvents'
-import { devDailyPush, devNextDay, devResetDailyGift, reportDailyOffer } from '../api'
+import { devDailyPush, devNextDay, devResetDailyGift } from '../api'
 import Button from '../components/Button'
 import type { Screen } from '../types'
 import { days, formsAndWords, streakLine } from './logic'
@@ -121,10 +121,12 @@ export default function TodayCard({ lesson, navigate, streak = 0, playedToday = 
 
   const openDaily = () => navigate({ kind: 'daily' })
 
-  /** Новое из задания: урок курса — сразу в урок, формы и проверка — через экран задания, там их сценарий. */
+  /**
+   * Новое из задания: урок курса — сразу в урок, формы и проверка — через экран задания, там их сценарий.
+   * Отмечено оно будет, когда его пройдут (это решает сервер), а не по нажатию.
+   */
   function openOffer(offer: DailyNew) {
     if (offer.kind === 'lesson' && offer.moduleId && offer.lessonId) {
-      if (task?.done) reportDailyOffer({ day: task.day, outcome: 'opened' }).then(r => setDaily(r.task)).catch(() => {})
       navigate({ kind: 'lesson-theory', moduleId: offer.moduleId, lessonId: offer.lessonId })
     } else openDaily()
   }
@@ -160,7 +162,7 @@ export default function TodayCard({ lesson, navigate, streak = 0, playedToday = 
   const nudge = next && !steps.some(s => s.done) ? nudgeLine(streak, playedToday, firstTime) : null
   // Подарок дня — награда в конце: открывается, когда шаги дня пройдены (без задания — когда сегодня был урок).
   const day = task?.day ?? utcDay()
-  // С заданием: повторение сделано и «новое» (если сервер его предложил) открыто. Урок курса вместо «нового» — уже по желанию.
+  // С заданием: повторение сделано и «новое» (если сервер его предложил) пройдено. Урок курса вместо «нового» — уже по желанию.
   const ready = task ? task.done && (!task.offer || task.offerTaken) : playedToday
   // Задание дня ещё не сделано, а подарок помечен открытым (день перезапустили) — он снова закрыт.
   if (task && !task.done && giftClaimed(day)) unclaimGift(day)

@@ -28,9 +28,9 @@ public class DailyTaskService(
     ITraleDbContext dbContext,
     VerbProgressService verbProgress,
     IProgressCalculator progressCalculator,
-    ICourseCatalog catalog)
+    ICourseCatalog catalog,
+    DailyOfferTracker offers)
 {
-    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     private static readonly string[] LadderTenses =
         { "present", "aorist", "imperfect", "optative", "conditional", "future" };
@@ -203,8 +203,11 @@ public class DailyTaskService(
     }
 
     /// <summary>
-    /// The offer was taken: fresh forms or a lesson were opened ("opened"), or the one-minute module check
-    /// ended ("passed" / "failed"). Remembered so the next offer alternates and the check is not asked again.
+    /// The mini-app reports what happened to the "new" of <paramref name="day"/>. Only the end of the one-minute module
+    /// check (<see cref="DailyOfferOutcome.Passed"/> / <see cref="DailyOfferOutcome.Failed"/>) is a fact of its own;
+    /// lessons and verb sessions are counted where they are saved (<see cref="DailyOfferTracker"/>).
+    /// <see cref="DailyOfferOutcome.Opened"/> (sent on a tap by mini-apps built before 14.12.2026) is accepted and
+    /// changes nothing: opening is not doing. Null when there is no task of that day.
     /// </summary>
     public async Task<DailyTaskDto?> ReportOfferAsync(User user, string day, string outcome, DateTime now, bool dev, CancellationToken ct)
     {
@@ -214,23 +217,12 @@ public class DailyTaskService(
             return null;
         }
 
-        var task = Read(state.TaskJson);
-        if (task.Offer == null)
+        if (outcome is not (DailyOfferOutcome.Passed or DailyOfferOutcome.Failed))
         {
-            return task with { Dev = dev };
+            return Read(state.TaskJson) with { Dev = dev };
         }
 
-        state.LastNew = task.Offer.Kind == DailyNew.Forms ? DailyNew.Forms : DailyNew.Lesson;
-        if (task.Offer.Kind == DailyNew.Check && task.Offer.ModuleId != null && outcome is "passed" or "failed")
-        {
-            var course = ReadCourse(state.CourseJson);
-            course[task.Offer.ModuleId] = outcome == "passed" ? CoursePlanner.Known : CoursePlanner.Lessons;
-            state.CourseJson = JsonSerializer.Serialize(course);
-        }
-
-        task = task with { OfferTaken = true };
-        state.TaskJson = Write(task);
-        state.UpdatedAtUtc = now;
+        var task = offers.CheckEnded(state, outcome == DailyOfferOutcome.Passed, now);
         await dbContext.SaveChangesAsync(ct);
         return task with { Dev = dev };
     }
@@ -319,7 +311,7 @@ public class DailyTaskService(
             Unopened = unopened,
             Words = words,
             Course = CoursePlanner.Next(
-                catalog.Modules().Where(m => !closed.Contains(m.Id)).ToList(), completed, ReadCourse(state.CourseJson)),
+                catalog.Modules().Where(m => !closed.Contains(m.Id)).ToList(), completed, DailyTaskJson.ReadCourse(state.CourseJson)),
             // Not HashCode.Combine: it is randomized per process, and the day's shuffle must not depend on a restart.
             Seed = user.Id.GetHashCode() ^ today.DayNumber
         };
@@ -538,10 +530,7 @@ public class DailyTaskService(
         return parsed.ToDictionary(p => p.Key, p => (IReadOnlyCollection<int>)p.Value.ToHashSet());
     }
 
-    private static Dictionary<string, string> ReadCourse(string json) =>
-        JsonSerializer.Deserialize<Dictionary<string, string>>(json) ?? new();
+    private static DailyTaskDto Read(string json) => DailyTaskJson.Read(json);
 
-    private static DailyTaskDto Read(string json) => JsonSerializer.Deserialize<DailyTaskDto>(json, Json)!;
-
-    private static string Write(DailyTaskDto task) => JsonSerializer.Serialize(task with { Dev = false }, Json);
+    private static string Write(DailyTaskDto task) => DailyTaskJson.Write(task);
 }

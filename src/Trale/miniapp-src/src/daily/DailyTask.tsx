@@ -116,14 +116,13 @@ export default function DailyTask({ navigate, startExtra = false, startNow = fal
     else save()
   }
 
-  async function takeOffer(offer: DailyNew) {
-    if (offer.kind === 'check') return setStage({ kind: 'minute' })
-    // Отметку о взятом «новом» не ждём дольше секунды: человек нажал — сразу открываем.
-    await Promise.race([
-      reportDailyOffer({ day: task!.day, outcome: 'opened' }).then(r => setDaily(r.task)).catch(() => {}),
-      new Promise(r => setTimeout(r, 1000))
-    ])
-    if (offer.kind === 'forms' && offer.verbId) setVerb(offer.verbId)
+  /**
+   * «Новое» засчитывает сервер, когда его правда прошли: урок сохранён пройденным, сессия глагола доиграна,
+   * проверка закончилась. Нажатие здесь только открывает — закрыл, не пройдя, и шаг остаётся открытым.
+   */
+  function takeOffer(offer: DailyNew) {
+    if (offer.kind === 'check') setStage({ kind: 'minute' })
+    else if (offer.kind === 'forms' && offer.verbId) setVerb(offer.verbId)
     else if (offer.kind === 'lesson' && offer.moduleId && offer.lessonId) {
       navigate({ kind: 'lesson-theory', moduleId: offer.moduleId, lessonId: offer.lessonId })
     }

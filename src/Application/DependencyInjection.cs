@@ -108,6 +108,9 @@ public static class DependencyInjection
         services.AddScoped<DictionaryVerbsQuery>();
         services.AddScoped<VerbProgressService>();
         services.AddScoped<DailyTask.DailyTaskService>();
+        // Today's "new" counts once it is done: lessons and verb sessions report it where they are saved.
+        services.AddScoped<DailyTask.DailyOfferTracker>();
+        services.AddScoped<Common.Interfaces.MiniApp.ILearningMilestones>(sp => sp.GetRequiredService<DailyTask.DailyOfferTracker>());
         services.AddScoped<DailyTask.DailyGiftService>();
         // «Рубеж A1»: the course exam — attempts, result, the date of the pass.
         services.AddScoped<Exams.CourseExamService>();
