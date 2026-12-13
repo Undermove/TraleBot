@@ -674,7 +674,7 @@ export function createStreet(root, opts = {}) {
   const onMove = (e) => {
     if (!d0) return;
     const dx = e.clientX - d0.x;
-    if (!moved && Math.abs(dx) < 7) return;
+    if (!moved && Math.abs(dx) < 12) return;   // a finger is not still: a tap may slide a little and stays a tap
     moved = true; dragging = true;
     const lo = cx(0), hi = cx(houses.length - 1); let c = d0.c - dx;
     if (c < lo) c = lo - (lo - c) * .35; if (c > hi) c = hi + (c - hi) * .35;
@@ -691,7 +691,8 @@ export function createStreet(root, opts = {}) {
     if (swallow) return;
     const hit = e.target.closest('.sh-hit'); if (!hit || busy) return;
     const k = +hit.parentNode.dataset.k;
-    if (k === focusK && Math.abs(cam.value - cx(k)) < 30) enter(k); else focus(k);
+    // the first tap chooses a house, the second opens it — at once, even while the street still glides to it
+    if (k === focusK || Math.abs(cam.target - cx(k)) < 1) enter(k); else focus(k);
   };
   let wheelT = 0;
   const onWheel = (e) => { const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0; if (!d) return; cam.target = clamp(cam.target + d, cx(0), cx(houses.length - 1)); clearTimeout(wheelT); wheelT = setTimeout(() => focus((cam.target - 65 * S) / slot), 140); };
