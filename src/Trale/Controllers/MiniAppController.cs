@@ -2185,7 +2185,7 @@ public class MiniAppController : Controller
         public string Outcome { get; set; } = "";
     }
 
-    /// <summary>The "new" offered after the task was opened, or the one-minute module check ended.</summary>
+    /// <summary>The one-minute module check of today's "new" ended. "opened" from older mini-apps is accepted and counts nothing.</summary>
     [HttpPost("daily-task/offer")]
     public async Task<IActionResult> ReportDailyTaskOffer(
         [FromBody] DailyOfferRequest request,
