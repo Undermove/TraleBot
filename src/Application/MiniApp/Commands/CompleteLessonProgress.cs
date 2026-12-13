@@ -22,6 +22,7 @@ public class CompleteLessonProgress : IRequest<CompleteLessonProgressResult>
         ITraleDbContext dbContext,
         IProgressCalculator progressCalculator,
         IUserNotificationService notificationService,
+        ILearningMilestones milestones,
         ILoggerFactory loggerFactory)
         : IRequestHandler<CompleteLessonProgress, CompleteLessonProgressResult>
     {
@@ -35,6 +36,11 @@ public class CompleteLessonProgress : IRequest<CompleteLessonProgressResult>
             var progress = await MiniAppHelpers.LoadOrCreateProgressAsync(dbContext, request.UserId, ct);
             var update = progressCalculator.CalculateLessonCompletion(
                 progress, request.ModuleId, request.LessonId, request.Correct, request.Total);
+            if (update.LessonCompleted)
+            {
+                await milestones.LessonPassedAsync(request.UserId, request.ModuleId, request.LessonId, DateTime.UtcNow, ct);
+            }
+
             await dbContext.SaveChangesAsync(ct);
 
             var lessonsDone = PinChatTip.LessonsDone(progress.CompletedLessonsJson);

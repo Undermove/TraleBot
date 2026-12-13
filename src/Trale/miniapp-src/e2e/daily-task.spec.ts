@@ -95,10 +95,27 @@ async function setup(page: Page, task: any, patch: Partial<Mock> = {}): Promise<
       mock.task = { ...mock.task, extras, result: { ...mock.task.result, xpEarned: mock.task.result.xpEarned + 10 } }
       return route.fulfill({ json: { task: mock.task, xpEarned: 10, progress: { ...progress, xp: progress.xp + 30, streak: 3 } } })
     }
+    // Как сервер: «новое» засчитывается, когда его прошли — проверка закончилась, урок сохранён, сессия глагола доиграна.
+    // «opened» от старых сборок принимается и ничего не меняет.
     if (path === 'daily-task/offer') {
-      mock.offers.push(body())
-      mock.task = { ...mock.task, offerTaken: true }
+      const report = body()
+      mock.offers.push(report)
+      if (report.outcome !== 'opened' && mock.task.offer?.kind === 'check') mock.task = { ...mock.task, offerTaken: true }
       return route.fulfill({ json: { task: mock.task } })
+    }
+    if (path === 'progress/lesson-complete') {
+      const { moduleId, lessonId } = body()
+      const offer = mock.task?.offer
+      if (offer?.kind === 'lesson' && offer.moduleId === moduleId && offer.lessonId === lessonId) mock.task = { ...mock.task, offerTaken: true }
+      // Вторая коробка — за новый урок модуля.
+      if (mock.gift) mock.gift = { ...mock.gift, boxes: mock.gift.boxes.map((b: any) => b.box === 1 ? { ...b, ready: true } : b) }
+      return route.fulfill({ json: { xpEarned: 15, progress } })
+    }
+    const verbSession = path.match(/^verbs\/(.+)\/session$/)
+    if (verbSession) {
+      const offer = mock.task?.offer
+      if (body().finished && offer?.kind === 'forms' && offer.verbId === verbSession[1]) mock.task = { ...mock.task, offerTaken: true }
+      return route.fulfill({ status: 404, json: {} })
     }
     if (path === 'daily-gift') {
       if (!mock.gift) return route.fulfill({ status: 404, json: {} })
@@ -227,9 +244,9 @@ test.describe('Задание дня', () => {
     await shot(page, '5-finale')
 
     await page.getByRole('button', { name: CLEAN.offer.button }).click()
-    await expect.poll(() => mock.offers).toEqual([{ day: TODAY.day, outcome: 'opened' }])
-    // Новые формы открываются сессией глагола — она просит у сервера сам глагол.
+    // Новые формы открываются сессией глагола — она просит у сервера сам глагол. Нажатие «новое» не засчитывает.
     await expect.poll(() => mock.requests.some(r => r.startsWith(`verbs/${CLEAN.offer.verbId}`))).toBe(true)
+    expect(mock.offers).toEqual([])
   })
 
   test('ошибки в разминке, в парах и на обратном пути уходят на сервер, нового нет', async ({ page }) => {
@@ -294,6 +311,62 @@ test.describe('Задание дня', () => {
     await expect(page.getByTestId('daily-finale')).toBeVisible()
     await expect(page.getByTestId('daily-offer')).toBeVisible()
     expect(mock.results).toHaveLength(0)
+  })
+
+  test('открыл новые формы и закрыл, не пройдя: шаг «Новое» не отмечен; доиграл сессию — отмечен', async ({ page }) => {
+    const mock = await setup(page, CLEAN)
+    await openFromCard(page)
+    await expect(page.getByTestId('daily-finale')).toBeVisible()
+    await page.getByRole('button', { name: CLEAN.offer.button }).click()
+    // Сессия не открылась (или человек её бросил) — назад, на главную.
+    await page.getByTestId('verbs-play-failed').getByRole('button', { name: 'Назад' }).click()
+    await expect(page.getByTestId('dashboard-today-new')).toHaveAttribute('data-state', 'next', { timeout: 10_000 })
+    await expect(page.getByTestId('dashboard-today-count')).toHaveText('1 из 2')
+    await expect(page.getByTestId('dashboard-today-new')).toContainText(CLEAN.offer.title)
+    expect(mock.offers).toEqual([])
+
+    // Сессию глагола доиграли — сервер отметил «новое»; на главной шаг сделан.
+    await page.evaluate(async verb => {
+      await fetch(`/api/miniapp/verbs/${encodeURIComponent(verb)}/session`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ finished: true }) })
+    }, CLEAN.offer.verbId)
+    await page.goto('/?playwright=1')
+    await expect(page.getByTestId('dashboard-today-new')).toHaveAttribute('data-state', 'done', { timeout: 10_000 })
+    await expect(page.getByTestId('dashboard-today-count')).toHaveText('2 из 2')
+  })
+
+  test('открыл урок из «нового» и вышел: шаг не отмечен, вторая коробка закрыта; прошёл урок — отмечен, коробка открывается', async ({ page }) => {
+    const LESSON = { kind: 'lesson', title: 'Знакомство', line: 'урок 3 из 33 · Урок 3', say: 'Пройди следующий урок.', button: 'Пройти урок', moduleId: 'intro', lessonId: 3, verbId: null, checkLessons: null }
+    const gift = {
+      day: CLEAN.day, streak: 3, odds: [0.565, 0.292, 0.115, 0.028], guaranteedIn: 4, freezes: 0, boostToday: false,
+      burnsAtUtc: new Date(Date.now() + 6 * 3600_000).toISOString(), invite: { link: 'https://t.me/TraleBot?start=ref_123456', friendDays: 60, myDays: 7 },
+      boxes: [
+        { box: 0, ready: true, opened: true, rarity: 1, prize: 'freeze', days: null },
+        { box: 1, ready: false, opened: false, rarity: null, prize: null, days: null }
+      ]
+    }
+    const mock = await setup(page, { ...CLEAN, offer: LESSON, next: LESSON }, { gift })
+    await page.goto('/?playwright=1')
+    const step = page.getByTestId('dashboard-today-new')
+    await expect(step).toHaveAttribute('data-state', 'next', { timeout: 10_000 })
+    await step.click()
+    await expect(page.getByTestId('dashboard-today')).toHaveCount(0)
+    expect(mock.offers).toEqual([])
+
+    // Закрыл урок, не пройдя, и вернулся в приложение.
+    await page.goto('/?playwright=1')
+    await expect(step).toHaveAttribute('data-state', 'next', { timeout: 10_000 })
+    await expect(page.getByTestId('dashboard-today-count')).toHaveText('1 из 2')
+    await expect(page.getByTestId('dashboard-gift-cta')).toHaveCount(0)
+
+    // Урок пройден (сервер сохранил его пройденным) — шаг отмечен, вторая коробка ждёт.
+    await page.evaluate(async () => {
+      await fetch('/api/miniapp/progress/lesson-complete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ moduleId: 'intro', lessonId: 3, correct: 4, total: 4 }) })
+    })
+    await page.goto('/?playwright=1')
+    await expect(step).toHaveAttribute('data-state', 'done', { timeout: 10_000 })
+    await expect(page.getByTestId('dashboard-today-count')).toHaveText('2 из 2')
+    await expect(page.getByTestId('dashboard-gift-cta')).toHaveText('Открыть второй подарок')
+    expect(mock.offers).toEqual([])
   })
 
   for (const passed of [true, false]) {
