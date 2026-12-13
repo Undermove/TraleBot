@@ -141,7 +141,7 @@ test('распаковка: на тапах подарок превращает�
   await page.getByTestId('gift-reveal-close').click()
   await expect(page.getByTestId('gift-week-line')).toHaveText('Ещё 4 дня, и тебе точно выпадет сундук!')
   await expect(page.getByTestId('gift-week').locator('span')).toHaveCount(7)
-  await expect(page.getByTestId('gift-second-title')).toHaveText('Пройди урок и получи второй подарок')
+  await expect(page.getByTestId('gift-second-title')).toHaveText('Пройди новое и получи второй подарок')
   await expect(page.getByTestId('gift-more')).toHaveText('Пройти урок')
   await page.getByTestId('gift-more').click()
   await expect(page.getByTestId('gift-reveal')).toHaveCount(0)
@@ -195,7 +195,7 @@ test('первая коробка открыта: на главной стоит
   await page.goto('/?playwright=1')
   await expect(page.getByTestId('gift-button')).toHaveAttribute('data-gift', 'claimed')
   await expect(page.getByTestId('gift-button').getByTestId('chest3d')).toHaveAttribute('data-model', 'wood')
-  await expect(page.getByTestId('today-say')).toHaveText('Пройди урок и получи второй подарок!')
+  await expect(page.getByTestId('today-say')).toHaveText('Пройди новое и получи второй подарок!')
   await expect(page.getByTestId('dashboard-gift-more')).toBeVisible()
 })
 

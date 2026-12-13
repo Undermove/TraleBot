@@ -21,7 +21,7 @@ import { DailyGiftBox, DailyGiftDto, RARITY, days, ladder, prizeText, setGift } 
 
 interface Props {
   gift: DailyGiftDto
-  /** Какую коробку открываем: 0 — за задание, 1 — за новый урок модуля. */
+  /** Какую коробку открываем: 0 — за задание, 1 — за любое новое: урок, формы глагола, проверку. */
   box: number
   onClose: () => void
   /** Пойти на урок за вторым подарком. Нет — вести некуда (курс пройден). */
@@ -223,7 +223,7 @@ export default function GiftUnbox({ gift, box, onClose, onMore, onSecond, onChee
             <div className="jewel-tile px-4 py-3">
               <div className="relative z-[1]">
                 <div className="mn-eyebrow text-ruby">Второй подарок</div>
-                <div className="mt-1 font-sans text-[17px] font-extrabold leading-tight text-jewelInk" data-testid="gift-second-title">{secondReady ? 'Второй подарок уже ждёт тебя!' : 'Пройди урок и получи второй подарок'}</div>
+                <div className="mt-1 font-sans text-[17px] font-extrabold leading-tight text-jewelInk" data-testid="gift-second-title">{secondReady ? 'Второй подарок уже ждёт тебя!' : 'Пройди новое и получи второй подарок'}</div>
                 <div className="mt-1 font-sans text-[12.500px] font-semibold leading-snug text-jewelInk-mid">{secondReady ? 'Урок на сегодня пройден, так что открывай подарок прямо сейчас.' : 'Урок займёт пару минут. Подарок будет ждать тебя до конца дня.'}</div>
               </div>
             </div>
