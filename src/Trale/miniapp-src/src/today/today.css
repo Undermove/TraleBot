@@ -54,3 +54,20 @@
 /* Подсказка: верный ответ светится золотом. */
 .td-hint { animation: td-hint 1.6s ease-out 2; box-shadow: 0 0 0 4px #F5B820, 0 0 24px 6px rgba(245, 184, 32, .7) !important; }
 @keyframes td-hint { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.05); } 40% { transform: scale(1); } }
+
+/* Сцена «Сегодня» тянется по месту: 196 px, когда экран высокий, до 124 px на маленьком iPhone в Telegram. */
+.td-stage { flex: 1 1 196px; min-height: 124px; max-height: 196px; container-type: size; }
+.td-say { max-width: 56%; }
+.td-mascot { transform-origin: left bottom; }
+.td-chest { transform-origin: right bottom; }
+@container (max-height: 180px) {
+  .td-mascot, .td-chest { scale: .88; }
+  .td-say { max-width: 62%; }
+}
+@container (max-height: 160px) {
+  .td-mascot, .td-chest { scale: .76; }
+}
+@container (max-height: 140px) {
+  .td-mascot, .td-chest { scale: .68; }
+  .td-say { max-width: 68%; }
+}

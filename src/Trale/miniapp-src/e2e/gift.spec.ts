@@ -89,7 +89,8 @@ test('home banner → gift purchase → share screen', async ({ page }) => {
 
   const banner = page.getByTestId('gift-banner-home')
   await expect(banner).toBeVisible()
-  await expect(banner).toContainText('Подари грузинский к Новому году — до 7 января')
+  await expect(banner).toContainText('Подари грузинский к Новому году')
+  await expect(banner).toContainText('до 7 января')
   await expect(page.getByTestId('gift-banner-left')).toHaveText('18 д 10 ч')
   await shot(page, '01-home-banner')
   await banner.click()

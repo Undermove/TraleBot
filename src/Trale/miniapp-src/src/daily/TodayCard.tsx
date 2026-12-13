@@ -235,7 +235,7 @@ export default function TodayCard({ lesson, navigate, streak = 0, playedToday = 
           onStart={() => { if (task && !task.done) playForGift(); else if (lesson && !task) navigate(lesson.screen) }}
           onClose={() => setIntro(false)} />
       )}
-      <div className="jewel-tile mt-2 w-full px-4 pt-3 pb-3" data-testid="dashboard-today" data-next={next?.id ?? 'none'}>
+      <div className="jewel-tile shrink-0 mt-2 w-full px-4 pt-3 pb-3" data-testid="dashboard-today" data-next={next?.id ?? 'none'}>
         <div className="relative z-[1]">
           <div className="flex items-baseline justify-between px-1">
             <div className="mn-eyebrow text-ruby">Сегодня</div>
@@ -255,7 +255,7 @@ export default function TodayCard({ lesson, navigate, streak = 0, playedToday = 
                   onClick={() => { appEvents.tap(`today-${s.id}`); s.go() }}
                   data-testid={s.id === 'review' ? 'dashboard-daily' : 'dashboard-today-new'}
                   data-state={s.done ? 'done' : isNext ? 'next' : 'later'}
-                  className={`w-full text-left flex items-center gap-3 rounded-xl px-1 py-2.5 active:bg-cream-deep ${i > 0 ? 'border-t border-jewelInk/10' : ''}`}
+                  className={`w-full text-left flex items-center gap-3 rounded-xl px-1 py-2 active:bg-cream-deep ${i > 0 ? 'border-t border-jewelInk/10' : ''}`}
                 >
                   <div
                     className={`shrink-0 w-8 h-8 rounded-full border-[1.5px] border-jewelInk flex items-center justify-center font-sans text-[14px] font-extrabold ${

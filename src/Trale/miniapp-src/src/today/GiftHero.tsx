@@ -58,7 +58,8 @@ export default function GiftHero({ mascot, say, gift, lockedSay, onOpen, onBombo
   const bubble = hint ?? say
 
   return (
-    <div className="relative w-full" style={{ height: 196 }} data-testid="today-stage">
+    // Высота сцены гибкая (124–196): на низком экране Бомбора и подарок чуть меньше, а «Сегодня» влезает без прокрутки.
+    <div className="td-stage relative w-full" data-testid="today-stage">
       {!still && (
         <motion.div className="absolute inset-0 overflow-hidden" aria-hidden="true">
           {FLOAT.map((l, i) => (
@@ -73,7 +74,7 @@ export default function GiftHero({ mascot, say, gift, lockedSay, onOpen, onBombo
       )}
 
       {/* Реплика Бомборы */}
-      <div className="absolute left-0 top-0 z-[2]" style={{ maxWidth: '56%' }}>
+      <div className="td-say absolute left-0 top-0 z-[2]">
         <AnimatePresence mode="wait">
           <motion.div
             key={bubble}
@@ -93,12 +94,12 @@ export default function GiftHero({ mascot, say, gift, lockedSay, onOpen, onBombo
 
       {/* Бомбора: нажал — покормить. */}
       <motion.button type="button" aria-label="Покормить Бомбору" onClick={() => { buzz.light(); onBombora() }}
-        className="absolute left-0 bottom-0 z-[1] active:scale-95 transition-transform" data-testid="today-bombora">
+        className="td-mascot absolute left-0 bottom-0 z-[1] active:scale-95 transition-transform" data-testid="today-bombora">
         {mascot}
       </motion.button>
 
       {/* Подарок дня */}
-      <div className="absolute -right-4 -bottom-3 z-[1] flex flex-col items-center">
+      <div className="td-chest absolute -right-4 -bottom-1.5 z-[1] flex flex-col items-center">
         <button
           ref={btn}
           type="button"

@@ -6,6 +6,8 @@ interface Props {
   progress: ProgressState
   onNavigateProfile: () => void
   onOpenTreatShop: () => void
+  /** Печать ранга — третьим кружком после счётчиков. */
+  rank?: React.ReactNode
 }
 
 function StatPill({
@@ -44,13 +46,13 @@ function StatPill({
  * DashboardTopBar — kilim signature strip + stats pills for the Dashboard hero zone.
  * Extracted from Dashboard to keep the main render lean.
  */
-export default function DashboardTopBar({ progress, onNavigateProfile, onOpenTreatShop }: Props) {
+export default function DashboardTopBar({ progress, onNavigateProfile, onOpenTreatShop, rank }: Props) {
   return (
     <div>
       <div style={{ paddingTop: 'var(--safe-t)' }}>
         <div className="mn-kilim" />
       </div>
-      {/* Счётчики слева, профиль — кружок справа вверху: там его ищут в большинстве приложений. */}
+      {/* Счётчики и ранг слева, профиль — кружок справа вверху: там его ищут в большинстве приложений. */}
       <div className="px-5 pt-3 pb-1 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <button onClick={onNavigateProfile} className="active:opacity-80 transition-opacity" aria-label="Серия дней">
@@ -59,6 +61,7 @@ export default function DashboardTopBar({ progress, onNavigateProfile, onOpenTre
           <button onClick={onOpenTreatShop} className="active:opacity-80 transition-opacity" aria-label="Покормить Бомбору" data-testid="dashboard-feed-button">
             <StatPill value={Math.max(0, progress.xp - progress.xpSpent)} label="опыт" color="xp" />
           </button>
+          {rank}
         </div>
         <button
           onClick={onNavigateProfile}
