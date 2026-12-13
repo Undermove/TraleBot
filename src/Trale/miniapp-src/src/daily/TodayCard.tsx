@@ -177,7 +177,7 @@ export default function TodayCard({ lesson, navigate, streak = 0, playedToday = 
   const moreBox = Boolean(g && lesson && box0?.opened && box1 && !box1.ready && !box1.opened)
   const doneCount = steps.filter(s => s.done).length
   const say = g && gift === 'locked' && !firstTime && task && !task.done ? 'Пройди задание дня и получи подарок!'
-    : moreBox ? 'Пройди урок и получи второй подарок!'
+    : moreBox ? 'Пройди новое и получи второй подарок!'
     : gift === 'claimed' ? doneLine()
     : gift === 'ready' ? 'Готово! Открывай подарок'
     : g && nudge && !firstTime ? (streak >= 1 ? `${streak} ${plural(streak, 'день', 'дня', 'дней')} подряд! Пройди урок и получи подарок` : 'Пройди урок и получи подарок')
@@ -301,7 +301,7 @@ export default function TodayCard({ lesson, navigate, streak = 0, playedToday = 
               </div>
             ) : moreBox ? (
               <div data-testid="dashboard-gift-more" className="today-nudge">
-                <Button onClick={() => { appEvents.tap('today-gift-more'); playMore() }}>Пройди урок и получи второй подарок</Button>
+                <Button onClick={() => { appEvents.tap('today-gift-more'); playMore() }}>Пройди новое и получи второй подарок</Button>
               </div>
             ) : next ? (
               <div data-testid="dashboard-suggestion" className={nudge ? 'today-nudge' : ''}>

@@ -485,8 +485,8 @@ test.describe('Подарок дня → занятие → распаковка
     await page.getByTestId('gift-reveal-close').click()
     await page.getByTestId('gift-done').click()
     await expect(page.getByTestId('daily-finale')).toBeVisible()
-    await expect(page.getByTestId('daily-finale-say')).toContainText('пройди урок курса и получи второй подарок')
-    await expect(page.getByTestId('daily-second').getByRole('button')).toHaveText('Пройди урок и получи второй подарок')
+    await expect(page.getByTestId('daily-finale-say')).toContainText('пройди новое и получи второй подарок')
+    await expect(page.getByTestId('daily-second').getByRole('button')).toHaveText('Пройди новое и получи второй подарок')
     // «Новое» здесь — формы глагола: оно никуда не делось, просто ссылкой под кнопкой.
     await expect(page.getByTestId('daily-offer-link')).toBeVisible()
     await page.getByTestId('daily-second').getByRole('button').click()

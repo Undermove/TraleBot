@@ -169,7 +169,7 @@ export default function TodayIntro({ personal, firstDays, canGetDays, cta, onSta
             {slide === 'go' && (<>
               <div className="mn-eyebrow text-ruby">Чем дольше, тем ценнее</div>
               <Title>На седьмой день подряд тебе точно выпадет сундук</Title>
-              <Text>Чем дольше занимаешься без пропусков, тем чаще выпадают редкие призы. А за новый урок в тот же день получишь второй подарок.</Text>
+              <Text>Чем дольше занимаешься без пропусков, тем чаще выпадают редкие призы. А за новое в тот же день получишь второй подарок.</Text>
             </>)}
           </motion.div>
         </AnimatePresence>

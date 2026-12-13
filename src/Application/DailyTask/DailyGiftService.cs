@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Application.DailyTask;
 
 /// <summary>One box of the day as the mini-app sees it. Rarity 0..3: обычный, редкий, эпический, легендарный.</summary>
-/// <param name="Box">0 — for the task of the day, 1 — for a new module lesson passed today.</param>
+/// <param name="Box">0 — for the task of the day, 1 — for anything new passed today (a lesson, verb forms, a module check).</param>
 /// <param name="Ready">It can be opened now (what it is for is done).</param>
 /// <param name="Prize">churchkhela · freeze · boost · friend (invite a friend by the referral link) · days (free days for oneself).</param>
 /// <param name="Days">Free days given — for <c>days</c>.</param>
@@ -229,7 +229,7 @@ public class DailyGiftService(ITraleDbContext dbContext, ITreasureCatalog treasu
             ? JsonSerializer.Deserialize<DailyTaskDto>(state.TaskJson, Json)
             : null;
         var stored = Read(state?.GiftJson, today);
-        var ready = new[] { task?.Done == true, progress?.GiftLessonDay == today };
+        var ready = new[] { task?.Done == true, progress?.GiftLessonDay == today || task?.OfferTaken == true };
         var boxes = ready.Select((r, i) =>
         {
             var o = stored.Boxes.FirstOrDefault(b => b.Box == i);

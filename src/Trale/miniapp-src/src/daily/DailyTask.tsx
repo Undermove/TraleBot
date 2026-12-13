@@ -226,7 +226,7 @@ function Finale({ task, onOffer, onHome, onExtra, extraState, second }: {
   const say = extraState === 'none' ? 'На сегодня повторено всё, что открыто. Завтра будет новое задание.'
     : extraState === 'failed' ? 'Связь пропала, раунд не загрузился. Нажми ещё раз.'
     : lead?.ready ? 'Урок сегодня уже пройден, так что второй подарок ждёт тебя. Открывай!'
-    : lead ? 'Задание дня закрыто! Теперь пройди урок курса и получи второй подарок.'
+    : lead ? 'Задание дня закрыто! Теперь пройди новое и получи второй подарок.'
     : offer ? offer.say
     : extras > 0 ? `Сверх задания: ${extras} ${plural(extras, 'раунд', 'раунда', 'раундов')}. Можно закрепить ещё: сыграй новый раунд.`
     : task.mode === 'review' ? `Знакомое закреплено. Завтра, если игра пройдёт чисто, возьмём новое. ${MORE}`
@@ -265,7 +265,7 @@ function Finale({ task, onOffer, onHome, onExtra, extraState, second }: {
       <div className="px-5 mt-3 flex flex-col gap-1">
         {lead ? (
           <>
-            <div data-testid="daily-second"><Button onClick={lead.go}>{lead.ready ? 'Открыть второй подарок' : 'Пройди урок и получи второй подарок'}</Button></div>
+            <div data-testid="daily-second"><Button onClick={lead.go}>{lead.ready ? 'Открыть второй подарок' : 'Пройди новое и получи второй подарок'}</Button></div>
             {offer
               ? <LinkButton onClick={() => onOffer(offer)} testId="daily-offer-link">{offer.button}</LinkButton>
               : extraState !== 'none' && <LinkButton onClick={onExtra} testId="daily-extra">{extraLabel}</LinkButton>}

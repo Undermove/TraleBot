@@ -164,6 +164,33 @@ public class DailyGiftServiceTests : CommandTestsBase
         (await Sut.OpenAsync(other.Id, 1, Now, CancellationToken.None)).ShouldNotBeNull();
     }
 
+    [TestCase(DailyNew.Lesson, true)]
+    [TestCase(DailyNew.Forms, true)]
+    [TestCase(DailyNew.Check, true)]
+    [TestCase(DailyNew.Lesson, false)]
+    [TestCase(DailyNew.Forms, false)]
+    [TestCase(DailyNew.Check, false)]
+    public async Task The_second_box_opens_for_any_new_taken_and_only_once(string kind, bool taken)
+    {
+        var user = await Learner();
+        var state = Context.DailyTaskStates.Single(s => s.UserId == user.Id);
+        state.TaskJson = JsonSerializer.Serialize(new DailyTaskDto
+        {
+            Available = true, Day = "2026-11-20", Done = true,
+            Offer = new DailyNew(kind, "t", "l", "s", "b"), OfferTaken = taken
+        }, Json);
+        await Context.SaveChangesAsync();
+
+        (await Sut.GetAsync(user.Id, Now, CancellationToken.None)).Boxes[1].Ready.ShouldBe(taken);
+        var first = await Sut.OpenAsync(user.Id, 1, Now, CancellationToken.None);
+        first.HasValue.ShouldBe(taken);
+        if (!taken) return;
+
+        var again = await Sut.OpenAsync(user.Id, 1, Now, CancellationToken.None);
+        again!.Value.Box.Prize.ShouldBe(first!.Value.Box.Prize);
+        Context.DailyTaskStates.Single(s => s.UserId == user.Id).GiftJson!.ShouldContain("\"box\":1");
+    }
+
     [Test]
     public async Task A_newcomer_without_a_daily_task_gets_the_lesson_box()
     {
