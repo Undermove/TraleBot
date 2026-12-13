@@ -145,13 +145,14 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
         progress={progress}
         onNavigateProfile={() => navigate({ kind: 'profile' })}
         onOpenTreatShop={() => setTreatShopOpen(true)}
+        rank={<TowardRank course={course} onOpen={() => navigate({ kind: 'course' })} />}
       />
 
       {/* ══ Заморозка спасла серию — одна строка, один раз ══ */}
       <StreakFreezeNote lastFrozenDay={progress.lastFrozenDay} freezesLeft={progress.streakFreezes ?? 0} />
 
       {/* ══ Акция «Подари грузинский» — до 7 января, с отсчётом; после конца акции её нет ══ */}
-      <div className="px-5 pt-2 empty:hidden"><GiftBanner where="home" onOpen={() => navigate({ kind: 'gift' })} /></div>
+      <div className="px-5 pt-1.5 empty:hidden"><GiftBanner where="home" onOpen={() => navigate({ kind: 'gift' })} /></div>
 
       {/* ══ Contextual onboarding spotlight (one at a time, time-spread by the backend).
             Highlights the real element to tap so the user learns the actual gesture. ══ */}
@@ -164,9 +165,9 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
       )}
 
       {/* ══ Hero — Bombora tamagotchi + greeting ══ */}
-      <section className="px-5 pt-1 pb-3 flex-1 min-h-0 flex flex-col overflow-x-hidden overflow-y-auto">
-        {/* my-auto: по центру, когда место есть; когда нет — от верха, а не под счётчики. */}
-        <div className="my-auto">
+      <section className="px-5 pt-2 pb-3 flex-1 min-h-0 flex flex-col overflow-x-hidden overflow-y-auto">
+        {/* Сцена с Бомборой забирает остаток высоты (до своего потолка), план дня — сколько ему нужно; лишнее — поровну сверху и снизу. */}
+        <div className="flex-1 min-h-0 flex flex-col justify-center">
         {(() => {
           const { greeting, mascotMood: baseMood, satiety, satietyText, suggestion } = computeHero(catalog, progress, todayLessons)
           const availableXp = Math.max(0, progress.xp - progress.xpSpent)
@@ -224,7 +225,6 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
                   </div>
                 )}
               />
-              <TowardRank course={course} onOpen={() => navigate({ kind: 'course' })} />
             </>
           )
         })()}

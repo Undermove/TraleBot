@@ -105,10 +105,10 @@
 .cl-seal.cl-none span { background: #FBF6EC; color: #7A6B52; border-style: dashed; }
 .cl-rank b { display: block; font-size: 18px; font-weight: 800; }
 .cl-rank small { font-size: 13px; color: #3A2B1F; line-height: 1.35; display: block; }
-.cl-toward { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 8px 4px 0; background: none; border: 0; font: inherit; color: #15100A; text-align: left; min-height: 44px; }
-.cl-toward .cl-l { display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 800; }
-.cl-toward .cl-l small { font-size: 12px; color: #7A6B52; font-weight: 700; white-space: nowrap; }
-.cl-toward .cl-bar { display: block; width: 100%; align-self: stretch; height: 6px; }
+.cl-toward { flex: none; padding: 0; background: none; border: 0; font: inherit; min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+.cl-toward:active { transform: scale(.95); }
+.cl-toward-seal { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #15100A; box-shadow: 2px 2px 0 #15100A; display: grid; place-items: center; }
+.cl-toward-seal span { width: 33px; height: 33px; border-radius: 50%; background: #1B5FB0; border: 1.5px solid #15100A; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 
 /* праздник нового ранга */
 .cl-party { position: fixed; inset: 0; z-index: 80; background: #1B5FB0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; overflow-y: auto; gap: 16px; padding: calc(var(--safe-t, 0px) + 24px) 24px calc(var(--safe-b, 0px) + 24px); text-align: center; color: #fff; animation: clFade .3s both; }

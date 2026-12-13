@@ -27,14 +27,21 @@ export function RankCard({ course, onOpen }: { course: CourseState; onOpen: () =
   )
 }
 
-/** Одна строка на «Сегодня»: сколько осталось до следующего ранга. */
+/**
+ * Ранг на «Сегодня» — маленькая печать в ряду счётчиков: кольцо — сколько пройдено до следующей ступени,
+ * внутри её код. Тап — в «Курс».
+ */
 export function TowardRank({ course, onOpen }: { course: CourseState; onOpen: () => void }) {
   const s = course.current
   if (!s) return null
+  const left = `До ${s.def.code} · ${s.def.title} — ещё ${lessonsWord(s.total - s.done)}`
   return (
-    <button type="button" className="cl-toward" data-testid="today-toward-rank" onClick={() => { appEvents.tap('today-rank'); onOpen() }}>
-      <span className="cl-l"><span>До {s.def.code} · {s.def.title}</span><small>ещё {lessonsWord(s.total - s.done)}</small></span>
-      <span className="cl-bar navy"><i style={{ width: `${pct(s.done, s.total)}%` }} /></span>
+    <button type="button" className="cl-toward" data-testid="today-toward-rank" aria-label={left} title={left}
+      onClick={() => { appEvents.tap('today-rank'); onOpen() }}>
+      <span className="cl-toward-seal" style={{ background: `conic-gradient(#F5B820 0 ${pct(s.done, s.total)}%, #E8DEC5 0)` }}>
+        <span>{s.def.code}</span>
+      </span>
+      <span className="sr-only">{left}</span>
     </button>
   )
 }

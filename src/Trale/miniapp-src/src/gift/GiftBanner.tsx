@@ -23,11 +23,35 @@ export function GiftBoxIcon({ size = 30 }: { size?: number }) {
 export default function GiftBanner({ onOpen, where }: { onOpen: () => void; where: 'home' | 'paywall' }) {
   const { active, leftText } = useGiftPromo()
   if (!active) return null
+  const tap = () => { appEvents.tap(`gift-banner-${where}`); onOpen() }
+  // На главной — плотная ленточка в две короткие строки: экран «Сегодня» должен влезать без прокрутки.
+  if (where === 'home') return (
+    <button
+      type="button"
+      data-testid="gift-banner-home"
+      onClick={tap}
+      className="w-full text-left flex items-center gap-2 rounded-2xl pl-2 pr-2.5 py-1 min-h-[44px] active:translate-y-[2px] transition-transform"
+      style={{ background: '#0E3F7D', border: '1.5px solid #15100A', boxShadow: '2px 2px 0 #15100A' }}
+    >
+      <span className="shrink-0"><GiftBoxIcon size={26} /></span>
+      <span className="flex-1 min-w-0">
+        <span className="block truncate font-sans text-[13px] font-extrabold leading-tight text-cream">
+          Подари грузинский к Новому году
+        </span>
+        <span className="block truncate font-sans text-[11px] font-bold leading-tight" style={{ color: '#FCD76D' }}>
+          до 7 января · осталось <span className="tabular-nums" data-testid="gift-banner-left">{leftText}</span>
+        </span>
+      </span>
+      <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
+        <path d="M6 3 L11 8 L6 13" fill="none" stroke="#FDFAEF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  )
   return (
     <button
       type="button"
       data-testid={`gift-banner-${where}`}
-      onClick={() => { appEvents.tap(`gift-banner-${where}`); onOpen() }}
+      onClick={tap}
       className="w-full text-left flex items-center gap-3 rounded-2xl px-3 py-2 min-h-[52px] active:translate-y-[2px] transition-transform"
       style={{ background: '#0E3F7D', border: '2px solid #15100A', boxShadow: '0 3px 0 #15100A' }}
     >
