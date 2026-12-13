@@ -1,29 +1,12 @@
+import { PLACE_ART } from './placeArt'
 // Картинки модуля «Город»: тот же стиль, что у «Моего дня» (myday/icons.ts) — контур чернилами + заливка эмалью
-// (классы f-* — в myday.css и city.css). Места, транспорт, стрелки, еда с рынка. Эмодзи нет.
+// (классы f-* — в myday.css и city.css): транспорт, стрелки, «где», межгород, кафе. Эмодзи нет.
+// Места (кафе, банк, музей, парк, рынок…) нарисованы объёмом в placeArt.ts — так их не перепутать на маленькой вывеске.
 const S = 'fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"'
 const svg = (body: string) => `<svg viewBox="0 0 64 64" ${S} aria-hidden="true">${body}</svg>`
 
 export const CITY_ICON: Record<string, string> = {
-  // кафе: полосатый навес, витрина, чашка на вывеске
-  cafe: svg(`<path class="f-ruby" d="M8 22l5-12h38l5 12z"/><path d="M18 10l-3 12M32 10v12M46 10l3 12"/><path class="f-paper" d="M11 22h42v32H11z"/>
-    <path class="f-glass" d="M16 28h14v14H16z"/><path class="f-coffee" d="M37 36h10v7a5 5 0 0 1-10 0z"/><path d="M47 38h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M6 54h52"/>`),
-  // аптека: зелёный крест на табличке
-  pharmacy: svg(`<rect class="f-paper" x="10" y="10" width="44" height="44" rx="10"/><path class="f-leaf" d="M27 18h10v9h9v10h-9v9H27v-9h-9V27h9z"/>`),
-  bank: svg(`<path class="f-navyw" d="M8 24L32 10l24 14z"/><path d="M8 24h48"/><path class="f-paper" d="M12 24h40v26H12z"/><path d="M19 30v14M27 30v14M37 30v14M45 30v14"/><path class="f-navy" d="M8 50h48v5H8z"/><circle class="f-gold" cx="32" cy="19" r="4"/>`),
-  // гостиница: кровать
-  hotel: svg(`<path d="M8 46V18"/><path class="f-navyw" d="M8 34h48v12H8z"/><path d="M56 46v8M8 46v8"/><rect class="f-paper" x="12" y="26" width="14" height="8" rx="3"/><path class="f-ruby" d="M26 34V28q0-3 3-3h21q6 0 6 6v3z"/>`),
-  museum: svg(`<path class="f-gold" d="M6 22L32 8l26 14z"/><path class="f-paper" d="M10 22h44v28H10z"/><path d="M17 27v18M27 27v18M37 27v18M47 27v18"/><path class="f-ink" d="M6 50h52v5H6z"/>`),
-  // вокзал: поезд спереди
-  station: svg(`<rect class="f-navy" x="14" y="8" width="36" height="40" rx="9"/><rect class="f-glass" x="19" y="14" width="26" height="14" rx="3"/><circle class="f-gold" cx="23" cy="38" r="3.5"/><circle class="f-gold" cx="41" cy="38" r="3.5"/><path d="M20 48l-6 9M44 48l6 9M17 55h30"/>`),
-  park: svg(`<path d="M32 58V38"/><circle class="f-leaf" cx="32" cy="24" r="16"/><circle class="f-leafw ns" cx="26" cy="20" r="5"/><path d="M20 58h24"/>`),
-  bazaar: svg(`<path class="f-ruby" d="M8 22l6-12h36l6 12z"/><path d="M20 10l-3 12M32 10v12M44 10l3 12"/><path class="f-paper" d="M12 22h40v32H12z"/><circle class="f-amber" cx="22" cy="40" r="6"/><circle class="f-leaf" cx="34" cy="42" r="6"/><circle class="f-ruby" cx="45" cy="40" r="5"/><path d="M12 48h40"/>`),
-  // площадь: колонна с фонтаном внизу
-  square: svg(`<ellipse class="f-navyw" cx="32" cy="48" rx="24" ry="8"/><path class="f-paper" d="M26 48V20h12v28"/><path class="f-gold" d="M24 20h16l-8-10z"/><circle class="f-glass" cx="32" cy="30" r="4"/>`),
-  center: svg(`<path class="f-paper" d="M10 54V26h12v28"/><path class="f-navyw" d="M24 54V12h16v42"/><path class="f-paper" d="M42 54V30h12v24"/><path d="M28 20h8M28 28h8M28 36h8M14 34h4M14 42h4M46 38h4M46 46h4M6 54h52"/><circle class="f-gold" cx="32" cy="8" r="3"/>`),
-  // остановка: столб с табличкой и навес
-  busstop: svg(`<path d="M18 58V10"/><rect class="f-gold" x="8" y="8" width="20" height="14" rx="4"/><path d="M13 15h10" stroke-width="3"/><path class="f-navyw" d="M30 24h26v4H30z"/><path d="M33 28v28M53 28v28M30 46h26"/>`),
-  // улица: дорога в перспективе и фонарь
-  street: svg(`<path class="f-road" d="M24 58L30 10h4l6 48z"/><path d="M32 16v6M32 30v8M32 46v10" stroke="#fff" stroke-width="2.4"/><path d="M50 58V18q0-6-6-6h-2"/><circle class="f-gold" cx="41" cy="16" r="4"/><path d="M8 58h48"/>`),
+  ...PLACE_ART,
   // транспорт
   taxi: svg(`<path class="f-gold" d="M8 44V34l6-12q2-4 6-4h24q4 0 6 4l6 12v10z"/><rect class="f-ink" x="24" y="10" width="16" height="7" rx="2"/><path class="f-glass" d="M16 32l4-9h24l4 9z"/>
     <circle class="f-ink" cx="18" cy="46" r="5"/><circle class="f-ink" cx="46" cy="46" r="5"/><path d="M8 38h6M50 38h6"/>`),
