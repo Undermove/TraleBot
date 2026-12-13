@@ -322,6 +322,23 @@ export const PLACE_ART: Record<string, string> = {
     `<path d="M4 57c-2-5 3-8 6-6 1-4 7-4 8 0 3-1 5 3 3 6z" fill="url(#pa-hm-bush)" stroke="#1E5216" stroke-width="1"/>` +
     `<path d="M43 57c-1-4 3-6 5.5-4.5 1-3 6-3 7 0 3-.5 4.5 2.5 3 4.5z" fill="url(#pa-hm-bush)" stroke="#1E5216" stroke-width="1"/>`),
 
+  // магазин: жёлтый пакет с ручками, из него торчат багет, зелень и бутылка молока
+  shop: art('shop',
+    lin('pa-sh-bag', [[0, '#FFE07A'], [0.6, '#F5B820'], [1, '#B07A08']], 1, 1) +
+    lin('pa-sh-bread', [[0, '#F2BE78'], [1, '#B06A26']], 1, 0) +
+    rad('pa-sh-herb', [[0, '#B8EA82'], [0.6, '#4EA03A'], [1, '#22601A']], 0.4, 0.3, 0.85),
+    shadow(32, 59, 22) +
+    `<g transform="rotate(14 24 20)"><rect x="19" y="3" width="9" height="30" rx="4.5" fill="url(#pa-sh-bread)" stroke="#6A3A12" stroke-width="1.1"/>` +
+    `<path d="M21 9l5 2M21 15l5 2M21 21l5 2" stroke="#7A4214" stroke-width="1.1" stroke-linecap="round" opacity=".7"/></g>` +
+    `<path d="M36 8h8v6c2 1 3 3 3 5v12H33V19c0-2 1-4 3-5z" fill="#FFFFFF" stroke="#8C98A3" stroke-width="1.1"/><rect x="36" y="5" width="8" height="4" rx="1" fill="#1B5FB0"/>` +
+    `<path d="M33 22h14v5H33z" fill="#1B5FB0"/>` +
+    [[29, -20], [33, 0], [50, 18]].map(([x, r]) =>
+      `<path d="M${x} 30c-4-6-4-14 0-19 4 5 4 13 0 19z" fill="url(#pa-sh-herb)" stroke="#1E5216" stroke-width="1" transform="rotate(${r} ${x} 30)"/>`).join('') +
+    `<path d="M10 26h44l-4 31H14z" fill="url(#pa-sh-bag)" stroke="#6E4A06" stroke-width="1.4" stroke-linejoin="round"/>` +
+    `<path d="M22 30v-6a3 3 0 0 1 6 0v6M36 30v-6a3 3 0 0 1 6 0v6" stroke="#6E4A06" stroke-width="2.2" stroke-linecap="round"/>` +
+    `<circle cx="25" cy="31" r="1.3" fill="#6E4A06"/><circle cx="39" cy="31" r="1.3" fill="#6E4A06"/>` +
+    `<path d="M15 30l2.5 24" stroke="#FFF4C8" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>`),
+
   // море: синие волны до горизонта, солнце, белый парусник, полоска песка
   sea: art('sea',
     lin('pa-se-sea', [[0, '#62C0EC'], [1, '#174E8E']]) +
