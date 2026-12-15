@@ -407,6 +407,42 @@ test('урок не с улицы: «к карте уроков» ведёт н�
   expect(await map(page, 'pulses')).toBe(0)
 })
 
+// «Следующий урок» с итога идёт через улицу станции: пройденный дом загорается, улица переезжает к следующему уроку.
+async function toResult(page: Page, query: string) {
+  await setup(page, owner, longCity)
+  const after = { ...progress, xp: 140, completedLessons: { ...progress.completedLessons, city: [91, 92] } }
+  await page.route('**/api/miniapp/progress/lesson-complete', r => r.fulfill({ json: { xpEarned: 20, progress: after } }))
+  await page.goto(`/?playwright=1&${query}&moduleId=city&lessonId=92`)
+  await page.getByRole('button', { name: 'სახლში' }).click()
+  await page.getByRole('button', { name: /Проверить/i }).click()
+  await page.getByRole('button', { name: /Далее/i }).click()
+}
+
+test('«следующий урок» с итога: улица станции показывает прирост и встаёт на следующем доме', async ({ page }) => {
+  await toResult(page, 'coursemap=1')
+  await page.getByRole('button', { name: /следующий урок/i }).click()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  const street = page.getByTestId('course-street')
+  await expect(street).toBeVisible()
+  // Дом только что пройденного урока загорается уже на улице, а она переезжает к следующему.
+  await expect(page.getByTestId('course-house-1')).toHaveAttribute('data-state', 'done', { timeout: 10_000 })
+  await expect(page.getByTestId('course-street-title')).toContainText('Счёт, пожалуйста', { timeout: 10_000 })
+  expect(await map(page, 'gains')).toEqual([{ id: 'city', from: 1, to: 2 }])
+  await shot(page, '9-next-via-street')
+  await idle(page)
+  // Кнопка на улице открывает этот следующий урок.
+  await page.getByTestId('course-street-go').click()
+  await expect(page.getByRole('button', { name: /к практике/i })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText('Счёт, пожалуйста').first()).toBeVisible()
+})
+
+test('карта выключена: «следующий урок» с итога сразу открывает урок', async ({ page }) => {
+  await toResult(page, 'coursemap=0')
+  await page.getByRole('button', { name: /следующий урок/i }).click()
+  await expect(page.getByRole('button', { name: /к практике/i })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByTestId('course-map')).toHaveCount(0)
+})
+
 test('карта выключена: тот же путь ведёт в прежний список уроков модуля', async ({ page }) => {
   await lessonByLink(page, 'coursemap=0')
   await expect(page.getByTestId('lesson-btn-93')).toBeVisible()

@@ -20,6 +20,11 @@ interface Props {
   /** Глаголы, которые встретились в уроке. */
   verbs?: VerbFormHitDto[]
   navigate: (s: Screen) => void
+  /**
+   * С картой курса: «следующий урок» ведёт через улицу станции — пройденный дом загорается на глазах,
+   * улица переезжает к следующему, а последний урок станции поднимает на карту, где квартал празднует.
+   */
+  onNext?: () => void
 }
 
 export default function Result({
@@ -31,7 +36,8 @@ export default function Result({
   xpEarned,
   wrongQuestions,
   verbs = [],
-  navigate
+  navigate,
+  onNext
 }: Props) {
   const pct = Math.round((correct / total) * 100)
   const isPerfect = correct === total
@@ -157,7 +163,7 @@ export default function Result({
           <>
             <Button
               variant="green"
-              onClick={() => navigate({ kind: 'lesson-theory', moduleId, lessonId: nextLesson.id })}
+              onClick={() => (onNext ? onNext() : navigate({ kind: 'lesson-theory', moduleId, lessonId: nextLesson.id }))}
             >
               следующий урок →
             </Button>
@@ -197,7 +203,7 @@ export default function Result({
                 <Button
                   variant="green"
                   onClick={() =>
-                    navigate({ kind: 'lesson-theory', moduleId, lessonId: nextLesson.id })
+                    onNext ? onNext() : navigate({ kind: 'lesson-theory', moduleId, lessonId: nextLesson.id })
                   }
                 >
                   следующий урок →

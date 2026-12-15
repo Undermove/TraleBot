@@ -161,6 +161,13 @@ export default function App() {
     return { kind: 'course' }
   }
 
+  /** «Следующий урок» с итога: с картой — через улицу станции (прирост на глазах), без неё — сразу в урок. */
+  const nextViaMap = (moduleId: string, lessonId: number): (() => void) | undefined => {
+    const stationId = mapOn ? ownStationOf(moduleId) : null
+    if (!stationId) return undefined
+    return () => { courseSession.backToStreet({ stationId, moduleId, lessonId }); navigate({ kind: 'course' }) }
+  }
+
   // Load catalog + progress from backend on mount
   useEffect(() => {
     let cancelled = false
@@ -696,6 +703,7 @@ export default function App() {
             wrongQuestions={screen.wrongQuestions}
             verbs={screen.verbs}
             navigate={navigate}
+            onNext={nextViaMap(screen.moduleId, screen.lessonId)}
           />
         )
       case 'practice-mistakes':

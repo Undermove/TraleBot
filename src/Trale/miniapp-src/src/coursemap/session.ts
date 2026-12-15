@@ -39,6 +39,8 @@ export const courseSession = {
     lastStation = target.stationId
     finished = null
   },
+  /** С итога урока — на улицу его станции, к этому дому: карта покажет прирост и переедет к следующему уроку. */
+  backToStreet(target: CourseTrip) { trip = target; lastStation = target.stationId },
   /** Идёт ли поход с улицы в урок этого модуля: тогда после урока карта откроется на улице, а не сверху. */
   inLessonOf(moduleId: string): boolean {
     return trip !== null && trip.lessonId != null && trip.moduleId === moduleId
