@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -28,7 +29,9 @@ namespace Application.Feedback;
 /// <list type="bullet">
 /// <item>whoever said «Дорого» and got no discount (answered before 02.12.2026) — one bot message with a button that
 /// gives the same discount when pressed (<see cref="ClaimOfferedDiscountAsync"/>);</item>
-/// <item>a discount that is about to run out unused — one last call <see cref="LastCallWithin"/> before the end.</item>
+/// <item>a discount that is about to run out unused — one last call <see cref="LastCallWithin"/> before the end;</item>
+/// <item>a gift of Pro from a broadcast that has ended and was not paid for — one message with a picture that gives the
+/// same discount, if the person has never had it (<see cref="SendGiftEndedAsync"/>).</item>
 /// </list>
 /// Every step is an app event <see cref="Event"/> with the step in <c>Target</c> (<see cref="Steps"/>).
 /// </summary>
@@ -53,6 +56,8 @@ public class PaywallFollowUpService(
         public const string ReminderOpened = "reminder_opened";
         public const string OfferSent = "offer_sent";
         public const string LastCallSent = "last_call_sent";
+        /// <summary>The «подарок закончился» message went out; <c>Value</c> — the discount percent, null when it was not given.</summary>
+        public const string GiftEndedSent = "gift_ended_sent";
     }
 
     /// <summary>Trigger of the catch-up message with the discount button; once per person ever.</summary>
@@ -60,6 +65,44 @@ public class PaywallFollowUpService(
 
     /// <summary>Trigger of the last call before the discount runs out; once per person ever.</summary>
     public const string LastCallSource = "paywall_discount_last";
+
+    /// <summary>Trigger of the «подарок закончился» message; once per gift (the trigger is refreshed by a later gift).</summary>
+    public const string GiftEndedSource = "gift_ended_offer";
+
+    /// <summary>The «подарок закончился» message may go out this long after the gift ended; later — not at all.</summary>
+    public static readonly TimeSpan GiftEndedWithin = TimeSpan.FromDays(3);
+
+    public const string GiftEndedDiscountButton = "Продлить со скидкой";
+    public const string GiftEndedButton = "Продлить Pro";
+
+    /// <summary>
+    /// «Неделя Pro в подарок закончилась. Подарок не пропал зря: 6 уроков позади, «Рубеж A1» сдан. Чтобы продолжить,
+    /// даю скидку 30%…». <paramref name="discount"/> false — the person had the discount before: no word about it.
+    /// </summary>
+    public static string GiftEndedText(int giftDays, int lessons, IReadOnlyList<string> passedExams, bool discount)
+    {
+        var text = GiftPeriodEnded(giftDays) + "\n\n";
+
+        var done = new List<string>();
+        if (lessons > 0) done.Add($"{DailyTaskPlanner.Count(lessons, "урок", "урока", "уроков")} позади");
+        if (passedExams.Count > 0)
+            done.Add(string.Join(" и ", passedExams.Select(e => $"«Рубеж {e}»")) + (passedExams.Count == 1 ? " сдан" : " сданы"));
+        if (done.Count > 0) text += $"Подарок не пропал зря: {string.Join(", ", done)}. ";
+
+        text += discount
+            ? $"Чтобы продолжить, даю скидку {PriceSchedule.DeclineDiscountPercent}% на любой тариф. Она действует 48 часов и даётся один раз."
+            : "Чтобы продолжить с Pro, выбери тариф по кнопке ниже.";
+        return text + "\n\nДима, автор TraleBot";
+    }
+
+    /// <summary>«Неделя Pro в подарок закончилась», «Месяц…», «10 дней… закончились».</summary>
+    private static string GiftPeriodEnded(int days) => days switch
+    {
+        7 => "Неделя Pro в подарок закончилась.",
+        14 => "Две недели Pro в подарок закончились.",
+        30 or 31 => "Месяц Pro в подарок закончился.",
+        _ => $"{DailyTaskPlanner.Count(days, "день", "дня", "дней")} Pro в подарок {DailyTaskPlanner.Plural(days, "закончился", "закончились", "закончились")}."
+    };
 
     /// <summary>The last call goes out when this much or less is left of the discount.</summary>
     public static readonly TimeSpan LastCallWithin = TimeSpan.FromHours(14);
@@ -217,6 +260,7 @@ public class PaywallFollowUpService(
 
         await SendLastCallsAsync(nowUtc, ct);
         await SendOffersAsync(nowUtc, ct);
+        await SendGiftEndedAsync(nowUtc, ct);
 
         var tomorrow = nowUtc.Date.AddDays(1);
         var due = await db.PaywallFollowUps
@@ -316,6 +360,63 @@ public class PaywallFollowUpService(
 
             _logger.LogInformation("Paywall discount last call to {TelegramId}", user.TelegramId);
             await notifications.SendPaywallDiscountAsync(user, LastCallText(x.Discount.DueAtUtc, nowUtc), OfferButton, claims: false, ct);
+        }
+    }
+
+    /// <summary>
+    /// A gift of Pro from a broadcast (<see cref="BroadcastDelivery.GiftAccessUntilUtc"/>) ended within
+    /// <see cref="GiftEndedWithin"/>, and the person has no access now — did not pay, has no other free days: one message
+    /// with a picture and a button into the paywall. The message gives the one-time discount (<see cref="GrantDiscountAsync"/>);
+    /// whoever had it before gets the same message without it. 10:00–22:00 Tbilisi, one bot message a day: a busy day — the
+    /// next hour or day, until the window closes. Once per gift (the person's latest).
+    /// </summary>
+    private async Task SendGiftEndedAsync(DateTime nowUtc, CancellationToken ct)
+    {
+        if (nowUtc.Hour < FirstHourUtc) return;
+
+        var since = nowUtc - GiftEndedWithin;
+        var ended = await db.BroadcastDeliveries
+            .Where(d => d.GiftGrantedAtUtc != null && d.GiftAccessUntilUtc > since && d.GiftAccessUntilUtc <= nowUtc)
+            .Join(db.Users, d => d.UserId, u => u.Id, (d, u) => new { Gift = d, User = u })
+            .Where(x => x.User.IsActive && x.User.NotificationsEnabled
+                        && !db.NotificationTriggers.Any(t => t.UserId == x.User.TelegramId && t.Source == GiftEndedSource
+                                                             && t.LastSentAt >= x.Gift.GiftGrantedAtUtc))
+            .Join(db.BroadcastCampaigns, x => x.Gift.CampaignId, c => c.Id, (x, c) => new { x.Gift, x.User, c.GiftDays })
+            .ToListAsync(ct);
+
+        foreach (var x in ended.GroupBy(x => x.User.Id).Select(g => g.MaxBy(x => x.Gift.GiftAccessUntilUtc)!))
+        {
+            var user = x.User;
+            var grantedAt = x.Gift.GiftGrantedAtUtc!.Value;
+            var until = x.Gift.GiftAccessUntilUtc!.Value;
+
+            if (await DailyTaskReminderService.RemindedTodayAsync(db, user.TelegramId, nowUtc, except: GiftEndedSource, ct)) continue;
+
+            // Paid (or got other free days) a moment ago in a parallel request — this copy of the user may be stale.
+            await db.Entry(user).ReloadAsync(ct);
+            if (user.HasMiniAppAccess(nowUtc) || !user.IsActive || !user.NotificationsEnabled) continue;
+
+            // A trigger from an earlier gift is older than this one and is taken over; a fresh one means it was sent.
+            if (!await db.TryClaimNotificationTriggerAsync(user.TelegramId, GiftEndedSource, null, nowUtc, grantedAt, ct)) continue;
+
+            var discountEndsAt = await GrantDiscountAsync(user.Id, nowUtc, ct);
+            var lessons = await db.LessonEvents.CountAsync(
+                e => e.UserId == user.Id && e.Event == "lesson_complete" && e.ModuleId != "onboarding"
+                     && e.CreatedAtUtc >= grantedAt && e.CreatedAtUtc < until, ct);
+            var exams = await db.CourseExamAttempts
+                .Where(a => a.UserId == user.Id && a.Passed == true && a.FinishedAtUtc >= grantedAt && a.FinishedAtUtc < until)
+                .Select(a => a.Code)
+                .Distinct()
+                .ToListAsync(ct);
+            exams.Sort(StringComparer.Ordinal);
+
+            var discount = discountEndsAt != null;
+            db.AppEvents.Add(NewEvent(user.Id, Steps.GiftEndedSent, discount ? PriceSchedule.DeclineDiscountPercent : null, nowUtc));
+            await db.SaveChangesAsync(ct);
+
+            _logger.LogInformation("Gift-ended message to {TelegramId}, discount {Discount}", user.TelegramId, discount);
+            await notifications.SendGiftEndedOfferAsync(
+                user, GiftEndedText(x.GiftDays, lessons, exams, discount), discount ? GiftEndedDiscountButton : GiftEndedButton, ct);
         }
     }
 

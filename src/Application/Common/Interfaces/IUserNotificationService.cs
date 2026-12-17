@@ -87,6 +87,13 @@ public interface IUserNotificationService
     Task SendPaywallDiscountAsync(User user, string text, string button, bool claims, CancellationToken ct);
 
     /// <summary>
+    /// The gift of Pro from a broadcast has ended (see <c>PaywallFollowUpService</c>): a picture with the text as its caption
+    /// and one web-app button into the paywall, tagged <c>src=push_gift_ended</c>. When Telegram cannot take the picture
+    /// the text goes alone. 403 → user flagged inactive; 429 → single retry.
+    /// </summary>
+    Task SendGiftEndedOfferAsync(User user, string text, string button, CancellationToken ct);
+
+    /// <summary>
     /// A first-week message (see <c>FirstWeekNudgeService</c>): the text and one web-app button straight into
     /// the lesson, tagged <c>src=push_first_week_d&lt;day&gt;</c>. 403 → user flagged inactive; 429 → single retry.
     /// </summary>

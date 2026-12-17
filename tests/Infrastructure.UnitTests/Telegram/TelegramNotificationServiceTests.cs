@@ -305,4 +305,38 @@ public class TelegramNotificationServiceTests
         calls.ShouldBe(2);
         sw.Elapsed.ShouldBeGreaterThanOrEqualTo(System.TimeSpan.FromMilliseconds(900));
     }
+
+    [Test]
+    public async Task SendGiftEndedOfferAsync_SendsPictureWithCaptionAndPaywallButton()
+    {
+        var (client, captured) = BuildMockClient();
+        var service = new TelegramNotificationService(client.Object, BuildBotConfig(), NullLogger<TelegramNotificationService>.Instance);
+
+        await service.SendGiftEndedOfferAsync(BuildUser(), "Неделя Pro в подарок закончилась.", "Продлить со скидкой", default);
+
+        var req = captured.ShouldHaveSingleItem();
+        req.ShouldBeOfType<global::Telegram.Bot.Requests.SendPhotoRequest>();
+        var photo = (global::Telegram.Bot.Requests.SendPhotoRequest)req;
+        photo.Caption.ShouldBe("Неделя Pro в подарок закончилась.");
+        ((InputFileUrl)photo.Photo).Url.ToString().ShouldBe($"{TestHost}/push/gift-ended.jpg");
+        var button = ReflectMarkup(req)!.InlineKeyboard.Single().Single();
+        button.Text.ShouldBe("Продлить со скидкой");
+        button.WebApp!.Url.ShouldBe($"{TestHost}/?paywall=1&src=push_gift_ended");
+    }
+
+    [Test]
+    public async Task SendGiftEndedOfferAsync_WhenThePictureFails_SendsTheTextAlone()
+    {
+        var (client, captured) = BuildMockClient((req, _) =>
+            req is global::Telegram.Bot.Requests.SendPhotoRequest
+                ? throw new ApiRequestException("Bad Request: wrong file identifier/HTTP URL specified", 400)
+                : new Message());
+        var service = new TelegramNotificationService(client.Object, BuildBotConfig(), NullLogger<TelegramNotificationService>.Instance);
+
+        await service.SendGiftEndedOfferAsync(BuildUser(), "Неделя Pro в подарок закончилась.", "Продлить Pro", default);
+
+        captured.Count.ShouldBe(2);
+        ReflectText(captured[1]).ShouldBe("Неделя Pro в подарок закончилась.");
+        ReflectMarkup(captured[1])!.InlineKeyboard.Single().Single().WebApp!.Url.ShouldContain("src=push_gift_ended");
+    }
 }
