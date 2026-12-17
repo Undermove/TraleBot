@@ -10,6 +10,7 @@ import * as art from './art.js';
 import { createSound } from './sound.js';
 import * as STREET from './street.js';
 import { createGL, rgba, white, WHITE } from './gl.js';
+import { stationArt } from '../stationArt';
 import './map.css';
 
 // Служебные возможности стенда (сдача рубежа кнопкой): только в сборке с VITE_COURSE_LAB=1, в прод-сборку не попадают.
@@ -32,7 +33,7 @@ const TEMPLATE = `
   <button class="cm-snd" data-cm="snd" type="button" aria-label="Звук" aria-pressed="true"><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8v4h2.8l3.7 3V5L6.3 8z" fill="currentColor"/><path class="cm-on" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5.2a6.6 6.6 0 0 1 0 9.6"/><path class="cm-x" d="M13.2 7.8l4 4.4M17.2 7.8l-4 4.4"/></svg></i></button>
   <div class="cm-fete" data-cm="fete" hidden></div>
   <div class="cm-dock" data-cm="dock"><div class="cm-board" data-cm="board" data-testid="course-map-board">
-    <div class="cm-nm"><span class="cm-big" data-cm="bbig"></span><small data-cm="bru"></small></div>
+    <div class="cm-nm"><span class="cm-bic" data-cm="bic"></span><span class="cm-big" data-cm="bbig"></span><small data-cm="bru"></small></div>
     <p class="cm-can" data-cm="bcan"></p>
     <button class="cm-go" data-cm="bgo" data-testid="course-map-go" type="button"><i class="cm-fill" data-cm="bfill"></i><span class="cm-t" data-cm="bt"></span><span class="cm-n" data-cm="bn"></span></button>
   </div></div>
@@ -334,10 +335,12 @@ const plates = [];
 const SIDE_X = 31, SIDE_Z = 28, NEAR_PLATES = 6, TAIL = 7;
 const plate = (html, x, f, z, n = null) => { const e = labs.appendChild(el(`<div class="cm-lw cm-off">${html}</div>`)); const p = { e, lab: e.firstChild, x, f, z, n, on: false, w: 0, h: 0, sx: 0, sy: 0, k: 1 }; plates.push(p); return p; };
 plate('<span class="cm-lab cm-L cm-start">Старт</span>', 24, -12, 2);
+// the picture of the topic: what one learns here is seen before it is read
+const icon = (d) => { const a = stationArt(d); return a ? `<i class="cm-ic" aria-hidden="true">${a}</i>` : ''; };
 stations.forEach((n) => {
   // The Georgian name is said once per station: on its first stop; the other stops of the station show only their part (line.ts).
   const ka = n.id === progOf(n.d) ? `<b>${n.d.ka}</b>` : '';
-  n.plate = plate(`<span class="cm-lab cm-L cm-st cm-side${ka ? '' : ' cm-part'}" data-st="${n.id}">${ka}<span>${n.d.title}</span></span>`, n.px, n.f, SIDE_Z, n);
+  n.plate = plate(`<span class="cm-lab cm-L cm-st cm-side${ka ? '' : ' cm-part'}" data-st="${n.id}">${icon(n.d)}<div class="cm-tx">${ka}<span>${n.d.title}</span></div></span>`, n.px, n.f, SIDE_Z, n);
   n.plate.side = 1; n.plate.pref = n.px >= n.x ? 1 : -1;   // the line runs through n.x: the free side of the puck is the other one
 });
 exams.forEach((n) => { const xf = n.lvl < 3 ? `<i class="cm-xf" aria-label="пересадка"><i style="border-color:${SEG[n.lvl].c}"></i><i style="border-color:${SEG[n.lvl + 1].c}"></i></i>` : ''; n.plate = plate(`<span class="cm-lab cm-L cm-ex"><b>${xf}Рубеж ${n.code}${TICK}</b><span></span></span>`, 40, n.f - 1, n.gate.ay - 34, n); });
@@ -406,7 +409,7 @@ function paintGoal() {
 paintGoal();
 
 // ---- the board: low, so the station and the vehicle stay in view above it. A name, one line, one button with the progress inside.
-const board = $('board'), bbig = $('bbig'), bru = $('bru'), bcan = $('bcan'), bgo = $('bgo'), bfill = $('bfill'), bt = $('bt'), bn = $('bn');
+const board = $('board'), bbig = $('bbig'), bru = $('bru'), bic = $('bic'), bcan = $('bcan'), bgo = $('bgo'), bfill = $('bfill'), bt = $('bt'), bn = $('bn');
 const boardY = spring(260, { stiffness: 200, damping: 19 }), boardBump = spring(0, { stiffness: 300, damping: 10 }), fillS = spring(0, { stiffness: 120, damping: 13 });
 let mode = 'hide', letters = [];
 const PEEK = 46;
@@ -448,7 +451,7 @@ function paintBoard(n, dir = 1, soft = false) {
   bgo.hidden = !btn; if (!btn) btn = { t: '', n: '', cls: 'calm' };
   bgo.className = `cm-go ${btn.cls ? `cm-${btn.cls}` : n.lvl === 3 ? 'cm-gold' : ''}`; bgo.disabled = btn.cls === 'calm'; bt.textContent = btn.t; bn.textContent = btn.n; fillS.target = p; if (!soft) fillS.value = 0;
   if (soft) return;
-  bru.textContent = ru; bcan.innerHTML = can;
+  bru.textContent = ru; bcan.innerHTML = can; bic.innerHTML = d.kind === 'station' ? icon(d) : '';
   bbig.className = `cm-big${d.kind === 'exam' ? ' cm-ru' : ''}`;
   bbig.innerHTML = [...big].map((ch) => `<i>${ch === ' ' ? '&nbsp;' : ch}</i>`).join('');
   // the letters arrive like the cars of a train: from where it came, the last ones lagging

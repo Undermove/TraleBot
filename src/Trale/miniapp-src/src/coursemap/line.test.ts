@@ -4,6 +4,7 @@ import type { CatalogDto } from '../types'
 import { readFileSync } from 'node:fs'
 import { PART_SKILLS } from '../course/skills'
 import { buildLine, COURSE_LINE, FALLBACK_STATION, modulesBeforeExam, ownStationOf, reachableModules, STOP_MAX, stationOfModule, stationsOf, stopSizes, withPassedExams } from './line'
+import { hasStationArt } from './stationArt'
 
 // Список модулей берём из настоящего реестра бэкенда: появится новый модуль — тест проверит, что он виден с карты.
 const registry: string = readFileSync(`${(globalThis as any).process.cwd()}/../MiniApp/ModuleRegistry.cs`, 'utf8')
@@ -18,6 +19,11 @@ const catalogOf = (mods: { id: string; lessons: number }[]): CatalogDto => ({
 } as unknown as CatalogDto)
 
 describe('линия курса из каталога', () => {
+  it('у каждой темы на карте есть иконка', () => {
+    const { line } = buildLine(catalogOf(REGISTRY_IDS), {})
+    for (const st of stationsOf(line)) expect(hasStationArt(st.lessons[0]?.moduleId ?? st.program), `${st.id} «${st.title}»`).toBe(true)
+  })
+
   it('реестр модулей прочитан', () => {
     expect(REGISTRY_IDS.length).toBeGreaterThanOrEqual(24)
     expect(REGISTRY_IDS.map((m) => m.id)).toContain('alphabet-progressive')

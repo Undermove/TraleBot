@@ -115,3 +115,15 @@
 .cm-go.cm-calm .cm-t { font-size: 15px; } .cm-go.cm-calm .cm-n { font-size: 12.5px; }
 .cm-reduced .cm-go.cm-run::after { animation: none; }
 .cm-lab.cm-st.cm-part { padding: 5px 10px 6px; } .cm-lab.cm-st.cm-part span { font-size: 12.5px; color: var(--ink); }   /* часть станции: без грузинской строки, название — главное */
+/* иконка темы: слева от названия на табличке и в карточке станции */
+.cm-lab.cm-st { display: flex; align-items: center; gap: 6px; padding-left: 7px; }
+.cm-lab.cm-st .cm-tx { text-align: left; }
+.cm-ic { display: block; flex: none; width: 30px; height: 30px; } .cm-ic svg { display: block; width: 100%; height: 100%; }
+.cm-lab.cm-st.cm-part .cm-ic { width: 28px; height: 28px; margin: -2px 0; }
+.cm-nm .cm-bic { align-self: center; flex: none; } .cm-nm .cm-bic:empty { display: none; } .cm-nm .cm-bic .cm-ic { width: 36px; height: 36px; }
+/* узкий телефон: табличка с иконкой не шире, чем нужно, — иначе ей негде встать рядом с кружком */
+@media (max-width: 374px) {
+  .cm-lab.cm-st, .cm-lab.cm-st.cm-part { gap: 4px; padding-left: 5px; padding-right: 7px; }
+  .cm-lab.cm-st .cm-ic, .cm-lab.cm-st.cm-part .cm-ic { width: 22px; height: 22px; }
+  .cm-nm { gap: 7px; } .cm-nm .cm-bic .cm-ic { width: 28px; height: 28px; } .cm-nm .cm-big { font-size: 27px; }
+}
