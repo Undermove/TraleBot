@@ -24,6 +24,7 @@ public class PaywallFollowUpTests : CommandTestsBase
     private Mock<IUserNotificationService> _sender = null!;
     private readonly List<(long TelegramId, string Text, string Button)> _reminders = [];
     private readonly List<(long TelegramId, string Text, string Button, bool Claims)> _discounts = [];
+    private readonly List<(long TelegramId, string Text, string Button)> _giftEnded = [];
     private PaywallFollowUpService _sut = null!;
     private long _nextTelegramId = 77000;
 
@@ -34,12 +35,16 @@ public class PaywallFollowUpTests : CommandTestsBase
     {
         _reminders.Clear();
         _discounts.Clear();
+        _giftEnded.Clear();
         _sender = new Mock<IUserNotificationService>();
         _sender.Setup(s => s.SendPaywallReminderAsync(It.IsAny<User>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .Callback<User, string, string, CancellationToken>((u, t, b, _) => _reminders.Add((u.TelegramId, t, b)))
             .Returns(Task.CompletedTask);
         _sender.Setup(s => s.SendPaywallDiscountAsync(It.IsAny<User>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
             .Callback<User, string, string, bool, CancellationToken>((u, t, b, c, _) => _discounts.Add((u.TelegramId, t, b, c)))
+            .Returns(Task.CompletedTask);
+        _sender.Setup(s => s.SendGiftEndedOfferAsync(It.IsAny<User>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
+            .Callback<User, string, string, CancellationToken>((u, t, b, _) => _giftEnded.Add((u.TelegramId, t, b)))
             .Returns(Task.CompletedTask);
         _sut = new PaywallFollowUpService(Context, _sender.Object, NullLoggerFactory.Instance);
     }
@@ -414,5 +419,202 @@ public class PaywallFollowUpTests : CommandTestsBase
         await _sut.DispatchAsync(Now.AddDays(2).Date.AddHours(6), CancellationToken.None);
 
         _discounts.ShouldBeEmpty();
+    }
+
+    // ---- the gift of a broadcast has ended ----
+
+    // The gift of 12 December: 7 days from 08:00 UTC, so it ends on 19 December at 08:00 UTC (12:00 Tbilisi).
+    private static readonly DateTime GiftAt = new(2026, 12, 12, 8, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime GiftEnds = GiftAt.AddDays(7);
+
+    /// <summary>Someone whose trial is long over and who got the campaign's gift the way the campaign gives it.</summary>
+    private async Task<User> Gifted(DateTime? at = null, Action<User>? before = null)
+    {
+        var user = await Person();
+        user.RegisteredAtUtc = GiftAt.AddDays(-60);
+        before?.Invoke(user);
+        await Gift(user, at ?? GiftAt);
+        return user;
+    }
+
+    private async Task Gift(User user, DateTime at, int days = 7)
+    {
+        var campaign = new BroadcastCampaign
+        {
+            Id = Guid.NewGuid(), Key = $"gift-{Guid.NewGuid():N}", Message = "Подарок", CreatedAtUtc = at, GiftDays = days
+        };
+        var until = user.GiftAccessDays(days, at)!.Value;
+        Context.BroadcastCampaigns.Add(campaign);
+        Context.BroadcastDeliveries.Add(new BroadcastDelivery
+        {
+            Id = Guid.NewGuid(), CampaignId = campaign.Id, UserId = user.Id, TelegramId = user.TelegramId,
+            Status = BroadcastDeliveryStatus.Sent, CreatedAtUtc = at, SentAtUtc = at,
+            GiftGrantedAtUtc = at, GiftAccessUntilUtc = until
+        });
+        await Context.SaveChangesAsync();
+    }
+
+    private void LessonDone(User user, DateTime at, string module = "alphabet-progressive") =>
+        Context.LessonEvents.Add(new LessonEvent
+        {
+            Id = Guid.NewGuid(), UserId = user.Id, ModuleId = module, LessonId = 1, StepKind = "lesson",
+            Event = "lesson_complete", CreatedAtUtc = at
+        });
+
+    [Test]
+    public async Task When_the_gift_ends_one_message_counts_the_lessons_and_gives_the_discount()
+    {
+        var user = await Gifted();
+        for (var i = 0; i < 6; i++) LessonDone(user, GiftAt.AddDays(i).AddHours(3));
+        LessonDone(user, GiftAt.AddHours(1), module: "onboarding");
+        LessonDone(user, GiftAt.AddDays(-2)); // before the gift
+        Context.CourseExamAttempts.Add(new CourseExamAttempt
+        {
+            Id = Guid.NewGuid(), UserId = user.Id, Code = "A1", StartedAtUtc = GiftAt.AddDays(5), FinishedAtUtc = GiftAt.AddDays(5), Passed = true
+        });
+        await Context.SaveChangesAsync();
+
+        await _sut.DispatchAsync(GiftEnds.AddHours(-1), CancellationToken.None); // the gift is still running
+        _giftEnded.ShouldBeEmpty();
+
+        await _sut.DispatchAsync(GiftEnds, CancellationToken.None);
+
+        var sent = _giftEnded.ShouldHaveSingleItem();
+        sent.Text.ShouldBe(
+            "Неделя Pro в подарок закончилась.\n\n" +
+            "Подарок не пропал зря: 6 уроков позади, «Рубеж A1» сдан. " +
+            "Чтобы продолжить, даю скидку 30% на любой тариф. Она действует 48 часов и даётся один раз.\n\n" +
+            "Дима, автор TraleBot");
+        sent.Button.ShouldBe(PaywallFollowUpService.GiftEndedDiscountButton);
+        (await _prices.DiscountEndsAtAsync(Context, user.Id, GiftEnds.AddHours(1), CancellationToken.None)).ShouldBe(GiftEnds.AddHours(48));
+        var step = await Context.AppEvents.SingleAsync(e => e.Target == PaywallFollowUpService.Steps.GiftEndedSent);
+        step.Value.ShouldBe(30);
+    }
+
+    [Test]
+    public async Task Whoever_paid_during_the_gift_gets_nothing()
+    {
+        var user = await Gifted();
+        await Pay(user, SubscriptionPlan.Month, 149);
+        user.HasActivePro(GiftEnds.AddHours(1)).ShouldBeTrue("a purchase runs on past the gift");
+
+        await _sut.DispatchAsync(GiftEnds.AddHours(1), CancellationToken.None);
+
+        _giftEnded.ShouldBeEmpty();
+        (await Context.NotificationTriggers.AnyAsync(t => t.Source == PaywallFollowUpService.GiftEndedSource)).ShouldBeFalse();
+    }
+
+    [Test]
+    public async Task Whoever_pays_after_the_gift_ended_before_the_message_gets_nothing()
+    {
+        var user = await Gifted(at: GiftAt.AddHours(10)); // ends at 18:00 UTC — evening, the message waits for the morning
+        await _sut.DispatchAsync(GiftEnds.AddHours(10), CancellationToken.None);
+        _giftEnded.ShouldBeEmpty();
+
+        user.IsPro = true;
+        user.SubscribedUntil = GiftEnds.AddDays(30);
+        await Context.SaveChangesAsync();
+
+        await _sut.DispatchAsync(GiftEnds.Date.AddDays(1).AddHours(6), CancellationToken.None);
+        _giftEnded.ShouldBeEmpty();
+    }
+
+    [Test]
+    public async Task A_lapsed_subscriber_is_back_to_no_access_when_the_gift_ends_and_gets_the_message()
+    {
+        var user = await Gifted(before: u => { u.IsPro = true; u.SubscribedUntil = GiftAt.AddDays(-20); });
+        user.HasActivePro(GiftEnds.AddMinutes(-1)).ShouldBeTrue("the gift gave the subscription back");
+        user.HasActivePro(GiftEnds).ShouldBeFalse("and only until the end of the gift");
+
+        await _sut.DispatchAsync(GiftEnds, CancellationToken.None);
+
+        _giftEnded.ShouldHaveSingleItem().Text.ShouldStartWith("Неделя Pro в подарок закончилась.");
+    }
+
+    [Test]
+    public async Task The_message_goes_once_per_gift_and_again_after_the_next_gift()
+    {
+        var user = await Gifted();
+
+        await _sut.DispatchAsync(GiftEnds, CancellationToken.None);
+        await _sut.DispatchAsync(GiftEnds.AddHours(1), CancellationToken.None);
+        await _sut.DispatchAsync(GiftEnds.AddDays(1).AddHours(1), CancellationToken.None);
+        _giftEnded.ShouldHaveSingleItem();
+
+        var next = GiftEnds.AddDays(10);
+        await Gift(user, next, days: 14);
+        await _sut.DispatchAsync(next.AddDays(14), CancellationToken.None);
+
+        _giftEnded.Count.ShouldBe(2);
+        _giftEnded[1].Text.ShouldStartWith("Две недели Pro в подарок закончились.");
+    }
+
+    [Test]
+    public async Task No_message_at_night_it_waits_for_ten_in_the_morning()
+    {
+        await Gifted(at: GiftAt.AddHours(11)); // ends 19 December at 19:00 UTC — 23:00 Tbilisi
+
+        await _sut.DispatchAsync(GiftEnds.AddHours(11), CancellationToken.None);
+        await _sut.DispatchAsync(GiftEnds.Date.AddDays(1).AddHours(5), CancellationToken.None); // 09:00 Tbilisi
+        _giftEnded.ShouldBeEmpty();
+
+        await _sut.DispatchAsync(GiftEnds.Date.AddDays(1).AddHours(6), CancellationToken.None); // 10:00 Tbilisi
+        _giftEnded.ShouldHaveSingleItem();
+    }
+
+    [Test]
+    public async Task A_day_the_bot_already_wrote_moves_the_message_to_the_next_day_within_three_days()
+    {
+        var user = await Gifted();
+        Context.NotificationTriggers.Add(new NotificationTrigger
+        {
+            Id = Guid.NewGuid(), UserId = user.TelegramId, Source = "daily_task", LastSentAt = GiftEnds.AddMinutes(-30)
+        });
+        await Context.SaveChangesAsync();
+
+        await _sut.DispatchAsync(GiftEnds, CancellationToken.None);
+        await _sut.DispatchAsync(GiftEnds.AddHours(5), CancellationToken.None);
+        _giftEnded.ShouldBeEmpty();
+
+        await _sut.DispatchAsync(GiftEnds.Date.AddDays(1).AddHours(6), CancellationToken.None);
+        _giftEnded.ShouldHaveSingleItem();
+    }
+
+    [Test]
+    public async Task A_gift_that_ended_more_than_three_days_ago_is_left_alone()
+    {
+        await Gifted();
+
+        await _sut.DispatchAsync(GiftEnds.AddDays(3).AddHours(1), CancellationToken.None);
+
+        _giftEnded.ShouldBeEmpty();
+    }
+
+    [Test]
+    public async Task Whoever_had_the_discount_before_hears_only_that_the_gift_ended()
+    {
+        var user = await Gifted();
+        await _sut.GrantDiscountAsync(user.Id, GiftAt.AddDays(-30), CancellationToken.None);
+
+        await _sut.DispatchAsync(GiftEnds, CancellationToken.None);
+
+        var sent = _giftEnded.ShouldHaveSingleItem();
+        sent.Text.ShouldBe(
+            "Неделя Pro в подарок закончилась.\n\n" +
+            "Чтобы продолжить с Pro, выбери тариф по кнопке ниже.\n\n" +
+            "Дима, автор TraleBot");
+        sent.Text.ShouldNotContain("скидк");
+        sent.Button.ShouldBe(PaywallFollowUpService.GiftEndedButton);
+        (await Context.PaywallFollowUps.CountAsync()).ShouldBe(1);
+        (await Context.AppEvents.SingleAsync(e => e.Target == PaywallFollowUpService.Steps.GiftEndedSent)).Value.ShouldBeNull();
+    }
+
+    [Test]
+    public async Task The_text_names_the_period_and_counts_in_russian()
+    {
+        PaywallFollowUpService.GiftEndedText(30, 1, [], true).ShouldStartWith("Месяц Pro в подарок закончился.\n\nПодарок не пропал зря: 1 урок позади. Чтобы");
+        PaywallFollowUpService.GiftEndedText(10, 0, ["A1", "A2"], false)
+            .ShouldStartWith("10 дней Pro в подарок закончились.\n\nПодарок не пропал зря: «Рубеж A1» и «Рубеж A2» сданы. ");
+        PaywallFollowUpService.GiftEndedText(21, 3, [], false).ShouldStartWith("21 день Pro в подарок закончился.");
     }
 }

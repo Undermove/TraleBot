@@ -459,19 +459,50 @@ public class TelegramNotificationService : IUserNotificationService
     public Task SendPaywallDiscountAsync(Domain.Entities.User user, string text, string button, bool claims, CancellationToken ct) =>
         SendPaywallLinkAsync(user, text, button, claims ? "push_paywall_discount&offer=discount" : "push_paywall_discount_last", ct);
 
-    /// <summary>A message with one web-app button that opens the paywall, tagged <paramref name="src"/>.</summary>
-    private async Task SendPaywallLinkAsync(Domain.Entities.User user, string text, string button, string src, CancellationToken ct)
+    /// <summary>The picture of the «подарок закончился» message (mini-app public/push/gift-ended.jpg).</summary>
+    internal const string GiftEndedPicture = "/push/gift-ended.jpg";
+
+    public Task SendGiftEndedOfferAsync(Domain.Entities.User user, string text, string button, CancellationToken ct) =>
+        SendPaywallLinkAsync(user, text, button, "push_gift_ended", ct, GiftEndedPicture);
+
+    /// <summary>
+    /// A message with one web-app button that opens the paywall, tagged <paramref name="src"/>. With
+    /// <paramref name="picture"/> (a path on the host) the text is the picture's caption; when Telegram cannot fetch
+    /// the picture, the text goes alone — the words matter more than it.
+    /// </summary>
+    private async Task SendPaywallLinkAsync(
+        Domain.Entities.User user, string text, string button, string src, CancellationToken ct, string? picture = null)
     {
         if (!_botConfig.MiniAppEnabled || string.IsNullOrEmpty(_botConfig.HostAddress)) return;
 
+        var host = _botConfig.NormalizedHost();
         var keyboard = new InlineKeyboardMarkup(new[]
         {
-            new[] { InlineKeyboardButton.WithWebApp(button, new WebAppInfo { Url = $"{_botConfig.NormalizedHost()}/?paywall=1&src={src}" }) }
+            new[] { InlineKeyboardButton.WithWebApp(button, new WebAppInfo { Url = $"{host}/?paywall=1&src={src}" }) }
         });
+
+        async Task Send()
+        {
+            if (picture != null)
+            {
+                try
+                {
+                    await _client.SendPhotoAsync(
+                        chatId: user.TelegramId, photo: InputFile.FromUri(host + picture), caption: text,
+                        replyMarkup: keyboard, cancellationToken: ct);
+                    return;
+                }
+                catch (ApiRequestException ex) when (ex.ErrorCode == 400)
+                {
+                    _logger.LogWarning("Paywall message {Src} picture {Picture} failed: {Error}", src, picture, ex.Message);
+                }
+            }
+            await _client.SendTextMessageAsync(chatId: user.TelegramId, text: text, replyMarkup: keyboard, cancellationToken: ct);
+        }
 
         try
         {
-            await _client.SendTextMessageAsync(chatId: user.TelegramId, text: text, replyMarkup: keyboard, cancellationToken: ct);
+            await Send();
         }
         catch (ApiRequestException ex) when (ex.ErrorCode == 429)
         {
@@ -480,7 +511,7 @@ public class TelegramNotificationService : IUserNotificationService
                 "Paywall message {Src} for {TelegramId} hit rate limit; retrying after {RetryAfter}s",
                 src, user.TelegramId, retryAfterSeconds);
             await Task.Delay(TimeSpan.FromSeconds(retryAfterSeconds), ct);
-            await _client.SendTextMessageAsync(chatId: user.TelegramId, text: text, replyMarkup: keyboard, cancellationToken: ct);
+            await Send();
         }
         catch (ApiRequestException ex) when (ex.ErrorCode == 403)
         {
