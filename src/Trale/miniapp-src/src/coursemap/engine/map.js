@@ -338,9 +338,8 @@ plate('<span class="cm-lab cm-L cm-start">Старт</span>', 24, -12, 2);
 // the picture of the topic: what one learns here is seen before it is read
 const icon = (d) => { const a = stationArt(d); return a ? `<i class="cm-ic" aria-hidden="true">${a}</i>` : ''; };
 stations.forEach((n) => {
-  // The Georgian name is said once per station: on its first stop; the other stops of the station show only their part (line.ts).
-  const ka = n.id === progOf(n.d) ? `<b>${n.d.ka}</b>` : '';
-  n.plate = plate(`<span class="cm-lab cm-L cm-st cm-side${ka ? '' : ' cm-part'}" data-st="${n.id}">${icon(n.d)}<div class="cm-tx">${ka}<span>${n.d.title}</span></div></span>`, n.px, n.f, SIDE_Z, n);
+  // Every plate reads the same way: the Russian name of the stop first (a learner does not read Georgian yet), the station's Georgian word under it.
+  n.plate = plate(`<span class="cm-lab cm-L cm-st cm-side" data-st="${n.id}">${icon(n.d)}<div class="cm-tx"><b>${n.d.title}</b>${n.d.ka ? `<span class="cm-ka">${n.d.ka}</span>` : ''}</div></span>`, n.px, n.f, SIDE_Z, n);
   n.plate.side = 1; n.plate.pref = n.px >= n.x ? 1 : -1;   // the line runs through n.x: the free side of the puck is the other one
 });
 exams.forEach((n) => { const xf = n.lvl < 3 ? `<i class="cm-xf" aria-label="пересадка"><i style="border-color:${SEG[n.lvl].c}"></i><i style="border-color:${SEG[n.lvl + 1].c}"></i></i>` : ''; n.plate = plate(`<span class="cm-lab cm-L cm-ex"><b>${xf}Рубеж ${n.code}${TICK}</b><span></span></span>`, 40, n.f - 1, n.gate.ay - 34, n); });
@@ -434,7 +433,7 @@ function paintBoard(n, dir = 1, soft = false) {
   let big, ru, can, btn, p = 0;
   if (d.kind === 'station') {
     const k = left(d);
-    big = d.ka; ru = d.title;
+    big = d.title; ru = d.ka;   // the Russian name is the big one, the Georgian word stands beside it
     const say = SAY[d.program || d.id] || [cap(d.can.split(' ')[0]), d.can.split(' ').slice(1).join(' ')];
     // a stop says what this part of the module gives (line.ts learn); a station without lessons of its own — the line of the station
     const list = (a) => a.join('; ');   // the skills have their own commas and «и» inside: «заказать еду и попросить счёт; купить на рынке…»
@@ -460,7 +459,8 @@ function paintBoard(n, dir = 1, soft = false) {
   bgo.className = `cm-go ${btn.cls ? `cm-${btn.cls}` : n.lvl === 3 ? 'cm-gold' : ''}`; bgo.disabled = btn.cls === 'calm'; bt.textContent = btn.t; bn.textContent = btn.n; fillS.target = p; if (!soft) fillS.value = 0;
   if (soft) return;
   bru.textContent = ru; bcan.innerHTML = can; bic.innerHTML = d.kind === 'station' ? icon(d) : '';
-  bbig.className = `cm-big${d.kind === 'exam' ? ' cm-ru' : ''}`;
+  bbig.className = 'cm-big cm-ru';
+  bru.className = d.kind === 'station' ? 'cm-ka' : '';
   bbig.innerHTML = [...big].map((ch) => `<i>${ch === ' ' ? '&nbsp;' : ch}</i>`).join('');
   // a long part name beside a long Georgian word («ვკითხულობ» + «Кафе и улица») goes on two short lines instead of being cut
   fitRu(); requestAnimationFrame(fitRu);
@@ -612,7 +612,7 @@ async function fete(n) {
   partyUntil = performance.now() + 3600;
   if (!REDUCED) for (let i = 0; i < 3; i++) ripples.push({ n, t0: performance.now() + 150 + i * 420 });
   n.bump.velocity += 18; sound.chord(); sound.peal(0.2);
-  cheerEl.innerHTML = `<small>Станция пройдена</small><b>${n.d.ka}</b><span>${n.d.title} · квартал отстроен</span>`;
+  cheerEl.innerHTML = `<small>Станция пройдена</small><b>${n.d.title}</b><span><i class="cm-ka">${n.d.ka}</i> · квартал отстроен</span>`;
   cheerEl.hidden = false; cheerEl.classList.remove('cm-up'); void cheerEl.offsetWidth; cheerEl.classList.add('cm-up');
   for (let i = 0; i < 5; i++) {
     const it = n.items.length ? n.items[(i * 7 + 3) % n.items.length] : { x: n.px, f: n.f };
@@ -1093,7 +1093,8 @@ function placePlates() {
   }
   // Every station near enough is named (the NEAR_PLATES nearest and always the selected one), and its plate is clearly its own:
   // beside the puck, with a tail. A plate never lies on the face of a puck (every number stays readable) nor on a nearer plate;
-  // when its own side is taken it tries the other side, and only when both are taken it waits until the camera comes closer.
+  // A plate keeps its own side (the free side of its puck) and never jumps across while the camera moves: when that side is taken
+  // it quietly fades out and comes back there. Only the selected station may stand on the other side, and it stays there while it can.
   const pucks = [];
   for (const n of stations) { if (n.f > cam.f + XFAR || !proj(n.px, n.f, 0) || py < HOR) continue; pucks.push({ n, r: [px - 21 * ps, py - 38 * ps, px + 21 * ps, py - 8 * ps] }); }   // the face of the puck, where its number is
   const hits = (r, q) => r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3];
@@ -1105,16 +1106,22 @@ function placePlates() {
     if (p.lab.classList.contains('cm-side')) {
       const n = p.n;
       if (n === sel || named < NEAR_PLATES) {
-        for (const side of [p.pref, -p.pref]) {
+        for (const side of n === sel ? [p.side, -p.side] : [p.pref]) {
           if (!proj(n.px + side * SIDE_X, n.f, SIDE_Z)) continue;
           const c = plateRect(p, side, px, py);
           if (free(p, c)) { r = c; if (side !== p.side) { p.side = side; p.lab.classList.toggle('cm-L', side > 0); p.lab.classList.toggle('cm-R', side < 0); } p.sx = px; p.sy = py; break; }
         }
         if (n !== sel) named++;
       }
+      // fading out, the plate still rides with its puck instead of hanging where it was
+      if (!r && proj(n.px + p.side * SIDE_X, n.f, SIDE_Z)) { plateRect(p, p.side, px, py); p.sx = px; p.sy = py; }
     } else { const c = plateRect(p); if (free(p, c)) r = c; }
+    // a plate that was just hidden does not come back in the next frame: a short hold keeps it from blinking at the edge of a collision
+    const now = performance.now();
+    if (!r) p.hidAt = now; else if (p.hid && p.n !== sel && now - (p.hidAt || 0) < 350) r = null;
     p.hid = !r;
-    if (r) { kept.push(r); const v = p.n ? p.n.bump.value : 0; p.e.style.transform = `translate3d(${p.sx.toFixed(1)}px,${p.sy.toFixed(1)}px,0) scale(${(p.k * (1 + v * 0.02)).toFixed(4)}) rotate(${(v * 0.7).toFixed(2)}deg)`; }
+    if (r) kept.push(r);
+    { const v = p.n ? p.n.bump.value : 0; p.e.style.transform = `translate3d(${p.sx.toFixed(1)}px,${p.sy.toFixed(1)}px,0) scale(${(p.k * (1 + v * 0.02)).toFixed(4)}) rotate(${(v * 0.7).toFixed(2)}deg)`; }
     p.e.style.opacity = r ? p.op.toFixed(2) : '0';
   }
   for (const p of plates) if (p.on && !p.w) p.e.style.opacity = '0';

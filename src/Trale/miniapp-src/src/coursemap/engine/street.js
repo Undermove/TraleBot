@@ -26,8 +26,8 @@ const CSS = `
 .sh-sun{position:absolute;right:48px;top:96px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#FFF8DF 0 38%,rgba(252,215,109,.45) 40%,rgba(252,215,109,0) 70%)}
 .sh-far,.sh-hills,.sh-strip,.sh-fg{position:absolute;left:0;will-change:transform}.sh-name{position:absolute}
 .sh-name{top:calc(64px + var(--safe-t,0px));left:20px;white-space:nowrap;pointer-events:none}
-.sh-name b{display:block;font-family:var(--font-ka,'Noto Sans Georgian',sans-serif);font-weight:800;font-size:44px;line-height:1.1;letter-spacing:-.01em;color:#0E3F7D;opacity:.3}
-.sh-name span{display:block;margin-top:2px;font-size:15px;font-weight:700;color:#3A2B1F;opacity:.75}
+.sh-name b{display:block;font-weight:800;font-size:30px;line-height:1.1;letter-spacing:-.02em;color:#0E3F7D;opacity:.85}
+.sh-name span{display:block;margin-top:2px;font-family:var(--font-ka,'Noto Sans Georgian',sans-serif);font-size:15px;font-weight:700;color:#3A2B1F;opacity:.6}
 .sh-name em{font-family:var(--font-accent,'Fraunces',Georgia,serif);font-style:italic;font-weight:700;color:#E01A3C;margin-left:8px}
 .sh-low{position:absolute;left:0;right:0;bottom:0;background:#E7D9C1;border-top:2px solid #D3C1A3}
 .sh-strip{top:0;width:0;height:0}
@@ -408,7 +408,8 @@ export function createStreet(root, opts = {}) {
     <div class="sh-panel"><div class="sh-mm" role="slider" aria-label="Дома улицы по порядку" aria-valuemin="1"><div class="sh-ticks"></div><span class="sh-cnt"></span></div><div class="sh-t" data-testid="course-street-title"></div><div class="sh-learn" data-testid="course-street-learn"></div><div class="sh-row"><span class="sh-s"><u></u><b></b></span><button class="sh-go" type="button" data-testid="course-street-go"></button></div></div></div>`));
   const $ = (s) => sh.querySelector(s);
   const strip = $('.sh-strip'), farEl = $('.sh-far'), hillsEl = $('.sh-hills'), nameEl = $('.sh-name'), fg = $('.sh-fg'), ticksEl = $('.sh-ticks'), toast = $('.sh-toast'), goBtn = $('.sh-go'), sndBtn = $('.sh-snd'), mm = $('.sh-mm');
-  nameEl.firstChild.textContent = st.ka;
+  // the Russian name of the street is the big one; the Georgian word of the station stands under it
+  nameEl.lastChild.textContent = st.ka || '';
   ticksEl.innerHTML = houses.map(() => '<i class="sh-tick"></i>').join('') + '<i class="sh-thumb"></i>';
   const ticks = [...ticksEl.querySelectorAll('.sh-tick')], thumb = ticksEl.querySelector('.sh-thumb');
   mm.setAttribute('aria-valuemax', houses.length);
@@ -605,7 +606,7 @@ export function createStreet(root, opts = {}) {
     busy = false;
   }
   // ---- the panel: the only UI of the street
-  function paintName() { nameEl.lastChild.innerHTML = `${esc(st.title)}${levelPassed ? '<em>уровень сдан</em>' : ''}`; }
+  function paintName() { nameEl.firstChild.innerHTML = `${esc(st.title)}${levelPassed ? '<em>уровень сдан</em>' : ''}`; }
   function paintTicks() { const nk = nextK(); houses.forEach((h, k) => { const s = stateOf(h); ticks[k].className = `sh-tick ${s === 'done' ? 'done' : k === nk ? 'next' : s === 'part' ? 'part' : ''}${k === focusK ? ' foc' : ''}`; });
     $('.sh-cnt').textContent = open ? `${passedSet.size} из ${st.lessons.length}` : `${(st.exits || []).reduce((q, x) => q + x.done, 0)} из ${(st.exits || []).reduce((q, x) => q + x.total, 0)}`; }
   function paintPanel() {
