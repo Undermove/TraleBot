@@ -421,6 +421,14 @@ const EXAM_TIME = { A1: 'около 10 минут', A2: 'около 25 мину�
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const words = (acc, rest) => `<span class="cm-acc">${acc}</span> ${rest}`;
 const times = (k) => `${k} ${k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14) ? 'раза' : 'раз'}`;
+// measured again when the Georgian font arrives: before it the word is narrower and the name seems to fit
+function fitRu() {
+  bru.classList.remove('cm-two');
+  const room = bru.getBoundingClientRect().width;
+  bru.style.flex = 'none'; const full = bru.getBoundingClientRect().width; bru.style.flex = '';   // the name at its own width, not squeezed by the row
+  if (full > room + 0.05) bru.classList.add('cm-two');   // even a fraction of a pixel short cuts the name with «…»
+}
+if (document.fonts) document.fonts.ready.then(fitRu);
 function paintBoard(n, dir = 1, soft = false) {
   const d = n.d;
   let big, ru, can, btn, p = 0;
@@ -454,6 +462,8 @@ function paintBoard(n, dir = 1, soft = false) {
   bru.textContent = ru; bcan.innerHTML = can; bic.innerHTML = d.kind === 'station' ? icon(d) : '';
   bbig.className = `cm-big${d.kind === 'exam' ? ' cm-ru' : ''}`;
   bbig.innerHTML = [...big].map((ch) => `<i>${ch === ' ' ? '&nbsp;' : ch}</i>`).join('');
+  // a long part name beside a long Georgian word («ვკითხულობ» + «Кафе и улица») goes on two short lines instead of being cut
+  fitRu(); requestAnimationFrame(fitRu);
   // the letters arrive like the cars of a train: from where it came, the last ones lagging
   letters = [...bbig.children].map((e, i, all) => { const j = dir > 0 ? i : all.length - 1 - i; const s = spring(dir * (120 + j * 22), { stiffness: 230 - j * 9, damping: 15 - j * 0.35 }); s.target = 0; return { e, s }; });
 }

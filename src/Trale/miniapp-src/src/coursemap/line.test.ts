@@ -3,8 +3,8 @@ import type { CatalogDto } from '../types'
 // @ts-ignore — тесты идут в Node, а типов Node в мини-аппе нет
 import { readFileSync } from 'node:fs'
 import { PART_SKILLS } from '../course/skills'
-import { buildLine, COURSE_LINE, FALLBACK_STATION, modulesBeforeExam, ownStationOf, reachableModules, STOP_MAX, stationOfModule, stationsOf, stopSizes, withPassedExams } from './line'
-import { hasStationArt } from './stationArt'
+import { buildLine, COURSE_LINE, FALLBACK_STATION, PART_TITLES, modulesBeforeExam, ownStationOf, reachableModules, STOP_MAX, stationOfModule, stationsOf, stopSizes, withPassedExams } from './line'
+import { hasPartArt, hasStationArt, partArtSvg } from './stationArt'
 
 // Список модулей берём из настоящего реестра бэкенда: появится новый модуль — тест проверит, что он виден с карты.
 const registry: string = readFileSync(`${(globalThis as any).process.cwd()}/../MiniApp/ModuleRegistry.cs`, 'utf8')
@@ -68,7 +68,7 @@ describe('линия курса из каталога', () => {
       'city', 'city-2', 'city-3', 'past', 'past-2', 'past-3', 'plans', 'plans-2', 'plans-3', 'plans-4', 'A2',
       'before', 'if', 'B1', 'say', 'mind', 'B2'])
     expect(stationsOf(line).map((s) => s.title)).toEqual([
-      'alphabet-progressive · 1', 'alphabet-progressive · 2', 'alphabet-progressive · 3', 'intro · 1', 'intro · 2', 'intro · 3', 'numbers', 'my-day · 1', 'my-day · 2',
+      'Все 33 буквы', 'Первые слова', 'Кафе и улица', 'Привет и имя', 'Страна и работа', 'Семья и о себе', 'numbers', 'Утро и часы', 'Еда и выходные',
       'city', 'city-food', 'city-home', 'past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor',
       'Как было раньше', 'Если бы…', 'Говорят, что…', 'Моё мнение'])
     // номер на кружке идёт по всей линии; грузинская подпись и «что я смогу» — от станции
@@ -111,6 +111,36 @@ describe('линия курса из каталога', () => {
       const m = REGISTRY_IDS.find((r) => r.id === id)
       if (m) expect(stopSizes(m.lessons).length, id).toBe(parts.length)
     }
+  })
+
+  it('у каждой части разрезанного модуля своё название и своя иконка, внутри станции они не повторяются', () => {
+    const { line } = buildLine(catalogOf(REGISTRY_IDS), {})
+    // названия частей заданы ровно под нынешний разрез модуля: поменялся разрез — правь PART_TITLES и иконки
+    for (const [id, titles] of Object.entries(PART_TITLES)) {
+      const m = REGISTRY_IDS.find((r) => r.id === id)
+      expect(m, `${id}: модуля нет в реестре`).toBeTruthy()
+      expect(stopSizes(m!.lessons).length, id).toBe(titles.length)
+    }
+    const split = new Set(REGISTRY_IDS.filter((m) => stopSizes(m.lessons).length > 1).map((m) => m.id))
+    expect([...split].sort()).toEqual(Object.keys(PART_TITLES).sort())
+    for (const program of new Set(stationsOf(line).map((s) => s.program))) {
+      const parts = stationsOf(line).filter((s) => s.program === program && s.lessons.length && split.has(s.lessons[0].moduleId))
+      for (const s of parts) {
+        expect(s.part, `${s.id}: у части нет ключа`).toBe(`${s.lessons[0].moduleId}#${parts.filter((p) => p.lessons[0].moduleId === s.lessons[0].moduleId).indexOf(s) + 1}`)
+        expect(s.title, s.id).not.toMatch(/·\s*\d/)
+        expect(s.title.length, `${s.id} «${s.title}» не влезет в табличку`).toBeLessThanOrEqual(16)
+        expect(s.title, `${s.id}: латиница`).not.toMatch(/[A-Za-z]/)
+        expect(s.title, `${s.id}: грузинские буквы`).not.toMatch(/[\u10A0-\u10FF]/)
+        expect(hasPartArt(s.part!), `${s.id}: нет иконки части`).toBe(true)
+      }
+      const titles = stationsOf(line).filter((s) => s.program === program).map((s) => s.title)
+      expect(new Set(titles).size, `${program}: названия повторяются`).toBe(titles.length)
+      const arts = parts.map((s) => partArtSvg(s.part!))
+      expect(new Set(arts).size, `${program}: иконки частей повторяются`).toBe(arts.length)
+    }
+    // разрез поменялся (модуль стал короче) — названий нет, карта показывает прежнее «Модуль · N», иконка — модуля
+    const cut = stationsOf(buildLine(catalogOf([{ id: 'intro', lessons: 20 }]), {}).line).filter((s) => s.program === 'meet')
+    expect(cut.map((s) => [s.title, s.part])).toEqual([['intro · 1', null], ['intro · 2', null]])
   })
 
   it('короткий модуль встаёт к соседу слева, если вместе не больше 15 уроков', () => {
