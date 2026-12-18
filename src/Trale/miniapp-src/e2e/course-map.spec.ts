@@ -652,3 +652,27 @@ test('«Город» на карте — остановки «По городу�
   await expect(page.getByTestId('course-map')).toHaveCount(0)
 })
 
+
+// Большие модули режутся на остановки (line.ts): у каждой части своё название и своя иконка, а не «Знакомство · 1», «Знакомство · 2».
+test('части большого модуля на карте подписаны по своим урокам и носят разные иконки', async ({ page }) => {
+  const many = (n: number, name: string) => Array.from({ length: n }, (_, i) => lesson(i + 1, `${name} ${i + 1}`))
+  const real = { ...catalog, modules: catalog.modules.map((m) =>
+    m.id === 'alphabet-progressive' ? { ...m, lessons: many(31, 'Буквы') } : m.id === 'intro' ? { ...m, lessons: many(33, 'Знакомство') } : m.id === 'my-day' ? { ...m, lessons: many(30, 'День') } : m.id === 'numbers' ? { ...m, lessons: many(11, 'Числа') } : m) }
+  await setup(page, owner, real as typeof catalog)
+  await openMap(page)
+  const plate = (id: string) => page.locator(`.cm-lab.cm-st[data-st="${id}"]`)
+  const parts: [string, string, string][] = [
+    ['read', 'Все 33 буквы', 'st-read'], ['read-2', 'Первые слова', 'st-read-2'], ['read-3', 'Кафе и улица', 'st-read-3'],
+    ['meet', 'Привет и имя', 'st-intro'], ['meet-2', 'Страна и работа', 'st-meet-2'], ['meet-3', 'Семья и о себе', 'st-meet-3'],
+    ['day', 'Утро и часы', 'st-my-day'], ['day-2', 'Еда и выходные', 'st-day-2'],
+  ]
+  for (const [id, title, art] of parts) {
+    await expect(plate(id)).toContainText(title)
+    await expect(plate(id)).not.toContainText('·')
+    await expect(plate(id).locator(`svg[data-art="${art}"]`)).toHaveCount(1)
+  }
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('meet-2'))
+  await idle(page)
+  await expect(page.getByTestId('course-map-board')).toContainText('Страна и работа')
+  await shot(page, '10-parts')
+})

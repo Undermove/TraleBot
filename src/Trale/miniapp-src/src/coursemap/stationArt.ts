@@ -1,6 +1,7 @@
 // Иконки тем на табличках карты курса и в карточке станции: по вещи сразу видно, чему здесь научат.
 // Объём — как у еды и мест «Города» (city/foodArt.ts): свет сверху-слева, градиенты, тень под предметом. Эмодзи нет.
-// Ключ — модуль; у станций без своих уроков — id станции (line.ts). Части одного модуля («· 1», «· 2») носят одну иконку.
+// Ключ — модуль; у станций без своих уроков — id станции (line.ts). У частей разрезанного модуля со своим названием (PART_TITLES)
+// своя иконка — PART_ICONS по `${moduleId}#${часть}`: части одной станции различаются силуэтом, а не только цветом.
 import { FOOD_ART, art, lin, rad, shadow } from '../city/foodArt'
 
 const A = (n: string, defs: string, body: string) => art('st-' + n, defs, body)
@@ -60,12 +61,59 @@ const ICONS: Record<string, string> = {
   shadow(28,59,20)+`<path d="M15 39l5 17q1 3 4 2.5l3-.5q3-.500 2-3.5L25 39z" fill="#3A2E20" stroke="#15100A" stroke-width="1.3"/><path d="M22 20L47 7v42L22 38z" fill="url(#sa-mi-h)" stroke="#6F0A1A" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 20h-8a9 9 0 0 0 0 18h8z" fill="url(#sa-mi-w)" stroke="#4A3A24" stroke-width="1.5"/><ellipse cx="47" cy="28" rx="4.5" ry="21" fill="#7A0C20" stroke="#4A0612" stroke-width="1.4"/><path d="M55 20q4 8 0 16" stroke="#1B5FB0" stroke-width="3.6" stroke-linecap="round"/><path d="M26 23l15-8" stroke="#FFC0CA" stroke-width="2.6" stroke-linecap="round"/>`),
 }
 
+/** Кубик игрушечный: лицо s×s в (x, y), верх и бок уходят на d вправо-вверх. */
+const cube = (x: number, y: number, s: number, d: number, face: string, top: string, side: string, edge: string) =>
+  `<path d="M${x} ${y}l${d} ${-d}h${s}l${-d} ${d}z" fill="${top}" stroke="${edge}" stroke-width="1.4" stroke-linejoin="round"/>` +
+  `<path d="M${x + s} ${y}l${d} ${-d}v${s}l${-d} ${d}z" fill="${side}" stroke="${edge}" stroke-width="1.4" stroke-linejoin="round"/>` +
+  `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="2" fill="${face}" stroke="${edge}" stroke-width="1.5"/>`
+
+/** Иконки частей разрезанного модуля (line.ts, PART_TITLES): ключ `${moduleId}#${номер части с 1}`. Первая часть — иконка модуля. */
+const PART_ICONS: Record<string, string> = {
+ // «Все 33 буквы» — раскрытая книга с буквой, как у модуля
+ 'alphabet-progressive#1': ICONS['alphabet-progressive'],
+ // «Первые слова» — пирамидка из кубиков с буквами: из букв складывают слова
+ 'alphabet-progressive#2': A('read-2', lin('sa-r2-r',[[0,'#F2566F'],[1,'#B01030']])+lin('sa-r2-b',[[0,'#3A7FCC'],[1,'#0E3F7D']])+lin('sa-r2-y',[[0,'#FFDD6A'],[1,'#D9920C']]),
+  shadow(31,59,27)+cube(6,36,21,5,'url(#sa-r2-b)','#7FB0E8','#0A3266','#082A55')+cube(31,36,21,5,'url(#sa-r2-r)','#FF9AA8','#7A0A1E','#6F0A1A')+cube(18.5,13,21,5,'url(#sa-r2-y)','#FFF0B0','#A86E08','#6A4404')+
+  `<text x="16.5" y="53" text-anchor="middle" font-family="Noto Sans Georgian,sans-serif" font-size="15" font-weight="800" fill="#fff">ა</text>`+
+  `<text x="41.5" y="53" text-anchor="middle" font-family="Noto Sans Georgian,sans-serif" font-size="15" font-weight="800" fill="#fff">ბ</text>`+
+  `<text x="29" y="30" text-anchor="middle" font-family="Noto Sans Georgian,sans-serif" font-size="15" font-weight="800" fill="#6A4404">გ</text>`),
+ // «Кафе и улица» — вывеска кафе на кронштейне, на ней чашка
+ 'alphabet-progressive#3': A('read-3', lin('sa-r3-s',[[0,'#4FAE83'],[1,'#1D6345']])+lin('sa-r3-w',[[0,'#B98A5A'],[1,'#6A3E1C']],1,0)+lin('sa-r3-c',[[0,'#FFFFFF'],[1,'#E6DCC6']]),
+  shadow(34,60,22)+`<rect x="5" y="4" width="6" height="56" rx="2" fill="url(#sa-r3-w)" stroke="#3E2210" stroke-width="1.3"/><path d="M11 10h48M11 19l11-9" stroke="#2A241C" stroke-width="3.2" stroke-linecap="round"/>`+
+  `<path d="M24 10v10M52 10v10" stroke="#2A241C" stroke-width="2" stroke-linecap="round"/><rect x="17" y="19" width="42" height="34" rx="5" fill="url(#sa-r3-s)" stroke="#0C3A26" stroke-width="1.6"/><rect x="20.5" y="22.5" width="35" height="27" rx="3" stroke="#BFF0D6" stroke-width="1.4"/>`+
+  `<path d="M27 31h17v6a8.5 8.5 0 0 1-17 0z" fill="url(#sa-r3-c)" stroke="#fff" stroke-width="1"/><path d="M44 33h2.5a3.5 3.5 0 0 1 0 7H43" stroke="#fff" stroke-width="2.4"/><path d="M31 28.5q-1.5-2 0-4M36 28.5q-1.5-2 0-4" stroke="#FFDD6A" stroke-width="2" stroke-linecap="round"/>`),
+ // «Привет и имя» — машущая рука, как у модуля
+ 'intro#1': ICONS.intro,
+ // «Страна и работа» — глобус на подставке: откуда ты и где живёшь
+ 'intro#2': A('meet-2', rad('sa-m2-o',[[0,'#8FD0F5'],[.6,'#3A8FD6'],[1,'#124E8F']])+lin('sa-m2-l',[[0,'#7BD69E'],[1,'#2E8A55']])+lin('sa-m2-st',[[0,'#E8C27A'],[1,'#9A6A2A']]),
+  shadow(32,60,17)+`<path d="M22 58h20l-3-5H25z" fill="url(#sa-m2-st)" stroke="#5A3A10" stroke-width="1.4" stroke-linejoin="round"/><path d="M32 53v-4" stroke="#5A3A10" stroke-width="3.4"/>`+
+  `<path d="M10 37a24 24 0 0 0 42 9" stroke="#8A5A1C" stroke-width="3.2" stroke-linecap="round"/><circle cx="31" cy="27" r="20" fill="url(#sa-m2-o)" stroke="#0A3266" stroke-width="1.6"/>`+
+  `<path d="M11.5 27h39" stroke="#0A3266" stroke-width="1.2" opacity=".45"/><path d="M16 14q5-3 9 0t2 6-3 5 1 6-3 7q-4-2-5-7t-4-9 3-8zM35 10q8 1 11 6l-2 4-6 1 2 5-3 4 1 6-5 4q-2-6-4-10t1-8-1-5z" fill="url(#sa-m2-l)" stroke="#1D5A35" stroke-width="1.2" stroke-linejoin="round"/>`+
+  `<path d="M14 17q4-6 11-8" stroke="#E2F3FB" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>`),
+ // «Семья и о себе» — семья: двое взрослых и ребёнок
+ 'intro#3': A('meet-3', rad('sa-m3-s',[[0,'#FFE0BC'],[.7,'#F2B27C'],[1,'#C97E45']])+lin('sa-m3-a',[[0,'#3A7FCC'],[1,'#0E3F7D']])+lin('sa-m3-b',[[0,'#F2566F'],[1,'#B01030']])+lin('sa-m3-c',[[0,'#FFDD6A'],[1,'#D9920C']]),
+  shadow(32,59,28)+`<path d="M4 58v-14q0-11 11-11t11 11v14z" fill="url(#sa-m3-a)" stroke="#082A55" stroke-width="1.5"/><circle cx="15" cy="21" r="8.5" fill="url(#sa-m3-s)" stroke="#7A4517" stroke-width="1.5"/>`+
+  `<path d="M38 58v-14q0-11 11-11t11 11v14z" fill="url(#sa-m3-b)" stroke="#6F0A1A" stroke-width="1.5"/><circle cx="49" cy="21" r="8.5" fill="url(#sa-m3-s)" stroke="#7A4517" stroke-width="1.5"/><path d="M40.5 20q1-9 8.5-9t8.5 9q-3-4-8.5-4.5T40.5 20z" fill="#5A3A18"/>`+
+  `<path d="M23 59v-9q0-8 9-8t9 8v9z" fill="url(#sa-m3-c)" stroke="#6A4404" stroke-width="1.5"/><circle cx="32" cy="33.5" r="6.5" fill="url(#sa-m3-s)" stroke="#7A4517" stroke-width="1.4"/>`),
+ // «Утро и часы» — будильник, как у модуля
+ 'my-day#1': ICONS['my-day'],
+ // «Еда и выходные» — миска горячего супа с ложкой
+ 'my-day#2': A('day-2', lin('sa-d2-b',[[0,'#F2566F'],[1,'#A80E28']])+rad('sa-d2-s',[[0,'#FFE58A'],[1,'#E08A10']],.5,.4,.7)+lin('sa-d2-p',[[0,'#E8EEF2'],[1,'#9AA8B0']],1,0),
+  shadow(32,60,24)+`<path d="M38 36L55 9" stroke="#3E5560" stroke-width="6" stroke-linecap="round"/><path d="M38 36L55 9" stroke="url(#sa-d2-p)" stroke-width="3.6" stroke-linecap="round"/>`+
+  `<path d="M5 33h54q-1 15-14 21l-1 4H20l-1-4Q6 48 5 33z" fill="url(#sa-d2-b)" stroke="#5A0A18" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="32" cy="33" rx="27" ry="6" fill="url(#sa-d2-s)" stroke="#5A0A18" stroke-width="1.6"/>`+
+  `<path d="M11 42q3 6 9 8.5" stroke="#FFC0CA" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="33" r="2.2" fill="#E01A3C"/><circle cx="40" cy="34" r="1.8" fill="#4FAE83"/><circle cx="31" cy="31.5" r="1.6" fill="#4FAE83"/>`+
+  `<path d="M20 22q-3-4 0-8t0-8M30 22q-3-4 0-8t0-8" stroke="#1B5FB0" stroke-width="3" stroke-linecap="round"/>`),
+}
+
 export const hasStationArt = (key: string) => key in ICONS
+export const hasPartArt = (part: string) => part in PART_ICONS
+/** Разметка иконки части — для теста «иконки частей одной станции разные». */
+export const partArtSvg = (part: string) => PART_ICONS[part] ?? ''
 
 let uses = 0
-/** Иконка остановки: её модуль, а если своих уроков нет — её станция. '' — иконки нет, табличка остаётся с одним текстом. */
-export function stationArt(d: { program: string; lessons: { moduleId: string }[] }): string {
-  const svg = ICONS[d.lessons[0]?.moduleId] ?? ICONS[d.program]
+/** Иконка остановки: её часть модуля (если у части своё название), её модуль, а если своих уроков нет — её станция. '' — иконки нет. */
+export function stationArt(d: { program: string; part?: string | null; lessons: { moduleId: string }[] }): string {
+  const svg = (d.part ? PART_ICONS[d.part] : undefined) ?? ICONS[d.lessons[0]?.moduleId] ?? ICONS[d.program]
   if (!svg) return ''
   // у каждой копии свои id градиентов: на карте одна и та же иконка стоит несколько раз, а спрятанная копия оставила бы другую без цвета
   const u = `u${++uses}-`

@@ -25,8 +25,10 @@ export interface LineStation {
   program: string
   /** Номер остановки по всей линии — цифра на кружке. */
   n: number
-  /** У станции из одной остановки — название станции; иначе — модуль остановки («Алфавит · 2», «Кафе и рынок»). */
+  /** У станции из одной остановки — название станции; иначе — модуль остановки («Кафе и рынок») или его часть («Привет и имя», см. PART_TITLES). */
   title: string
+  /** Часть разрезанного модуля, у которой есть своё название (PART_TITLES): `${moduleId}#${номер части с 1}`; по нему же иконка (stationArt.ts). */
+  part: string | null
   ka: string
   /** «Что я смогу» — одна строка карточки станции. */
   can: string
@@ -77,6 +79,29 @@ export const STOP_MIN = 10
 export function stopSizes(n: number): number[] {
   const k = Math.max(1, Math.ceil(n / STOP_MAX)), base = Math.floor(n / k), extra = n % k
   return Array.from({ length: k }, (_, i) => base + (i < extra ? 1 : 0))
+}
+
+/**
+ * Названия частей разрезанного модуля (18.12.2026): «Знакомство · 1», «Знакомство · 2» выглядели как баг, а учат части разному.
+ * Название — правда про уроки части (порядок уроков — файлы Lessons/…/questionsN.json). Длина списка — ровно число частей
+ * (stopSizes): поменяется разрез модуля — упадёт тест line.test.ts, а до правки карта вернётся к «Модуль · N».
+ * Коротко: табличка на карте стоит рядом с кружком и на 360 px. Грузинских слов и латиницы здесь нет.
+ */
+export const PART_TITLES: Record<string, string[]> = {
+  // 31 урок: 11 + 10 + 10. Уроки 1–11 — все 33 буквы по три; 12–21 — первые слова (да, нет, мама, дом, чай, один, два, десять…);
+  // 22–31 — слова улицы и кафе (метро, кафе, кино, улица, хлеб, кофе, вода, сыр, деньги…)
+  'alphabet-progressive': ['Все 33 буквы', 'Первые слова', 'Кафе и улица'],
+  // 33 урока по 11: 1–11 привет, «как дела», «меня зовут», «приятно познакомиться»; 12–22 «откуда ты», «я живу в Тбилиси»,
+  // «кем ты работаешь»; 23–33 мама и брат, «у меня есть», семейный альбом, «расскажи о себе», супра
+  'intro': ['Привет и имя', 'Страна и работа', 'Семья и о себе'],
+  // 30 уроков по 15: 1–15 утро по порядку, часы, «люблю / не люблю», «моё утро»; 16–30 еда, вечер дома, выходные, «как часто»
+  'my-day': ['Утро и часы', 'Еда и выходные'],
+}
+
+/** Своё название части `part` (с нуля) модуля из `parts` частей; null — названия нет (или разрез модуля поменялся). */
+export function partTitle(id: string, part: number, parts: number): string | null {
+  const t = PART_TITLES[id]
+  return parts > 1 && t?.length === parts ? t[part] : null
 }
 
 /** Куда ложится модуль, которого нет в таблице: текущий передний край курса. */
@@ -152,7 +177,7 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
     }
     const closed = level <= lastPassed
     // остановки станции: каждый свой модуль — одна или несколько ровных частей подряд
-    const stops: { title: string; lessons: LineLesson[]; learn: string[] }[] = []
+    const stops: { title: string; part: string | null; lessons: LineLesson[]; learn: string[] }[] = []
     for (const id of d.main) {
       const m = byId.get(id)
       if (!m) continue
@@ -162,7 +187,11 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
       if (prev && all.length < STOP_MIN && prev.lessons.length + all.length <= STOP_MAX) { prev.title = `${prev.title} и ${m.title}`; prev.lessons.push(...all); prev.learn.push(...(partSkills(id, 0, 1) ?? [])); continue }
       const sizes = stopSizes(all.length)
       let from = 0
-      sizes.forEach((size, k) => { stops.push({ title: sizes.length > 1 ? `${m.title} · ${k + 1}` : m.title, lessons: all.slice(from, from + size), learn: [...(partSkills(id, k, sizes.length) ?? [])] }); from += size })
+      sizes.forEach((size, k) => {
+        const named = partTitle(id, k, sizes.length)
+        stops.push({ title: named ?? (sizes.length > 1 ? `${m.title} · ${k + 1}` : m.title), part: named ? `${id}#${k + 1}` : null, lessons: all.slice(from, from + size), learn: [...(partSkills(id, k, sizes.length) ?? [])] })
+        from += size
+      })
     }
     // старые темы стоят на улице только у станций без своих уроков: где есть новые уроки, старые не показываем (решение юзера 11.12)
     if (stops.length) {
@@ -171,7 +200,7 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
         const forced = overrides.forced?.[id]
         const lessons = stop.lessons.map((l) => ({ ...l, passed: closed || (forced ? l.key !== forced.except : l.passed) }))
         line.push({
-          kind: 'station', id, program: d.id, n: ++stopN, title: stops.length > 1 ? stop.title : d.title, ka: d.ka, can: d.can, learn: stop.learn,
+          kind: 'station', id, program: d.id, n: ++stopN, title: stops.length > 1 ? stop.title : d.title, part: stops.length > 1 ? stop.part : null, ka: d.ka, can: d.can, learn: stop.learn,
           state: 'open', done: lessons.filter((l) => l.passed).length, total: lessons.length, lessons, exits: [],
         })
       })
@@ -181,7 +210,7 @@ export function buildLine(catalog: CatalogDto, completedLessons: Record<string, 
     const olds = [...d.old, ...(d.id === FALLBACK_STATION ? unplaced : [])]
     const exits = olds.flatMap((id) => { const m = byId.get(id); return m ? [exit(m)] : [] })
     line.push({
-      kind: 'station', id: d.id, program: d.id, n: ++stopN, title: d.title, ka: d.ka, can: d.can, learn: [],
+      kind: 'station', id: d.id, program: d.id, n: ++stopN, title: d.title, part: null, ka: d.ka, can: d.can, learn: [],
       state: 'building',
       // у станции без своих уроков «один урок впереди»: движку нужен ненулевой знаменатель, а пройденной она не считается
       done: closed ? 1 : 0, total: 1,
