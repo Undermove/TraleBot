@@ -56,10 +56,11 @@ function errorText(e: unknown): string {
 }
 
 /** Сообщение так, как его увидит человек в Telegram. */
-function Preview({ message, buttonText }: { message: string; buttonText: string | null }) {
+function Preview({ message, buttonText, picture }: { message: string; buttonText: string | null; picture?: string | null }) {
   return (
     <div className="rounded-2xl p-3" style={{ background: '#D5E0D0' }} data-testid="broadcast-preview">
       <div className="max-w-[92%]">
+        {picture && <img src={picture} alt="Картинка рассылки" className="block w-full rounded-t-2xl" data-testid="broadcast-preview-picture" />}
         <div className="rounded-2xl rounded-bl-md bg-white px-3 py-2 font-sans text-[15px] text-jewelInk whitespace-pre-wrap break-words shadow-sm">
           {message.trim() || <span className="text-jewelInk-hint">Здесь будет текст сообщения</span>}
         </div>
@@ -71,7 +72,7 @@ function Preview({ message, buttonText }: { message: string; buttonText: string 
   )
 }
 
-interface Draft { step: number; message: string; hasButton: boolean; buttonText: string; destination: string; customQuery: string; giftDays: number; audience: CampaignAudience; sampleFirst: boolean; sampleSize: number; ownName: string }
+interface Draft { step: number; message: string; picture?: string | null; hasButton: boolean; buttonText: string; destination: string; customQuery: string; giftDays: number; audience: CampaignAudience; sampleFirst: boolean; sampleSize: number; ownName: string }
 
 export default function AdminBroadcastScreen({ campaignKey, useDraft: withDraft, pasted: fromList, navigate }: Props) {
   const [saved] = useState(() => (withDraft && !campaignKey ? drafts.read<Draft>('broadcast') : null))
@@ -79,6 +80,8 @@ export default function AdminBroadcastScreen({ campaignKey, useDraft: withDraft,
   const [step, setStep] = useState(campaignKey ? 5 : saved?.step ?? 1)
 
   const [message, setMessage] = useState(saved?.message ?? '')
+  // Картинка над сообщением — путь к файлу мини-аппа (/gift/broadcast.jpg); задаётся строкой «картинка:» в готовом тексте.
+  const [picture, setPicture] = useState<string | null>(saved?.picture ?? null)
   const [hasButton, setHasButton] = useState(saved?.hasButton ?? true)
   const [buttonText, setButtonText] = useState(saved?.buttonText ?? 'Открыть TraleBot')
   const [destination, setDestination] = useState(saved?.destination ?? 'home')
@@ -113,13 +116,14 @@ export default function AdminBroadcastScreen({ campaignKey, useDraft: withDraft,
   useFocusMode(true)
   // Незаконченная рассылка сохраняется на устройстве, пока получатели не выбраны: случайное закрытие её не сотрёт.
   const unsaved = !frozen && message.trim().length > 0
-  useDraft('broadcast', unsaved ? { step, message, hasButton, buttonText, destination, customQuery, giftDays, audience, sampleFirst, sampleSize, ownName } satisfies Draft : null)
+  useDraft('broadcast', unsaved ? { step, message, picture, hasButton, buttonText, destination, customQuery, giftDays, audience, sampleFirst, sampleSize, ownName } satisfies Draft : null)
   const go = (next: number) => { setStep(next); setNote(null); window.scrollTo(0, 0) }
 
   useEffect(() => { adminCampaigns.audiences().then(setCounts).catch(() => {}) }, [])
   const open = (name: string) => adminCampaigns.status(name).then(s => {
     setStatus(s)
     setMessage(s.message)
+    setPicture(s.picture ?? null)
     setHasButton(Boolean(s.buttonText))
     setButtonText(s.buttonText ?? '')
     const known = DESTINATIONS.find(d => d.id !== 'custom' && d.query === (s.buttonQuery ?? ''))
@@ -151,7 +155,7 @@ export default function AdminBroadcastScreen({ campaignKey, useDraft: withDraft,
 
   const waiting = (status?.pending ?? 0) > 0
   const draft = (to: CampaignAudience, sample: number | null, dryRun: boolean, extra: object = {}) => ({
-    key: key ?? name, newBroadcast: !key && !name, audience: to, message: text,
+    key: key ?? name, newBroadcast: !key && !name, audience: to, message: text, picture,
     buttonText: button || null, buttonQuery: button ? query || null : null, giftDays: button ? giftDays : 0,
     sampleSize: sample, dryRun, ...extra
   })
@@ -161,6 +165,7 @@ export default function AdminBroadcastScreen({ campaignKey, useDraft: withDraft,
     const r = parsePastedBroadcast(raw)
     if (typeof r === 'string') { setPasting(true); setPasted(raw); setPasteProblem(raw.trim() ? r : null); return }
     setMessage(r.message)
+    setPicture(r.picture)
     setHasButton(r.button !== null)
     if (r.button) setButtonText(r.button)
     const known = DESTINATIONS.find(d => d.id !== 'custom' && d.query === r.query)
@@ -202,7 +207,7 @@ export default function AdminBroadcastScreen({ campaignKey, useDraft: withDraft,
     if (plan.picked === 0) return `Отправлять некому: в группе «${audienceName(to)}» нет никого, кто ещё не получил эту рассылку.`
     const already = plan.alreadyInCampaign > 0 ? ` Ещё ${plan.alreadyInCampaign} из этой группы уже в рассылке — второй раз они её не получат.` : ''
     const gift = giftDays > 0 && button ? `\n\nС подарком: ${giftDays} дн. доступа тому, кто откроет кнопку.` : ''
-    if (!confirm(`ОТПРАВИТЬ ${who}: ${plan.picked} чел. (${audienceName(to)})?${already}\n\n${text}${gift}\n\nЭто настоящая отправка через бота.`)) return null
+    if (!confirm(`ОТПРАВИТЬ ${who}: ${plan.picked} чел. (${audienceName(to)})?${already}\n\n${picture ? `[картинка ${picture}]\n` : ''}${text}${gift}\n\nЭто настоящая отправка через бота.`)) return null
     const done = await adminCampaigns.prepare(draft(to, sample, false, extra))
     setKey(done.key)
     drafts.clear('broadcast')
@@ -321,7 +326,7 @@ export default function AdminBroadcastScreen({ campaignKey, useDraft: withDraft,
 
         {step === 2 && (
           <>
-            <Preview message={text} buttonText={button || null} />
+            <Preview message={text} buttonText={button || null} picture={picture} />
             <div className="flex gap-2" role="radiogroup" aria-label="Кнопка">
               {[true, false].map(on => (
                 <button key={String(on)} type="button" role="radio" aria-checked={hasButton === on} onClick={() => setHasButton(on)}
@@ -416,9 +421,10 @@ export default function AdminBroadcastScreen({ campaignKey, useDraft: withDraft,
 
         {step === 5 && (
           <>
-            <Preview message={text} buttonText={button || null} />
+            <Preview message={text} buttonText={button || null} picture={picture} />
             <div className={small} data-testid="broadcast-summary">
               {button ? `Кнопка ведёт: ${destination === 'custom' ? `/?${query}` : DESTINATIONS.find(d => d.id === destination)!.name}. ` : 'Без кнопки. '}
+              {picture ? `С картинкой ${picture}. ` : ''}
               {giftDays > 0 && button ? `Подарок: ${giftDays} дн. доступа. ` : ''}
               Кому: {audienceName(audience)}{total != null ? ` — ${total} чел.` : ''}{asTrial ? `, сначала пробной группе из ${Math.min(sampleSize, total ?? sampleSize)}` : ''}
             </div>

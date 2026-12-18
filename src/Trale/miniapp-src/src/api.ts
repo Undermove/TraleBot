@@ -668,6 +668,8 @@ export interface CampaignStatusDto {
   message: string
   buttonText: string | null
   buttonQuery: string | null
+  /** Картинка над сообщением (путь мини-аппа); null — только текст. */
+  picture?: string | null
   /** Сервер сейчас сам рассылает её всем выбранным. */
   sendingAll?: boolean
   /** Когда уйдёт сама (UTC); null — время не назначено. Получателей сервер выбирает в этот момент. */
@@ -716,6 +718,8 @@ export const adminCampaigns = {
     message?: string
     buttonText: string | null
     buttonQuery: string | null
+    /** Картинка над сообщением: путь к файлу мини-аппа (/gift/broadcast.jpg). С ней текст — не длиннее 1024 символов. */
+    picture?: string | null
     sampleSize: number | null
     dryRun: boolean
     giftDays?: number

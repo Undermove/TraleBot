@@ -430,9 +430,12 @@ public class BroadcastCampaignTests : TestBase
         public ConcurrentDictionary<long, Queue<CampaignSendAttempt>> Script { get; } = new();
         public ConcurrentQueue<long> Attempts { get; } = new();
 
-        public Task<CampaignSendAttempt> SendAsync(long telegramId, string text, string? buttonText, string? buttonQuery, string campaignKey, IReadOnlyList<string>? surveyOptions, CancellationToken ct)
+        public ConcurrentQueue<string?> Pictures { get; } = new();
+
+        public Task<CampaignSendAttempt> SendAsync(long telegramId, string text, string? buttonText, string? buttonQuery, string campaignKey, IReadOnlyList<string>? surveyOptions, CancellationToken ct, string? picture = null)
         {
             Attempts.Enqueue(telegramId);
+            Pictures.Enqueue(picture);
             return Task.FromResult(Script.TryGetValue(telegramId, out var answers) && answers.Count > 0
                 ? answers.Dequeue()
                 : new CampaignSendAttempt(CampaignSendOutcome.Sent));
@@ -442,6 +445,45 @@ public class BroadcastCampaignTests : TestBase
     private Task<CampaignSendResult> SendWith(ScriptedSender sender, string key, int limit = 100) => InScope(sp =>
         new BroadcastCampaignService(sp.GetRequiredService<ITraleDbContext>(), sender, NullLoggerFactory.Instance)
             .SendBatchAsync(key, limit, CancellationToken.None));
+
+    [Test]
+    public async Task A_picture_goes_with_every_message_and_is_shown_in_the_status()
+    {
+        await AccessEnded(2);
+        var (code, body) = await Call(HttpMethod.Post, "campaigns/prepare", new
+        {
+            key = "with-picture", audience = "accessEnded", message = "Подари грузинский", buttonText = "Выбрать подарок",
+            buttonQuery = "screen=gift", picture = "/gift/broadcast.jpg", dryRun = false
+        });
+        code.Should().Be(HttpStatusCode.OK, body.GetRawText());
+        var sender = new ScriptedSender();
+
+        (await SendWith(sender, "with-picture")).Sent.Should().Be(2);
+
+        sender.Pictures.Should().Equal("/gift/broadcast.jpg", "/gift/broadcast.jpg");
+        (await Status("with-picture")).GetProperty("picture").GetString().Should().Be("/gift/broadcast.jpg");
+    }
+
+    [TestCase("/gift/broadcast.gif")]
+    [TestCase("https://example.com/a.jpg")]
+    [TestCase("/gift/../secret.jpg")]
+    public async Task A_picture_is_a_jpg_or_png_of_the_mini_app(string picture)
+    {
+        var (code, _) = await Call(HttpMethod.Post, "campaigns/prepare",
+            new { key = "bad-picture", audience = "accessEnded", message = "Текст", picture, dryRun = false });
+
+        code.Should().Be(HttpStatusCode.BadRequest);
+    }
+
+    [Test]
+    public async Task With_a_picture_the_message_fits_a_photo_caption()
+    {
+        var (code, body) = await Call(HttpMethod.Post, "campaigns/prepare",
+            new { key = "long-caption", audience = "accessEnded", message = new string('а', 1025), picture = "/gift/broadcast.jpg", dryRun = false });
+
+        code.Should().Be(HttpStatusCode.BadRequest);
+        body.GetProperty("error").GetString().Should().Contain("1024");
+    }
 
     [Test]
     public async Task Blocked_bot_is_recorded_and_the_user_becomes_unreachable()

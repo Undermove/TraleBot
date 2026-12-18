@@ -11,6 +11,7 @@ import { findZone, wallToUtc, ZONES } from './schedule'
 //   подарок: 7
 //   кнопка: Посмотреть первую серию
 //   адрес: moduleId=my-day&lessonId=1
+//   картинка: /gift/broadcast.jpg
 //   когда: 28.11.2026 12:00
 //   пояс: Тбилиси
 //   ---
@@ -30,6 +31,8 @@ export interface PastedBroadcast {
   button: string | null
   query: string
   message: string
+  /** Картинка над сообщением — путь к файлу мини-аппа; null — только текст. */
+  picture: string | null
   /** Когда отправить саму: день (ГГГГ-ММ-ДД), время (ЧЧ:ММ) и пояс; null — время не задано. */
   when: { date: string; time: string; zone: string } | null
 }
@@ -38,7 +41,7 @@ type Field = keyof PastedBroadcast | 'zone'
 
 const KEYS: Record<string, Field> = {
   'имя': 'name', 'кому': 'audience', 'проба': 'sample', 'подарок': 'giftDays', 'кнопка': 'button', 'адрес': 'query',
-  'когда': 'when', 'пояс': 'zone'
+  'когда': 'when', 'пояс': 'zone', 'картинка': 'picture'
 }
 
 /** Текст из буфера обмена; '' — если клиент Telegram читать буфер не даёт (тогда вставляют долгим нажатием в поле). */
@@ -81,6 +84,11 @@ export function parsePastedBroadcast(raw: string): PastedBroadcast | string {
   if (!/^[A-Za-z0-9_.~%=&-]{0,256}$/.test(query)) return 'Адрес — только параметры вида screen=verbs, без пробелов.'
   if (query && !button) return 'Адрес есть, а кнопки нет — добавь строку «кнопка: …».'
 
+  const picture = fields.picture || null
+  if (picture && (!/^\/[A-Za-z0-9_\-/.]{1,200}\.(jpg|jpeg|png)$/.test(picture) || picture.includes('..')))
+    return 'Картинка — путь к файлу мини-аппа вида /gift/broadcast.jpg (jpg или png).'
+  if (picture && message.length > 1024) return 'С картинкой сообщение — не длиннее 1024 символов (так режет Telegram).'
+
   const giftDays = fields.giftDays ? Number(fields.giftDays) : 0
   if (!(Number.isInteger(giftDays) && giftDays >= 0 && giftDays <= 30)) return 'Подарок — число дней от 0 до 30.'
   if (giftDays > 0 && !button) return 'Подарок получают по кнопке — добавь строку «кнопка: …».'
@@ -98,5 +106,5 @@ export function parsePastedBroadcast(raw: string): PastedBroadcast | string {
     when = { date, time, zone }
   }
 
-  return { name, audience, sample, giftDays, button, query, message, when }
+  return { name, audience, sample, giftDays, button, query, message, picture, when }
 }

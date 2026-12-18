@@ -34,6 +34,8 @@ public partial class BroadcastCampaignService(
     private readonly ILogger _logger = loggerFactory.CreateLogger<BroadcastCampaignService>();
 
     public const int MaxMessageLength = 4000;
+    /// <summary>Telegram's limit for a photo caption: a message with a picture is at most this long.</summary>
+    public const int MaxCaptionLength = 1024;
     /// <summary>One request sends at most this many — it has to finish well inside an HTTP timeout.</summary>
     public const int MaxBatchSize = 100;
     public const int MaxGiftDays = 30;
@@ -56,6 +58,10 @@ public partial class BroadcastCampaignService(
 
     [GeneratedRegex("^[A-Za-z0-9_.~%=&-]{0,256}$")]
     private static partial Regex ButtonQueryPattern();
+
+    /// <summary>A picture of the mini-app host: "/gift/broadcast.jpg".</summary>
+    [GeneratedRegex(@"^/[A-Za-z0-9_\-/.]{1,200}\.(jpg|jpeg|png)$")]
+    private static partial Regex PicturePattern();
 
     [GeneratedRegex(@"^[A-Za-z][A-Za-z0-9_+\-/]{1,63}$")]
     private static partial Regex TimeZonePattern();
@@ -125,7 +131,7 @@ public partial class BroadcastCampaignService(
             new CampaignDraft
             {
                 Key = key, MustBeNew = true, Audience = draft.Audience, Message = draft.Message, ButtonText = draft.ButtonText,
-                ButtonQuery = draft.ButtonQuery, GiftDays = draft.GiftDays, GiftOfferDays = draft.GiftOfferDays,
+                ButtonQuery = draft.ButtonQuery, Picture = draft.Picture, GiftDays = draft.GiftDays, GiftOfferDays = draft.GiftOfferDays,
                 SendAtUtc = draft.SendAtUtc, SendAtTimeZone = draft.SendAtTimeZone
             },
             sampleSize, dryRun, ownerTelegramId, ct);
@@ -181,11 +187,17 @@ public partial class BroadcastCampaignService(
         var message = (draft.Message ?? "").Trim();
         var buttonText = string.IsNullOrWhiteSpace(draft.ButtonText) ? null : draft.ButtonText.Trim();
         var buttonQuery = (draft.ButtonQuery ?? "").Trim().TrimStart('?');
+        var picture = string.IsNullOrWhiteSpace(draft.Picture) ? null : draft.Picture.Trim();
 
         if (!KeyPattern().IsMatch(key))
             return CampaignPrepareResult.Fail("Имя кампании: 3–48 символов, латиница в нижнем регистре, цифры, «-» и «_».");
         if (message.Length == 0 && draft.Survey == null) return CampaignPrepareResult.Fail("Пустое сообщение.");
         if (message.Length > MaxMessageLength) return CampaignPrepareResult.Fail($"Сообщение длиннее {MaxMessageLength} символов.");
+        if (picture != null && (!PicturePattern().IsMatch(picture) || picture.Contains("..")))
+            return CampaignPrepareResult.Fail("Картинка — путь к файлу мини-аппа вида /gift/broadcast.jpg (jpg или png).");
+        if (picture != null && draft.Survey != null) return CampaignPrepareResult.Fail("К опросу картинку не добавить.");
+        if (picture != null && message.Length > MaxCaptionLength)
+            return CampaignPrepareResult.Fail($"С картинкой сообщение — не длиннее {MaxCaptionLength} символов (так режет Telegram).");
         if (buttonText is { Length: > 64 }) return CampaignPrepareResult.Fail("Текст кнопки длиннее 64 символов.");
         if (!ButtonQueryPattern().IsMatch(buttonQuery))
             return CampaignPrepareResult.Fail("Адрес для кнопки — только параметры вида screen=vocabulary, без пробелов и «?».");
@@ -258,7 +270,7 @@ public partial class BroadcastCampaignService(
 
         var contentChanged = campaign != null
             && (campaign.Message != message || campaign.ButtonText != buttonText || (campaign.ButtonQuery ?? "") != buttonQuery
-                || campaign.GiftDays != draft.GiftDays);
+                || campaign.GiftDays != draft.GiftDays || campaign.Picture != picture);
         if (contentChanged)
         {
             // The text may change between parts (after looking at the sample), but never under a
@@ -298,6 +310,7 @@ public partial class BroadcastCampaignService(
         campaign.Message = message;
         campaign.ButtonText = buttonText;
         campaign.ButtonQuery = buttonQuery;
+        campaign.Picture = picture;
         campaign.GiftDays = draft.GiftDays;
         campaign.SurveyJson = surveyJson;
         // The offer runs from the day the campaign was created, whichever part a person is in; of a scheduled
@@ -433,7 +446,7 @@ public partial class BroadcastCampaignService(
 
             var outcome = await sender.SendAsync(
                 delivery.TelegramId, campaign.Message, campaign.ButtonText, campaign.ButtonQuery, campaign.Key,
-                campaign.IsGiftSurvey ? null : campaign.Survey?.BotButtons(), CancellationToken.None);
+                campaign.IsGiftSurvey ? null : campaign.Survey?.BotButtons(), CancellationToken.None, campaign.Picture);
 
             switch (outcome.Outcome)
             {
@@ -576,6 +589,7 @@ public partial class BroadcastCampaignService(
             Message = campaign.Message,
             ButtonText = campaign.ButtonText,
             ButtonQuery = campaign.ButtonQuery,
+            Picture = campaign.Picture,
             CreatedAtUtc = campaign.CreatedAtUtc,
             SendingAll = campaign.SendAllRequestedAtUtc != null,
             ScheduledAtUtc = campaign.ScheduledAtUtc,
@@ -807,6 +821,8 @@ public class CampaignDraft
     public string? Message { get; init; }
     public string? ButtonText { get; init; }
     public string? ButtonQuery { get; init; }
+    /// <summary>Path of a picture on the mini-app host ("/gift/broadcast.jpg"); null — text only.</summary>
+    public string? Picture { get; init; }
     /// <summary>Days of access given to a recipient who opens the button; 0 — no gift.</summary>
     public int GiftDays { get; init; }
     /// <summary>For how many days after the campaign is created an open still gives the gift;
@@ -923,6 +939,7 @@ public class CampaignStatus
     public string Message { get; init; } = "";
     public string? ButtonText { get; init; }
     public string? ButtonQuery { get; init; }
+    public string? Picture { get; init; }
     public DateTime CreatedAtUtc { get; init; }
     public int Total { get; init; }
     public int Sample { get; init; }
@@ -967,8 +984,9 @@ public interface ICampaignMessageSender
     /// <param name="buttonText">Null — no button.</param>
     /// <param name="buttonQuery">Query string for the mini-app URL the button opens; the campaign
     /// key is appended as <c>c=…</c> so an open can be attributed.</param>
+    /// <param name="picture">Not null — a path on the mini-app host: the message goes as a photo with <paramref name="text"/> as its caption.</param>
     /// <param name="surveyOptions">Not null — a survey: the choices of its first question, each goes as its own answer button.</param>
     Task<CampaignSendAttempt> SendAsync(
         long telegramId, string text, string? buttonText, string? buttonQuery, string campaignKey,
-        IReadOnlyList<string>? surveyOptions, CancellationToken ct);
+        IReadOnlyList<string>? surveyOptions, CancellationToken ct, string? picture = null);
 }

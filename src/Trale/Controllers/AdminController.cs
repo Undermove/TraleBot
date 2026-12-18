@@ -731,6 +731,8 @@ public class AdminController : Controller
         public string Message { get; set; } = string.Empty;
         public string? ButtonText { get; set; }
         public string? ButtonQuery { get; set; }
+        /// <summary>A picture above the message: a path on the mini-app host ("/gift/broadcast.jpg"); null — text only.</summary>
+        public string? Picture { get; set; }
         /// <summary>Random test group of this size; null — everyone in the audience not picked yet.</summary>
         public int? SampleSize { get; set; }
         public bool DryRun { get; set; } = true;
@@ -794,7 +796,7 @@ public class AdminController : Controller
         var draft = new CampaignDraft
         {
             Key = req.Key, Audience = audience, Message = req.Message,
-            ButtonText = req.ButtonText, ButtonQuery = req.ButtonQuery,
+            ButtonText = req.ButtonText, ButtonQuery = req.ButtonQuery, Picture = req.Picture,
             GiftDays = req.GiftDays, GiftOfferDays = req.GiftOfferDays, Survey = req.Survey,
             AnotherAudience = req.AnotherAudience,
             SendAtUtc = req.SendAtUtc, SendAtTimeZone = req.SendAtTimeZone
@@ -859,7 +861,7 @@ public class AdminController : Controller
 
     private static object? MapCampaignStatus(CampaignStatus? s) => s == null ? null : new
     {
-        s.Key, audience = AudienceName(s.Audience), s.Message, s.ButtonText, s.ButtonQuery, s.CreatedAtUtc, s.SendingAll,
+        s.Key, audience = AudienceName(s.Audience), s.Message, s.ButtonText, s.ButtonQuery, s.Picture, s.CreatedAtUtc, s.SendingAll,
         s.ScheduledAtUtc, s.ScheduledTimeZone,
         s.Total, s.Sample, s.Pending, s.Sent, s.Blocked, s.Rejected, s.Unknown, s.Opened,
         s.GiftDays, s.GiftOfferEndsAtUtc, s.Gifted, s.PlayedVerbSession, s.FinishedVerbSession, s.PaidAfterOpen,
