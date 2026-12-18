@@ -17,8 +17,16 @@ describe('готовая рассылка одним куском', () => {
     expect(parsePastedBroadcast(READY)).toEqual({
       name: 'myday-back', audience: 'inactiveLong', sample: 50, giftDays: 7,
       button: 'Посмотреть первую серию', query: 'moduleId=my-day&lessonId=1',
-      message: READY.slice(READY.indexOf('---') + 4), when: null
+      message: READY.slice(READY.indexOf('---') + 4), picture: null, when: null
     })
+  })
+
+  it('takes a picture of the mini-app and keeps its caption within what Telegram takes', () => {
+    expect(parsePastedBroadcast('кому: neverPaid\nкартинка: /gift/broadcast.jpg\n---\nПодари грузинский'))
+      .toMatchObject({ picture: '/gift/broadcast.jpg', message: 'Подари грузинский' })
+    expect(parsePastedBroadcast('кому: neverPaid\nкартинка: https://example.com/a.jpg\n---\nПривет')).toContain('Картинка')
+    expect(parsePastedBroadcast('кому: neverPaid\nкартинка: /gift/../a.jpg\n---\nПривет')).toContain('Картинка')
+    expect(parsePastedBroadcast('кому: neverPaid\nкартинка: /gift/broadcast.jpg\n---\n' + 'а'.repeat(1025))).toContain('1024')
   })
 
   it('takes the day, the hour and the zone to send it by itself; Tbilisi when no zone is named', () => {

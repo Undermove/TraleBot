@@ -23,6 +23,10 @@ public class BroadcastCampaign
     /// <summary>Query string the button opens the mini-app with ("screen=vocabulary"); empty — the main screen.</summary>
     public string? ButtonQuery { get; set; }
 
+    /// <summary>A picture sent above the message, as a path on the mini-app host ("/gift/broadcast.jpg"); null — text only.
+    /// With a picture the message goes as its caption, so it is at most <c>1024</c> characters.</summary>
+    public string? Picture { get; set; }
+
     public DateTime CreatedAtUtc { get; set; }
 
     /// <summary>Days of full access given to a recipient who opens the campaign's button; 0 — no gift.

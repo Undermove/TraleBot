@@ -46,7 +46,7 @@ public class TelegramMessageSender(
 
     public async Task<CampaignSendAttempt> SendAsync(
         long telegramId, string text, string? buttonText, string? buttonQuery, string campaignKey,
-        IReadOnlyList<string>? surveyOptions, CancellationToken ct)
+        IReadOnlyList<string>? surveyOptions, CancellationToken ct, string? picture = null)
     {
         InlineKeyboardMarkup? keyboard = null;
         if (surveyOptions is { Count: > 0 })
@@ -70,6 +70,14 @@ public class TelegramMessageSender(
             });
         }
 
+        if (picture != null)
+        {
+            if (string.IsNullOrEmpty(config.HostAddress))
+                return new CampaignSendAttempt(CampaignSendOutcome.Rejected, Error: "mini-app host is not configured");
+            var photo = InputFile.FromUri(config.NormalizedHost() + picture);
+            return await SendAsync(telegramId, keyboard, $"Campaign {campaignKey}",
+                () => bot.SendPhotoAsync(telegramId, photo, caption: text, replyMarkup: keyboard, cancellationToken: ct));
+        }
         return await SendAsync(telegramId, text, keyboard, $"Campaign {campaignKey}", ct);
     }
 
@@ -87,12 +95,16 @@ public class TelegramMessageSender(
     }
 
     /// <summary>One message, and what Telegram said about it. Never throws.</summary>
+    private Task<CampaignSendAttempt> SendAsync(
+        long telegramId, string text, InlineKeyboardMarkup? keyboard, string what, CancellationToken ct) =>
+        SendAsync(telegramId, keyboard, what, () => bot.SendTextMessageAsync(telegramId, text, replyMarkup: keyboard, cancellationToken: ct));
+
     private async Task<CampaignSendAttempt> SendAsync(
-        long telegramId, string text, InlineKeyboardMarkup? keyboard, string what, CancellationToken ct)
+        long telegramId, InlineKeyboardMarkup? keyboard, string what, Func<Task<Message>> send)
     {
         try
         {
-            await bot.SendTextMessageAsync(telegramId, text, replyMarkup: keyboard, cancellationToken: ct);
+            await send();
             return new CampaignSendAttempt(CampaignSendOutcome.Sent);
         }
         catch (ApiRequestException ex) when (ex.ErrorCode == 429)
