@@ -1091,20 +1091,22 @@ function placePlates() {
     if (!ok) continue;
     const k = clamp(ps * 1.02, 0.46, p.n && p.n.gate ? 0.86 : p.n ? 0.8 : 1.04);
     if (p.side === undefined && p.lab) p.side = p.lab.classList.contains('cm-R') ? -1 : p.lab.classList.contains('cm-L') ? 1 : 0;
-    p.k = k; p.op = clamp((ps - 0.27) / 0.08);
+    p.k = k; p.ps = ps; p.op = clamp((ps - 0.27) / 0.08);
     if (p.lab.classList.contains('cm-side')) { p.ay = py; continue; }   // a station plate: its side is chosen below
     if (p.w) { const w = (p.n && p.n === sel ? p.lab.offsetWidth : p.w) * k; if (p.side > 0) px = Math.min(px, VW - 6 - w); else if (p.side < 0) px = Math.max(px, 6 + w); else px = clamp(px, 6 + w / 2, VW - 6 - w / 2); }   // a plate never leaves the screen sideways
     p.sx = px; p.sy = py;
   }
   // Every station near enough is named (the NEAR_PLATES nearest and always the selected one), and its plate is clearly its own:
   // beside the puck, with a tail. A plate never lies on the face of a puck (every number stays readable) nor on a nearer plate;
+  // A plate yields only to pucks about as near as its own or nearer: a far puck behind it is covered, as a near thing hides a
+  // far one (else the near station went nameless while the far ones were named).
   // A plate keeps its own side (the free side of its puck) and never jumps across while the camera moves: when that side is taken
   // it quietly fades out and comes back there. Only the selected station may stand on the other side, and it stays there while it can.
   const pucks = [];
-  for (const n of stations) { if (n.f > cam.f + XFAR || !proj(n.px, n.f, 0) || py < HOR) continue; pucks.push({ n, r: [px - 21 * ps, py - 38 * ps, px + 21 * ps, py - 8 * ps] }); }   // the face of the puck, where its number is
+  for (const n of stations) { if (n.f > cam.f + XFAR || !proj(n.px, n.f, 0) || py < HOR) continue; pucks.push({ n, s: ps, r: [px - 21 * ps, py - 38 * ps, px + 21 * ps, py - 8 * ps] }); }   // the face of the puck, where its number is
   const hits = (r, q) => r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3];
-  const free = (p, r) => r[0] > 4 && r[2] < VW - 4 && r[1] > HOR + 20 && !kept.some((q) => hits(r, q)) && !pucks.some((q) => q.n !== p.n && hits(r, q.r));
-  const shown = plates.filter((p) => p.on && p.w).sort((a, b) => (b.n === sel) - (a.n === sel) || b.k - a.k), kept = [];
+  const free = (p, r) => r[0] > 4 && r[2] < VW - 4 && r[1] > HOR + 20 && !kept.some((q) => hits(r, q)) && !pucks.some((q) => q.n !== p.n && q.s > p.ps * 0.8 && hits(r, q.r));
+  const shown = plates.filter((p) => p.on && p.w).sort((a, b) => (b.n === sel) - (a.n === sel) || b.ps - a.ps), kept = [];   // the nearest first (k is capped, ps is not)
   let named = 0;
   for (const p of shown) {
     let r = null;
@@ -1122,8 +1124,9 @@ function placePlates() {
       if (!r && proj(n.px + p.side * SIDE_X, n.f, SIDE_Z)) { plateRect(p, p.side, px, py); p.sx = px; p.sy = py; }
     } else { const c = plateRect(p); if (free(p, c)) r = c; }
     // a plate that was just hidden does not come back in the next frame: a short hold keeps it from blinking at the edge of a collision
+    // (short: a longer one let a near station ride past unnamed while the far ones were named)
     const now = performance.now();
-    if (!r) p.hidAt = now; else if (p.hid && p.n !== sel && now - (p.hidAt || 0) < 350) r = null;
+    if (!r) p.hidAt = now; else if (p.hid && p.n !== sel && now - (p.hidAt || 0) < 150) r = null;
     p.hid = !r;
     if (r) kept.push(r);
     { const v = p.n ? p.n.bump.value : 0; p.e.style.transform = `translate3d(${p.sx.toFixed(1)}px,${p.sy.toFixed(1)}px,0) scale(${(p.k * (1 + v * 0.02)).toFixed(4)}) rotate(${(v * 0.7).toFixed(2)}deg)`; }
