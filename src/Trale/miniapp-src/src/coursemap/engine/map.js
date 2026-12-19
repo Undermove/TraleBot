@@ -95,7 +95,12 @@ let skyG = null, fogG = null, dirty = true, QUALITY = 1, slowN = 0, slowMs = 0, 
 // MQ: how coarse the buffer may get WHILE SOMETHING MOVES (1 → 0.75 → 0.625 → 0.5). It starts full and only goes down when the
 // device shows it cannot keep up (the fuse in frame()); a standing map is never touched.
 // Where the «video card» is software (SOFT_GL) every pixel is filled and copied by the processor: there it starts two steps down.
-let MQ = +QS.get('mq') || (SOFT_GL ? 0.625 : 1), scaleNow = 1, stillFor = 0, moveN = 0, moveMs = 0, skipN = 0, lastT = 0, pendR = false, moveLong = 0, badWin = 0;
+// CAD: the screen's own frame interval, learnt while the map stands (then a frame costs next to nothing, so its interval is the
+// display's). Power saving (iOS Low Power Mode and the like) caps a page at 30 frames a second: 33 ms is then the norm, not a
+// slow device, and must not make the picture coarser. The fuses below count «slow» against CAD, not against 60 Hz.
+let CAD = 16.7, cadN = 0;
+const MQ0 = +QS.get('mq') || (SOFT_GL ? 0.625 : 1);
+let MQ = MQ0, scaleNow = 1, stillFor = 0, moveN = 0, moveMs = 0, skipN = 0, lastT = 0, pendR = false, moveLong = 0, badWin = 0;
 const XFAR = +QS.get('far') || 1750;
 
 // ---- the line: x across, f forward (away from the viewer). It slaloms between stations; exam gates stand in the middle.
@@ -1161,7 +1166,7 @@ const hooks = {
   layout: () => { proj(T.x, T.f, 12); const v = [Math.round(px), Math.round(py)]; let s = null; if (sel) { proj(sel.px ?? 0, sel.f, 10); s = [Math.round(px), Math.round(py)]; } return { vehicle: v, selected: s, boardTop: Math.round(boardTop()), headBottom: HOR - 76 }; },
   quarter: (id) => { const n = N[id]; return { all: n.items.length, on: n.items.filter((i) => i.on).length }; },
   garlands: () => ({ all: garlands.length, lit: garlands.filter((g) => g.t0 !== 0).length }),
-  perf: () => ({ soft: SOFT_GL, gl: !!G, mq: MQ, scale: scaleNow, quads: G ? G.quads : 0, pages: G ? G.pages.length : 0, quality: QUALITY, draws: PERF.n, drawMs: +(PERF.ms / (PERF.n || 1)).toFixed(2), groundMs: +(PERF.g / (PERF.n || 1)).toFixed(2), items: DL.length }),
+  perf: () => ({ cad: +CAD.toFixed(1), soft: SOFT_GL, gl: !!G, mq: MQ, scale: scaleNow, quads: G ? G.quads : 0, pages: G ? G.pages.length : 0, quality: QUALITY, draws: PERF.n, drawMs: +(PERF.ms / (PERF.n || 1)).toFixed(2), groundMs: +(PERF.g / (PERF.n || 1)).toFixed(2), items: DL.length }),
   button: () => mid(bgo), sound: () => sound.on, works: () => stations.filter((n) => n.work).map((n) => n.id), pulses: () => pulses, gains: () => gains.slice(), rings: () => ripples.length, arc: (id) => +N[id].p.value.toFixed(3),
   // how far to scroll so the node stands a little ahead of the lens
   toyScroll: (name) => Math.round(scrollOfF(clamp(toys[name].f - (name === 'boat' ? 430 : toys[name].lm.w > 150 ? 400 : 190), FMIN, FMAX)) - scroller.scrollTop),
@@ -1278,14 +1283,19 @@ function frame(dt, tms) {
   {
     const flying = alive || (dv > 0.02 && dv < 0.99), real = lastT ? now - lastT : 16.7; lastT = now;
     stillFor = flying ? 0 : stillFor + dt;
+    if (!flying && stillFor > 0.5 && real < 80) {
+      const was = CAD; CAD += (real - CAD) * 0.1; cadN++;
+      // the cap was found after the fuse took it for slowness: give the flight its full sharpness back
+      if (was <= 26 && CAD > 26 && cadN > 20 && MQ < MQ0) { MQ = MQ0; badWin = 0; }
+    }
     const want = flying ? MQ : stillFor > 0.22 ? 1 : scaleNow;
     if ((want !== scaleNow && !REDUCED) || pendR) { scaleNow = REDUCED ? 1 : want; pendR = false; rescale(); skipN = 4; }   // before the frame is drawn: a resized buffer is empty
     // the fuse: when flying frames stay long, or keep being skipped, the flight gets one step coarser — for good
     if (flying && MQ > 0.5 && age > 2) {
       if (skipN > 0) skipN--;
       else {
-        moveN++; moveMs += Math.min(real, 100); if (real > 25) moveLong++;
-        if (moveN >= 24) { if (moveMs / moveN > 21 || (moveLong >= 2 && ++badWin >= 2)) { MQ = MQ > 0.75 ? 0.75 : MQ > 0.625 ? 0.625 : 0.5; badWin = 0; } moveN = moveMs = moveLong = 0; }
+        moveN++; moveMs += Math.min(real, 100); if (real > Math.max(25, CAD * 1.5)) moveLong++;
+        if (moveN >= 24) { if (moveMs / moveN > Math.max(21, CAD * 1.25) || (moveLong >= 2 && ++badWin >= 2)) { MQ = MQ > 0.75 ? 0.75 : MQ > 0.625 ? 0.625 : 0.5; badWin = 0; } moveN = moveMs = moveLong = 0; }
       }
     } else if (!flying) moveN = moveMs = moveLong = 0;
   }
@@ -1298,7 +1308,7 @@ function frame(dt, tms) {
   }
   // a weak device: when moving frames stay long, the canvas gets coarser (never the text: the plates and the board are DOM)
   if (!G && lively && age > 2 && QUALITY > 0.5) {   // only the 2D path: with a video card the map coarsens in flight alone (MQ) and is sharp again at rest
-   slowN++; slowMs += dt * 1000; if (slowN >= 50) { if (slowMs / slowN > 27) { QUALITY = QUALITY > 0.75 ? 0.75 : 0.5; pendR = true; } slowN = slowMs = 0; } }
+   slowN++; slowMs += dt * 1000; if (slowN >= 50) { if (slowMs / slowN > Math.max(27, CAD * 1.25)) { QUALITY = QUALITY > 0.75 ? 0.75 : 0.5; pendR = true; } slowN = slowMs = 0; } }
   statics.blooming = false; for (const n of stations) { for (const it of n.items) if (it.on && it.t0 > 0) { statics.blooming = true; break; } if (statics.blooming) break; }
 
   // the board
