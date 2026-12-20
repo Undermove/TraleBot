@@ -1,0 +1,111 @@
+/* Экзамен «Рубеж B1»: то, чего нет в «Рубеже A2» (a2.css) — голосовые и разговоры, картинки-варианты, письма,
+   абзацы по порядку, письмо другу, кадр комикса. Экран задания по-прежнему не прокручивается: длинное письмо
+   прокручивается внутри своей карточки. */
+
+.xb-body { gap: 10px; }
+
+/* голосовое (lessonkit/voice.ts, стили .md .lk-vm* — в lessonkit/story.css) */
+.xb-voice { width: 100%; padding: 2px 4px 2px 0; }
+.xb-voice .lk-vm-wrap.spent .lk-vm-play { opacity: .45; }
+
+/* разговор за столом: кружки говорящих */
+.xb-talk { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.xb-talk-row { display: flex; gap: 14px; justify-content: center; }
+.xb-talker { display: flex; flex-direction: column; align-items: center; gap: 3px; opacity: .55; transition: opacity 120ms, transform 160ms; }
+.xb-talker.on { opacity: 1; transform: translateY(-4px) scale(1.08); }
+.xb-talker small { font-size: 11.5px; font-weight: 800; color: var(--mid); }
+.xb-face { display: inline-flex; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--ink); background: var(--tile); }
+.xb-face svg { width: 100%; height: 100%; display: block; }
+.xb-talker.on .xb-face { box-shadow: 0 0 0 3px var(--gold); }
+.xb-talk-bar { width: 70%; height: 6px; border-radius: 3px; background: rgba(21, 16, 10, .12); overflow: hidden; }
+.xb-talk-bar i { display: block; height: 100%; background: var(--navy); transition: width 200ms linear; }
+
+/* варианты-картинки */
+.xb-pics { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.xb-picopt { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--tile); box-shadow: 2px 2px 0 var(--ink); padding: 7px 6px 6px; font-size: 13.5px; font-weight: 800; line-height: 1.2; text-align: center; }
+.xb-picopt:active { transform: translate(2px, 2px); box-shadow: none; }
+.xb-picopt.picked { background: var(--navy); color: var(--cream); }
+.xb-pic { width: 100%; max-width: 116px; height: auto; aspect-ratio: 4 / 3; border-radius: 8px; border: 1.5px solid var(--ink); display: block; }
+.xb-picopt .xb-face { width: 58px; height: 58px; }
+
+/* письмо для «да / нет / не сказано»: текст прокручивается внутри карточки */
+.xb-letter-card { flex: 1 1 auto; min-height: 90px; display: flex; flex-direction: column; padding: 10px 12px; }
+.xb-letter-text { flex: 1; min-height: 0; overflow-y: auto; font-size: 15px; font-weight: 600; line-height: 1.45; padding-right: 4px; }
+.xb-letter-text p + p { margin-top: 6px; }
+.k-r-text .xa-claim { font-size: 16px; }
+
+/* записка на холодильнике */
+.xb-note { position: relative; background: #FFF6B8; transform: rotate(-1.2deg); }
+.xb-pin { position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--ruby); border: 1.5px solid var(--ink); }
+
+/* абзацы по порядку */
+.xb-paras { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.xb-para { display: flex; align-items: flex-start; gap: 10px; border: 1.5px solid var(--ink); border-radius: 13px; background: var(--tile); box-shadow: 2px 2px 0 var(--ink); padding: 8px 10px; text-align: left; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.xb-para.on { border-color: var(--navy); box-shadow: 2px 2px 0 var(--navy); background: #EAF2FB; }
+.xb-num { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px dashed rgba(21, 16, 10, .45); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
+.xb-para.on .xb-num { background: var(--navy); color: var(--cream); border: 1.5px solid var(--navy); }
+
+/* «Наберу сам» / «Собрать из плиток» */
+.xb-switch { align-self: center; min-height: 34px; padding: 0 12px; font-size: 13.5px; font-weight: 800; color: var(--navy); text-decoration: underline; }
+
+/* кадр комикса */
+.xb-comic { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.xb-frame { position: relative; width: 100%; max-width: 330px; aspect-ratio: 16 / 9; max-height: 26dvh; border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; background: #fff; }
+.xb-frame .ss { position: absolute; inset: 0; }
+.xb-frame.long { border-color: transparent; }
+.xb-wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.xb-flash { position: absolute; right: 5px; top: 5px; width: 34px; height: 34px; }
+.xb-strip { display: flex; gap: 5px; }
+.xb-strip i { width: 22px; height: 6px; border-radius: 3px; background: rgba(21, 16, 10, .15); }
+.xb-strip i.done { background: var(--gold); }
+.xb-strip i.now { background: var(--navy); }
+.k-s-retell .xa-prompt { font-size: calc(var(--prompt) - 1px); }
+
+/* письмо другу */
+.xb-checks { display: flex; flex-wrap: wrap; gap: 5px; }
+.xb-checks span { font-size: 11.5px; font-weight: 800; border: 1px solid rgba(21, 16, 10, .35); border-radius: 999px; padding: 2px 8px; background: var(--tile); }
+.xb-sheet { flex: 1 1 0; min-height: 34px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+.xb-sent { display: flex; align-items: center; gap: 6px; border-bottom: 1px dashed rgba(21, 16, 10, .25); padding: 2px 0; font-size: 16px; font-weight: 700; }
+.xb-sent span { flex: 1; }
+.xb-sent button { width: 28px; height: 28px; font-size: 18px; color: var(--hint); }
+.xb-line { display: flex; gap: 8px; align-items: stretch; }
+.xb-line .xa-field { flex: 1; min-height: 44px; justify-content: flex-start; }
+.xb-send { width: 48px; flex: none; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--navy); color: var(--cream); display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 0 var(--ink); }
+.xb-send:disabled { opacity: .35; box-shadow: none; }
+.xb-count { font-size: 12px; font-weight: 700; color: var(--hint); text-align: right; margin-top: -4px; }
+
+.xb-fb-letter { max-height: 82dvh; overflow-y: auto; }
+.xb-letter-shown p { font-size: 16px; font-weight: 700; line-height: 1.5; }
+.xb-letter-shown.compact p { font-size: 15px; }
+.xb-letter-shown .w { padding: 0 2px; border-radius: 4px; margin-right: 3px; }
+.xb-letter-shown .w.ok { background: #CDEBC5; }
+.xb-letter-shown .w.bad { background: #FFD8A8; text-decoration: underline wavy #D9480F; }
+.xb-letter-shown .w.unknown { color: #8A7F70; background: #EDE8DD; }
+.xb-hints { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: var(--mid); }
+.xb-legend { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-size: 11px; font-weight: 800; }
+.xb-legend span { padding: 1px 6px; border-radius: 4px; }
+.xb-legend .ok { background: #CDEBC5; } .xb-legend .bad { background: #FFD8A8; } .xb-legend .unknown { background: #EDE8DD; color: #8A7F70; }
+
+.xb-ring-row { display: flex; align-items: center; gap: 12px; }
+
+@media (max-height: 720px) {
+  .xb-face { width: 44px; height: 44px; }
+  .xb-picopt .xb-face { width: 46px; height: 46px; }
+  .xb-pic { max-width: 92px; }
+  .xb-para { font-size: 14px; padding: 6px 9px; }
+  .xb-letter-text { font-size: 14px; line-height: 1.38; }
+  .xb-frame { max-height: 24dvh; }
+}
+@media (max-height: 610px) {
+  .xb-body { gap: 7px; }
+  .xb-face { width: 38px; height: 38px; }
+  .xb-talker small { font-size: 10.5px; }
+  .xb-picopt { padding: 4px 5px; font-size: 12.5px; gap: 2px; }
+  .xb-picopt .xb-face { width: 38px; height: 38px; }
+  .xb-pic { max-width: 72px; }
+  .xb-para { font-size: 13px; line-height: 1.28; padding: 5px 8px; }
+  .xb-num { width: 22px; height: 22px; font-size: 12.5px; }
+  .xb-checks span { font-size: 10.5px; padding: 1px 6px; }
+  .xb-frame { max-height: 21dvh; }
+  .xb-switch { min-height: 28px; }
+}
