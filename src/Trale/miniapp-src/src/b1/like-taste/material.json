@@ -1,0 +1,872 @@
+{
+ "from": "b1-plan.md, раздел 17.4 (like-taste), с учётом «Проверки 20.12» (ka-check-b1/17.4.tsv: все ✖ и ⚑ модуля сняты как ✔п); tatoeba — целые предложения Tatoeba из колонки «Источник» той же таблицы; repo — строки соседних модулей и уроков репозитория",
+ "rows": [
+  {
+   "ka": "მომწონს",
+   "tr": "момц’онс",
+   "ru": "мне нравится",
+   "status": "✔",
+   "source": "[Tatoeba #7700811](https://tatoeba.org/en/sentences/show/7700811): «ბინდი მომწონს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მოგწონს",
+   "tr": "могц’онс",
+   "ru": "тебе нравится",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabIntro/words.json ; [Tatoeba #7749788](https://tatoeba.org/en/sentences/show/7749788): «მოგწონს?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მოსწონს",
+   "tr": "мосц’онс",
+   "ru": "ему нравится",
+   "status": "✔",
+   "source": "en.wiktionary.org/wiki/მოსწონს («to like») ; [Tatoeba #8463820](https://tatoeba.org/en/sentences/show/8463820): «მოსწონს მას ლუდი?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მოგწონს?",
+   "tr": "могц’онс?",
+   "ru": "тебе нравится?",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabIntro/words.json ; [Tatoeba #7749788](https://tatoeba.org/en/sentences/show/7749788): «მოგწონს?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "არ მომწონს",
+   "tr": "ар момц’онс",
+   "ru": "мне не нравится",
+   "status": "✔",
+   "source": "[Tatoeba #13934403](https://tatoeba.org/en/sentences/show/13934403): «ქვიშა არ მომწონს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ძალიან მომწონს",
+   "tr": "дзалиан момц’онс",
+   "ru": "мне очень нравится",
+   "status": "✔",
+   "source": "[Tatoeba #13939752](https://tatoeba.org/en/sentences/show/13939752): «ძალიან მომწონს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მომწონს ეს საათი",
+   "tr": "момц’онс эс саати",
+   "ru": "мне нравятся эти часы",
+   "status": "✔¹",
+   "source": "[Tatoeba #10852433](https://tatoeba.org/en/sentences/show/10852433): «მომწონს ეს საათი.»"
+  },
+  {
+   "ka": "ეს მომწონს",
+   "tr": "эс момц’онс",
+   "ru": "мне это нравится",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მომეწონა",
+   "tr": "момэц’она",
+   "ru": "мне понравилось",
+   "status": "✔",
+   "source": "[Tatoeba #8470177](https://tatoeba.org/en/sentences/show/8470177): «მე არ მომეწონა შედეგები.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მოგეწონა?",
+   "tr": "могэц’она?",
+   "ru": "тебе понравилось?",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მოეწონა",
+   "tr": "моэц’она",
+   "ru": "ему понравилось",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPronounDeclension/questions2.json ; [Tatoeba #9986459](https://tatoeba.org/en/sentences/show/9986459): «იდეა მას არ მოეწონა.»"
+  },
+  {
+   "ka": "მომწონდა",
+   "tr": "момц’онда",
+   "ru": "мне нравилось (раньше)",
+   "status": "✔",
+   "source": "[Tatoeba #7700804](https://tatoeba.org/en/sentences/show/7700804): «არ მომწონდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მჭირდება",
+   "tr": "мч’ирдэба",
+   "ru": "мне нужно",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions6.json (+1) ; [Tatoeba #8450252](https://tatoeba.org/en/sentences/show/8450252): «მე მჭირდება მზე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გჭირდება",
+   "tr": "гч’ирдэба",
+   "ru": "тебе нужно",
+   "status": "✔",
+   "source": "[Tatoeba #10849163](https://tatoeba.org/en/sentences/show/10849163): «რა გჭირდება?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სჭირდება",
+   "tr": "сч’ирдэба",
+   "ru": "ему нужно",
+   "status": "✔",
+   "source": "en.wiktionary.org/wiki/სჭირდება («to need») ; [Tatoeba #13191817](https://tatoeba.org/en/sentences/show/13191817): «რა სჭირდება მას?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რა გჭირდება?",
+   "tr": "ра гч’ирдэба?",
+   "ru": "что тебе нужно?",
+   "status": "✔¹",
+   "source": "[Tatoeba #10849163](https://tatoeba.org/en/sentences/show/10849163): «რა გჭირდება?»"
+  },
+  {
+   "ka": "დახმარება მჭირდება",
+   "tr": "дахмарэба мч’ирдэба",
+   "ru": "мне нужна помощь",
+   "status": "✔",
+   "source": "[Tatoeba #13042292](https://tatoeba.org/en/sentences/show/13042292): «დახმარება მჭირდება.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შაქარი მჭირდება",
+   "tr": "шакари мч’ирдэба",
+   "ru": "мне нужен сахар",
+   "status": "✔¹",
+   "source": "[Tatoeba #13877586](https://tatoeba.org/en/sentences/show/13877586): «შაქარი მჭირდება.»"
+  },
+  {
+   "ka": "ექიმი მჭირდება",
+   "tr": "экими мч’ирдэба",
+   "ru": "мне нужен врач",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPlansDoctor/questions15.json (+3) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მჭირდებოდა",
+   "tr": "мч’ирдэбода",
+   "ru": "мне было нужно",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "მახსოვს",
+   "tr": "махсовс",
+   "ru": "я помню",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbClasses/questions3.json ; [Tatoeba #8466759](https://tatoeba.org/en/sentences/show/8466759): «მე არ მახსოვს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გახსოვს",
+   "tr": "гахсовс",
+   "ru": "ты помнишь",
+   "status": "✔¹",
+   "source": "[Tatoeba #6365624](https://tatoeba.org/en/sentences/show/6365624): «გახსოვს?»"
+  },
+  {
+   "ka": "ახსოვს",
+   "tr": "ахсовс",
+   "ru": "он помнит",
+   "status": "✔",
+   "source": "en.wiktionary.org/wiki/ახსოვს («to remember») ; [Tatoeba #12914164](https://tatoeba.org/en/sentences/show/12914164): «სამის ახსოვს ეს ღამე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გახსოვს?",
+   "tr": "гахсовс?",
+   "ru": "помнишь?",
+   "status": "✔¹",
+   "source": "[Tatoeba #6365624](https://tatoeba.org/en/sentences/show/6365624): «გახსოვს?»"
+  },
+  {
+   "ka": "არ მახსოვს",
+   "tr": "ар махсовс",
+   "ru": "не помню",
+   "status": "✔",
+   "source": "[Tatoeba #8466759](https://tatoeba.org/en/sentences/show/8466759): «მე არ მახსოვს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მე კარგად მახსოვს ის დღე",
+   "tr": "мэ к’аргад махсовс ис дгхэ",
+   "ru": "я хорошо помню тот день",
+   "status": "✔¹",
+   "source": "[Tatoeba #8467536](https://tatoeba.org/en/sentences/show/8467536): «მე კარგად მახსოვს ის დღე.»"
+  },
+  {
+   "ka": "მახსოვდა",
+   "tr": "махсовда",
+   "ru": "я помнил",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "მავიწყდება",
+   "tr": "мавиц’къдэба",
+   "ru": "я забываю",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "დამავიწყდა",
+   "tr": "дамавиц’къда",
+   "ru": "я забыл",
+   "status": "✔",
+   "source": "[Tatoeba #8492371](https://tatoeba.org/en/sentences/show/8492371): «დამავიწყდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დაგავიწყდა",
+   "tr": "дагавиц’къда",
+   "ru": "ты забыл",
+   "status": "✔",
+   "source": "[Tatoeba #10482178](https://tatoeba.org/en/sentences/show/10482178): «ფული დაგავიწყდა?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დაავიწყდა",
+   "tr": "даавиц’къда",
+   "ru": "он забыл",
+   "status": "✔¹",
+   "source": "[Tatoeba #8493491](https://tatoeba.org/en/sentences/show/8493491): «ტომს დაავიწყდა გასაღები.»"
+  },
+  {
+   "ka": "არ დამავიწყდება",
+   "tr": "ар дамавиц’къдэба",
+   "ru": "не забуду",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "გიყვარს",
+   "tr": "гикъварс",
+   "ru": "ты любишь",
+   "status": "✔",
+   "source": "verbs.json: უყვარს · present · ты ; src/Trale/Lessons/GeorgianVerbClasses/questions3.json ; [Tatoeba #3988465](https://tatoeba.org/en/sentences/show/3988465): «გიყვარს დედა?»"
+  },
+  {
+   "ka": "უყვარს",
+   "tr": "укъварс",
+   "ru": "он любит",
+   "status": "✔",
+   "source": "verbs.json: უყვარს · present · он ; src/Trale/Lessons/GeorgianCases/questions3.json (+5) ; [Tatoeba #12185607](https://tatoeba.org/en/sentences/show/12185607): «მას უყვარს ნერმინი.»"
+  },
+  {
+   "ka": "მინდა",
+   "tr": "минда",
+   "ru": "я хочу",
+   "status": "✔",
+   "source": "verbs.json: უნდა · present · я ; src/Trale/Lessons/GeorgianAlphabetProgressive/questions15.json (+13) ; [Tatoeba #2506571](https://tatoeba.org/en/sentences/show/2506571): «მე მინდა.»"
+  },
+  {
+   "ka": "გინდა",
+   "tr": "гинда",
+   "ru": "ты хочешь",
+   "status": "✔",
+   "source": "verbs.json: უნდა · present · ты ; src/Trale/Lessons/GeorgianPresentTense/questions4.json (+1) ; [Tatoeba #8467788](https://tatoeba.org/en/sentences/show/8467788): «გინდა?»"
+  },
+  {
+   "ka": "უნდა",
+   "tr": "унда",
+   "ru": "он хочет",
+   "status": "✔",
+   "source": "verbs.json: უნდა · present · он ; src/Trale/Lessons/GeorgianCases/questions3.json (+3) ; [Tatoeba #8463687](https://tatoeba.org/en/sentences/show/8463687): «რა თქმა უნდა.»"
+  },
+  {
+   "ka": "მაინტერესებს",
+   "tr": "маинт’эрэсэбс",
+   "ru": "мне интересно",
+   "status": "✔",
+   "source": "[Tatoeba #8457349](https://tatoeba.org/en/sentences/show/8457349): «მე ეს არ მაინტერესებს!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მე",
+   "tr": "мэ",
+   "ru": "я, мне",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions15.json (+21) ; [Tatoeba #8467824](https://tatoeba.org/en/sentences/show/8467824): «მე!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შენ",
+   "tr": "шэн",
+   "ru": "ты, тебе",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions3.json (+14) ; [Tatoeba #6365600](https://tatoeba.org/en/sentences/show/6365600): «და შენ?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მას",
+   "tr": "мас",
+   "ru": "ему, ей",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions3.json (+5) ; [Tatoeba #8482736](https://tatoeba.org/en/sentences/show/8482736): «მას ეშინია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ჩვენ",
+   "tr": "чвэн",
+   "ru": "мы, нам",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions17.json (+10) ; [Tatoeba #13684490](https://tatoeba.org/en/sentences/show/13684490): «ჩვენ ვმღერით.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ნინოს",
+   "tr": "нинос",
+   "ru": "Нино (кому)",
+   "status": "✔",
+   "source": "[Tatoeba #8457550](https://tatoeba.org/en/sentences/show/8457550): «ნინოს აქვს მწვანე თვალები.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დედას",
+   "tr": "дэдас",
+   "ru": "маме",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions10.json (+3) ; [Tatoeba #8399296](https://tatoeba.org/en/sentences/show/8399296): «ის წერს წერილს დედას.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "კატას",
+   "tr": "к’ат’ас",
+   "ru": "коту",
+   "status": "✔¹",
+   "source": "[Tatoeba #12405527](https://tatoeba.org/en/sentences/show/12405527): «რა ჰქვია კატას?»"
+  },
+  {
+   "ka": "ნინოს მოსწონს",
+   "tr": "нинос мосц’онс",
+   "ru": "Нино нравится",
+   "status": "✔п",
+   "source": "ნინოს ← [Tatoeba #8457550](https://tatoeba.org/en/sentences/show/8457550) ; მოსწონს ← [Tatoeba #8463820](https://tatoeba.org/en/sentences/show/8463820)"
+  },
+  {
+   "ka": "კატას თევზი მოსწონს",
+   "tr": "к’ат’ас тэвзи мосц’онс",
+   "ru": "коту нравится рыба",
+   "status": "✔п",
+   "source": "კატას ← [Tatoeba #12405527](https://tatoeba.org/en/sentences/show/12405527) ; თევზი ← src/Trale/Lessons/GeorgianAorist/questions3.json ; მოსწონს ← [Tatoeba #8463820](https://tatoeba.org/en/sentences/show/8463820)"
+  },
+  {
+   "ka": "კატას თევზი უყვარს",
+   "tr": "к’ат’ас тэвзи укъварс",
+   "ru": "кот любит рыбу",
+   "status": "✔п",
+   "source": "კატას ← [Tatoeba #12405527](https://tatoeba.org/en/sentences/show/12405527) ; თევზი ← src/Trale/Lessons/GeorgianAorist/questions3.json ; უყვარს ← verbs.json: უყვარს · present · он"
+  },
+  {
+   "ka": "თევზი",
+   "tr": "тэвзи",
+   "ru": "рыба",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAorist/questions3.json (+5) ; [Tatoeba #10392466](https://tatoeba.org/en/sentences/show/10392466): «თევზი არაა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ყველი",
+   "tr": "къвэли",
+   "ru": "сыр",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetFull/questions2.json (+9) ; [Tatoeba #11875952](https://tatoeba.org/en/sentences/show/11875952): «ყველი ვჭამე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ხაჭაპური",
+   "tr": "хач’ап’ури",
+   "ru": "хачапури",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetFull/questions2.json (+11) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მუსიკა",
+   "tr": "мусик’а",
+   "ru": "музыка",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetTriples/questions2.json ; [Tatoeba #8457296](https://tatoeba.org/en/sentences/show/8457296): «მას მოსწონს მუსიკა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ფილმი",
+   "tr": "пилми",
+   "ru": "фильм",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWeekend/questions9.json ; [Tatoeba #8722877](https://tatoeba.org/en/sentences/show/8722877): «ფილმი ეს ესაა დაიწყება.»"
+  },
+  {
+   "ka": "ფერი",
+   "tr": "пэри",
+   "ru": "цвет",
+   "status": "✔",
+   "source": "[Tatoeba #13841492](https://tatoeba.org/en/sentences/show/13841492): «ფერი წითელია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "წითელი",
+   "tr": "ц’итэли",
+   "ru": "красный",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions2.json (+3) ; [Tatoeba #8091117](https://tatoeba.org/en/sentences/show/8091117): «წითელი უკეთესია?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მწვანე",
+   "tr": "мц’ванэ",
+   "ru": "зелёный",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions2.json ; [Tatoeba #6365609](https://tatoeba.org/en/sentences/show/6365609): «მწვანე გიხდება.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ლურჯი",
+   "tr": "лурджи",
+   "ru": "синий",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions2.json ; [Tatoeba #2750912](https://tatoeba.org/en/sentences/show/2750912): «მე ლურჯი სახლი მაქვს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მწვანე უფრო მომწონს",
+   "tr": "мц’ванэ упро момц’онс",
+   "ru": "зелёный мне нравится больше",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "უფრო",
+   "tr": "упро",
+   "ru": "более",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions3.json (+1) ; [Tatoeba #8463971](https://tatoeba.org/en/sentences/show/8463971): «უფრო მეტი?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ეს მოდელი მომწონს",
+   "tr": "эс модэли момц’онс",
+   "ru": "эта модель мне нравится",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ქვიშა არ მომწონს",
+   "tr": "квиша ар момц’онс",
+   "ru": "я не люблю песок",
+   "status": "✔¹",
+   "source": "[Tatoeba #13934403](https://tatoeba.org/en/sentences/show/13934403): «ქვიშა არ მომწონს.»"
+  },
+  {
+   "ka": "ბინდი მომწონს",
+   "tr": "бинди момц’онс",
+   "ru": "мне нравится сумрак",
+   "status": "✔¹",
+   "source": "[Tatoeba #7700811](https://tatoeba.org/en/sentences/show/7700811): «ბინდი მომწონს.»"
+  },
+  {
+   "ka": "ეს ფილმი მომწონს",
+   "tr": "эс пилми момц’онс",
+   "ru": "мне нравится этот фильм",
+   "status": "✔п",
+   "source": "ეს ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; ფილმი ← src/Trale/Lessons/GeorgianPastWeekend/questions9.json ; მომწონს ← [Tatoeba #7700811](https://tatoeba.org/en/sentences/show/7700811)"
+  },
+  {
+   "ka": "ეს ქალაქი მომწონს",
+   "tr": "эс калаки момц’онс",
+   "ru": "мне нравится этот город",
+   "status": "✔п",
+   "source": "ეს ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; ქალაქი ← src/Trale/Lessons/GeorgianAdjectives/questions4.json ; მომწონს ← [Tatoeba #7700811](https://tatoeba.org/en/sentences/show/7700811)"
+  },
+  {
+   "ka": "რა მოგწონს?",
+   "tr": "ра могц’онс?",
+   "ru": "что тебе нравится?",
+   "status": "✔",
+   "source": "[Tatoeba #8493428](https://tatoeba.org/en/sentences/show/8493428): «შენ ყველაზე მეტად რა მოგწონს ბოსტონში?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რა გჭირდება",
+   "tr": "ра гч’ирдэба",
+   "ru": "что тебе нужно",
+   "status": "✔¹",
+   "source": "[Tatoeba #10849163](https://tatoeba.org/en/sentences/show/10849163): «რა გჭირდება?»"
+  },
+  {
+   "ka": "ქოლგა მჭირდება",
+   "tr": "колга мч’ирдэба",
+   "ru": "мне нужен зонт",
+   "status": "✔п",
+   "source": "ქოლგა ← src/Trale/Lessons/GeorgianConditionals/questions.json ; მჭირდება ← src/Trale/Lessons/GeorgianImperfect/questions6.json"
+  },
+  {
+   "ka": "ფული მჭირდება",
+   "tr": "пули мч’ирдэба",
+   "ru": "мне нужны деньги",
+   "status": "✔п",
+   "source": "ფული ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions25.json ; მჭირდება ← src/Trale/Lessons/GeorgianImperfect/questions6.json"
+  },
+  {
+   "ka": "ფული",
+   "tr": "пули",
+   "ru": "деньги",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions25.json (+5) ; [Tatoeba #8480119](https://tatoeba.org/en/sentences/show/8480119): «ფული გაქრა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დრო",
+   "tr": "дро",
+   "ru": "время",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbClasses/questions6.json ; [Tatoeba #8090995](https://tatoeba.org/en/sentences/show/8090995): «დრო ფულია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დრო მჭირდება",
+   "tr": "дро мч’ирдэба",
+   "ru": "мне нужно время",
+   "status": "✔п",
+   "source": "დრო ← src/Trale/Lessons/GeorgianVerbClasses/questions6.json ; მჭირდება ← src/Trale/Lessons/GeorgianImperfect/questions6.json"
+  },
+  {
+   "ka": "სახელი არ მახსოვს",
+   "tr": "сахэли ар махсовс",
+   "ru": "не помню имя",
+   "status": "✔п",
+   "source": "სახელი ← src/Trale/Lessons/GeorgianPronouns/questions5.json ; არ ← src/Trale/Lessons/GeorgianConditionals/questions2.json ; მახსოვს ← src/Trale/Lessons/GeorgianVerbClasses/questions3.json"
+  },
+  {
+   "ka": "მისამართი დამავიწყდა",
+   "tr": "мисамарти дамавиц’къда",
+   "ru": "я забыл адрес",
+   "status": "✔п",
+   "source": "მისამართი ← src/Trale/Lessons/GeorgianCityHome/questions2.json ; დამავიწყდა ← [Tatoeba #8492371](https://tatoeba.org/en/sentences/show/8492371)"
+  },
+  {
+   "ka": "ქოლგა დამავიწყდა",
+   "tr": "колга дамавиц’къда",
+   "ru": "я забыл зонт",
+   "status": "✔п",
+   "source": "ქოლგა ← src/Trale/Lessons/GeorgianConditionals/questions.json ; დამავიწყდა ← [Tatoeba #8492371](https://tatoeba.org/en/sentences/show/8492371)"
+  },
+  {
+   "ka": "გასაღები",
+   "tr": "гасагхэби",
+   "ru": "ключ",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCityHome/questions3.json (+2) ; [Tatoeba #13934552](https://tatoeba.org/en/sentences/show/13934552): «ვის აქვს გასაღები?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გასაღები დამავიწყდა",
+   "tr": "гасагхэби дамавиц’къда",
+   "ru": "я забыл ключ",
+   "status": "✔п",
+   "source": "გასაღები ← src/Trale/Lessons/GeorgianCityHome/questions3.json ; დამავიწყდა ← [Tatoeba #8492371](https://tatoeba.org/en/sentences/show/8492371)"
+  },
+  {
+   "ka": "ტომს სჭირდება დახმარება",
+   "tr": "т’омс сч’ирдэба дахмарэба",
+   "ru": "Тому нужна помощь",
+   "status": "✔¹",
+   "source": "[Tatoeba #8501774](https://tatoeba.org/en/sentences/show/8501774): «მე ვფიქრობდი, ტომს სჭირდება დახმარება.»"
+  },
+  {
+   "ka": "კარგი",
+   "tr": "к’арги",
+   "ru": "хороший",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions.json (+8) ; [Tatoeba #8457807](https://tatoeba.org/en/sentences/show/8457807): «კარგი!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გემრიელია",
+   "tr": "гэмриэлиа",
+   "ru": "вкусно",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCityFood/questions5.json (+1) ; [Tatoeba #8479111](https://tatoeba.org/en/sentences/show/8479111): «გემრიელია!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გემრიელი",
+   "tr": "гэмриэли",
+   "ru": "вкусный",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json (+3) ; [Tatoeba #8477102](https://tatoeba.org/en/sentences/show/8477102): «ვაშლი იყო გემრიელი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დამავიწყდა.",
+   "tr": "дамавиц’къда.",
+   "ru": "я забыл",
+   "status": "✔",
+   "source": "[Tatoeba #8492371](https://tatoeba.org/en/sentences/show/8492371): «დამავიწყდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ფული დაგავიწყდა?",
+   "tr": "пули дагавиц’къда?",
+   "ru": "ты забыл деньги?",
+   "status": "✔¹",
+   "source": "[Tatoeba #10482178](https://tatoeba.org/en/sentences/show/10482178): «ფული დაგავიწყდა?»"
+  },
+  {
+   "ka": "არ დაგავიწყდეს!",
+   "tr": "ар дагавиц’къдэс!",
+   "ru": "не забудь!",
+   "status": "✔¹",
+   "source": "[Tatoeba #9008563](https://tatoeba.org/en/sentences/show/9008563): «არ დაგავიწყდეს!»"
+  },
+  {
+   "ka": "პასპორტი არ დაგავიწყდეთ",
+   "tr": "п’асп’орт’и ар дагавиц’къдэт",
+   "ru": "не забудьте паспорт",
+   "status": "✔¹",
+   "source": "[Tatoeba #8491334](https://tatoeba.org/en/sentences/show/8491334): «პასპორტი არ დაგავიწყდეთ.»"
+  },
+  {
+   "ka": "ახსოვს?",
+   "tr": "ахсовс?",
+   "ru": "он помнит?",
+   "status": "✔",
+   "source": "en.wiktionary.org/wiki/ახსოვს («to remember») ; [Tatoeba #12914164](https://tatoeba.org/en/sentences/show/12914164): «სამის ახსოვს ეს ღამე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "არ მომეწონა",
+   "tr": "ар момэц’она",
+   "ru": "мне не понравилось",
+   "status": "✔",
+   "source": "[Tatoeba #8470177](https://tatoeba.org/en/sentences/show/8470177): «მე არ მომეწონა შედეგები.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "არ მოსწონს",
+   "tr": "ар мосц’онс",
+   "ru": "ему не нравится",
+   "status": "✔",
+   "source": "[Tatoeba #13352982](https://tatoeba.org/en/sentences/show/13352982): «მას ხუმრობები არ მოსწონს.» ; geofl.ge (описание уровней)"
+  }
+ ],
+ "tatoeba": [
+  {
+   "ka": "რა სჭირდება მას?",
+   "ru": "что ему нужно?",
+   "status": "✔¹",
+   "tat": 13191817,
+   "source": "Tatoeba #13191817 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "მას მოსწონს მუსიკა.",
+   "ru": "ему нравится музыка",
+   "status": "✔¹",
+   "tat": 8457296,
+   "source": "Tatoeba #8457296 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "მე მჭირდება მზე.",
+   "ru": "мне нужно солнце",
+   "status": "✔¹",
+   "tat": 8450252,
+   "source": "Tatoeba #8450252 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "მე არ მახსოვს.",
+   "ru": "я не помню",
+   "status": "✔¹",
+   "tat": 8466759,
+   "source": "Tatoeba #8466759 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "მე ეს არ მაინტერესებს!",
+   "ru": "мне это не интересно!",
+   "status": "✔¹",
+   "tat": 8457349,
+   "source": "Tatoeba #8457349 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "ვის აქვს გასაღები?",
+   "ru": "у кого ключ?",
+   "status": "✔¹",
+   "tat": 13934552,
+   "source": "Tatoeba #13934552 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "ფული გაქრა.",
+   "ru": "деньги пропали",
+   "status": "✔¹",
+   "tat": 8480119,
+   "source": "Tatoeba #8480119 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "დრო ფულია.",
+   "ru": "время — деньги",
+   "status": "✔¹",
+   "tat": 8090995,
+   "source": "Tatoeba #8090995 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "გემრიელია!",
+   "ru": "вкусно!",
+   "status": "✔¹",
+   "tat": 8479111,
+   "source": "Tatoeba #8479111 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "მე!",
+   "ru": "я!",
+   "status": "✔¹",
+   "tat": 8467824,
+   "source": "Tatoeba #8467824 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "მას ხუმრობები არ მოსწონს.",
+   "ru": "ему не нравятся шутки",
+   "status": "✔¹",
+   "tat": 13352982,
+   "source": "Tatoeba #13352982 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "იდეა მას არ მოეწონა.",
+   "ru": "идея ему не понравилась",
+   "status": "✔¹",
+   "tat": 9986459,
+   "source": "Tatoeba #9986459 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "გიყვარს დედა?",
+   "ru": "ты любишь маму?",
+   "status": "✔¹",
+   "tat": 3988465,
+   "source": "Tatoeba #3988465 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "ყველი ვჭამე.",
+   "ru": "я съел сыр",
+   "status": "✔¹",
+   "tat": 11875952,
+   "source": "Tatoeba #11875952 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "ვაშლი იყო გემრიელი.",
+   "ru": "яблоко было вкусное",
+   "status": "✔¹",
+   "tat": 8477102,
+   "source": "Tatoeba #8477102 (цитата в колонке «Источник» таблицы 17.4)"
+  },
+  {
+   "ka": "რა ჰქვია კატას?",
+   "ru": "как зовут кота?",
+   "status": "✔¹",
+   "tat": 12405527,
+   "source": "Tatoeba #12405527 (цитата в колонке «Источник» таблицы 17.4)"
+  }
+ ],
+ "repo": [
+  {
+   "ka": "ძაღლი",
+   "tr": "дзагхли",
+   "ru": "собака",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json (+8) ; [Tatoeba #12617601](https://tatoeba.org/en/sentences/show/12617601): «ძაღლი ყეფს.» ; geofl.ge (описание уровней)",
+   "from": "before-child"
+  },
+  {
+   "ka": "კატა",
+   "tr": "к’ат’а",
+   "ru": "кошка",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions2.json (+7) ; [Tatoeba #8492317](https://tatoeba.org/en/sentences/show/8492317): «კატა!» ; geofl.ge (описание уровней)",
+   "from": "before-child"
+  },
+  {
+   "ka": "ბურთი",
+   "tr": "бурти",
+   "ru": "мяч",
+   "status": "✔¹",
+   "source": "[Tatoeba #10119040](https://tatoeba.org/en/sentences/show/10119040): «მიეცით მას ბურთი.»",
+   "from": "before-child"
+  },
+  {
+   "ka": "ვაშლი",
+   "tr": "вашли",
+   "ru": "яблоко",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions2.json (+2) ; [Tatoeba #2782723](https://tatoeba.org/en/sentences/show/2782723): «ვაშლი მინდა.» ; geofl.ge (описание уровней)",
+   "from": "before-child"
+  },
+  {
+   "ka": "ზღვა",
+   "tr": "згхва",
+   "ru": "море",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json (+4) ; [Tatoeba #2311257](https://tatoeba.org/en/sentences/show/2311257): «ზღვა ლურჯია.» ; geofl.ge (описание уровней)",
+   "from": "before-child"
+  },
+  {
+   "ka": "მიყვარდა",
+   "tr": "микъварда",
+   "ru": "я любил",
+   "status": "✔",
+   "source": "verbs.json: უყვარს · imperfect · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json ; [Tatoeba #7749547](https://tatoeba.org/en/sentences/show/7749547): «ძალიან მიყვარდა.»",
+   "from": "before-child"
+  },
+  {
+   "ka": "უყვარდა",
+   "tr": "укъварда",
+   "ru": "он любил",
+   "status": "✔",
+   "source": "verbs.json: უყვარს · imperfect · он ; [Tatoeba #8878785](https://tatoeba.org/en/sentences/show/8878785): «მას უყვარდა ყურანი.» ; geofl.ge (описание уровней)",
+   "from": "before-child"
+  },
+  {
+   "ka": "მიყვარს",
+   "tr": "микъварс",
+   "ru": "я люблю",
+   "status": "✔",
+   "source": "verbs.json: უყვარს · present · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+13) ; [Tatoeba #11652483](https://tatoeba.org/en/sentences/show/11652483): «მიყვარს ძიუდო.»",
+   "from": "before-child"
+  },
+  {
+   "ka": "კი",
+   "tr": "к’и",
+   "ru": "да",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions23.json (+4) ; [Tatoeba #8479360](https://tatoeba.org/en/sentences/show/8479360): «კი?» ; geofl.ge (описание уровней)",
+   "from": "before-child"
+  },
+  {
+   "ka": "არა",
+   "tr": "ара",
+   "ru": "нет",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions12.json (+3) ; [Tatoeba #8457806](https://tatoeba.org/en/sentences/show/8457806): «არა?» ; geofl.ge (описание уровней)",
+   "from": "before-child"
+  },
+  {
+   "ka": "თავი მტკივა",
+   "tr": "тави мт’к’ива",
+   "ru": "у меня болит голова",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json",
+   "from": "plans-doctor"
+  },
+  {
+   "ka": "წამალი",
+   "tr": "ц’амали",
+   "ru": "лекарство",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5)",
+   "from": "plans-doctor"
+  },
+  {
+   "ka": "წამალი მჭირდება",
+   "tr": "ц’амали мч’ирдэба",
+   "ru": "мне нужно лекарство",
+   "status": "⚑ проверить носителем",
+   "source": "წამალი ← src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+5) ; მჭირდება ← src/Trale/Lessons/GeorgianVocabDoctor/questions4.json (+4)",
+   "from": "plans-doctor"
+  },
+  {
+   "ka": "წყალი",
+   "tr": "ц’къали",
+   "ru": "вода",
+   "status": "✔",
+   "from": "plans-requests"
+  },
+  {
+   "ka": "ყავა",
+   "tr": "къава",
+   "ru": "",
+   "status": "✔",
+   "from": "plans-requests"
+  },
+  {
+   "ka": "პური",
+   "ru": "хлеб",
+   "from": "plans-requests"
+  },
+  {
+   "ka": "ჩაი",
+   "ru": "чай",
+   "from": "plans-requests"
+  },
+  {
+   "ka": "საქართველო მოგწონს?",
+   "ru": "тебе нравится Грузия?",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabIntro (Знакомство, урок 5: «სასიამოვნოა! საქართველო მოგწონს?»)",
+   "from": "repo"
+  },
+  {
+   "ka": "საქართველო",
+   "ru": "Грузия",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabIntro",
+   "from": "repo"
+  }
+ ]
+}
