@@ -408,8 +408,7 @@ function paintGoal() {
   const e = exams.find((n) => !n.d.passed);
   if (!e) { goal.innerHTML = 'все рубежи <b>сданы</b>'; return; }
   const k = toExam(L, e.code), open = stations.some((n) => n.lvl === e.lvl && isOpen(n));
-  // уровень без своих уроков (B2) ещё строится: «скоро»
-  goal.innerHTML = !open ? (exams[e.lvl - 1] ? `рубеж <b>${exams[e.lvl - 1].code}</b> сдан${e.code === 'B2' ? ' · <b>B2</b> скоро' : ''}` : `дальше — рубеж <b>${e.code}</b>`) : k ? `до рубежа ${e.code} — <b>${k}</b> ${plural(k)}` : examOpen(e.d) ? `станции пройдены — сдай <b>рубеж ${e.code}</b>` : `станции до рубежа ${e.code} пройдены`;
+  goal.innerHTML = !open ? (exams[e.lvl - 1] ? `рубеж <b>${exams[e.lvl - 1].code}</b> сдан` : `дальше — рубеж <b>${e.code}</b>`) : k ? `до рубежа ${e.code} — <b>${k}</b> ${plural(k)}` : examOpen(e.d) ? `станции пройдены — сдай <b>рубеж ${e.code}</b>` : `станции до рубежа ${e.code} пройдены`;
 }
 paintGoal();
 

@@ -97,7 +97,6 @@ export default function CourseLevels({ course, hasAccess, navigate, onPaywall }:
             <span className="cl-pc">
               {l.achieved ? <>✓<small>уровень пройден</small></>
                 : l.awaitsExam ? <small data-testid={`level-awaits-exam-${l.def.code}`}>ступени пройдены —<br />сдай рубеж</small>
-                : l.def.steps.every((s) => s.ids.length === 0) && !l.done ? <small data-testid={`level-soon-${l.def.code}`}>скоро</small>
                 : l.done ? <>{pct(l.done, l.total)}%<small>ещё {lessonsWord(l.total - l.done)}</small></>
                 : <small>{lessonsWord(l.total)}</small>}
             </span>

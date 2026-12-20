@@ -6,7 +6,6 @@ import { resolve } from 'node:path'
 // «Говорю»), порог — 11 из 15 в каждой части и 48 из 60 всего, +600 опыта. Сданная часть хранится неделю,
 // пересдаётся только несданное, и задания в пересдаче другие. Экран задания не прокручивается на 390×600 и 360×560.
 // Сервер экзамена — в памяти теста, с теми же правилами, что у настоящего (CourseExamRules.B1Spec).
-// Пока не влиты все модули B1, арка B1 закрыта — тест открывает её адресом ?examb1=1.
 
 const lesson = (id: number, title: string) => ({ id, title, short: `У${id}`, theory: { title, goal: 'g', blocks: [] } })
 const mod = (id: string, title: string) => ({ id, title, emoji: '', description: '', lessons: [lesson(1, 'Первый'), lesson(2, 'Второй')] })
@@ -236,7 +235,7 @@ async function playPart(page: Page, part: string, wrong: number, each?: (t: any,
 }
 
 async function openExam(page: Page, query = '') {
-  await page.goto(`/?playwright=1&examb1=1${query}`)
+  await page.goto(`/?playwright=1${query}`)
   await page.getByTestId('home-tab-course').click()
   await page.getByTestId('exam-card-B1').click()
   await expect(page.getByTestId('exam-intro')).toBeVisible()
@@ -266,11 +265,11 @@ async function expectNoScroll(page: Page, what: string) {
 
 test.describe.configure({ mode: 'parallel' })
 
-test('сдача: карточка в «Курсе» → четыре дня у Нино → «У тебя B1», +600, «Что я умею на B1», «B2 скоро»', async ({ page }) => {
+test('сдача: карточка в «Курсе» → четыре дня у Нино → «У тебя B1», +600, «Что я умею на B1», дальше B2', async ({ page }) => {
   test.setTimeout(300_000)
   test.skip(process.env.VITE_COURSE_LAB === '1', 'в сборке стенда карта включена владельцу сразу')
   const srv = await setup(page)
-  await page.goto('/?playwright=1&examb1=1')
+  await page.goto('/?playwright=1')
   await page.getByTestId('home-tab-course').click()
   const card = page.getByTestId('exam-card-B1')
   await expect(card).toContainText('Рубеж B1')
@@ -320,7 +319,7 @@ test('сдача: карточка в «Курсе» → четыре дня у 
   await expect(page.getByTestId('exam-score')).toHaveText('52 из 60')
   await expect(page.getByTestId('exam-xp')).toHaveText('+600')
   await expect(page.getByTestId('exam-can-do')).toBeVisible()
-  await expect(page.getByTestId('exam-b2-soon')).toContainText('B2')
+  await expect(page.getByTestId('exam-b2-next')).toContainText('B2')
   expect(srv.xp).toBe(720)
   await shot(page, '30-passed')
 })

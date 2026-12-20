@@ -146,13 +146,19 @@ describe('граница A1 — как у экзамена и карты', () =>
       expect(c.rank?.code).toBe('A1')
     })
 
-    it('условие одно — открыт ли экзамен уровня: у A1 и A2 он есть, B1 и B2 без экзамена даются ступенями', () => {
+    it('условие одно — открыт ли экзамен уровня: у A1, A2 и B1 он есть (B1 — когда влиты все модули B1), B2 без экзамена даётся ступенями', () => {
       expect(LEVELS.map((l) => levelHasExam(l.code))).toEqual(LEVELS.map((l) => OPEN_EXAMS.includes(l.code)))
-      expect(LEVELS.map((l) => levelHasExam(l.code))).toEqual([true, true, false, false])
+      expect(LEVELS.map((l) => levelHasExam(l.code))).toEqual([true, true, true, false])
       const b1 = LEVELS[2].steps.flatMap((s) => (s.ids.length ? s.ids : s.old ?? []))
-      const c = computeCourse(all, full(b1), { A1: '2026-12-09T10:00:00Z', A2: '2026-12-11T10:00:00Z' })
-      expect(c.levels[2]).toMatchObject({ achieved: true, hasExam: false, awaitsExam: false })
-      expect(c.rank?.code).toBe('B1')
+      const passed = { A1: '2026-12-09T10:00:00Z', A2: '2026-12-11T10:00:00Z' }
+      // все уроки B1 пройдены — уровень ждёт рубежа B1
+      const c = computeCourse(all, full(b1), passed)
+      expect(c.levels[2]).toMatchObject({ achieved: false, hasExam: true, awaitsExam: true })
+      expect(c.rank?.code).not.toBe('B1')
+      // рубеж B1 сдан — уровень B1
+      const d = computeCourse(all, full(b1), { ...passed, B1: '2026-12-21T10:00:00Z' })
+      expect(d.levels[2]).toMatchObject({ achieved: true, hasExam: true })
+      expect(d.rank?.code).toBe('B1')
     })
 
     it('A2 даётся только рубежом A2: все уроки уровня пройдены — уровень ждёт экзамена', () => {

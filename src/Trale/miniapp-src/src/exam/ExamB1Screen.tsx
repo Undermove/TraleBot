@@ -879,7 +879,7 @@ export default function ExamB1Screen({ setProgress, navigate, onReview, hasModul
             <Skills by={by} tags={tags} />
             {own && <div className="xa-card"><div className="xa-text-title">твоё письмо другу</div><LetterShown result={own} compact /></div>}
             <CanDo lit={lit} />
-            <div className="xa-note" data-testid="exam-b2-soon">Дальше — B2. Его модули скоро появятся на карте курса.</div>
+            <div className="xa-note" data-testid="exam-b2-next">Дальше — B2: следующий уровень на карте курса.</div>
             <button type="button" className="xa-btn" data-testid="exam-to-course" onClick={toCourse}>К курсу</button>
           </div>
         </div>
@@ -1074,7 +1074,7 @@ export default function ExamB1Screen({ setProgress, navigate, onReview, hasModul
         {passed ? (
           <>
             <CanDo />
-            <div className="xa-note" data-testid="exam-b2-soon">Дальше — B2. Его модули скоро появятся на карте курса.</div>
+            <div className="xa-note" data-testid="exam-b2-next">Дальше — B2: следующий уровень на карте курса.</div>
             <button type="button" className="xa-btn" data-testid="exam-to-course" onClick={toCourse}>К курсу</button>
           </>
         ) : (

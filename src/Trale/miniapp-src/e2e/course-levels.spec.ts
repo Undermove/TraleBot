@@ -210,8 +210,8 @@ test('карточка «Рубеж A1» стоит на границе A1 → A
   expect(y).toBeGreaterThan(await top(page, 'step-Мой день'))
   expect(y).toBeGreaterThan(await top(page, 'module-tile-present-tense'))
   expect(y).toBeLessThan(await top(page, 'level-a2'))
-  // рубежей два: A1 и A2
-  await expect(page.locator('button[data-testid^="exam-card-"]')).toHaveCount(2)
+  // рубежей три: A1, A2 и B1 (у B2 экзамена пока нет)
+  await expect(page.locator('button[data-testid^="exam-card-"]')).toHaveCount(3)
   await tap(page, 'exam-card-A1')
   await expect(page.getByTestId('course-levels')).toHaveCount(0)
   await expect(page.getByTestId('exam-start')).toBeVisible()
