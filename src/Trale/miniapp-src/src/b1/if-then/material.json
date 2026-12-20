@@ -1,0 +1,1167 @@
+{
+ "note": "Снимок материала модуля «Если…»: таблица 17.7 плана B1 (строки ✔, ✔¹, ✔п с учётом «Проверки 20.12», ka-check-b1/17.7.tsv), предложения Tatoeba из колонки «Источник» таблицы, половины фраз таблицы по запятой и строки из material.json модулей A2 и B1 (ловушки «сделал» и «сделаю», слова историй). Собрано скриптом, не перепечатано.",
+ "rows": [
+  {
+   "ka": "თუ",
+   "tr": "ту",
+   "ru": "если",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json (+4) ; [Tatoeba #13943682](https://tatoeba.org/en/sentences/show/13943682): «თუ შეიძლება.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "თუ წვიმს, ქოლგა წაიღე",
+   "tr": "ту ц’вимс, колга ц’аигхэ",
+   "ru": "если идёт дождь, возьми зонт",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "თუ დრო გექნება, დამირეკე",
+   "tr": "ту дро гэкнэба, дамирэк’э",
+   "ru": "если будет время, позвони мне",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "თუ გინდა, დაგეხმარები",
+   "tr": "ту гинда, дагэхмарэби",
+   "ru": "если хочешь, помогу тебе",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "თუ ხვალ თავისუფალი ხარ, შევხვდეთ",
+   "tr": "ту хвал тависупали хар, шэвхвдэт",
+   "ru": "если завтра свободен, встретимся",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "თუ წვიმა იქნება, სახლში დავრჩებით",
+   "tr": "ту ц’вима икнэба, сахлши даврчэбит",
+   "ru": "если будет дождь, останемся дома",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "თუ მზე იქნება, გავალთ სასეირნოდ",
+   "tr": "ту мзэ икнэба, гавалт сасэирнод",
+   "ru": "если будет солнце, пойдём гулять",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "თუ კარგი ამინდი იქნება",
+   "tr": "ту к’арги аминди икнэба",
+   "ru": "если будет хорошая погода",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "თუ ტაქსი ვერ იპოვე, მეტროთი წადი",
+   "tr": "ту т’акси вэр ип’овэ, мэт’роти ц’ади",
+   "ru": "если не нашёл такси, езжай на метро",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "თუ დამირეკავ, გეტყვი",
+   "tr": "ту дамирэк’ав, гэт’къви",
+   "ru": "если позвонишь, скажу",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions5.json"
+  },
+  {
+   "ka": "თუ ხვალ მოხვალ, მოგიმზადებ სადილს",
+   "tr": "ту хвал мохвал, могимзадэб садилс",
+   "ru": "если завтра придёшь, приготовлю тебе обед",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions5.json"
+  },
+  {
+   "ka": "მოგწერ შენ, როდესაც დრო მექნება",
+   "tr": "могц’эр шэн, родэсац дро мэкнэба",
+   "ru": "напишу тебе, когда будет время",
+   "status": "✔¹",
+   "source": "[Tatoeba #8491234](https://tatoeba.org/en/sentences/show/8491234): «მოგწერ შენ, როდესაც დრო მექნება.»"
+  },
+  {
+   "ka": "ქოლგა წაიღე",
+   "tr": "колга ц’аигхэ",
+   "ru": "возьми зонт",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "ქოლგა",
+   "tr": "колга",
+   "ru": "зонт",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json ; [Tatoeba #2507091](https://tatoeba.org/en/sentences/show/2507091): «გოგომ ქოლგა გაშალა.»"
+  },
+  {
+   "ka": "თოვს",
+   "tr": "товс",
+   "ru": "идёт снег",
+   "status": "✔",
+   "source": "[Tatoeba #8487078](https://tatoeba.org/en/sentences/show/8487078): «თოვს?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მზეა",
+   "tr": "мзэа",
+   "ru": "солнечно",
+   "status": "✔",
+   "source": "[Tatoeba #3662961](https://tatoeba.org/en/sentences/show/3662961): «მზეა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ქარია",
+   "tr": "кариа",
+   "ru": "ветрено",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ხვალ",
+   "tr": "хвал",
+   "ru": "завтра",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+9) ; [Tatoeba #8479095](https://tatoeba.org/en/sentences/show/8479095): «ხვალ?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "წავალ",
+   "tr": "ц’авал",
+   "ru": "я пойду",
+   "status": "✔",
+   "source": "verbs.json: მიდის · future · я ; src/Trale/Lessons/GeorgianPlansTomorrow/questions2.json (+2) ; [Tatoeba #12615672](https://tatoeba.org/en/sentences/show/12615672): «იქით წავალ.»"
+  },
+  {
+   "ka": "მოვალ",
+   "tr": "мовал",
+   "ru": "я приду",
+   "status": "✔",
+   "source": "verbs.json: მოდის · future · я ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+3) ; [Tatoeba #13704451](https://tatoeba.org/en/sentences/show/13704451): «არ მოვალ.»"
+  },
+  {
+   "ka": "დავრეკავ",
+   "tr": "даврэк’ав",
+   "ru": "я позвоню",
+   "status": "✔",
+   "source": "verbs.json: რეკავს · future · я ; src/Trale/Lessons/GeorgianPlansTomorrow/questions8.json"
+  },
+  {
+   "ka": "დაგირეკავ",
+   "tr": "дагирэк’ав",
+   "ru": "я позвоню тебе",
+   "status": "✔",
+   "source": "[Tatoeba #8804258](https://tatoeba.org/en/sentences/show/8804258): «მე დავფიქრდები და დაგირეკავ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გეტყვი",
+   "tr": "гэт’къви",
+   "ru": "я скажу тебе",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions5.json ; [Tatoeba #6365007](https://tatoeba.org/en/sentences/show/6365007): «სიმართლეს გეტყვი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დავრჩები",
+   "tr": "даврчэби",
+   "ru": "я останусь",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (в составе фразы) ; [Tatoeba #8478588](https://tatoeba.org/en/sentences/show/8478588): «მე დავრჩები ხვალამდე.»"
+  },
+  {
+   "ka": "დავრჩებით",
+   "tr": "даврчэбит",
+   "ru": "мы останемся",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions2.json (в составе фразы) ; [Tatoeba #8460245](https://tatoeba.org/en/sentences/show/8460245): «ღამით ჩვენ შენთან ერთად ორნი დავრჩებით.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვიქნები",
+   "tr": "викнэби",
+   "ru": "я буду",
+   "status": "✔",
+   "source": "verbs.json: არის · future · я ; src/Trale/Lessons/GeorgianPlansTomorrow/questions.json ; [Tatoeba #13939756](https://tatoeba.org/en/sentences/show/13939756): «ხვალ აქ ვიქნები.»"
+  },
+  {
+   "ka": "იქნება",
+   "tr": "икнэба",
+   "ru": "будет",
+   "status": "✔",
+   "source": "verbs.json: არის · future · он ; src/Trale/Lessons/GeorgianConditionals/questions.json (+1) ; [Tatoeba #13547157](https://tatoeba.org/en/sentences/show/13547157): «რა იქნება ბარათი?»"
+  },
+  {
+   "ka": "უნდა წავიდე",
+   "tr": "унда ц’авидэ",
+   "ru": "мне надо идти",
+   "status": "✔",
+   "source": "[Tatoeba #4831047](https://tatoeba.org/en/sentences/show/4831047): «მე უნდა წავიდე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "უნდა წახვიდე",
+   "tr": "унда ц’ахвидэ",
+   "ru": "тебе надо идти",
+   "status": "✔",
+   "source": "[Tatoeba #8467097](https://tatoeba.org/en/sentences/show/8467097): «შენ უნდა წახვიდე დასაძინებლად ადრე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "უნდა წავიდეს",
+   "tr": "унда ц’авидэс",
+   "ru": "ему надо идти",
+   "status": "✔",
+   "source": "[Tatoeba #9082671](https://tatoeba.org/en/sentences/show/9082671): «მან უნდა წავიდეს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "უნდა ვიყიდო",
+   "tr": "унда викъидо",
+   "ru": "мне надо купить",
+   "status": "✔п",
+   "source": "უნდა ← verbs.json: უნდა · present · он ; ვიყიდო ← verbs.json: ყიდულობს · optative · я ; Проверка 20.12: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «აი დღეს მაინც უნდა ვიყიდო ტელეფონი…»; Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz)"
+  },
+  {
+   "ka": "უნდა დავრეკო",
+   "tr": "унда даврэк’о",
+   "ru": "мне надо позвонить",
+   "status": "✔п",
+   "source": "უნდა ← verbs.json: უნდა · present · он ; დავრეკო ← verbs.json: რეკავს · optative · я ; Проверка 20.12: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «…პატრულში უნდა დავრეკო»"
+  },
+  {
+   "ka": "უნდა ვისწავლო",
+   "tr": "унда висц’авло",
+   "ru": "мне надо выучить",
+   "status": "✔п",
+   "source": "უნდა ← verbs.json: უნდა · present · он ; ვისწავლო ← src/Trale/Lessons/GeorgianConditionals/questions4.json ; Проверка 20.12: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «ამისთვის დამუხრუჭება უნდა ვისწავლო»"
+  },
+  {
+   "ka": "უნდა დავისვენო",
+   "tr": "унда дависвэно",
+   "ru": "мне надо отдохнуть",
+   "status": "✔п",
+   "source": "უნდა ← verbs.json: უნდა · present · он ; დავისვენო ← verbs.json: ისვენებს · optative · я ; Проверка 20.12: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «კარგი უნდა დავისვენო.»"
+  },
+  {
+   "ka": "უნდა მოვამზადო",
+   "tr": "унда мовамзадо",
+   "ru": "мне надо приготовить",
+   "status": "✔п",
+   "source": "უნდა ← verbs.json: უნდა · present · он ; მოვამზადო ← verbs.json: ამზადებს · optative · я ; Проверка 20.12: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «…რომელიც აუცილებლად უნდა მოვამზადო.»"
+  },
+  {
+   "ka": "უნდა დავლიო",
+   "tr": "унда давлио",
+   "ru": "мне надо выпить",
+   "status": "✔п",
+   "source": "უნდა ← verbs.json: უნდა · present · он ; დავლიო ← verbs.json: სვამს · optative · я ; Проверка 20.12: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «…გასვლისას წყალი უნდა დავლიო…»"
+  },
+  {
+   "ka": "უნდა შევჭამო",
+   "tr": "унда шэвч’амо",
+   "ru": "мне надо съесть",
+   "status": "✔п",
+   "source": "უნდა ← verbs.json: უნდა · present · он ; შევჭამო ← verbs.json: ჭამს · optative · я ; Проверка 20.12: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «…ეს ერთი ქილა მაწონი სულ უნდა შევჭამო…»"
+  },
+  {
+   "ka": "უნდა ვიმუშაო",
+   "tr": "унда вимушао",
+   "ru": "мне надо поработать",
+   "status": "✔п",
+   "source": "უნდა ← verbs.json: უნდა · present · он ; ვიმუშაო ← [Tatoeba #3038202](https://tatoeba.org/en/sentences/show/3038202) ; Проверка 20.12: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «არ უნდა ვიმუშაო?»; Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz)"
+  },
+  {
+   "ka": "შეიძლება",
+   "tr": "шэидзлэба",
+   "ru": "можно",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPlansRequests/questions12.json ; [Tatoeba #8459797](https://tatoeba.org/en/sentences/show/8459797): «შეიძლება?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შეიძლება ვნახო",
+   "tr": "шэидзлэба внахо",
+   "ru": "возможно, увижу; можно посмотреть",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შეიძლება წავიდე?",
+   "tr": "шэидзлэба ц’авидэ?",
+   "ru": "можно мне пойти?",
+   "status": "✔п",
+   "source": "შეიძლება ← src/Trale/Lessons/GeorgianPlansRequests/questions12.json ; წავიდე ← verbs.json: მიდის · optative · я ; Проверка 20.12: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «თუ მორჩით ჩემს დაკითხვას შეიძლება წავიდე?»"
+  },
+  {
+   "ka": "შეგიძლია",
+   "tr": "шэгидзлиа",
+   "ru": "ты можешь",
+   "status": "✔",
+   "source": "[Tatoeba #6365643](https://tatoeba.org/en/sentences/show/6365643): «შეგიძლია მოხვიდე?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შემიძლია",
+   "tr": "шэмидзлиа",
+   "ru": "я могу",
+   "status": "✔",
+   "source": "[Tatoeba #8467875](https://tatoeba.org/en/sentences/show/8467875): «შემიძლია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "არ უნდა",
+   "tr": "ар унда",
+   "ru": "не надо",
+   "status": "✔",
+   "source": "[Tatoeba #8450585](https://tatoeba.org/en/sentences/show/8450585): «ეს არ უნდა მოხდეს .» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "წავიდე",
+   "tr": "ц’авидэ",
+   "ru": "чтобы я пошёл",
+   "status": "✔",
+   "source": "verbs.json: მიდის · optative · я ; [Tatoeba #4831047](https://tatoeba.org/en/sentences/show/4831047): «მე უნდა წავიდე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვიყიდო",
+   "tr": "викъидо",
+   "ru": "чтобы я купил",
+   "status": "✔",
+   "source": "verbs.json: ყიდულობს · optative · я ; src/Trale/Lessons/GeorgianConditionals/questions4.json ; [Tatoeba #11444529](https://tatoeba.org/en/sentences/show/11444529): «სად შემიძლია ვიყიდო ჟურნალი?»"
+  },
+  {
+   "ka": "დავრეკო",
+   "tr": "даврэк’о",
+   "ru": "чтобы я позвонил",
+   "status": "✔¹",
+   "source": "verbs.json: რეკავს · optative · я"
+  },
+  {
+   "ka": "ვისწავლო",
+   "tr": "висц’авло",
+   "ru": "чтобы я выучил",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions4.json ; [Tatoeba #13547050](https://tatoeba.org/en/sentences/show/13547050): «მინდა ბერძნული ვისწავლო.»"
+  },
+  {
+   "ka": "დავისვენო",
+   "tr": "дависвэно",
+   "ru": "чтобы я отдохнул",
+   "status": "✔",
+   "source": "verbs.json: ისვენებს · optative · я ; [Tatoeba #13877299](https://tatoeba.org/en/sentences/show/13877299): «შეიძლება ცოტა დავისვენო?»"
+  },
+  {
+   "ka": "მოვამზადო",
+   "tr": "мовамзадо",
+   "ru": "чтобы я приготовил",
+   "status": "✔¹",
+   "source": "verbs.json: ამზადებს · optative · я"
+  },
+  {
+   "ka": "ვნახო",
+   "tr": "внахо",
+   "ru": "чтобы я увидел",
+   "status": "✔",
+   "source": "[Tatoeba #12914172](https://tatoeba.org/en/sentences/show/12914172): «მინდა, რომ ის ვნახო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დავლიო",
+   "tr": "давлио",
+   "ru": "чтобы я выпил",
+   "status": "✔",
+   "source": "verbs.json: სვამს · optative · я ; [Tatoeba #8462884](https://tatoeba.org/en/sentences/show/8462884): «მე მჭირდება რაიმე დავლიო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შევჭამო",
+   "tr": "шэвч’амо",
+   "ru": "чтобы я съел",
+   "status": "✔",
+   "source": "verbs.json: ჭამს · optative · я ; [Tatoeba #9080795](https://tatoeba.org/en/sentences/show/9080795): «მინდა შევჭამო.»"
+  },
+  {
+   "ka": "ვიმუშაო",
+   "tr": "вимушао",
+   "ru": "чтобы я поработал",
+   "status": "✔¹",
+   "source": "[Tatoeba #3038202](https://tatoeba.org/en/sentences/show/3038202): «აქ შემიძლია ვიმუშაო?»"
+  },
+  {
+   "ka": "მე უნდა ავიღო თოვლი სახურავიდან",
+   "tr": "мэ унда авигхо товли сахуравидан",
+   "ru": "мне надо убрать снег с крыши",
+   "status": "✔¹",
+   "source": "[Tatoeba #8487087](https://tatoeba.org/en/sentences/show/8487087): «მე უნდა ავიღო თოვლი სახურავიდან.»"
+  },
+  {
+   "ka": "თუ მოინდომებ, ყველაფერს შეძლებ",
+   "tr": "ту моиндомэб, къвэлапэрс шэдзлэб",
+   "ru": "если постараешься, всё сможешь",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "თუ ფული გაქვს, იყიდე",
+   "tr": "ту пули гаквс, икъидэ",
+   "ru": "если есть деньги, купи",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "თუ მოგწონს, აიღე",
+   "tr": "ту могц’онс, аигхэ",
+   "ru": "если нравится, возьми",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "გავალთ სასეირნოდ",
+   "tr": "гавалт сасэирнод",
+   "ru": "пойдём гулять",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "თუ დრო გექნება",
+   "tr": "ту дро гэкнэба",
+   "ru": "если будет время",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "თუ მზე იქნება",
+   "tr": "ту мзэ икнэба",
+   "ru": "если будет солнце",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "თუ წვიმს",
+   "tr": "ту ц’вимс",
+   "ru": "если идёт дождь",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "წაიღე",
+   "tr": "ц’аигхэ",
+   "ru": "возьми",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "თუ შეიძლება.",
+   "tr": "",
+   "ru": "если можно, пожалуйста",
+   "status": "✔",
+   "source": "Tatoeba #13943682 (процитировано в таблице 17.7 у «თუ»)"
+  },
+  {
+   "ka": "მოგწერ შენ, როდესაც დრო მექნება.",
+   "tr": "",
+   "ru": "напишу тебе, когда будет время",
+   "status": "✔",
+   "source": "Tatoeba #8491234 (процитировано в таблице 17.7 у «მოგწერ შენ, როდესაც დრო მექნება»)"
+  },
+  {
+   "ka": "გოგომ ქოლგა გაშალა.",
+   "tr": "",
+   "ru": "девочка раскрыла зонт",
+   "status": "✔",
+   "source": "Tatoeba #2507091 (процитировано в таблице 17.7 у «ქოლგა»)"
+  },
+  {
+   "ka": "თოვს?",
+   "tr": "",
+   "ru": "идёт снег?",
+   "status": "✔",
+   "source": "Tatoeba #8487078 (процитировано в таблице 17.7 у «თოვს»)"
+  },
+  {
+   "ka": "მზეა.",
+   "tr": "",
+   "ru": "солнечно",
+   "status": "✔",
+   "source": "Tatoeba #3662961 (процитировано в таблице 17.7 у «მზეა»)"
+  },
+  {
+   "ka": "ხვალ?",
+   "tr": "",
+   "ru": "завтра?",
+   "status": "✔",
+   "source": "Tatoeba #8479095 (процитировано в таблице 17.7 у «ხვალ»)"
+  },
+  {
+   "ka": "იქით წავალ.",
+   "tr": "",
+   "ru": "я пойду туда",
+   "status": "✔",
+   "source": "Tatoeba #12615672 (процитировано в таблице 17.7 у «წავალ»)"
+  },
+  {
+   "ka": "არ მოვალ.",
+   "tr": "",
+   "ru": "я не приду",
+   "status": "✔",
+   "source": "Tatoeba #13704451 (процитировано в таблице 17.7 у «მოვალ»)"
+  },
+  {
+   "ka": "მე დავფიქრდები და დაგირეკავ.",
+   "tr": "",
+   "ru": "я подумаю и позвоню тебе",
+   "status": "✔",
+   "source": "Tatoeba #8804258 (процитировано в таблице 17.7 у «დაგირეკავ»)"
+  },
+  {
+   "ka": "სიმართლეს გეტყვი.",
+   "tr": "",
+   "ru": "скажу тебе правду",
+   "status": "✔",
+   "source": "Tatoeba #6365007 (процитировано в таблице 17.7 у «გეტყვი»)"
+  },
+  {
+   "ka": "მე დავრჩები ხვალამდე.",
+   "tr": "",
+   "ru": "я останусь до завтра",
+   "status": "✔",
+   "source": "Tatoeba #8478588 (процитировано в таблице 17.7 у «დავრჩები»)"
+  },
+  {
+   "ka": "ღამით ჩვენ შენთან ერთად ორნი დავრჩებით.",
+   "tr": "",
+   "ru": "ночью мы вдвоём останемся с тобой",
+   "status": "✔",
+   "source": "Tatoeba #8460245 (процитировано в таблице 17.7 у «დავრჩებით»)"
+  },
+  {
+   "ka": "ხვალ აქ ვიქნები.",
+   "tr": "",
+   "ru": "завтра я буду здесь",
+   "status": "✔",
+   "source": "Tatoeba #13939756 (процитировано в таблице 17.7 у «ვიქნები»)"
+  },
+  {
+   "ka": "რა იქნება ბარათი?",
+   "tr": "",
+   "ru": "что будет с карточкой?",
+   "status": "✔",
+   "source": "Tatoeba #13547157 (процитировано в таблице 17.7 у «იქნება»)"
+  },
+  {
+   "ka": "მე უნდა წავიდე.",
+   "tr": "",
+   "ru": "мне надо идти",
+   "status": "✔",
+   "source": "Tatoeba #4831047 (процитировано в таблице 17.7 у «უნდა წავიდე»)"
+  },
+  {
+   "ka": "შენ უნდა წახვიდე დასაძინებლად ადრე.",
+   "tr": "",
+   "ru": "тебе надо пораньше лечь спать",
+   "status": "✔",
+   "source": "Tatoeba #8467097 (процитировано в таблице 17.7 у «უნდა წახვიდე»)"
+  },
+  {
+   "ka": "მან უნდა წავიდეს.",
+   "tr": "",
+   "ru": "ему надо идти",
+   "status": "✔",
+   "source": "Tatoeba #9082671 (процитировано в таблице 17.7 у «უნდა წავიდეს»)"
+  },
+  {
+   "ka": "შეიძლება?",
+   "tr": "",
+   "ru": "можно?",
+   "status": "✔",
+   "source": "Tatoeba #8459797 (процитировано в таблице 17.7 у «შეიძლება»)"
+  },
+  {
+   "ka": "შეგიძლია მოხვიდე?",
+   "tr": "",
+   "ru": "ты можешь прийти?",
+   "status": "✔",
+   "source": "Tatoeba #6365643 (процитировано в таблице 17.7 у «შეგიძლია»)"
+  },
+  {
+   "ka": "შემიძლია.",
+   "tr": "",
+   "ru": "я могу",
+   "status": "✔",
+   "source": "Tatoeba #8467875 (процитировано в таблице 17.7 у «შემიძლია»)"
+  },
+  {
+   "ka": "ეს არ უნდა მოხდეს.",
+   "tr": "",
+   "ru": "этого не должно случиться",
+   "status": "✔",
+   "source": "Tatoeba #8450585 (процитировано в таблице 17.7 у «არ უნდა»)"
+  },
+  {
+   "ka": "სად შემიძლია ვიყიდო ჟურნალი?",
+   "tr": "",
+   "ru": "где я могу купить журнал?",
+   "status": "✔",
+   "source": "Tatoeba #11444529 (процитировано в таблице 17.7 у «ვიყიდო»)"
+  },
+  {
+   "ka": "მინდა ბერძნული ვისწავლო.",
+   "tr": "",
+   "ru": "хочу выучить греческий",
+   "status": "✔",
+   "source": "Tatoeba #13547050 (процитировано в таблице 17.7 у «ვისწავლო»)"
+  },
+  {
+   "ka": "შეიძლება ცოტა დავისვენო?",
+   "tr": "",
+   "ru": "можно мне немного отдохнуть?",
+   "status": "✔",
+   "source": "Tatoeba #13877299 (процитировано в таблице 17.7 у «დავისვენო»)"
+  },
+  {
+   "ka": "მინდა, რომ ის ვნახო.",
+   "tr": "",
+   "ru": "хочу его увидеть",
+   "status": "✔",
+   "source": "Tatoeba #12914172 (процитировано в таблице 17.7 у «ვნახო»)"
+  },
+  {
+   "ka": "მე მჭირდება რაიმე დავლიო.",
+   "tr": "",
+   "ru": "мне нужно что-нибудь выпить",
+   "status": "✔",
+   "source": "Tatoeba #8462884 (процитировано в таблице 17.7 у «დავლიო»)"
+  },
+  {
+   "ka": "მინდა შევჭამო.",
+   "tr": "",
+   "ru": "хочу поесть",
+   "status": "✔",
+   "source": "Tatoeba #9080795 (процитировано в таблице 17.7 у «შევჭამო»)"
+  },
+  {
+   "ka": "აქ შემიძლია ვიმუშაო?",
+   "tr": "",
+   "ru": "можно мне здесь поработать?",
+   "status": "✔",
+   "source": "Tatoeba #3038202 (процитировано в таблице 17.7 у «ვიმუშაო»)"
+  },
+  {
+   "ka": "მე უნდა ავიღო თოვლი სახურავიდან.",
+   "tr": "",
+   "ru": "мне надо убрать снег с крыши",
+   "status": "✔",
+   "source": "Tatoeba #8487087 (процитировано в таблице 17.7 у «მე უნდა ავიღო თოვლი სახურავიდან»)"
+  },
+  {
+   "ka": "დამირეკე",
+   "tr": "",
+   "ru": "позвони мне",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ დრო გექნება, დამირეკე» (✔¹)"
+  },
+  {
+   "ka": "თუ გინდა",
+   "tr": "",
+   "ru": "если хочешь",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ გინდა, დაგეხმარები» (✔¹)"
+  },
+  {
+   "ka": "დაგეხმარები",
+   "tr": "",
+   "ru": "помогу тебе",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ გინდა, დაგეხმარები» (✔¹)"
+  },
+  {
+   "ka": "თუ ხვალ თავისუფალი ხარ",
+   "tr": "",
+   "ru": "если завтра свободен",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ ხვალ თავისუფალი ხარ, შევხვდეთ» (✔¹)"
+  },
+  {
+   "ka": "შევხვდეთ",
+   "tr": "",
+   "ru": "встретимся",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ ხვალ თავისუფალი ხარ, შევხვდეთ» (✔¹)"
+  },
+  {
+   "ka": "თუ წვიმა იქნება",
+   "tr": "",
+   "ru": "если будет дождь",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ წვიმა იქნება, სახლში დავრჩებით» (✔¹)"
+  },
+  {
+   "ka": "სახლში დავრჩებით",
+   "tr": "",
+   "ru": "останемся дома",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ წვიმა იქნება, სახლში დავრჩებით» (✔¹)"
+  },
+  {
+   "ka": "თუ ტაქსი ვერ იპოვე",
+   "tr": "",
+   "ru": "если не нашёл такси",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ ტაქსი ვერ იპოვე, მეტროთი წადი» (✔¹)"
+  },
+  {
+   "ka": "მეტროთი წადი",
+   "tr": "",
+   "ru": "езжай на метро",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ ტაქსი ვერ იპოვე, მეტროთი წადი» (✔¹)"
+  },
+  {
+   "ka": "თუ დამირეკავ",
+   "tr": "",
+   "ru": "если позвонишь",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ დამირეკავ, გეტყვი» (✔¹)"
+  },
+  {
+   "ka": "თუ ხვალ მოხვალ",
+   "tr": "",
+   "ru": "если завтра придёшь",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ ხვალ მოხვალ, მოგიმზადებ სადილს» (✔¹)"
+  },
+  {
+   "ka": "მოგიმზადებ სადილს",
+   "tr": "",
+   "ru": "приготовлю тебе обед",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ ხვალ მოხვალ, მოგიმზადებ სადილს» (✔¹)"
+  },
+  {
+   "ka": "თუ მოინდომებ",
+   "tr": "",
+   "ru": "если постараешься",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ მოინდომებ, ყველაფერს შეძლებ» (✔¹)"
+  },
+  {
+   "ka": "ყველაფერს შეძლებ",
+   "tr": "",
+   "ru": "всё сможешь",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ მოინდომებ, ყველაფერს შეძლებ» (✔¹)"
+  },
+  {
+   "ka": "თუ ფული გაქვს",
+   "tr": "",
+   "ru": "если есть деньги",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ ფული გაქვს, იყიდე» (✔¹)"
+  },
+  {
+   "ka": "იყიდე",
+   "tr": "",
+   "ru": "купи",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ ფული გაქვს, იყიდე» (✔¹)"
+  },
+  {
+   "ka": "თუ მოგწონს",
+   "tr": "",
+   "ru": "если нравится",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ მოგწონს, აიღე» (✔¹)"
+  },
+  {
+   "ka": "აიღე",
+   "tr": "",
+   "ru": "возьми",
+   "status": "✔¹",
+   "source": "половина фразы таблицы 17.7 «თუ მოგწონს, აიღე» (✔¹)"
+  },
+  {
+   "ka": "ვიყიდე",
+   "tr": "викъидэ",
+   "ru": "я купил",
+   "status": "✔",
+   "source": "material.json модуля past-who: verbs.json: ყიდულობს · aorist · я ; src/Trale/Lessons/GeorgianConditionals/questions4.json (+3)"
+  },
+  {
+   "ka": "ვიყიდი",
+   "tr": "викъиди",
+   "ru": "я куплю",
+   "status": "✔",
+   "source": "material.json модуля plans-tomorrow: verbs.json: ყიდულობს · future · я ; src/Trale/Lessons/GeorgianConditionals/questions4.json (+6)"
+  },
+  {
+   "ka": "წავედი",
+   "tr": "ц’авэди",
+   "ru": "я пошёл, ушёл",
+   "status": "✔",
+   "source": "material.json модуля past-weekend: verbs.json: მიდის · aorist · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+9)"
+  },
+  {
+   "ka": "დავრეკე",
+   "tr": "даврэк’э",
+   "ru": "я позвонил",
+   "status": "✔¹",
+   "source": "material.json модуля past-yesterday: verbs.json: რეკავს · aorist · я"
+  },
+  {
+   "ka": "ვისწავლე",
+   "tr": "висц’авлэ",
+   "ru": "я выучил",
+   "status": "✔",
+   "source": "material.json модуля past-yesterday: src/Trale/Lessons/GeorgianImperfect/questions5.json (+1)"
+  },
+  {
+   "ka": "ვისწავლი",
+   "tr": "висц’авли",
+   "ru": "я выучу",
+   "status": "✔",
+   "source": "material.json модуля plans-tomorrow: src/Trale/Lessons/GeorgianFutureTense/questions4.json (+1)"
+  },
+  {
+   "ka": "დავისვენე",
+   "tr": "дависвэнэ",
+   "ru": "я отдохнул",
+   "status": "✔¹",
+   "source": "material.json модуля past-yesterday: verbs.json: ისვენებს · aorist · я"
+  },
+  {
+   "ka": "დავისვენებ",
+   "tr": "дависвэнэб",
+   "ru": "я отдохну",
+   "status": "✔¹",
+   "source": "material.json модуля plans-tomorrow: verbs.json: ისვენებს · future · я"
+  },
+  {
+   "ka": "მოვამზადე",
+   "tr": "мовамзадэ",
+   "ru": "я приготовил",
+   "status": "✔¹",
+   "source": "material.json модуля past-yesterday: verbs.json: ამზადებს · aorist · я"
+  },
+  {
+   "ka": "მოვამზადებ",
+   "tr": "мовамзадэб",
+   "ru": "я приготовлю",
+   "status": "✔¹",
+   "source": "material.json модуля plans-tomorrow: verbs.json: ამზადებს · future · я"
+  },
+  {
+   "ka": "დავლიე",
+   "tr": "давлиэ",
+   "ru": "я выпил",
+   "status": "✔",
+   "source": "material.json модуля past-weekend: verbs.json: სვამს · aorist · я ; src/Trale/Lessons/GeorgianAorist/questions6.json (+3)"
+  },
+  {
+   "ka": "დავლევ",
+   "tr": "давлэв",
+   "ru": "я выпью",
+   "status": "✔¹",
+   "source": "material.json модуля plans-tomorrow: verbs.json: სვამს · future · я"
+  },
+  {
+   "ka": "შევჭამე",
+   "tr": "шэвч’амэ",
+   "ru": "я съел",
+   "status": "✔¹",
+   "source": "material.json модуля past-weekend: verbs.json: ჭამს · aorist · я"
+  },
+  {
+   "ka": "შევჭამ",
+   "tr": "шэвч’ам",
+   "ru": "я съем",
+   "status": "✔",
+   "source": "material.json модуля plans-tomorrow: verbs.json: ჭამს · future · я ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+3)"
+  },
+  {
+   "ka": "ვიმუშავე",
+   "tr": "вимушавэ",
+   "ru": "я поработал",
+   "status": "✔",
+   "source": "material.json модуля past-yesterday: src/Trale/Lessons/GeorgianImperfect/questions4.json (+1)"
+  },
+  {
+   "ka": "ვნახე",
+   "tr": "внахэ",
+   "ru": "я увидел, посмотрел",
+   "status": "✔",
+   "source": "material.json модуля past-weekend: src/Trale/Lessons/GeorgianConditionals/questions6.json (+1)"
+  },
+  {
+   "ka": "წვიმს",
+   "tr": "",
+   "ru": "идёт дождь",
+   "status": "✔",
+   "source": "material.json модуля before-suddenly: src/Trale/Lessons/GeorgianConditionals/questions.json ; [Tatoeba #8463771](https://tatoeba.org/en/sentences/show/8463771): «წვიმს?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "წვიმა",
+   "tr": "ц’вима",
+   "ru": "дождь",
+   "status": "✔¹",
+   "source": "material.json модуля past-weekend: src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "მზე",
+   "tr": "мзэ",
+   "ru": "солнце",
+   "status": "✔",
+   "source": "material.json модуля past-weekend: src/Trale/Lessons/GeorgianConditionals/questions.json (+3)"
+  },
+  {
+   "ka": "ამინდი",
+   "tr": "аминди",
+   "ru": "погода",
+   "status": "✔",
+   "source": "material.json модуля past-weekend: src/Trale/Lessons/GeorgianConditionals/questions.json (+4)"
+  },
+  {
+   "ka": "კარგი",
+   "tr": "к’арги",
+   "ru": "хороший",
+   "status": "✔",
+   "source": "material.json модуля past-weekend: src/Trale/miniapp-src/src/city/engine.ts (+18)"
+  },
+  {
+   "ka": "კი",
+   "tr": "к’и",
+   "ru": "да",
+   "status": "✔",
+   "source": "material.json модуля past-yesterday: src/Trale/miniapp-src/src/intro/story.json (+18)"
+  },
+  {
+   "ka": "არა",
+   "tr": "ара",
+   "ru": "нет",
+   "status": "✔",
+   "source": "material.json модуля past-weekend: src/Trale/miniapp-src/src/intro/story.json (+20)"
+  },
+  {
+   "ka": "დღეს",
+   "tr": "дгхэс",
+   "ru": "сегодня",
+   "status": "✔",
+   "source": "material.json модуля past-yesterday: src/Trale/Lessons/GeorgianImperfect/questions4.json (+14)"
+  },
+  {
+   "ka": "სახლში",
+   "tr": "сахлши",
+   "ru": "дома, домой",
+   "status": "✔",
+   "source": "material.json модуля plans-directions: src/Trale/miniapp-src/src/city/engine.ts (+32) ; https://tatoeba.org/en/sentences/show/8090990"
+  },
+  {
+   "ka": "სად",
+   "tr": "сад",
+   "ru": "где, куда",
+   "status": "✔",
+   "source": "material.json модуля plans-directions: src/Trale/miniapp-src/src/city/engine.ts (+24)"
+  },
+  {
+   "ka": "ვინ",
+   "tr": "вин",
+   "ru": "кто",
+   "status": "✔",
+   "source": "material.json модуля past-who: src/Trale/miniapp-src/src/intro/story.json (+20)"
+  },
+  {
+   "ka": "პური",
+   "tr": "п’ури",
+   "ru": "хлеб",
+   "status": "✔",
+   "source": "material.json модуля past-who: src/Trale/miniapp-src/src/city/engine.ts (+29)"
+  },
+  {
+   "ka": "ჩაი",
+   "tr": "чаи",
+   "ru": "чай",
+   "status": "✔",
+   "source": "material.json модуля past-who: src/Trale/miniapp-src/src/city/engine.ts (+30)"
+  },
+  {
+   "ka": "ყავა",
+   "tr": "къава",
+   "ru": "кофе",
+   "status": "✔",
+   "source": "material.json модуля past-who: src/Trale/miniapp-src/src/city/engine.ts (+34) ; https://tatoeba.org/en/sentences/show/8500230"
+  },
+  {
+   "ka": "ტელეფონი",
+   "tr": "т’элэпони",
+   "ru": "телефон",
+   "status": "✔",
+   "source": "material.json модуля past-who: src/Trale/miniapp-src/src/intro/story.json (+10)"
+  },
+  {
+   "ka": "ძალიან",
+   "tr": "дзалиан",
+   "ru": "очень",
+   "status": "✔",
+   "source": "material.json модуля past-weekend: src/Trale/miniapp-src/src/intro/story.json (+13)"
+  },
+  {
+   "ka": "ზღვა",
+   "tr": "згхва",
+   "ru": "море",
+   "status": "✔",
+   "source": "material.json модуля past-weekend: src/Trale/miniapp-src/src/city/engine.ts (+13)"
+  },
+  {
+   "ka": "ზღვაზე",
+   "tr": "згхвазэ",
+   "ru": "на море",
+   "status": "✔",
+   "source": "material.json модуля past-weekend: src/Trale/miniapp-src/src/city/engine.ts (+11)"
+  },
+  {
+   "ka": "ქარი",
+   "tr": "",
+   "ru": "ветер",
+   "status": "✔",
+   "source": "material.json модуля before-suddenly: src/Trale/Lessons/GeorgianAlphabetTriples/questions2.json ; [Tatoeba #13051256](https://tatoeba.org/en/sentences/show/13051256): «ქარი ქრის.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "თოვლი",
+   "tr": "товли",
+   "ru": "снег",
+   "status": "✔",
+   "source": "material.json модуля before-child: [Tatoeba #8543773](https://tatoeba.org/en/sentences/show/8543773): «ორშაბათს იქნება თოვლი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ცივი",
+   "tr": "циви",
+   "ru": "холодный",
+   "status": "✔",
+   "source": "material.json модуля past-weekend: src/Trale/Lessons/GeorgianVocabCafe/questions5.json (+9)"
+  },
+  {
+   "ka": "თბილი",
+   "tr": "тбили",
+   "ru": "тёплый",
+   "status": "✔¹",
+   "source": "material.json модуля past-weekend: src/Trale/Lessons/Treasures/treasures.json"
+  },
+  {
+   "ka": "მოვედი",
+   "tr": "мовэди",
+   "ru": "я пришёл",
+   "status": "✔",
+   "source": "material.json модуля past-who: verbs.json: მოდის · aorist · я ; src/Trale/Lessons/GeorgianConditionals/questions4.json (+10)"
+  },
+  {
+   "ka": "წადი",
+   "tr": "ц’ади",
+   "ru": "иди, езжай",
+   "status": "✔¹",
+   "source": "material.json модуля plans-directions: src/Trale/Lessons/GeorgianConditionals/questions2.json"
+  },
+  {
+   "ka": "დარეკე",
+   "tr": "дарэк’э",
+   "ru": "позвони",
+   "status": "✔",
+   "source": "material.json модуля plans-requests: verbs.json: რეკავს · aorist · ты ; src/Trale/Lessons/GeorgianConditionals/questions4.json"
+  },
+  {
+   "ka": "მინდა",
+   "tr": "минда",
+   "ru": "я хочу",
+   "status": "✔",
+   "source": "material.json модуля plans-doctor: verbs.json: უნდა · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+25)"
+  },
+  {
+   "ka": "არ შეიძლება",
+   "tr": "ар шэидзлэба",
+   "ru": "нельзя",
+   "status": "✔¹",
+   "source": "material.json модуля plans-requests: https://tatoeba.org/en/sentences/show/8467844"
+  },
+  {
+   "ka": "პური ვიყიდე",
+   "tr": "п’ури викъидэ",
+   "ru": "я купил хлеб",
+   "status": "⚑ проверить носителем",
+   "source": "material.json модуля past-yesterday: პური ← src/Trale/miniapp-src/src/city/engine.ts (+29) ; ვიყიდე ← verbs.json: ყიდულობს · aorist · я"
+  },
+  {
+   "ka": "გემრიელი იყო",
+   "tr": "гэмриэли икъо",
+   "ru": "было вкусно",
+   "status": "✔¹",
+   "source": "material.json модуля past-weekend: src/Trale/Lessons/GeorgianVocabCafe/questions5.json"
+  },
+  {
+   "ka": "ძალიან კარგი იყო",
+   "tr": "дзалиан к’арги икъо",
+   "ru": "было очень хорошо",
+   "status": "⚑ проверить носителем",
+   "source": "material.json модуля past-weekend: ძალიან ← src/Trale/miniapp-src/src/intro/story.json (+13) ; კარგი ← src/Trale/miniapp-src/src/city/engine.ts (+18) ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "თბილი ამინდი იყო",
+   "tr": "тбили аминди икъо",
+   "ru": "была тёплая погода",
+   "status": "✔¹",
+   "source": "material.json модуля past-weekend: Tatoeba #2852609: «დღეს თბილი ამინდი იყო.»"
+  },
+  {
+   "ka": "წავიდოდი",
+   "tr": "ц’авидоди",
+   "ru": "я бы пошёл",
+   "status": "✔",
+   "source": "таблица 17.8 плана B1: verbs.json: მიდის · conditional · я ; src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "ნინო",
+   "tr": "нино",
+   "ru": "Нино",
+   "status": "✔",
+   "source": "material.json модуля past-who: src/Trale/miniapp-src/src/city/engine.ts (+16)"
+  },
+  {
+   "ka": "გუშინ",
+   "tr": "гушин",
+   "ru": "вчера",
+   "status": "✔",
+   "source": "material.json модуля past-yesterday: src/Trale/Lessons/GeorgianAlphabetProgressive/words.json (+13)"
+  },
+  {
+   "ka": "ახლა",
+   "tr": "ахла",
+   "ru": "сейчас",
+   "status": "✔",
+   "source": "material.json модуля plans-tomorrow: src/Trale/Lessons/GeorgianFutureTense/questions4.json (+8)"
+  },
+  {
+   "ka": "დამეხმარე",
+   "tr": "дамэхмарэ",
+   "ru": "помоги мне",
+   "status": "✔",
+   "source": "material.json модуля plans-requests: src/Trale/Lessons/GeorgianCases/questions8.json (+1)"
+  },
+  {
+   "ka": "გთხოვ",
+   "tr": "гтхов",
+   "ru": "прошу (тебя), пожалуйста",
+   "status": "✔¹",
+   "source": "material.json модуля plans-requests: https://en.wiktionary.org/wiki/გთხოვ"
+  },
+  {
+   "ka": "წახვალ",
+   "tr": "ц’ахвал",
+   "ru": "ты пойдёшь",
+   "status": "✔",
+   "source": "material.json модуля plans-tomorrow: verbs.json: მიდის · future · ты ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+2)"
+  },
+  {
+   "ka": "წავა",
+   "tr": "ц’ава",
+   "ru": "он пойдёт",
+   "status": "✔",
+   "source": "material.json модуля plans-tomorrow: verbs.json: მიდის · future · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+3)"
+  },
+  {
+   "ka": "კარგი!",
+   "tr": "к’арги!",
+   "ru": "хорошо!",
+   "status": "✔",
+   "source": "material.json модуля plans-directions: src/Trale/miniapp-src/src/city/engine.ts (+18)"
+  }
+ ]
+}
