@@ -876,6 +876,8 @@ const LIVE = {
   narikala: { box: [-74, -126, 74, -36] }, baths: { box: [-54, -90, 44, -4], amb: true }, jvari: { box: [-26, -154, 54, -92] }, bagrati: { box: [-54, -188, 34, -124] }, sveti: { box: [-32, -118, 32, -6] },
   svan: { box: [-56, -86, 46, -8], amb: true }, gergeti: { box: [-118, -184, 118, -94], amb: true },
 };
+// PUCK_POOL places are plenty: at most ~15 pucks are ever in sight at once; fewer than PUCK_MIN would not do
+const PUCK_POOL = 24, PUCK_MIN = 16, PUCK_SLOTS = []; let puckFrame = 0;
 function setupGL() {
   DISC = art.sprite(64, 64, 32, 32, (c) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill(); });
   G.add(DISC);
@@ -885,14 +887,25 @@ function setupGL() {
   exams.forEach((n) => { for (const k of [0, 1]) { if (!n.sprites[k]) n.sprites[k] = art.sprite(n.gate.w, n.gate.h + (n.gate.up || 0), n.gate.ax, n.gate.ay + (n.gate.up || 0), (c) => n.gate.draw(c, !!k)); G.add(n.sprites[k]); } });
   SIGHTS.forEach((s) => G.add(sightSprite(s)));
   if (!G.build()) return false;
-  for (const n of stations) { n.slot = G.slot(PUCK.w * PUCK.R, PUCK.h * PUCK.R); if (!n.slot) return false; }
   for (const s of SIGHTS) { const L0 = LIVE[s.id]; if (!L0) continue; const b = L0.box; s.slot = L0.amb ? G.slot((b[2] - b[0]) * art.SPR, (b[3] - b[1]) * art.SPR, 'amb', 1024, 512) : G.slot((b[2] - b[0]) * art.SPR, (b[3] - b[1]) * art.SPR); if (!s.slot) return false; s.slot.box = b; s.slot.amb = !!L0.amb; }
-  return true;
+  // The pucks share a pool of places in a texture instead of one place each: a page holds ~40 of them, and with the B1 stops
+  // (20.12.2026) one place per stop no longer fitted — the whole map fell back to the slow 2D canvas. Only the pucks in sight need
+  // a place; a puck that comes into sight takes the place of the one seen longest ago and is painted there again (puckG).
+  for (let i = 0; i < Math.min(stations.length, PUCK_POOL); i++) { const sl = G.slot(PUCK.w * PUCK.R, PUCK.h * PUCK.R); if (!sl) break; sl.owner = null; sl.used = -1; PUCK_SLOTS.push(sl); }
+  return PUCK_SLOTS.length >= Math.min(stations.length, PUCK_MIN);
 }
-if (G) { let ok = false; try { ok = setupGL(); } catch (e) { ok = false; } if (!ok) dropGL(); else G.onLost = () => { dropGL(); dirty = true; }; }
+if (G) { let ok = false; try { ok = setupGL(); } catch (e) { ok = false; } if (!ok) { console.warn('course map: no room in the WebGL atlas, painting on the slower 2D canvas'); dropGL(); } else G.onLost = () => { dropGL(); dirty = true; }; }
 
 function puckG(n) {
-  const d = n.d, done = left(d) === 0, key = `${done}|${n === sel}|${done ? 0 : clamp(n.p.value).toFixed(3)}|${fontsOK}`, sl = n.slot;
+  let sl = n.slot;
+  if (!sl) {                                                 // a free place, else the one seen longest ago (never one already drawn in this frame)
+    for (const q of PUCK_SLOTS) { if (!q.owner) { sl = q; break; } if (q.used < puckFrame && (!sl || q.used < sl.used)) sl = q; }
+    if (!sl) return null;
+    if (sl.owner) sl.owner.slot = null;
+    sl.owner = n; sl.key = null; n.slot = sl;
+  }
+  sl.used = puckFrame;
+  const d = n.d, done = left(d) === 0, key = `${done}|${n === sel}|${done ? 0 : clamp(n.p.value).toFixed(3)}|${fontsOK}`;
   if (sl.key !== key) { sl.key = key; const c = sl.c; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, sl.cv.width, sl.cv.height); c.setTransform(PUCK.R, 0, 0, PUCK.R, PUCK.ax * PUCK.R, PUCK.ay * PUCK.R); puckArt(c, n, PUCK_G); sl.up(); }
   return sl.g;
 }
@@ -975,7 +988,7 @@ function gGarland(g, now) {
 }
 function drawGL(now) {
   if (G.lost) return;
-  QF = qgl; G.begin();
+  QF = qgl; G.begin(); puckFrame++;
   LO = cam.f + (cam.zoom - 445) / cam.sin; HI = cam.f + 2500;
   const tg = performance.now(); gSky(); gGround(now); PERF.g += performance.now() - tg;
   collect();
