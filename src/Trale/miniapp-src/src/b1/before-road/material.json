@@ -1,0 +1,1153 @@
+{
+ "note": "Снимок таблицы 17.3 плана B1 (строки ✔, ✔¹, ✔п с учётом «Проверки 20.12», ka-check-b1/17.3.tsv) и строк, скопированных из файлов репозитория (material.json модулей A2, verbs.json, Tatoeba из scripts/verbs/sentences.raw.json, вердикты ka-check-b1/16.3 и 17.10). Собрано скриптом, не перепечатано.",
+ "rows": [
+  {
+   "ka": "გზა",
+   "tr": "гза",
+   "ru": "дорога",
+   "status": "✔",
+   "source": "[Tatoeba #8468091](https://tatoeba.org/en/sentences/show/8468091): «გზა !» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გზაში",
+   "tr": "гзаши",
+   "ru": "в дороге",
+   "status": "✔",
+   "source": "[Tatoeba #7700769](https://tatoeba.org/en/sentences/show/7700769): «ჩემს გზაში ხარ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მატარებელი",
+   "tr": "мат’арэбэли",
+   "ru": "поезд",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions3.json (+1) ; [Tatoeba #12140797](https://tatoeba.org/en/sentences/show/12140797): «მატარებელი მოდის.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მატარებლით",
+   "tr": "мат’арэблит",
+   "ru": "на поезде",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions5.json ; [Tatoeba #8481003](https://tatoeba.org/en/sentences/show/8481003): «შენ წამოხვალ მატარებლით?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ავტობუსით",
+   "tr": "авт’обусит",
+   "ru": "на автобусе",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions5.json (+2) ; [Tatoeba #8190298](https://tatoeba.org/en/sentences/show/8190298): «მოვალ შემდეგი ავტობუსით.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მანქანით",
+   "tr": "манканит",
+   "ru": "на машине",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions5.json (+1) ; [Tatoeba #8516571](https://tatoeba.org/en/sentences/show/8516571): «მე წავედი ბოსტონიდან ჩიკაგოში მანქანით.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბილეთი",
+   "tr": "билэти",
+   "ru": "билет",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabTaxi/questions.json (+2) ; [Tatoeba #8470198](https://tatoeba.org/en/sentences/show/8470198): «მას არ აქვს ბილეთი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სადგური",
+   "tr": "садгури",
+   "ru": "вокзал",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCity/questions2.json (+3) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სადგურზე",
+   "tr": "садгурзэ",
+   "ru": "на вокзале",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCity/questions4.json ; [Tatoeba #11491934](https://tatoeba.org/en/sentences/show/11491934): «მატარებელი სადგურზე დროულად მივიდა.»"
+  },
+  {
+   "ka": "ვაგონი",
+   "tr": "вагони",
+   "ru": "вагон",
+   "status": "✔¹",
+   "source": "[Tatoeba #11959905](https://tatoeba.org/en/sentences/show/11959905): «მატარებელს ხუთი ვაგონი აქვს.»"
+  },
+  {
+   "ka": "ფანჯარასთან",
+   "tr": "панджарастан",
+   "ru": "у окна",
+   "status": "✔",
+   "source": "[Tatoeba #11253818](https://tatoeba.org/en/sentences/show/11253818): «ჩემს ფანჯარასთან ბუ დავინახე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მთა",
+   "tr": "мта",
+   "ru": "гора",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json (+1) ; [Tatoeba #8457730](https://tatoeba.org/en/sentences/show/8457730): «ლევანს უყვარს მთა მეტად ვიდრე ზღვა.»"
+  },
+  {
+   "ka": "მთები",
+   "tr": "мтэби",
+   "ru": "горы",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json"
+  },
+  {
+   "ka": "ხიდი",
+   "tr": "хиди",
+   "ru": "мост",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPlansDirections/questions8.json (+3) ; [Tatoeba #11251123](https://tatoeba.org/en/sentences/show/11251123): «ეს ხიდი არ არის დიდი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ხიდზე",
+   "tr": "хидзэ",
+   "ru": "на мосту, по мосту",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPlansDirections/questions8.json (+1) ; [Tatoeba #8450340](https://tatoeba.org/en/sentences/show/8450340): «თქვენ იცნობთ ადამიანს, მდგარს ხიდზე?»"
+  },
+  {
+   "ka": "გვირაბი",
+   "tr": "гвираби",
+   "ru": "тоннель",
+   "status": "✔п",
+   "source": "см. ka-check-b1 ; Проверка 20.12: OK (было ✖; ✖ снят; гვირაბში тоже часто)"
+  },
+  {
+   "ka": "მდინარე",
+   "tr": "мдинарэ",
+   "ru": "река",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ზღვასთან",
+   "tr": "згхвастан",
+   "ru": "к морю, у моря",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions3.json (в составе фразы) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "თბილისიდან",
+   "tr": "тбилисидан",
+   "ru": "из Тбилиси",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCity/questions14.json (+1) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბათუმში",
+   "tr": "батумши",
+   "ru": "в Батуми",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabIntro/questions19.json (+2) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბათუმიდან",
+   "tr": "батумидан",
+   "ru": "из Батуми",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPostpositions/questions2.json ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "თბილისში",
+   "tr": "тбилисши",
+   "ru": "в Тбилиси",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPostpositions/questions5.json (+4) ; [Tatoeba #7746100](https://tatoeba.org/en/sentences/show/7746100): «თბილისში ვცხოვრობ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ქუთაისში",
+   "tr": "кутаисши",
+   "ru": "в Кутаиси",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabIntro/questions18.json (+4) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მიდიოდა",
+   "tr": "мидиода",
+   "ru": "он ехал",
+   "status": "✔",
+   "source": "verbs.json: მიდის · imperfect · он ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მოვდიოდი",
+   "tr": "мовдиоди",
+   "ru": "я шёл (сюда)",
+   "status": "✔",
+   "source": "verbs.json: მოდის · imperfect · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+1)"
+  },
+  {
+   "ka": "მივდიოდით",
+   "tr": "мивдиодит",
+   "ru": "мы ехали",
+   "status": "✔",
+   "source": "verbs.json: მიდის · imperfect · мы ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json"
+  },
+  {
+   "ka": "ავდიოდი",
+   "tr": "авдиоди",
+   "ru": "я поднимался",
+   "status": "✔",
+   "source": "verbs.json: ადის · imperfect · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json"
+  },
+  {
+   "ka": "ჩავდიოდი",
+   "tr": "чавдиоди",
+   "ru": "я спускался",
+   "status": "✔",
+   "source": "verbs.json: ჩადის · imperfect · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json"
+  },
+  {
+   "ka": "გავდიოდი",
+   "tr": "гавдиоди",
+   "ru": "я выходил",
+   "status": "✔",
+   "source": "verbs.json: გადის · imperfect · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json"
+  },
+  {
+   "ka": "შევდიოდი",
+   "tr": "шэвдиоди",
+   "ru": "я входил",
+   "status": "✔",
+   "source": "verbs.json: შედის · imperfect · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json ; [Tatoeba #348080](https://tatoeba.org/en/sentences/show/348080): «სახლში, რომ შევდიოდი ხალიჩას ფეხი წამოვკარი.»"
+  },
+  {
+   "ka": "გადავდიოდი",
+   "tr": "гадавдиоди",
+   "ru": "я переходил",
+   "status": "✔¹",
+   "source": "verbs.json: გადადის · imperfect · я"
+  },
+  {
+   "ka": "გამოვდიოდი",
+   "tr": "гамовдиоди",
+   "ru": "я выходил (сюда)",
+   "status": "✔",
+   "source": "verbs.json: გამოდის · imperfect · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json"
+  },
+  {
+   "ka": "ვბრუნდებოდი",
+   "tr": "вбрундэбоди",
+   "ru": "я возвращался",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json"
+  },
+  {
+   "ka": "წავედი",
+   "tr": "ц’авэди",
+   "ru": "я поехал, ушёл",
+   "status": "✔",
+   "source": "verbs.json: მიდის · aorist · я ; src/Trale/Lessons/GeorgianPastYesterday/questions4.json (+4) ; [Tatoeba #8466664](https://tatoeba.org/en/sentences/show/8466664): «მე წავედი.»"
+  },
+  {
+   "ka": "მოვედი",
+   "tr": "мовэди",
+   "ru": "я пришёл",
+   "status": "✔",
+   "source": "verbs.json: მოდის · aorist · я ; src/Trale/Lessons/GeorgianConditionals/questions4.json (+3) ; [Tatoeba #7751147](https://tatoeba.org/en/sentences/show/7751147): «მეც მოვედი.»"
+  },
+  {
+   "ka": "მივედი",
+   "tr": "мивэди",
+   "ru": "я дошёл, приехал (туда)",
+   "status": "✔п",
+   "source": "см. ka-check-b1 ; Проверка 20.12: OK (было ✖; ✖ снят)"
+  },
+  {
+   "ka": "ავედი",
+   "tr": "авэди",
+   "ru": "я поднялся",
+   "status": "✔",
+   "source": "verbs.json: ადის · aorist · я ; src/Trale/Lessons/GeorgianPlansDirections/questions9.json (+1) ; [Tatoeba #11133142](https://tatoeba.org/en/sentences/show/11133142): «მთაზე ავედი.»"
+  },
+  {
+   "ka": "ჩავედი",
+   "tr": "чавэди",
+   "ru": "я спустился, приехал (в город)",
+   "status": "✔",
+   "source": "verbs.json: ჩადის · aorist · я ; src/Trale/Lessons/GeorgianPlansDirections/questions14.json (+1) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გავედი",
+   "tr": "гавэди",
+   "ru": "я вышел",
+   "status": "✔",
+   "source": "verbs.json: გადის · aorist · я ; src/Trale/Lessons/GeorgianPlansDirections/questions3.json (+1)"
+  },
+  {
+   "ka": "შევედი",
+   "tr": "шэвэди",
+   "ru": "я вошёл",
+   "status": "✔",
+   "source": "verbs.json: შედის · aorist · я ; src/Trale/Lessons/GeorgianPlansDirections/questions3.json"
+  },
+  {
+   "ka": "გადავედი",
+   "tr": "гадавэди",
+   "ru": "я перешёл",
+   "status": "✔",
+   "source": "verbs.json: გადადის · aorist · я ; src/Trale/Lessons/GeorgianPlansDirections/questions8.json (+2)"
+  },
+  {
+   "ka": "ჩამოვედი",
+   "tr": "чамовэди",
+   "ru": "я спустился (сюда), сошёл",
+   "status": "✔",
+   "source": "verbs.json: ჩამოდის · aorist · я ; [Tatoeba #12407071](https://tatoeba.org/en/sentences/show/12407071): «მაგადანიდან ჩამოვედი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ამოვედი",
+   "tr": "амовэди",
+   "ru": "я поднялся (сюда)",
+   "status": "✔¹",
+   "source": "verbs.json: ამოდის · aorist · я"
+  },
+  {
+   "ka": "შემოვედი",
+   "tr": "шэмовэди",
+   "ru": "я вошёл (сюда)",
+   "status": "✔¹",
+   "source": "verbs.json: შემოდის · aorist · я"
+  },
+  {
+   "ka": "გამოვედი",
+   "tr": "гамовэди",
+   "ru": "я вышел (сюда)",
+   "status": "✔",
+   "source": "verbs.json: გამოდის · aorist · я ; [Tatoeba #8486141](https://tatoeba.org/en/sentences/show/8486141): «მე ახლახან გამოვედი აბაზანიდან.»"
+  },
+  {
+   "ka": "წამოვედი",
+   "tr": "ц’амовэди",
+   "ru": "я ушёл, уехал оттуда",
+   "status": "✔п",
+   "source": "см. ka-check-b1 ; Проверка 20.12: RU (было ✖; ✖ снят. Перевод «поехал (сюда, с тобой)» неточен: в примерах — «ушёл/уехал оттуда (в сторону говорящего)». Верно: «я ушёл, уехал оттуда»)"
+  },
+  {
+   "ka": "დავბრუნდი",
+   "tr": "давбрунди",
+   "ru": "я вернулся",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianFutureTense/questions4.json ; [Tatoeba #7749589](https://tatoeba.org/en/sentences/show/7749589): «ალჟირში დავბრუნდი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ჩავიდა",
+   "tr": "чавида",
+   "ru": "он спустился, приехал",
+   "status": "✔",
+   "source": "verbs.json: ჩადის · aorist · он ; src/Trale/Lessons/GeorgianPreverbs/questions2.json (+7) ; [Tatoeba #13468881](https://tatoeba.org/en/sentences/show/13468881): «ერთი მოხუცი ქალაქში ჩავიდა.»"
+  },
+  {
+   "ka": "ავიდა",
+   "tr": "авида",
+   "ru": "он поднялся",
+   "status": "✔",
+   "source": "verbs.json: ადის · aorist · он ; src/Trale/Lessons/GeorgianPreverbs/questions2.json (+7) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ჩამოვიდა",
+   "tr": "чамовида",
+   "ru": "он спустился (сюда)",
+   "status": "✔",
+   "source": "verbs.json: ჩამოდის · aorist · он ; src/Trale/Lessons/GeorgianPostpositions/questions5.json ; [Tatoeba #11652487](https://tatoeba.org/en/sentences/show/11652487): «ტვირთი ჩამოვიდა.»"
+  },
+  {
+   "ka": "ამოვიდა",
+   "tr": "амовида",
+   "ru": "он поднялся (сюда)",
+   "status": "✔",
+   "source": "verbs.json: ამოდის · aorist · он ; план A2 (plans-directions): verbs.json: ამოდის · aorist · он ; [Tatoeba #11133143](https://tatoeba.org/en/sentences/show/11133143): «მზე ამოვიდა.»"
+  },
+  {
+   "ka": "გამოვიდა",
+   "tr": "гамовида",
+   "ru": "он вышел (сюда)",
+   "status": "✔",
+   "source": "verbs.json: გამოდის · aorist · он ; src/Trale/Lessons/GeorgianPlansDirections/questions11.json (+2) ; [Tatoeba #12140803](https://tatoeba.org/en/sentences/show/12140803): «როდის გამოვიდა ეს ფილმი?»"
+  },
+  {
+   "ka": "გადმოვიდა",
+   "tr": "гадмовида",
+   "ru": "он перешёл (сюда)",
+   "status": "✔",
+   "source": "verbs.json: გადმოდის · aorist · он ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "წამოვიდა",
+   "tr": "ц’амовида",
+   "ru": "он пошёл (сюда)",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "კიბეზე ჩამოვიდა",
+   "tr": "к’ибэзэ чамовида",
+   "ru": "спустился по лестнице",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მაღლა ამოვიდა",
+   "tr": "магхла амовида",
+   "ru": "поднялся наверх",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სახლში შემოვიდა",
+   "tr": "сахлши шэмовида",
+   "ru": "вошёл в дом",
+   "status": "✔п",
+   "source": "სახლში ← src/Trale/Lessons/GeorgianCases/questions9.json ; შემოვიდა ← verbs.json: შემოდის · aorist · он ; Проверка 20.12: OK (было ⚑; фраза целиком)"
+  },
+  {
+   "ka": "ეზოში გამოვიდა",
+   "tr": "эзоши гамовида",
+   "ru": "вышел во двор",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გზაზე გადმოვიდა",
+   "tr": "гзазэ гадмовида",
+   "ru": "перешёл (сюда) через дорогу",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სოფლიდან წამოვიდა",
+   "tr": "соплидан ц’амовида",
+   "ru": "приехал из деревни",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ჩვენთან მოვიდა",
+   "tr": "чвэнтан мовида",
+   "ru": "пришёл к нам",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბათუმში ჩავედი",
+   "tr": "батумши чавэди",
+   "ru": "я приехал в Батуми",
+   "status": "✔п",
+   "source": "ბათუმში ← src/Trale/Lessons/GeorgianVocabIntro/questions19.json ; ჩავედი ← verbs.json: ჩადის · aorist · я ; Проверка 20.12: OK (было ⚑; фраза целиком)"
+  },
+  {
+   "ka": "თბილისიდან ბათუმში მივდიოდი",
+   "tr": "тбилисидан батумши мивдиоди",
+   "ru": "я ехал из Тбилиси в Батуми",
+   "status": "✔п",
+   "source": "თბილისიდან ← src/Trale/Lessons/GeorgianCity/questions14.json ; ბათუმში ← src/Trale/Lessons/GeorgianVocabIntro/questions19.json ; მივდიოდი ← verbs.json: მიდის · imperfect · я ; Проверка 20.12: OK (было ⚑; составная, всё подтверждено)"
+  },
+  {
+   "ka": "მატარებლით მივდიოდი",
+   "tr": "мат’арэблит мивдиоди",
+   "ru": "я ехал на поезде",
+   "status": "✔п",
+   "source": "მატარებლით ← src/Trale/Lessons/GeorgianCases/questions5.json ; მივდიოდი ← verbs.json: მიდის · imperfect · я ; Проверка 20.12: OK (было ⚑; составная)"
+  },
+  {
+   "ka": "ბათუმში მატარებლით წავედი",
+   "tr": "батумши мат’арэблит ц’авэди",
+   "ru": "я поехал в Батуми на поезде",
+   "status": "✔п",
+   "source": "ბათუმში ← src/Trale/Lessons/GeorgianVocabIntro/questions19.json ; მატარებლით ← src/Trale/Lessons/GeorgianCases/questions5.json ; წავედი ← verbs.json: მიდის · aorist · я ; Проверка 20.12: OK (было ⚑; составная)"
+  },
+  {
+   "ka": "ხიდზე გადავედი",
+   "tr": "хидзэ гадавэди",
+   "ru": "я перешёл через мост",
+   "status": "✔п",
+   "source": "ხიდზე ← src/Trale/Lessons/GeorgianPlansDirections/questions8.json ; გადავედი ← verbs.json: გადადის · aorist · я ; Проверка 20.12: OK (было ⚑; мн. ч. целиком; значение ближе к «въехал/перешёл на мост»)"
+  },
+  {
+   "ka": "ვაგონში შევედი",
+   "tr": "вагонши шэвэди",
+   "ru": "я вошёл в вагон",
+   "status": "✔п",
+   "source": "см. ka-check-b1 ; Проверка 20.12: OK (было ✖; ✖ снят, фраза целиком)"
+  },
+  {
+   "ka": "მატარებლიდან ჩამოვედი",
+   "tr": "мат’арэблидан чамовэди",
+   "ru": "я сошёл с поезда",
+   "status": "✔п",
+   "source": "მატარებლიდან ← [Tatoeba #9081275](https://tatoeba.org/en/sentences/show/9081275) ; ჩამოვედი ← verbs.json: ჩამოდის · aorist · я ; Проверка 20.12: OK (было ⚑; составная по образцу Tatoeba)"
+  },
+  {
+   "ka": "სახლში დავბრუნდი",
+   "tr": "сахлши давбрунди",
+   "ru": "я вернулся домой",
+   "status": "✔п",
+   "source": "სახლში ← src/Trale/Lessons/GeorgianCases/questions9.json ; დავბრუნდი ← src/Trale/Lessons/GeorgianFutureTense/questions4.json ; Проверка 20.12: OK (было ⚑; фраза целиком)"
+  },
+  {
+   "ka": "უკან დავბრუნდი",
+   "tr": "ук’ан давбрунди",
+   "ru": "я вернулся обратно",
+   "status": "✔п",
+   "source": "უკან ← src/Trale/Lessons/GeorgianPostpositions/questions3.json ; დავბრუნდი ← src/Trale/Lessons/GeorgianFutureTense/questions4.json ; Проверка 20.12: OK (было ⚑; фраза целиком)"
+  },
+  {
+   "ka": "უკან",
+   "tr": "ук’ан",
+   "ru": "назад, обратно",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPostpositions/questions3.json (+1) ; [Tatoeba #8467923](https://tatoeba.org/en/sentences/show/8467923): «უკან!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ისინი ავიდნენ მთაზე",
+   "tr": "исини авиднэн мтазэ",
+   "ru": "они поднялись на гору",
+   "status": "✔п",
+   "source": "ისინი ← src/Trale/Lessons/GeorgianAorist/questions.json ; ავიდნენ ← verbs.json: ადის · aorist · они ; მთაზე ← src/Trale/Lessons/GeorgianPreverbs/questions2.json ; Проверка 20.12: OK (было ⚑; составная)"
+  },
+  {
+   "ka": "მთაზე ავედი",
+   "tr": "мтазэ авэди",
+   "ru": "я поднялся на гору",
+   "status": "✔¹",
+   "source": "[Tatoeba #11133142](https://tatoeba.org/en/sentences/show/11133142): «მთაზე ავედი.»"
+  },
+  {
+   "ka": "მთაზე",
+   "tr": "мтазэ",
+   "ru": "на гору",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPreverbs/questions2.json (+1) ; [Tatoeba #11133142](https://tatoeba.org/en/sentences/show/11133142): «მთაზე ავედი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ის ავიდა მთაზე",
+   "tr": "ис авида мтазэ",
+   "ru": "он поднялся на гору",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions2.json"
+  },
+  {
+   "ka": "ის ჩავიდა მეტროში",
+   "tr": "ис чавида мэт’роши",
+   "ru": "он спустился в метро",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions2.json"
+  },
+  {
+   "ka": "გუშინ დავბრუნდით სახლში გვიანად",
+   "tr": "гушин давбрундит сахлши гвианад",
+   "ru": "вчера мы вернулись домой поздно",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions6.json"
+  },
+  {
+   "ka": "მე ყოველ დღეს მივდიოდი სამსახურში რვა საათზე",
+   "tr": "мэ къовэл дгхэс мивдиоди самсахурши рва саатзэ",
+   "ru": "я каждый день ходил на работу в восемь",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json"
+  },
+  {
+   "ka": "მე ხშირად ვბრუნდებოდი სახლში გვიან",
+   "tr": "мэ хширад вбрундэбоди сахлши гвиан",
+   "ru": "я часто возвращался домой поздно",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json"
+  },
+  {
+   "ka": "სამსახურში",
+   "tr": "самсахурши",
+   "ru": "на работу, на работе",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions5.json (+2) ; [Tatoeba #8465300](https://tatoeba.org/en/sentences/show/8465300): «სამსახურში ვარ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სადგურიდან",
+   "tr": "садгуридан",
+   "ru": "с вокзала",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianCity/questions11.json"
+  },
+  {
+   "ka": "ფანჯრიდან",
+   "tr": "панджридан",
+   "ru": "из окна",
+   "status": "✔",
+   "source": "[Tatoeba #8466816](https://tatoeba.org/en/sentences/show/8466816): «ტომმა შეძლო მოხვედრილიყო სახლში ფანჯრიდან.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მატარებელი გაჩერდა",
+   "tr": "мат’арэбэли гачэрда",
+   "ru": "поезд остановился",
+   "status": "✔п",
+   "source": "მატარებელი ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; გაჩერდა ← verbs.json: ჩერდება · aorist · он ; Проверка 20.12: OK (было ⚑; фраза целиком)"
+  },
+  {
+   "ka": "ზღვა დავინახე",
+   "tr": "згхва давинахэ",
+   "ru": "я увидел море",
+   "status": "✔п",
+   "source": "ზღვა ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; დავინახე ← verbs.json: ხედავს · aorist · я ; Проверка 20.12: OK (было ⚑; фраза целиком)"
+  },
+  {
+   "ka": "ბევრი ხალხი",
+   "tr": "бэври халхи",
+   "ru": "много народу",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ჩახვედი",
+   "tr": "чахвэди",
+   "ru": "ты доехал",
+   "status": "✔¹",
+   "source": "verbs.json: ჩადის · aorist · ты"
+  },
+  {
+   "ka": "ახვედი",
+   "tr": "ахвэди",
+   "ru": "ты поднялся",
+   "status": "✔¹",
+   "source": "verbs.json: ადის · aorist · ты"
+  },
+  {
+   "ka": "სად ჩახვედი?",
+   "tr": "сад чахвэди?",
+   "ru": "куда ты доехал?",
+   "status": "✔п",
+   "source": "სად ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions13.json ; ჩახვედი ← verbs.json: ჩადის · aorist · ты ; Проверка 20.12: OK (было ⚑; составная)"
+  },
+  {
+   "ka": "ავდივარ",
+   "tr": "авдивар",
+   "ru": "поднимаюсь",
+   "status": "✔",
+   "source": "verbs.json: ადის · present · я ; src/Trale/Lessons/GeorgianPlansDirections/questions6.json (+1)"
+  },
+  {
+   "ka": "ჩავდივარ",
+   "tr": "чавдивар",
+   "ru": "спускаюсь",
+   "status": "✔",
+   "source": "verbs.json: ჩადის · present · я ; src/Trale/Lessons/GeorgianPlansDirections/questions6.json"
+  },
+  {
+   "ka": "გადავდივარ",
+   "tr": "гадавдивар",
+   "ru": "перехожу",
+   "status": "✔",
+   "source": "verbs.json: გადადის · present · я ; src/Trale/Lessons/GeorgianPlansDirections/questions15.json (+2)"
+  },
+  {
+   "ka": "დაბრუნდი",
+   "tr": "дабрунди",
+   "ru": "ты вернулся",
+   "status": "✔",
+   "source": "[Tatoeba #8468183](https://tatoeba.org/en/sentences/show/8468183): «დაბრუნდი!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "როგორ მიდიოდი?",
+   "tr": "рогор мидиоди?",
+   "ru": "как ты ехал?",
+   "status": "✔п",
+   "source": "როგორ ← src/Trale/Lessons/GeorgianCases/questions6.json ; მიდიოდი ← verbs.json: მიდის · imperfect · ты ; Проверка 20.12: OK (было ⚑; составная; «как ты ехал?» = каким образом — годится)"
+  },
+  {
+   "ka": "როდის დაბრუნდი?",
+   "tr": "родис дабрунди?",
+   "ru": "когда ты вернулся?",
+   "status": "✔п",
+   "source": "როდის ← src/Trale/Lessons/GeorgianPlansTomorrow/questions3.json ; დაბრუნდი ← [Tatoeba #8468183](https://tatoeba.org/en/sentences/show/8468183) ; Проверка 20.12: OK (было ⚑; целиком только в субтитрах)"
+  },
+  {
+   "ka": "მთაზე ახვედი?",
+   "tr": "мтазэ ахвэди?",
+   "ru": "ты поднялся на гору?",
+   "status": "✔п",
+   "source": "მთაზე ← src/Trale/Lessons/GeorgianPreverbs/questions2.json ; ახვედი ← verbs.json: ადის · aorist · ты ; Проверка 20.12: OK (было ⚑; составная)"
+  },
+  {
+   "ka": "ბოლოს",
+   "tr": "болос",
+   "ru": "в конце",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (в составе фразы) ; [Tatoeba #8979431](https://tatoeba.org/en/sentences/show/8979431): «ბოლოს და ბოლოს მე თავისუფალი ვარ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "უკვე",
+   "tr": "ук’вэ",
+   "ru": "уже",
+   "status": "✔",
+   "source": "план A2 (past-yesterday): src/Trale/Lessons/GeorgianVerbsOfMovement/questions3.json ; [Tatoeba #8479156](https://tatoeba.org/en/sentences/show/8479156): «უკვე?!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გუშინ",
+   "tr": "гушин",
+   "ru": "вчера",
+   "status": "✔",
+   "source": "a2/past-yesterday/material.json: src/Trale/Lessons/GeorgianAlphabetProgressive/words.json (+13)"
+  },
+  {
+   "ka": "დილით",
+   "tr": "дилит",
+   "ru": "утром",
+   "status": "✔",
+   "source": "a2/past-yesterday/material.json: src/Trale/miniapp-src/src/myday/engine.ts (+20)"
+  },
+  {
+   "ka": "საღამოს",
+   "tr": "сагхамос",
+   "ru": "вечером",
+   "status": "✔",
+   "source": "a2/past-yesterday/material.json: src/Trale/miniapp-src/src/city/engine.ts (+22)"
+  },
+  {
+   "ka": "მერე",
+   "tr": "мэрэ",
+   "ru": "потом",
+   "status": "✔",
+   "source": "a2/past-yesterday/material.json: src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+2)"
+  },
+  {
+   "ka": "გვიან",
+   "tr": "гвиан",
+   "ru": "поздно",
+   "status": "✔",
+   "source": "a2/past-yesterday/material.json: verbs.raw.json: გვის · present · они ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+3)"
+  },
+  {
+   "ka": "ვიყავი",
+   "tr": "викъави",
+   "ru": "я был",
+   "status": "✔",
+   "source": "a2/past-yesterday/material.json: verbs.json: არის · aorist · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+5)"
+  },
+  {
+   "ka": "სად იყავი?",
+   "tr": "сад икъави?",
+   "ru": "где ты был?",
+   "status": "✔",
+   "source": "a2/past-yesterday/material.json: Tatoeba #8953686: «სად იყავით თქვენ მთელი ეს დრო?» ; src/Trale/MiniApp/MiniAppContentProvider.cs"
+  },
+  {
+   "ka": "სახლში მოვედი",
+   "tr": "сахлши мовэди",
+   "ru": "я пришёл домой",
+   "status": "⚑ проверить носителем",
+   "source": "a2/past-yesterday/material.json: სახლში ← src/Trale/miniapp-src/src/city/engine.ts (+32) ; მოვედი ← verbs.json: მოდის · aorist · я"
+  },
+  {
+   "ka": "ჩაი დავლიე",
+   "tr": "чаи давлиэ",
+   "ru": "я выпил чай",
+   "status": "⚑ проверить носителем",
+   "source": "a2/past-yesterday/material.json: ჩაი ← src/Trale/miniapp-src/src/city/engine.ts (+30) ; დავლიე ← verbs.json: სვამს · aorist · я"
+  },
+  {
+   "ka": "ყავა დავლიე",
+   "tr": "къава давлиэ",
+   "ru": "я выпил кофе",
+   "status": "✔¹",
+   "source": "a2/past-yesterday/material.json: src/Trale/Lessons/GeorgianPostpositions/questions4.json"
+  },
+  {
+   "ka": "ხაჭაპური შევჭამე",
+   "tr": "хач’ап’ури шэвч’амэ",
+   "ru": "я съел хачапури",
+   "status": "⚑ проверить носителем",
+   "source": "a2/past-yesterday/material.json: ხაჭაპური ← src/Trale/miniapp-src/src/city/engine.ts (+20) ; შევჭამე ← verbs.json: ჭამს · aorist · я"
+  },
+  {
+   "ka": "პური ვიყიდე",
+   "tr": "п’ури викъидэ",
+   "ru": "я купил хлеб",
+   "status": "⚑ проверить носителем",
+   "source": "a2/past-yesterday/material.json: პური ← src/Trale/miniapp-src/src/city/engine.ts (+29) ; ვიყიდე ← verbs.json: ყიდულობს · aorist · я"
+  },
+  {
+   "ka": "გავიღვიძე",
+   "tr": "гавигхвидзэ",
+   "ru": "я проснулся",
+   "status": "✔¹",
+   "source": "a2/past-yesterday/material.json: verbs.json: იღვიძებს · aorist · я"
+  },
+  {
+   "ka": "დავისვენე",
+   "tr": "дависвэнэ",
+   "ru": "я отдохнул",
+   "status": "✔¹",
+   "source": "a2/past-yesterday/material.json: verbs.json: ისვენებს · aorist · я"
+  },
+  {
+   "ka": "დავიძინე",
+   "tr": "давидзинэ",
+   "ru": "я заснул",
+   "status": "✔¹",
+   "source": "a2/past-yesterday/material.json: verbs.json: იძინებს · aorist · я"
+  },
+  {
+   "ka": "კი",
+   "tr": "к’и",
+   "ru": "да",
+   "status": "✔",
+   "source": "a2/past-yesterday/material.json: src/Trale/miniapp-src/src/intro/story.json (+18)"
+  },
+  {
+   "ka": "არა",
+   "tr": "ара",
+   "ru": "нет",
+   "status": "✔",
+   "source": "a2/past-yesterday/material.json: src/Trale/miniapp-src/src/intro/story.json (+20)"
+  },
+  {
+   "ka": "მე",
+   "tr": "мэ",
+   "ru": "я",
+   "status": "✔",
+   "source": "a2/past-yesterday/material.json: src/Trale/miniapp-src/src/city/engine.ts (+79)"
+  },
+  {
+   "ka": "შენ",
+   "tr": "шэн",
+   "ru": "ты",
+   "status": "✔",
+   "source": "a2/past-yesterday/material.json: src/Trale/miniapp-src/src/intro/story.json (+52)"
+  },
+  {
+   "ka": "სახლში ვიყავი",
+   "tr": "сахлши викъави",
+   "ru": "я был дома",
+   "status": "✔¹",
+   "source": "a2/past-yesterday/material.json: Tatoeba #8189632: «სახლში ვიყავი.»"
+  },
+  {
+   "ka": "კარგი ამინდი იყო",
+   "tr": "к’арги аминди икъо",
+   "ru": "была хорошая погода",
+   "status": "⚑ проверить носителем",
+   "source": "a2/past-weekend/material.json: კარგი ← src/Trale/miniapp-src/src/city/engine.ts (+18) ; ამინდი ← src/Trale/Lessons/GeorgianConditionals/questions.json (+4) ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "თბილი ამინდი იყო",
+   "tr": "тбили аминди икъо",
+   "ru": "была тёплая погода",
+   "status": "✔¹",
+   "source": "a2/past-weekend/material.json: Tatoeba #2852609: «დღეს თბილი ამინდი იყო.»"
+  },
+  {
+   "ka": "ძალიან კარგი იყო",
+   "tr": "дзалиан к’арги икъо",
+   "ru": "было очень хорошо",
+   "status": "⚑ проверить носителем",
+   "source": "a2/past-weekend/material.json: ძალიან ← src/Trale/miniapp-src/src/intro/story.json (+13) ; კარგი ← src/Trale/miniapp-src/src/city/engine.ts (+18) ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "გემრიელი იყო",
+   "tr": "гэмриэли икъо",
+   "ru": "было вкусно",
+   "status": "✔¹",
+   "source": "a2/past-weekend/material.json: src/Trale/Lessons/GeorgianVocabCafe/questions5.json"
+  },
+  {
+   "ka": "როგორ იყო?",
+   "tr": "рогор икъо?",
+   "ru": "как было?",
+   "status": "⚑ проверить носителем",
+   "source": "a2/past-weekend/material.json: როგორ ← src/Trale/miniapp-src/src/intro/story.json (+19) ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "ლამაზი",
+   "tr": "ламази",
+   "ru": "красивый",
+   "status": "✔",
+   "source": "a2/past-weekend/material.json: src/Trale/Lessons/GeorgianVocabIntro/words.json (+10)"
+  },
+  {
+   "ka": "ძალიან",
+   "tr": "дзалиан",
+   "ru": "очень",
+   "status": "✔",
+   "source": "a2/past-weekend/material.json: src/Trale/miniapp-src/src/intro/story.json (+13)"
+  },
+  {
+   "ka": "ზღვაზე",
+   "tr": "згхвазэ",
+   "ru": "на море",
+   "status": "✔",
+   "source": "a2/past-weekend/material.json: src/Trale/miniapp-src/src/city/engine.ts (+11)"
+  },
+  {
+   "ka": "მთაში",
+   "tr": "мташи",
+   "ru": "в горы, в горах",
+   "status": "✔¹",
+   "source": "a2/past-weekend/material.json: https://www.goethe-verlag.com/book2/RU/RUKA/RUKA026.HTM"
+  },
+  {
+   "ka": "დავბრუნდით",
+   "tr": "давбрундит",
+   "ru": "мы вернулись",
+   "status": "✔¹",
+   "source": "a2/past-weekend/material.json: src/Trale/Lessons/GeorgianVerbsOfMovement/questions6.json"
+  },
+  {
+   "ka": "დავინახე",
+   "tr": "давинахэ",
+   "ru": "я увидел",
+   "status": "✔¹",
+   "source": "a2/past-weekend/material.json: verbs.json: ხედავს · aorist · я"
+  },
+  {
+   "ka": "ზღვა",
+   "tr": "згхва",
+   "ru": "",
+   "status": "✔",
+   "source": "a2/past-weekend/material.json: src/Trale/miniapp-src/src/city/engine.ts (+13)"
+  },
+  {
+   "ka": "მივდივარ",
+   "tr": "мивдивар",
+   "ru": "иду (туда)",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: verbs.json: მიდის · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+29)"
+  },
+  {
+   "ka": "მოვდივარ",
+   "tr": "мовдивар",
+   "ru": "иду (сюда)",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: verbs.json: მოდის · present · я ; src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "შევდივარ",
+   "tr": "шэвдивар",
+   "ru": "я вхожу",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: verbs.json: შედის · present · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions3.json (+1)"
+  },
+  {
+   "ka": "გავდივარ",
+   "tr": "гавдивар",
+   "ru": "я выхожу",
+   "status": "✔¹",
+   "source": "a2/plans-directions/material.json: verbs.json: გადის · present · я"
+  },
+  {
+   "ka": "შევიდა",
+   "tr": "шэвида",
+   "ru": "он вошёл",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: verbs.json: შედის · aorist · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions12.json (+12)"
+  },
+  {
+   "ka": "გავიდა",
+   "tr": "гавида",
+   "ru": "он вышел",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: verbs.json: გადის · aorist · он ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+9)"
+  },
+  {
+   "ka": "გადავიდა",
+   "tr": "гадавида",
+   "ru": "он перешёл",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: verbs.json: გადადის · aorist · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json (+7)"
+  },
+  {
+   "ka": "ეზოში",
+   "tr": "эзоши",
+   "ru": "во двор",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: src/Trale/Lessons/GeorgianImperfect/questions3.json (+3)"
+  },
+  {
+   "ka": "კიბე",
+   "tr": "к’ибэ",
+   "ru": "лестница",
+   "status": "✔¹",
+   "source": "a2/plans-directions/material.json: src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json"
+  },
+  {
+   "ka": "კიბეზე",
+   "tr": "к’ибэзэ",
+   "ru": "по лестнице, на лестнице",
+   "status": "✔¹",
+   "source": "a2/plans-directions/material.json: https://en.wiktionary.org/wiki/კიბე (таблица форм)"
+  },
+  {
+   "ka": "მაღაზიაში შევედი",
+   "tr": "магхазиаши шэвэди",
+   "ru": "я вошёл в магазин",
+   "status": "⚑ проверить носителем",
+   "source": "a2/plans-directions/material.json: მაღაზიაში ← src/Trale/miniapp-src/src/city/engine.ts (+13) ; შევედი ← verbs.json: შედის · aorist · я"
+  },
+  {
+   "ka": "სახლიდან გავედი",
+   "tr": "сахлидан гавэди",
+   "ru": "я вышел из дома",
+   "status": "⚑ проверить носителем",
+   "source": "a2/plans-directions/material.json: სახლიდან ← src/Trale/miniapp-src/src/city/engine.ts (+15) ; გავედი ← verbs.json: გადის · aorist · я"
+  },
+  {
+   "ka": "მაღაზიაში",
+   "tr": "магхазиаши",
+   "ru": "",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: src/Trale/miniapp-src/src/city/engine.ts (+13)"
+  },
+  {
+   "ka": "სახლიდან",
+   "tr": "сахлидан",
+   "ru": "",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: src/Trale/miniapp-src/src/city/engine.ts (+15)"
+  },
+  {
+   "ka": "სახლში",
+   "tr": "сахлши",
+   "ru": "",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: src/Trale/miniapp-src/src/city/engine.ts (+32) ; https://tatoeba.org/en/sentences/show/8090990"
+  },
+  {
+   "ka": "სად",
+   "tr": "сад",
+   "ru": "где, куда",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: src/Trale/miniapp-src/src/city/engine.ts (+24)"
+  },
+  {
+   "ka": "კარგი!",
+   "tr": "к’арги!",
+   "ru": "",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: src/Trale/miniapp-src/src/city/engine.ts (+18)"
+  },
+  {
+   "ka": "ზემოთ",
+   "tr": "зэмот",
+   "ru": "наверх, наверху",
+   "status": "✔¹",
+   "source": "a2/plans-directions/material.json: https://www.goethe-verlag.com/book2/RU/RUKA/RUKA019.HTM"
+  },
+  {
+   "ka": "ქვემოთ",
+   "tr": "квэмот",
+   "ru": "вниз, внизу",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: src/Trale/Lessons/GeorgianVerbsOfMovement/questions4.json (+3)"
+  },
+  {
+   "ka": "კატა სახურავზე ავიდა",
+   "tr": "к’ат’а сахуравзэ авида",
+   "ru": "",
+   "status": "⚑ проверить носителем",
+   "source": "a2/plans-directions/material.json: კატა ← src/Trale/miniapp-src/src/intro/story.json (+16) ; სახურავზე ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+4) ; ავიდა ← verbs.json: ადის · aorist · он"
+  },
+  {
+   "ka": "ავიდნენ",
+   "tr": "авиднэн",
+   "ru": "они поднялись",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: verbs.json: ადის · aorist · они ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+2)"
+  },
+  {
+   "ka": "მიდის",
+   "tr": "мидис",
+   "ru": "он идёт (туда)",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: verbs.json: მიდის · present · он ; src/Trale/miniapp-src/src/city/engine.ts (+28)"
+  },
+  {
+   "ka": "მოდის",
+   "tr": "модис",
+   "ru": "он идёт (сюда)",
+   "status": "✔",
+   "source": "a2/plans-directions/material.json: verbs.json: მოდის · present · он ; src/Trale/miniapp-src/src/city/engine.ts (+15)"
+  },
+  {
+   "ka": "მივდიოდი",
+   "tr": "",
+   "ru": "я ехал, шёл (туда)",
+   "status": "✔",
+   "source": "verbs.json: მიდის · imperfect · я"
+  },
+  {
+   "ka": "მოდიოდა",
+   "tr": "",
+   "ru": "он шёл, ехал (сюда)",
+   "status": "✔",
+   "source": "verbs.json: მოდის · imperfect · он"
+  },
+  {
+   "ka": "მიდიოდი",
+   "tr": "",
+   "ru": "ты ехал (туда)",
+   "status": "✔",
+   "source": "verbs.json: მიდის · imperfect · ты"
+  },
+  {
+   "ka": "ადიოდა",
+   "tr": "",
+   "ru": "он поднимался",
+   "status": "✔",
+   "source": "verbs.json: ადის · imperfect · он"
+  },
+  {
+   "ka": "ჩადიოდა",
+   "tr": "",
+   "ru": "он спускался, ехал вниз",
+   "status": "✔",
+   "source": "verbs.json: ჩადის · imperfect · он"
+  },
+  {
+   "ka": "შედიოდა",
+   "tr": "",
+   "ru": "он входил",
+   "status": "✔",
+   "source": "verbs.json: შედის · imperfect · он"
+  },
+  {
+   "ka": "გადიოდა",
+   "tr": "",
+   "ru": "он выходил",
+   "status": "✔",
+   "source": "verbs.json: გადის · imperfect · он"
+  },
+  {
+   "ka": "ბათუმში ჩამოვედი",
+   "tr": "",
+   "ru": "я приехал в Батуми (говорит тот, кто уже в Батуми)",
+   "status": "✔п",
+   "source": "ka-check-b1/16.3.tsv: OK (Wiktionary ჩამოდის; geofl.ge PDF, стр. 133)"
+  },
+  {
+   "ka": "გუშინ მატარებლით ჩამოვედი",
+   "tr": "",
+   "ru": "вчера я приехал на поезде",
+   "status": "✔п",
+   "source": "ka-check-b1/17.10.tsv: OK (Tatoeba #8470161; geofl.ge PDF)"
+  },
+  {
+   "ka": "შენ გიყვარს მოგზაურობა",
+   "tr": "",
+   "ru": "Ты любишь путешествовать?",
+   "status": "✔¹",
+   "source": "Tatoeba #8478633 (scripts/verbs/sentences.raw.json)"
+  },
+  {
+   "ka": "ეს იყო გასაოცარი მოგზაურობა",
+   "tr": "",
+   "ru": "Это было удивительное путешествие.",
+   "status": "✔¹",
+   "source": "Tatoeba #8482584 (scripts/verbs/sentences.raw.json)"
+  },
+  {
+   "ka": "შენ წამოხვალ მატარებლით",
+   "tr": "",
+   "ru": "Ты поедешь поездом?",
+   "status": "✔¹",
+   "source": "Tatoeba #8481003 (scripts/verbs/sentences.raw.json)"
+  }
+ ]
+}
