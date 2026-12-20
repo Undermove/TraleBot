@@ -36,7 +36,7 @@ public static class CoursePlanner
     /// <summary>The order the course is walked in; modules missing here follow in catalog order.</summary>
     private static readonly string[] Order =
     {
-        LearningConstants.Modules.Alphabet, "intro", "my-day", "numbers", "city", "city-food", "city-home",
+        LearningConstants.Modules.Alphabet, "intro", "my-day", "numbers", "city", "city-food", "city-home", "city-compare",
         // A2: вписаны заранее. Модуля без уроков в каталоге нет, и планировщик его не видит.
         "past-yesterday", "past-who", "past-weekend", "plans-tomorrow", "plans-requests", "plans-directions", "plans-doctor",
         // B1: тоже вписаны заранее, по тем же правилам.

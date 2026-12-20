@@ -1,0 +1,105 @@
+{
+ "lesson_id": "city-compare-4",
+ "title": "Выше — უფრო მაღალი",
+ "lexicon": [
+  {
+   "lemma": "მაღალი",
+   "ru": "высокий"
+  },
+  {
+   "lemma": "უფრო მაღალი",
+   "ru": "выше"
+  },
+  {
+   "lemma": "უფრო ლამაზი",
+   "ru": "красивее"
+  }
+ ],
+ "questions": [
+  {
+   "id": "citycompare4_q01",
+   "lemma": "მაღალი",
+   "question": "Что значит «მაღალი»?",
+   "options": [
+    "выше",
+    "большой",
+    "высокий",
+    "красивый"
+   ],
+   "answer_index": 2,
+   "explanation": "«მაღალი» — высокий.",
+   "tags": [
+    "city-compare"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "citycompare4_q02",
+   "lemma": "უფრო მაღალი",
+   "question": "Что значит «უფრო მაღალი»?",
+   "options": [
+    "высокий",
+    "выше",
+    "больше",
+    "самый высокий"
+   ],
+   "answer_index": 1,
+   "explanation": "«უფრო მაღალი» — выше.",
+   "tags": [
+    "city-compare"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "citycompare4_q03",
+   "lemma": "უფრო ლამაზი",
+   "question": "Что значит «უფრო ლამაზი»?",
+   "options": [
+    "красивее",
+    "красивый",
+    "выше",
+    "лучше"
+   ],
+   "answer_index": 0,
+   "explanation": "«უფრო ლამაზი» — красивее.",
+   "tags": [
+    "city-compare"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "citycompare4_q04",
+   "lemma": "უფრო მაღალი",
+   "question": "Как сказать «выше»?",
+   "options": [
+    "მაღალი",
+    "ყველაზე მაღალი",
+    "უფრო დიდი",
+    "უფრო მაღალი"
+   ],
+   "answer_index": 3,
+   "explanation": "Выше — უფრო перед словом: უფრო მაღალი.",
+   "tags": [
+    "city-compare"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "citycompare4_q05",
+   "lemma": "უფრო ლამაზი",
+   "question": "Как меняется ლამაზი, когда говорят «красивее»?",
+   "options": [
+    "в конце прибавляют ზე",
+    "меняется целиком",
+    "никак, перед ним встаёт უფრო",
+    "перед ним встаёт ყველაზე"
+   ],
+   "answer_index": 2,
+   "explanation": "Само слово не меняется: ლამაზი → უფრო ლამაზი.",
+   "tags": [
+    "city-compare"
+   ],
+   "difficulty": 2
+  }
+ ]
+}

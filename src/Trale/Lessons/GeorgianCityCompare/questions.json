@@ -1,0 +1,126 @@
+{
+ "lesson_id": "city-compare-1",
+ "title": "Дороже — უფრო ძვირი",
+ "lexicon": [
+  {
+   "lemma": "ძვირი",
+   "ru": "дорогой"
+  },
+  {
+   "lemma": "იაფი",
+   "ru": "дешёвый"
+  },
+  {
+   "lemma": "უფრო ძვირი",
+   "ru": "дороже"
+  },
+  {
+   "lemma": "უფრო იაფი",
+   "ru": "дешевле"
+  }
+ ],
+ "questions": [
+  {
+   "id": "citycompare1_q01",
+   "lemma": "ძვირი",
+   "question": "Что значит «ძვირი»?",
+   "options": [
+    "дешёвый",
+    "дорогой",
+    "дороже",
+    "большой"
+   ],
+   "answer_index": 1,
+   "explanation": "«ძვირი» — дорогой.",
+   "tags": [
+    "city-compare"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "citycompare1_q02",
+   "lemma": "იაფი",
+   "question": "Что значит «იაფი»?",
+   "options": [
+    "дешёвый",
+    "дорогой",
+    "дешевле",
+    "маленький"
+   ],
+   "answer_index": 0,
+   "explanation": "«იაფი» — дешёвый.",
+   "tags": [
+    "city-compare"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "citycompare1_q03",
+   "lemma": "უფრო ძვირი",
+   "question": "Что значит «უფრო ძვირი»?",
+   "options": [
+    "дешевле",
+    "дорогой",
+    "самый дорогой",
+    "дороже"
+   ],
+   "answer_index": 3,
+   "explanation": "«უფრო ძვირი» — дороже.",
+   "tags": [
+    "city-compare"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "citycompare1_q04",
+   "lemma": "უფრო იაფი",
+   "question": "Что значит «უფრო იაფი»?",
+   "options": [
+    "дороже",
+    "дешёвый",
+    "дешевле",
+    "самый дешёвый"
+   ],
+   "answer_index": 2,
+   "explanation": "«უფრო იაფი» — дешевле.",
+   "tags": [
+    "city-compare"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "citycompare1_q05",
+   "lemma": "უფრო ძვირი",
+   "question": "Как сказать «дороже»?",
+   "options": [
+    "ძვირი",
+    "უფრო ძვირი",
+    "ყველაზე ძვირი",
+    "უფრო იაფი"
+   ],
+   "answer_index": 1,
+   "explanation": "Дороже — უფრო перед словом: უფრო ძვირი.",
+   "tags": [
+    "city-compare"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "citycompare1_q06",
+   "lemma": "უფრო იაფი",
+   "question": "Где стоит უფრო, когда говорят «дешевле»?",
+   "options": [
+    "перед словом: უფრო იაფი",
+    "после слова",
+    "вместо слова",
+    "უფრო тут не нужен"
+   ],
+   "answer_index": 0,
+   "explanation": "უფრო ставят перед словом, само слово не меняется: იაფი → უფრო იაფი.",
+   "tags": [
+    "city-compare"
+   ],
+   "difficulty": 2
+  }
+ ]
+}

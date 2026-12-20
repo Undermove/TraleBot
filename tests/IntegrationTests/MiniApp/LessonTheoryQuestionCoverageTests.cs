@@ -36,6 +36,7 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         "city",
         "city-food",
         "city-home",
+        "city-compare",
         "past-yesterday",
         "past-who",
         "past-weekend",
