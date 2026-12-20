@@ -1,4 +1,5 @@
-// @ts-nocheck — мультик перенесён из city/engine.ts; новые ходы A2: prefix, split, cutAt, dropLast, rewind. Подписи — в types.ts.
+// @ts-nocheck — мультик перенесён из city/engine.ts; новые ходы A2: prefix, split, cutAt, dropLast, rewind;
+// ходы B1: sepia, stretch, flash, swapAt, join. Подписи — в types.ts.
 /* Мультик с Бомборой: короткая сценка, в которой ученик сам двигает сюжет.
    Серия — сценарий из шагов (async run(a)): Бомбора ходит по сцене, говорит, засыпает; на шагах-ходах сюжет ждёт
    ученика. Внизу — субтитр: грузинское слово, которое прямо в кадре меняется.
@@ -192,6 +193,80 @@ export function installEpisode(k) {
       place: (id, x, y) => { const el = P(id); el.style.transition = 'left .35s ease, bottom .35s cubic-bezier(.3, 1.6, .5, 1)'; el.style.left = `${x}%`; el.style.bottom = `${y}%` },
       fx: (id, cls) => P(id).classList.add(cls),
       night: on => { reel.classList.toggle('dark', on); reel.querySelector('.zzz').hidden = !on },
+
+      /* ───────── ходы B1 (план B1, раздел 4.1) ───────── */
+      // сцена уходит в сепию («тогда») или возвращает цвет («сейчас»); с подсказкой — по нажатию ученика на кадр
+      sepia: async (on, hint) => {
+        if (hint) {
+          const tapEl = $(`<button class="lk-sep-tap" aria-label="${on ? 'В прошлое' : 'В сейчас'}"></button>`); reel.append(tapEl)
+          await new Promise(r => { ask(hint); ghost(tapEl); go(tapEl); tapEl.onclick = () => { tapEl.onclick = null; ungo(tapEl); unask(); unghost(); fx.pick(); r() } })
+          tapEl.remove()
+        }
+        reel.classList.toggle('lk-sepia', on); haptic('soft'); if (on) fx.tick(); await wait(900)
+      },
+      // ученик тянет слово пальцем — оно растягивается в полосу: «длилось» (тап — тоже ход)
+      stretch: async hint => {
+        word.classList.add('lk-str-wait')
+        const grip = $(`<button class="lk-grip" aria-label="Растянуть"><i></i><i></i><i></i></button>`); sub.querySelector('.tword').after(grip)
+        await new Promise(r => {
+          let ok = false; const fin = () => { if (ok) return; ok = true; ungo(grip); unask(); unghost(); r() }
+          draggable(grip, { targets: () => [reel, sub], drop: fin, tap: fin }); ask(hint); go(grip)
+          later(() => { if (!ok) ghost(grip, reel) }, 300)
+        })
+        grip.remove(); word.classList.remove('lk-str-wait'); word.classList.add('lk-stretch'); fx.drop(); haptic('pop'); await wait(900)
+      },
+      // ученик жмёт — слово вспыхивает и встаёт булавкой: «случилось разом»
+      flash: async hint => {
+        await onWord(hint)
+        word.classList.remove('lk-stretch'); word.classList.add('lk-flash'); burst(word, 16); fx.ok(); haptic('good')
+        word.append($(`<span class="lk-pin" aria-hidden="true"></span>`)); await wait(900)
+      },
+      // ученик меняет букву (или кусочек длиной o.len) номер i на другой — выбирает из плиток o.choice и прилепляет;
+      // третьим параметром можно дать просто подсказку строкой (как в плане модуля): a.swapAt(2, 'და', 'Поменяй хвост')
+      swapAt: async (i, piece, o = {}) => {
+        if (typeof o === 'string') o = { hint: o }
+        const { to, toRu, toA, hint = 'Поменяй букву', choice, why, len = 1 } = o
+        if (!word.querySelector('b')) word.innerHTML = letters(word.textContent)
+        const bs = [...word.querySelectorAll('b')].filter(b => !b.classList.contains('off'))
+        const hit = bs.slice(i, i + len); hit.forEach(b => b.classList.add('glow', 'lk-swap'))
+        const els = setTiles(choice ?? [piece])
+        await new Promise(r => {
+          let ok = false
+          els.forEach(el => {
+            const pick = () => {
+              if (ok) return
+              if (el.dataset.w !== piece) { fx.bad(); shake(el); tip(el, why?.[el.dataset.w] ?? 'Не эта', 'above'); return }
+              ok = true; untip(); unask(); unghost(); ungo(el); r()
+            }
+            draggable(el, { targets: () => [word], drop: pick, tap: pick })
+          })
+          const right = els.find(el => el.dataset.w === piece); go(right); ask(hint)
+          later(() => { if (!ok && right.isConnected) ghost(right, hit[0] ?? word) }, 300)
+        })
+        tiles.classList.add('gone'); fx.drop(); haptic('pop')
+        hit.forEach((b, j) => { if (j) b.classList.add('off'); else { b.classList.remove('glow'); b.classList.add('lk-in'); b.textContent = piece } })
+        await wait(500)
+        const rest = to ?? [...word.querySelectorAll('b')].filter(b => !b.classList.contains('off')).map(b => b.classList.contains('sp') ? ' ' : b.textContent).join('')
+        if (toRu) { const at = rest.indexOf(piece, Math.max(0, i - 1)); settle(at >= 0 ? `${rest.slice(0, at)}<i>${piece}</i>${rest.slice(at + piece.length)}` : rest, rest, toRu, toA); await wait(1300) }
+        else { word.innerHTML = letters(rest); tru.textContent = cyr(rest) }
+      },
+      // склейка. Две половинки фразы и кусочек между ними: a.join({ left, right, glue, to, toRu, toA, hint }).
+      // Хвост к концу слова (как в серии «Старое фото»): a.join('დი', 'Прилепи хвост', { to, toRu, toA })
+      join: async (o, hint, more = {}) => {
+        if (typeof o === 'string') {
+          const cur = word.textContent.replace(/\s+$/, '')
+          return a.morph({ add: o, to: more.to ?? cur + o, toRu: more.toRu ?? '', toA: more.toA, drag: hint ?? `Прилепи <b lang="ka">${o}</b> к концу` })
+        }
+        const { left, right, glue, to, toRu, toA } = o
+        word.classList.remove('got', 'split')
+        word.innerHTML = `<span class="lk-half" lang="ka">${left}</span><span class="lk-gap"></span><span class="lk-half" lang="ka">${right}</span>`
+        const [el] = setTiles([glue])
+        await stick(el, o.hint ?? hint ?? 'Склей половинки', 'fly')
+        tiles.classList.add('gone'); el.classList.remove('fly'); fx.drop(); haptic('pop')
+        const full = to ?? `${left} ${glue} ${right}`
+        const at = full.indexOf(glue)
+        settle(at >= 0 ? `${full.slice(0, at)}<i class="lk-glue">${glue}</i>${full.slice(at + glue.length)}` : full, full, toRu ?? '', toA); await wait(1300)
+      },
     }
     ep.run(a).then(() => {
       const nx = $(`<button class="cta" data-go="1">Понятно</button>`); nx.onclick = () => { fx.pick(); done() }

@@ -39,6 +39,8 @@ public static class CoursePlanner
         LearningConstants.Modules.Alphabet, "intro", "my-day", "numbers", "city", "city-food", "city-home",
         // A2: вписаны заранее. Модуля без уроков в каталоге нет, и планировщик его не видит.
         "past-yesterday", "past-who", "past-weekend", "plans-tomorrow", "plans-requests", "plans-directions", "plans-doctor",
+        // B1: тоже вписаны заранее, по тем же правилам.
+        "before-child", "before-suddenly", "before-road", "like-taste", "like-feel", "like-gift", "if-then", "if-dream", "if-why",
         "pronouns", "present-tense", "cases",
         "postpositions", "adjectives", "cafe", "taxi", "shopping", "doctor", "emergency", "verbs-of-movement"
     };

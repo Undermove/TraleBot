@@ -11,6 +11,15 @@ import { META as plansTomorrow } from '../a2/plans-tomorrow/meta'
 import { META as plansRequests } from '../a2/plans-requests/meta'
 import { META as plansDirections } from '../a2/plans-directions/meta'
 import { META as plansDoctor } from '../a2/plans-doctor/meta'
+import { META as beforeChild } from '../b1/before-child/meta'
+import { META as beforeSuddenly } from '../b1/before-suddenly/meta'
+import { META as beforeRoad } from '../b1/before-road/meta'
+import { META as likeTaste } from '../b1/like-taste/meta'
+import { META as likeFeel } from '../b1/like-feel/meta'
+import { META as likeGift } from '../b1/like-gift/meta'
+import { META as ifThen } from '../b1/if-then/meta'
+import { META as ifDream } from '../b1/if-dream/meta'
+import { META as ifWhy } from '../b1/if-why/meta'
 import '../myday/myday.css'
 import '../city/city.css'
 import './lessonkit.css'
@@ -48,7 +57,17 @@ export const GAME_MODULES: Record<string, GameModuleEntry> = {
   'plans-requests': { lessons: plansRequests.lessons, load: () => import('../a2/plans-requests/engine') },
   'plans-directions': { lessons: plansDirections.lessons, load: () => import('../a2/plans-directions/engine') },
   'plans-doctor': { lessons: plansDoctor.lessons, load: () => import('../a2/plans-doctor/engine') },
-  ...(TEST ? { 'lk-demo': { lessons: 2, load: () => import('./demo/engine') } } : {}),
+  // модули B1 (план B1): заготовки, пока lessons: 0 — не игра
+  'before-child': { lessons: beforeChild.lessons, load: () => import('../b1/before-child/engine') },
+  'before-suddenly': { lessons: beforeSuddenly.lessons, load: () => import('../b1/before-suddenly/engine') },
+  'before-road': { lessons: beforeRoad.lessons, load: () => import('../b1/before-road/engine') },
+  'like-taste': { lessons: likeTaste.lessons, load: () => import('../b1/like-taste/engine') },
+  'like-feel': { lessons: likeFeel.lessons, load: () => import('../b1/like-feel/engine') },
+  'like-gift': { lessons: likeGift.lessons, load: () => import('../b1/like-gift/engine') },
+  'if-then': { lessons: ifThen.lessons, load: () => import('../b1/if-then/engine') },
+  'if-dream': { lessons: ifDream.lessons, load: () => import('../b1/if-dream/engine') },
+  'if-why': { lessons: ifWhy.lessons, load: () => import('../b1/if-why/engine') },
+  ...(TEST ? { 'lk-demo': { lessons: 4, load: () => import('./demo/engine') } } : {}),
 }
 
 export const isGameLesson = (moduleId: string, lessonId: number) => {

@@ -1,0 +1,62 @@
+/* «Пишу сам» (writeLevel) и грузинская клавиатура (keyboard.ts). 360×560: вопрос ~72, листок растёт и листается внутри,
+   строка набора 44, клавиатура ~170; банк слов ложится над клавиатурой и ужимает листок. */
+.md .lk-write { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.md .lk-w-top { display: flex; align-items: flex-start; gap: 8px; }
+.md .lk-w-top .spk { flex: 1; min-width: 0; }
+.md .lk-w-peek { display: inline-block; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--navy, #1B5FB0); font-size: 12px; font-weight: 800; text-decoration: underline dotted; }
+.md .lk-w-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; flex: none; }
+.md .lk-w-pic { display: block; width: 34px; height: 34px; }
+.md .lk-w-pic svg { width: 100%; height: 100%; }
+.md .lk-w-checks { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; font-weight: 700; color: #7A6B52; }
+.md .lk-w-chk { display: inline-flex; align-items: center; gap: 5px; transition: color .2s; }
+.md .lk-w-chk i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #CBB99D; background: #fff; transition: background .2s, border-color .2s, transform .3s cubic-bezier(.3, 1.8, .5, 1); }
+.md .lk-w-chk.on { color: var(--leaf, #2E8B57); }
+.md .lk-w-chk.on i { background: var(--leaf, #2E8B57); border-color: #15100A; transform: scale(1.15); box-shadow: inset 0 0 0 2px #fff; }
+.md .lk-w-sheet { flex: 1 1 0; min-height: 64px; overflow-y: auto; padding: 8px 10px; border-radius: 14px; border: 1.5px solid var(--edge, #E3D8C3); background: #FFFDF6 repeating-linear-gradient(transparent 0 27px, #EFE6D4 27px 28px); transform-origin: 50% 100%; }
+.md .lk-w-sheet.fold { animation: lk-w-fold .7s cubic-bezier(.5, 0, .7, .4) forwards; }
+@keyframes lk-w-fold { 60% { transform: scaleY(.15) scaleX(.6); opacity: 1 } 100% { transform: translateY(-40px) scaleY(.05) scaleX(.3); opacity: 0 } }
+.md .lk-w-empty { color: #A8977B; font-size: 13.5px; font-weight: 700; padding: 4px 2px; }
+.md .lk-w-rv { margin: 0 0 6px; padding: 6px 9px; border-radius: 10px; background: #fff; animation: lk-w-in .3s ease both; }
+.md .lk-w-rv .src { font-size: 16px; } .md .lk-w-rv .ru { font-size: 12px; } .md .lk-w-rv .note { font-size: 12.5px; }
+.md .rv .note .unk { display: block; color: #8A6A1A; }
+@keyframes lk-w-in { from { transform: translateY(10px); opacity: 0 } }
+.md .lk-w-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.md .lk-w-count { font-size: 12.5px; font-weight: 800; color: #7A6B52; }
+.md .lk-w-done { padding: 7px 16px; font-size: 14px; border-radius: 12px; }
+.md .lk-w-done.ready { background: var(--leaf, #2E8B57); animation: lk-w-ring 1.2s ease-in-out infinite; }
+@keyframes lk-w-ring { 50% { box-shadow: 0 4px 0 rgb(var(--shadow) / .25), 0 0 0 6px rgb(46 139 87 / .3) } }
+.md .lk-w-line { display: flex; gap: 6px; align-items: stretch; }
+.md .lk-w-line.short .lk-w-field { border-color: var(--ruby, #E01A3C); }
+.md .lk-w-field { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; padding: 6px 10px; border-radius: 12px; border: 2px solid #15100A; background: #fff; font: 700 18px/1.2 var(--f-ka, 'Noto Sans Georgian', sans-serif); overflow-x: auto; white-space: nowrap; }
+.md .lk-w-caret { width: 2px; height: 22px; margin-left: 1px; background: var(--ruby, #E01A3C); animation: lk-w-blink 1s steps(2) infinite; }
+@keyframes lk-w-blink { 50% { opacity: 0 } }
+.md .lk-w-send { width: 48px; flex: none; padding: 0; border-radius: 12px; border: 2px solid #15100A; background: var(--gold-fill, #F5B820); color: #15100A; display: flex; align-items: center; justify-content: center; }
+.md .lk-w-send:disabled { opacity: .4; }
+.md .lk-w-bank { display: flex; gap: 6px; align-items: center; }
+.md .lk-w-tiles { display: flex; gap: 5px; overflow-x: auto; padding: 2px 0 4px; scrollbar-width: none; }
+.md .lk-w-bank.fold .lk-w-tiles { display: none; }
+.md .lk-w-tile { flex: none; padding: 4px 9px !important; }
+.md .lk-w-tile .tr { font-size: 10px; }
+.md .lk-w-open { padding: 6px 12px; border-radius: 10px; border: 1.5px dashed #CBB99D; background: #FFFDF6; font-weight: 800; font-size: 13px; color: #7A6B52; }
+.md .lk-w-more { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; padding: 14px; border-radius: 18px 18px 0 0; background: #FDFAEF; border-top: 2px solid #15100A; box-shadow: 0 -6px 20px rgb(21 16 10 / .15); display: flex; flex-direction: column; gap: 10px; font-weight: 800; animation: lk-w-up .35s cubic-bezier(.25, 1.2, .45, 1) both; }
+.md .lk-w-more > div { display: flex; gap: 8px; } .md .lk-w-more .cta { flex: 1; }
+@keyframes lk-w-up { from { transform: translateY(100%) } }
+.md .lk-w-env { position: absolute; left: 50%; top: 40%; width: 120px; margin-left: -60px; z-index: 9; pointer-events: none; animation: lk-w-fly 1.3s cubic-bezier(.5, 0, .6, 1) .5s both; }
+@keyframes lk-w-fly { 0% { transform: scale(.3); opacity: 0 } 25% { transform: scale(1); opacity: 1 } 70% { transform: translate(0, -20px) rotate(-6deg) } 100% { transform: translate(140px, -320px) rotate(18deg) scale(.4); opacity: 0 } }
+.md .lk-w-end { position: absolute; left: 0; right: 0; bottom: 0; z-index: 11; display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.md .lk-w-end b { font-size: 18px; } .md .lk-w-end span { color: #7A6B52; font-weight: 700; font-size: 13.5px; }
+
+/* ───── клавиатура ───── */
+.md .lk-kbd { --lk-kh: clamp(34px, 6.4dvh, 44px); flex: none; padding: 4px 0 2px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.md .lk-kbd.off { opacity: .35; pointer-events: none; }
+.md .lk-krow { display: flex; gap: 3px; margin-bottom: 3px; }
+.md .lk-key { flex: 1; min-width: 0; height: var(--lk-kh); padding: 0; border-radius: 8px; border: 1.5px solid #15100A; background: #FFFDF4; color: #15100A; box-shadow: 2px 2px 0 #15100A; font: 700 18px var(--f-ka, 'Noto Sans Georgian', sans-serif); transition: transform 60ms; }
+.md .lk-key.on, .md .lk-key:active { transform: translate(2px, 2px); box-shadow: none; background: #FFF1C2; }
+.md .lk-key.lk-krare { background: #F4EBD9; }
+.md .lk-kfn { flex: 1.5; display: flex; align-items: center; justify-content: center; gap: 4px; background: #EFE6D4; font: 800 12px var(--f-ui, Manrope, sans-serif); }
+.md .lk-kspace { flex: 3; }
+.md .lk-kdone { flex: 2.4; background: var(--navy, #1B5FB0); color: #FBF6EC; }
+.md .chat ~ textarea.kbd-on { caret-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .md .lk-w-sheet.fold, .md .lk-w-env, .md .lk-w-caret, .md .lk-w-done.ready { animation: none; }
+}

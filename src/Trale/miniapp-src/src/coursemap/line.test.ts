@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import { PART_SKILLS } from '../course/skills'
 import { buildLine, COURSE_LINE, FALLBACK_STATION, PART_TITLES, modulesBeforeExam, ownStationOf, reachableModules, STOP_MAX, stationOfModule, stationsOf, stopSizes, withPassedExams } from './line'
 import { hasPartArt, hasStationArt, partArtSvg } from './stationArt'
+import { B1_MODULE_IDS as B1_IDS } from '../lessonkit/modules'
 
 // Список модулей берём из настоящего реестра бэкенда: появится новый модуль — тест проверит, что он виден с карты.
 const registry: string = readFileSync(`${(globalThis as any).process.cwd()}/../MiniApp/ModuleRegistry.cs`, 'utf8')
@@ -59,22 +60,23 @@ describe('линия курса из каталога', () => {
     expect(stationOfModule(line, 'brand-new')).toBeNull()
   })
 
-  it('десять станций по лестнице и четыре рубежа; большие станции идут несколькими остановками', () => {
+  it('одиннадцать станций по лестнице и четыре рубежа; большие станции идут несколькими остановками', () => {
     const { line } = buildLine(catalogOf(REGISTRY_IDS), {})
-    expect([...new Set(stationsOf(line).map((s) => s.program))]).toEqual(['read', 'meet', 'day', 'city', 'past', 'plans', 'before', 'if', 'say', 'mind'])
+    expect([...new Set(stationsOf(line).map((s) => s.program))]).toEqual(['read', 'meet', 'day', 'city', 'past', 'plans', 'before', 'like', 'if', 'say', 'mind'])
     expect(line.filter((x) => x.kind === 'exam').map((x) => (x as any).code)).toEqual(['A1', 'A2', 'B1', 'B2'])
     expect(line.map((x) => x.kind === 'exam' ? x.code : x.id)).toEqual(['start',
       'read', 'read-2', 'read-3', 'meet', 'meet-2', 'meet-3', 'meet-4', 'day', 'day-2', 'A1',
       'city', 'city-2', 'city-3', 'past', 'past-2', 'past-3', 'plans', 'plans-2', 'plans-3', 'plans-4', 'A2',
-      'before', 'if', 'B1', 'say', 'mind', 'B2'])
+      'before', 'before-2', 'before-3', 'like', 'like-2', 'like-3', 'if', 'if-2', 'if-3', 'B1', 'say', 'mind', 'B2'])
     expect(stationsOf(line).map((s) => s.title)).toEqual([
       'Все 33 буквы', 'Первые слова', 'Кафе и улица', 'Привет и имя', 'Страна и работа', 'Семья и о себе', 'numbers', 'Утро и часы', 'Еда и выходные',
       'city', 'city-food', 'city-home', 'past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor',
-      'Как было раньше', 'Если бы…', 'Говорят, что…', 'Моё мнение'])
+      'before-child', 'before-suddenly', 'before-road', 'like-taste', 'like-feel', 'like-gift', 'if-then', 'if-dream', 'if-why',
+      'Говорят, что…', 'Моё мнение'])
     // номер на кружке идёт по всей линии; грузинская подпись и «что я смогу» — от станции
-    expect(stationsOf(line).map((s) => s.n)).toEqual(Array.from({ length: 23 }, (_, i) => i + 1))
+    expect(stationsOf(line).map((s) => s.n)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1))
     expect(stationsOf(line).filter((s) => s.program === 'city').map((s) => s.ka)).toEqual(['ქალაქი', 'ქალაქი', 'ქალაქი'])
-    expect(COURSE_LINE.length).toBe(14)
+    expect(COURSE_LINE.length).toBe(15)
   })
 
   it('на остановке 10–15 уроков: модуль режется ровно, без огрызков; уроки и их порядок прежние', () => {
@@ -177,18 +179,38 @@ describe('линия курса из каталога', () => {
   })
 
   it('станция без своих уроков строится одной остановкой, её старые темы открыты; пройденной она не считается', () => {
-    const { line } = buildLine(catalogOf(REGISTRY_IDS), { imperfect: [1, 2, 3, 4, 5, 6] })
+    // модулей B1 в каталоге ещё нет: станции B1 стоят со старыми темами
+    const noB1 = REGISTRY_IDS.filter((m) => !B1_IDS.includes(m.id))
+    const { line } = buildLine(catalogOf(noB1), { imperfect: [1, 2, 3, 4, 5, 6] })
     const before = stationsOf(line).find((s) => s.id === 'before')!
     expect(before).toMatchObject({ state: 'building', program: 'before', title: 'Как было раньше', done: 0, total: 1, lessons: [] })
     expect(before.exits.map((x) => x.id)).toEqual(['imperfect', 'verbs-of-movement'])
     expect(before.exits[0]).toMatchObject({ done: 6, total: 6 })
+    // новая станция «Нравится и нужно»: без своих модулей на улице «Для себя или для кого-то», «Если бы…» — без неё
+    expect(stationsOf(line).find((s) => s.id === 'like')).toMatchObject({ state: 'building', title: 'Нравится и нужно', ka: 'მომწონს', lessons: [] })
+    expect(stationsOf(line).find((s) => s.id === 'like')!.exits.map((x) => x.id)).toEqual(['version-vowels'])
+    expect(stationsOf(line).find((s) => s.id === 'if')!.exits.map((x) => x.id)).toEqual(['conditionals'])
+    // станция без единого модуля в каталоге — одна пустая остановка, карта не ломается
+    const bare = buildLine(catalogOf(noB1.filter((m) => m.id !== 'version-vowels')), {}).line
+    expect(stationsOf(bare).find((s) => s.id === 'like')).toMatchObject({ state: 'building', lessons: [], exits: [], done: 0, total: 1 })
+  })
+
+  it('модули B1 встают на свои станции по три, по порядку плана B1; частично собранный уровень не ломает линию', () => {
+    expect(COURSE_LINE.flatMap((d) => ('exam' in d ? [] : d.main)).filter((id) => B1_IDS.includes(id))).toEqual(B1_IDS)
+    expect(ownStationOf('before-child')).toBe('before')
+    expect(ownStationOf('like-gift')).toBe('like')
+    expect(ownStationOf('if-why')).toBe('if')
+    // готов только первый модуль: «Как было раньше» — одна остановка со своими уроками, старые темы ушли с улицы
+    const one = REGISTRY_IDS.filter((m) => !B1_IDS.includes(m.id) || m.id === 'before-child')
+    const before = stationsOf(buildLine(catalogOf(one), {}).line).filter((s) => s.program === 'before')
+    expect(before.map((s) => [s.state, s.total, s.exits.length])).toEqual([['open', 15, 0]])
   })
 
   it('стенд: сданный рубеж закрывает станции до арки, «кроме последнего урока» оставляет один урок', () => {
     const cat = catalogOf(REGISTRY_IDS)
     const a2 = buildLine(cat, {}, { passedExams: ['A2'] }).line
     expect(a2.filter((x) => x.kind === 'exam').map((x) => (x as any).passed)).toEqual([true, true, false, false])
-    expect(stationsOf(a2).map((s) => s.done === s.total)).toEqual([...Array(19).fill(true), false, false, false, false])
+    expect(stationsOf(a2).map((s) => s.done === s.total)).toEqual([...Array(19).fill(true), ...Array(11).fill(false)])
     const forced = buildLine(cat, {}, { forced: { 'day-2': { except: 'my-day:30' } } }).line
     const day = stationsOf(forced).find((s) => s.id === 'day-2')!
     expect(day.done).toBe(14)

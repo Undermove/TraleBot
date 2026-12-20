@@ -40,7 +40,7 @@ const OLD = LEVELS.flatMap((l) => l.steps.flatMap((s) => [...s.ids, ...(s.old ??
 describe('реестры: модули A2 на общем наборе вписаны заранее', () => {
   it('порядок курса и описания', () => {
     expect(A2_MODULE_IDS).toEqual(KIT)
-    expect(COURSE_ORDER.slice(-8)).toEqual(KIT)
+    expect(COURSE_ORDER.slice(-17, -9)).toEqual(KIT)
     for (const m of A2_MODULES) {
       expect(m.parts).toHaveLength(3)
       expect(MODULE_SECTIONS[m.id].map((s) => s.from)).toEqual([1, 6, 11])

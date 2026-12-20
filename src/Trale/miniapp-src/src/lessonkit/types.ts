@@ -1,7 +1,8 @@
 // Подписи общего набора уроков-игр. Читать вместе с README.md.
-import type { ModuleData, Word } from './data'
+import type { ModuleData, Word, StoryDef, StoryQ, StoryLine, StoryFrame, StoryTiming, StoryVoice } from './data'
+import type { CheckDef } from './write'
 
-export type { ModuleData, Word }
+export type { ModuleData, Word, StoryDef, StoryQ, StoryLine, StoryFrame, StoryTiming, StoryVoice, CheckDef }
 
 export type Done = () => void
 /** Подпись раунда в смеси: «Раунд 2 из 5». */
@@ -200,6 +201,18 @@ export interface EpisodeActions {
   place(id: string, x: number, y: number): void
   fx(id: string, cls: string): void
   night(on: boolean): void
+  /* ───── ходы B1 ───── */
+  /** Сцена уходит в сепию («тогда», on = true) или возвращает цвет («сейчас»). С hint — по нажатию ученика на кадр. */
+  sepia(on: boolean, hint?: string): Promise<void>
+  /** Ученик тянет слово пальцем — оно растягивается в полосу: «длилось, подолгу». */
+  stretch(hint: string): Promise<void>
+  /** Ученик жмёт на слово — оно вспыхивает и встаёт булавкой: «случилось разом». */
+  flash(hint: string): Promise<void>
+  /** Ученик меняет букву номер i (или кусочек длиной o.len) на piece — выбирает из плиток o.choice и прилепляет.
+   *  Третьим параметром можно дать просто подсказку строкой. */
+  swapAt(i: number, piece: string, o?: string | { to?: string; toRu?: string; toA?: string; hint?: string; choice?: string[]; why?: Record<string, string>; len?: number }): Promise<void>
+  /** Две половинки фразы склеиваются кусочком (თუ, რომ, იმიტომ, რომ) — или, со строкой, хвост прилипает к концу слова. */
+  join(o: { left: string; right: string; glue: string; to?: string; toRu?: string; toA?: string; hint?: string } | string, hint?: string, more?: { to?: string; toRu?: string; toA?: string }): Promise<void>
 }
 export interface EpisodeDef {
   title: string
@@ -230,6 +243,8 @@ export interface TalkOpts {
   review?: (text: string) => HTMLElement[]
   rules?: ReviewRules
   placeholder?: string
+  /** 'ka' — «Написать самому» открывает грузинскую клавиатуру набора, а не системную (B1). */
+  kbd?: 'ka' | null
 }
 export interface ReviewRules {
   /** Ошибка → [как надо, почему, тема]. */
@@ -245,6 +260,44 @@ export interface ReviewRules {
   /** Фраза в конце разбора, когда ошибок нет. */
   praise?: string
   verbsHint?: string
+  /** B1: незнакомое слово (нет ни в ru, ни в fix) не ругать — «это слово я не знаю — проверь сам», балл не снимать.
+   *  В writeLevel включено по умолчанию; в A2 выключено (поведение A2 не меняется). */
+  soft?: boolean
+  /** B1, writeLevel: готовые предложения, которые проходят чек-лист (их набирает автоигрок, их проверяет тест). */
+  sample?: string[]
+}
+
+/* ───────── B1: история на слух и «Пишу сам» ───────── */
+export interface StoryOpts {
+  story: StoryDef
+  /** Ступень поддержки: 1 — комикс с переводом, 2 — без перевода, 3 — картинки и голос, 4 — по порядку на верёвке, 5 — голосовое. */
+  level: 1 | 2 | 3 | 4 | 5
+  /** Вопросы после прослушивания (line — какая реплика отвечает). */
+  qs: StoryQ[]
+  /** Ступень 5: сколько раз можно включить голосовое (по умолчанию 3). */
+  replay?: number
+  lbl?: Lbl
+}
+export interface WriteOpts {
+  /** Тема по-русски: «Где ты жил?». */
+  topic: string
+  /** Вопрос Нино: ключ фразы модуля (звук и перевод из данных) или { ka, ru, a }. */
+  ask: string | { ka: string; ru: string; a?: string }
+  /** 2–4 картинки темы: ключи иконок модуля или SVG-строки. */
+  pics?: string[]
+  /** Сколько предложений просим. */
+  min: number
+  /** Чек-лист «что обязано быть». */
+  need: CheckDef[]
+  /** Правила разбора (review из talk.ts); rules.sample — готовые предложения для автоигрока и теста. */
+  rules: ReviewRules
+  /** Банк слов над клавиатурой (нажатие вставляет слово целиком). */
+  bank?: string[]
+  /** Банк свёрнут под кнопкой «Слова» (уроки 6–10). */
+  fold?: boolean
+  /** Больше скольких предложений не брать (по умолчанию 5). */
+  max?: number
+  lbl?: Lbl
 }
 
 /* ───────── повторение ───────── */
@@ -267,6 +320,11 @@ export interface RecallApi {
   cityFood: Record<'counter' | 'price' | 'cheap' | 'wantBuy', (opts?: Record<string, unknown>) => RecallStep>
   /** Готовые шаги «Моего дня» на его материале и записях. */
   myDay: Record<'order' | 'hand' | 'truth' | 'meShe', (opts?: Record<string, unknown>) => RecallStep>
+  /** B1: разминки из A2 одной строкой — один раунд родной механики (без opts — раунд из RECALL модуля). */
+  pastYesterday: Record<'stamp' | 'trail', (opts?: Record<string, unknown>) => RecallStep>
+  plansTomorrow: Record<'timeline' | 'week', (opts?: Record<string, unknown>) => RecallStep>
+  plansRequests: Record<'do' | 'queue', (opts?: Record<string, unknown>) => RecallStep>
+  plansDirections: Record<'house' | 'flick', (opts?: Record<string, unknown>) => RecallStep>
 }
 
 /** Новая механика модуля: получает набор (свой или чужой — слова и записи будут её модуля) и отдаёт функцию-шаг. */
@@ -345,6 +403,10 @@ export interface Kit {
   episode(stage: HTMLElement, ep: EpisodeDef, done: Done): void
   talkGame(o: TalkOpts): void
   review(text: string, rules: ReviewRules): HTMLElement[]
+  /** B1: история на слух — пять ступеней поддержки (story.ts). */
+  storyListen(stage: HTMLElement, o: StoryOpts, done: Done): void
+  /** B1: «Пишу сам» — свои предложения на грузинской клавиатуре, разбор правилами (write.ts). */
+  writeLevel(stage: HTMLElement, o: WriteOpts, done: Done): void
 
   /** Шаги с меткой механики: S.catchLevel({ pool, rounds }) — то же, что (s, d) => catchLevel(s, o, d). */
   S: {
@@ -360,6 +422,8 @@ export interface Kit {
     handRounds(o: HandOpts): Step
     readLevel(o: ReadOpts): Step
     episode(ep: EpisodeDef): Step
+    storyListen(story: StoryDef, level: StoryOpts['level'], qs: StoryQ[], o?: Pick<StoryOpts, 'replay'>): Step
+    writeLevel(o: WriteOpts): Step
     mix(parts: Part[]): Step
     /** Своя механика: S.of('stampLevel', stampLevel, opts). */
     of<O>(name: string, fn: (stage: HTMLElement, opts: O, done: Done) => void, opts: O): Step
@@ -372,6 +436,8 @@ export interface Kit {
     nino(step: NinoStepDef, chat: HTMLElement): Part
     truth(o: Omit<TruthOpts, 'rounds'>): Part
     hand(o?: Omit<HandOpts, 'rounds'>): Part
+    storyListen(story: StoryDef, level: StoryOpts['level'], qs: StoryQ[], o?: Pick<StoryOpts, 'replay'>): Part
+    writeLevel(o: Omit<WriteOpts, 'lbl'>): Part
     /** Своя механика с параметром lbl: P.of('stampLevel', stampLevel, opts). */
     of<O>(name: string, fn: (stage: HTMLElement, opts: O, done: Done) => void, opts: O): Part
   }
