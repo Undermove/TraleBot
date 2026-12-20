@@ -324,7 +324,7 @@ const wouldLevel = (kit: Kit) => (stage: HTMLElement, o: WouldOpts, done: () => 
 
   // ── пузыри: всплывают снизу и встают; если долго не ловить — улетают и приходят заново ──
   function bubbles(s: Sit) {
-    buildEl.hidden = true; poolEl.hidden = false
+    buildEl.hidden = true; poolEl.hidden = false; arena.classList.remove('build')
     const right = shuffle(s.good)[0]
     const opts = shuffle([right, ...shuffle(s.bad).slice(0, 2)])
     poolEl.replaceChildren(...opts.map((k, j) => {
@@ -371,7 +371,7 @@ const wouldLevel = (kit: Kit) => (stage: HTMLElement, o: WouldOpts, done: () => 
 
   // ── сборка: слова по порядку, засчитывается любой верный ответ ──
   function buildRound(s: Sit) {
-    poolEl.hidden = true; buildEl.hidden = false
+    poolEl.hidden = true; buildEl.hidden = false; arena.classList.add('build')
     const goods = s.good.filter((k) => tokens(kit, k).every((t) => s.tiles!.includes(t)))
     const target = goods[0]
     const picked: string[] = []

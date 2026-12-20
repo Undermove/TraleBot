@@ -120,3 +120,13 @@
 .md .idr-build[hidden], .md .idr-pool[hidden] { display: none; }
 /* поле игры забирает всю высоту шага (общее правило .stage.fill > * { flex: none } сильнее простого класса) */
 .md .stage.fill > .idr-sky, .md .stage.fill > .idr-arena { flex: 1 1 auto; }
+/* сборка ответа: облако и Бомбора уходят в угол, словам — почти всё поле */
+.md .idr-arena.build .idr-dreamcloud { width: 24%; }
+.md .idr-arena.build .idr-dreamcloud::after { display: none; }
+.md .idr-arena.build .idr-pup { height: 30%; max-height: 130px; left: 2%; }
+.md .idr-pup { max-height: 200px; }
+.md .idr-arena.build .idr-build { left: 28%; right: 3%; width: auto; top: 4%; bottom: 4%; }
+.md .idr-arena.build .idr-tiles { flex: 1 1 auto; min-height: 0; }
+.md .idr-arena.build .idr-tile { padding: 4px 7px 3px; }
+.md .idr-arena.build .idr-tile b { font-size: 14px; }
+.md .idr-arena.build .idr-send { flex: none; min-height: 42px; padding: 8px 12px; margin-top: auto; }
