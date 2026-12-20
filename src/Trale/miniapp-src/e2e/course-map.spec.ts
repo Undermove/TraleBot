@@ -211,6 +211,18 @@ test('карта: станция показывает настоящий про�
   await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-open', 'cmap-station-day', 'cmap-street-before']))
 })
 
+// Тап по станции, у которой уже стоит транспорт, ведёт внутрь — как кнопка карточки; раньше станция только подпрыгивала.
+test('карта: тап по станции, где стоит транспорт, открывает её улицу', async ({ page }) => {
+  const { taps } = await setup(page)
+  await openMap(page)
+  expect(await map(page, 'at')).toBe('meet')
+  await idle(page)
+  const here = await map<[number, number]>(page, 'puck', 'meet')
+  await page.mouse.click(here[0], here[1])
+  await expect(page.getByTestId('course-street')).toBeVisible()
+  await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-tapin-meet', 'cmap-street-meet']))
+})
+
 // Тап, который iOS не превращает в click (палец съехал на несколько точек, или тап пришёл, пока камера ещё едет):
 // карта читает тап из pointerdown/pointerup сама. Табличка точки тоже ведёт к своей точке. Карточка говорит, чему научит точка.
 test('карта: тап со сдвигом пальца и во время езды попадает в точку; табличка ведёт к своей точке', async ({ page }) => {
@@ -305,6 +317,25 @@ test('улица: дом открывает настоящий урок, пос�
   expect(await state(page, 'city')).toMatchObject({ done: 2, total: 2 })
 
   await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-street-city', 'cmap-lesson-city']))
+})
+
+// «Назад» посреди занятия, начатого с улицы, возвращает к домикам станции, а не на стартовый экран урока.
+test('«Назад» из занятия — на улицу станции, к домикам', async ({ page }) => {
+  await setup(page)
+  await openMap(page)
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
+  await idle(page)
+  await page.getByTestId('course-map-go').click()
+  await expect(page.getByTestId('course-street')).toBeVisible()
+  await idle(page)
+  await page.getByTestId('course-house-1').click({ force: true })
+  await page.getByTestId('course-house-1').click({ force: true })
+  await page.getByRole('button', { name: /к практике/i }).click()
+  await expect(page.getByRole('button', { name: 'სახლში' })).toBeVisible()
+  await page.evaluate(() => (window as any).__back.handler())
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  await expect(page.getByTestId('course-street')).toBeVisible()
+  await expect(page.getByRole('button', { name: /к практике/i })).toHaveCount(0)
 })
 
 // Карта не говорит «строим», «скоро», «в разработке», «экзамен готовится» и не ставит краны с лесами: раздел есть — и есть.
