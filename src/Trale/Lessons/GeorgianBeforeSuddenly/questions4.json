@@ -1,0 +1,88 @@
+{
+  "lesson_id": "before-suddenly-4",
+  "title": "Спал и писал — მეძინა · ვწერდი",
+  "lexicon": [
+    {
+      "lemma": "მეძინა",
+      "ru": "я спал (подолгу)"
+    },
+    {
+      "lemma": "ვწერდი",
+      "ru": "я писал (подолгу)"
+    },
+    {
+      "lemma": "წერილს ვწერდი",
+      "ru": "я писал письмо"
+    },
+    {
+      "lemma": "ვჭამდი",
+      "ru": "я ел (подолгу)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "bsud4_q01",
+      "lemma": "მეძინა",
+      "question": "Что значит «მეძინა»?",
+      "options": [
+        "я спал",
+        "я писал",
+        "я ел"
+      ],
+      "answer_index": 0,
+      "explanation": "«მეძინა» (мэдзина) — я спал.",
+      "tags": [
+        "before-suddenly"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bsud4_q02",
+      "lemma": "წერილს ვწერდი",
+      "question": "Как сказать «я писал письмо»?",
+      "options": [
+        "წერილს ვწერდი",
+        "წიგნს ვკითხულობდი",
+        "წერილს ვჭამდი"
+      ],
+      "answer_index": 0,
+      "explanation": "«წერილს ვწერდი» (ц’эрилс вц’эрди) — писал письмо.",
+      "tags": [
+        "before-suddenly"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bsud4_q03",
+      "lemma": "ვწერდი",
+      "question": "Что значит «ვწერდი»?",
+      "options": [
+        "я писал",
+        "я читал",
+        "я смотрел"
+      ],
+      "answer_index": 0,
+      "explanation": "«ვწერდი» (вц’эрди) — писал, подолгу.",
+      "tags": [
+        "before-suddenly"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bsud4_q04",
+      "lemma": "ვჭამდი",
+      "question": "Что значит «ვჭამდი»?",
+      "options": [
+        "я ел",
+        "я пил",
+        "я спал"
+      ],
+      "answer_index": 0,
+      "explanation": "«ვჭამდი» (вч’амди) — ел, подолгу.",
+      "tags": [
+        "before-suddenly"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

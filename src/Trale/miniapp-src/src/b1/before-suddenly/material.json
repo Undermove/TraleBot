@@ -1,0 +1,909 @@
+{
+ "from": "b1-plan.md, раздел 17.2 (before-suddenly), с учётом «Проверки 20.12» (ka-check-b1/17.2.tsv: ციოდა вместо ცივოდა, ✖ снятые проверкой — ✔п); строки ✖ не взяты. repo — строки из таблиц материала соседних модулей (копией). compose — составные фразы модуля (⚑): каждое слово из rows или repo.",
+ "rows": [
+  {
+   "ka": "უცებ",
+   "ru": "вдруг",
+   "status": "✔",
+   "source": "[Tatoeba #8479980](https://tatoeba.org/en/sentences/show/8479980): «უცებ მან შეწყვიტა საუბარი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მაგრამ",
+   "ru": "но",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions7.json (в составе фразы) ; [Tatoeba #8464113](https://tatoeba.org/en/sentences/show/8464113): «მაგრამ რატომ?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ამ დროს",
+   "ru": "в это время",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მერე",
+   "ru": "потом",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastYesterday/questions5.json ; [Tatoeba #8491285](https://tatoeba.org/en/sentences/show/8491285): «და რა მერე?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დარეკა",
+   "ru": "позвонил",
+   "status": "✔",
+   "source": "verbs.json: რეკავს · aorist · он ; src/Trale/Lessons/GeorgianPastWho/questions14.json ; [Tatoeba #8465872](https://tatoeba.org/en/sentences/show/8465872): «ტომმა არ დარეკა პოლიციაში.»"
+  },
+  {
+   "ka": "ტელეფონმა დარეკა",
+   "ru": "зазвонил телефон",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «ზაფხულის ერთ მშვენიერ დილას ტელეფონმა დარეკა.»; Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «ამ დროს ოფისის ტელეფონმა დარეკა.»"
+  },
+  {
+   "ka": "ტელეფონი",
+   "ru": "телефон",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetTriples/questions2.json (+6) ; [Tatoeba #8479347](https://tatoeba.org/en/sentences/show/8479347): «ტელეფონი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მოვიდა",
+   "ru": "пришёл",
+   "status": "✔",
+   "source": "verbs.json: მოდის · aorist · он ; src/Trale/Lessons/GeorgianFutureTense/questions5.json (+14) ; [Tatoeba #8470768](https://tatoeba.org/en/sentences/show/8470768): «ვიღაც მოვიდა.»"
+  },
+  {
+   "ka": "ნინო მოვიდა",
+   "ru": "Нино пришла",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPastWho/questions5.json"
+  },
+  {
+   "ka": "დაიწყო",
+   "ru": "начал(ся)",
+   "status": "✔",
+   "source": "verbs.json: იწყებს · aorist · он (+1) ; src/Trale/Lessons/GeorgianAorist/questions.json (в составе фразы) ; [Tatoeba #13059677](https://tatoeba.org/en/sentences/show/13059677): «მან დაიწყო ტირილი»"
+  },
+  {
+   "ka": "წვიმა დაიწყო",
+   "ru": "начался дождь",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «გაკვეთილების შემდეგ წვიმა დაიწყო.»; «…წვიმა დაიწყო, სახურავზე დაცემული წვეთების ხმა…»"
+  },
+  {
+   "ka": "წვიმა",
+   "ru": "дождь",
+   "status": "✔",
+   "source": "план A2 (past-weekend): src/Trale/Lessons/GeorgianConditionals/questions2.json ; [Tatoeba #8190508](https://tatoeba.org/en/sentences/show/8190508): «წვიმა შეწყდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "წვიმს",
+   "ru": "идёт дождь",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json ; [Tatoeba #8463771](https://tatoeba.org/en/sentences/show/8463771): «წვიმს?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მოხდა",
+   "ru": "случилось",
+   "status": "✔",
+   "source": "план A2 (past-who):  ; [Tatoeba #14051314](https://tatoeba.org/en/sentences/show/14051314): «რა მოხდა?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რა მოხდა?",
+   "ru": "что случилось?",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWho/questions10.json (+1) ; [Tatoeba #14051314](https://tatoeba.org/en/sentences/show/14051314): «რა მოხდა?»"
+  },
+  {
+   "ka": "გაჩერდა",
+   "ru": "остановился",
+   "status": "✔",
+   "source": "verbs.json: ჩერდება · aorist · он ; [Tatoeba #8470486](https://tatoeba.org/en/sentences/show/8470486): «ავტობუსი უეცრად გაჩერდა.»"
+  },
+  {
+   "ka": "ავტობუსი გაჩერდა",
+   "ru": "автобус остановился",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: https://tatoeba.org/en/sentences/show/8470486: «ავტობუსი უეცრად გაჩერდა.»; Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz)"
+  },
+  {
+   "ka": "ჩამოვარდა",
+   "ru": "упал (сверху)",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვაშლი ჩამოვარდა",
+   "ru": "яблоко упало",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დავინახე",
+   "ru": "я увидел",
+   "status": "✔",
+   "source": "verbs.json: ხედავს · aorist · я ; план A2 (past-weekend): verbs.json: ხედავს · aorist · я ; [Tatoeba #8460132](https://tatoeba.org/en/sentences/show/8460132): «მე დავინახე ის პირველად.»"
+  },
+  {
+   "ka": "დაინახა",
+   "ru": "он увидел",
+   "status": "✔",
+   "source": "verbs.json: ხედავს · aorist · он ; src/Trale/Lessons/GeorgianAorist/questions3.json (+4) ; [Tatoeba #8493458](https://tatoeba.org/en/sentences/show/8493458): «ტომმა დაინახა დათვი.»"
+  },
+  {
+   "ka": "ვნახე",
+   "ru": "я увидел",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWeekend/questions9.json ; [Tatoeba #13788910](https://tatoeba.org/en/sentences/show/13788910): «წითელი ვაშლი ვნახე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გავიგე",
+   "ru": "я услышал, узнал",
+   "status": "✔",
+   "source": "[Tatoeba #8467071](https://tatoeba.org/en/sentences/show/8467071): «გავიგე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვიპოვე",
+   "ru": "я нашёл",
+   "status": "✔",
+   "source": "verbs.json: პოულობს · aorist · я ; src/Trale/Lessons/GeorgianPlansDoctor/questions14.json ; [Tatoeba #12277674](https://tatoeba.org/en/sentences/show/12277674): «ვიპოვე უკვდავება.»"
+  },
+  {
+   "ka": "დავკარგე",
+   "ru": "я потерял",
+   "status": "✔",
+   "source": "verbs.json: კარგავს · aorist · я ; src/Trale/Lessons/GeorgianPlansDoctor/questions11.json ; [Tatoeba #12617600](https://tatoeba.org/en/sentences/show/12617600): «საათი დავკარგე.»"
+  },
+  {
+   "ka": "გაიღიმა",
+   "ru": "он улыбнулся",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_wikipedia_2021_300K: «რუმიმ გაიღიმა…»; Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «ამ კაცმა კეთილად გაიღიმა»"
+  },
+  {
+   "ka": "გაიცინა",
+   "ru": "он засмеялся",
+   "status": "✔¹",
+   "source": "[Tatoeba #8511164](https://tatoeba.org/en/sentences/show/8511164): «მან ნერვიულად გაიცინა.»"
+  },
+  {
+   "ka": "შემოვიდა",
+   "ru": "вошёл (сюда)",
+   "status": "✔",
+   "source": "verbs.json: შემოდის · aorist · он ; src/Trale/Lessons/GeorgianPlansDirections/questions11.json ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გავიდა",
+   "ru": "вышел",
+   "status": "✔",
+   "source": "verbs.json: გადის · aorist · он ; src/Trale/Lessons/GeorgianPlansDirections/questions4.json (+8) ; [Tatoeba #8090997](https://tatoeba.org/en/sentences/show/8090997): «დრო გავიდა.»"
+  },
+  {
+   "ka": "შევიდა",
+   "ru": "вошёл",
+   "status": "✔",
+   "source": "verbs.json: შედის · aorist · он ; src/Trale/Lessons/GeorgianPlansDirections/questions4.json (+10) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "კატამ შეჭამა",
+   "ru": "кот съел",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPastWho/questions6.json"
+  },
+  {
+   "ka": "ვსეირნობდი",
+   "ru": "я гулял",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «ერთხელ, ეზოში ვსეირნობდი და ღიღინი დავიწყე.»; Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz) (3)"
+  },
+  {
+   "ka": "ვისეირნე",
+   "ru": "я погулял",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «…მიღმა ვისეირნე.»; мн. ч. ვისეირნეთ ×6 (Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «მთელი დღე ვისეირნეთ.»)"
+  },
+  {
+   "ka": "ვამზადებდი",
+   "ru": "я готовил",
+   "status": "✔¹",
+   "source": "verbs.json: ამზადებს · imperfect · я"
+  },
+  {
+   "ka": "მეძინა",
+   "ru": "я спал",
+   "status": "✔¹",
+   "source": "[Tatoeba #11443421](https://tatoeba.org/en/sentences/show/11443421): «მიწაზე მეძინა.»"
+  },
+  {
+   "ka": "ეძინა",
+   "ru": "он спал",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPronounDeclension/questions.json"
+  },
+  {
+   "ka": "ვიჯექი",
+   "ru": "я сидел",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «გაქექილ სავარძელში ვიჯექი…»; Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz) (50+)"
+  },
+  {
+   "ka": "ვიდექი",
+   "ru": "я стоял",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «ამ საინტერესო ეტაპის წინ ვიდექი…»; Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz) (50+)"
+  },
+  {
+   "ka": "მივდიოდი",
+   "ru": "я шёл",
+   "status": "✔",
+   "source": "verbs.json: მიდის · imperfect · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json"
+  },
+  {
+   "ka": "ვკითხულობდი, როცა ტელეფონმა დარეკა",
+   "ru": "я читал, когда зазвонил телефон",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: ვკითხულობდი: https://tatoeba.org/en/sentences/show/8467195; ტელეფონმა დარეკა: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz); схема «шло, როცა + разовое»: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «ტკბილად მეძინა, როცა სანდრომ … ჩამოიღო»; Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «ქუჩაში მივდიოდი, როდესაც … ჩამიარა»"
+  },
+  {
+   "ka": "ვჭამდი, როცა ნინო მოვიდა",
+   "ru": "я ел, когда пришла Нино",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: ვჭამდი: https://tatoeba.org/en/sentences/show/8470826; «როცა მოვიდა»: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «აგენტი როცა მოვიდა…»; схема — см. строку выше"
+  },
+  {
+   "ka": "ვსეირნობდი, როცა წვიმა დაიწყო",
+   "ru": "я гулял, когда начался дождь",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: ვსეირნობდი: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz); წვიმა დაიწყო: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz); схема როცა: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz) «მეძინა, როცა…»"
+  },
+  {
+   "ka": "მეძინა, როცა დარეკა",
+   "ru": "я спал, когда он позвонил",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «ჯერ კიდე ტკბილად მეძინა, როცა სანდრომ … ჩამოიღო»; დარეკა: https://tatoeba.org/en/sentences/show/8465872"
+  },
+  {
+   "ka": "წიგნს ვკითხულობდი",
+   "ru": "я читал книгу",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «მე წიგნს ვკითხულობდი.»; Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «ყველანაირ წიგნს ვკითხულობდი.»"
+  },
+  {
+   "ka": "წერილს ვწერდი",
+   "ru": "я писал письмо",
+   "status": "✔¹",
+   "source": "[Tatoeba #7749500](https://tatoeba.org/en/sentences/show/7749500): «წერილს ვწერდი.»"
+  },
+  {
+   "ka": "ვახშამს ვამზადებდი",
+   "ru": "я готовил ужин",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: ვამზადებდი: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz) «გადაცემას ვამზადებდი…»; ვახშამს + ამზადებს: https://tatoeba.org/en/sentences/show/8500117 «…ამზადებს ვახშამს.»"
+  },
+  {
+   "ka": "ტელევიზორს ვუყურებდი",
+   "ru": "я смотрел телевизор",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «ერთ საღამოს დედასთან ერთად ტელევიზორს ვუყურებდი.»; Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz)"
+  },
+  {
+   "ka": "ტელევიზორი",
+   "ru": "телевизор",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCityHome/questions10.json ; [Tatoeba #2923174](https://tatoeba.org/en/sentences/show/2923174): «ჩართე ტელევიზორი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ქუჩაში მივდიოდი",
+   "ru": "я шёл по улице",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «დღეს ქუჩაში მივდიოდი, როდესაც…»; Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «ლონდონის ქუჩაში მივდიოდი, როცა უეცრად…»"
+  },
+  {
+   "ka": "მე დავდიოდი მთელი დღე და საშინლად დავიღალე",
+   "ru": "я ходил целый день и ужасно устал",
+   "status": "✔¹",
+   "source": "[Tatoeba #8460422](https://tatoeba.org/en/sentences/show/8460422): «მე დავდიოდი მთელი დღე და საშინლად დავიღალე.»"
+  },
+  {
+   "ka": "წიგნი,რომელსაც გუშინ მე ვკითხულობდი, იყო ძალიან საინტერესო",
+   "ru": "книга, которую я вчера читал, была очень интересной",
+   "status": "✔¹",
+   "source": "[Tatoeba #8467195](https://tatoeba.org/en/sentences/show/8467195): «წიგნი,რომელსაც გუშინ მე ვკითხულობდი, იყო ძალიან საინტერესო.»"
+  },
+  {
+   "ka": "ბიჭი გაიქცა, როდესაც მე დამინახა",
+   "ru": "мальчик убежал, когда увидел меня",
+   "status": "✔¹",
+   "source": "[Tatoeba #8482909](https://tatoeba.org/en/sentences/show/8482909): «ბიჭი გაიქცა , როდესაც მე დამინახა.»"
+  },
+  {
+   "ka": "მარი გაოგნდა",
+   "ru": "Мари была поражена",
+   "status": "✔¹",
+   "source": "[Tatoeba #6365083](https://tatoeba.org/en/sentences/show/6365083): «მარი გაოგნდა, როცა გაიგო, რომ ტომს თავის ბიძაშვილთან სექსი ჰქონდა.»"
+  },
+  {
+   "ka": "გაიქცა",
+   "ru": "убежал",
+   "status": "✔¹",
+   "source": "[Tatoeba #348067](https://tatoeba.org/en/sentences/show/348067): «რატომ გაიქცა?»"
+  },
+  {
+   "ka": "ბიჭი",
+   "ru": "мальчик",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAorist/questions.json (+3) ; [Tatoeba #8463932](https://tatoeba.org/en/sentences/show/8463932): «ბიჭი ვარ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "კარი",
+   "ru": "дверь",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCityHome/questions3.json (+3) ; [Tatoeba #8091127](https://tatoeba.org/en/sentences/show/8091127): «კარი წითელია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ფანჯარა",
+   "ru": "окно",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWho/questions12.json (+1) ; [Tatoeba #9549637](https://tatoeba.org/en/sentences/show/9549637): «ვინ დატოვა ფანჯარა ღია?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გაიღო",
+   "ru": "открылся",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_wikipedia_2021_300K: «კარი გაიღო და ოჩოკოჩი შემოვიდა.»; Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz) «დარბაზის კარი გაიღო»"
+  },
+  {
+   "ka": "კარზე დააკაკუნა",
+   "ru": "постучал в дверь",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «…ბინის კარზე დააკაკუნა.»; Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «მან ჩემს კარზე დააკაკუნა»"
+  },
+  {
+   "ka": "დააკაკუნა",
+   "ru": "постучал",
+   "status": "✔¹",
+   "source": "verbs.json: აკაკუნებს · aorist · он"
+  },
+  {
+   "ka": "ჩაი",
+   "ru": "чай",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions2.json (+14) ; [Tatoeba #13547177](https://tatoeba.org/en/sentences/show/13547177): «ჩაი გინდათ?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ყავა",
+   "ru": "кофе",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetFull/questions2.json (+13) ; [Tatoeba #13934400](https://tatoeba.org/en/sentences/show/13934400): «ყავა იყიდე?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ქუდი",
+   "ru": "шапка",
+   "status": "✔",
+   "source": "[Tatoeba #10361984](https://tatoeba.org/en/sentences/show/10361984): «ბიჭმა ქუდი მოიხსნა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ქარი",
+   "ru": "ветер",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetTriples/questions2.json ; [Tatoeba #13051256](https://tatoeba.org/en/sentences/show/13051256): «ქარი ქრის.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ჩიტი",
+   "ru": "птица",
+   "status": "✔",
+   "source": "[Tatoeba #8189621](https://tatoeba.org/en/sentences/show/8189621): «ჩიტი მღერის.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ჩაქრა",
+   "ru": "погас",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «…ჩაქრა ყველა ჩირაღდანი»; Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz)"
+  },
+  {
+   "ka": "შუქი",
+   "ru": "свет",
+   "status": "✔",
+   "source": "[Tatoeba #8804030](https://tatoeba.org/en/sentences/show/8804030): «შუქი მე ჩავრთე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შუქი ჩაქრა",
+   "ru": "погас свет",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «დაიწყო ზვიადმა გამოსვლა და უცებ, შუქი ჩაქრა.»; Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «ზუსტად იმ დროს შუქი ჩაქრა.»"
+  },
+  {
+   "ka": "ძალიან ციოდა",
+   "ru": "было очень холодно",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv (было «ძალიან ცივოდა» → ძალიან ციოდა): Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «იქ ძალიან ციოდა.»; Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «…გარეთ ძალიან ციოდა»; https://en.wiktionary.org/wiki/ცივა (этимология: формы ციოდა, ციოდეს)"
+  },
+  {
+   "ka": "ციოდა",
+   "ru": "было холодно",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv (было «ცივოდა» → ციოდა): https://tatoeba.org/en/sentences/show/3662959: «ციოდა.»; https://en.wiktionary.org/wiki/ცივა; Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «ისე ციოდა ორი დღე მაკანკალებდა»"
+  },
+  {
+   "ka": "ბნელოდა",
+   "ru": "было темно",
+   "status": "✔¹",
+   "source": "[Tatoeba #8491258](https://tatoeba.org/en/sentences/show/8491258): «მე მეშინოდა, იმიტომ რომ ძალინ ბნელოდა.»"
+  },
+  {
+   "ka": "თოვდა",
+   "ru": "шёл снег",
+   "status": "✔¹",
+   "source": "[Tatoeba #11753217](https://tatoeba.org/en/sentences/show/11753217): «დღეს თოვდა.»"
+  },
+  {
+   "ka": "წვიმდა",
+   "ru": "шёл дождь",
+   "status": "✔",
+   "source": "[Tatoeba #8463917](https://tatoeba.org/en/sentences/show/8463917): «გუშინ წვიმდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მზე ანათებდა",
+   "ru": "светило солнце",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_newscrawl_2016 (downloads.wortschatz-leipzig.de/corpora/kat_newscrawl_2016_1M.tar.gz): «მშვენიერი დილა იყო, მზე ანათებდა…»; Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «ზოგჯერ მზე ანათებდა.»"
+  },
+  {
+   "ka": "ანათებდა",
+   "ru": "светило",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat_wikipedia_2021_300K: «ამბობენ, რომ მზე მაშინ არ ანათებდა.»"
+  },
+  {
+   "ka": "ჩემი ტელეფონი რეკავს",
+   "ru": "мой телефон звонит",
+   "status": "✔¹",
+   "source": "[Tatoeba #8480768](https://tatoeba.org/en/sentences/show/8480768): «ჩემი ტელეფონი რეკავს.»"
+  },
+  {
+   "ka": "რეკავდა",
+   "ru": "звонил (долго)",
+   "status": "✔¹",
+   "source": "verbs.json: რეკავს · imperfect · он"
+  },
+  {
+   "ka": "ტელეფონი რეკავდა",
+   "ru": "телефон звонил",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat-ge_web_2019_300K: «დილის სამ საათზე ტელეფონი რეკავდა.»; «დემეს ტელეფონი გაუჩერებლად რეკავდა»"
+  },
+  {
+   "ka": "ნინომ დარეკა",
+   "ru": "Нино позвонила",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: схема «имя-მ + დარეკა»: https://tatoeba.org/en/sentences/show/8465872 «ტომმა არ დარეკა…», https://tatoeba.org/en/sentences/show/13942568 «ნინომ მოიგოს»"
+  },
+  {
+   "ka": "ვკითხულობდი, როცა ნინომ დარეკა",
+   "ru": "я читал, когда позвонила Нино",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: см. ვკითხულობდი, ნინომ დარეკა и схему როცა выше"
+  },
+  {
+   "ka": "ნინომ",
+   "ru": "Нино (кто сделал)",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWho/questions7.json (+1) ; [Tatoeba #13942568](https://tatoeba.org/en/sentences/show/13942568): «მინდა, რომ ნინომ მოიგოს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გავისეირნოთ?",
+   "ru": "погуляем?",
+   "status": "✔¹",
+   "source": "[Tatoeba #8491411](https://tatoeba.org/en/sentences/show/8491411): «გავისეირნოთ?»"
+  },
+  {
+   "ka": "ქუჩაში მივდიოდი, როცა წვიმა დაიწყო",
+   "ru": "я шёл по улице, когда начался дождь",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «ლონდონის ქუჩაში მივდიოდი, როცა უეცრად…»; წვიმა დაიწყო: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz)"
+  },
+  {
+   "ka": "აკეთებდი",
+   "ru": "ты делал",
+   "status": "✔",
+   "source": "verbs.json: აკეთებს · imperfect · ты ; [Tatoeba #7750161](https://tatoeba.org/en/sentences/show/7750161): «რას აკეთებდი?»"
+  },
+  {
+   "ka": "რას აკეთებდი?",
+   "ru": "что ты делал?",
+   "status": "✔¹",
+   "source": "[Tatoeba #7750161](https://tatoeba.org/en/sentences/show/7750161): «რას აკეთებდი?»"
+  },
+  {
+   "ka": "დავრეკე",
+   "ru": "я позвонил",
+   "status": "✔",
+   "source": "verbs.json: რეკავს · aorist · я ; план A2 (past-yesterday): verbs.json: რეკავს · aorist · я"
+  },
+  {
+   "ka": "კაფეში შევედი",
+   "ru": "я зашёл в кафе",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz): «საავადმყოფოდან წამოსული კაფეში შევედი…»"
+  },
+  {
+   "ka": "ჩაი დავლიე",
+   "ru": "я выпил чай",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPastYesterday/questions9.json"
+  },
+  {
+   "ka": "წავიკითხე",
+   "ru": "я прочитал",
+   "status": "✔",
+   "source": "verbs.json: კითხულობს · aorist · я ; src/Trale/Lessons/GeorgianAorist/questions6.json ; [Tatoeba #8483299](https://tatoeba.org/en/sentences/show/8483299): «მე წავიკითხე ორივე წიგნი.»"
+  },
+  {
+   "ka": "ჯერ",
+   "ru": "сначала",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastYesterday/questions10.json ; [Tatoeba #8091028](https://tatoeba.org/en/sentences/show/8091028): «ჯერ არაა დრო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რას აკეთებდი, როცა დავრეკე?",
+   "ru": "что ты делал, когда я позвонил?",
+   "status": "✔п",
+   "source": "ka-check-b1/17.2.tsv: რას აკეთებდი: https://tatoeba.org/en/sentences/show/7750161; დავრეკე: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz) «აეროპორტში დავრეკე…»; схема როცა — выше"
+  }
+ ],
+ "repo": [
+  {
+   "ka": "ვკითხულობ",
+   "ru": "",
+   "status": "repo",
+   "source": "a2/past-yesterday/material.json ← src/Trale/miniapp-src/src/myday/engine.ts"
+  },
+  {
+   "ka": "ვწერდი",
+   "ru": "я писал",
+   "status": "✔",
+   "source": "b1/before-child/material.json ← verbs.json: წერს · imperfect · я (+1) ; src/Trale/Lessons/GeorgianConditionals/questions6.json (+5) ; [Tatoeba #7749500](https://tatoeba.org/en/sentences/show/7749500): «წერილს ვწერდი.»"
+  },
+  {
+   "ka": "ვუყურებდი",
+   "ru": "я смотрел",
+   "status": "✔",
+   "source": "b1/before-child/material.json ← verbs.json: უყურებს · imperfect · я (+1) ; [Tatoeba #7749751](https://tatoeba.org/en/sentences/show/7749751): «სერიალს ვუყურებდი.»"
+  },
+  {
+   "ka": "ვჭამდი",
+   "ru": "я ел",
+   "status": "✔",
+   "source": "b1/before-child/material.json ← verbs.json: ჭამს · imperfect · я ; src/Trale/Lessons/GeorgianFutureTense/questions2.json (+1) ; [Tatoeba #8470826](https://tatoeba.org/en/sentences/show/8470826): «ტოკიოში მე ყოველ დღე ვჭამდი სუშის.»"
+  },
+  {
+   "ka": "როცა",
+   "ru": "когда (в рассказе)",
+   "status": "✔",
+   "source": "b1/before-child/material.json ← [Tatoeba #13048523](https://tatoeba.org/en/sentences/show/13048523): «რა გინდა იყო, როცა გაიზრდები?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გუშინ",
+   "ru": "вчера",
+   "status": "✔",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "საღამოს",
+   "ru": "вечером",
+   "status": "✔",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "დილით",
+   "ru": "утром",
+   "status": "✔",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "კატა",
+   "ru": "кот",
+   "status": "✔",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "კატამ",
+   "ru": "кот (кто сделал)",
+   "status": "✔",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "ყველი",
+   "ru": "сыр",
+   "status": "✔",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "გასაღები",
+   "ru": "ключ",
+   "status": "✔",
+   "source": "a2/city-home/material.json"
+  },
+  {
+   "ka": "ვაშლი",
+   "ru": "яблоко",
+   "status": "✔",
+   "source": "b1/before-child/material.json ← src/Trale/Lessons/GeorgianAdjectives/questions2.json (+2) ; [Tatoeba #2782723](https://tatoeba.org/en/sentences/show/2782723): «ვაშლი მინდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "კი",
+   "ru": "да",
+   "status": "✔",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "არა",
+   "ru": "",
+   "status": "✔",
+   "source": "a2/past-weekend/material.json ← src/Trale/miniapp-src/src/intro/story.json (+20)"
+  },
+  {
+   "ka": "სად იყავი?",
+   "ru": "где ты был?",
+   "status": "✔",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "ვიყავი",
+   "ru": "",
+   "status": "✔",
+   "source": "a2/past-weekend/material.json ← verbs.json: არის · aorist · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+5)"
+  },
+  {
+   "ka": "იყავი",
+   "ru": "",
+   "status": "✔",
+   "source": "a2/past-weekend/material.json ← verbs.json: არის · aorist · ты ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+2)"
+  },
+  {
+   "ka": "სახლში მოვედი",
+   "ru": "я пришёл домой",
+   "status": "⚑",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "წავედი",
+   "ru": "",
+   "status": "✔",
+   "source": "a2/past-weekend/material.json ← verbs.json: მიდის · aorist · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+9)"
+  },
+  {
+   "ka": "ნინო",
+   "ru": "Нино",
+   "status": "✔",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "პური და ყველი ვიყიდე.",
+   "ru": "",
+   "status": "⚑",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "კატამ ყველი შეჭამა.",
+   "ru": "",
+   "status": "⚑",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "ვსვამდი",
+   "ru": "я пил",
+   "status": "✔",
+   "source": "b1/before-child/material.json ← verbs.json: სვამს · imperfect · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json"
+  },
+  {
+   "ka": "ვახშამი",
+   "ru": "",
+   "status": "✔",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "ძალიან",
+   "ru": "очень",
+   "status": "✔",
+   "source": "a2/past-weekend/material.json ← src/Trale/miniapp-src/src/intro/story.json (+13)"
+  },
+  {
+   "ka": "ჩაის",
+   "ru": "",
+   "status": "repo",
+   "source": "a2/past-yesterday/material.json ← src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ადრე",
+   "ru": "рано",
+   "status": "✔",
+   "source": "a2/past-who/material.json"
+  }
+ ],
+ "compose": [
+  {
+   "ka": "უცებ წვიმა დაიწყო",
+   "ru": "вдруг начался дождь",
+   "status": "⚑",
+   "source": "უცებ + წვიმა დაიწყო (17.2)"
+  },
+  {
+   "ka": "გასაღები დავკარგე",
+   "ru": "я потерял ключ",
+   "status": "⚑",
+   "source": "გასაღები (repo) + დავკარგე (17.2)"
+  },
+  {
+   "ka": "გასაღები ვიპოვე",
+   "ru": "я нашёл ключ",
+   "status": "⚑",
+   "source": "გასაღები (repo) + ვიპოვე (17.2)"
+  },
+  {
+   "ka": "გუშინ საღამოს წიგნს ვკითხულობდი.",
+   "ru": "вчера вечером я читал книгу",
+   "status": "⚑",
+   "source": "გუშინ, საღამოს (repo) + წიგნს ვკითხულობდი (17.2)"
+  },
+  {
+   "ka": "წვიმდა და ბნელოდა.",
+   "ru": "шёл дождь, и было темно",
+   "status": "⚑",
+   "source": "წვიმდა, ბნელოდა (17.2) + და (repo)"
+  },
+  {
+   "ka": "უცებ შუქი ჩაქრა.",
+   "ru": "вдруг погас свет",
+   "status": "⚑",
+   "source": "უცებ + შუქი ჩაქრა (17.2; «Проверка 20.12»: в корпусе встречается и с უცებ)"
+  },
+  {
+   "ka": "მერე ნინო მოვიდა.",
+   "ru": "потом пришла Нино",
+   "status": "⚑",
+   "source": "მერე + ნინო მოვიდა (17.2)"
+  },
+  {
+   "ka": "ამ დროს კატამ ყველი შეჭამა.",
+   "ru": "в это время кот съел сыр",
+   "status": "⚑",
+   "source": "ამ დროს (17.2) + კატამ ყველი შეჭამა. (repo)"
+  },
+  {
+   "ka": "ნინომ გაიცინა.",
+   "ru": "Нино засмеялась",
+   "status": "⚑",
+   "source": "ნინომ + გაიცინა (17.2)"
+  },
+  {
+   "ka": "გუშინ საღამოს ვახშამს ვამზადებდი.",
+   "ru": "вчера вечером я готовил ужин",
+   "status": "⚑",
+   "source": "გუშინ, საღამოს (repo) + ვახშამს ვამზადებდი (17.2)"
+  },
+  {
+   "ka": "უცებ ტელეფონმა დარეკა.",
+   "ru": "вдруг зазвонил телефон",
+   "status": "⚑",
+   "source": "უცებ + ტელეფონმა დარეკა (17.2)"
+  },
+  {
+   "ka": "და რა მერე?",
+   "ru": "и что потом?",
+   "status": "✔¹",
+   "source": "Tatoeba #8491285; слова — და (repo), რა, მერე (17.2)"
+  },
+  {
+   "ka": "გუშინ სად იყავი?",
+   "ru": "где ты был вчера?",
+   "status": "⚑",
+   "source": "გუშინ + სად იყავი? (repo; запись past-yesterday:gushin_sad_iqavi)"
+  },
+  {
+   "ka": "სახლში ვიყავი.",
+   "ru": "я был дома",
+   "status": "⚑",
+   "source": "სახლში, ვიყავი (repo)"
+  },
+  {
+   "ka": "მერე წიგნს ვკითხულობდი.",
+   "ru": "потом я читал книгу",
+   "status": "⚑",
+   "source": "მერე + წიგნს ვკითხულობდი (17.2)"
+  },
+  {
+   "ka": "მე ტელევიზორს ვუყურებდი.",
+   "ru": "а я смотрела телевизор",
+   "status": "⚑",
+   "source": "მე + ტელევიზორს ვუყურებდი (17.2)"
+  },
+  {
+   "ka": "მერე მეძინა.",
+   "ru": "потом я спал",
+   "status": "⚑",
+   "source": "მერე + მეძინა (17.2)"
+  },
+  {
+   "ka": "გუშინ ქუჩაში მივდიოდი.",
+   "ru": "вчера я шёл по улице",
+   "status": "⚑",
+   "source": "გუშინ (repo) + ქუჩაში მივდიოდი (17.2)"
+  },
+  {
+   "ka": "უცებ ნინო შემოვიდა.",
+   "ru": "вдруг вошла Нино",
+   "status": "⚑",
+   "source": "უცებ, ნინო, შემოვიდა (17.2)"
+  },
+  {
+   "ka": "არა, წვიმს.",
+   "ru": "нет, идёт дождь",
+   "status": "⚑",
+   "source": "არა (repo) + წვიმს (17.2)"
+  },
+  {
+   "ka": "გუშინ პური და ყველი ვიყიდე.",
+   "ru": "вчера я купил хлеб и сыр",
+   "status": "⚑",
+   "source": "გუშინ + პური და ყველი ვიყიდე. (repo)"
+  },
+  {
+   "ka": "სახლში ვახშამს ვამზადებდი.",
+   "ru": "дома я готовил ужин",
+   "status": "⚑",
+   "source": "სახლში (repo) + ვახშამს ვამზადებდი (17.2)"
+  },
+  {
+   "ka": "კატა გაიქცა.",
+   "ru": "кот убежал",
+   "status": "⚑",
+   "source": "კატა (repo) + გაიქცა (17.2)"
+  },
+  {
+   "ka": "გუშინ დილით ქუჩაში მივდიოდი.",
+   "ru": "вчера утром я шёл по улице",
+   "status": "⚑",
+   "source": "გუშინ, დილით (repo) + ქუჩაში მივდიოდი (17.2)"
+  },
+  {
+   "ka": "მერე სახლში მოვედი.",
+   "ru": "потом я пришёл домой",
+   "status": "⚑",
+   "source": "მერე (17.2) + სახლში მოვედი (repo)"
+  },
+  {
+   "ka": "კაფეში იყავი?",
+   "ru": "ты был в кафе?",
+   "status": "⚑",
+   "source": "კაფეში (17.2) + იყავი (repo)"
+  },
+  {
+   "ka": "კი, კაფეში ვიყავი.",
+   "ru": "да, я был в кафе",
+   "status": "⚑",
+   "source": "კი, ვიყავი (repo) + კაფეში (17.2)"
+  },
+  {
+   "ka": "მერე კაფეში წავედი.",
+   "ru": "потом я пошёл в кафе",
+   "status": "⚑",
+   "source": "მერე, კაფეში (17.2) + წავედი (repo)"
+  },
+  {
+   "ka": "მერე ჩაი დავლიე",
+   "ru": "потом я выпил чай",
+   "status": "⚑",
+   "source": "მერე + ჩაი დავლიე (17.2), мультик EP_THEN"
+  },
+  {
+   "ka": "ნინო შემოვიდა",
+   "ru": "Нино вошла",
+   "status": "⚑",
+   "source": "ნინო, შემოვიდა (17.2), сортировка «пришла или позвонила»"
+  },
+  {
+   "ka": "მერე კატამ ყველი შეჭამა",
+   "ru": "потом кот съел сыр",
+   "status": "⚑",
+   "source": "მერე (17.2) + კატამ ყველი შეჭამა. (repo), образец «Пишу сам»"
+  }
+ ]
+}

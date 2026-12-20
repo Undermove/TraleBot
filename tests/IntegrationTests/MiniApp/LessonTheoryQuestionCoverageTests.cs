@@ -50,7 +50,8 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         "pronoun-declension",
         "plans-doctor",
         "plans-requests",
-        "before-child"
+        "before-child",
+        "before-suddenly"
     };
 
     [Test]
