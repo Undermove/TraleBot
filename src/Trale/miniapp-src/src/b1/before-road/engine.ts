@@ -204,26 +204,26 @@ const RULES: ReviewRules = {
 const rules = (sample: string[]): ReviewRules => ({ ...RULES, sample })
 export const WRITES: Record<string, WriteOpts> = {
   going: {
-    topic: 'Как ты ехал?', ask: { ka: DATA.PHRASES.q_rogor.ka, ru: DATA.PHRASES.q_rogor.ru, a: 'q_rogor' }, pics: ['train', 'go_there'], min: 2,
-    need: [{ label: 'был в пути: …დიოდი', endsWith: ['დიოდი'] }, { label: 'на чём или куда', hasAny: ['მატარებლით', 'ბათუმში', 'მთაზე', 'გზაში'] }],
+    topic: 'Как ты ехал?', ask: { ka: DATA.PHRASES.q_rogor.ka, ru: DATA.PHRASES.q_rogor.ru, a: 'q_rogor' }, min: 2,
+    need: [{ label: 'в пути: …დიოდი', endsWith: ['დიოდი'] }, { label: 'на чём или куда', hasAny: ['მატარებლით', 'ბათუმში', 'მთაზე', 'გზაში'] }],
     rules: rules(['მატარებლით მივდიოდი', 'თბილისიდან ბათუმში მივდიოდი']),
     bank: ['მატარებლით', 'თბილისიდან', 'ბათუმში', 'მივდიოდი', 'ავდიოდი', 'ჩავდიოდი', 'გზაში'],
   },
   went: {
-    topic: 'Куда ты доехал?', ask: { ka: DATA.PHRASES.q_sad_chakhvedi.ka, ru: DATA.PHRASES.q_sad_chakhvedi.ru, a: 'q_sad_chakhvedi' }, pics: ['arrive', 'up_done', 'over_done'], min: 3,
-    need: [{ label: 'уже сделал: …ედი', endsWith: ['ედი'], count: 2 }, { label: 'место: куда — ში или ზე', endsWith: ['ში', 'ზე'] }],
+    topic: 'Куда ты доехал?', ask: { ka: DATA.PHRASES.q_sad_chakhvedi.ka, ru: DATA.PHRASES.q_sad_chakhvedi.ru, a: 'q_sad_chakhvedi' }, pics: ['arrive', 'up_done'], min: 3,
+    need: [{ label: 'уже сделал: …ედი', endsWith: ['ედი'], count: 2 }, { label: 'куда: ში или ზე', endsWith: ['ში', 'ზე'] }],
     rules: rules(['ბათუმში ჩავედი', 'მთაზე ავედი', 'ხიდზე გადავედი']),
     bank: ['ბათუმში', 'მთაზე', 'ხიდზე', 'ვაგონში', 'ჩავედი', 'ავედი', 'გადავედი', 'შევედი'], fold: true,
   },
   trip: {
-    topic: 'Письмо с дороги', ask: { ka: DATA.PHRASES.q_moxzauroba.ka, ru: DATA.PHRASES.q_moxzauroba.ru, a: 'q_moxzauroba' }, pics: ['train', 'mount', 'sea', 'back'], min: 4,
-    need: [{ label: 'ехал: მივდიოდი', hasAny: ['მივდიოდი'] }, { label: 'уже сделал: …ედი', endsWith: ['ედი'] }, { label: 'вернулся: დავბრუნდი', hasAny: ['დავბრუნდი'] }],
+    topic: 'Письмо с дороги', ask: { ka: DATA.PHRASES.q_moxzauroba.ka, ru: DATA.PHRASES.q_moxzauroba.ru, a: 'q_moxzauroba' }, min: 4,
+    need: [{ label: 'მივდიოდი', hasAny: ['მივდიოდი'] }, { label: '…ედი', endsWith: ['ედი'] }, { label: 'დავბრუნდი', hasAny: ['დავბრუნდი'] }],
     rules: rules(['მატარებლით მივდიოდი', 'მთაზე ავედი', 'ბათუმში ჩავედი', 'სახლში დავბრუნდი']),
     bank: ['მატარებლით', 'მივდიოდი', 'მთაზე', 'ავედი', 'ზღვა', 'დავინახე', 'სახლში', 'დავბრუნდი'], fold: true,
   },
   final: {
-    topic: 'Расскажи Нино про поездку', ask: { ka: DATA.PHRASES.q_rodis.ka, ru: DATA.PHRASES.q_rodis.ru, a: 'q_rodis' }, pics: ['train', 'bridge', 'sea', 'come_here'], min: 4,
-    need: [{ label: 'ехал: მივდიოდი', hasAny: ['მივდიოდი'] }, { label: 'уже сделал: …ედი', endsWith: ['ედი'] }, { label: 'приехал или вернулся', hasAny: ['ჩამოვედი', 'დავბრუნდი'] }],
+    topic: 'Расскажи Нино про поездку', ask: { ka: DATA.PHRASES.q_rodis.ka, ru: DATA.PHRASES.q_rodis.ru, a: 'q_rodis' }, pics: ['train', 'sea'], min: 4,
+    need: [{ label: 'მივდიოდი', hasAny: ['მივდიოდი'] }, { label: 'доехал: …ედი', endsWith: ['ედი'] }, { label: 'вернулся', hasAny: ['ჩამოვედი', 'დავბრუნდი'] }],
     rules: rules(['თბილისიდან ბათუმში მივდიოდი', 'ხიდზე გადავედი', 'ზღვა დავინახე', 'ბათუმში ჩამოვედი']),
   },
 }
