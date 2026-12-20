@@ -105,7 +105,22 @@ function look(handlerSelectors: string[]): { move: Move; step: number; mech: str
   // обработчики модуля — раньше общих
   for (let i = 0; i < handlerSelectors.length; i++) if (q(handlerSelectors[i])) return out({ t: 'handler', i })
 
+  // B1 «Пишу сам»: набрать готовые предложения (data-want) по буквам на грузинской клавиатуре, отправить, «Готово»
+  const wr = q('.lk-write[data-want]')
+  if (wr && !q('#lk-w-next')) {
+    const more = q('.lk-w-more .lk-w-go')
+    if (more) return out(click(more))
+    if (q('.lk-w-sheet.fold')) return out({ t: 'wait' })
+    const want: string[] = JSON.parse(wr.dataset.want!), n = all('.lk-w-sheet .rv').length
+    if (n >= want.length) return out(click(q('.lk-w-done')))
+    const s = want[n], typed = q('.lk-w-txt')?.textContent ?? ''
+    if (typed === s) return out(click(q('.lk-w-send')))
+    if (!s.startsWith(typed)) return out(click(q('.lk-key[data-k="⌫"]')))
+    return out(click(q(`.lk-key[data-k="${s[typed.length]}"]`)))
+  }
+
   // мультик и новые механики: следующий элемент помечен data-go (несколько — по возрастанию номера)
+  // (B1 «Истории на слух»: «Слушать», «Вопросы», верный ответ, кадр, который вешается следующим, «Дальше»)
   const go = all('[data-go]').filter((el) => shown(el) && !(el as HTMLButtonElement).disabled).sort((a, b) => +(a.dataset.go ?? 0) - +(b.dataset.go ?? 0))[0]
   if (go) return out(click(go))
   if (q('.reel')) return out({ t: 'wait' })

@@ -67,7 +67,7 @@ export const GAME_MODULES: Record<string, GameModuleEntry> = {
   'if-then': { lessons: ifThen.lessons, load: () => import('../b1/if-then/engine') },
   'if-dream': { lessons: ifDream.lessons, load: () => import('../b1/if-dream/engine') },
   'if-why': { lessons: ifWhy.lessons, load: () => import('../b1/if-why/engine') },
-  ...(TEST ? { 'lk-demo': { lessons: 2, load: () => import('./demo/engine') } } : {}),
+  ...(TEST ? { 'lk-demo': { lessons: 4, load: () => import('./demo/engine') } } : {}),
 }
 
 export const isGameLesson = (moduleId: string, lessonId: number) => {
