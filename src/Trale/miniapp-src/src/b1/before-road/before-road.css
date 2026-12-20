@@ -1,0 +1,80 @@
+/* Модуль «Дорога»: «Поезд по Грузии» (trainLevel) и «Маршрут по рассказу» (routeLevel).
+   Всё остальное — общие стили уроков-игр (myday.css, city.css, lessonkit.css). */
+
+/* ───── trainLevel: карточка сверху, развилка — на весь остаток экрана ───── */
+.md .br-train { display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 0; }
+.md .br-train .round, .md .br-route .round { margin: 0; }
+.md .br-train .round b, .md .br-route .round b { font-family: var(--f-num); font-size: 1.15em; }
+.md .br-q { display: flex; align-items: center; gap: 10px; padding: 9px 12px; min-height: 64px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--edge); box-shadow: 0 3px 0 rgb(var(--shadow) / .08); }
+.md .br-q .ear { flex: none; }
+.md .br-qt { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.md .br-word { font: 800 24px/1.2 var(--f-ka); overflow-wrap: anywhere; }
+.md .br-ru { font-size: 14px; color: var(--ink-2, #5A4A3A); }
+.md .br-tr { font-size: 12px; color: var(--ink-3, #8A7A66); }
+.md .br-fin { font: 800 19px/1.2 var(--f-ui); }
+.md .br-gap { display: inline-block; min-width: 1.6em; padding: 0 4px; margin: 0 1px; border-radius: 8px; border: 2px dashed #1B5FB0; color: #1B5FB0; font-style: normal; text-align: center; }
+.md .br-gap.got { border: 0; background: #FFE9A6; color: #123F78; animation: br-pop .35s ease both; }
+@keyframes br-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+.md .br-rail { position: relative; flex: 1; min-height: 200px; border-radius: 22px; overflow: hidden; border: 1.5px solid var(--edge); background: #BFE3F7; touch-action: manipulation; }
+.md .br-rail canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* стрелка-табличка на столбике у начала ветки */
+.md .br-sw { position: absolute; z-index: 2; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; animation: br-in .35s ease both; }
+.md .br-plate { display: flex; align-items: center; gap: 4px; min-width: 58px; min-height: 44px; padding: 5px 10px; border-radius: 12px; background: #FFFDF6; border: 2.5px solid #2A1F18; box-shadow: 0 4px 0 #2A1F18; color: #1B5FB0; transition: transform .15s; }
+.md .br-plate b { font: 800 22px/1 var(--f-ka); color: #2A1F18; }
+.md .br-plate svg { width: 22px; height: 22px; }
+.md .br-sw:active .br-plate, .md .br-sw.on .br-plate { transform: translateY(3px); box-shadow: 0 1px 0 #2A1F18; background: #FFE9A6; }
+.md .br-sw.blink .br-plate { animation: br-blink .8s ease-in-out 3; border-color: #1B5FB0; }
+.md .br-sw.blind .br-plate { min-width: 48px; justify-content: center; }
+.md .br-sw.blind .br-plate svg { width: 28px; height: 28px; }
+@keyframes br-in { from { opacity: 0; transform: translate(-50%, -30%); } }
+@keyframes br-blink { 50% { background: #CFE3FA; transform: scale(1.12); } }
+/* смесь: волна — ещё в пути, вспышка — уже на месте */
+.md .br-tiles { display: flex; gap: 10px; }
+.md .br-tiles[hidden] { display: none; }
+.md .br-tile { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 76px; padding: 6px; border-radius: 16px; background: var(--surface); border: 2px solid var(--edge); box-shadow: 0 3px 0 rgb(var(--shadow) / .12); cursor: pointer; animation: br-in2 .3s ease both; }
+.md .br-tile b { font: 800 20px/1.15 var(--f-ka); }
+.md .br-tile small { font-size: 12px; color: var(--ink-3, #8A7A66); }
+.md .br-tile.ok { border-color: var(--leaf); background: #E6F5DD; }
+.md .br-badge svg { width: 26px; height: 26px; display: block; }
+@keyframes br-in2 { from { opacity: 0; transform: translateY(10px); } }
+@media (max-height: 620px) { .md .br-q { min-height: 52px; padding: 6px 10px; } .md .br-word { font-size: 20px; } .md .br-train { gap: 6px; } .md .br-tile { min-height: 62px; } .md .br-rail { min-height: 170px; } }
+
+/* ───── routeLevel: рассказ сверху, карта снизу ───── */
+.md .br-route { display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 0; }
+.md .br-tale { flex: 0 1 auto; max-height: 46%; min-height: 64px; display: flex; flex-direction: column; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--edge); box-shadow: 0 3px 0 rgb(var(--shadow) / .08); overflow: hidden; }
+.md .br-tale.voice { padding: 6px; }
+.md .br-lines { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; overflow-y: auto; scrollbar-width: none; }
+.md .br-line { display: flex; align-items: center; gap: 8px; transition: opacity .25s; }
+.md .br-line.past { opacity: .5; }
+.md .br-line.ok .br-l-txt b { color: #2E6E30; }
+.md .br-line .ear { flex: none; width: 36px; height: 36px; }
+.md .br-l-txt { display: flex; flex-direction: column; min-width: 0; }
+.md .br-l-txt b { font: 800 18px/1.2 var(--f-ka); overflow-wrap: anywhere; }
+.md .br-l-txt small { font-size: 12px; color: var(--ink-3, #8A7A66); }
+.md .br-l-hid { font-style: normal; color: var(--ink-3, #8A7A66); font-size: 14px; }
+.md .br-map { position: relative; flex: 1 1 auto; width: 100%; min-height: 170px; border-radius: 22px; overflow: hidden; border: 1.5px solid var(--edge); background: #A9D489; touch-action: none; user-select: none; }
+.md .br-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.md .br-map-route { pointer-events: none; }
+.md .br-done-line { fill: none; stroke: #E01A3C; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 0; }
+.md .br-done-line.grow { animation: br-grow .6s ease both; }
+.md .br-done-line.glow { stroke: #F5B820; animation: br-glow 1s ease-in-out 2; }
+.md .br-live-line { fill: none; stroke: #E01A3C; stroke-width: 4; stroke-dasharray: 6 6; stroke-linecap: round; opacity: .8; }
+.md .br-live-line.erase { stroke: #8A7A66; animation: br-erase .45s ease both; }
+@keyframes br-grow { from { stroke-dashoffset: 1000; } }
+@keyframes br-glow { 50% { stroke-width: 8; } }
+@keyframes br-erase { to { opacity: 0; } }
+.md .br-pins { position: absolute; inset: 0; pointer-events: none; }
+.md .br-pin { position: absolute; z-index: 2; width: 46px; height: 46px; transform: translate(-50%, -50%); padding: 3px; border-radius: 50%; background: #FFFDF6; border: 2.5px solid #2A1F18; box-shadow: 0 3px 0 #2A1F18; pointer-events: auto; cursor: pointer; }
+.md .br-pin.far { opacity: .55; }
+.md .br-pin-ic { display: block; width: 100%; height: 100%; }
+.md .br-pin-ic svg { width: 100%; height: 100%; display: block; }
+.md .br-pin.got { background: #FFE9A6; border-color: #A8780A; }
+.md .br-pin.hint { animation: br-blink .8s ease-in-out 3; border-color: #1B5FB0; }
+.md .br-me { position: absolute; z-index: 3; width: 40px; height: 40px; transform: translate(-50%, -100%); transition: left .5s ease, top .5s ease; pointer-events: none; }
+.md .br-me svg { width: 100%; height: 100%; display: block; }
+.md .br-me.hop { animation: br-hop .5s ease; }
+@keyframes br-hop { 40% { margin-top: -14px; } }
+.md .br-route.fin .br-tale { border-color: var(--gold-fill); background: var(--gold-wash); }
+@media (max-height: 620px) { .md .br-route { gap: 6px; } .md .br-l-txt b { font-size: 16px; } .md .br-pin { width: 40px; height: 40px; } .md .br-map { min-height: 150px; } }
+@media (prefers-reduced-motion: reduce) { .md .br-sw, .md .br-tile, .md .br-me, .md .br-done-line { animation: none !important; transition: none !important; } }
