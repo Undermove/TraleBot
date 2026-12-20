@@ -1,0 +1,853 @@
+{
+ "from": "b1-plan.md, раздел 17.8 (if-dream), с учётом «Проверки 20.12» (ka-check-b1/17.8.tsv). rows — строки ✔, ✔¹, ✔п таблицы; tatoeba — целые предложения Tatoeba из колонки «Источник»; repo — строки соседних модулей и формы verbs.json; parts — куски строк таблицы (половинки фраз) и ловушки шара из слов материала; composed — ⚑ составные фразы (каждое слово из материала).",
+ "rows": [
+  {
+   "ka": "ნეტავ",
+   "tr": "нэт’ав",
+   "ru": "вот бы",
+   "status": "✔",
+   "source": "[Tatoeba #12140679](https://tatoeba.org/en/sentences/show/12140679): «ნეტავ აქ იყო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ნეტავ დიდი სახლი მქონდეს!",
+   "tr": "нэт’ав диди сахли мкондэс!",
+   "ru": "вот бы у меня был большой дом!",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ნეტა",
+   "tr": "нэт’а",
+   "ru": "вот бы",
+   "status": "✔¹",
+   "source": "[Tatoeba #13788750](https://tatoeba.org/en/sentences/show/13788750): «ნეტა ბევრი ფული მქონდეს.»"
+  },
+  {
+   "ka": "ფული რომ მქონდეს, დიდ სახლს ვიყიდდი",
+   "tr": "пули ром мкондэс, дид сахлс викъидди",
+   "ru": "если бы у меня были деньги, я бы купил большой дом",
+   "status": "✔¹",
+   "source": "geofl.ge, описание уровней (таблица B1, пример в двух колонках)"
+  },
+  {
+   "ka": "რომ მქონდეს",
+   "tr": "ром мкондэс",
+   "ru": "если бы у меня был",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რომ დრო მქონდეს",
+   "tr": "ром дро мкондэс",
+   "ru": "если бы у меня было время",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "რომ დრო მქონდეს, წიგნს წავიკითხავდი",
+   "tr": "ром дро мкондэс, ц’игнс ц’авик’итхавди",
+   "ru": "если бы было время, прочитал бы книгу",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "რომ ფული მქონოდა, ვიმოგზაურებდი",
+   "tr": "ром пули мконода, вимогзаурэбди",
+   "ru": "если бы были деньги, путешествовал бы",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions6.json"
+  },
+  {
+   "ka": "მე რომ მანქანა მყავდეს, ბევრს ვიმოგზაურებდი",
+   "tr": "мэ ром манкана мкъавдэс, бэврс вимогзаурэбди",
+   "ru": "если бы у меня была машина, я бы много путешествовал",
+   "status": "✔¹",
+   "source": "geofl.ge, описание уровней (таблица B2, пример в двух колонках)"
+  },
+  {
+   "ka": "რომ მანქანა მქონდეს, სამსახურში მანქანით წავიდოდი",
+   "tr": "ром манкана мкондэс, самсахурши манканит ц’авидоди",
+   "ru": "если бы у меня была машина, ездил бы на работу на машине",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "შესაძლებლობა რომ მქონდეს, ამას გავაკეთებდი",
+   "tr": "шэсадзлэблоба ром мкондэс, амас гавак’этэбди",
+   "ru": "если бы была возможность, сделал бы это",
+   "status": "✔¹",
+   "source": "geofl.ge, описание уровней (таблица B1, пример в двух колонках)"
+  },
+  {
+   "ka": "მინდა ფოტოაპარატი მქონდეს",
+   "tr": "минда пот’оап’арат’и мкондэс",
+   "ru": "хочу, чтобы у меня был фотоаппарат",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ძალიან მინდა ძმა მყავდეს",
+   "tr": "дзалиан минда дзма мкъавдэс",
+   "ru": "очень хочу, чтобы у меня был брат",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მინდა დავლიო",
+   "tr": "минда давлио",
+   "ru": "хочу выпить",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მქონდეს",
+   "tr": "мкондэс",
+   "ru": "чтобы у меня был",
+   "status": "✔",
+   "source": "verbs.json: აქვს · presentSubjunctive · я ; src/Trale/Lessons/GeorgianConditionals/questions5.json ; [Tatoeba #13788750](https://tatoeba.org/en/sentences/show/13788750): «ნეტა ბევრი ფული მქონდეს.»"
+  },
+  {
+   "ka": "მყავდეს",
+   "tr": "мкъавдэс",
+   "ru": "чтобы у меня был (живой)",
+   "status": "✔",
+   "source": "verbs.json: ჰყავს · presentSubjunctive · я ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "წავიდოდი",
+   "tr": "ц’авидоди",
+   "ru": "я бы пошёл",
+   "status": "✔",
+   "source": "verbs.json: მიდის · conditional · я ; src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "წახვიდოდი",
+   "tr": "ц’ахвидоди",
+   "ru": "ты бы пошёл",
+   "status": "✔¹",
+   "source": "verbs.json: მიდის · conditional · ты"
+  },
+  {
+   "ka": "წავიდოდა",
+   "tr": "ц’авидода",
+   "ru": "он бы пошёл",
+   "status": "✔",
+   "source": "verbs.json: მიდის · conditional · он ; [Tatoeba #7005381](https://tatoeba.org/en/sentences/show/7005381): «ტომმა თქვა, რომ წავიდოდა ბოსტონში.»"
+  },
+  {
+   "ka": "ვიცხოვრებდი",
+   "tr": "вицховрэбди",
+   "ru": "я бы жил",
+   "status": "✔¹",
+   "source": "verbs.json: ცხოვრობს · conditional · я"
+  },
+  {
+   "ka": "იცხოვრებდი",
+   "tr": "ицховрэбди",
+   "ru": "ты бы жил",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · conditional · ты ; [Tatoeba #8480408](https://tatoeba.org/en/sentences/show/8480408): «რომელ ქალქში იცხოვრებდი?»"
+  },
+  {
+   "ka": "ვიყიდდი",
+   "tr": "викъидди",
+   "ru": "я бы купил",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "იყიდდი",
+   "tr": "икъидди",
+   "ru": "ты бы купил",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ვიმოგზაურებდი",
+   "tr": "вимогзаурэбди",
+   "ru": "я бы путешествовал",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვითამაშებდი",
+   "tr": "витамашэбди",
+   "ru": "я бы играл",
+   "status": "✔¹",
+   "source": "verbs.json: თამაშობს · conditional · я"
+  },
+  {
+   "ka": "ვნახავდი",
+   "tr": "внахавди",
+   "ru": "я бы увидел",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "დავლევდი",
+   "tr": "давлэвди",
+   "ru": "я бы выпил",
+   "status": "✔¹",
+   "source": "verbs.json: სვამს · conditional · я"
+  },
+  {
+   "ka": "შევჭამდი",
+   "tr": "шэвч’амди",
+   "ru": "я бы съел",
+   "status": "✔",
+   "source": "verbs.json: ჭამს · conditional · я ; [Tatoeba #8488759](https://tatoeba.org/en/sentences/show/8488759): «მე შევჭამდი.»"
+  },
+  {
+   "ka": "ვიქნებოდი",
+   "tr": "викнэбоди",
+   "ru": "я был бы",
+   "status": "✔",
+   "source": "verbs.json: არის · conditional · я ; [Tatoeba #10401682](https://tatoeba.org/en/sentences/show/10401682): «შენს ადგილზე რომ ვიყო, ინჟინერი ვიქნებოდი.»"
+  },
+  {
+   "ka": "მექნებოდა",
+   "tr": "мэкнэбода",
+   "ru": "у меня было бы",
+   "status": "✔¹",
+   "source": "verbs.json: აქვს · conditional · я"
+  },
+  {
+   "ka": "ვისწავლიდი",
+   "tr": "висц’авлиди",
+   "ru": "я бы выучил",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "წავიკითხავდი",
+   "tr": "ц’авик’итхавди",
+   "ru": "я бы прочитал",
+   "status": "✔",
+   "source": "verbs.json: კითხულობს · conditional · я ; src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "გავაკეთებდი",
+   "tr": "гавак’этэбди",
+   "ru": "я бы сделал",
+   "status": "✔",
+   "source": "verbs.json: აკეთებს · conditional · я ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დაგეხმარებოდი",
+   "tr": "дагэхмарэбоди",
+   "ru": "я бы тебе помог",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "ვიმღერებდი",
+   "tr": "вимгхэрэбди",
+   "ru": "я бы спел",
+   "status": "✔¹",
+   "source": "verbs.json: მღერის · conditional · я"
+  },
+  {
+   "ka": "ვიცეკვებდი",
+   "tr": "вицэк’вэбди",
+   "ru": "я бы потанцевал",
+   "status": "✔¹",
+   "source": "verbs.json: ცეკვავს · conditional · я"
+  },
+  {
+   "ka": "დავისვენებდი",
+   "tr": "дависвэнэбди",
+   "ru": "я бы отдохнул",
+   "status": "✔¹",
+   "source": "verbs.json: ისვენებს · conditional · я"
+  },
+  {
+   "ka": "რას იზამდი?",
+   "tr": "рас изамди?",
+   "ru": "что бы ты сделал?",
+   "status": "✔п",
+   "source": "რას ← src/Trale/Lessons/GeorgianPresentTense/questions5.json ; იზამდი ← src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "რას გააკეთებდი?",
+   "tr": "рас гаак’этэбди?",
+   "ru": "что бы ты сделал?",
+   "status": "✔п",
+   "source": "რას ← src/Trale/Lessons/GeorgianPresentTense/questions5.json ; გააკეთებდი ← verbs.json: აკეთებს · conditional · ты"
+  },
+  {
+   "ka": "რომ ფრინველი ვიყო, გავფრინდებოდი",
+   "tr": "ром принвэли викъо, гавприндэбоди",
+   "ru": "если бы я был птицей, улетел бы",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json (+1)"
+  },
+  {
+   "ka": "ფრინველი",
+   "tr": "принвэли",
+   "ru": "птица",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json (в составе фразы) ; [Tatoeba #13944919](https://tatoeba.org/en/sentences/show/13944919): «ყველა ფრინველი აშენებს ბუდეს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რომ მდიდარი ვიყო, ვიმოგზაურებდი",
+   "tr": "ром мдидари викъо, вимогзаурэбди",
+   "ru": "если бы я был богат, путешествовал бы",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "მდიდარი",
+   "tr": "мдидари",
+   "ru": "богатый",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json (в составе фразы) ; [Tatoeba #8477591](https://tatoeba.org/en/sentences/show/8477591): «მას აღმოაჩნდა მდიდარი ბიძა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რომ წვიმდეს, სახლში დავრჩებოდი",
+   "tr": "ром ц’вимдэс, сахлши даврчэбоди",
+   "ru": "если бы шёл дождь, остался бы дома",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "დავრჩებოდი",
+   "tr": "даврчэбоди",
+   "ru": "я бы остался",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "რომ ქართული მეცოდინა, საქართველოში წავიდოდი",
+   "tr": "ром картули мэцодина, сакартвэлоши ц’авидоди",
+   "ru": "если бы я знал грузинский, поехал бы в Грузию",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json"
+  },
+  {
+   "ka": "კუნძული",
+   "tr": "к’ундзули",
+   "ru": "остров",
+   "status": "✔¹",
+   "source": "[Tatoeba #8192728](https://tatoeba.org/en/sentences/show/8192728): «დუგლასი კუნძული მენის დედაქალაქია.»"
+  },
+  {
+   "ka": "კუნძულზე",
+   "tr": "к’ундзулзэ",
+   "ru": "на острове",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "მთაში",
+   "tr": "мташи",
+   "ru": "в горах",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPastWeekend/questions2.json"
+  },
+  {
+   "ka": "ზღვის პირას",
+   "tr": "згхвис п’ирас",
+   "ru": "на берегу моря",
+   "status": "✔п",
+   "source": "ზღვის ← [Tatoeba #8189571](https://tatoeba.org/en/sentences/show/8189571) ; პირას ← geofl.ge (текст)"
+  },
+  {
+   "ka": "ცაში",
+   "tr": "цаши",
+   "ru": "в небе",
+   "status": "✔¹",
+   "source": "[Tatoeba #14111390](https://tatoeba.org/en/sentences/show/14111390): «ცაში ბევრი ღრუბელია.»"
+  },
+  {
+   "ka": "საჰაერო ბურთი",
+   "tr": "сахаэро бурти",
+   "ru": "воздушный шар",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ოცნება",
+   "tr": "оцнэба",
+   "ru": "мечта",
+   "status": "✔",
+   "source": "[Tatoeba #8450187](https://tatoeba.org/en/sentences/show/8450187): «ეს იყო ჩემი ოცნება.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვოცნებობ",
+   "tr": "воцнэбоб",
+   "ru": "я мечтаю",
+   "status": "✔¹",
+   "source": "verbs.json: ოცნებობს · present · я"
+  },
+  {
+   "ka": "სახლი",
+   "tr": "сахли",
+   "ru": "дом",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json (+10) ; [Tatoeba #8459763](https://tatoeba.org/en/sentences/show/8459763): «სახლი!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ძაღლს ვიყიდდი",
+   "tr": "дзагхлс викъидди",
+   "ru": "я бы купил собаку",
+   "status": "✔п",
+   "source": "ძაღლს ← src/Trale/Lessons/GeorgianCases/questions10.json ; ვიყიდდი ← geofl.ge (текст)"
+  },
+  {
+   "ka": "მანქანა",
+   "tr": "манкана",
+   "ru": "машина",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions21.json (+4) ; [Tatoeba #8467809](https://tatoeba.org/en/sentences/show/8467809): «მანქანა!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დიდ სახლს ვიყიდდი",
+   "tr": "дид сахлс викъидди",
+   "ru": "я купил бы большой дом",
+   "status": "✔п",
+   "source": "დიდ ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json ; სახლს ← src/Trale/Lessons/GeorgianCases/questions.json ; ვიყიდდი ← geofl.ge (текст)"
+  },
+  {
+   "ka": "ფული რომ მქონდეს",
+   "tr": "пули ром мкондэс",
+   "ru": "если бы у меня были деньги",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მქონოდა",
+   "tr": "мконода",
+   "ru": "было бы (тогда)",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions5.json (+1) ; [Tatoeba #12140673](https://tatoeba.org/en/sentences/show/12140673): «ახლა ვისურვებდი, რომ ყურები არ მქონოდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვიცხოვრებ",
+   "tr": "вицховрэб",
+   "ru": "буду жить",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · future · я ; src/Trale/Lessons/GeorgianPronounDeclension/questions3.json (в составе фразы)"
+  }
+ ],
+ "tatoeba": [
+  {
+   "ka": "ნეტა ბევრი ფული მქონდეს.",
+   "ru": "вот бы у меня было много денег",
+   "status": "✔¹",
+   "tat": 13788750,
+   "source": "Tatoeba #13788750 (цитата в колонке «Источник» таблицы 17.8)"
+  },
+  {
+   "ka": "ნეტავ აქ იყო.",
+   "ru": "вот бы ты был здесь",
+   "status": "✔¹",
+   "tat": 12140679,
+   "source": "Tatoeba #12140679 (цитата в колонке «Источник» таблицы 17.8)"
+  },
+  {
+   "ka": "ეს იყო ჩემი ოცნება.",
+   "ru": "это была моя мечта",
+   "status": "✔¹",
+   "tat": 8450187,
+   "source": "Tatoeba #8450187 (цитата в колонке «Источник» таблицы 17.8)"
+  },
+  {
+   "ka": "ცაში ბევრი ღრუბელია.",
+   "ru": "в небе много облаков",
+   "status": "✔¹",
+   "tat": 14111390,
+   "source": "Tatoeba #14111390 (цитата в колонке «Источник» таблицы 17.8)"
+  },
+  {
+   "ka": "მე შევჭამდი.",
+   "ru": "я бы поел",
+   "status": "✔",
+   "tat": 8488759,
+   "source": "Tatoeba #8488759 (цитата в колонке «Источник» таблицы 17.8)"
+  }
+ ],
+ "repo": [
+  {
+   "ka": "რომ დრო მქონდეს, დაგეხმარებოდი",
+   "ru": "если бы у меня было время, я бы тебе помог",
+   "status": "repo",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json (верный ответ)"
+  },
+  {
+   "ka": "წავალ",
+   "ru": "я пойду",
+   "status": "repo",
+   "source": "a2/plans-tomorrow (data.ts, material.json); verbs.json: მიდის · future · я"
+  },
+  {
+   "ka": "წავედი",
+   "ru": "я пошёл",
+   "status": "repo",
+   "source": "a2/plans-tomorrow; verbs.json: მიდის · aorist · я"
+  },
+  {
+   "ka": "ვიყიდი",
+   "ru": "я куплю",
+   "status": "repo",
+   "source": "a2/plans-tomorrow; verbs.json: ყიდულობს · future · я"
+  },
+  {
+   "ka": "ვიყიდე",
+   "ru": "я купил",
+   "status": "repo",
+   "source": "a2/plans-tomorrow; verbs.json: ყიდულობს · aorist · я"
+  },
+  {
+   "ka": "ვიცხოვრე",
+   "ru": "я пожил",
+   "status": "repo",
+   "source": "b1/before-child; verbs.json: ცხოვრობს · aorist · я"
+  },
+  {
+   "ka": "ვცხოვრობდი",
+   "ru": "я жил (тогда)",
+   "status": "repo",
+   "source": "b1/before-child (таблица 17.1, ✔)"
+  },
+  {
+   "ka": "წავიკითხავ",
+   "ru": "я прочитаю",
+   "status": "repo",
+   "source": "a2/plans-tomorrow; verbs.json: კითხულობს · future · я"
+  },
+  {
+   "ka": "წავიკითხე",
+   "ru": "я прочитал",
+   "status": "repo",
+   "source": "verbs.json: კითხულობს · aorist · я"
+  },
+  {
+   "ka": "დავისვენებ",
+   "ru": "я отдохну",
+   "status": "repo",
+   "source": "a2/plans-tomorrow; verbs.json: ისვენებს · future · я"
+  },
+  {
+   "ka": "დავისვენე",
+   "ru": "я отдохнул",
+   "status": "repo",
+   "source": "a2/plans-tomorrow; verbs.json: ისვენებს · aorist · я"
+  },
+  {
+   "ka": "ვიმღერებ",
+   "ru": "я спою",
+   "status": "repo",
+   "source": "verbs.json: მღერის · future · я"
+  },
+  {
+   "ka": "ვიცეკვებ",
+   "ru": "я потанцую",
+   "status": "repo",
+   "source": "verbs.json: ცეკვავს · future · я"
+  },
+  {
+   "ka": "ვითამაშებ",
+   "ru": "я поиграю",
+   "status": "repo",
+   "source": "verbs.json: თამაშობს · future · я"
+  },
+  {
+   "ka": "მაქვს",
+   "ru": "у меня есть",
+   "status": "repo",
+   "source": "a2/plans-doctor (data.ts); verbs.json: აქვს · present · я"
+  },
+  {
+   "ka": "მყავს",
+   "ru": "у меня есть (кто-то живой)",
+   "status": "repo",
+   "source": "a2/plans-doctor (data.ts); verbs.json: ჰყავს · present · я"
+  },
+  {
+   "ka": "მქონდა",
+   "ru": "у меня был",
+   "status": "repo",
+   "source": "b1/before-child (таблица 17.1, ✔)"
+  },
+  {
+   "ka": "კი",
+   "ru": "да",
+   "status": "repo",
+   "source": "b1/before-child, b1/like-taste"
+  },
+  {
+   "ka": "ზღვა მიყვარს",
+   "ru": "я люблю море",
+   "status": "repo",
+   "source": "b1/before-child (таблица 17.1, ✔п)"
+  },
+  {
+   "ka": "ძალიან მომწონს",
+   "ru": "мне очень нравится",
+   "status": "repo",
+   "source": "b1/like-taste (таблица 17.4, ✔; Tatoeba #13939752)"
+  },
+  {
+   "ka": "წყალი",
+   "ru": "вода",
+   "status": "repo",
+   "source": "b1/like-taste (repo)"
+  },
+  {
+   "ka": "ჩიტი",
+   "ru": "птица",
+   "status": "repo",
+   "source": "b1/before-suddenly (таблица 17.2, ✔)"
+  },
+  {
+   "ka": "ეს იყო გასაოცარი მოგზაურობა",
+   "ru": "это было удивительное путешествие",
+   "status": "repo",
+   "source": "b1/before-road (таблица 17.3, ✔¹)"
+  },
+  {
+   "ka": "ზღვაზე",
+   "ru": "на море",
+   "status": "repo",
+   "source": "b1/before-road (таблица 17.3, ✔); a2/plans-tomorrow: ზღვაზე წავალ"
+  },
+  {
+   "ka": "სად ცხოვრობდი?",
+   "ru": "где ты жил?",
+   "status": "repo",
+   "source": "b1/before-child (✔¹)"
+  },
+  {
+   "ka": "სახლში ვარ",
+   "ru": "я дома",
+   "status": "repo",
+   "source": "a2/past-yesterday (✔)"
+  },
+  {
+   "ka": "ქვემოთ",
+   "ru": "внизу",
+   "status": "repo",
+   "source": "b1/before-road (таблица 17.3, ✔)"
+  }
+ ],
+ "parts": [
+  {
+   "ka": "წიგნს წავიკითხავდი",
+   "ru": "я бы прочитал книгу",
+   "status": "part",
+   "from": "რომ დრო მქონდეს, წიგნს წავიკითხავდი"
+  },
+  {
+   "ka": "საქართველოში წავიდოდი",
+   "ru": "я бы поехал в Грузию",
+   "status": "part",
+   "from": "რომ ქართული მეცოდინა, საქართველოში წავიდოდი"
+  },
+  {
+   "ka": "სახლში დავრჩებოდი",
+   "ru": "я бы остался дома",
+   "status": "part",
+   "from": "რომ წვიმდეს, სახლში დავრჩებოდი"
+  },
+  {
+   "ka": "ბევრს ვიმოგზაურებდი",
+   "ru": "я бы много путешествовал",
+   "status": "part",
+   "from": "მე რომ მანქანა მყავდეს, ბევრს ვიმოგზაურებდი"
+  },
+  {
+   "ka": "სამსახურში მანქანით წავიდოდი",
+   "ru": "я бы ездил на работу на машине",
+   "status": "part",
+   "from": "რომ მანქანა მქონდეს, სამსახურში მანქანით წავიდოდი"
+  },
+  {
+   "ka": "რომ ფრინველი ვიყო",
+   "ru": "если бы я был птицей",
+   "status": "part",
+   "from": "რომ ფრინველი ვიყო, გავფრინდებოდი"
+  },
+  {
+   "ka": "გავფრინდებოდი",
+   "ru": "я бы улетел",
+   "status": "part",
+   "from": "რომ ფრინველი ვიყო, გავფრინდებოდი"
+  },
+  {
+   "ka": "რომ მდიდარი ვიყო",
+   "ru": "если бы я был богатым",
+   "status": "part",
+   "from": "რომ მდიდარი ვიყო, ვიმოგზაურებდი"
+  },
+  {
+   "ka": "რომ წვიმდეს",
+   "ru": "если бы шёл дождь",
+   "status": "part",
+   "from": "რომ წვიმდეს, სახლში დავრჩებოდი"
+  },
+  {
+   "ka": "რომ ქართული მეცოდინა",
+   "ru": "если бы я знал грузинский",
+   "status": "part",
+   "from": "რომ ქართული მეცოდინა, საქართველოში წავიდოდი"
+  },
+  {
+   "ka": "რომ მანქანა მქონდეს",
+   "ru": "если бы у меня была машина",
+   "status": "part",
+   "from": "რომ მანქანა მქონდეს, სამსახურში მანქანით წავიდოდი"
+  },
+  {
+   "ka": "რომ ფული მქონოდა",
+   "ru": "если бы были деньги",
+   "status": "part",
+   "from": "რომ ფული მქონოდა, ვიმოგზაურებდი"
+  },
+  {
+   "ka": "ნეტავ დიდი სახლი",
+   "ru": "вот бы большой дом…",
+   "status": "part",
+   "from": "ნეტავ დიდი სახლი მქონდეს!"
+  },
+  {
+   "ka": "ნეტა ბევრი ფული",
+   "ru": "вот бы много денег…",
+   "status": "part",
+   "from": "ნეტა ბევრი ფული მქონდეს."
+  },
+  {
+   "ka": "ძალიან მინდა ძმა",
+   "ru": "очень хочу брата…",
+   "status": "part",
+   "from": "ძალიან მინდა ძმა მყავდეს"
+  },
+  {
+   "ka": "მინდა ფოტოაპარატი",
+   "ru": "хочу фотоаппарат…",
+   "status": "part",
+   "from": "მინდა ფოტოაპარატი მქონდეს"
+  },
+  {
+   "ka": "დიდ სახლს",
+   "ru": "большой дом (что купить)",
+   "status": "part",
+   "from": "დიდ სახლს ვიყიდდი"
+  },
+  {
+   "ka": "ძაღლს",
+   "ru": "собаку (что купить)",
+   "status": "part",
+   "from": "ძაღლს ვიყიდდი"
+  },
+  {
+   "ka": "წიგნს",
+   "ru": "книгу (что прочитать)",
+   "status": "part",
+   "from": "რომ დრო მქონდეს, წიგნს წავიკითხავდი"
+  },
+  {
+   "ka": "საქართველოში",
+   "ru": "в Грузию",
+   "status": "part",
+   "from": "რომ ქართული მეცოდინა, საქართველოში წავიდოდი"
+  },
+  {
+   "ka": "სახლში",
+   "ru": "дома",
+   "status": "part",
+   "from": "რომ წვიმდეს, სახლში დავრჩებოდი"
+  },
+  {
+   "ka": "ბევრს",
+   "ru": "много",
+   "status": "part",
+   "from": "მე რომ მანქანა მყავდეს, ბევრს ვიმოგზაურებდი"
+  },
+  {
+   "ka": "სამსახურში მანქანით",
+   "ru": "на работу на машине",
+   "status": "part",
+   "from": "რომ მანქანა მქონდეს, სამსახურში მანქანით წავიდოდი"
+  },
+  {
+   "ka": "ფული მაქვს",
+   "ru": "у меня есть деньги (ловушка: так говорят о том, что есть)",
+   "status": "part",
+   "from": "ფული + მაქვს"
+  },
+  {
+   "ka": "დრო მაქვს",
+   "ru": "у меня есть время (ловушка)",
+   "status": "part",
+   "from": "დრო + მაქვს"
+  },
+  {
+   "ka": "ფული რომ მქონდა",
+   "ru": "когда у меня были деньги (ловушка: «тогда», не мечта)",
+   "status": "part",
+   "from": "ფული რომ + მქონდა"
+  },
+  {
+   "ka": "რომ დრო მქონდა",
+   "ru": "когда у меня было время (ловушка)",
+   "status": "part",
+   "from": "რომ დრო + მქონდა"
+  },
+  {
+   "ka": "მდიდარი ვარ",
+   "ru": "я богатый (ловушка)",
+   "status": "part",
+   "from": "მდიდარი + ვარ"
+  }
+ ],
+ "composed": [
+  {
+   "ka": "ზღვის პირას ვიცხოვრებდი",
+   "ru": "я бы жил у моря",
+   "status": "⚑",
+   "source": "ზღვის პირას ✔п + ვიცხოვრებდი ✔¹ (verbs.json: ცხოვრობს · conditional · я); пример мечты «ვოცნებობ ზღვის პირას ცხოვრებაზე» — ka-check-b1/17.8"
+  },
+  {
+   "ka": "კუნძულზე ვიცხოვრებდი",
+   "ru": "я бы жил на острове",
+   "status": "⚑",
+   "source": "კუნძულზე ✔п + ვიცხოვრებდი ✔¹"
+  },
+  {
+   "ka": "მთაში ვიცხოვრებდი",
+   "ru": "я бы жил в горах",
+   "status": "⚑",
+   "source": "მთაში ✔¹ + ვიცხოვრებდი ✔¹"
+  },
+  {
+   "ka": "მთაში წავიდოდი",
+   "ru": "я бы поехал в горы",
+   "status": "⚑",
+   "source": "მთაში ✔¹ + წავიდოდი ✔ (по схеме «ქალაქში წავალ», Tatoeba #11031762)"
+  },
+  {
+   "ka": "ზღვაზე წავიდოდი",
+   "ru": "я бы поехал на море",
+   "status": "⚑",
+   "source": "ზღვაზე ✔ + წავიდოდი ✔ (по схеме «ზღვაზე წავალ», a2/plans-tomorrow)"
+  },
+  {
+   "ka": "სად იცხოვრებდი?",
+   "ru": "где бы ты жил?",
+   "status": "⚑",
+   "source": "სად ← «სად ცხოვრობდი?» (before-child ✔¹) + იცხოვრებდი ✔ (Tatoeba #8480408)"
+  },
+  {
+   "ka": "სად წახვიდოდი?",
+   "ru": "куда бы ты поехал?",
+   "status": "⚑",
+   "source": "სად + წახვიდოდი ✔¹ (verbs.json: მიდის · conditional · ты)"
+  },
+  {
+   "ka": "რას იყიდდი?",
+   "ru": "что бы ты купил?",
+   "status": "⚑",
+   "source": "რას ← «რას იზამდი?» ✔п + იყიდდი ✔п"
+  }
+ ]
+}
