@@ -1105,14 +1105,16 @@ function placePlates() {
   const pucks = [];
   for (const n of stations) { if (n.f > cam.f + XFAR || !proj(n.px, n.f, 0) || py < HOR) continue; pucks.push({ n, s: ps, r: [px - 21 * ps, py - 38 * ps, px + 21 * ps, py - 8 * ps] }); }   // the face of the puck, where its number is
   const hits = (r, q) => r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3];
-  const free = (p, r) => r[0] > 4 && r[2] < VW - 4 && r[1] > HOR + 20 && !kept.some((q) => hits(r, q)) && !pucks.some((q) => q.n !== p.n && q.s > p.ps * 0.8 && hits(r, q.r));
+  // free: on screen and on nobody; p.hit says it was another plate or puck that stood in the way (not the edge of the screen)
+  const free = (p, r) => { if (!(r[0] > 4 && r[2] < VW - 4 && r[1] > HOR + 20)) return false; if (kept.some((q) => hits(r, q)) || pucks.some((q) => q.n !== p.n && q.s > p.ps * 0.8 && hits(r, q.r))) { p.hit = true; return false; } return true; };
   const shown = plates.filter((p) => p.on && p.w).sort((a, b) => (b.n === sel) - (a.n === sel) || b.ps - a.ps), kept = [];   // the nearest first (k is capped, ps is not)
-  let named = 0;
+  let named = 0; const bt = boardTop() - 6;
   for (const p of shown) {
-    let r = null;
+    let r = null; p.hit = false;
     if (p.lab.classList.contains('cm-side')) {
       const n = p.n;
-      if (n === sel || named < NEAR_PLATES) {
+      // a station whose puck is hidden by the board takes no place among the named: the places go to the ones in sight
+      if (n !== sel && p.ay > bt) { /* not in sight */ } else if (n === sel || named < NEAR_PLATES) {
         for (const side of n === sel ? [p.side, -p.side] : [p.pref]) {
           if (!proj(n.px + side * SIDE_X, n.f, SIDE_Z)) continue;
           const c = plateRect(p, side, px, py);
@@ -1123,10 +1125,11 @@ function placePlates() {
       // fading out, the plate still rides with its puck instead of hanging where it was
       if (!r && proj(n.px + p.side * SIDE_X, n.f, SIDE_Z)) { plateRect(p, p.side, px, py); p.sx = px; p.sy = py; }
     } else { const c = plateRect(p); if (free(p, c)) r = c; }
-    // a plate that was just hidden does not come back in the next frame: a short hold keeps it from blinking at the edge of a collision
+    // a plate that was just pushed away by a collision does not come back in the next frame: a short hold keeps it from blinking.
+    // A plate that simply comes into sight (or gets its place among the named) shows at once.
     // (short: a longer one let a near station ride past unnamed while the far ones were named)
     const now = performance.now();
-    if (!r) p.hidAt = now; else if (p.hid && p.n !== sel && now - (p.hidAt || 0) < 150) r = null;
+    if (!r) { if (p.hit) p.hidAt = now; } else if (p.hid && p.n !== sel && now - (p.hidAt || 0) < 150) r = null;
     p.hid = !r;
     if (r) kept.push(r);
     { const v = p.n ? p.n.bump.value : 0; p.e.style.transform = `translate3d(${p.sx.toFixed(1)}px,${p.sy.toFixed(1)}px,0) scale(${(p.k * (1 + v * 0.02)).toFixed(4)}) rotate(${(v * 0.7).toFixed(2)}deg)`; }
