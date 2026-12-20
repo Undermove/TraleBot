@@ -93,7 +93,7 @@ export function makeDominoScene(host: HTMLElement, o: { lesson: number; trophies
     // угол, на котором костяшка ложится на соседку
     geo.rest = Math.min(Math.PI / 2, Math.asin(Math.min(1, Math.max(0.2, (gap - w) / h))) + 0.05)
     geo.goalX = Math.min(W - 26, x1 + gap * 0.55); geo.goalY = base
-    geo.bom = { x: W * 0.02, y: geo.top - H * 0.42, w: H * 0.4, h: H * 0.6 }
+    geo.bom = { x: W * 0.01, y: geo.top - H * 0.4, w: H * 0.36, h: H * 0.54 }
     geo.cat = { x: W - H * 0.36, y: geo.top - H * 0.36, w: H * 0.34, h: H * 0.425 }
   }
 
@@ -222,7 +222,7 @@ export function makeDominoScene(host: HTMLElement, o: { lesson: number; trophies
     const bj = st.bomJump >= 0 ? pr(t, st.bomJump, 0.6) : 1
     const by = -Math.sin(bj * Math.PI) * 10 + Math.sin(t * 2.2) * 1.2
     const bimg = bj < 1 || (st.goalOn >= 0 && t - st.goalOn < 1.6) ? B.cheer : B.happy
-    if (bimg.complete) g.drawImage(bimg, geo.bom.x, geo.bom.y + by, geo.bom.w * 0.667, geo.bom.h)
+    if (bimg.complete) g.drawImage(bimg, geo.bom.x, geo.bom.y + by, geo.bom.w, geo.bom.h)
     // кот справа: радуется, когда сработала цель, и аплодирует в конце
     const cheer = (st.catCheer >= 0 && t - st.catCheer < 1.8) || st.clapT >= 0
     const cy = cheer ? -Math.abs(Math.sin(t * 7)) * 6 : Math.sin(t * 1.7 + 1) * 1
@@ -243,7 +243,7 @@ export function makeDominoScene(host: HTMLElement, o: { lesson: number; trophies
       if (d.state === 'rise') { const p = pr(t, d.t0, 0.4); th = d.from * (1 - easeOut(p)); d.th = th; if (p >= 1) { d.state = 'up'; d.th = 0 } }
       if (d.state === 'fly') { const p = pr(t, d.t0, 0.6); dx = p * 40; dy = -Math.sin(p * Math.PI) * 50 + p * 20; th = p * 4; a = 1 - p; if (p >= 1) d.state = 'empty' }
       if (d.state === 'wobble') { const p = pr(t, d.t0, 0.5); th = Math.sin(p * Math.PI * 4) * 0.18 * (1 - p); if (p >= 1) { d.state = 'up'; d.th = 0 } }
-      domino(g, i, s.x - geo.dw / 2 + dx, s.y + dy, th, sc, a)
+      domino(g, i, s.x + dx, s.y + dy, th, sc, a)
     }
     drawGoal(g, t)
     // петля: кольцо маленьких костяшек вокруг цели

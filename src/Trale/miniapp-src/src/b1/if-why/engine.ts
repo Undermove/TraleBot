@@ -42,7 +42,7 @@ const EP_WHY: EpisodeDef = {
   },
 }
 const EP_TO: EpisodeDef = {
-  title: 'Зачем Бомбора едет в город?', cat: { x: 84 }, props: [{ id: 'bus', ic: 'town', x: 52, y: 14, w: 64 }, { id: 'jacket', ic: 'shop_jacket', x: 56, y: 16, w: 54, off: true }],
+  title: 'Зачем Бомбора едет в город?', cat: { x: 84 }, props: [{ id: 'bus', ic: 'town', x: 58, y: 14, w: 64 }, { id: 'jacket', ic: 'shop_jacket', x: 60, y: 16, w: 56, off: true }],
   async run(a) {
     a.at(24); a.mood('happy')
     await a.tap('bus', 'Бомбора собрался в город. Нажми на автобус')
@@ -53,7 +53,7 @@ const EP_TO: EpisodeDef = {
     a.note(`${ka('წავალ')} — «пойду». А после ${ka('რომ')} нужно «чтобы пошёл»: хвост меняется.`); await a.wait(2800); a.unnote()
     await a.swapAt(3, 'იდე', { len: 2, to: 'წავიდე', toRu: '(чтобы) я пошёл', toA: 'tsavide', choice: ['იდე', 'ალ'], hint: `Поменяй ${ka('ალ')} на ${ka('იდე')}`,
       why: { 'ალ': `${ka('ალ')} — это «пойду потом». После ${ka('რომ')} — ${ka('იდე')}` } })
-    a.show('jacket')
+    a.gone('bus'); a.show('jacket')
     await a.join({ left: 'ხვალ ქალაქში წავალ,', right: 'ქურთუკი ვიყიდო', glue: 'რომ', to: 'ხვალ ქალაქში წავალ, რომ ქურთუკი ვიყიდო.', toRu: 'завтра поеду в город, чтобы купить куртку', toA: 'p_town_jacket',
       hint: `Зачем? За курткой! Склей: ${ka('რომ')} — «чтобы»` })
     a.note(`После ${ka('რომ')} — ${ka('ვიყიდო')} («чтобы купил»), а не ${ka('ვიყიდი')} («куплю»).`); await a.wait(3200); a.unnote()

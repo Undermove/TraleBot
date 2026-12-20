@@ -207,6 +207,7 @@ const chainLevel = (kit: Kit) => (stage: HTMLElement, o: ChainOpts, done: () => 
     sc?.trophy()
     if (sc) await sc.applaud()
     if (!alive) return
+    ;(window as any).__chain = null
     fx.level(); later(done, 400)
   }
 }
@@ -249,11 +250,10 @@ const catArgueLevel = (kit: Kit) => (stage: HTMLElement, o: CatArgueOpts, done: 
   stage.classList.add('iw-ar-stage', `m-${mode}`)
   const head = $(`<div class="round iw-head"></div>`)
   const arena = $(`<div class="iw-arena">
-    <div class="iw-flags" aria-label="Флажки кота"></div>
     <div class="iw-pic" hidden></div>
     <div class="iw-bub b" hidden><button class="iw-say" aria-label="Послушать">${kit.EAR}</button><div class="t"></div></div>
     <div class="iw-bub c" hidden><svg class="clock" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/></svg><button class="iw-say" aria-label="Послушать">${kit.EAR}</button><div class="t"></div></div>
-    <div class="iw-saw"><div class="plank"><div class="pile b"></div><div class="pile c"></div><div class="seat b">${bomboraBody('happy')}</div><div class="seat c">${catBody('happy')}</div></div><div class="fulcrum"></div></div>
+    <div class="iw-saw"><div class="plank"><div class="pile b"></div><div class="pile c"></div><div class="seat b">${bomboraBody('happy')}</div><div class="seat c">${catBody('happy')}</div></div><div class="fulcrum"></div><div class="iw-flags" aria-label="Флажки кота"></div></div>
   </div>`)
   const ctl = $(`<div class="iw-ctl"></div>`)
   stage.replaceChildren(head, arena, ctl)
@@ -273,7 +273,7 @@ const catArgueLevel = (kit: Kit) => (stage: HTMLElement, o: CatArgueOpts, done: 
   const bubble = (el: HTMLElement, key: string, ear = false) => {
     const w = W(key)
     el.hidden = false; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop')
-    el.querySelector('.t')!.innerHTML = ear ? `<span class="hid">Слушай кота</span>` : `<b lang="ka">${w.ka}</b><small>${cyr(w.ka)}</small>`
+    el.querySelector('.t')!.innerHTML = ear ? `<span class="hid">${el === bubB ? 'Слушай Бомбору' : 'Слушай кота'}</span>` : `<b lang="ka">${w.ka}</b><small>${cyr(w.ka)}</small>`
   }
   const reveal = (el: HTMLElement, key: string) => { const w = W(key); el.querySelector('.t')!.innerHTML = `<b lang="ka">${w.ka}</b><small>${cyr(w.ka)}</small><span class="ru">${w.ru}</span>` }
 
@@ -286,7 +286,7 @@ const catArgueLevel = (kit: Kit) => (stage: HTMLElement, o: CatArgueOpts, done: 
     setCat('happy'); setBom('happy')
     if (cur.kind === 'why') {
       // Бомбора говорит, что сделал; кот: «Почему?»
-      sayB = cur.t.say; bubble(bubB, cur.t.say); later(() => kit.say(cur!.kind === 'why' ? (cur!.t as WhyTopic).say : null), 200)
+      sayB = cur.t.say; bubble(bubB, cur.t.say, o.ear); later(() => kit.say(cur!.kind === 'why' ? (cur!.t as WhyTopic).say : null), 200)
       later(() => { if (!alive) return; sayC = 'ratom'; bubble(bubC, 'ratom'); kit.say('ratom'); startClock(); if (mode === 'pick') pickWhy(cur!.t as WhyTopic); else buildWhy(cur!.t as WhyTopic) }, 1100)
     } else {
       // кот что-то утверждает; картинка показывает, как на самом деле
@@ -317,7 +317,7 @@ const catArgueLevel = (kit: Kit) => (stage: HTMLElement, o: CatArgueOpts, done: 
   function pickWhy(t: WhyTopic) {
     const right = kit.shuffle(t.right.filter((k) => k in kit.WORD))[0]
     const opts = kit.shuffle([right, ...kit.shuffle(t.bad).slice(0, 2)])
-    ctl.innerHTML = `<div class="iw-opts">${opts.map((k) => `<button class="iw-card" data-k="${k}"${k === right ? ' data-go="1"' : ''}><span class="pic">${kit.IC(String(W(k).ic))}</span><b lang="ka">${W(k).ka}</b><small>${cyr(W(k).ka)}</small></button>`).join('')}</div>`
+    ctl.innerHTML = `<div class="iw-opts">${opts.map((k) => `<button class="iw-card${o.ear ? ' bare' : ''}" data-k="${k}"${k === right ? ' data-go="1"' : ''}>${o.ear ? '' : `<span class="pic">${kit.IC(String(W(k).ic))}</span>`}<b lang="ka">${W(k).ka}</b><small>${cyr(W(k).ka)}</small></button>`).join('')}</div>`
     ctl.querySelectorAll<HTMLElement>('.iw-card').forEach((b) => {
       const k = b.dataset.k!
       const act = () => answer(k === right, b, k, k === right ? '' : `${ka(W(k).ka)} — «${W(k).ru}». Бомбора ${W(t.say).ru} — почему? Нужен другой довод`)
@@ -410,7 +410,7 @@ const catArgueLevel = (kit: Kit) => (stage: HTMLElement, o: CatArgueOpts, done: 
     sayC = won ? 'ra_tkma_unda' : 'ratomac_ara'
     bubble(bubC, sayC); reveal(bubC, sayC); kit.say(sayC)
     ctl.innerHTML = `<div class="iw-fin">${won ? 'Ты переспорил кота! Он машет флажком' : 'Ничья — и мир'}</div>`
-    later(() => { if (!alive) return; plank.style.setProperty('--tilt', '0deg'); setCat('cheer'); setBom('cheer'); arena.classList.add('peace'); fx.level(); kit.confetti() }, 700)
+    later(() => { if (!alive) return; setCat('cheer'); setBom('cheer'); arena.classList.add('peace'); fx.level(); kit.confetti() }, 700)
     later(done, 2000)
   }
   later(round, 200)

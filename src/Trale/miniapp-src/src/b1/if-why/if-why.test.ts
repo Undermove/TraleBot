@@ -39,7 +39,7 @@ describe('if-why', () => {
     const pieces = CHAINS.flatMap((c) => [...c.parts, ...(c.decoy ?? [])])
     const bad = [...all, ...pieces, ...STORIES.flatMap((s) => s.lines.map((l) => l.ka))].map(norm).filter((s) => !known.has(s) && !halves.has(s))
     expect(bad).toEqual([])
-    expect(M.compose.every((c) => (c.ka.match(KA) ?? []).every((w) => rows.some((r) => (r.match(KA) ?? []).includes(w))))).toBe(true)
+    expect(M.compose.every((c) => (c.ka.match(KA) ?? []).every((w: string) => rows.some((r) => ((r.match(KA) ?? []) as string[]).includes(w))))).toBe(true)
   })
 
   it('весь грузинский в файлах модуля — из material.json', () => {
