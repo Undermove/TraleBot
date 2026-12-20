@@ -203,6 +203,8 @@ export function installMechanics(k) {
         <div class="scard"><span class="it">${IC(c.ic) ?? ''}</span><div class="frame" lang="ka">${c.frame}</div><div class="ru">${c.ru ?? ''}</div></div></div>`)
       stage.append($(`<div class="round">${lbl ? lbl() : `Карточка ${r + 1} из ${cards.length}`}</div>`), ...(fz ? [fz] : []), sw)
       const card = sw.querySelector('.scard'), zl = sw.querySelector('.zone.l'), zr = sw.querySelector('.zone.r'), gap = card.querySelector('.gap')
+      // длинное слово в узкой зоне («ვცხოვრობდი») уменьшаем, чтобы не вылезало за край
+      for (const b of sw.querySelectorAll('.zone b')) { const k = (b.parentElement.clientWidth - 12) / b.scrollWidth; if (k < 1) b.style.fontSize = `${Math.max(12, Math.floor(22 * k))}px` }
       card.dataset.side = c.side
       let sx, dx = 0, pid = null, over = false, timer, side0 = ''
       const show = side => { if (gap) gap.textContent = side ? zones[side].ka : '' }

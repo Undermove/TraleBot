@@ -18,11 +18,11 @@ import { SATURDAY, SATURDAY_QS } from './demo/saturday'
 import type { StoryTiming } from './data'
 
 describe('заготовки модулей B1', () => {
-  it('девять модулей по порядку курса, у каждого папка и пустой план, все помечены «строится»', () => {
+  it('девять модулей по порядку курса, у каждого папка; модуль либо строится (soon, 0 уроков), либо готов (15 уроков)', () => {
     expect(B1_MODULE_IDS).toEqual(['before-child', 'before-suddenly', 'before-road', 'like-taste', 'like-feel', 'like-gift', 'if-then', 'if-dream', 'if-why'])
     for (const m of B1_MODULES) {
-      expect(m.soon, m.id).toBe(true)
-      expect(m.lessons, m.id).toBe(0)
+      if (m.soon) expect(m.lessons, m.id).toBe(0)
+      else expect(m.lessons, m.id).toBe(15)
       for (const f of ['meta', 'data', 'art', 'mechanics', 'stories', 'engine']) expect(existsSync(`src/b1/${m.id}/${f}.ts`), `${m.id}/${f}.ts`).toBe(true)
     }
     expect(Object.keys(B1_STORIES)).toEqual(B1_MODULE_IDS)
@@ -30,15 +30,15 @@ describe('заготовки модулей B1', () => {
 
   it('каталог с сервера не показывает ученикам модуль, пока он строится', () => {
     const cat = { botUsername: 'b', miniAppEnabled: true, modules: [{ id: 'past-yesterday' }, { id: 'before-child' }, { id: 'if-why' }] } as unknown as CatalogDto
-    expect(withoutHidden(cat).modules.map((m) => m.id)).toEqual(['past-yesterday'])
-    for (const id of B1_MODULE_IDS) expect(HIDDEN_MODULE_IDS.has(id)).toBe(true)
+    expect(withoutHidden(cat).modules.map((m) => m.id)).toEqual(['past-yesterday', ...['before-child', 'if-why'].filter((id) => !HIDDEN_MODULE_IDS.has(id))])
+    for (const m of B1_MODULES) expect(HIDDEN_MODULE_IDS.has(m.id), m.id).toBe(!!m.soon || m.lessons === 0)
   })
 
   it('модули B1 стоят в порядке курса после A2; пустой модуль в повторение не попадает', () => {
     const at = COURSE_ORDER.indexOf('before-child')
     expect(at).toBeGreaterThan(COURSE_ORDER.indexOf('plans-doctor'))
     expect(COURSE_ORDER.slice(at)).toEqual(B1_MODULE_IDS)
-    expect(Object.keys(vocOf('before-child')!.words)).toEqual([])
+    for (const m of B1_MODULES.filter((x) => x.soon)) expect(Object.keys(vocOf(m.id)!.words), m.id).toEqual([])
   })
 })
 
