@@ -272,6 +272,7 @@ const shutterLevel = (kit: Kit) => (stage: HTMLElement, o: ShutterOpts, done: ()
   const nextSet = kit.deck(sets)
 
   kit.fill(stage)
+  stage.classList.toggle('bc-build', !!o.build)
   const head = $(`<div class="round bc-sh-head"></div>`)
   const pic = $(`<div class="bc-sh"><div class="bc-sh-now"></div><div class="bc-sh-then"></div>
     <button class="bc-sh-half then" data-s="then" aria-label="Открыть: раньше"></button><button class="bc-sh-half now" data-s="now" aria-label="Открыть: теперь"></button>

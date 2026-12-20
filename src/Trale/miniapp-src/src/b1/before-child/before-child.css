@@ -97,9 +97,9 @@
 .md .bc-sh-line .gap { min-width: 64px; height: 26px; border-radius: 8px; border: 2px dashed var(--ink-hint); display: grid; place-items: center; color: var(--ink-hint); font-weight: 800; }
 .md .bc-sh-line.got { border-color: var(--leaf); }
 .md .bc-slots { display: flex; flex-wrap: wrap; gap: 5px; }
-.md .bc-slots .slot { min-width: 54px; height: 30px; border-radius: 8px; border: 2px dashed var(--ink-hint); display: grid; place-items: center; padding: 0 6px; }
-.md .bc-slots .slot.full { border: 2px solid var(--ink); background: #FFFDF6; animation: md-pop .3s ease; }
-.md .bc-slots .slot b { font-size: 15px; }
+.md .bc-sh-line .bc-slots .slot { flex: 0 0 auto; max-width: none; min-width: 54px; min-height: 0; height: 32px; border-radius: 8px; border: 2px dashed var(--ink-hint); display: grid; place-items: center; padding: 0 6px; }
+.md .bc-sh-line .bc-slots .slot.full { border: 2px solid var(--ink); background: #FFFDF6; animation: md-pop .3s ease; }
+.md .bc-sh-line .bc-slots .slot b { font-size: 15px; }
 .md .bc-sh-opts { flex: none; }
 .md .bc-sh-forms { display: flex; gap: 8px; }
 .md .bc-form { flex: 1; min-width: 0; min-height: 52px; padding: 6px 4px; border-radius: 14px; border: 2px solid var(--ink); background: var(--surface); box-shadow: 0 3px 0 var(--ink); display: flex; flex-direction: column; align-items: center; gap: 1px; }
@@ -107,16 +107,29 @@
 .md .bc-form .tr { font-size: 10.5px; font-weight: 700; color: var(--ink-hint); }
 .md .bc-form:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .md .bc-tray { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-.md .bc-tray .chip { min-height: 40px; padding: 4px 10px; }
+.md .bc-sh-opts .bc-tray .chip { min-height: 40px; padding: 4px 10px; }
 .md .bc-tray .chip.used { visibility: hidden; }
 @keyframes bc-nope { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
+/* сборка строки: картинка ниже, чтобы строка и плитки влезли */
+.md .stage.bc-build .bc-sh { max-height: 190px; }
+.md .bc-sh-line .bc-slots { display: flex; flex-wrap: wrap; gap: 4px; }
+.md .bc-sh-opts .bc-tray .chip b { font-size: 16px; }
+
 @media (max-height: 620px) {
+  .md .stage.bc-build .bc-sh { max-height: 130px; min-height: 110px; }
+  .md .bc-build .bc-sh-task .ear.loud { width: 40px; height: 40px; }
+  /* на низком экране при сборке видна только текущая строка */
+  .md .bc-build .bc-sh-line.got:not(:last-child) { display: none; }
   .md .bc-card-pic, .md .bc-card-pic svg { width: 64px; height: 64px; }
   .md .bc-al-top { min-height: 92px; }
   .md .bc-card-txt b { font-size: 16px; }
   .md .bc-sh { max-height: 190px; }
   .md .bc-form { min-height: 46px; }
+}
+@media (max-width: 340px) {
+  .md .bc-sh-opts .bc-tray .chip { padding: 2px 8px; min-height: 36px; }
+  .md .bc-sh-opts .bc-tray .chip b { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .md .bc-card, .md .bc-fly, .md .bc-sh-then, .md .bc-sh-bar { transition: none; animation: none; }
