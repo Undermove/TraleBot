@@ -21,6 +21,9 @@
 
 /* ───── каркас шага ───── */
 .md .lk-story { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; color: #15100A; }
+/* общее правило .md .stage.fill > * { flex: none } (city/city.css грузится всегда) прижимало историю к min-height кадра:
+   на высоком экране кадр был узкой полосой, а под историей — пусто. История забирает высоту шага. */
+.md.lk .stage.fill > .lk-story { flex: 1 1 auto; }
 .md .lk-story button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .md .lk-story > .round { margin-bottom: 4px; }
 .md .lk-st-tip { font-size: 13px; font-weight: 700; color: #5A4735; line-height: 1.25; }
