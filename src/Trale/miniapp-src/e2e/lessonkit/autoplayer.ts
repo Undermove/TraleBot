@@ -19,6 +19,8 @@ export interface Handler {
 }
 export interface AutoplayOpts {
   handlers?: Handler[]
+  /** Не падать на одинаковых картинках среди вариантов (по умолчанию падаем: выбрать нельзя). */
+  allowDupPics?: boolean
   /** Зовётся после каждого хода и на каждом новом шаге: сюда ставят проверку «нет прокрутки». */
   onTick?: (page: Page, at: { step: number; mech: string }) => Promise<void>
   /** Сколько ждать хода, прежде чем считать, что игра застряла. */
@@ -225,21 +227,47 @@ function look(handlerSelectors: string[]): { move: Move; step: number; mech: str
   return out({ t: 'wait' })
 }
 
+/** Группы соседних кнопок-вариантов с картинкой, у которых содержимое совпадает: «три одинаковых домика». */
+function dupChoices(): string[] {
+  const out: string[] = []
+  const stage = document.querySelector('.md .stage'); if (!stage) return out
+  const parents = new Set<Element>()
+  stage.querySelectorAll('button svg, [data-k] svg').forEach((svg) => { const b = svg.closest('button, [data-k]'); if (b?.parentElement) parents.add(b.parentElement) })
+  parents.forEach((p) => {
+    const kids = [...p.children].filter((c) => c.matches('button, [data-k]') && c.querySelector('svg') && !c.classList.contains('used') && (c as HTMLElement).offsetParent !== null)
+    const seen = new Map<string, string>()
+    for (const c of kids) {
+      const sig = c.innerHTML.replace(/\s+/g, ' ')
+      const name = c.getAttribute('aria-label') ?? (c as HTMLElement).dataset.k ?? '?'
+      if (seen.has(sig) && seen.get(sig) !== name) out.push(`«${seen.get(sig)}» и «${name}»`)
+      else seen.set(sig, name)
+    }
+  })
+  return out
+}
+
 /** Пройти урок, который уже открыт (после page.goto). Возвращает, что было сыграно. */
 export async function autoplayLesson(page: Page, opts: AutoplayOpts = {}): Promise<AutoplayResult> {
   const handlers = opts.handlers ?? [], stuckMs = opts.stuckMs ?? 25_000, deadline = Date.now() + (opts.timeoutMs ?? 240_000)
   await expect(page.locator('.md .game')).toBeVisible({ timeout: 15_000 })
   const mechs: string[] = []
   let step = -1, moves = 0, fallbacks = 0, idleSince = Date.now(), lastDom = ''
+  const dups: string[] = []
   for (;;) {
     if (Date.now() > deadline) throw new Error(`автоигрок: урок не кончился за отведённое время (шаг ${step + 1}, механика «${mechs[mechs.length - 1] ?? ''}»)`)
     const s = await page.evaluate(look, handlers.map((h) => h.match))
+    // одинаковые картинки среди вариантов одного задания — выбрать нельзя (сосед-кнопки с одинаковым содержимым)
+    for (const d of await page.evaluate(dupChoices).catch(() => [] as string[])) { const key = `${s.mech}: ${d}`; if (!dups.includes(key)) dups.push(key) }
     if (s.step !== step && !s.ended) {
       step = s.step; mechs.push(s.mech); if (s.fallback) fallbacks++
       await opts.onTick?.(page, { step, mech: s.mech })
     }
     const m = s.move
-    if (m.t === 'done') { await opts.onTick?.(page, { step, mech: 'end' }); return { steps: mechs.length, mechs, fallbacks, moves } }
+    if (m.t === 'done') {
+      await opts.onTick?.(page, { step, mech: 'end' })
+      if (dups.length && !opts.allowDupPics) throw new Error(`одинаковые картинки среди вариантов: ${dups.join(' | ')}`)
+      return { steps: mechs.length, mechs, fallbacks, moves }
+    }
     let acted = false
     try {
       if (m.t === 'click') { await page.locator(m.sel).click({ timeout: 1500, force: m.force }); acted = true }

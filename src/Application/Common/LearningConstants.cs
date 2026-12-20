@@ -40,14 +40,14 @@ public static class LearningConstants
         public const int AlphabetLetterLessons = 11;
 
         /// <summary>
-        /// Mistakes a lesson check forgives. In the alphabet — the beginner's first lessons — one slip still
-        /// passes the lesson: one wrong tap out of four was where newcomers dropped off. Elsewhere — none.
-        /// The mini-app mirrors this rule (src/lessonPass.ts).
+        /// Mistakes a lesson check forgives: a quarter of the questions, rounded down (pass at 75%) — a mis-tap or a
+        /// slip or two in easy tasks should not send the learner through the lesson again (owner's decision 20.12.2026).
+        /// 4 questions — 1 mistake, 8 — 2, 12 — 3. The mini-app mirrors this rule (src/lessonPass.ts).
         /// </summary>
-        public static int MistakesAllowed(string moduleId) => moduleId == Alphabet ? 1 : 0;
+        public static int MistakesAllowed(string moduleId, int total) => Math.Max(0, total) / 4;
 
         public static bool LessonPassed(string moduleId, int correct, int total) =>
-            total > 0 && correct <= total && correct >= total - MistakesAllowed(moduleId);
+            total > 0 && correct <= total && correct >= total - MistakesAllowed(moduleId, total);
     }
 
     public static class Levels

@@ -27,6 +27,8 @@ interface Props {
   onNext?: () => void
 }
 
+const times = (n: number) => (n === 1 ? 'один раз' : `${n} раза`)
+
 export default function Result({
   catalog,
   moduleId,
@@ -41,7 +43,7 @@ export default function Result({
 }: Props) {
   const pct = Math.round((correct / total) * 100)
   const isPerfect = correct === total
-  // В «Алфавите» урок засчитан и с одной ошибкой (lessonPass.ts): это тоже успех, а не «ещё раз».
+  // Урок засчитан и с ошибками — до четверти вопросов (lessonPass.ts): это тоже успех, а не «ещё раз».
   const passed = moduleId !== 'vocabulary' && lessonPassed(moduleId, correct, total)
   const slipped = passed && !isPerfect
 
@@ -107,8 +109,8 @@ export default function Result({
             ? 'квиз по словарю завершён'
             : isGreat
             ? `страница ${lessonId} закрыта`
-            : mistakesAllowed(moduleId) > 0
-            ? `страница ${lessonId} — можно ошибиться только раз`
+            : mistakesAllowed(moduleId, total) > 0
+            ? `страница ${lessonId} — можно ошибиться ${times(mistakesAllowed(moduleId, total))}`
             : `страница ${lessonId} — нужно 100%`}
         </div>
 
@@ -127,10 +129,12 @@ export default function Result({
             {isGreat && !slipped &&
               'Так держать. Блокнот пополняется с каждой страницей.'}
             {slipped &&
-              'Одна ошибка — не страшно, урок засчитан. Повторить её можно сейчас или потом.'}
+              (total - correct === 1
+                ? 'Одна ошибка — не страшно, урок засчитан. Повторить её можно сейчас или потом.'
+                : 'Пара ошибок — не страшно, урок засчитан. Повторить их можно сейчас или потом.')}
             {isOK &&
-              (mistakesAllowed(moduleId) > 0
-                ? 'Чтобы закрыть страницу, можно ошибиться только один раз.'
+              (mistakesAllowed(moduleId, total) > 0
+                ? `Чтобы закрыть страницу, можно ошибиться ${times(mistakesAllowed(moduleId, total))}.`
                 : 'Ответь правильно на все вопросы, чтобы закрыть страницу.')}
             {!isOK &&
               !isGreat &&

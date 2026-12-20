@@ -266,7 +266,7 @@ function bubbleRounds(stage, { pool, n, rounds, listen, hint = true, intro, lbl 
   function round() {
     stage.replaceChildren()
     const cur = next()
-    const opts = shuffle([cur, ...shuffle(pool.filter(k => k !== cur)).slice(0, n - 1)])
+    const opts = shuffle([cur, ...shuffle(pool.filter(k => k !== cur)).filter((k, i, a) => IC(k) !== IC(cur) && a.findIndex(y => IC(y) === IC(k)) === i).slice(0, n - 1)])
     const b = $(`<div class="bubble"><div class="say">${listen ? '<span class="hidden-txt">Слушай…</span>' : `<b lang="ka">${WORD[cur].ka}</b><span class="tr">${cyr(WORD[cur].ka)}</span>`}</div>
       <button class="ear loud" aria-label="Послушать">${EAR}</button><div class="slotpic">?</div></div>`)
     const tiles = $(`<div class="tiles" style="--n:${Math.min(n, 2)}">${opts.map(k => `<button class="tile" data-k="${k}" aria-label="${WORD[k].ru}">${IC(k)}</button>`).join('')}</div>`)
@@ -351,7 +351,7 @@ function catchLevel(stage, { pool, rounds, n = 3, speed = false }, done) {
     card.querySelector('.say').innerHTML = '<span class="hidden-txt">Лови то, что слышишь</span>'
     const lanes = shuffle([...Array(n).keys()]); let over = false
     const dur = speed ? Math.max(3.6, 6.2 - r * 0.35) : 6.2
-    ;[cur, ...shuffle(pool.filter(k => k !== cur)).slice(0, n - 1)].forEach((k, i) => {
+    ;[cur, ...shuffle(pool.filter(k => k !== cur)).filter((k, i, a) => IC(k) !== IC(cur) && a.findIndex(y => IC(y) === IC(k)) === i).slice(0, n - 1)].forEach((k, i) => {
       // правильная картинка всплывает не первой и не последней по времени — угадывать по порядку не выйдет
       const delay = ([0.5, 0, 1.1, 0.25][i]) * dur / 6.2
       const f = $(`<button class="floater" data-k="${k}" style="--x:${lanes[i] * (100 / n) + 1}%;width:${100 / n - 2}%;--d:${dur}s;--w:${delay}s" aria-label="${WORD[k].ru}">${IC(k)}</button>`)

@@ -10,6 +10,13 @@ export const hourKa = h => `${HOURS[h][1]} საათზე`
 export function installMechanics(k) {
   const { $, shuffle, cyr, fx, haptic, selection, burst, later, every, tip, untip, ghost, unghost, draggable, shake, deck, fill, unfill, liveChat, tone, EAR } = k
   const W = key => k.W(key), IC = key => k.IC(key), say = key => k.say(key)
+  // Картинки в одном задании не повторяются: два одинаковых варианта — выбрать нельзя.
+  const same = (a, b) => IC(a) === IC(b)
+  /** cur и до n−1 других из pool, у всех картинки разные; если разных не хватает — вариантов меньше. */
+  const optsOf = (cur, pool, n) => { const out = [cur]; for (const x of shuffle(pool.filter(x => x !== cur))) { if (out.length >= n) break; if (!out.some(y => same(x, y))) out.push(x) } return out }
+  /** Ключи из набора, чья картинка совпадает с другой: им нужна подпись по-русски. */
+  const dupsOf = keys => new Set(keys.filter(x => keys.some(y => y !== x && same(x, y))))
+  const capOf = (dups, x) => dups.has(x) ? `<span class="iccap">${W(x).ru}</span>` : ''
   const roundLbl = (lbl, r, rounds) => lbl ? lbl() : `Раунд ${r + 1} из ${rounds}`
 
   /* ───────── Новые слова: нажми карточку — услышишь ───────── */
@@ -33,7 +40,7 @@ export function installMechanics(k) {
     function round() {
       stage.replaceChildren()
       const cur = next()
-      const opts = shuffle([cur, ...shuffle(pool.filter(x => x !== cur)).slice(0, n - 1)])
+      const opts = shuffle(optsOf(cur, pool, n))
       const b = $(`<div class="bubble"><div class="say">${listen ? '<span class="hidden-txt">Слушай…</span>' : `<b lang="ka">${W(cur).ka}</b><span class="tr">${cyr(W(cur).ka)}</span>`}</div>
         <button class="ear loud" aria-label="Послушать">${EAR}</button><div class="slotpic">?</div></div>`)
       const tiles = $(`<div class="tiles" style="--n:${Math.min(n, 2)}">${opts.map(x => `<button class="tile" data-k="${x}" aria-label="${W(x).ru}">${IC(x)}</button>`).join('')}</div>`)
@@ -64,7 +71,8 @@ export function installMechanics(k) {
 
   /* ───────── Подпиши: грузинские подписи к картинкам — читаем, а не слушаем ───────── */
   function labelLevel(stage, keys, done) {
-    const grid = $(`<div class="lgrid" style="--c:${keys.length === 3 ? 3 : 2}">${keys.map(x => `<div class="lpic" data-k="${x}"><span class="ic">${IC(x)}</span><span class="lab"></span></div>`).join('')}</div>`)
+    const dups = dupsOf(keys)
+    const grid = $(`<div class="lgrid" style="--c:${keys.length === 3 ? 3 : 2}">${keys.map(x => `<div class="lpic" data-k="${x}"><span class="ic">${IC(x)}${capOf(dups, x)}</span><span class="lab"></span></div>`).join('')}</div>`)
     const tray = $(`<div class="tray">${shuffle(keys).map(x => `<button class="chip" data-k="${x}"><b lang="ka">${W(x).ka}</b><span class="tr">${cyr(W(x).ka)}</span></button>`).join('')}</div>`)
     stage.append($(`<p class="round">Прочитай и подпиши картинки</p>`), grid, tray)
     const pics = [...grid.children]; let left = keys.length, sel = null
@@ -84,8 +92,8 @@ export function installMechanics(k) {
 
   /* ───────── Пары: открывай по две карточки, картинка + слово ───────── */
   function pairsLevel(stage, keys, done) {
-    const cards = shuffle(keys.flatMap(x => [{ k: x, t: 'pic' }, { k: x, t: 'word' }]))
-    const grid = $(`<div class="pairs" style="--c:${cards.length > 6 ? 4 : 3}">${cards.map(c => `<button class="pcard" data-k="${c.k}" data-t="${c.t}"><span class="pback">?</span><span class="pface">${c.t === 'pic' ? IC(c.k) : `<b lang="ka">${W(c.k).ka}</b><span class="tr">${cyr(W(c.k).ka)}</span>`}</span></button>`).join('')}</div>`)
+    const cards = shuffle(keys.flatMap(x => [{ k: x, t: 'pic' }, { k: x, t: 'word' }])), dups = dupsOf(keys)
+    const grid = $(`<div class="pairs" style="--c:${cards.length > 6 ? 4 : 3}">${cards.map(c => `<button class="pcard" data-k="${c.k}" data-t="${c.t}"><span class="pback">?</span><span class="pface">${c.t === 'pic' ? IC(c.k) + capOf(dups, c.k) : `<b lang="ka">${W(c.k).ka}</b><span class="tr">${cyr(W(c.k).ka)}</span>`}</span></button>`).join('')}</div>`)
     stage.append($(`<p class="round">Найди пары: картинка и слово</p>`), grid)
     let open = [], left = keys.length, busy = false
     grid.querySelectorAll('.pcard').forEach(c => c.onclick = () => {
@@ -118,7 +126,7 @@ export function installMechanics(k) {
       card.querySelector('.say').innerHTML = '<span class="hidden-txt">Лови то, что слышишь</span>'
       const lanes = shuffle([...Array(n).keys()]); let over = false
       const dur = speed ? Math.max(3.6, 6.2 - r * 0.35) : 6.2
-      ;[cur, ...shuffle(pool.filter(x => x !== cur)).slice(0, n - 1)].forEach((x, i) => {
+      ;optsOf(cur, pool, n).forEach((x, i) => {
         // правильная картинка всплывает не первой и не последней по времени — угадывать по порядку не выйдет
         const delay = ([0.5, 0, 1.1, 0.25][i]) * dur / 6.2
         const f = $(`<button class="floater" data-k="${x}" style="--x:${lanes[i] * (100 / n) + 1}%;width:${100 / n - 2}%;--d:${dur}s;--w:${delay}s" aria-label="${W(x).ru}">${IC(x)}</button>`)
@@ -291,7 +299,7 @@ export function installMechanics(k) {
       stage.replaceChildren()
       let c = next()
       if (!cards) {
-        const truth = Math.random() < 0.5, k2 = truth ? c : shuffle(pool.filter(x => x !== c))[0]
+        const truth = Math.random() < 0.5, k2 = truth ? c : (shuffle(pool.filter(x => x !== c && !same(x, c)))[0] ?? shuffle(pool.filter(x => x !== c))[0])
         c = { ic: c, ka: `ნინო ${W(k2).she}.`, truth, ru: truth ? `Да: Нино ${W(c).sru}` : `На фото: <b lang="ka">ნინო ${W(c).she}</b> — ${W(c).sru}`,
           why: truth ? `Верно подписано: <b lang="ka">${W(c).she}</b> — ${W(c).sru}` : `В подписи — «${W(k2).sru}», а на фото другое` }
       }
