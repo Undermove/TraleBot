@@ -1,0 +1,88 @@
+{
+  "lesson_id": "before-suddenly-13",
+  "title": "Потом и в это время — მერე · ამ დროს",
+  "lexicon": [
+    {
+      "lemma": "მერე",
+      "ru": "потом"
+    },
+    {
+      "lemma": "ამ დროს",
+      "ru": "в это время"
+    },
+    {
+      "lemma": "კაფეში შევედი",
+      "ru": "я зашёл в кафе"
+    },
+    {
+      "lemma": "ჩაი დავლიე",
+      "ru": "я выпил чай"
+    }
+  ],
+  "questions": [
+    {
+      "id": "bsud13_q01",
+      "lemma": "მერე",
+      "question": "Что значит «მერე»?",
+      "options": [
+        "потом",
+        "в это время",
+        "вдруг"
+      ],
+      "answer_index": 0,
+      "explanation": "«მერე» (мэрэ) — потом.",
+      "tags": [
+        "before-suddenly"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bsud13_q02",
+      "lemma": "ამ დროს",
+      "question": "Что значит «ამ დროს»?",
+      "options": [
+        "в это время",
+        "потом",
+        "когда"
+      ],
+      "answer_index": 0,
+      "explanation": "«ამ დროს» (ам дрос) — в это время.",
+      "tags": [
+        "before-suddenly"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bsud13_q03",
+      "lemma": "კაფეში შევედი",
+      "question": "Как сказать «я зашёл в кафе»?",
+      "options": [
+        "კაფეში შევედი",
+        "კაფეში ვიყავი",
+        "ჩაი დავლიე"
+      ],
+      "answer_index": 0,
+      "explanation": "«შევედი» (шэвэди) — зашёл.",
+      "tags": [
+        "before-suddenly"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "bsud13_q04",
+      "lemma": "ჩაი დავლიე",
+      "question": "Что значит «ჩაი დავლიე»?",
+      "options": [
+        "я выпил чай",
+        "я пил чай долго",
+        "я купил чай"
+      ],
+      "answer_index": 0,
+      "explanation": "«დავლიე» (давлиэ) — выпил, разом.",
+      "tags": [
+        "before-suddenly"
+      ],
+      "difficulty": 2
+    }
+  ]
+}
