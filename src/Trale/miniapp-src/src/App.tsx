@@ -370,7 +370,8 @@ export default function App() {
       } else if (screen.kind === 'lesson-theory') {
         setScreen(moduleOrMap(screen.moduleId))
       } else if (screen.kind === 'practice') {
-        setScreen({ kind: 'lesson-theory', moduleId: screen.moduleId, lessonId: screen.lessonId })
+        // С картой «Назад» из занятия ведёт к домикам станции, а не на стартовый экран урока; старые темы — как раньше.
+        setScreen(mapOn && ownStationOf(screen.moduleId) ? moduleOrMap(screen.moduleId) : { kind: 'lesson-theory', moduleId: screen.moduleId, lessonId: screen.lessonId })
       } else if (screen.kind === 'vocabulary-quiz') {
         setScreen({ kind: 'vocabulary-list' })
       } else if (screen.kind === 'result') {

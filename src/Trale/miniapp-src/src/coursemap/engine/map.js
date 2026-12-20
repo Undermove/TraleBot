@@ -566,7 +566,10 @@ function pick(cx, cy) {
   }
   return best;
 }
-const tapAt = (x, y) => { const r = view.getBoundingClientRect(), hit = pick(x - r.left, y - r.top); if (!hit) return; if (hit.toy) poke(hit.toy); else go(hit.id); };
+// A tap on the station where the vehicle already stands does what the board's button does: into its street (or its exam card).
+// Before, it only bounced the plate — people did not guess that the button below is the way in.
+const enterable = (n) => n && n === sel && !T.riding && !playing && !W && where === 'map' && (n.d.kind === 'station' ? isOpen(n) || n.d.exits.length : n.d.kind === 'exam' && examOpen(n.d) && !n.d.passed);
+const tapAt = (x, y) => { const r = view.getBoundingClientRect(), hit = pick(x - r.left, y - r.top); if (!hit) return; if (hit.toy) poke(hit.toy); else if (enterable(N[hit.id])) { emit('station-tap-in', sel); sel.bump.velocity += 7; mode = 'open'; press(); } else go(hit.id); };
 // A tap is read from the pointer itself, not from `click`: iOS drops the click of a touch that stopped a flying scroll, or that came
 // while the camera was still gliding (we move scrollTop), or when the finger slid a few pixels — the tap «did not take».
 // A real swipe is not a tap: the scroller takes it and sends pointercancel. `click` stays for the mouse and the keyboard.

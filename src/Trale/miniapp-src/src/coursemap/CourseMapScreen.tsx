@@ -86,6 +86,7 @@ export default function CourseMapScreen({ catalog, progress, navigate, setProgre
       else if (name === 'lesson') appEvents.tap(`cmap-lesson-${id}`.slice(0, 32))
       else if (name === 'old-topic') appEvents.tap(`cmap-old-${id}`.slice(0, 32))
       else if (name === 'exam') appEvents.tap(`cmap-${id}`.slice(0, 32))
+      else if (name === 'station-tap-in') appEvents.tap(`cmap-tapin-${id}`.slice(0, 32))
     }
 
     const boot = async () => {
