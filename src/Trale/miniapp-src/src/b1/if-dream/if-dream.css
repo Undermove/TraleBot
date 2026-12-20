@@ -118,3 +118,5 @@
   .md .idr-bub-in, .md .idr-bub.in .idr-bub-in, .md .idr-bag { animation: none; }
 }
 .md .idr-build[hidden], .md .idr-pool[hidden] { display: none; }
+/* поле игры забирает всю высоту шага (общее правило .stage.fill > * { flex: none } сильнее простого класса) */
+.md .stage.fill > .idr-sky, .md .stage.fill > .idr-arena { flex: 1 1 auto; }

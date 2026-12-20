@@ -18,6 +18,8 @@ export interface SkyScene {
   anchors(bags: HTMLElement[]): void
   /** Мешок оторвался: падает с места кнопки на землю. */
   dropBag(bag: HTMLElement): void
+  /** Мешков больше нет: верёвки убрать. */
+  clearRopes(): void
   /** Не тот мешок: шар качнуло. */
   wobble(): void
   /** Шар поднимается и летит к новому месту мечты. */
@@ -61,9 +63,9 @@ export function makeSkyScene(host: HTMLElement, o: { level: number; reduced?: bo
   }
   // геометрия шара
   const G = () => {
-    const r = Math.max(34, Math.min(W * 0.17, H * 0.16, 70))
-    const bagTop = anchorPts.length ? Math.min(...anchorPts.map((p) => p.y)) : H * 0.62
-    const basketB = Math.max(r * 2.5 + 6, Math.min(bagTop - 26, H * 0.5))
+    const r = Math.max(34, Math.min(W * 0.19, H * 0.15, 78))
+    // мешки висят над землёй (bottom: 22%, высота ~64 px); корзина — чуть выше них
+    const basketB = Math.max(r * 2.5 + 6, Math.min(H * 0.78 - 64 - 30, H * 0.52))
     return { r, cx: W / 2, cy: basketB - r * 1.55, bw: r * 1.05, bh: r * 0.5, basketB }
   }
   function makeBalloon() {
@@ -87,9 +89,9 @@ export function makeSkyScene(host: HTMLElement, o: { level: number; reduced?: bo
       // корзина
       const bx = cx - bw / 2, by = cy + r * 1.55
       // головы в корзине: Нино слева, Бомбора в центре, кот справа
-      const hs = bh * 1.25
-      const put = (img, x, s) => { if (img?.complete && img.naturalWidth) g.drawImage(img, x - hs * s / 2, by - hs * s * 0.72, hs * s, hs * s) }
-      put(heads[1], cx - bw * 0.3, 0.9); put(heads[0], cx, 1.05); put(heads[2], cx + bw * 0.3, 0.85)
+      const hs = bh * 1.9
+      const put = (img, x, s) => { if (img?.complete && img.naturalWidth) g.drawImage(img, x - hs * s / 2, by - hs * s * 0.62, hs * s, hs * s) }
+      put(heads[1], cx - bw * 0.32, 0.85); put(heads[2], cx + bw * 0.32, 0.8); put(heads[0], cx, 1)
       const bg = g.createLinearGradient(0, by, 0, by + bh); bg.addColorStop(0, '#E8B270'); bg.addColorStop(1, '#A86E35')
       g.fillStyle = bg; g.beginPath(); g.roundRect(bx, by, bw, bh, 4); g.fill(); g.strokeStyle = INK; g.lineWidth = 2.2; g.stroke()
       g.strokeStyle = 'rgba(42,31,24,.35)'; g.lineWidth = 1.2
@@ -112,11 +114,12 @@ export function makeSkyScene(host: HTMLElement, o: { level: number; reduced?: bo
       const top = gh * 0.32
       // дальние горы
       g.fillStyle = '#A9BCD6'
-      g.beginPath(); g.moveTo(0, top + 10); for (let x = 0; x <= w; x += w / 6) g.lineTo(x + w / 12, top - 4 - ((x / w * 7) % 3) * 6); g.lineTo(w, top + 10); g.lineTo(w, gh); g.lineTo(0, gh); g.fill()
+      g.beginPath(); g.moveTo(0, top + 10); for (let i = 0; i < 6; i++) g.lineTo((i + 0.5) * w / 6, top - 4 - (i % 3) * 6); g.lineTo(w, top + 10); g.lineTo(w, gh); g.lineTo(0, gh); g.fill()
       // поле
       const fg = g.createLinearGradient(0, top, 0, gh); fg.addColorStop(0, land === 'sea' || land === 'island' ? '#6FC0EE' : '#9FD47F'); fg.addColorStop(1, land === 'sea' || land === 'island' ? '#2C79C4' : '#5FA35A')
       g.fillStyle = fg
-      g.beginPath(); g.moveTo(0, top + 14); g.quadraticCurveTo(w * 0.25, top, w * 0.5, top + 10); g.quadraticCurveTo(w * 0.75, top + 20, w, top + 8); g.lineTo(w, gh); g.lineTo(0, gh); g.closePath(); g.fill()
+      g.beginPath(); g.moveTo(0, top + 14); g.quadraticCurveTo(w * 0.25, top, w * 0.5, top + 10); g.quadraticCurveTo(w * 0.75, top + 20, w, top + 14); g.lineTo(w, gh); g.lineTo(0, gh); g.closePath(); g.fill()
+      g.beginPath(); g.moveTo(0, top + 14); g.quadraticCurveTo(w * 0.25, top, w * 0.5, top + 10); g.quadraticCurveTo(w * 0.75, top + 20, w, top + 14)
       g.strokeStyle = INK; g.lineWidth = 2; g.stroke()
       const cx = w / 2, by = gh * 0.78, s = Math.min(gh * 0.5, 54) / 54
       g.lineWidth = 2; g.strokeStyle = INK; g.lineJoin = 'round'
@@ -279,6 +282,7 @@ export function makeSkyScene(host: HTMLElement, o: { level: number; reduced?: bo
       scene.touch()
     },
     wobble() { swayV += 2.4; scene.touch() },
+    clearRopes() { anchorPts = []; scene.touch() },
     rise(land) {
       lands.push(land)
       worldTo = (lands.length - 1) * W

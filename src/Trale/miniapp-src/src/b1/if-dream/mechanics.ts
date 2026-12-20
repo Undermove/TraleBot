@@ -205,7 +205,7 @@ const balloonLevel = (kit: Kit) => (stage: HTMLElement, o: BalloonOpts, done: ()
     else {
       await kit.wait(500); if (!alive) return
       head.classList.add('fin')
-      bagsEl.replaceChildren()
+      bagsEl.replaceChildren(); s.clearRopes()
       card.innerHTML = `<div class="idr-fin"><span>Шар поднялся над облаками</span><b>${alt} м</b></div>`
       await s.sunset(); if (!alive) return
       fx.win(); later(done, 600)

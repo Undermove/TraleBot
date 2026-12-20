@@ -171,8 +171,8 @@ const RULES_WOULD: ReviewRules = { ...BASE, checks: [fixWish, fixWould(true)] }
 const rules = (r: ReviewRules, sample: string[]): ReviewRules => ({ ...r, sample })
 export const WRITES: Record<string, WriteOpts> = {
   wish: {
-    topic: 'О чём ты мечтаешь?', ask: { ka: W('netav').ka + '…', ru: 'вот бы…', a: 'netav' }, pics: ['dream_house', 'camera', 'brother'], min: 2,
-    need: [{ label: 'есть ნეტავ или მინდა', hasAny: ['ნეტავ', 'ნეტა', 'მინდა'] }, { label: 'есть მქონდეს или მყავდეს', hasAny: ['მქონდეს', 'მყავდეს'] }],
+    topic: 'О чём ты мечтаешь?', ask: { ka: W('netav').ka + '…', ru: 'вот бы…', a: 'netav' }, pics: ['dream_house', 'brother'], min: 2,
+    need: [{ label: 'мечта: მქონდეს или მყავდეს', hasAny: ['მქონდეს', 'მყავდეს'] }],
     rules: rules(RULES, ['ნეტავ დიდი სახლი მქონდეს', 'ძალიან მინდა ძმა მყავდეს']),
     bank: ['ნეტავ', 'მინდა', 'ძალიან', 'დიდი', 'სახლი', 'ძმა', 'ფოტოაპარატი', 'მქონდეს', 'მყავდეს'],
   },
@@ -315,11 +315,11 @@ const PLAN: LessonFactory[] = [
 
   () => ({ act: 2, title: 'Если бы я был птицей', sub: 'რომ ფრინველი ვიყო', levels: [
     { review: true, name: 'Из «В детстве»: фотоальбом', run: recall.use('before-child.albumLevel', { rounds: 1, mode: 'text', who: 'mix' }) },
-    { name: 'Если бы я был…', run: S.learnRow(['p_prinveli', 'p_mdidari', 'p_tsvimdes', 'p_kartuli']) },
+    { name: 'Если бы я был…', run: S.learnRow(['p_prinveli', 'p_mdidari', 'p_tsvimdes']) },
     { name: 'Воздушный шар: начало мечты', run: balloon({ rounds: 5, set: 'if', half: 'if' }) },
     { name: 'Поймай «бы»', run: S.catchLevel({ pool: ['vimogzaurebdi', 'dagekhmarebodi', 'vitskhovrebdi', 'tsavidodi'], rounds: 4 }) },
     { name: 'Собери ответ', run: would({ cards: 3, set: 'if', build: true }) },
-  ], end: { big: 'რომ ფრინველი ვიყო, გავფრინდებოდი', text: 'Если бы я был птицей — улетел бы. Если бы шёл дождь — остался бы дома.', items: kit.items(['p_prinveli', 'p_mdidari', 'p_tsvimdes', 'p_kartuli']) } }),
+  ], end: { big: 'რომ ფრინველი ვიყო, გავფრინდებოდი', text: 'Если бы я был птицей — улетел бы. Если бы шёл дождь — остался бы дома.', items: kit.items(['p_prinveli', 'p_mdidari', 'p_tsvimdes']) } }),
 
   () => ({ act: 2, title: 'Письмо-мечта', sub: 'читаем письмо', levels: [
     { review: true, name: 'На слух: если бы', run: S.bubbleRounds({ pool: ['p_prinveli', 'p_tsvimdes', 'p_mdidari'], n: 3, rounds: 3, listen: true, hint: false }) },
@@ -351,6 +351,6 @@ function finalQs(): TalkQ[] {
 }
 
 /** Сколько слов и фраз добавляет каждый урок в копилку (план, раздел 12.4). */
-export const ADDS: number[] = [3, 2, 3, 3, 2, 4, 4, 4, 4, 0, 3, 3, 4, 0, 0]
+export const ADDS: number[] = [3, 2, 3, 3, 2, 4, 4, 4, 4, 0, 3, 3, 3, 0, 0]
 
 export default kit.module({ acts: META.parts, plan: PLAN, adds: ADDS })
