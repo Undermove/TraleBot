@@ -38,6 +38,9 @@ export function installEpisode(k) {
     }
     const word = sub.querySelector('.tword'), tru = sub.querySelector('.tru'), tiles = sub.querySelector('.ttiles'), note = sub.querySelector('.tnote')
     let tile = tiles.firstElementChild
+    // B1: фраза из двух-трёх слов («ძაღლი მყავს») по буквам не переносится — длинную уменьшаем, чтобы не вылезала за экран
+    const fitWord = () => { const n = word.textContent.length; word.style.fontSize = n > 14 ? '23px' : n > 10 ? '28px' : '' }
+    new MutationObserver(fitWord).observe(word, { childList: true, characterData: true, subtree: true })
     const P = id => id === 'pup' ? pup : id === 'cat' ? kitty : reel.querySelector(`.p-${id}`)
     const go = el => { el.dataset.go = '1' }, ungo = el => { delete el.dataset.go }
     const letters = ka => [...ka].map(c => c === ' ' ? '<b class="sp">&nbsp;</b>' : `<b>${c}</b>`).join('')

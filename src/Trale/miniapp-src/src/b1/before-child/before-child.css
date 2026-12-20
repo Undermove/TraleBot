@@ -1,0 +1,136 @@
+/* Модуль «В детстве» (before-child): «Фотоальбом» (albumLevel) и «Шторка раньше / теперь» (shutterLevel).
+   Классы — с префиксом bc-: механики запускают и другие модули (recall.use), корень у них свой. */
+
+/* ═════ «Фотоальбом» ═════ */
+.md .stage.bc-al-stage { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.md .bc-al-head { flex: none; font-size: 14px; color: var(--ink-soft); }
+.md .bc-al-head b { display: inline-block; min-width: 1ch; font: 800 17px var(--f-num); color: var(--ink); }
+.md .bc-al-head.fin b { animation: md-pop .5s ease 2; color: var(--ruby); }
+.md .bc-al-head .streak, .md .bc-sh-head .streak { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--gold-wash); color: var(--gold); font: 800 12px var(--f-ui); }
+.md .bc-al-top { flex: none; position: relative; min-height: 112px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.md .bc-card { position: relative; z-index: 3; width: min(100%, 330px); display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; border-radius: 6px;
+  background: #FFFDF6; border: 2px solid var(--ink); box-shadow: 0 6px 0 rgb(42 31 24 / .18), 0 10px 18px rgb(42 31 24 / .12);
+  touch-action: none; cursor: grab; transition: transform .28s cubic-bezier(.3, 1.4, .5, 1), opacity .2s; }
+.md .bc-card.in { animation: bc-deal .42s cubic-bezier(.3, 1.4, .5, 1) both; }
+.md .bc-card.lift { transform: translateY(-6px) rotate(-1.5deg); box-shadow: 0 12px 0 rgb(42 31 24 / .14), 0 18px 26px rgb(42 31 24 / .16); }
+.md .bc-card.back { animation: bc-back .45s ease; }
+.md .bc-card.gone { opacity: 0; transform: scale(.9); pointer-events: none; }
+.md .bc-card-pic { flex: none; width: 84px; height: 84px; display: grid; place-items: center; background: #F3ECDA; border-radius: 4px; }
+.md .bc-card-pic svg { width: 80px; height: 80px; }
+.md .bc-card-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.md .bc-card-txt b { font: 800 18px/1.2 var(--f-ka); color: var(--ink); overflow-wrap: anywhere; }
+.md .bc-card-txt .tr { font-size: 12px; font-weight: 700; color: var(--ink-hint); }
+.md .bc-card-txt .ru { font-size: 13px; font-weight: 800; color: var(--navy); }
+.md .bc-card-txt .hidden-txt { color: var(--ink-hint); font: 800 14px var(--f-ui); }
+.md .bc-card.m-ear .bc-card-txt { flex-direction: row; align-items: center; gap: 10px; flex-wrap: wrap; }
+.md .bc-card .ear.loud { width: 52px; height: 52px; }
+.md .bc-tail { text-decoration: none; padding: 0 2px; border-radius: 4px; background: var(--gold-fill); box-shadow: 0 0 0 2px var(--ink) inset; animation: md-pop .4s ease 2; }
+.md .bc-fuse { position: absolute; left: 10px; right: 10px; bottom: -6px; height: 6px; }
+.md .bc-fuse.low i { background: var(--ruby); }
+.md .bc-chips { display: flex; gap: 8px; width: min(100%, 340px); }
+.md .bc-chip { flex: 1; min-width: 0; min-height: 44px; padding: 6px 8px; border-radius: 14px; border: 2px solid var(--ink); background: var(--surface); box-shadow: 0 3px 0 var(--ink); }
+.md .bc-chip b { font: 800 14px/1.2 var(--f-ka); overflow-wrap: anywhere; }
+.md .bc-chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.md .bc-al-cat { position: absolute; z-index: 4; right: 4px; top: 54px; width: 46px; height: 56px; opacity: 0; transform: translateY(12px) rotate(8deg); transition: opacity .2s, transform .3s cubic-bezier(.3, 1.6, .5, 1); pointer-events: none; }
+.md .bc-al-cat svg { width: 100%; height: 100%; }
+.md .bc-al-cat.point { opacity: 1; transform: translateY(0) rotate(-6deg); animation: bc-paw .5s ease 2 .2s; }
+.md .bc-al-desk { flex: none; height: clamp(168px, 36vh, 320px); position: relative; overflow: hidden; border-radius: 18px; border: 2px solid var(--ink); background: #8C5A31; }
+.md .bc-al-desk .lk-scene { position: absolute; inset: 0; display: block; }
+.md .bc-z { position: absolute; top: 0; bottom: 0; margin: 0; padding: 0 0 6px; border: 0; background: transparent; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.md .bc-z.album { left: 0; width: 66%; }
+.md .bc-z.table { right: 0; width: 34%; }
+.md .bc-z .cap { padding: 2px 8px; border-radius: 999px; background: rgb(42 31 24 / .62); color: #FFF3D6; font: 800 10px var(--f-ui); letter-spacing: .03em; white-space: nowrap; }
+.md .bc-z.table .cap { white-space: normal; text-align: center; max-width: 100px; }
+.md .bc-z:focus-visible { background: rgb(245 184 32 / .25); }
+.md .bc-z.once { position: relative; flex: none; height: 40px; width: 100%; border-radius: 12px; border: 2px dashed var(--ink-hint); background: var(--surface); align-items: center; gap: 8px; padding: 0; }
+.md .bc-z.once .cap { background: none; color: var(--ink-soft); font-size: 12px; }
+.md .bc-z.once.got { animation: md-pop .4s ease; border-style: solid; }
+.md .bc-box { width: 30px; height: 22px; border-radius: 3px; border: 2px solid var(--ink); background: linear-gradient(#D9A35B, #B77B35); box-shadow: inset 0 6px 0 rgb(255 255 255 / .25); }
+.md .bc-fly { position: absolute; z-index: 5; pointer-events: none; transform-origin: 0 0; transition: transform .52s cubic-bezier(.45, 0, .25, 1), filter .52s ease; }
+.md .bc-fly svg { width: 100%; height: 100%; }
+.md .bc-fly.table.go { filter: drop-shadow(0 6px 4px rgb(0 0 0 / .25)); }
+.md .bc-fly.once.go { opacity: .2; transition: transform .5s ease, opacity .5s ease; }
+
+@keyframes bc-deal { from { transform: translateY(-26px) rotate(-6deg); opacity: 0; } }
+@keyframes bc-back { 0% { transform: translateY(40px) scale(.96); } 100% { transform: none; } }
+@keyframes bc-paw { 50% { transform: translate(-8px, -4px) rotate(-14deg); } }
+
+/* ═════ «Шторка раньше / теперь» ═════ */
+.md .bc-sh-head { flex: none; font-size: 14px; color: var(--ink-soft); }
+.md .bc-sh-head b { font: 800 17px var(--f-num); color: var(--ink); }
+.md .bc-sh-head.fin b { animation: md-pop .5s ease 2; color: var(--ruby); }
+.md .bc-sh { --pos: 50%; flex: 0 1 auto; position: relative; width: 100%; max-width: 360px; aspect-ratio: 3 / 2; max-height: 240px; min-height: 150px; margin: 0 auto; border-radius: 16px; border: 2px solid var(--ink); overflow: hidden; touch-action: none; background: #CFE4EE; }
+.md .bc-sh-now, .md .bc-sh-then { position: absolute; inset: 0; }
+.md .bc-sh-now > svg, .md .bc-sh-then > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.md .bc-sh-then { clip-path: inset(0 calc(100% - var(--pos)) 0 0); filter: sepia(.85) saturate(.85) contrast(.96); transition: clip-path .45s cubic-bezier(.3, 1.3, .5, 1), opacity .4s; }
+.md .bc-sh.drag .bc-sh-then, .md .bc-sh.drag .bc-sh-bar { transition: none; }
+.md .bc-sh.blend .bc-sh-then { clip-path: inset(0 0 0 0); opacity: .5; }
+.md .bc-sh-pup { position: absolute; aspect-ratio: 2 / 3; transform: translateX(-50%); }
+.md .bc-sh-pup svg { width: 100%; height: 100%; overflow: visible; }
+.md .bc-sh-bar { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 0; transition: left .45s cubic-bezier(.3, 1.3, .5, 1); pointer-events: none; }
+.md .bc-sh-bar::before { content: ''; position: absolute; top: 0; bottom: 0; left: -2px; width: 4px; background: #FFFDF6; box-shadow: 0 0 0 1.5px var(--ink); }
+.md .bc-sh-bar i { position: absolute; top: 50%; left: -20px; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: #FFFDF6; border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.md .bc-sh-bar i::before, .md .bc-sh-bar i::after { content: ''; position: absolute; top: 13px; border: 6px solid transparent; }
+.md .bc-sh-bar i::before { left: 2px; border-right: 8px solid var(--ink); }
+.md .bc-sh-bar i::after { right: 2px; border-left: 8px solid var(--ink); }
+.md .bc-sh.blend .bc-sh-bar { opacity: 0; }
+.md .bc-sh.nope { animation: bc-nope .4s ease; }
+.md .bc-sh-half { position: absolute; top: 0; bottom: 0; width: 50%; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.md .bc-sh-half.then { left: 0; }
+.md .bc-sh-half.now { right: 0; }
+.md .bc-sh-lbl { flex: none; display: flex; justify-content: space-between; width: 100%; max-width: 360px; margin: -2px auto 0; padding: 0 6px; }
+.md .bc-sh-lbl span { font: 800 16px var(--f-ka); color: var(--ink-soft); transition: color .2s, transform .2s; }
+.md .bc-sh-lbl i { font: 700 11px var(--f-ui); font-style: normal; color: var(--ink-hint); }
+.md .bc-sh.on-then + .bc-sh-lbl .then { color: #8A5A22; transform: scale(1.12); }
+.md .bc-sh.on-now + .bc-sh-lbl .now { color: var(--navy); transform: scale(1.12); }
+.md .bc-sh-task { flex: none; min-height: 30px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.md .bc-sh-task .ear.loud { width: 48px; height: 48px; }
+.md .bc-sh-ru { font: 800 16px var(--f-ui); color: var(--navy); text-align: center; }
+.md .bc-sh-task .hidden-txt { color: var(--ink-hint); font: 800 14px var(--f-ui); }
+.md .bc-sh-lines { flex: none; display: flex; flex-direction: column; gap: 6px; }
+.md .bc-sh-line { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; border: 2px solid var(--ink); background: var(--surface); animation: md-pop .3s ease; }
+.md .bc-sh-line.then { background: #F6EBD3; }
+.md .bc-sh-line .cap { flex: none; font: 800 10px var(--f-ui); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-hint); }
+.md .bc-sh-line p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.md .bc-sh-line b { font: 800 17px/1.2 var(--f-ka); }
+.md .bc-sh-line b.v { color: var(--ruby); }
+.md .bc-sh-line .gap { min-width: 64px; height: 26px; border-radius: 8px; border: 2px dashed var(--ink-hint); display: grid; place-items: center; color: var(--ink-hint); font-weight: 800; }
+.md .bc-sh-line.got { border-color: var(--leaf); }
+.md .bc-slots { display: flex; flex-wrap: wrap; gap: 5px; }
+.md .bc-sh-line .bc-slots .slot { flex: 0 0 auto; max-width: none; min-width: 54px; min-height: 0; height: 32px; border-radius: 8px; border: 2px dashed var(--ink-hint); display: grid; place-items: center; padding: 0 6px; }
+.md .bc-sh-line .bc-slots .slot.full { border: 2px solid var(--ink); background: #FFFDF6; animation: md-pop .3s ease; }
+.md .bc-sh-line .bc-slots .slot b { font-size: 15px; }
+.md .bc-sh-opts { flex: none; }
+.md .bc-sh-forms { display: flex; gap: 8px; }
+.md .bc-form { flex: 1; min-width: 0; min-height: 52px; padding: 6px 4px; border-radius: 14px; border: 2px solid var(--ink); background: var(--surface); box-shadow: 0 3px 0 var(--ink); display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.md .bc-form b { font: 800 15px/1.15 var(--f-ka); overflow-wrap: anywhere; }
+.md .bc-form .tr { font-size: 10.5px; font-weight: 700; color: var(--ink-hint); }
+.md .bc-form:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.md .bc-tray { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.md .bc-sh-opts .bc-tray .chip { min-height: 40px; padding: 4px 10px; }
+.md .bc-tray .chip.used { visibility: hidden; }
+@keyframes bc-nope { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* сборка строки: картинка ниже, чтобы строка и плитки влезли */
+.md .stage.bc-build .bc-sh { max-height: 190px; }
+.md .bc-sh-line .bc-slots { display: flex; flex-wrap: wrap; gap: 4px; }
+.md .bc-sh-opts .bc-tray .chip b { font-size: 16px; }
+
+@media (max-height: 620px) {
+  .md .stage.bc-build .bc-sh { max-height: 130px; min-height: 110px; }
+  .md .bc-build .bc-sh-task .ear.loud { width: 40px; height: 40px; }
+  /* на низком экране при сборке видна только текущая строка */
+  .md .bc-build .bc-sh-line.got:not(:last-child) { display: none; }
+  .md .bc-card-pic, .md .bc-card-pic svg { width: 64px; height: 64px; }
+  .md .bc-al-top { min-height: 92px; }
+  .md .bc-card-txt b { font-size: 16px; }
+  .md .bc-sh { max-height: 190px; }
+  .md .bc-form { min-height: 46px; }
+}
+@media (max-width: 340px) {
+  .md .bc-sh-opts .bc-tray .chip { padding: 2px 8px; min-height: 36px; }
+  .md .bc-sh-opts .bc-tray .chip b { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md .bc-card, .md .bc-fly, .md .bc-sh-then, .md .bc-sh-bar { transition: none; animation: none; }
+}
