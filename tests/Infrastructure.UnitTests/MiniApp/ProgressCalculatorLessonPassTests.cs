@@ -7,8 +7,8 @@ using Trale.MiniApp;
 
 namespace Infrastructure.UnitTests.MiniApp;
 
-// A beginner who slips once in an alphabet lesson check still passes it: one wrong tap out of four
-// was where newcomers dropped off. Other modules still want every answer right.
+// A lesson check passes at 75%: a quarter of the questions may be wrong (owner's decision 20.12.2026) —
+// a mis-tap or a slip or two should not send the learner through the lesson again.
 [TestFixture]
 public class ProgressCalculatorLessonPassTests
 {
@@ -45,13 +45,17 @@ public class ProgressCalculatorLessonPassTests
         Completed(progress, "alphabet-progressive").ShouldBeEmpty();
     }
 
-    [Test]
-    public void Other_modules_still_want_every_answer_right()
+    [TestCase("verbs-of-movement", 5, 6, true)]
+    [TestCase("verbs-of-movement", 4, 6, false)]
+    [TestCase("cases", 8, 10, true)]
+    [TestCase("cases", 7, 10, false)]
+    [TestCase("cases", 2, 3, false)]
+    public void Other_modules_pass_with_three_quarters_right(string moduleId, int correct, int total, bool passed)
     {
         var progress = NewProgress();
 
-        var update = new ProgressCalculator().CalculateLessonCompletion(progress, "verbs-of-movement", 3, 5, 6);
+        var update = new ProgressCalculator().CalculateLessonCompletion(progress, moduleId, 3, correct, total);
 
-        update.LessonCompleted.ShouldBeFalse();
+        update.LessonCompleted.ShouldBe(passed);
     }
 }

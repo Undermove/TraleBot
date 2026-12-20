@@ -11,8 +11,8 @@ const T = ['home']
 /** Слова. Ключ — он же имя записи public/audio/city-home/<ключ>.m4a. Поле a — чужая запись, её не переозвучиваем. */
 const WORDS: Record<string, Word> = {
   // часть I: где живу, адрес, этаж
-  sadTskhovrob: { ka: 'სად ცხოვრობ?', ru: 'где ты живёшь?', ic: 'sakhli', tags: T },
-  vtskhovrob: { ka: 'ვცხოვრობ', ru: 'я живу', ic: 'sakhli', tags: T },
+  sadTskhovrob: { ka: 'სად ცხოვრობ?', ru: 'где ты живёшь?', tags: T },
+  vtskhovrob: { ka: 'ვცხოვრობ', ru: 'я живу', tags: T },
   bina: { ka: 'ბინა', ru: 'квартира', tags: T },
   sakhli: { ka: 'სახლი', ru: 'дом', a: 'city:home', tags: T },
   batumshi: { ka: 'ბათუმში', ru: 'в Батуми', ic: 'city:batumi', a: 'city:batumiL' },
@@ -22,10 +22,10 @@ const WORDS: Record<string, Word> = {
   kari: { ka: 'კარი', ru: 'дверь', a: 'plans-requests:kari', tags: T },
   gasaghebi: { ka: 'გასაღები', ru: 'ключ', tags: T },
   sartuli: { ka: 'სართული', ru: 'этаж', tags: T },
-  pirvelSartulze: { ka: 'პირველ სართულზე', ru: 'на первом этаже', ic: 'sartuli', tags: T },
-  meoreSartulze: { ka: 'მეორე სართულზე', ru: 'на втором этаже', ic: 'sartuli', tags: T },
-  mesameSartulze: { ka: 'მესამე სართულზე', ru: 'на третьем этаже', ic: 'sartuli', tags: T },
-  mekhuteSartulze: { ka: 'მეხუთე სართულზე', ru: 'на пятом этаже', ic: 'sartuli', tags: T },
+  pirvelSartulze: { ka: 'პირველ სართულზე', ru: 'на первом этаже', ic: 'sartuli1', tags: T },
+  meoreSartulze: { ka: 'მეორე სართულზე', ru: 'на втором этаже', ic: 'sartuli2', tags: T },
+  mesameSartulze: { ka: 'მესამე სართულზე', ru: 'на третьем этаже', ic: 'sartuli3', tags: T },
+  mekhuteSartulze: { ka: 'მეხუთე სართულზე', ru: 'на пятом этаже', ic: 'sartuli5', tags: T },
   lifti: { ka: 'ლიფტი', ru: 'лифт', tags: T },
   // часть II: комнаты, мебель, какой?
   otakhi: { ka: 'ოთახი', ru: 'комната', tags: T },

@@ -47,14 +47,24 @@ const block = (hi = 0) => {
     `<rect x="26" y="${top + floors * fh - 2}" width="7" height="8" rx="1.5" fill="url(#ch-wood)" ${S(1.2)}/>`
 }
 
+const HOUSE = shadow(32, 58, 22) +
+    `<path d="M14 30 L32 14 L50 30 V54 H14 Z" fill="url(#ch-wall)" ${S()}/><path d="M9 32 L32 11 L55 32" fill="none" stroke="#3A2412" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M9 32 L32 11 L55 32" fill="none" stroke="url(#ch-roof)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<rect x="27" y="38" width="10" height="16" rx="2" fill="url(#ch-wood)" ${S(1.2)}/><rect x="17" y="35" width="7" height="7" rx="1" fill="url(#ch-glass)" ${S(1)}/><rect x="40" y="35" width="7" height="7" rx="1" fill="url(#ch-glass)" ${S(1)}/>`
+
 export const ART: Record<string, string> = {
   // жильё
   bina: art('bina', block()),
   sartuli: art('sartuli', block(3) + `<path d="M50 24 l6 4 l-6 4" fill="none" ${S(2.4, '#E01A3C')}/>`),
-  sakhli: art('sakhli', shadow(32, 58, 22) +
-    `<path d="M14 30 L32 14 L50 30 V54 H14 Z" fill="url(#ch-wall)" ${S()}/><path d="M9 32 L32 11 L55 32" fill="none" stroke="#3A2412" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M9 32 L32 11 L55 32" fill="none" stroke="url(#ch-roof)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<rect x="27" y="38" width="10" height="16" rx="2" fill="url(#ch-wood)" ${S(1.2)}/><rect x="17" y="35" width="7" height="7" rx="1" fill="url(#ch-glass)" ${S(1)}/><rect x="40" y="35" width="7" height="7" rx="1" fill="url(#ch-glass)" ${S(1)}/>`),
+  sakhli: art('sakhli', HOUSE),
+  // «где ты живёшь?» и «я живу» — тот же дом, но с вопросом и с меткой «здесь», чтобы в задании не было трёх одинаковых домиков
+  sadTskhovrob: art('sad', `<g transform="translate(-3 5) scale(.88)">${HOUSE}</g>` +
+    `<path d="M43 4 h16 a4 4 0 0 1 4 4 v11 a4 4 0 0 1 -4 4 h-9 l-5 5 v-5 h-2 a4 4 0 0 1 -4 -4 v-11 a4 4 0 0 1 4 -4z" fill="url(#ch-navy)" ${S(1.3)}/>` +
+    `<path d="M48.5 10.5 a3.4 3.4 0 1 1 4.6 3.2 c-1 .4 -1.6 1 -1.6 2.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="51.5" cy="19.2" r="1.3" fill="#fff"/>`),
+  vtskhovrob: art('vts', `<g transform="translate(-3 5) scale(.88)">${HOUSE}</g>` +
+    `<path d="M51 27 C45 20 42 16.5 42 12 a9 9 0 0 1 18 0 c0 4.5 -3 8 -9 15z" fill="url(#ch-ruby)" ${S(1.3)}/><circle cx="51" cy="12" r="3.4" fill="#fff"/>`),
+  // этажи: тот же дом, подсвечен свой этаж и стрелка к нему
+  ...Object.fromEntries([1, 2, 3, 5].map((f) => { const y = 14 + (5 - f) * 8.6 + 2.5; return [`sartuli${f}`, art(`sartuli${f}`, block(f) + `<path d="M62 ${y} h-7 m3 -3.4 l-3.4 3.4 l3.4 3.4" fill="none" ${S(2.6, '#E01A3C')}/>`)] })),
   otakhi: art('otakhi', shadow(32, 58, 24) +
     `<path d="M8 22 L32 10 L56 22 L56 48 L32 60 L8 48 Z" fill="#E7B77C" ${S()}/><path d="M8 22 L32 34 L32 60 L8 48 Z" fill="#FBEBCB" ${S()}/><path d="M32 34 L56 22 L56 48 L32 60 Z" fill="#F3DBB0" ${S()}/>` +
     `<path d="M8 22 L32 10 L56 22 L32 34 Z" fill="none" ${S()}/><path d="M14 33 l10 5 v9 l-10 -5z" fill="url(#ch-glass)" ${S(1)}/><path d="M40 40 l9 -4.5 v12 l-9 4.5z" fill="url(#ch-wood)" ${S(1)}/>`),

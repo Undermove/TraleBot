@@ -269,6 +269,9 @@
 .md .lpic .lab { min-height: 22px; text-align: center; font-size: 15px; line-height: 1.15; }
 .md .lpic.over { border-color: var(--navy); background: var(--navy-wash); transform: scale(1.03); }
 .md .lpic.done { border-style: solid; border-color: var(--leaf); background: var(--leaf-wash); animation: md-pop .4s cubic-bezier(.2, 1.5, .4, 1); }
+/* подпись под картинкой, когда в задании две похожие картинки (lessonkit/mechanics.ts, capOf) */
+.md .iccap { display: block; margin-top: 2px; font-size: 13px; line-height: 1.15; font-weight: 700; color: var(--ink-soft, #6b5d4a); text-align: center; }
+.md .lpic .ic { display: flex; flex-direction: column; align-items: center; }
 .md .chip.sel { border-color: var(--navy); box-shadow: 0 4px 0 var(--navy); transform: translateY(-3px); }
 .md .chip.used { opacity: .25; pointer-events: none; }
 
