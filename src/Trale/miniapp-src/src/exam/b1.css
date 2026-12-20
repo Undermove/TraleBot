@@ -5,7 +5,7 @@
 .xb-body { gap: 10px; }
 
 /* голосовое (lessonkit/voice.ts, стили .md .lk-vm* — в lessonkit/story.css) */
-.xb-voice { width: 100%; padding: 2px 4px 2px 0; }
+.xa .md.xb-voice { width: 100%; padding: 2px 4px 2px 0; }
 .xb-voice .lk-vm-wrap.spent .lk-vm-play { opacity: .45; }
 
 /* разговор за столом: кружки говорящих */
@@ -108,4 +108,23 @@
   .xb-checks span { font-size: 10.5px; padding: 1px 6px; }
   .xb-frame { max-height: 21dvh; }
   .xb-switch { min-height: 28px; }
+  .xb-body.k-w-fix .xa-ru { font-size: 14.5px; line-height: 1.3; }
+  .xb-body.k-w-fix, .xb-body.k-w-letter { gap: 4px; }
+  .xb-body.k-s-retell .xb-frame { max-height: 18dvh; }
+  .xb-body.k-s-retell .xa-tile { min-height: 38px; font-size: 16px; }
+  .xb-body.k-w-letter .xa-prompt { font-size: 14.5px; line-height: 1.22; }
+  .xb-body.k-w-letter .xb-sheet .xa-hint { font-size: 12px; line-height: 1.3; }
+  .xb-body.k-w-letter .xb-line .xa-field { min-height: 38px; padding: 3px 10px; }
+  .xb-body.k-w-letter .xb-count { font-size: 11px; margin-top: -2px; }
+  .xb-body.k-w-fix .xa-hint { font-size: 12px; }
+  .xb-body.k-w-fix .xa-prompt { font-size: 16px; line-height: 1.25; }
+  .xb-body.k-w-fix .xa-words { gap: 6px; }
+  .xb-body.k-w-fix .xa-word { min-height: 38px; font-size: 16px; padding: 2px 9px; }
 }
+
+/* .md (стили «Моего дня», нужны голосовому и кадрам комикса) тянет за собой min-height: 100dvh и поля экрана —
+   внутри задания они не нужны */
+.xa .md.xb-voice { min-height: 0; flex: none; background: none; }
+.xa .md.xb-frame { min-height: 0; padding: 0; }
+/* шапка задания в одну строку слева и справа: день и погода, сколько ошибок ещё можно */
+.xb-run .xa-eyebrow, .xb-run .xa-count span { white-space: nowrap; }

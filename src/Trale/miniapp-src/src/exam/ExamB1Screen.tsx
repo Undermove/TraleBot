@@ -994,7 +994,7 @@ export default function ExamB1Screen({ setProgress, navigate, onReview, hasModul
     const view = { answer, setAnswer, checked: checked !== null, sound }
     const len = groupLen(run.tasks, index)
     return (
-      <div className="xa xa-fit" data-testid="exam-run" data-part={task.part} data-kind={task.kind} data-type={task.type} data-index={index}>
+      <div className="xa xa-fit xb-run" data-testid="exam-run" data-part={task.part} data-kind={task.kind} data-type={task.type} data-index={index}>
         <div className="xa-head">
           <div className="mn-kilim" />
           <div className="xa-head-in">
@@ -1008,7 +1008,7 @@ export default function ExamB1Screen({ setProgress, navigate, onReview, hasModul
               </div>
               <div className="xa-count" data-testid="exam-counter">
                 <b>{len > 1 ? `${index + 1}–${index + len}` : index + 1} из {run.tasks.length}</b>
-                <span data-testid="exam-mistakes" data-left={left}>{mistakes > allowed ? 'часть не сдана' : left > 0 ? `ошибиться можно ещё ${times(left)}` : 'больше без ошибок'}</span>
+                <span data-testid="exam-mistakes" data-left={left}>{mistakes > allowed ? 'часть не сдана' : left > 0 ? `можно ещё ${left} ${plural(left, 'ошибку', 'ошибки', 'ошибок')}` : 'больше без ошибок'}</span>
               </div>
             </div>
             <div className="xa-segs" aria-hidden="true">
