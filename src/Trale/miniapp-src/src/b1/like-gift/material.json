@@ -1,0 +1,755 @@
+{
+ "from": "b1-plan.md, раздел 17.6 (like-gift), с учётом «Проверки 20.12» (ka-check-b1/17.6.tsv: ✖ сняты — ✔п; FIX: დედას საჩუქარი ვუყიდე). Строка «დედაჩემს საჩუქარს ვიყიდი» (✔¹) не взята: она противоречит правилу модуля (с «маме» — только ვუყიდე). repo — строки из таблиц материала соседних модулей (копией). compose — составные фразы модуля (⚑): каждое слово из rows или repo. wrong — неверные формы, которые разбор «Пишу сам» ловит и исправляет (ученику не показываются как образец).",
+ "rows": [
+  {
+   "ka": "ვისთვის?",
+   "ru": "для кого?",
+   "status": "✔",
+   "source": "[Tatoeba #8470876](https://tatoeba.org/en/sentences/show/8470876): «ე არ ვიცოდი, კიდევ ვისთვის დამერეკა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ჩემთვის",
+   "ru": "для меня",
+   "status": "✔",
+   "source": "[Tatoeba #3471181](https://tatoeba.org/en/sentences/show/3471181): «შენ ახლა ცრუობ ჩემთვის.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შენთვის",
+   "ru": "для тебя",
+   "status": "✔",
+   "source": "[Tatoeba #8470206](https://tatoeba.org/en/sentences/show/8470206): «შაქარი არ არის კარგი შენთვის.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მისთვის",
+   "ru": "для него",
+   "status": "✔",
+   "source": "[Tatoeba #8470635](https://tatoeba.org/en/sentences/show/8470635): «არის ის ლამაზი მისთვის?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დედისთვის",
+   "ru": "для мамы",
+   "status": "✔¹",
+   "source": "[Tatoeba #8459592](https://tatoeba.org/en/sentences/show/8459592): «ტომი წავიდა აფთიაქში ,რომ იყიდოს წამალი დედისთვის.»"
+  },
+  {
+   "ka": "ნინოსთვის",
+   "ru": "для Нино",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "თავისთვის",
+   "ru": "для себя",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions4.json (в составе фразы) ; [Tatoeba #8467299](https://tatoeba.org/en/sentences/show/8467299): «მან იყიდა თავისთვის ძაღლი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "საჩუქარი",
+   "ru": "подарок",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions6.json ; [Tatoeba #11719977](https://tatoeba.org/en/sentences/show/11719977): «გთხოვ მიიღე ეს პატარა საჩუქარი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "საჩუქრად",
+   "ru": "в подарок",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions6.json ; [Tatoeba #8465940](https://tatoeba.org/en/sentences/show/8465940): «მე ვაპირებ მივცე ტომს ეს ველოსიპედი დაბადების დღის საჩუქრად.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვიყიდე",
+   "ru": "я купил (себе)",
+   "status": "✔",
+   "source": "verbs.json: ყიდულობს · aorist · я ; src/Trale/Lessons/GeorgianAorist/questions6.json (+4) ; [Tatoeba #10463020](https://tatoeba.org/en/sentences/show/10463020): «ორი პური ვიყიდე.»"
+  },
+  {
+   "ka": "ვუყიდე",
+   "ru": "я купил (ему)",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "გიყიდე",
+   "ru": "я купил тебе",
+   "status": "✔¹",
+   "source": "[Tatoeba #8484306](https://tatoeba.org/en/sentences/show/8484306): «სულ დამავიწყდა!მე ხომ შენ საჩუქარი გიყიდე !»"
+  },
+  {
+   "ka": "მიყიდა",
+   "ru": "он купил мне",
+   "status": "✔¹",
+   "source": "[Tatoeba #8090891](https://tatoeba.org/en/sentences/show/8090891): «მამამ მიყიდა მე წიგნი.»"
+  },
+  {
+   "ka": "უყიდა",
+   "ru": "он купил ему",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ვიყიდი",
+   "ru": "я куплю",
+   "status": "✔",
+   "source": "verbs.json: ყიდულობს · future · я ; src/Trale/Lessons/GeorgianAorist/questions6.json (+4) ; [Tatoeba #11875936](https://tatoeba.org/en/sentences/show/11875936): «ვიყიდი ახალ წიგნს.»"
+  },
+  {
+   "ka": "ვუყიდი",
+   "ru": "я куплю ему",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions.json (+2) ; [Tatoeba #13486742](https://tatoeba.org/en/sentences/show/13486742): «მას ჩანთას ვუყიდი.»"
+  },
+  {
+   "ka": "მოვამზადე",
+   "ru": "я приготовил",
+   "status": "✔",
+   "source": "verbs.json: ამზადებს · aorist · я ; план A2 (past-yesterday): verbs.json: ამზადებს · aorist · я ; [Tatoeba #12515068](https://tatoeba.org/en/sentences/show/12515068): «სოკოს წვნიანი მოვამზადე.»"
+  },
+  {
+   "ka": "მოვუმზადე",
+   "ru": "я приготовил ему",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "მოგიმზადე",
+   "ru": "я приготовил тебе",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "მოგიმზადებ",
+   "ru": "я приготовлю тебе",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions5.json (в составе фразы)"
+  },
+  {
+   "ka": "გაგიკეთებ",
+   "ru": "я сделаю тебе",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "გავუკეთე",
+   "ru": "я сделал ему",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ვაჩუქე",
+   "ru": "я подарил",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "გაჩუქე",
+   "ru": "я подарил тебе",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "მაჩუქა",
+   "ru": "он подарил мне",
+   "status": "✔¹",
+   "source": "[Tatoeba #8453719](https://tatoeba.org/en/sentences/show/8453719): «მან მაჩუქა მე წიგნი შობას.»"
+  },
+  {
+   "ka": "აჩუქა",
+   "ru": "он подарил",
+   "status": "✔¹",
+   "source": "[Tatoeba #8804249](https://tatoeba.org/en/sentences/show/8804249): «ბიჭმა აჩუქა გოგონას ვარდი.»"
+  },
+  {
+   "ka": "მივეცი",
+   "ru": "я дал",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions3.json (в составе фразы) ; [Tatoeba #11467233](https://tatoeba.org/en/sentences/show/11467233): «ხმა მივეცი დარჩებას.»"
+  },
+  {
+   "ka": "მომცა",
+   "ru": "он дал мне",
+   "status": "✔¹",
+   "source": "[Tatoeba #8450346](https://tatoeba.org/en/sentences/show/8450346): «მან მომცა მე სიტყვა.»"
+  },
+  {
+   "ka": "გავუგზავნე",
+   "ru": "я отправил ему",
+   "status": "✔¹",
+   "source": "verbs.json: უგზავნის · aorist · я"
+  },
+  {
+   "ka": "გამოგიგზავნე",
+   "ru": "я отправил тебе",
+   "status": "✔¹",
+   "source": "[Tatoeba #13298860](https://tatoeba.org/en/sentences/show/13298860): «შეტყობინება გამოგიგზავნე.»"
+  },
+  {
+   "ka": "გამომიგზავნა",
+   "ru": "он отправил мне",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ვუგზავნი",
+   "ru": "я отправляю ему",
+   "status": "✔",
+   "source": "verbs.json: უგზავნის · present · я ; src/Trale/Lessons/GeorgianVersionVowels/questions4.json"
+  },
+  {
+   "ka": "მივწერე",
+   "ru": "я написал ему",
+   "status": "✔",
+   "source": "verbs.json: სწერს · aorist · я ; [Tatoeba #8487035](https://tatoeba.org/en/sentences/show/8487035): «მე მივწერე მას წერილი,თხოვნით მალე დაბრუნდეს სახლში.»"
+  },
+  {
+   "ka": "მომწერა",
+   "ru": "он написал мне",
+   "status": "✔¹",
+   "source": "[Tatoeba #8457344](https://tatoeba.org/en/sentences/show/8457344): «ტომმა მომწერა მე წერილი.»"
+  },
+  {
+   "ka": "მოგწერ",
+   "ru": "я напишу тебе",
+   "status": "✔¹",
+   "source": "[Tatoeba #8491234](https://tatoeba.org/en/sentences/show/8491234): «მოგწერ შენ, როდესაც დრო მექნება.»"
+  },
+  {
+   "ka": "დავურეკე",
+   "ru": "я позвонил ему",
+   "status": "✔¹",
+   "source": "[Tatoeba #9053263](https://tatoeba.org/en/sentences/show/9053263): «მე მას უკვე დავურეკე.»"
+  },
+  {
+   "ka": "დამირეკა",
+   "ru": "он позвонил мне",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "დამირეკე",
+   "ru": "позвони мне",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json (+1) ; [Tatoeba #8457365](https://tatoeba.org/en/sentences/show/8457365): «დამირეკე მე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვუთხარი",
+   "ru": "я сказал ему",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions4.json ; [Tatoeba #8470207](https://tatoeba.org/en/sentences/show/8470207): «მე თვითონ ვუთხარი მას.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მითხრა",
+   "ru": "он сказал мне",
+   "status": "✔",
+   "source": "[Tatoeba #8543782](https://tatoeba.org/en/sentences/show/8543782): «ვიღაცამ ეს მე მითხრა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გითხარი",
+   "ru": "я сказал тебе",
+   "status": "✔¹",
+   "source": "[Tatoeba #8457237](https://tatoeba.org/en/sentences/show/8457237): «მე შენ გითხარი , რომ სიცივე იქნება.»"
+  },
+  {
+   "ka": "ვიწერ",
+   "ru": "я записываю себе",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions2.json (+3)"
+  },
+  {
+   "ka": "ვუწერ",
+   "ru": "я пишу ему",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions.json (+3)"
+  },
+  {
+   "ka": "ვიკეთებ",
+   "ru": "я делаю себе",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions2.json (+3)"
+  },
+  {
+   "ka": "ვუკეთებ",
+   "ru": "я делаю ему",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions.json (+3)"
+  },
+  {
+   "ka": "ვიმზადებ",
+   "ru": "я готовлю себе",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions2.json (+1)"
+  },
+  {
+   "ka": "ვუმზადებ",
+   "ru": "я готовлю ему",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions.json ; [Tatoeba #11652435](https://tatoeba.org/en/sentences/show/11652435): «მე თამარს საჭმელს ვუმზადებ.»"
+  },
+  {
+   "ka": "დედას ვუწერ წერილს",
+   "ru": "я пишу маме письмо",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions.json"
+  },
+  {
+   "ka": "მეგობარს ვუგზავნი შეტყობინებას",
+   "ru": "я отправляю другу сообщение",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions4.json"
+  },
+  {
+   "ka": "შვილს ვუყიდი სათამაშოს",
+   "ru": "я куплю ребёнку игрушку",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions5.json"
+  },
+  {
+   "ka": "საუზმეს ვიკეთებ",
+   "ru": "я делаю себе завтрак",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions2.json"
+  },
+  {
+   "ka": "მას ვუკეთებ საჩუქარს",
+   "ru": "я делаю ему подарок",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions.json"
+  },
+  {
+   "ka": "თუ მოხვალ, სადილს გაგიკეთებ",
+   "ru": "если придёшь, приготовлю тебе обед",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "ყვავილები ვიყიდე და საჩუქრად მივეცი",
+   "ru": "я купил цветы и подарил",
+   "status": "✔п",
+   "source": "ყვავილები ← src/Trale/Lessons/GeorgianConditionals/questions4.json ; ვიყიდე ← verbs.json: ყიდულობს · aorist · я ; და ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions.json ; საჩუქრად ← src/Trale/Lessons/GeorgianCases/questions6.json ; მივეცი ← src/T…"
+  },
+  {
+   "ka": "ყვავილები",
+   "ru": "цветы",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions4.json (в составе фразы) ; [Tatoeba #8979410](https://tatoeba.org/en/sentences/show/8979410): «მას უყვარს ყვავილები.»"
+  },
+  {
+   "ka": "დედას ვუყიდე",
+   "ru": "я купил маме",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "დედას ყვავილები ვუყიდე",
+   "ru": "я купил маме цветы",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "დედას ვახშამი მოვუმზადე",
+   "ru": "я приготовил маме ужин",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ნინოს წიგნი ვაჩუქე",
+   "ru": "я подарил Нино книгу",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ეს შენთვის",
+   "ru": "это тебе",
+   "status": "✔п",
+   "source": "ეს ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; შენთვის ← [Tatoeba #8470206](https://tatoeba.org/en/sentences/show/8470206)"
+  },
+  {
+   "ka": "ეს შენთვისაა",
+   "ru": "это для тебя",
+   "status": "✔п",
+   "source": "ეს ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; შენთვისაა ← [Tatoeba #8488749](https://tatoeba.org/en/sentences/show/8488749)"
+  },
+  {
+   "ka": "დაბადების დღე",
+   "ru": "день рождения",
+   "status": "✔",
+   "source": "[Tatoeba #8483955](https://tatoeba.org/en/sentences/show/8483955): «და შენ როდის გაქვს დაბადების დღე?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დაბადების დღეს გილოცავ",
+   "ru": "поздравляю с днём рождения",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გილოცავ",
+   "ru": "поздравляю",
+   "status": "✔",
+   "source": "src/Trale/Lessons/Treasures/treasures.json ; [Tatoeba #11719959](https://tatoeba.org/en/sentences/show/11719959): «გილოცავ!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სტუმარი",
+   "ru": "гость",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetCommon/questions2.json ; [Tatoeba #13059632](https://tatoeba.org/en/sentences/show/13059632): «ერთ–ერთი სტუმარი აუცილებლად იქნება მარია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სტუმრები",
+   "ru": "гости",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAorist/questions.json ; [Tatoeba #11960199](https://tatoeba.org/en/sentences/show/11960199): «სად არიან სტუმრები?»"
+  },
+  {
+   "ka": "მობრძანდით",
+   "ru": "добро пожаловать, проходите",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCityHome/questions14.json (+2) ; [Tatoeba #348090](https://tatoeba.org/en/sentences/show/348090): «მობრძანდით» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დაჯექით",
+   "ru": "садитесь",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperative/questions3.json (+1) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მიირთვით",
+   "ru": "угощайтесь",
+   "status": "✔",
+   "source": "[Tatoeba #8479313](https://tatoeba.org/en/sentences/show/8479313): «მიირთვით!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ღვინო",
+   "ru": "вино",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions2.json (+9) ; [Tatoeba #8091111](https://tatoeba.org/en/sentences/show/8091111): «ღვინო წითელია?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ტორტი",
+   "ru": "торт",
+   "status": "✔¹",
+   "source": "[Tatoeba #8491237](https://tatoeba.org/en/sentences/show/8491237): «ვინ მოიტანა ტორტი?»"
+  },
+  {
+   "ka": "ყუთი",
+   "ru": "коробка",
+   "status": "✔",
+   "source": "[Tatoeba #8477201](https://tatoeba.org/en/sentences/show/8477201): «მე უნდა შევამოწმო ჩემი საფოსტო ყუთი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "წიგნი",
+   "ru": "книга",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetFull/questions.json (+7) ; [Tatoeba #2782464](https://tatoeba.org/en/sentences/show/2782464): «წიგნი მინდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შარფი",
+   "ru": "шарф",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ჭიქა",
+   "ru": "стакан",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetFull/questions.json (+4) ; [Tatoeba #13877588](https://tatoeba.org/en/sentences/show/13877588): «ერთი ჭიქა წყალი მჭირდება.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გთხოვ მიიღე ეს პატარა საჩუქარი",
+   "ru": "прими, пожалуйста, этот маленький подарок",
+   "status": "✔¹",
+   "source": "[Tatoeba #11719977](https://tatoeba.org/en/sentences/show/11719977): «გთხოვ მიიღე ეს პატარა საჩუქარი.»"
+  },
+  {
+   "ka": "მამამ მიყიდა მე წიგნი",
+   "ru": "папа купил мне книгу",
+   "status": "✔¹",
+   "source": "[Tatoeba #8090891](https://tatoeba.org/en/sentences/show/8090891): «მამამ მიყიდა მე წიგნი.»"
+  },
+  {
+   "ka": "მე თამარს საჭმელს ვუმზადებ",
+   "ru": "я готовлю Тамаре еду",
+   "status": "✔¹",
+   "source": "[Tatoeba #11652435](https://tatoeba.org/en/sentences/show/11652435): «მე თამარს საჭმელს ვუმზადებ.»"
+  },
+  {
+   "ka": "შანა ბავშვს საჭმელს უმზადებს",
+   "ru": "Шана готовит ребёнку еду",
+   "status": "✔¹",
+   "source": "[Tatoeba #11652434](https://tatoeba.org/en/sentences/show/11652434): «შანა ბავშვს საჭმელს უმზადებს.»"
+  },
+  {
+   "ka": "საჭმელს",
+   "ru": "еду",
+   "status": "✔",
+   "source": "[Tatoeba #11879107](https://tatoeba.org/en/sentences/show/11879107): «საჭმელს ვჭამ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დედაჩემს",
+   "ru": "моей маме",
+   "status": "✔",
+   "source": "[Tatoeba #13934401](https://tatoeba.org/en/sentences/show/13934401): «დედაჩემს წერილს ვწერ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შეტყობინება გამოგიგზავნე",
+   "ru": "я отправил тебе сообщение",
+   "status": "✔¹",
+   "source": "[Tatoeba #13298860](https://tatoeba.org/en/sentences/show/13298860): «შეტყობინება გამოგიგზავნე.»"
+  },
+  {
+   "ka": "სამიმ გაუგზავნა წერილი ლეილას",
+   "ru": "Сами отправил письмо Лейле",
+   "status": "✔¹",
+   "source": "[Tatoeba #8467181](https://tatoeba.org/en/sentences/show/8467181): «სამიმ გაუგზავნა წერილი ლეილას.»"
+  },
+  {
+   "ka": "გაუგზავნა",
+   "ru": "он отправил ему",
+   "status": "✔",
+   "source": "verbs.json: უგზავნის · aorist · он ; [Tatoeba #8467181](https://tatoeba.org/en/sentences/show/8467181): «სამიმ გაუგზავნა წერილი ლეილას.»"
+  },
+  {
+   "ka": "გაუგზავნე",
+   "ru": "ты отправил ему",
+   "status": "✔",
+   "source": "verbs.json: უგზავნის · aorist · ты ; [Tatoeba #8466858](https://tatoeba.org/en/sentences/show/8466858): «ვის გაუგზავნე შენ პირველი წერილი?»"
+  },
+  {
+   "ka": "ვის გაუგზავნე შენ პირველი წერილი?",
+   "ru": "кому ты отправил первое письмо?",
+   "status": "✔¹",
+   "source": "[Tatoeba #8466858](https://tatoeba.org/en/sentences/show/8466858): «ვის გაუგზავნე შენ პირველი წერილი?»"
+  },
+  {
+   "ka": "ის წიგნს ფოსტით გაუგზავნის",
+   "ru": "он отправит ему книгу по почте",
+   "status": "✔¹",
+   "source": "[Tatoeba #13444168](https://tatoeba.org/en/sentences/show/13444168): «ის წიგნს ფოსტით გაუგზავნის.»"
+  },
+  {
+   "ka": "მე მოგცემ საჩუქარს",
+   "ru": "я дам тебе подарок",
+   "status": "✔¹",
+   "source": "[Tatoeba #4831014](https://tatoeba.org/en/sentences/show/4831014): «მე მოგცემ საჩუქარს.»"
+  },
+  {
+   "ka": "მოგცემ",
+   "ru": "я дам тебе",
+   "status": "✔",
+   "source": "[Tatoeba #4831013](https://tatoeba.org/en/sentences/show/4831013): «მე მოგცემ ფულს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მე თვითონ ვუთხარი მას",
+   "ru": "я сам ему сказал",
+   "status": "✔¹",
+   "source": "[Tatoeba #8470207](https://tatoeba.org/en/sentences/show/8470207): «მე თვითონ ვუთხარი მას.»"
+  },
+  {
+   "ka": "შეტყობინება",
+   "ru": "сообщение",
+   "status": "✔",
+   "source": "[Tatoeba #13298860](https://tatoeba.org/en/sentences/show/13298860): «შეტყობინება გამოგიგზავნე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დედას ვუყიდი",
+   "ru": "я куплю маме",
+   "status": "✔п",
+   "source": "დედას ← src/Trale/Lessons/GeorgianCases/questions10.json ; ვუყიდი ← src/Trale/Lessons/GeorgianVersionVowels/questions.json"
+  },
+  {
+   "ka": "დედას საჩუქარი ვუყიდე",
+   "ru": "я купил маме подарок",
+   "status": "✔п",
+   "source": "ka-check-b1/17.6.tsv: FIX (было დედას საჩუქარი ვიყიდე → ვუყიდე: с дательным «маме» — только у-форма) ; დედას ← src/Trale/Lessons/GeorgianCases/questions10.json ; საჩუქარი ← src/Trale/Lessons/GeorgianCases/questions6.json ; ვიყიდე ← verbs.json: ყიდულობს · aorist · я"
+  },
+  {
+   "ka": "ვუმზადებ",
+   "ru": "я готовлю ему",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVersionVowels/questions.json ; [Tatoeba #11652435](https://tatoeba.org/en/sentences/show/11652435): «მე თამარს საჭმელს ვუმზადებ.»"
+  },
+  {
+   "ka": "უმზადებს",
+   "ru": "он готовит ему",
+   "status": "✔¹",
+   "source": "[Tatoeba #11652434](https://tatoeba.org/en/sentences/show/11652434): «შანა ბავშვს საჭმელს უმზადებს.»"
+  },
+  {
+   "ka": "ვის?",
+   "ru": "кому?",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions3.json ; [Tatoeba #8478982](https://tatoeba.org/en/sentences/show/8478982): «ვის?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "აჩუქებს",
+   "ru": "дарит",
+   "status": "✔¹",
+   "source": "kaikki.org/dictionary/Georgian (Wiktionary): აჩუქებს «to gift»"
+  },
+  {
+   "ka": "მაჩუქა",
+   "ru": "он подарил мне",
+   "status": "✔¹",
+   "source": "[Tatoeba #8453719](https://tatoeba.org/en/sentences/show/8453719): «მან მაჩუქა მე წიგნი შობას.»"
+  },
+  {
+   "ka": "საჩუქრად მივეცი",
+   "ru": "я отдал в подарок",
+   "status": "✔п",
+   "source": "საჩუქრად ← src/Trale/Lessons/GeorgianCases/questions6.json ; მივეცი ← src/Trale/Lessons/GeorgianCases/questions3.json"
+  },
+  {
+   "ka": "დედა",
+   "ru": "мама",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetEasy/questions2.json (+11) ; [Tatoeba #8470727](https://tatoeba.org/en/sentences/show/8470727): «დედა ტირის.» ; geofl.ge (описание уровней)"
+  }
+ ],
+ "repo": [
+  {
+   "ka": "ნინო",
+   "ru": "Нино",
+   "status": "repo",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "ნინომ",
+   "ru": "Нино (кто сделал)",
+   "status": "repo",
+   "source": "a2/past-who/material.json"
+  },
+  {
+   "ka": "არა",
+   "ru": "нет",
+   "status": "repo",
+   "source": "a2/past-weekend/material.json ← src/Trale/miniapp-src/src/intro/story.json (+20)"
+  },
+  {
+   "ka": "კი",
+   "ru": "да",
+   "status": "repo",
+   "source": "a2/past-yesterday/material.json ← src/Trale/miniapp-src/src/intro/story.json (+18)"
+  },
+  {
+   "ka": "მერე",
+   "ru": "потом",
+   "status": "repo",
+   "source": "a2/past-yesterday/material.json ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions9.json (+2)"
+  },
+  {
+   "ka": "მადლობა",
+   "ru": "спасибо",
+   "status": "repo",
+   "source": "a2/plans-requests/material.json"
+  }
+ ],
+ "compose": [
+  {
+   "ka": "შენ საჩუქარი გიყიდე",
+   "ru": "я купил тебе подарок",
+   "status": "⚑",
+   "source": "შენ (17.6) + საჩუქარი (17.6) + გიყიდე (17.6)"
+  },
+  {
+   "ka": "დედისთვის საჩუქარი ვიყიდე",
+   "ru": "я купил подарок для мамы",
+   "status": "⚑",
+   "source": "დედისთვის (17.6) + საჩუქარი (17.6) + ვიყიდე (17.6)"
+  },
+  {
+   "ka": "ნინოსთვის ტორტი ვიყიდე",
+   "ru": "я купил торт для Нино",
+   "status": "⚑",
+   "source": "ნინოსთვის (17.6) + ტორტი (17.6) + ვიყიდე (17.6)"
+  },
+  {
+   "ka": "ნინომ მაჩუქა",
+   "ru": "Нино подарила мне",
+   "status": "⚑",
+   "source": "ნინომ (repo) + მაჩუქა (17.6)"
+  },
+  {
+   "ka": "ნინომ შეტყობინება გამომიგზავნა",
+   "ru": "Нино прислала мне сообщение",
+   "status": "⚑",
+   "source": "ნინომ (repo) + შეტყობინება (17.6) + გამომიგზავნა (17.6)"
+  },
+  {
+   "ka": "დედას დავურეკე",
+   "ru": "я позвонил маме",
+   "status": "⚑",
+   "source": "დედას (17.6) + დავურეკე (17.6)"
+  },
+  {
+   "ka": "ეს ვისთვის",
+   "ru": "это для кого",
+   "status": "⚑",
+   "source": "ეს (17.6) + ვისთვის (17.6)"
+  },
+  {
+   "ka": "ეს ნინოსთვის",
+   "ru": "это для Нино",
+   "status": "⚑",
+   "source": "ეს (17.6) + ნინოსთვის (17.6)"
+  },
+  {
+   "ka": "დედას გავუგზავნე",
+   "ru": "я отправил маме",
+   "status": "⚑",
+   "source": "დედას (17.6) + გავუგზავნე (17.6)"
+  },
+  {
+   "ka": "არა, დედისთვის",
+   "ru": "Нет, для мамы",
+   "status": "⚑",
+   "source": "არა (repo) + დედისთვის (17.6)"
+  },
+  {
+   "ka": "და ჩემთვის",
+   "ru": "А для меня",
+   "status": "⚑",
+   "source": "და (17.6) + ჩემთვის (17.6)"
+  },
+  {
+   "ka": "არა, ჩემთვის",
+   "ru": "Нет, для себя",
+   "status": "⚑",
+   "source": "არა (repo) + ჩემთვის (17.6)"
+  },
+  {
+   "ka": "ეს ჩემთვის",
+   "ru": "Это для меня",
+   "status": "⚑",
+   "source": "ეს (17.6) + ჩემთვის (17.6)"
+  },
+  {
+   "ka": "კი, ეს შენთვისაა",
+   "ru": "Да, это для тебя",
+   "status": "⚑",
+   "source": "კი (repo) + ეს (17.6) + შენთვისაა (17.6)"
+  },
+  {
+   "ka": "ნინოსთვის წიგნი ვიყიდე",
+   "ru": "Для Нино я купил книгу",
+   "status": "⚑",
+   "source": "ნინოსთვის (17.6) + წიგნი (17.6) + ვიყიდე (17.6)"
+  },
+  {
+   "ka": "მერე ტორტი ვიყიდე",
+   "ru": "Потом я купил торт",
+   "status": "⚑",
+   "source": "მერე (repo) + ტორტი (17.6) + ვიყიდე (17.6)"
+  },
+  {
+   "ka": "მერე ნინომ დამირეკა",
+   "ru": "Потом мне позвонила Нино",
+   "status": "⚑",
+   "source": "მერე (repo) + ნინომ (repo) + დამირეკა (17.6)"
+  }
+ ],
+ "wrong": [
+  {
+   "ka": "დედასთვის",
+   "ru": "(ошибка) для мамы → დედისთვის",
+   "status": "wrong",
+   "source": "engine.ts: RULES.fix — разбор исправляет на დედისთვის"
+  }
+ ]
+}

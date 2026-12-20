@@ -52,7 +52,8 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         "plans-requests",
         "before-child",
         "before-suddenly",
-        "like-taste"
+        "like-taste",
+        "like-gift"
     };
 
     [Test]
