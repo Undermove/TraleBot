@@ -1,0 +1,68 @@
+/* Модуль «Что лучше?»: весы на рынке (scaleLevel) и башня «Выше всех» (towerLevel). Классы — с префиксом cc-. */
+.md .stage.fill > .cc-sc, .md .stage.fill > .cc-tw { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.md .cc-sc > *, .md .cc-tw > * { flex: none; }
+.md .cc-sc .round, .md .cc-tw .round { margin: 0; }
+.md .cc-sc .fuse[hidden], .md .cc-tw .fuse[hidden] { display: block; visibility: hidden; height: 4px; }
+
+/* рынок с весами */
+.md .cc-host { position: relative; flex: 1 1 auto; min-height: 170px; max-height: 420px; border-radius: 18px; overflow: hidden; border: 2px solid var(--ink); background: #E6F6FF; touch-action: none; user-select: none; -webkit-user-select: none; }
+.md .cc-host canvas { position: absolute; inset: 0; display: block; }
+.md .cc-pan { position: absolute; z-index: 2; padding: 0; margin: 0; border: 0; border-radius: 40%; background: transparent; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.md .cc-pan.over { background: rgb(245 184 32 / .22); box-shadow: 0 0 0 3px rgb(245 184 32 / .6) inset; }
+.md .cc-pan:focus-visible { outline: 2px solid var(--navy); }
+.md .cc-sign { position: absolute; z-index: 3; transform: translateX(-50%); padding: 1px 9px; border-radius: 10px; background: rgb(255 253 246 / .95); border: 1.5px solid var(--ink); pointer-events: none; white-space: nowrap; }
+.md .cc-sign b { font: 800 15px var(--f-ka); }
+.md .cc-sign[hidden] { display: none; }
+
+/* прилавок: вещи с ценниками */
+.md .cc-tray { display: flex; justify-content: center; gap: 10px; min-height: 82px; }
+.md .cc-good { position: relative; width: 78px; height: 82px; border-radius: 16px; border: 2px solid var(--ink); background: var(--surface); box-shadow: 0 4px 0 var(--ink); padding: 4px 4px 18px; display: grid; place-items: center; touch-action: none; }
+.md .cc-good .ic { width: 56px; height: 56px; pointer-events: none; }
+.md .cc-good svg { width: 100%; height: 100%; display: block; }
+.md .cc-good small { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); font: 800 13px var(--f-ui); color: var(--ink); white-space: nowrap; pointer-events: none; }
+.md .cc-good.sel { background: var(--gold-wash); transform: translateY(-4px); box-shadow: 0 8px 0 var(--ink); }
+.md .cc-good.used { visibility: hidden; }
+.md .cc-good.lift { z-index: 30; }
+
+/* награда шага */
+.md .cc-reward { position: absolute; inset: auto 10px 10px 10px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 16px; background: var(--surface); border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); animation: cc-pop .45s cubic-bezier(.3, 1.6, .5, 1) both; z-index: 5; }
+.md .cc-reward .ic { width: 48px; height: 48px; flex: none; }
+.md .cc-reward .ic svg { width: 100%; height: 100%; }
+.md .cc-reward b { font: 800 16px var(--f-ui); }
+.md .cc-reward small { font: 600 12px var(--f-ui); color: var(--ink-hint); margin-left: auto; text-align: right; }
+@keyframes cc-pop { from { transform: translateY(20px) scale(.8); opacity: 0; } }
+
+/* улица с кандидатами и башня Бомборы */
+.md .cc-field { position: relative; flex: 1 1 auto; min-height: 190px; max-height: 400px; display: flex; gap: 6px; padding: 8px 8px 12px; border-radius: 18px; border: 2px solid var(--ink); overflow: hidden;
+  background: linear-gradient(#BFE4F7 0%, #E6F6FF 62%, #D9C39A 62%, #C9A877 100%); }
+.md .cc-street { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 6px; align-items: end; padding-bottom: 24px; }
+.md .cc-cand { position: relative; height: 100%; max-height: 210px; min-height: 96px; padding: 4px 2px 22px; border: 2px solid transparent; border-radius: 16px; background: rgb(255 253 246 / .55); display: flex; align-items: flex-end; justify-content: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.md .cc-cand.over { border-color: var(--gold); background: rgb(245 184 32 / .25); }
+.md .cc-cand .ic { width: min(100%, 110px); aspect-ratio: 1; transform: scale(var(--s, 1)); transform-origin: 50% 100%; pointer-events: none; transition: transform .3s; }
+.md .cc-cand svg { width: 100%; height: 100%; display: block; }
+.md .cc-cand small { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); padding: 0 7px; border-radius: 8px; background: var(--surface); border: 1.5px solid var(--ink); font: 800 13px var(--f-ui); white-space: nowrap; }
+.md .cc-cand.won .ic { animation: cc-hop .5s cubic-bezier(.3, 1.6, .5, 1); }
+.md .cc-cand.bounce { animation: cc-shake .35s; }
+@keyframes cc-hop { 40% { transform: translateY(-14px) scale(var(--s, 1)); } }
+@keyframes cc-shake { 25% { transform: translateX(-5px) rotate(-2deg); } 75% { transform: translateX(5px) rotate(2deg); } }
+.md .cc-pin { position: absolute; top: 2px; right: 6px; width: 28px; height: 40px; animation: cc-plant .4s cubic-bezier(.3, 1.6, .5, 1) both; pointer-events: none; }
+.md .cc-pin svg { width: 100%; height: 100%; }
+@keyframes cc-plant { from { transform: translateY(-30px); opacity: 0; } }
+.md .cc-stack { position: relative; flex: 0 0 56px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.md .cc-blocks { display: flex; flex-direction: column; gap: 2px; width: 44px; }
+.md .cc-block { display: block; height: 13px; border-radius: 3px; background: var(--c); border: 2px solid var(--ink); box-shadow: inset 0 3px 0 rgb(255 255 255 / .35); animation: cc-drop .45s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes cc-drop { from { transform: translateY(-60px); opacity: 0; } }
+.md .cc-bomb { position: absolute; left: 50%; bottom: calc(var(--up, 0) * 15px); width: 44px; height: 66px; transform: translate(-50%, -2px); transition: bottom .45s cubic-bezier(.3, 1.4, .5, 1); pointer-events: none; }
+.md .cc-bomb svg { width: 100%; height: 100%; display: block; }
+.md .cc-bomb.top { animation: cc-cheer .5s ease-in-out 3 alternate; }
+@keyframes cc-cheer { to { transform: translate(-50%, -12px) rotate(4deg); } }
+.md .cc-flag { position: absolute; left: 6px; bottom: 4px; width: 40px; height: 52px; padding: 0; border: 0; background: transparent; touch-action: none; z-index: 4; }
+.md .cc-flag svg { width: 100%; height: 100%; pointer-events: none; }
+.md .cc-flag.gone { visibility: hidden; }
+.md .cc-flag.lift { z-index: 30; }
+
+@media (max-height: 640px) {
+  .md .cc-good { width: 66px; height: 70px; } .md .cc-good .ic { width: 46px; height: 46px; } .md .cc-tray { min-height: 70px; }
+  .md .cc-cand { min-height: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .md .cc-cand .ic, .md .cc-block, .md .cc-pin, .md .cc-bomb { animation: none !important; transition: none !important; } }

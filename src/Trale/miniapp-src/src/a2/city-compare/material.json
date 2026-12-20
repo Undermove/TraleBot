@@ -1,0 +1,799 @@
+{
+ "note": "Снимок раздела 8 плана city-compare (~/repos/tralebot-wt/_plans/city-compare-plan.md) и слов прошлых модулей. Грузинский модуля берётся только отсюда. ⚑п — склеено по образцу с источником.",
+ "plan": [
+  {
+   "ka": "უფრო",
+   "ru": "более",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json ; https://en.wiktionary.org/wiki/უფრო ; Tatoeba #8463971: «უფრო მეტი?»"
+  },
+  {
+   "ka": "ძვირი",
+   "ru": "дорогой",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions.json ; https://en.wiktionary.org/wiki/ძვირი ; Tatoeba #8479016: «ძვირი.»"
+  },
+  {
+   "ka": "იაფი",
+   "ru": "дешёвый",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions.json ; https://en.wiktionary.org/wiki/იაფი ; Tatoeba #8463950: «იაფი.»"
+  },
+  {
+   "ka": "ძვირია",
+   "ru": "дорого",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (f_pricey) ; Tatoeba #8470745"
+  },
+  {
+   "ka": "იაფია",
+   "ru": "дёшево",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts (f_cheap) ; ka.wikipedia.org, поиск «უფრო იაფია» (16)"
+  },
+  {
+   "ka": "დიდი",
+   "ru": "большой",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/a2/city-home/material.json ; src/Trale/Lessons/GeorgianAdjectives/questions.json"
+  },
+  {
+   "ka": "პატარა",
+   "ru": "маленький",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/a2/city-home/material.json ; src/Trale/Lessons/GeorgianAdjectives/questions.json"
+  },
+  {
+   "ka": "ლამაზი",
+   "ru": "красивый",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/a2/city-home/material.json ; src/Trale/Lessons/GeorgianAdjectives/questions.json"
+  },
+  {
+   "ka": "მაღალი",
+   "ru": "высокий",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions5.json ; https://en.wiktionary.org/wiki/მაღალი ; Tatoeba #8474183"
+  },
+  {
+   "ka": "კარგი",
+   "ru": "хороший",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions.json ; https://en.wiktionary.org/wiki/კარგი"
+  },
+  {
+   "ka": "ცუდი",
+   "ru": "плохой",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions.json ; https://en.wiktionary.org/wiki/უარესი (comparative of ცუდი)"
+  },
+  {
+   "ka": "ყველაზე",
+   "ru": "самый",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json ; https://en.wiktionary.org/wiki/ყველაზე ; Tatoeba #8470557"
+  },
+  {
+   "ka": "უკეთესი",
+   "ru": "лучше",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json ; https://en.wiktionary.org/wiki/კარგი (comparative) ; Tatoeba #8459784: «უკეთესი.»"
+  },
+  {
+   "ka": "საუკეთესო",
+   "ru": "лучший",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json ; https://en.wiktionary.org/wiki/კარგი (superlative) ; Tatoeba #8453751"
+  },
+  {
+   "ka": "უარესი",
+   "ru": "хуже",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json ; https://en.wiktionary.org/wiki/უარესი ; Tatoeba #8468629"
+  },
+  {
+   "ka": "ვიდრე",
+   "ru": "чем",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ვიდრე ; Tatoeba #8470687 ; Tatoeba #8470625 ; Tatoeba #14136565"
+  },
+  {
+   "ka": "ბათუმზე",
+   "ru": "чем Батуми",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json ; src/Trale/Lessons/GeorgianAdjectives/questions5.json ; https://en.wiktionary.org/wiki/ბათუმი (-ზე → ბათუმზე)"
+  },
+  {
+   "ka": "თბილისზე",
+   "ru": "чем Тбилиси",
+   "status": "✔¹",
+   "src": "https://en.wiktionary.org/wiki/თბილისი (-ზე → თბილისზე)"
+  },
+  {
+   "ka": "ავტობუსზე",
+   "ru": "чем автобус",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json ; https://en.wiktionary.org/wiki/ავტობუსი (-ზე → ავტობუსზე)"
+  },
+  {
+   "ka": "ყავაზე",
+   "ru": "чем кофе",
+   "status": "✔¹",
+   "src": "https://en.wiktionary.org/wiki/ყავა (-ზე → ყავაზე) ; https://en.wiktionary.org/wiki/-ზე (usage notes)"
+  },
+  {
+   "ka": "ჩაიზე",
+   "ru": "чем чай",
+   "status": "✔¹",
+   "src": "https://en.wiktionary.org/wiki/ჩაი (-ზე → ჩაიზე)"
+  },
+  {
+   "ka": "ლუდზე",
+   "ru": "чем пиво",
+   "status": "✔¹",
+   "src": "https://en.wiktionary.org/wiki/ლუდი (-ზე → ლუდზე)"
+  },
+  {
+   "ka": "ღვინოზე",
+   "ru": "чем вино",
+   "status": "✔¹",
+   "src": "https://en.wiktionary.org/wiki/ღვინო (-ზე → ღვინოზე)"
+  },
+  {
+   "ka": "ყავას",
+   "ru": "кофе (пью кофе)",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/myday (ყავას ვსვამ, ჩაის ვსვამ) ; src/Trale/miniapp-src/src/city/engine.ts (md_coffee, md_tea)"
+  },
+  {
+   "ka": "ჩაის",
+   "ru": "чай (пью чай)",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/myday (ყავას ვსვამ, ჩაის ვსვამ) ; src/Trale/miniapp-src/src/city/engine.ts (md_coffee, md_tea)"
+  },
+  {
+   "ka": "ჩემზე",
+   "ru": "чем я",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json ; Tatoeba #8457535: «ის ჩემზე უმცროსია.»"
+  },
+  {
+   "ka": "შენზე",
+   "ru": "чем ты",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json ; https://en.wiktionary.org/wiki/-ზე: «შენზე მაღალი» ; Tatoeba #8464688"
+  },
+  {
+   "ka": "იმაზე",
+   "ru": "чем то",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json ; src/Trale/Lessons/GeorgianAdjectives/questions5.json"
+  },
+  {
+   "ka": "სწრაფი",
+   "ru": "быстрый",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions.json ; src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "მატარებელი",
+   "ru": "поезд",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "წვენი",
+   "ru": "сок",
+   "status": "✔¹",
+   "src": "Tatoeba #8470687"
+  },
+  {
+   "ka": "მომწონს",
+   "ru": "мне нравится",
+   "status": "✔",
+   "src": "Tatoeba #7700811 ; src/Trale/miniapp-src/src/b1/like-taste/material.json (geofl.ge, описание уровней)"
+  },
+  {
+   "ka": "უფრო ძვირი",
+   "ru": "дороже",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json ; https://en.wiktionary.org/wiki/ძვირი ; Tatoeba #8470687"
+  },
+  {
+   "ka": "უფრო იაფი",
+   "ru": "дешевле",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json ; https://en.wiktionary.org/wiki/იაფი ; Tatoeba #8493573"
+  },
+  {
+   "ka": "უფრო დიდი",
+   "ru": "больше",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json ; https://en.wiktionary.org/wiki/დიდი"
+  },
+  {
+   "ka": "უფრო პატარა",
+   "ru": "меньше",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "უფრო მაღალი",
+   "ru": "выше",
+   "status": "✔¹",
+   "src": "https://en.wiktionary.org/wiki/მაღალი"
+  },
+  {
+   "ka": "უფრო ლამაზი",
+   "ru": "красивее",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "უფრო სწრაფი",
+   "ru": "быстрее",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "ეს უფრო ძვირია",
+   "ru": "это дороже",
+   "status": "✔",
+   "src": "src/Trale/MiniApp/MiniAppContentProvider.cs (модуль «Прилагательные», Example) ; ka.wikipedia.org, поиск «უფრო ძვირია» (17)"
+  },
+  {
+   "ka": "ეს უფრო იაფია",
+   "ru": "это дешевле",
+   "status": "✔п",
+   "src": "часть «ეს უფრო იაფია იმაზე» — src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "ეს სახლი უფრო ძვირია",
+   "ru": "этот дом дороже",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "ეს უფრო იაფია იმაზე",
+   "ru": "это дешевле того",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "ეს ღვინო უფრო ძვირია იმაზე",
+   "ru": "это вино дороже того",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions5.json"
+  },
+  {
+   "ka": "თბილისი უფრო დიდია ბათუმზე",
+   "ru": "Тбилиси больше Батуми",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json ; src/Trale/Lessons/GeorgianAdjectives/questions5.json ; https://en.wiktionary.org/wiki/ბათუმი"
+  },
+  {
+   "ka": "ბათუმი უფრო პატარაა თბილისზე",
+   "ru": "Батуми меньше Тбилиси",
+   "status": "⚑п",
+   "src": "образец src/Trale/Lessons/GeorgianAdjectives/questions5.json: «საქართველო უფრო პატარაა საფრანგეთზე» ; თბილისზე — https://en.wiktionary.org/wiki/თბილისი"
+  },
+  {
+   "ka": "მატარებელი უფრო სწრაფია ავტობუსზე",
+   "ru": "поезд быстрее автобуса",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "ის უფრო დიდია ჩემზე",
+   "ru": "он больше меня",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "მე შენზე მაღალი ვარ",
+   "ru": "я выше тебя",
+   "status": "⚑п",
+   "src": "образец Tatoeba #8474183 «მე მაღალი ვარ.» + https://en.wiktionary.org/wiki/-ზე «შენზე მაღალი»"
+  },
+  {
+   "ka": "ყავა უფრო ძვირია ჩაიზე",
+   "ru": "кофе дороже чая",
+   "status": "⚑п",
+   "src": "образец «თბილისი უფრო დიდია ბათუმზე» (src/Trale/Lessons/GeorgianAdjectives/questions3.json) ; ძვირია — src/Trale/miniapp-src/src/city/engine.ts ; ჩაიზე — https://en.wiktionary.org/wiki/ჩაი"
+  },
+  {
+   "ka": "ჩაი უფრო იაფია ყავაზე",
+   "ru": "чай дешевле кофе",
+   "status": "⚑п",
+   "src": "образец тот же + ka.wikipedia.org, поиск «შაქარზე უფრო იაფია» (1) ; ყავაზე — https://en.wiktionary.org/wiki/ყავა"
+  },
+  {
+   "ka": "ღვინო უფრო ძვირია ლუდზე",
+   "ru": "вино дороже пива",
+   "status": "⚑п",
+   "src": "образец тот же ; ლუდზე — https://en.wiktionary.org/wiki/ლუდი"
+  },
+  {
+   "ka": "წყალი უფრო იაფია ღვინოზე",
+   "ru": "вода дешевле вина",
+   "status": "⚑п",
+   "src": "образец тот же ; ღვინოზე — https://en.wiktionary.org/wiki/ღვინო"
+  },
+  {
+   "ka": "წვენი არის უფრო ძვირი ვიდრე ყავა?",
+   "ru": "сок дороже, чем кофе?",
+   "status": "✔¹",
+   "src": "Tatoeba #8470687"
+  },
+  {
+   "ka": "ყველაზე დიდი",
+   "ru": "самый большой",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json ; Tatoeba #2725621 ; https://en.wiktionary.org/wiki/დიდი"
+  },
+  {
+   "ka": "ყველაზე მაღალი",
+   "ru": "самый высокий",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions5.json ; Tatoeba #13938258"
+  },
+  {
+   "ka": "ყველაზე პატარა",
+   "ru": "самый маленький",
+   "status": "✔¹",
+   "src": "ka.wikipedia.org, поиск «ყველაზე პატარა» (381)"
+  },
+  {
+   "ka": "ყველაზე ძვირი",
+   "ru": "самый дорогой",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json ; https://en.wiktionary.org/wiki/ძვირი (superlative)"
+  },
+  {
+   "ka": "ყველაზე იაფი",
+   "ru": "самый дешёвый",
+   "status": "✔¹",
+   "src": "ka.wikipedia.org, поиск «ყველაზე იაფი» (22)"
+  },
+  {
+   "ka": "ეს ყველაზე ძვირი სასტუმროა",
+   "ru": "это самая дорогая гостиница",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json"
+  },
+  {
+   "ka": "თბილისი ყველაზე დიდი ქალაქია საქართველოში",
+   "ru": "Тбилиси — самый большой город в Грузии",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json"
+  },
+  {
+   "ka": "ყველაზე გემრიელი ხინკალი",
+   "ru": "самые вкусные хинкали",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions5.json"
+  },
+  {
+   "ka": "ეს საუკეთესო ხაჭაპურია!",
+   "ru": "это лучший хачапури!",
+   "status": "✔¹",
+   "src": "src/Trale/MiniApp/MiniAppContentProvider.cs (модуль «Прилагательные», Example)"
+  },
+  {
+   "ka": "ეს საუკეთესო რესტორანია",
+   "ru": "это лучший ресторан",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json"
+  },
+  {
+   "ka": "ეს უკეთესია",
+   "ru": "это лучше",
+   "status": "✔¹",
+   "src": "Tatoeba #8482677"
+  },
+  {
+   "ka": "ეს ღვინო უკეთესია",
+   "ru": "это вино лучше",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions5.json"
+  },
+  {
+   "ka": "წითელი უკეთესია?",
+   "ru": "красное лучше?",
+   "status": "✔¹",
+   "src": "Tatoeba #8091117"
+  },
+  {
+   "ka": "დღეს ცუდი ამინდია. ხვალ იქნება უკეთესი.",
+   "ru": "сегодня плохая погода, завтра будет лучше",
+   "status": "✔¹",
+   "src": "Tatoeba #8804359 (пробел перед точкой убран)"
+  },
+  {
+   "ka": "ხვალ იქნება უკეთესი",
+   "ru": "завтра будет лучше",
+   "status": "✔п",
+   "src": "часть Tatoeba #8804359"
+  },
+  {
+   "ka": "დღეს ცუდი ამინდია.",
+   "ru": "сегодня плохая погода",
+   "status": "✔п",
+   "src": "часть Tatoeba #8804359"
+  },
+  {
+   "ka": "დღეს კარგი ამინდია.",
+   "ru": "сегодня хорошая погода",
+   "status": "✔¹",
+   "src": "Tatoeba #2789410"
+  },
+  {
+   "ka": "დღეს ცივი ამინდია.",
+   "ru": "сегодня холодная погода",
+   "status": "✔¹",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions5.json"
+  },
+  {
+   "ka": "ცივა.",
+   "ru": "холодно",
+   "status": "✔¹",
+   "src": "Tatoeba #3662958"
+  },
+  {
+   "ka": "თბილა.",
+   "ru": "тепло",
+   "status": "✔¹",
+   "src": "Tatoeba #8463933"
+  },
+  {
+   "ka": "რაღაც იაფი მინდა.",
+   "ru": "хочу что-нибудь дешёвое",
+   "status": "✔¹",
+   "src": "Tatoeba #11133145"
+  },
+  {
+   "ka": "ძალიან ძვირია!",
+   "ru": "слишком дорого!",
+   "status": "✔¹",
+   "src": "Tatoeba #8470745"
+  },
+  {
+   "ka": "ძვირი.",
+   "ru": "дороговато",
+   "status": "✔¹",
+   "src": "Tatoeba #8479016"
+  },
+  {
+   "ka": "იაფი.",
+   "ru": "дёшево",
+   "status": "✔¹",
+   "src": "Tatoeba #8463950"
+  },
+  {
+   "ka": "მე მაღალი ვარ.",
+   "ru": "я высокий",
+   "status": "✔¹",
+   "src": "Tatoeba #8474183"
+  },
+  {
+   "ka": "მე ძალიან მაღალი ვარ.",
+   "ru": "я очень высокий",
+   "status": "✔¹",
+   "src": "Tatoeba #8474185"
+  },
+  {
+   "ka": "უფრო სწრაფად, გეთაყვა.",
+   "ru": "быстрее, пожалуйста",
+   "status": "✔¹",
+   "src": "Tatoeba #8457264"
+  },
+  {
+   "ka": "ჩაი უფრო მომწონს",
+   "ru": "чай мне нравится больше",
+   "status": "⚑п",
+   "src": "образец «მწვანე უფრო მომწონს» — src/Trale/miniapp-src/src/b1/like-taste/material.json (geofl.ge, описание уровней) ; ka.wikipedia.org, поиск «უფრო მომწონს» (1)"
+  }
+ ],
+ "repo": [
+  {
+   "ka": "ეს",
+   "ru": "это",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "არის",
+   "ru": "есть",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "თბილისი",
+   "ru": "Тбилиси",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ბათუმი",
+   "ru": "Батуми",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ბათუმში",
+   "ru": "в Батуми",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ქუთაისი",
+   "ru": "Кутаиси",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ქალაქი",
+   "ru": "город",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json"
+  },
+  {
+   "ka": "ქალაქია",
+   "ru": "город (есть)",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json"
+  },
+  {
+   "ka": "საქართველოში",
+   "ru": "в Грузии",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json"
+  },
+  {
+   "ka": "სასტუმრო",
+   "ru": "гостиница",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "სასტუმროა",
+   "ru": "гостиница (есть)",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json"
+  },
+  {
+   "ka": "ავტობუსი",
+   "ru": "автобус",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ტაქსი",
+   "ru": "такси",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "სახლი",
+   "ru": "дом",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ყავა",
+   "ru": "кофе",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ჩაი",
+   "ru": "чай",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "წყალი",
+   "ru": "вода",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ღვინო",
+   "ru": "вино",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ლუდი",
+   "ru": "пиво",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ხაჭაპური",
+   "ru": "хачапури",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ხაჭაპურია",
+   "ru": "хачапури (есть)",
+   "status": "✔",
+   "src": "src/Trale/MiniApp/MiniAppContentProvider.cs (модуль «Прилагательные», Example)"
+  },
+  {
+   "ka": "ხინკალი",
+   "ru": "хинкали",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "პური",
+   "ru": "хлеб",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ყველი",
+   "ru": "сыр",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ხილი",
+   "ru": "фрукты",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "რძე",
+   "ru": "молоко",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "დიდია",
+   "ru": "большой (есть)",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "პატარაა",
+   "ru": "маленький (есть)",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions5.json"
+  },
+  {
+   "ka": "სწრაფია",
+   "ru": "быстрый (есть)",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "ვსვამ",
+   "ru": "пью",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ყავას ვსვამ",
+   "ru": "пью кофе",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ჩაის ვსვამ",
+   "ru": "пью чай",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "მე",
+   "ru": "я",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "შენ",
+   "ru": "ты",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "ის",
+   "ru": "он",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions3.json"
+  },
+  {
+   "ka": "ვარ",
+   "ru": "я есть",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ხვალ",
+   "ru": "завтра",
+   "status": "✔",
+   "src": "Tatoeba #8804359"
+  },
+  {
+   "ka": "დღეს",
+   "ru": "сегодня",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions5.json"
+  },
+  {
+   "ka": "იქნება",
+   "ru": "будет",
+   "status": "✔",
+   "src": "Tatoeba #8804359"
+  },
+  {
+   "ka": "მინდა",
+   "ru": "хочу",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "ძალიან",
+   "ru": "очень",
+   "status": "✔",
+   "src": "Tatoeba #8470745"
+  },
+  {
+   "ka": "გემრიელი",
+   "ru": "вкусный",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions5.json"
+  },
+  {
+   "ka": "ამინდია",
+   "ru": "погода (есть)",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions5.json"
+  },
+  {
+   "ka": "რესტორანია",
+   "ru": "ресторан (есть)",
+   "status": "✔",
+   "src": "src/Trale/Lessons/GeorgianAdjectives/questions4.json"
+  },
+  {
+   "ka": "წითელი",
+   "ru": "красный",
+   "status": "✔",
+   "src": "Tatoeba #8091117"
+  },
+  {
+   "ka": "ეს ჩემი სახლია.",
+   "ru": "это мой дом",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/a2/city-home/data.ts"
+  },
+  {
+   "ka": "ჩემი",
+   "ru": "мой",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/a2/city-home/data.ts"
+  },
+  {
+   "ka": "სახლია",
+   "ru": "дом (есть)",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/a2/city-home/data.ts"
+  },
+  {
+   "ka": "შენი",
+   "ru": "твой",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/a2/city-home/data.ts"
+  },
+  {
+   "ka": "ბათუმში ვცხოვრობ",
+   "ru": "я живу в Батуми",
+   "status": "✔",
+   "src": "src/Trale/miniapp-src/src/a2/city-home/data.ts"
+  }
+ ]
+}
