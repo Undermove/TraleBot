@@ -1,0 +1,911 @@
+{
+ "from": "b1-plan.md, раздел 17.9 (if-why), с учётом «Проверки 20.12» (ka-check-b1/17.9.tsv: «რატომ არა?» и «ცივა, ამიტომ» подтверждены — ✔п; вместо «რატომ არა?» в модуле «რატომაც არა?», Tatoeba #8464108). repo — строки material.json соседних модулей, разделов 17.x плана, цитаты Tatoeba из столбцов источников и формы verbs.json (копией). compose — составные фразы модуля (⚑): каждое слово из rows или repo.",
+ "rows": [
+  {
+   "ka": "იმიტომ, რომ",
+   "ru": "потому что",
+   "status": "✔",
+   "source": "[Tatoeba #8479640](https://tatoeba.org/en/sentences/show/8479640): «იმიტომ რომ იდიოტი ხარ!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "იმიტომ რომ",
+   "ru": "потому что",
+   "status": "✔",
+   "source": "[Tatoeba #8479640](https://tatoeba.org/en/sentences/show/8479640): «იმიტომ რომ იდიოტი ხარ!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რადგან",
+   "ru": "так как",
+   "status": "✔",
+   "source": "[Tatoeba #13704280](https://tatoeba.org/en/sentences/show/13704280): «სამყარო ხუთზე დიდია, რადგან კაცობრიობა ხუთზე დიდია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ამიტომ",
+   "ru": "поэтому",
+   "status": "✔",
+   "source": "[Tatoeba #13939181](https://tatoeba.org/en/sentences/show/13939181): «სწორედ ამიტომ ვერ ვიჯერებ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რომ",
+   "ru": "что; чтобы",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions3.json (+3) ; [Tatoeba #11959896](https://tatoeba.org/en/sentences/show/11959896): «მინდა, რომ სწადო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მოვედი, რომ გნახო",
+   "ru": "я пришёл, чтобы тебя увидеть",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions4.json (+2)"
+  },
+  {
+   "ka": "ქართულს ვსწავლობ, რომ ქართველებს ვესაუბრო",
+   "ru": "учу грузинский, чтобы говорить с грузинами",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions4.json"
+  },
+  {
+   "ka": "ფანჯარა გავაღე, რომ ჰაერი შემოვიდეს",
+   "ru": "я открыл окно, чтобы зашёл воздух",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions4.json"
+  },
+  {
+   "ka": "ვიყიდე ქართული წიგნი, რომ ვისწავლო",
+   "ru": "я купил грузинскую книгу, чтобы учиться",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions4.json"
+  },
+  {
+   "ka": "დამირეკე, რომ გითხრა",
+   "ru": "позвони мне, чтобы я тебе сказал",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions5.json"
+  },
+  {
+   "ka": "ადრე დავწექი, რომ ადრე ავდგე",
+   "ru": "я рано лёг, чтобы рано встать",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions4.json (+1)"
+  },
+  {
+   "ka": "ჩუმად ვიყავი, რომ არ გაეღვიძა",
+   "ru": "я был тихим, чтобы он не проснулся",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions4.json"
+  },
+  {
+   "ka": "ის ყველას უყვარდა, იმიტომ რომ ის კეთილია",
+   "ru": "его все любили, потому что он добрый",
+   "status": "✔¹",
+   "source": "[Tatoeba #8457265](https://tatoeba.org/en/sentences/show/8457265): «ის ყველას უყვარდა, იმიტომ რომ ის კეთილია.»"
+  },
+  {
+   "ka": "მე ვერ შევძელი მალევე წასვლა, იმიტომ რომ რაღაცა მქონდა გასაკეთებელი",
+   "ru": "я не смог сразу уйти, потому что надо было кое-что сделать",
+   "status": "✔¹",
+   "source": "[Tatoeba #12417219](https://tatoeba.org/en/sentences/show/12417219): «მე ვერ შევძელი მალევე წასვლა, იმიტომ რომ რაღაცა მქონდა გასაკეთებელი.»"
+  },
+  {
+   "ka": "არა, იმიტომ, რომ დილაობით ჭამა არ მიყვარს",
+   "ru": "нет, потому что по утрам не люблю есть",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვფიქრობ",
+   "ru": "я думаю",
+   "status": "✔",
+   "source": "verbs.json: ფიქრობს · present · я ; [Tatoeba #8493137](https://tatoeba.org/en/sentences/show/8493137): «მე ვფიქრობ ამაზე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვფიქრობ, რომ",
+   "ru": "я думаю, что",
+   "status": "✔",
+   "source": "[Tatoeba #8483303](https://tatoeba.org/en/sentences/show/8483303): «მე ვფიქრობ, რომ ეს კარი დაკეტილია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მე ვფიქრობ, რომ",
+   "ru": "я думаю, что",
+   "status": "✔¹",
+   "source": "[Tatoeba #8483303](https://tatoeba.org/en/sentences/show/8483303): «მე ვფიქრობ, რომ ეს კარი დაკეტილია.»"
+  },
+  {
+   "ka": "მგონი",
+   "ru": "по-моему, кажется",
+   "status": "✔",
+   "source": "[Tatoeba #2789188](https://tatoeba.org/en/sentences/show/2789188): «მგონი, დავთვერი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მე მგონია",
+   "ru": "мне кажется",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მე ვფიქრობდი, რომ აქ მარტო ვარ",
+   "ru": "я думал, что я здесь один",
+   "status": "✔¹",
+   "source": "[Tatoeba #8464898](https://tatoeba.org/en/sentences/show/8464898): «მე ვფიქრობდი , რომ აქ მარტო ვარ.»"
+  },
+  {
+   "ka": "ვიცი, რომ",
+   "ru": "я знаю, что",
+   "status": "✔",
+   "source": "[Tatoeba #12914185](https://tatoeba.org/en/sentences/show/12914185): «ვიცი რომ ჭკვიანი ხარ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მე ვიცოდი, რომ ეს შეცდომაა",
+   "ru": "я знал, что это ошибка",
+   "status": "✔¹",
+   "source": "[Tatoeba #8481009](https://tatoeba.org/en/sentences/show/8481009): «მე ვიცოდი, რომ ეს შეცდომაა.»"
+  },
+  {
+   "ka": "არ ვიცოდი, რომ კატა გყავდა",
+   "ru": "я не знал, что у тебя есть кот",
+   "status": "✔¹",
+   "source": "[Tatoeba #12946212](https://tatoeba.org/en/sentences/show/12946212): «არ ვიცოდი, რომ კატა გყავდა.»"
+  },
+  {
+   "ka": "რომელიც",
+   "ru": "который",
+   "status": "✔",
+   "source": "[Tatoeba #12293379](https://tatoeba.org/en/sentences/show/12293379): «ქათამი შევჭამე, რომელიც მაცივარში იყო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რომელსაც",
+   "ru": "которого, которому",
+   "status": "✔",
+   "source": "[Tatoeba #8979374](https://tatoeba.org/en/sentences/show/8979374): «აი გასაღები, რომელსაც მე ვეძებდი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ის, რაც",
+   "ru": "то, что",
+   "status": "✔",
+   "source": "[Tatoeba #8491240](https://tatoeba.org/en/sentences/show/8491240): «მან მიიღო ის, რაც უნდოდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ის, ვინც",
+   "ru": "тот, кто",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ლაპარაკობს ის, ვინც უფროსია",
+   "ru": "говорит тот, кто старше",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გავაკეთე ის, რაც მირჩიეს",
+   "ru": "я сделал то, что мне посоветовали",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ეს ის სახლია, სადაც",
+   "ru": "это тот дом, где",
+   "status": "✔¹",
+   "source": "[Tatoeba #10854427](https://tatoeba.org/en/sentences/show/10854427): «ეს ის სახლია, სადაც ბავშვობაში ვცხოვრობდი.»"
+  },
+  {
+   "ka": "სადაც",
+   "ru": "где (который)",
+   "status": "✔",
+   "source": "[Tatoeba #8475466](https://tatoeba.org/en/sentences/show/8475466): «წადი იცი შენ სადაც!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მართალი ხარ",
+   "ru": "ты прав",
+   "status": "✔¹",
+   "source": "[Tatoeba #8487085](https://tatoeba.org/en/sentences/show/8487085): «ა! შენ სრულიად მართალი ხარ!»"
+  },
+  {
+   "ka": "მართალია",
+   "ru": "верно",
+   "status": "✔",
+   "source": "[Tatoeba #8468129](https://tatoeba.org/en/sentences/show/8468129): «მართალია?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვეთანხმები",
+   "ru": "согласен",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "არ ვეთანხმები",
+   "ru": "не согласен",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "კი, მაგრამ",
+   "ru": "да, но",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რატომ არა?",
+   "ru": "почему нет?",
+   "status": "✔п",
+   "source": "რატომ ← src/Trale/Lessons/GeorgianPronouns/questions4.json ; არა ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions12.json"
+  },
+  {
+   "ka": "რძე",
+   "ru": "молоко",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAorist/questions3.json (+7) ; [Tatoeba #8488799](https://tatoeba.org/en/sentences/show/8488799): «რძე გინდა?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ძილი",
+   "ru": "сон",
+   "status": "✔",
+   "source": "src/Trale/Lessons/Treasures/treasures.json (в составе фразы) ; [Tatoeba #13939796](https://tatoeba.org/en/sentences/show/13939796): «ძილი მინდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სჯობს",
+   "ru": "лучше",
+   "status": "✔",
+   "source": "[Tatoeba #348076](https://tatoeba.org/en/sentences/show/348076): «სჯობს არ გააკეთო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "უკეთესია",
+   "ru": "лучше",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json ; [Tatoeba #8482677](https://tatoeba.org/en/sentences/show/8482677): «ეს უკეთესია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ჯობია",
+   "ru": "лучше",
+   "status": "✔",
+   "source": "[Tatoeba #8483140](https://tatoeba.org/en/sentences/show/8483140): «მე ვფიქრობ, შენთვის ახლა ჯობია წახვიდე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მაინც",
+   "ru": "всё равно",
+   "status": "✔",
+   "source": "[Tatoeba #13547184](https://tatoeba.org/en/sentences/show/13547184): «მაინც ძალიან მენატრება.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "თუმცა",
+   "ru": "хотя",
+   "status": "✔",
+   "source": "[Tatoeba #8459979](https://tatoeba.org/en/sentences/show/8459979): «თუმცა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ალბათ",
+   "ru": "наверное",
+   "status": "✔",
+   "source": "[Tatoeba #8450589](https://tatoeba.org/en/sentences/show/8450589): «ჯეინი ალბათ მოვა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "რა თქმა უნდა",
+   "ru": "конечно",
+   "status": "✔",
+   "source": "[Tatoeba #8463766](https://tatoeba.org/en/sentences/show/8463766): «რა თქმა უნდა!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ზუსტად",
+   "ru": "точно",
+   "status": "✔",
+   "source": "[Tatoeba #8467772](https://tatoeba.org/en/sentences/show/8467772): «ზუსტად.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ცივა, ამიტომ",
+   "ru": "холодно, поэтому",
+   "status": "✔п",
+   "source": "ცივა ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; ამიტომ ← [Tatoeba #13939181](https://tatoeba.org/en/sentences/show/13939181)"
+  },
+  {
+   "ka": "იმიტომ, რომ დღეს კატოს დაბადების დღეა",
+   "ru": "потому что сегодня день рождения Като",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "იმიტომ",
+   "ru": "потому",
+   "status": "✔",
+   "source": "[Tatoeba #8479640](https://tatoeba.org/en/sentences/show/8479640): «იმიტომ რომ იდიოტი ხარ!» ; geofl.ge (описание уровней)"
+  }
+ ],
+ "repo": [
+  {
+   "ka": "რატომ?",
+   "ru": "почему?",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): src/Trale/Lessons/GeorgianPronouns/questions4.json (+1) ; [Tatoeba #8450631](https://tatoeba.org/en/sentences/show/8450631): «რატომ?» ; geofl.ge (описание уровн"
+  },
+  {
+   "ka": "დღეს ცივა, ამიტომ სახლში ვართ.",
+   "ru": "сегодня холодно, поэтому мы дома",
+   "status": "✔п",
+   "source": "b1-plan.md, раздел 17.10: დღეს ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; ცივა ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; ამიტომ ← [Tatoeba #13939181](https://tatoeba.org/en/sentences/show/13939181) ; სახლში ← src/Trale/Lessons/GeorgianCases/questions9.…"
+  },
+  {
+   "ka": "რატომაც არა?",
+   "ru": "",
+   "status": "✔",
+   "source": "[Tatoeba #8464108](https://tatoeba.org/en/sentences/show/8464108) — цитата из столбца источников, ka-check-b1/17.9.tsv"
+  },
+  {
+   "ka": "წავალ",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): verbs.json: მიდის · future · я ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions8.json (+3)"
+  },
+  {
+   "ka": "წავიდე",
+   "ru": "чтобы я пошёл",
+   "status": "✔",
+   "source": "b1-plan.md, раздел 17.7: verbs.json: მიდის · optative · я ; [Tatoeba #4831047](https://tatoeba.org/en/sentences/show/4831047): «მე უნდა წავიდე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ხვალ ქალაქში წავალ, რომ ქურთუკი ვიყიდო.",
+   "ru": "завтра поеду в город, чтобы купить куртку",
+   "status": "✔п",
+   "source": "b1-plan.md, раздел 17.10: ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json ; ქალაქში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; წავალ ← verbs.json: მიდის · future · я ; რომ ← src/Trale/Lessons/GeorgianConditionals/questions3.json ; ქურთუკი ← src/…"
+  },
+  {
+   "ka": "მოვედი, რომ ბებია ვნახო.",
+   "ru": "я приехал, чтобы увидеть бабушку",
+   "status": "✔п",
+   "source": "b1-plan.md, раздел 17.10: მოვედი ← verbs.json: მოდის · aorist · я ; რომ ← src/Trale/Lessons/GeorgianConditionals/questions3.json ; ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; ვნახო ← [Tatoeba #12914172](https://tatoeba.org/en/sentences/show/12914172)"
+  },
+  {
+   "ka": "ქათამი შევჭამე, რომელიც მაცივარში იყო.",
+   "ru": "Я съел курицу, которая была в холодильнике.",
+   "status": "✔",
+   "source": "[Tatoeba #12293379](https://tatoeba.org/en/sentences/show/12293379) — scripts/verbs/sentences.raw.json"
+  },
+  {
+   "ka": "ეს ის სახლია, სადაც ბავშვობაში ვცხოვრობდი",
+   "ru": "это дом, где я жил в детстве",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src (rows): [Tatoeba #10854427](https://tatoeba.org/en/sentences/show/10854427): «ეს ის სახლია, სადაც ბავშვობაში ვცხოვრობდი.»"
+  },
+  {
+   "ka": "მან მიიღო ის, რაც უნდოდა.",
+   "ru": "Он получил то, что хотел.",
+   "status": "✔",
+   "source": "[Tatoeba #8491240](https://tatoeba.org/en/sentences/show/8491240) — scripts/verbs/sentences.raw.json"
+  },
+  {
+   "ka": "ვიცი რომ ჭკვიანი ხარ.",
+   "ru": "",
+   "status": "✔",
+   "source": "[Tatoeba #12914185](https://tatoeba.org/en/sentences/show/12914185) — цитата из столбца источников, 17.9"
+  },
+  {
+   "ka": "ფანჯარა დახურე",
+   "ru": "закрой окно",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src (rows): src/Trale/Lessons/GeorgianPlansRequests/questions14.json (+1)"
+  },
+  {
+   "ka": "ქურთუკი ჩაიცვი",
+   "ru": "надень куртку",
+   "status": "✔п",
+   "source": "src/Trale/miniapp-src (rows): ქურთუკი ← src/Trale/Lessons/GeorgianConditionals/questions.json ; ჩაიცვი ← verbs.json: იცვამს · aorist · ты"
+  },
+  {
+   "ka": "მინდა დავიძინო",
+   "ru": "хочу спать",
+   "status": "✔п",
+   "source": "src/Trale/miniapp-src (rows): დაძინება ← [Tatoeba #8478561](https://tatoeba.org/en/sentences/show/8478561) ; მინდა ← verbs.json: უნდა · present · я ; ka-check-b1/17.5.tsv: REPLACE «დაძინება "
+  },
+  {
+   "ka": "ხაჭაპურს ვჭამ",
+   "ru": "ем хачапури",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src (rows): src/Trale/miniapp-src/src/city/engine.ts"
+  },
+  {
+   "ka": "კატამ ყველი შეჭამა.",
+   "ru": "",
+   "status": "⚑",
+   "source": "src/Trale/miniapp-src (rows): "
+  },
+  {
+   "ka": "მოვედი",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): "
+  },
+  {
+   "ka": "დამირეკე",
+   "ru": "позвони мне",
+   "status": "✔",
+   "source": "b1-plan.md, раздел 17.6: src/Trale/Lessons/GeorgianConditionals/questions.json (+1) ; [Tatoeba #8457365](https://tatoeba.org/en/sentences/show/8457365): «დამირეკე მე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მცხელა",
+   "ru": "мне жарко",
+   "status": "✔п",
+   "source": "src/Trale/miniapp-src (rows): см. ka-check-b1"
+  },
+  {
+   "ka": "მცივა",
+   "ru": "мне холодно",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): src/Trale/Lessons/GeorgianVerbClasses/questions3.json ; [Tatoeba #502686](https://tatoeba.org/en/sentences/show/502686): «მცივა. შეიძლება ფანჯარა დავხურო?»"
+  },
+  {
+   "ka": "დავიღალე",
+   "ru": "я устал",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): [Tatoeba #13938292](https://tatoeba.org/en/sentences/show/13938292): «ცოტა დავიღალე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მშია",
+   "ru": "я голоден",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): verbs.json: შია · present · я ; src/Trale/Lessons/GeorgianPronounDeclension/questions5.json (+2) ; [Tatoeba #9547971](https://tatoeba.org/en/sentences/show/9547"
+  },
+  {
+   "ka": "ცივა",
+   "ru": "холодно",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): src/Trale/Lessons/GeorgianPostpositions/questions.json ; [Tatoeba #3662958](https://tatoeba.org/en/sentences/show/3662958): «ცივა.» ; geofl.ge (описание уровней"
+  },
+  {
+   "ka": "ცხელა",
+   "ru": "жарко",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): src/Trale/Lessons/GeorgianPronounDeclension/questions5.json ; [Tatoeba #8468176](https://tatoeba.org/en/sentences/show/8468176): «ცხელა.» ; geofl.ge (описание у"
+  },
+  {
+   "ka": "შია",
+   "ru": "он голоден",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src (rows): verbs.json: შია · present · он"
+  },
+  {
+   "ka": "გემრიელია",
+   "ru": "вкусно",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): src/Trale/miniapp-src/src/city/engine.ts (+7)"
+  },
+  {
+   "ka": "კატას თევზი უყვარს",
+   "ru": "кот любит рыбу",
+   "status": "✔п",
+   "source": "src/Trale/miniapp-src (rows): კატას ← [Tatoeba #12405527](https://tatoeba.org/en/sentences/show/12405527) ; თევზი ← src/Trale/Lessons/GeorgianAorist/questions3.json ; უყვარს ← verbs.json: უყ"
+  },
+  {
+   "ka": "აქ ძალიან ცხელა",
+   "ru": "здесь очень жарко",
+   "status": "✔п",
+   "source": "src/Trale/miniapp-src (repo): b1-plan.md, раздел 17, «Проверка 20.12, модули 2–9»: «тебе жарко?» → აქ ძალიან ცხელა"
+  },
+  {
+   "ka": "მე ვფიქრობ, რომ ეს კარი დაკეტილია.",
+   "ru": "Я думал, что эта дверь закрыта.",
+   "status": "✔",
+   "source": "[Tatoeba #8483303](https://tatoeba.org/en/sentences/show/8483303) — scripts/verbs/sentences.raw.json"
+  },
+  {
+   "ka": "აი გასაღები, რომელსაც მე ვეძებდი.",
+   "ru": "",
+   "status": "✔",
+   "source": "[Tatoeba #8979374](https://tatoeba.org/en/sentences/show/8979374) — цитата из столбца источников, 17.9"
+  },
+  {
+   "ka": "მადლობა",
+   "ru": "спасибо",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (repo): "
+  },
+  {
+   "ka": "ყველაფერი კარგად იქნება",
+   "ru": "всё будет хорошо",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): [Tatoeba #8516404](https://tatoeba.org/en/sentences/show/8516404): «ვფიქრობ, ყველაფერი კარგად იქნება.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვისწავლო",
+   "ru": "чтобы я выучил",
+   "status": "✔",
+   "source": "b1-plan.md, раздел 17.7: src/Trale/Lessons/GeorgianConditionals/questions4.json ; [Tatoeba #13547050](https://tatoeba.org/en/sentences/show/13547050): «მინდა ბერძნული ვისწავლო.»"
+  },
+  {
+   "ka": "არ ვიცოდი.",
+   "ru": "",
+   "status": "✔",
+   "source": "[Tatoeba #7750146](https://tatoeba.org/en/sentences/show/7750146) — цитата из столбца источников, 17.1"
+  },
+  {
+   "ka": "ვიცი",
+   "ru": "",
+   "status": "✔",
+   "source": "../Verbs/verbs.json: tenses · present"
+  },
+  {
+   "ka": "უნდოდა",
+   "ru": "",
+   "status": "✔",
+   "source": "../Verbs/verbs.json: tenses · imperfect"
+  },
+  {
+   "ka": "რძე გინდა?",
+   "ru": "Хочешь молока?",
+   "status": "✔",
+   "source": "[Tatoeba #8488799](https://tatoeba.org/en/sentences/show/8488799) — scripts/verbs/sentences.raw.json"
+  },
+  {
+   "ka": "მე მშია!",
+   "ru": "я голоден!",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (repo): [Tatoeba #9547971](https://tatoeba.org/en/sentences/show/9547971) — цитата из столбца «источник» таблицы 17.5"
+  },
+  {
+   "ka": "ჩაი გინდა?",
+   "ru": "хочешь чаю?",
+   "status": "✔п",
+   "source": "src/Trale/miniapp-src (rows): ჩაი ← src/Trale/Lessons/GeorgianAdjectives/questions2.json ; გინდა ← verbs.json: უნდა · present · ты"
+  },
+  {
+   "ka": "კი, მადლობა",
+   "ru": "да, спасибо",
+   "status": "✔п",
+   "source": "src/Trale/miniapp-src (rows): კი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions23.json ; მადლობა ← src/Trale/Lessons/GeorgianAlphabetFull/questions3.json"
+  },
+  {
+   "ka": "ქართული იცი?",
+   "ru": "Ты знаешь грузинский?",
+   "status": "✔",
+   "source": "[Tatoeba #7750162](https://tatoeba.org/en/sentences/show/7750162) — scripts/verbs/sentences.raw.json"
+  },
+  {
+   "ka": "არა",
+   "ru": "",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): src/Trale/miniapp-src/src/intro/story.json (+20)"
+  },
+  {
+   "ka": "მიხარია შენი დანახვა",
+   "ru": "рад тебя видеть",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src (rows): [Tatoeba #8460232](https://tatoeba.org/en/sentences/show/8460232): «მიხარია შენი დანახვა.»"
+  },
+  {
+   "ka": "ცივა, ქურთუკი ჩაიცვი",
+   "ru": "холодно, надень куртку",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src (rows): src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "რატომ მოხვედი?",
+   "ru": "почему ты приехал?",
+   "status": "✔п",
+   "source": "b1-plan.md, раздел 17.10: რატომ ← src/Trale/Lessons/GeorgianPronouns/questions4.json ; მოხვედი ← verbs.json: მოდის · aorist · ты"
+  },
+  {
+   "ka": "ეს მომწონს",
+   "ru": "мне это нравится",
+   "status": "✔¹",
+   "source": "src/Trale/miniapp-src (rows): geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "კარგად ვარ",
+   "ru": "я в порядке",
+   "status": "✔",
+   "source": "src/Trale/miniapp-src (rows): src/Trale/Lessons/GeorgianPlansDoctor/questions5.json ; [Tatoeba #8460241](https://tatoeba.org/en/sentences/show/8460241): «კარგად ვარ.» ; geofl.ge (описание ур"
+  },
+  {
+   "ka": "ვახშამს ვამზადებდი",
+   "ru": "я готовил ужин",
+   "status": "✔п",
+   "source": "src/Trale/miniapp-src (rows): ka-check-b1/17.2.tsv: ვამზადებდი: Leipzig kat-ge_web_2019 (downloads.wortschatz-leipzig.de/corpora/kat-ge_web_2019_1M.tar.gz) «გადაცემას ვამზადებდი…»; ვახშამს +"
+  },
+  {
+   "ka": "ვიყიდი",
+   "ru": "я куплю",
+   "status": "✔",
+   "source": "b1-plan.md, раздел 17.6: verbs.json: ყიდულობს · future · я ; src/Trale/Lessons/GeorgianAorist/questions6.json (+4) ; [Tatoeba #11875936](https://tatoeba.org/en/sentences/show/11875936): «ვიყიდი ახალ წიგნს.»"
+  },
+  {
+   "ka": "ვიყიდო",
+   "ru": "чтобы я купил",
+   "status": "✔",
+   "source": "b1-plan.md, раздел 17.7: verbs.json: ყიდულობს · optative · я ; src/Trale/Lessons/GeorgianConditionals/questions4.json ; [Tatoeba #11444529](https://tatoeba.org/en/sentences/show/11444529): «სად შემიძლია ვიყიდო ჟურნალი?»"
+  },
+  {
+   "ka": "შევჭამ",
+   "ru": "",
+   "status": "✔",
+   "source": "../Verbs/verbs.json: tenses · future"
+  },
+  {
+   "ka": "შევჭამო",
+   "ru": "чтобы я съел",
+   "status": "✔",
+   "source": "b1-plan.md, раздел 17.7: verbs.json: ჭამს · optative · я ; [Tatoeba #9080795](https://tatoeba.org/en/sentences/show/9080795): «მინდა შევჭამო.»"
+  },
+  {
+   "ka": "დავლევ",
+   "ru": "",
+   "status": "✔",
+   "source": "../Verbs/verbs.json: tenses · future"
+  },
+  {
+   "ka": "დავლიო",
+   "ru": "чтобы я выпил",
+   "status": "✔",
+   "source": "b1-plan.md, раздел 17.7: verbs.json: სვამს · optative · я ; [Tatoeba #8462884](https://tatoeba.org/en/sentences/show/8462884): «მე მჭირდება რაიმე დავლიო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დავრეკავ",
+   "ru": "я позвоню",
+   "status": "✔",
+   "source": "b1-plan.md, раздел 17.7: verbs.json: რეკავს · future · я ; src/Trale/Lessons/GeorgianPlansTomorrow/questions8.json"
+  },
+  {
+   "ka": "დავრეკო",
+   "ru": "чтобы я позвонил",
+   "status": "✔¹",
+   "source": "b1-plan.md, раздел 17.7: verbs.json: რეკავს · optative · я"
+  }
+ ],
+ "compose": [
+  {
+   "ka": "სახლში ვართ",
+   "where": "data:c_home",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "იმიტომ, რომ მცხელა",
+   "where": "data:r_hot",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "იმიტომ, რომ მცივა",
+   "where": "data:r_cold",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "იმიტომ, რომ დავიღალე",
+   "where": "data:r_tired",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "იმიტომ, რომ მშია",
+   "where": "data:r_hungry",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "იმიტომ, რომ ცივა",
+   "where": "data:r_coldout",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "იმიტომ, რომ გემრიელია",
+   "where": "data:r_tasty",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "ფანჯარა გავაღე, იმიტომ, რომ მცხელა.",
+   "where": "data:ch_b_hot",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "ფანჯარა დახურე, იმიტომ, რომ მცივა.",
+   "where": "data:ch_b_cold",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "მინდა დავიძინო, იმიტომ, რომ დავიღალე.",
+   "where": "data:ch_b_sleep",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "სახლში ვართ, იმიტომ, რომ ცივა.",
+   "where": "data:ch_b_home",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "კატამ ყველი შეჭამა, იმიტომ, რომ შია.",
+   "where": "data:ch_b_cheese",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "ცივა, ამიტომ ქურთუკი ჩაიცვი.",
+   "where": "data:ch_s_jacket",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "მცხელა, ამიტომ ფანჯარა გავაღე.",
+   "where": "data:ch_s_open",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "დავიღალე, ამიტომ მინდა დავიძინო.",
+   "where": "data:ch_s_sleep",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "მშია, ამიტომ ხაჭაპურს ვჭამ.",
+   "where": "data:ch_s_khach",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "დღეს ცივა, ამიტომ ხვალ ქალაქში წავალ, რომ ქურთუკი ვიყიდო.",
+   "where": "data:ch_l_town",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "მცხელა, ამიტომ ფანჯარა გავაღე, რომ ჰაერი შემოვიდეს.",
+   "where": "data:ch_l_air",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "დავიღალე, ამიტომ ადრე დავწექი, რომ ადრე ავდგე.",
+   "where": "data:ch_l_early",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "ის კეთილია",
+   "where": "chain:b_kind",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "გნახო",
+   "where": "chain:t_see",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "ქართველებს ვესაუბრო",
+   "where": "chain:t_talk",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "ჰაერი შემოვიდეს",
+   "where": "decoy:t_talk",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "ადრე ავდგე",
+   "where": "decoy:t_air",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "გითხრა",
+   "where": "chain:t_tell",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "ქურთუკი ვიყიდო",
+   "where": "chain:t_jacket",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "ქურთუკი ვიყიდი",
+   "where": "decoy:t_jacket",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "ბებია ვნახო",
+   "where": "chain:t_grandma",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "ეს კარი დაკეტილია",
+   "where": "chain:th_door",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "ჭკვიანი ხარ",
+   "where": "decoy:th_door",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "ეს შეცდომაა",
+   "where": "chain:th_mistake",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "აქ მარტო ვარ",
+   "where": "decoy:th_mistake",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "კატა გყავდა",
+   "where": "chain:th_cat",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "მაცივარში იყო",
+   "where": "chain:w_chicken",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "ბავშვობაში ვცხოვრობდი",
+   "where": "chain:w_house",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "მე ვეძებდი",
+   "where": "chain:w_key",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "მირჩიეს",
+   "where": "chain:w_advised",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "უფროსია",
+   "where": "chain:w_older",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "იმიტომ, რომ მშია.",
+   "where": "story:cheese",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "იმიტომ, რომ მცივა.",
+   "where": "story:cold",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "მგონი, კატამ ყველი შეჭამა.",
+   "where": "story:dinner",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "ვიცი, რომ კატამ ყველი შეჭამა.",
+   "where": "story:dinner",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "კი, მაგრამ მე მშია!",
+   "where": "story:dinner",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "იმიტომ, რომ გემრიელია.",
+   "where": "story:dinner",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "ფანჯარა გავაღე იმიტომ რომ მცხელა",
+   "where": "sample:why",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "მინდა დავიძინო იმიტომ რომ დავიღალე",
+   "where": "sample:why",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "ქართულს ვსწავლობ რომ ქართველებს ვესაუბრო",
+   "where": "sample:to",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "ხვალ ქალაქში წავალ რომ ქურთუკი ვიყიდო",
+   "where": "sample:to",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "ადრე დავწექი რომ ადრე ავდგე",
+   "where": "sample:to",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "მგონი კატამ ყველი შეჭამა",
+   "where": "sample:letter",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  },
+  {
+   "ka": "დამირეკე რომ გითხრა",
+   "where": "sample:letter",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; хвост/кусок проверенной фразы"
+  },
+  {
+   "ka": "დღეს ცივა ამიტომ სახლში ვართ",
+   "where": "sample:final",
+   "how": "⚑ из проверенных кусков: каждое слово — из rows или repo; две проверенные половинки через იმიტომ, რომ / ამიტომ / რომ"
+  }
+ ]
+}
