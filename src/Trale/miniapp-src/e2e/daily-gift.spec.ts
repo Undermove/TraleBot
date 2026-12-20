@@ -160,6 +160,12 @@ test('без подъёма: обычный приз — чурчхела для
   await box.click()
   await expect(page.getByTestId('gift-prize')).toContainText('Чурчхела для Бомборы')
   await expect(page.getByTestId('gift-reveal').getByTestId('lootbox')).toHaveAttribute('data-level', '0')
+  // Еду не забирают, а угощают: Бомбора съедает её на глазах, потом — итог дня
+  await expect(page.getByTestId('gift-reveal-close')).toHaveText('Угостить Бомбору')
+  await page.getByTestId('gift-reveal-close').click()
+  await expect(page.getByText('ჩურჩხელა')).toBeVisible()
+  await expect(page.getByTestId('gift-week-line')).toBeVisible({ timeout: 6000 })
+  await expect(page.getByText('ჩურჩხელა')).toHaveCount(0)
 })
 
 test('позови друга: обычная реферальная ссылка через «переслать», без одноразовых кодов', async ({ page }) => {

@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Gift3DHandle, sparkFountain } from './Gift3D'
 import LootBox from './LootBox'
 import Padlock from './Padlock'
 import './today.css'
 import PrizeIcon from './PrizeIcon'
+import FeedingAnimation from '../components/FeedingAnimation'
 import { buzz, reducedMotion } from './sensors'
 import { appEvents } from '../analytics/appEvents'
 import { openDailyGift } from '../api'
@@ -35,6 +36,9 @@ interface Props {
 
 const TAPS = 3
 
+/** Еда, которую Бомбора может выиграть в подарке → лакомство из лавки (TreatShop, FEEDING_TREATS). */
+const FOOD_PRIZE: Record<string, number> = { churchkhela: 3 }
+
 export default function GiftUnbox({ gift, box, onClose, onMore, onSecond, onCheer, onHome }: Props) {
   const cube = useRef<Gift3DHandle>(null)
   const wrap = useRef<HTMLDivElement>(null)
@@ -45,6 +49,9 @@ export default function GiftUnbox({ gift, box, onClose, onMore, onSecond, onChee
   /** Последний тап поднял редкость. */
   const [up, setUp] = useState(false)
   const [phase, setPhase] = useState<'tap' | 'prize' | 'after'>('tap')
+  // Еда из подарка: по «Угостить» Бомбора съедает её у тебя на глазах (та же сценка, что в лавке), потом — итог.
+  const [eating, setEating] = useState<number | null>(null)
+  const ate = useCallback(() => { setEating(null); setPhase('after') }, [])
   const pending = useRef<Promise<void> | null>(null)
 
   // Начало: замок, который висел на подарке, отщёлкивается — ключ (занятие) подошёл.
@@ -99,6 +106,7 @@ export default function GiftUnbox({ gift, box, onClose, onMore, onSecond, onChee
   const prize = result?.box.prize ?? null
   const text = prize ? prizeText(prize, g, result?.box, result?.treasure) : null
   const kind = prize?.split(':')[0]
+  const food = kind ? FOOD_PRIZE[kind] ?? null : null
   const weekPos = (g.streak - 1) % 7 + 1
   const second = g.boxes.find(b => b.box === 1)
   const secondReady = box === 0 && Boolean(second?.ready && !second.opened && onSecond)
@@ -183,8 +191,8 @@ export default function GiftUnbox({ gift, box, onClose, onMore, onSecond, onChee
                     <span className="relative z-[1]">Позвать друга</span>
                   </button>
                 )}
-                <button type="button" onClick={() => { buzz.light(); setPhase('after') }} className="jewel-btn bg-navy text-cream w-full" data-testid="gift-reveal-close">
-                  <span className="relative z-[1]">Забрать</span>
+                <button type="button" onClick={() => { buzz.light(); if (food != null) { appEvents.tap('today-gift-feed'); setEating(food) } else setPhase('after') }} className="jewel-btn bg-navy text-cream w-full" data-testid="gift-reveal-close" data-feed={food ?? undefined}>
+                  <span className="relative z-[1]">{food != null ? 'Угостить Бомбору' : 'Забрать'}</span>
                 </button>
               </>
             ) : failed ? (
@@ -240,6 +248,7 @@ export default function GiftUnbox({ gift, box, onClose, onMore, onSecond, onChee
           </div>
         </motion.div>
       )}
+      {eating != null && <FeedingAnimation treatIndex={eating} onComplete={ate} />}
     </motion.div>
   )
 }

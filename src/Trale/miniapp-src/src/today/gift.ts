@@ -62,7 +62,7 @@ export function prizeText(prize: Prize, gift: DailyGiftDto, box?: DailyGiftBox, 
     case 'card': return { title: treasure ? treasure.ka : 'Открытка', line: treasure ? `${treasure.tr} — «${treasure.ru}». Отправь другу ${treasure.when ?? ''}`.trim() : 'Отправь другу' }
     case 'furn': return { title: FURNITURE.find(f => f.id === id)?.name ?? 'Мебель', line: 'Она уже стоит в комнате Бомборы' }
     case 'item': return { title: ITEMS.find(i => i.id === id)?.name ?? 'Вещь для Бомборы', line: 'Бомбора уже примерил обновку. Загляни к нему в гардероб' }
-    case 'churchkhela': return { title: 'Чурчхела для Бомборы', line: 'Бомбора уже уплетает любимое лакомство. В лавке оно стоит 100 опыта' }
+    case 'churchkhela': return { title: 'Чурчхела для Бомборы', line: 'Его любимое лакомство. Угости, и Бомбора съест её прямо сейчас' }
     case 'freeze': return { title: 'Заморозка серии', line: `Если пропустишь день, серия не сгорит. Заморозок у тебя: ${gift.freezes}` }
     case 'boost': return { title: '×2 опыта на завтра', line: 'Завтра задание дня и раунды считаются вдвойне' }
     case 'friend': return { title: 'Позови друга', line: `Друг получит ${days(gift.invite.friendDays)} бесплатно, а ты ${gift.invite.myDays === 7 ? 'неделю' : days(gift.invite.myDays)}, когда друг начнёт заниматься` }
