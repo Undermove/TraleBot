@@ -81,7 +81,8 @@ public class CourseExamRulesTests
     {
         CourseExamRules.Normalize("a1").ShouldBe("A1");
         CourseExamRules.Normalize("a2").ShouldBe("A2");
-        CourseExamRules.Normalize("B1").ShouldBeNull();
+        CourseExamRules.Normalize("b1").ShouldBe("B1");
+        CourseExamRules.Normalize("B2").ShouldBeNull();
         CourseExamRules.Normalize(null).ShouldBeNull();
     }
 
@@ -192,5 +193,73 @@ public class CourseExamRulesTests
         var id = Guid.Parse("7a1c2f7e-58a1-4f0c-9d55-0d3f4d1f9c11");
         CourseExamRules.Seed(id).ShouldBe(CourseExamRules.Seed(id));
         CourseExamRules.Seed(Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffffff")).ShouldBeGreaterThanOrEqualTo(0);
+    }
+
+    // ───────── «Рубеж B1»: a week at Nino's, four parts of 15 ─────────
+
+    private static readonly ExamSpec B1 = CourseExamRules.B1Spec;
+
+    private static ExamPartScore DoneB1(string id, int correct) => new(id, correct, 15) { At = Now };
+
+    [Test]
+    public void The_numbers_of_b1_are_those_of_the_plan()
+    {
+        B1.Code.ShouldBe("B1");
+        B1.Parts.ShouldBe(new[] { "listen", "read", "write", "speak" });
+        B1.Tasks.ShouldBe(60);
+        B1.AttemptsPerDay.ShouldBe(2);
+        B1.PassXp.ShouldBe(600);
+        B1.ByParts!.PartTasks.ShouldBe(15);
+        B1.ByParts.MinPerPart.ShouldBe(11);
+        B1.ByParts.MinTotal.ShouldBe(48);
+        B1.ByParts.KeepPassedPartsDays.ShouldBe(7);
+        B1.Modules.ShouldBe(new[] { "before-child", "before-suddenly", "before-road", "like-taste", "like-feel", "like-gift", "if-then", "if-dream", "if-why" });
+        CourseExamRules.For("B1").ShouldBeSameAs(B1);
+    }
+
+    [Test]
+    public void B1_is_passed_with_eleven_in_every_part_and_forty_eight_in_all()
+    {
+        var at48 = CourseExamRules.Standing(B1, new[] { DoneB1("listen", 12), DoneB1("read", 12), DoneB1("write", 12), DoneB1("speak", 12) }, Now);
+        CourseExamRules.Total(at48).ShouldBe(48);
+        CourseExamRules.Passed(B1, at48).ShouldBeTrue();
+
+        // every part passed, but 47 in all — not yet; the next attempt takes the weakest parts again
+        var at47 = CourseExamRules.Standing(B1, new[] { DoneB1("listen", 11), DoneB1("read", 12), DoneB1("write", 12), DoneB1("speak", 12) }, Now);
+        at47.ShouldAllBe(p => p.Passed);
+        CourseExamRules.Passed(B1, at47).ShouldBeFalse();
+
+        // a strong total does not make up for a part under 11
+        var weak = CourseExamRules.Standing(B1, new[] { DoneB1("listen", 10), DoneB1("read", 15), DoneB1("write", 15), DoneB1("speak", 15) }, Now);
+        CourseExamRules.Total(weak).ShouldBe(55);
+        CourseExamRules.Passed(B1, weak).ShouldBeFalse();
+        CourseExamRules.PartsToTake(B1, weak).ShouldBe(new[] { "listen" });
+        CourseExamRules.FailedPart(B1, weak).ShouldBe("listen");
+    }
+
+    [Test]
+    public void A_part_of_b1_ends_on_the_fifth_mistake_or_after_fifteen_answers()
+    {
+        var rules = B1.ByParts!;
+        CourseExamRules.PartDone(rules, Enumerable.Repeat(false, 4).ToArray()).ShouldBeFalse();
+        CourseExamRules.PartDone(rules, Enumerable.Repeat(false, 5).ToArray()).ShouldBeTrue();
+        CourseExamRules.PartDone(rules, Enumerable.Repeat(true, 14).ToArray()).ShouldBeFalse();
+        CourseExamRules.PartDone(rules, Enumerable.Repeat(true, 15).ToArray()).ShouldBeTrue();
+        CourseExamRules.CutAtEnd(rules, Enumerable.Repeat(false, 7).ToArray()).Count.ShouldBe(5);
+    }
+
+    [Test]
+    public void A_pass_of_b1_closes_the_modules_of_all_three_levels()
+    {
+        var progress = new MiniAppUserProgress { CompletedLessonsJson = "{}" };
+        CourseExamRules.SetPassed(progress, CourseExamRules.B1, Now);
+
+        var closed = CourseExamRules.ClosedModules(progress);
+        closed.ShouldContain("before-child");
+        closed.ShouldContain("if-why");
+        closed.ShouldContain("plans-doctor");
+        closed.ShouldContain("my-day");
+        closed.Count.ShouldBe(CourseExamRules.A1Modules.Count + CourseExamRules.A2Modules.Count + CourseExamRules.B1Modules.Count);
+        progress.CompletedLessonsJson.ShouldBe("{}");
     }
 }
