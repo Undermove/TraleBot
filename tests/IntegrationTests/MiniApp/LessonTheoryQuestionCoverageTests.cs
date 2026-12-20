@@ -54,7 +54,8 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         "before-suddenly",
         "like-taste",
         "like-feel",
-        "like-gift"
+        "like-gift",
+        "if-dream"
     };
 
     [Test]
