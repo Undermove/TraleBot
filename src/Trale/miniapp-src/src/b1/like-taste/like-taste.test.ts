@@ -58,16 +58,12 @@ describe('like-taste', () => {
     expect(checkStories(STORIES, { qs: STORY_QS, hasFile: (d, f) => FILES.includes(`/public/audio/${d}/${f}`), dir: 'like-taste' })).toEqual([])
   })
 
-  it('картинки в вопросах историй не повторяются и все есть', async () => {
+  it('картинки в вопросах историй есть и не повторяются', async () => {
     const { STORY_QS } = await import('./stories')
-    const { ART: A } = await import('./art')
-    const { BASE_ICONS } = await import('../../lessonkit/icons')
-    const ART: Record<string, string> = { ...BASE_ICONS, ...A }
     for (const byLvl of Object.values(STORY_QS)) for (const qs of Object.values(byLvl)) for (const q of qs ?? []) {
       if (!q.icons) continue
+      for (const svg of q.icons) expect(String(svg)).toMatch(/^\s*<svg/)
       expect(new Set(q.icons).size).toBe(q.icons.length)
-      for (const ic of q.icons) expect(ART[ic], ic).toBeTruthy()
-      expect(new Set(q.icons.map((ic) => ART[ic])).size).toBe(q.icons.length)
     }
   })
 

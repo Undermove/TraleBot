@@ -101,6 +101,18 @@ export function makeShopScene(host: HTMLElement, o: { level: number; reduced?: b
   function frame(g, dt, time, { W, H }) {
     if (!G) return false
     let moving = false
+    // лавка живёт всегда: пылинки плывут в луче лампы, по выключенной вывеске бежит огонёк
+    if (!o.reduced) {
+      g.fillStyle = '#FFF3C2'
+      for (let i = 0; i < 8; i++) {
+        const ph = (time * 0.08 + i / 8) % 1
+        g.globalAlpha = Math.sin(ph * Math.PI) * 0.4
+        g.beginPath(); g.arc(W * (0.2 + 0.6 * ((i * 37) % 100) / 100) + Math.sin(time * 0.7 + i) * 8, H * (0.92 - ph * 0.75), 1.8, 0, 7); g.fill()
+      }
+      if (signOn < 1) { const [x, y] = G.bulbs[Math.floor(time * 3) % G.bulbs.length]; g.globalAlpha = 0.7; g.fillStyle = '#FFE9A6'; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill() }
+      g.globalAlpha = 1
+      moving = true
+    }
     // лампочки вывески
     if (signOn !== signTo) { signOn += Math.sign(signTo - signOn) * Math.min(Math.abs(signTo - signOn), dt * 2.2); moving = true }
     if (signOn > 0) {

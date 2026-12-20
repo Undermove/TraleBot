@@ -5,7 +5,7 @@
 // Сами истории собраны из этих строк — они ⚑ (составные), так помечено у каждой.
 // Кадры (живые сцены, кукла Бомборы, свои движения) — в storyArt.ts.
 import type { StoryDef, StoryQ } from '../../lessonkit/data'
-import { FRAMES, STORY_CSS } from './storyArt'
+import { FRAMES, QPICS, STORY_CSS } from './storyArt'
 
 /** История А «В лавке» (урок 2, ступень 1: комикс с переводом). ⚑ */
 const SHOP: StoryDef = {
@@ -106,8 +106,10 @@ const TALK: StoryDef = {
 export const STORIES: StoryDef[] = [SHOP, EVENING, NEED, SICK, FORGOT, TALK]
 export const STORY = { shop: SHOP, evening: EVENING, need: NEED, sick: SICK, forgot: FORGOT, talk: TALK }
 
-// варианты пишутся верным первым; rot сдвигает их по кругу, чтобы верный стоял на разных местах
-const rot = (q: StoryQ, k: number): StoryQ => {
+// варианты пишутся верным первым; rot сдвигает их по кругу, чтобы верный стоял на разных местах,
+// и меняет ключи картинок на сами картинки (SVG)
+const rot = (q0: StoryQ, k: number): StoryQ => {
+  const q = { ...q0, icons: q0.icons?.map((c) => QPICS[c]) }
   const n = q.options.length, at = (i: number) => (i + k) % n, idx = [...Array(n).keys()].map((i) => (i - k + n * 2) % n)
   return { ...q, options: idx.map((i) => q.options[i]), icons: q.icons && idx.map((i) => q.icons![i]), who: q.who && idx.map((i) => q.who![i]), right: at(q.right) }
 }

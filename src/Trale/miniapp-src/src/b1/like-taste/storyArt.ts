@@ -8,7 +8,9 @@ import { catBody } from '../../lessonkit/puppets'
 import { BASE_ICONS } from '../../lessonkit/icons'
 import { ART } from './art'
 
-const PICS: Record<string, string> = { ...BASE_ICONS, ...ART }
+/** Картинки вопросов и кадров: ключ → SVG (картинки модуля поверх общих). */
+export const QPICS: Record<string, string> = { ...BASE_ICONS, ...ART }
+const PICS = QPICS
 
 const INK = '#2A1F18'
 const L = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`
@@ -49,7 +51,7 @@ function nino(x, y, s = 1, { arms = 'down', extra = '', cls = '' } = {}) {
 const floor = (y, c = '#E2B57E', c2 = '#CFA06A') => `<rect y="${y}" width="320" height="${220 - y}" fill="${c}"/><path d="M0 ${y}h320" ${L}/><g stroke="${c2}" stroke-width="2">${Array.from({ length: 8 }, (_, i) => `<path d="M${i * 46 + 10} ${y + 4}l-8 ${220 - y}"/>`).join('')}</g>`
 // лавка Нино: полосатые обои, полки с вещами, прилавок; rain — за окном дождь
 function shop(id, { rain = false, items = ['watch', 'green', 'model', 'sugar', 'umbrella', 'money'], lamps = true } = {}) {
-  const sh = (y, ks) => `<rect x="150" y="${y}" width="160" height="8" fill="#C98B4A" ${L2}/><rect x="150" y="${y + 8}" width="160" height="4" fill="#A86E35"/>${ks.map((k, i) => item(k, 178 + i * 52, y + 1, 36)).join('')}`
+  const sh = (y, ks) => `<rect x="150" y="${y}" width="160" height="8" fill="#C98B4A" ${L2}/><rect x="150" y="${y + 8}" width="160" height="4" fill="#A86E35"/>${ks.map((k, i) => item(k, 178 + i * 52, y + 1, 32)).join('')}`
   return `<defs>${lg(id + 'w', '#FFF1D6', '#F7DDB0')}${lg(id + 's', rain ? '#8FA3B8' : '#9FD3F0', rain ? '#C9D3DC' : '#E6F6FF')}</defs>
     <rect width="320" height="220" fill="url(#${id}w)"/>
     <g fill="#E0637A" opacity=".16">${Array.from({ length: 18 }, (_, i) => `<rect x="${i * 18 + 4}" width="7" height="170"/>`).join('')}</g>
@@ -57,10 +59,10 @@ function shop(id, { rain = false, items = ['watch', 'green', 'model', 'sugar', '
       ${rain ? `<g class="lt-rain" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8">${Array.from({ length: 9 }, (_, i) => `<path d="M${8 + i * 10} ${(i * 13) % 40}l-4 12"/>`).join('')}</g>` : `<circle cx="72" cy="24" r="10" fill="#F5B820" ${L2}/><path class="lt-cloud" d="M12 40q3 -10 14 -8q6 -9 16 -2q10 0 10 8z" fill="#fff" ${L2}/>`}
       <path d="M48 0v84M0 42h96" ${L}/></g>
     ${lamps ? `<g class="lt-swing" style="transform-origin:100px 0"><path d="M100 0v18" ${L2}/><path d="M88 18h24l6 14h-36z" fill="#F5B820" ${L2}/><ellipse cx="100" cy="36" rx="22" ry="6" fill="#FFE9A0" opacity=".5"/></g>` : ''}
-    ${sh(66, items.slice(0, 3))}${sh(122, items.slice(3, 6))}
+    ${sh(98, items.slice(0, 3))}${sh(140, items.slice(3, 6))}
     ${floor(170)}`
 }
-const counter = (x = 0, w = 140) => `<g transform="translate(${x} 150)"><rect width="${w}" height="70" fill="#B9793F" ${L}/><rect y="-8" width="${w}" height="10" rx="2" fill="#DDA86A" ${L}/><path d="M12 14h${w - 24}M12 34h${w - 24}" stroke="#8C5A31" stroke-width="2"/></g>`
+const counter = (x = 0, w = 140) => `<g transform="translate(${x} 178)"><rect width="${w}" height="42" fill="#B9793F" ${L}/><rect y="-8" width="${w}" height="10" rx="2" fill="#DDA86A" ${L}/><path d="M12 14h${w - 24}M12 30h${w - 24}" stroke="#8C5A31" stroke-width="2"/></g>`
 // вечерний город у моря: дома, фонари, закат
 function street(id, night = false) {
   return `<defs>${lg(id + 'k', night ? '#22265A' : '#4B3F8F', night ? '#4B3F8F' : '#F7A06B')}</defs>
@@ -110,45 +112,45 @@ const puff = (x, y) => `<g class="lt-puffs" fill="#fff" ${L2}><circle cx="${x}" 
 const SHOP: StoryFrame[] = [
   { scene: 'Лавка Нино: Бомбора заходит и смотрит на часы на полке, Нино за прилавком',
     pup: { mood: 'happy', pose: 'point', left: 72, bottom: 4, h: 70 },
-    art: S(shop('lt-a1') + nino(70, 160, 0.95, { arms: 'hold' })), fg: S(counter(0, 140)) },
+    art: S(shop('lt-a1') + nino(70, 208, 0.85, { arms: 'hold' })), fg: S(counter(0, 140)) },
   { scene: 'Бомбора держит часы, Нино показывает зелёный клубок',
     pup: { mood: 'cheer', pose: 'jump', left: 70, bottom: 4, h: 70 },
-    art: S(shop('lt-a2', { items: ['red', 'blue', 'model', 'sugar', 'umbrella', 'money'] }) + nino(70, 160, 0.95, { arms: 'up', extra: item('green', 22, -92, 28, 'lt-bob') })),
-    fg: S(counter(0, 140) + item('watch', 230, 112, 40, 'lt-bob')) },
+    art: S(shop('lt-a2', { items: ['red', 'blue', 'model', 'sugar', 'umbrella', 'money'] }) + nino(70, 208, 0.85, { arms: 'up', extra: item('green', 22, -92, 28, 'lt-bob') })),
+    fg: S(counter(0, 140) + item('watch', 250, 160, 36, 'lt-bob')) },
   { scene: 'Кот у ящика с песком морщится и отворачивается',
-    art: S(room('lt-a3', { window: true }) + `<g transform="translate(90 150)"><path d="M0 0h110l-8 24h-94z" fill="#7FB8F0" ${L}/><path d="M6 2q50 -14 98 0z" fill="#F3D9A4" ${L2}/></g>` + cat(214, 174, 72, 'happy', 'lt-cat lt-shiver') + puff(236, 96) + nino(60, 186, 0.9)) },
+    art: S(room('lt-a3', { window: true }) + `<g transform="translate(90 150)"><path d="M0 0h110l-8 24h-94z" fill="#7FB8F0" ${L}/><path d="M6 2q50 -14 98 0z" fill="#F3D9A4" ${L2}/></g>` + cat(214, 174, 72, 'happy', 'lt-cat lt-shiver') + puff(236, 96) + nino(60, 208, 0.85)) },
   { scene: 'Кот обнимает рыбу, над ним сердечки; Нино смеётся',
     pup: { mood: 'cheer', pose: 'rest', left: 82, bottom: 6, h: 64 },
-    art: S(shop('lt-a4', { items: ['cheese', 'khach', 'music', 'film', 'key', 'help'] }) + nino(70, 160, 0.95, { arms: 'point' })),
-    fg: S(counter(0, 140) + cat(170, 200, 70, 'cheer', 'lt-cat lt-purr') + item('fish', 172, 214, 44, 'lt-wiggle') + hearts(150, 120)) },
+    art: S(shop('lt-a4', { items: ['cheese', 'khach', 'music', 'film', 'key', 'help'] }) + nino(70, 208, 0.85, { arms: 'point' })),
+    fg: S(counter(0, 140) + cat(170, 200, 70, 'cheer', 'lt-cat lt-purr') + item('fish', 172, 214, 44, 'lt-wiggle') + hearts(150, 150)) },
 ]
 const EVENING: StoryFrame[] = [
   { scene: 'Вечер, улица с фонарями: Бомбора и Нино гуляют по городу',
     pup: { mood: 'happy', pose: 'rest', walk: true, left: 36, bottom: 4, h: 64 },
-    art: S(street('lt-b1') + nino(236, 206, 0.9)) },
+    art: S(street('lt-b1') + nino(236, 208, 0.85)) },
   { scene: 'Закат над морем: Нино стряхивает песок с туфли, Бомбора любуется',
     pup: { mood: 'cheer', pose: 'wave', left: 70, bottom: 3, h: 62 },
-    art: S(beach('lt-b2') + nino(80, 206, 0.9, { arms: 'down', extra: puff(-40, -18) })) },
+    art: S(beach('lt-b2') + nino(80, 208, 0.85, { arms: 'down', extra: puff(-40, -18) })) },
   { scene: 'В кино: на экране летит птица, Бомбора смотрит с попкорном',
     pup: { mood: 'happy', pose: 'rest', left: 38, bottom: -14, h: 60 },
     art: S(cinema('lt-b3')), fg: S(nino(220, 240, 0.85) + `<g transform="translate(150 200)"><path d="M0 0l4 -24h22l4 24z" fill="#FDFAEF" ${L2}/><path d="M4 -24l4 22M12 -24v24M20 -24l-2 24" stroke="#E01A3C" stroke-width="3"/><g fill="#FFF3C2" ${L2} stroke-width="1.2"><circle cx="8" cy="-28" r="5"/><circle cx="17" cy="-30" r="5"/><circle cx="24" cy="-26" r="4"/></g></g>`) },
   { scene: 'Ночь после кино: Бомбора доволен, Нино пожимает плечами',
     pup: { mood: 'cheer', pose: 'jump', left: 30, bottom: 4, h: 64 },
-    art: S(street('lt-b4', true) + nino(230, 206, 0.9, { arms: 'up' })) },
+    art: S(street('lt-b4', true) + nino(230, 208, 0.85, { arms: 'up' })) },
 ]
 const NEED: StoryFrame[] = [
   { scene: 'Дождь за окном лавки; Бомбора у прилавка, Нино спрашивает',
     pup: { mood: 'think', pose: 'point', left: 72, bottom: 4, h: 70 },
-    art: S(shop('lt-c1', { rain: true }) + nino(70, 160, 0.95)), fg: S(counter(0, 140) + item('sugar', 230, 120, 40, 'lt-bob')) },
+    art: S(shop('lt-c1', { rain: true }) + nino(70, 208, 0.85)), fg: S(counter(0, 140) + item('sugar', 250, 160, 36, 'lt-bob')) },
   { scene: 'Бомбора грустит у окна под дождём, рядом — зонт',
     pup: { mood: 'think', pose: 'rest', left: 30, bottom: 4, h: 70 },
     art: S(room('lt-c2', { rain: true })), fg: S(item('umbrella', 250, 200, 56, 'lt-bob')) },
   { scene: 'Кот вскочил на прилавок и тянется к рыбе',
-    art: S(shop('lt-c3', { rain: true, items: ['fish', 'cheese', 'khach', 'money', 'model', 'help'] }) + nino(70, 160, 0.95, { arms: 'point' })),
-    fg: S(counter(150, 170) + cat(236, 146, 70, 'cheer', 'lt-cat lt-reach')) },
+    art: S(shop('lt-c3', { rain: true, items: ['fish', 'cheese', 'khach', 'money', 'model', 'help'] }) + nino(70, 208, 0.85, { arms: 'point' })),
+    fg: S(counter(150, 170) + cat(236, 182, 64, 'cheer', 'lt-cat lt-reach')) },
   { scene: 'Нино с коробками просит о помощи; Бомбора берёт коробку',
     pup: { mood: 'cheer', pose: 'jump', left: 70, bottom: 4, h: 66 },
-    art: S(shop('lt-c4', { rain: true, items: ['red', 'green', 'blue', 'money', 'hourglass', 'help'] }) + nino(70, 186, 0.95, { arms: 'box', extra: `<rect x="-20" y="-58" width="40" height="30" rx="3" fill="#C98B4A" ${L2}/>` })),
+    art: S(shop('lt-c4', { rain: true, items: ['red', 'green', 'blue', 'money', 'hourglass', 'help'] }) + nino(70, 208, 0.85, { arms: 'box', extra: `<rect x="-20" y="-58" width="40" height="30" rx="3" fill="#C98B4A" ${L2}/>` })),
     fg: S(item('money', 290, 214, 40, 'lt-bob')) },
 ]
 const SICK: StoryFrame[] = [
@@ -157,12 +159,12 @@ const SICK: StoryFrame[] = [
     art: S(room('lt-d1') + bed(20)) },
   { scene: 'Нино звонит по телефону, держит руку на лбу Бомборы',
     pup: { mood: 'think', pose: 'rest', left: 30, bottom: 6, h: 66 },
-    art: S(room('lt-d2') + nino(200, 196, 0.95, { arms: 'phone', extra: `<rect x="2" y="-90" width="10" height="16" rx="2" fill="#3A3A3A" ${L2}/>` })), fg: S(item('doctor', 270, 214, 56)) },
+    art: S(room('lt-d2') + nino(200, 208, 0.85, { arms: 'phone', extra: `<rect x="2" y="-90" width="10" height="16" rx="2" fill="#3A3A3A" ${L2}/>` })), fg: S(item('doctor', 270, 214, 56)) },
   { scene: 'Нино в аптеке: на прилавке таблетки',
-    art: S(room('lt-d3', { window: false }) + `<g transform="translate(20 30)"><rect width="280" height="70" fill="#DFF1FF" ${L}/>${[0, 1, 2, 3, 4].map((i) => item(['pill_lt', 'help', 'doctor', 'pill_lt', 'sugar'][i] ?? 'help', 30 + i * 55, 62, 34)).join('')}</g>` + nino(160, 206, 0.95, { arms: 'hold' }) + counter(0, 320).replace('translate(0 150)', 'translate(0 172)')) },
+    art: S(room('lt-d3', { window: false }) + `<g transform="translate(20 100)"><rect width="280" height="66" fill="#DFF1FF" ${L}/>${[0, 1, 2, 3, 4].map((i) => item(['pill_lt', 'help', 'doctor', 'sugar', 'umbrella'][i], 30 + i * 55, 58, 32)).join('')}</g>` + nino(160, 208, 0.85, { arms: 'hold' }) + counter(0, 320)) },
   { scene: 'Нино протягивает книгу, Бомбора отворачивается и зевает',
     pup: { mood: 'think', pose: 'rest', left: 36, bottom: 6, h: 66 },
-    art: S(room('lt-d4') + nino(220, 196, 0.95, { arms: 'point', extra: `<g transform="translate(36 -68)"><rect x="-10" y="-8" width="20" height="16" rx="2" fill="#1B5FB0" ${L2}/></g>` })) },
+    art: S(room('lt-d4') + nino(220, 208, 0.85, { arms: 'point', extra: `<g transform="translate(36 -68)"><rect x="-10" y="-8" width="20" height="16" rx="2" fill="#1B5FB0" ${L2}/></g>` })) },
   { scene: 'Вечер: Бомбора смотрит фильм под пледом, кот спит рядом',
     pup: { mood: 'happy', pose: 'rest', left: 50, bottom: 6, h: 62 },
     art: S(cinema('lt-d5')), fg: S(cat(250, 216, 56, 'sleep', 'lt-cat lt-breathe')) },
@@ -170,33 +172,33 @@ const SICK: StoryFrame[] = [
 const FORGOT: StoryFrame[] = [
   { scene: 'Утро у двери: чемоданы, Нино напоминает про паспорт',
     pup: { mood: 'happy', pose: 'rest', left: 34, bottom: 4, h: 66 },
-    art: S(room('lt-e1', { window: false }) + door(230) + bags(110) + nino(196, 200, 0.9, { arms: 'point', extra: `<g transform="translate(38 -68)">${PICS.passport.replace(/^\s*<svg\b/, '<svg x="-12" y="-12" width="24" height="24"')}</g>` })) },
+    art: S(room('lt-e1', { window: false }) + door(230) + bags(110) + nino(196, 208, 0.85, { arms: 'point', extra: `<g transform="translate(38 -68)">${PICS.passport.replace(/^\s*<svg\b/, '<svg x="-12" y="-12" width="24" height="24"')}</g>` })) },
   { scene: 'Бомбора хлопает по карманам: ключа нет; кот держит ключ в зубах',
     pup: { mood: 'think', pose: 'point', left: 30, bottom: 4, h: 66 },
-    art: S(room('lt-e2', { window: false }) + door(230) + nino(196, 200, 0.9)), fg: S(cat(120, 214, 60, 'cheer', 'lt-cat lt-proud') + item('key', 134, 180, 26, 'lt-wiggle')) },
+    art: S(room('lt-e2', { window: false }) + door(230) + nino(196, 208, 0.85)), fg: S(cat(120, 214, 60, 'cheer', 'lt-cat lt-proud') + item('key', 134, 180, 26, 'lt-wiggle')) },
   { scene: 'Остановка под дождём: у Бомборы нет зонта',
     pup: { mood: 'think', pose: 'rest', left: 40, bottom: 4, h: 64 },
-    art: S(busStop('lt-e3') + nino(220, 206, 0.9, { extra: item('umbrella', 0, -96, 46) })) },
+    art: S(busStop('lt-e3') + nino(220, 208, 0.85, { extra: item('umbrella', 0, -96, 46) })) },
   { scene: 'Бомбора ищет деньги: пустой кошелёк',
     pup: { mood: 'think', pose: 'point', left: 60, bottom: 4, h: 66 },
     art: S(busStop('lt-e4') + bus.replace('class="lt-bus"', 'class="lt-bus" transform="translate(0 -6) scale(1 .7)" opacity=".9"') + nino(250, 214, 0.85)) },
   { scene: 'Потом, дома: Нино показывает фото с моря, Бомбора улыбается',
     pup: { mood: 'cheer', pose: 'rest', left: 30, bottom: 6, h: 66 },
-    art: S(room('lt-e5') + nino(220, 200, 0.9, { arms: 'up', extra: item('day_photo', 22, -92, 44, 'lt-bob') })) },
+    art: S(room('lt-e5') + nino(220, 208, 0.85, { arms: 'up', extra: item('day_photo', 22, -92, 44, 'lt-bob') })) },
 ]
 const TALK: StoryFrame[] = [
   { scene: 'Кафе вечером у окна с закатом: Нино спрашивает Бомбору',
     pup: { mood: 'happy', pose: 'rest', left: 30, bottom: 4, h: 66 },
-    art: S(beach('lt-f1') + `<rect x="0" y="0" width="320" height="220" fill="#FFF1D6" opacity=".2"/>` + nino(240, 210, 0.9)), fg: S(`<rect x="100" y="178" width="120" height="12" rx="3" fill="#C98B4A" ${L2}/>` + item('khach', 140, 180, 34) + item('fish', 190, 180, 30)) },
+    art: S(beach('lt-f1') + `<rect x="0" y="0" width="320" height="220" fill="#FFF1D6" opacity=".2"/>` + nino(240, 210, 0.85)), fg: S(`<rect x="100" y="178" width="120" height="12" rx="3" fill="#C98B4A" ${L2}/>` + item('khach', 140, 180, 34) + item('fish', 190, 180, 30)) },
   { scene: 'Карта Грузии на стене, Бомбора радостно показывает на неё',
     pup: { mood: 'cheer', pose: 'wave', left: 30, bottom: 4, h: 66 },
-    art: S(room('lt-f2', { window: false }) + `<g transform="translate(150 30)"><rect width="150" height="100" rx="6" fill="#FFF8E6" ${L}/><path d="M18 50q20 -24 46 -16q22 -16 44 2q20 0 24 18q-14 22 -40 18q-24 12 -48 0q-20 6 -26 -22z" fill="#9CCB86" ${L2}/><circle cx="40" cy="64" r="4" fill="#E01A3C"/><path d="M14 80q8 -6 16 0" fill="none" stroke="#1B5FB0" stroke-width="3"/></g>` + nino(110, 204, 0.85)) },
+    art: S(room('lt-f2', { window: false }) + `<g transform="translate(176 104) scale(.8)"><rect width="150" height="100" rx="6" fill="#FFF8E6" ${L}/><path d="M18 50q20 -24 46 -16q22 -16 44 2q20 0 24 18q-14 22 -40 18q-24 12 -48 0q-20 6 -26 -22z" fill="#9CCB86" ${L2}/><circle cx="40" cy="64" r="4" fill="#E01A3C"/><path d="M14 80q8 -6 16 0" fill="none" stroke="#1B5FB0" stroke-width="3"/></g>` + nino(110, 208, 0.85)) },
   { scene: 'Песочные часы на столе: Бомбора думает',
     pup: { mood: 'think', pose: 'rest', left: 34, bottom: 4, h: 66 },
-    art: S(room('lt-f3') + nino(230, 204, 0.9)), fg: S(item('hourglass', 150, 210, 56, 'lt-tick')) },
+    art: S(room('lt-f3') + nino(230, 208, 0.85)), fg: S(item('hourglass', 150, 210, 56, 'lt-tick')) },
   { scene: 'Нино завязывает нитку на пальце, Бомбора кивает и обещает',
     pup: { mood: 'cheer', pose: 'jump', left: 36, bottom: 4, h: 66 },
-    art: S(room('lt-f4') + nino(220, 204, 0.9, { arms: 'up', extra: item('reminder', 22, -92, 34, 'lt-bob') })) },
+    art: S(room('lt-f4') + nino(220, 208, 0.85, { arms: 'up', extra: item('reminder', 22, -92, 34, 'lt-bob') })) },
 ]
 
 export const FRAMES = { shop: SHOP, evening: EVENING, need: NEED, sick: SICK, forgot: FORGOT, talk: TALK }

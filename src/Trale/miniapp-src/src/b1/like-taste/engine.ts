@@ -30,7 +30,7 @@ const EP_I_LIKE: EpisodeDef = {
     await a.tap('watch', 'Бомбора увидел на полке часы. Нажми на них')
     a.mood('cheer'); a.pose('jump')
     a.say('მომწონს ეს საათი', 'p_saati'); a.word('მომწონს ეს საათი', 'мне нравятся эти часы', 'p_saati'); await a.wait(1800)
-    a.pose('rest'); a.word('მომწონს', 'мне нравится', 'momtsons')
+    a.hush(); a.pose('rest'); a.word('მომწონს', 'мне нравится', 'momtsons')
     a.note(`Главные тут — часы: это они нравятся. А Бомбора — тот, кому. «Мне» уже сидит в слове: ${ka('მ')}.`); await a.wait(3600); a.unnote()
     a.gone('watch'); a.show('sand'); a.cat('happy', 'tilt'); a.mood('think')
     await a.prefix({ add: 'არ', to: 'არ მომწონს', toRu: 'мне не нравится', toA: 'ar_momtsons', space: true, drag: 'Кот принёс песок. Бомборе он не нравится — поставь «не»',
@@ -114,10 +114,11 @@ const EP_REMEMBER: EpisodeDef = {
     a.at(22)
     await a.tap('photo', 'Нино нашла фото с моря. Нажми на него'); a.mood('cheer')
     a.say('მე კარგად მახსოვს ის დღე', 'p_dghe'); a.word('მე კარგად მახსოვს ის დღე', 'я хорошо помню тот день', 'p_dghe'); await a.wait(2200)
-    a.word('მახსოვს', 'я помню', 'makhsovs')
+    a.hush(); a.word('მახსოვს', 'я помню', 'makhsovs')
     a.note(`«Помню» устроено так же: «мне» — ${ka('მ')} в начале.`); await a.wait(2800); a.unnote()
     await a.swapAt(0, 'გ', { hint: `Бомбора спрашивает Нино: «помнишь?» Поменяй ${ka('მ')} на ${ka('გ')}`, to: 'გახსოვს', toRu: 'ты помнишь', toA: 'gakhsovs', choice: ['გ', 'ს'] })
-    a.cat('happy', 'tilt'); a.catSay('?')
+    a.cat('happy', 'tilt'); a.catSay('?'); await a.wait(600)
+    a.word('გახსოვს', 'ты помнишь', 'gakhsovs')
     await a.cut({ hint: 'А кот помнит? Про него буквы в начале нет — смахни её', to: 'ახსოვს', toRu: 'он помнит', toA: 'akhsovs' })
     a.catHush()
     a.note(`${ka('მახსოვს')} — я, ${ka('გახსოვს')} — ты, ${ka('ახსოვს')} — он.`); await a.wait(3600)
@@ -128,7 +129,7 @@ const EP_FORGOT: EpisodeDef = {
   async run(a) {
     a.at(22); a.mood('think'); a.pose('point')
     a.say('გასაღები დამავიწყდა', 'p_gasaghebi'); a.word('გასაღები დამავიწყდა', 'я забыл ключ', 'p_gasaghebi'); await a.wait(2000)
-    a.pose('rest'); a.word('დამავიწყდა', 'я забыл', 'damavitsqda')
+    a.hush(); a.pose('rest'); a.word('დამავიწყდა', 'я забыл', 'damavitsqda')
     a.note(`Главный — ключ: это он «забылся». «Мне» — ${ka('მ')} сразу после ${ka('და')}.`); await a.wait(3200); a.unnote()
     a.cat('cheer', 'hop'); a.show('key')
     await a.swapAt(2, 'გ', { hint: `Кот принёс ключ: «ты забыл!» Поменяй ${ka('მ')} на ${ka('გ')}`, to: 'დაგავიწყდა', toRu: 'ты забыл', toA: 'dagavitsqda', choice: ['გ', 'ს'] })
@@ -317,7 +318,7 @@ const PLAN: LessonFactory[] = [
     { name: 'Тебе, ему и вопрос', run: S.learnRow(['gchirdeba', 'schirdeba', 'ra_gchirdeba']) },
     { name: 'Витрина: кому что нужно', run: showcase({ buyers: 2, who: ['me', 'you', 'he'], verb: 'need', hint: true }) },
     { name: 'История «Что тебе нужно?»', run: S.storyListen(STORY.need, 3, STORY_QS.need[3]!) },
-    { name: 'Подпиши картинки', run: S.labelLevel(['p_shakari', 'p_qolga', 'p_dakhmareba', 'p_dro']) },
+    { name: 'Подпиши картинки', run: S.labelLevel(['p_shakari', 'p_qolga', 'p_dro']) },
   ], end: { big: 'რა გჭირდება?', text: 'Мне — მჭირდება, тебе — გჭირდება, ему — სჭირდება.', items: kit.items(['gchirdeba', 'schirdeba', 'ra_gchirdeba']) } }),
 
   () => { const chat = nino(); return { act: 1, title: 'Нравится или нужно', sub: 'მომწონს · მჭირდება', levels: [

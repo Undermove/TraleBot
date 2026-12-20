@@ -53,7 +53,8 @@
 .md .lt-buyer.over { background: var(--gold-wash); transform: translateY(-2px); }
 .md .lt-buyer .lt-fig { flex: 1; min-height: 0; width: 100%; display: grid; place-items: end center; overflow: hidden; }
 .md .lt-buyer .lt-fig svg { height: 100%; width: auto; max-width: 100%; }
-.md .lt-buyer.b-you .lt-fig svg, .md .lt-buyer.b-cat .lt-fig svg { height: 112%; margin-bottom: -6%; }
+.md .lt-buyer.b-cat .lt-fig svg { height: 112%; margin-bottom: -6%; }
+.md .lt-buyer.b-you .lt-fig { padding-top: 6px; }
 .md .lt-cap { font: 800 12px var(--f-ui); color: var(--ink-soft); white-space: nowrap; }
 .md .lt-cap i { font: 800 14px var(--f-ka); font-style: normal; color: var(--ruby); }
 .md .lt-got { position: absolute; right: 2px; top: 2px; width: 28px; height: 28px; opacity: 0; pointer-events: none; }
