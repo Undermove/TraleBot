@@ -126,7 +126,7 @@ const cozyLevel = (kit: Kit) => (stage: HTMLElement, o: CozyOpts, done: () => vo
     const hw = host.clientWidth, cw = Math.min(hw - 12, 220)
     cloud.style.width = cw + 'px'
     cloud.style.left = Math.max(6, Math.min(hw - cw - 6, at.x + at.w / 2 - cw / 2)) + 'px'
-    cloud.style.top = Math.max(4, at.y - 54) + 'px'
+    cloud.style.top = Math.max(4, at.y - (cloud.offsetHeight || 56) - 4) + 'px'
     cloud.classList.toggle('cat', cur.who === 'he')
   }
 
@@ -188,6 +188,7 @@ const cozyLevel = (kit: Kit) => (stage: HTMLElement, o: CozyOpts, done: () => vo
     const w = W(sayKey)
     if (o.ear) cloudT.innerHTML = `<b lang="ka">${w.ka}</b><small>${cyr(w.ka)}</small>`
     if (!cloudT.querySelector('.ru')) cloudT.insertAdjacentHTML('beforeend', `<span class="ru">${w.ru}</span>`)
+    placeCloud()
     if (cur.feel === 'cold' || cur.feel === 'coldOut' || cur.feel === 'scared') brr(kit)
     if (o.fuse) streak = 0, score()
   }
@@ -206,6 +207,7 @@ const cozyLevel = (kit: Kit) => (stage: HTMLElement, o: CozyOpts, done: () => vo
     busy = true; clearGo()
     const w = W(sayKey)
     cloudT.innerHTML = `<b lang="ka">${w.ka}</b><small>${cyr(w.ka)}</small><span class="ru">${w.ru}</span>`
+    placeCloud()
     if (t === 'window') sc?.window(cur.feel !== 'coldOut')
     else if (t === 'fan') sc?.fan(true)
     else if (t === 'lamp') sc?.lamp(true)
@@ -449,7 +451,7 @@ const kindLevel = (kit: Kit) => (stage: HTMLElement, o: KindOpts, done: () => vo
   }
   async function finale() {
     if (!alive) return
-    untip(); unghost(); head.classList.add('fin')
+    untip(); unghost(); head.classList.add('fin'); bub.style.display = 'none'
     ctl.innerHTML = `<div class="lf-fin">Бомбора улыбается!</div>`
     setMood('cheer'); rig.pose('wave'); sky.classList.add('sun')
     fx.level(); kit.confetti()

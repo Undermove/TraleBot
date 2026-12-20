@@ -40,7 +40,11 @@ function img(svg: string, w: number, h: number, onload: () => void) {
   const key = w + ':' + svg
   let im = imgs.get(key)
   if (im) { if (!im.complete) im.addEventListener('load', onload, { once: true }); return im }
-  const s = svg.replace(/^\s*<svg\b/, `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"`)
+  // картинка SVG строже разметки (повтор атрибута, лишний закрывающий тег ломают её): пропустить через разбор HTML
+  // и собрать заново строгим XML — так кукла в холсте та же, что в мультиках
+  const el = new DOMParser().parseFromString(svg, 'text/html').body.querySelector('svg')
+  if (el) { el.setAttribute('width', String(w)); el.setAttribute('height', String(h)) }
+  const s = el ? new XMLSerializer().serializeToString(el) : svg
   im = new Image(); im.decoding = 'async'
   im.addEventListener('load', onload, { once: true })
   im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s)
@@ -49,7 +53,7 @@ function img(svg: string, w: number, h: number, onload: () => void) {
 }
 
 // мир комнаты: 10 × 9 клеток, стены высотой 6
-const RW = 10, RD = 9, UP = 6
+const RW = 9, RD = 7.5, UP = 5
 const MOODS = ['happy', 'think', 'cheer', 'sleep', 'hungry']
 
 export function makeCozyScene(host: HTMLElement, o: { lesson: number; icons: Record<string, string>; reduced?: boolean; wait?: (ms: number) => Promise<void> }): CozyScene {
@@ -75,13 +79,13 @@ export function makeCozyScene(host: HTMLElement, o: { lesson: number; icons: Rec
     poly(g, [P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)], left, INK, lw)
     poly(g, [P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], top, INK, lw)
   }
-  const BOM = { x: 5.3, y: 5.2 }, CATP = { x: 7.9, y: 6.9 }, WIN = { x0: 5.2, x1: 8.4, z0: 2.3, z1: 4.8 }
-  const FAN = { x: 9.0, y: 3.0 }, LAMP = { x: 1.0, y: 3.2 }
+  const BOM = { x: 4.8, y: 4.4 }, CATP = { x: 7.2, y: 6.0 }, WIN = { x0: 4.6, x1: 7.6, z0: 1.9, z1: 4.2 }
+  const FAN = { x: 8.2, y: 2.6 }, LAMP = { x: 0.9, y: 3.0 }
   function bomRect() {
-    const [X, Y] = P(BOM.x, BOM.y), h = cam.s * 3.6, w = h * (200 / 300)
+    const [X, Y] = P(BOM.x, BOM.y), h = cam.s * 4.4, w = h * (200 / 300)
     return { x: X - w / 2, y: Y - h, w, h }
   }
-  function catRect() { const [X, Y] = P(CATP.x, CATP.y), h = cam.s * 1.9, w = h * 0.8; return { x: X - w / 2, y: Y - h, w, h } }
+  function catRect() { const [X, Y] = P(CATP.x, CATP.y), h = cam.s * 2.2, w = h * 0.8; return { x: X - w / 2, y: Y - h, w, h } }
   function bounds(pts) { const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) } }
   const winRect = () => bounds([P(WIN.x0, 0, WIN.z0), P(WIN.x1, 0, WIN.z0), P(WIN.x1, 0, WIN.z1), P(WIN.x0, 0, WIN.z1)])
   const fanRect = () => { const [X, Y] = P(FAN.x, FAN.y), r = cam.s * 0.9; return { x: X - r, y: Y - r * 3, w: r * 2, h: r * 3.2 } }
@@ -118,26 +122,26 @@ export function makeCozyScene(host: HTMLElement, o: { lesson: number; icons: Rec
       g.fillStyle = '#E01A3C'; g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.ellipse(X, Y - r * 0.8, r, r * 0.85, 0, 0, 7); g.fill(); g.stroke()
       g.beginPath(); g.moveTo(X + r * 0.8, Y - r); g.lineTo(X + r * 1.5, Y - r * 1.5); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(X, Y - r * 1.75, 2, 0, 7); g.fill() }
     // кровать у левой стены
-    box(g, 0.1, 5.4, 0, 2.8, 3.4, 0.9, ['#F3ECDA', '#D9CDB4', '#E6DCC4'])
-    box(g, 0.1, 5.4, 0.9, 2.8, 2.2, 0.25, ['#8E6FC4', '#6E55A4', '#7D62B4'])
-    box(g, 0.2, 7.7, 0.9, 1.4, 1.0, 0.35, ['#FFFFFF', '#E6E8F2', '#F2F3F8'])
-    box(g, 0, 5.3, 0, 0.25, 3.6, 2.2, ['#B07A3E', '#9A6434', '#C98B4A'])
+    box(g, 0.1, 4.4, 0, 2.6, 3.0, 0.9, ['#F3ECDA', '#D9CDB4', '#E6DCC4'])
+    box(g, 0.1, 4.4, 0.9, 2.6, 2.0, 0.25, ['#8E6FC4', '#6E55A4', '#7D62B4'])
+    box(g, 0.2, 6.5, 0.9, 1.3, 0.85, 0.35, ['#FFFFFF', '#E6E8F2', '#F2F3F8'])
+    box(g, 0, 4.3, 0, 0.25, 3.2, 2.2, ['#B07A3E', '#9A6434', '#C98B4A'])
     // уют по урокам
     const L = Math.min(15, Math.max(0, o.lesson))
-    if (L >= 1) { const [X, Y] = P(5.2, 5.4); g.fillStyle = '#E57373'; g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.ellipse(X, Y, cam.s * 2.6, cam.s * 1.25, 0, 0, 7); g.fill(); g.stroke(); g.strokeStyle = '#FFE2C2'; g.lineWidth = 2; g.beginPath(); g.ellipse(X, Y, cam.s * 1.9, cam.s * 0.9, 0, 0, 7); g.stroke() }
-    if (L >= 2) picture(g, 0, 2.8, 3.6, '#7FC2F2')
-    if (L >= 3) plant(g, 9.3, 0.7)
+    if (L >= 1) { const [X, Y] = P(4.8, 4.6); g.fillStyle = '#E57373'; g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.ellipse(X, Y, cam.s * 2.2, cam.s * 1.05, 0, 0, 7); g.fill(); g.stroke(); g.strokeStyle = '#FFE2C2'; g.lineWidth = 2; g.beginPath(); g.ellipse(X, Y, cam.s * 1.6, cam.s * 0.75, 0, 0, 7); g.stroke() }
+    if (L >= 2) picture(g, 0, 2.4, 3.4, '#7FC2F2')
+    if (L >= 3) plant(g, 8.4, 0.6)
     if (L >= 4) curtains(g)
     if (L >= 5) shelf(g)
-    if (L >= 6) { const [X, Y] = P(1.4, 7.3, 1.25); g.fillStyle = SUN; g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.ellipse(X, Y, cam.s * 0.45, cam.s * 0.3, 0, 0, 7); g.fill(); g.stroke() }
+    if (L >= 6) { const [X, Y] = P(1.4, 6.2, 1.25); g.fillStyle = SUN; g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.ellipse(X, Y, cam.s * 0.45, cam.s * 0.3, 0, 0, 7); g.fill(); g.stroke() }
     if (L >= 7) clock(g)
     if (L >= 8) flowers(g)
-    if (L >= 9) picture(g, 0, 6.2, 3.4, '#9ED98A')
-    if (L >= 10) plant(g, 9.4, 8.2, '#2E8B57')
+    if (L >= 9) picture(g, 0, 5.4, 3.0, '#9ED98A')
+    if (L >= 10) plant(g, 8.5, 6.9, '#2E8B57')
     if (L >= 11) catBed(g)
     if (L >= 12) garland(g)
-    if (L >= 13) picture(g, 1, 3.2, 3.9, '#F2A7B0', true)
-    if (L >= 14) { const [X, Y] = P(8.6, 1.0); g.fillStyle = '#8E6FC4'; g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.ellipse(X, Y, cam.s * 0.9, cam.s * 0.45, 0, 0, 7); g.fill(); g.stroke() }
+    if (L >= 13) picture(g, 1, 2.6, 3.4, '#F2A7B0', true)
+    if (L >= 14) { const [X, Y] = P(6.2, 6.6); g.fillStyle = '#8E6FC4'; g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.ellipse(X, Y, cam.s * 0.9, cam.s * 0.45, 0, 0, 7); g.fill(); g.stroke() }
   }
   function picture(g, axis, a, z, col, photo = false) {
     const pts = axis === 0 ? [P(0, a, z), P(0, a + 1.3, z), P(0, a + 1.3, z + 1.1), P(0, a, z + 1.1)] : [P(a, 0, z), P(a + 1.2, 0, z), P(a + 1.2, 0, z + 1), P(a, 0, z + 1)]
@@ -156,16 +160,16 @@ export function makeCozyScene(host: HTMLElement, o: { lesson: number; icons: Rec
     const a = P(WIN.x0 - 0.6, 0, WIN.z1 + 0.55), b = P(WIN.x1 + 0.6, 0, WIN.z1 + 0.55); g.strokeStyle = INK; g.lineWidth = 2.4; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke()
   }
   function shelf(g) {
-    box(g, 0, 1.0, 3.0, 0.5, 2.6, 0.15, ['#C98B4A', '#9A6434', '#B07A3E'])
+    box(g, 0, 2.2, 2.3, 0.5, 2.0, 0.15, ['#C98B4A', '#9A6434', '#B07A3E'])
     const cols = ['#1B5FB0', CORAL, '#2E8B57', SUN, '#8E6FC4']
-    for (let i = 0; i < 5; i++) box(g, 0.05, 1.15 + i * 0.45, 3.15, 0.35, 0.35, 0.7 + (i % 2) * 0.15, [cols[i], cols[i], cols[i]], 1)
+    for (let i = 0; i < 5; i++) box(g, 0.05, 2.3 + i * 0.36, 2.45, 0.35, 0.35, 0.7 + (i % 2) * 0.15, [cols[i], cols[i], cols[i]], 1)
   }
-  function clock(g) { const [X, Y] = P(0, 4.6, 4.9); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.ellipse(X, Y, cam.s * 0.42, cam.s * 0.5, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(X, Y); g.lineTo(X, Y - cam.s * 0.3); g.moveTo(X, Y); g.lineTo(X + cam.s * 0.22, Y); g.stroke() }
+  function clock(g) { const [X, Y] = P(0, 3.6, 4.2); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.ellipse(X, Y, cam.s * 0.42, cam.s * 0.5, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(X, Y); g.lineTo(X, Y - cam.s * 0.3); g.moveTo(X, Y); g.lineTo(X + cam.s * 0.22, Y); g.stroke() }
   function flowers(g) {
     box(g, WIN.x0 + 0.2, 0, WIN.z0 - 0.15, WIN.x1 - WIN.x0 - 0.4, 0.4, 0.12, ['#FFFFFF', '#E6DCC4', '#EEE6D2'], 1)
     for (let i = 0; i < 3; i++) { const [X, Y] = P(WIN.x0 + 0.8 + i * 1, 0.2, WIN.z0); g.fillStyle = [CORAL, SUN, '#F2A7B0'][i]; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.arc(X, Y - cam.s * 0.25, cam.s * 0.2, 0, 7); g.fill(); g.stroke() }
   }
-  function catBed(g) { const [X, Y] = P(8.2, 7.6); g.fillStyle = '#7FC2F2'; g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.ellipse(X, Y, cam.s * 1.1, cam.s * 0.55, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#DFF1FF'; g.beginPath(); g.ellipse(X, Y, cam.s * 0.75, cam.s * 0.35, 0, 0, 7); g.fill() }
+  function catBed(g) { const [X, Y] = P(7.3, 6.4); g.fillStyle = '#7FC2F2'; g.strokeStyle = INK; g.lineWidth = 1.4; g.beginPath(); g.ellipse(X, Y, cam.s * 1.1, cam.s * 0.55, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#DFF1FF'; g.beginPath(); g.ellipse(X, Y, cam.s * 0.75, cam.s * 0.35, 0, 0, 7); g.fill() }
   function garland(g) {
     const cols = [CORAL, SUN, BLUE, '#2E8B57']
     for (let i = 0; i <= 12; i++) { const t = i / 12, [X, Y] = i <= 6 ? P(0, RD * (1 - t * 2), UP - 0.3 - Math.sin(t * 12) * 0.15) : P(RW * (t - 0.5) * 2, 0, UP - 0.3 - Math.sin(t * 12) * 0.15); g.fillStyle = cols[i % 4]; g.beginPath(); g.arc(X, Y, 2.6, 0, 7); g.fill() }

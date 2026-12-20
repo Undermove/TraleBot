@@ -78,7 +78,7 @@ const WINTER: StoryFrame[] = [
     pup: { mood: 'cheer', pose: 'wave', left: 22, bottom: 10, h: 72 },
     art: S(`${wall('lf-w4', '#FBE7C2', '#F3D49E')}${windowBox(196, 26, 96, 76, '#4A5A8A', snowfall(96, 76), 'lf-w4c')}${floor(176)}
       ${nino(250, 214, 0.92, { arms: 'give', coat: '#1B5FB0' })}<g class="lf-bob">${jacket(196, 158, 0.7)}</g>`) },
-  { scene: 'Бомбора в куртке у стола, перед ним горячий чай с паром',
+  { scene: 'Бомбора у стола, перед ним горячий чай с паром; кот дремлет',
     pup: { mood: 'cheer', pose: 'rest', left: 26, bottom: 12, h: 72 },
     art: S(`${wall('lf-w5', '#FBE7C2', '#F3D49E')}${lampOn(280, 176, true, 'lf-w5l')}${floor(176)}`),
     fg: S(`${table(190, 196, 120)}${mug(190, 188)}${cat(250, 214, 0.42, 'sleep')}`) },

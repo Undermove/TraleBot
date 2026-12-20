@@ -168,11 +168,25 @@ const RULES: ReviewRules = {
   ],
 }
 const rules = (sample: string[]): ReviewRules => ({ ...RULES, sample })
+/** Разбор финалов: «მწყურია.» — уже полный ответ на «გწყურია?», одно слово-состояние не считаем недоговорённым. */
+function feelReview(text: string): HTMLElement[] {
+  const cards = kit.review(text, RULES)
+  let fixed = 0
+  for (const c of cards) {
+    if (!c.classList.contains('unk')) continue
+    const w = (c.querySelector('.src')?.textContent ?? '').replace(/[.!?]/g, '').trim()
+    if (w.includes(' ') || !RULES.verbs!.includes(w)) continue
+    c.classList.replace('unk', 'ok'); const n = c.querySelector('.note'); if (n) n.textContent = 'Всё верно.'; fixed++
+  }
+  const sum = cards[0]?.querySelector('span')
+  if (fixed && sum) sum.textContent = (sum.textContent ?? '').replace(/^(\d+)/, (m) => String(+m + fixed))
+  return cards
+}
 // образцы — без запятых: на клавиатуре набора их нет, разбор их и не требует
 export const WRITES: Record<string, WriteOpts> = {
   how: {
     topic: 'Как ты сейчас?', ask: 'rogor_khar', pics: ['f_well', 'f_chilly'], min: 2,
-    need: [{ label: 'как ты: კარგად или ცუდად', hasAny: ['კარგად', 'ცუდად'] }, { label: 'про себя: слово с მ', hasAny: ME_FORMS }],
+    need: [{ label: 'про себя: კარგად, ცუდად, слово с მ', hasAny: ['კარგად', 'ცუდად', ...ME_FORMS], count: 2 }],
     rules: rules(['კარგად ვარ', 'ცოტა მცივა']),
     bank: ['კარგად', 'ცუდად', 'ვარ', 'ცოტა', 'ძალიან', 'მცივა', 'მცხელა'],
   },
@@ -272,7 +286,7 @@ const PLAN: LessonFactory[] = [
   // урок 10 — финал части II: игры, потом мини-разговор из трёх вопросов
   (ctx) => {
     kit.talkGame({
-      title: 'Как ты?', sub: ctx.sub, who: 'спрашивает, как ты', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, kbd: 'ka',
+      title: 'Как ты?', sub: ctx.sub, who: 'спрашивает, как ты', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, review: feelReview, kbd: 'ka',
       pre: [
         { review: true, name: 'Позаботься на скорость', run: cozy({ needs: 4, who: 'mix', ear: true, fuse: true, pool: FEEL_ALL }) },
         { name: 'Всё вместе', run: kit.mix([
@@ -324,7 +338,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'Как ты?', sub: ctx.sub, who: 'спрашивает вразнобой', qs: kit.shuffle(finalQs()), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: RULES,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: RULES, review: feelReview,
     })
   },
 ]
