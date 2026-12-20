@@ -1,0 +1,1818 @@
+{
+ "from": "b1-plan.md, раздел 17.1 (before-child), с учётом «Проверки 20.12» (ka-check-b1/17.1.tsv)",
+ "rows": [
+  {
+   "ka": "ბავშვობაში",
+   "tr": "бавшвобаши",
+   "ru": "в детстве",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json (+1) ; [Tatoeba #10854427](https://tatoeba.org/en/sentences/show/10854427): «ეს ის სახლია, სადაც ბავშვობაში ვცხოვრობდი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ადრე",
+   "tr": "адрэ",
+   "ru": "раньше",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json (+4) ; [Tatoeba #8479511](https://tatoeba.org/en/sentences/show/8479511): «ადრე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ახლა",
+   "tr": "ахла",
+   "ru": "сейчас",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianFutureTense/questions3.json (+3) ; [Tatoeba #8459912](https://tatoeba.org/en/sentences/show/8459912): «ახლა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მაშინ",
+   "tr": "машин",
+   "ru": "тогда",
+   "status": "✔",
+   "source": "[Tatoeba #9992461](https://tatoeba.org/en/sentences/show/9992461): «მან მაშინ ჯერ კიდევ არ იცოდა, რომ ავადაა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ყოველდღე",
+   "tr": "къовэлдгхэ",
+   "ru": "каждый день",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json (+2) ; [Tatoeba #13684472](https://tatoeba.org/en/sentences/show/13684472): «ყოველდღე ვამზადებ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ხშირად",
+   "tr": "хширад",
+   "ru": "часто",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json (+3) ; [Tatoeba #9982445](https://tatoeba.org/en/sentences/show/9982445): «ხშირად ფიქრობ ჩემზე?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ყოველთვის",
+   "tr": "къовэлтвис",
+   "ru": "всегда",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json (+1) ; [Tatoeba #8479447](https://tatoeba.org/en/sentences/show/8479447): «ყოველთვის.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ზოგჯერ",
+   "tr": "зогджэр",
+   "ru": "иногда",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianMyDay/questions23.json ; [Tatoeba #8465816](https://tatoeba.org/en/sentences/show/8465816): «შეიძლება დაგირეკო შენ ზოგჯერ?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "არასდროს",
+   "tr": "арасдрос",
+   "ru": "никогда",
+   "status": "✔",
+   "source": "[Tatoeba #8470721](https://tatoeba.org/en/sentences/show/8470721): «არასდროს კვლავ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ზაფხულში",
+   "tr": "запхулши",
+   "ru": "летом",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json ; [Tatoeba #8463688](https://tatoeba.org/en/sentences/show/8463688): «ზაფხულში მზე დგება ადრე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ზამთარში",
+   "tr": "замтарши",
+   "ru": "зимой",
+   "status": "✔",
+   "source": "[Tatoeba #348229](https://tatoeba.org/en/sentences/show/348229): «ზამთარში ადრე ღამდება.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ყოველ ზაფხულს",
+   "tr": "къовэл запхулс",
+   "ru": "каждое лето",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions5.json"
+  },
+  {
+   "ka": "პატარა",
+   "tr": "п’ат’ара",
+   "ru": "маленький",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions.json (+4) ; [Tatoeba #11444546](https://tatoeba.org/en/sentences/show/11444546): «ტომი ეძებს პატარა სარკეს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დიდი",
+   "tr": "диди",
+   "ru": "большой",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions.json (+9) ; [Tatoeba #2661316](https://tatoeba.org/en/sentences/show/2661316): «ის დიდი ძაღლია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "როცა",
+   "tr": "роца",
+   "ru": "когда (в рассказе)",
+   "status": "✔",
+   "source": "[Tatoeba #13048523](https://tatoeba.org/en/sentences/show/13048523): «რა გინდა იყო, როცა გაიზრდები?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბავშვი",
+   "tr": "бавшви",
+   "ru": "ребёнок",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions21.json (+9) ; [Tatoeba #3090846](https://tatoeba.org/en/sentences/show/3090846): «ბავშვი წავიყვანე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "როცა ბავშვი ვიყავი",
+   "tr": "роца бавшви викъави",
+   "ru": "когда я был ребёнком",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "როცა პატარა ვიყავი",
+   "tr": "роца п’ат’ара викъави",
+   "ru": "когда я был маленьким",
+   "status": "✔п",
+   "source": "როცა ← [Tatoeba #13048523](https://tatoeba.org/en/sentences/show/13048523) ; პატარა ← src/Trale/Lessons/GeorgianAdjectives/questions.json ; ვიყავი ← verbs.json: არის · aorist · я"
+  },
+  {
+   "ka": "პატარა რომ ვიყავი",
+   "tr": "п’ат’ара ром викъави",
+   "ru": "когда я был маленьким",
+   "status": "✔п",
+   "source": "პატარა ← src/Trale/Lessons/GeorgianAdjectives/questions.json ; რომ ← src/Trale/Lessons/GeorgianConditionals/questions3.json ; ვიყავი ← verbs.json: არის · aorist · я"
+  },
+  {
+   "ka": "სოფელში",
+   "tr": "сопэлши",
+   "ru": "в деревне",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; [Tatoeba #13551958](https://tatoeba.org/en/sentences/show/13551958): «სოფელში ვარ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სოფელი",
+   "tr": "сопэли",
+   "ru": "деревня",
+   "status": "✔",
+   "source": "план A2 (past-weekend): https://en.wiktionary.org/wiki/სოფელი ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ქალაქში",
+   "tr": "калакши",
+   "ru": "в городе",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPostpositions/questions.json (+3) ; [Tatoeba #11031762](https://tatoeba.org/en/sentences/show/11031762): «ქალაქში წავალ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ეზოში",
+   "tr": "эзоши",
+   "ru": "во дворе",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPlansDirections/questions2.json ; [Tatoeba #13052125](https://tatoeba.org/en/sentences/show/13052125): «მიყვარს თამაში ჩემს ძაღლთან ერთად ეზოში.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბაღში",
+   "tr": "багхши",
+   "ru": "в саду",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions2.json (в составе фразы) ; [Tatoeba #13352923](https://tatoeba.org/en/sentences/show/13352923): «„სად ხარ?“ — „ბაღში ვარ“.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბებია",
+   "tr": "бэбиа",
+   "ru": "бабушка",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabIntro/words.json ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბაბუა",
+   "tr": "бабуа",
+   "ru": "дедушка",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetEasy/questions2.json (+1) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბებიასთან",
+   "tr": "бэбиастан",
+   "ru": "у бабушки",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ძაღლი",
+   "tr": "дзагхли",
+   "ru": "собака",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json (+8) ; [Tatoeba #12617601](https://tatoeba.org/en/sentences/show/12617601): «ძაღლი ყეფს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "კატა",
+   "tr": "к’ат’а",
+   "ru": "кошка",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions2.json (+7) ; [Tatoeba #8492317](https://tatoeba.org/en/sentences/show/8492317): «კატა!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბურთი",
+   "tr": "бурти",
+   "ru": "мяч",
+   "status": "✔¹",
+   "source": "[Tatoeba #10119040](https://tatoeba.org/en/sentences/show/10119040): «მიეცით მას ბურთი.»"
+  },
+  {
+   "ka": "ველოსიპედი",
+   "tr": "вэлосип’эди",
+   "ru": "велосипед",
+   "status": "✔",
+   "source": "[Tatoeba #8467202](https://tatoeba.org/en/sentences/show/8467202): «მე არ მყავს ველოსიპედი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვაშლი",
+   "tr": "вашли",
+   "ru": "яблоко",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions2.json (+2) ; [Tatoeba #2782723](https://tatoeba.org/en/sentences/show/2782723): «ვაშლი მინდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ხილი",
+   "tr": "хили",
+   "ru": "фрукты",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCityFood/questions6.json (+3) ; [Tatoeba #8470730](https://tatoeba.org/en/sentences/show/8470730): «ჭამე ხილი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სკოლაში",
+   "tr": "ск’олаши",
+   "ru": "в школе, в школу",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPostpositions/questions.json (+5) ; [Tatoeba #8466908](https://tatoeba.org/en/sentences/show/8466908): «მე ვარ სკოლაში.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სკოლა",
+   "tr": "ск’ола",
+   "ru": "школа",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions24.json (+3) ; [Tatoeba #7749592](https://tatoeba.org/en/sentences/show/7749592): «სადაა სკოლა?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მასწავლებელი",
+   "tr": "масц’авлэбэли",
+   "ru": "учитель",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions10.json (+5) ; [Tatoeba #12227665](https://tatoeba.org/en/sentences/show/12227665): «მასწავლებელი ვარ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მეგობარი",
+   "tr": "мэгобари",
+   "ru": "друг",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json (+7) ; [Tatoeba #2750897](https://tatoeba.org/en/sentences/show/2750897): «ბევრი მეგობარი მყავს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მეგობრები",
+   "tr": "мэгобрэби",
+   "ru": "друзья",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWeekend/questions4.json ; [Tatoeba #10852401](https://tatoeba.org/en/sentences/show/10852401): «არ მყავს მეგობრები.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სათამაშო",
+   "tr": "сатамашо",
+   "ru": "игрушка",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions3.json (в составе фразы) ; [Tatoeba #8467466](https://tatoeba.org/en/sentences/show/8467466): «ეს ძაღლია , და არა სათამაშო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სურათი",
+   "tr": "сурати",
+   "ru": "картина, фото",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWeekend/questions9.json ; [Tatoeba #11652452](https://tatoeba.org/en/sentences/show/11652452): «მან სურათი დამიხატა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ფოტო",
+   "tr": "пот’о",
+   "ru": "фото",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions8.json (+2) ; [Tatoeba #10253511](https://tatoeba.org/en/sentences/show/10253511): «მან გვაჩვენა დედამისის ფოტო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ალბომი",
+   "tr": "албоми",
+   "ru": "альбом",
+   "status": "✔¹",
+   "source": "[Tatoeba #11134410](https://tatoeba.org/en/sentences/show/11134410): «საწერ მაგიდაზე დევს ალბომი.»"
+  },
+  {
+   "ka": "თოვლი",
+   "tr": "товли",
+   "ru": "снег",
+   "status": "✔",
+   "source": "[Tatoeba #8543773](https://tatoeba.org/en/sentences/show/8543773): «ორშაბათს იქნება თოვლი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ზღვა",
+   "tr": "згхва",
+   "ru": "море",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json (+4) ; [Tatoeba #2311257](https://tatoeba.org/en/sentences/show/2311257): «ზღვა ლურჯია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მულტფილმი",
+   "tr": "мулт’пилми",
+   "ru": "мультфильм",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ვცხოვრობდი",
+   "tr": "вцховробди",
+   "ru": "я жил",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · imperfect · я ; src/Trale/Lessons/GeorgianImperfect/questions3.json (+1) ; [Tatoeba #8978481](https://tatoeba.org/en/sentences/show/8978481): «მეც ვცხოვრობდი ბოსტონში.»"
+  },
+  {
+   "ka": "ცხოვრობდი",
+   "tr": "цховробди",
+   "ru": "ты жил",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · imperfect · ты ; [Tatoeba #8459696](https://tatoeba.org/en/sentences/show/8459696): «სად ცხოვრობდი შენ გასულ წელს?»"
+  },
+  {
+   "ka": "ცხოვრობდა",
+   "tr": "цховробда",
+   "ru": "он жил",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · imperfect · он ; [Tatoeba #8953656](https://tatoeba.org/en/sentences/show/8953656): «ის ცხოვრობდა დიდხანს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვთამაშობდი",
+   "tr": "втамашобди",
+   "ru": "я играл",
+   "status": "✔",
+   "source": "verbs.json: თამაშობს · imperfect · я ; src/Trale/Lessons/GeorgianImperfect/questions3.json (+1) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "თამაშობდი",
+   "tr": "тамашобди",
+   "ru": "ты играл",
+   "status": "✔¹",
+   "source": "verbs.json: თამაშობს · imperfect · ты"
+  },
+  {
+   "ka": "თამაშობდა",
+   "tr": "тамашобда",
+   "ru": "он играл",
+   "status": "✔¹",
+   "source": "verbs.json: თამაშობს · imperfect · он"
+  },
+  {
+   "ka": "მიყვარდა",
+   "tr": "микъварда",
+   "ru": "я любил",
+   "status": "✔",
+   "source": "verbs.json: უყვარს · imperfect · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json ; [Tatoeba #7749547](https://tatoeba.org/en/sentences/show/7749547): «ძალიან მიყვარდა.»"
+  },
+  {
+   "ka": "გიყვარდა",
+   "tr": "гикъварда",
+   "ru": "ты любил",
+   "status": "✔¹",
+   "source": "verbs.json: უყვარს · imperfect · ты"
+  },
+  {
+   "ka": "უყვარდა",
+   "tr": "укъварда",
+   "ru": "он любил",
+   "status": "✔",
+   "source": "verbs.json: უყვარს · imperfect · он ; [Tatoeba #8878785](https://tatoeba.org/en/sentences/show/8878785): «მას უყვარდა ყურანი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვკითხულობდი",
+   "tr": "вк’итхулобди",
+   "ru": "я читал",
+   "status": "✔",
+   "source": "verbs.json: კითხულობს · imperfect · я ; src/Trale/Lessons/GeorgianImperfect/questions.json (+2) ; [Tatoeba #8467195](https://tatoeba.org/en/sentences/show/8467195): «წიგნი,რომელსაც გუშინ მე ვკითხულობდი, იყო ძალიან საინტერესო.»"
+  },
+  {
+   "ka": "დავდიოდი",
+   "tr": "давдиоди",
+   "ru": "я ходил (регулярно)",
+   "status": "✔",
+   "source": "verbs.json: დადის · imperfect · я ; [Tatoeba #8460422](https://tatoeba.org/en/sentences/show/8460422): «მე დავდიოდი მთელი დღე და საშინლად დავიღალე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დადიოდი",
+   "tr": "дадиоди",
+   "ru": "ты ходил",
+   "status": "✔",
+   "source": "verbs.json: დადის · imperfect · ты ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დადიოდა",
+   "tr": "дадиода",
+   "ru": "он ходил",
+   "status": "✔",
+   "source": "verbs.json: დადის · imperfect · он ; [Tatoeba #8482685](https://tatoeba.org/en/sentences/show/8482685): «უცნობი მამაკაცი დადიოდა ტროტუარზე აქეთ-იქით.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვჭამდი",
+   "tr": "вч’амди",
+   "ru": "я ел",
+   "status": "✔",
+   "source": "verbs.json: ჭამს · imperfect · я ; src/Trale/Lessons/GeorgianFutureTense/questions2.json (+1) ; [Tatoeba #8470826](https://tatoeba.org/en/sentences/show/8470826): «ტოკიოში მე ყოველ დღე ვჭამდი სუშის.»"
+  },
+  {
+   "ka": "ვსვამდი",
+   "tr": "всвамди",
+   "ru": "я пил",
+   "status": "✔",
+   "source": "verbs.json: სვამს · imperfect · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json"
+  },
+  {
+   "ka": "ვუყურებდი",
+   "tr": "вукъурэбди",
+   "ru": "я смотрел",
+   "status": "✔",
+   "source": "verbs.json: უყურებს · imperfect · я (+1) ; [Tatoeba #7749751](https://tatoeba.org/en/sentences/show/7749751): «სერიალს ვუყურებდი.»"
+  },
+  {
+   "ka": "ვხატავდი",
+   "tr": "вхат’авди",
+   "ru": "я рисовал",
+   "status": "✔¹",
+   "source": "verbs.json: ხატავს · imperfect · я"
+  },
+  {
+   "ka": "ვმღეროდი",
+   "tr": "вмгхэроди",
+   "ru": "я пел",
+   "status": "✔",
+   "source": "verbs.json: მღერის · imperfect · я ; [Tatoeba #13684483](https://tatoeba.org/en/sentences/show/13684483): «ეკლესიაში ვმღეროდი.»"
+  },
+  {
+   "ka": "ვცეკვავდი",
+   "tr": "вцэк’вавди",
+   "ru": "я танцевал",
+   "status": "✔¹",
+   "source": "verbs.json: ცეკვავს · imperfect · я"
+  },
+  {
+   "ka": "მქონდა",
+   "tr": "мконда",
+   "ru": "у меня был (вещь)",
+   "status": "✔",
+   "source": "verbs.json: აქვს · imperfect · я ; [Tatoeba #8476304](https://tatoeba.org/en/sentences/show/8476304): «გეგმა მე არ მქონდა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გქონდა",
+   "tr": "гконда",
+   "ru": "у тебя был",
+   "status": "✔",
+   "source": "verbs.json: აქვს · imperfect · ты ; [Tatoeba #8464714](https://tatoeba.org/en/sentences/show/8464714): «თუ შენ არ გქონდა პირადი შეხვედრა ქრისტესთან , შენ არანაირი ეკლესია არ დაგეხმარება.»"
+  },
+  {
+   "ka": "ჰქონდა",
+   "tr": "хконда",
+   "ru": "у него был",
+   "status": "✔",
+   "source": "verbs.json: აქვს · imperfect · он ; [Tatoeba #8466984](https://tatoeba.org/en/sentences/show/8466984): «ტომს ჰქონდა რთული ცხოვრება.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მყავდა",
+   "tr": "мкъавда",
+   "ru": "у меня был (живой, велосипед)",
+   "status": "✔",
+   "source": "verbs.json: ჰყავს · imperfect · я ; [Tatoeba #4831020](https://tatoeba.org/en/sentences/show/4831020): «ოთხი შვილი მყავდა.»"
+  },
+  {
+   "ka": "გყავდა",
+   "tr": "гкъавда",
+   "ru": "у тебя был",
+   "status": "✔",
+   "source": "verbs.json: ჰყავს · imperfect · ты ; [Tatoeba #12946212](https://tatoeba.org/en/sentences/show/12946212): «არ ვიცოდი, რომ კატა გყავდა.»"
+  },
+  {
+   "ka": "ჰყავდა",
+   "tr": "хкъавда",
+   "ru": "у него был",
+   "status": "✔",
+   "source": "verbs.json: ჰყავს · imperfect · он ; [Tatoeba #8493613](https://tatoeba.org/en/sentences/show/8493613): «ტომს ჰყავდა სამი ცოლი.»"
+  },
+  {
+   "ka": "მინდოდა",
+   "tr": "миндода",
+   "ru": "я хотел",
+   "status": "✔",
+   "source": "verbs.json: უნდა · imperfect · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json ; [Tatoeba #13684462](https://tatoeba.org/en/sentences/show/13684462): «მეც მინდოდა წასვლა.»"
+  },
+  {
+   "ka": "ვიცოდი",
+   "tr": "вицоди",
+   "ru": "я знал",
+   "status": "✔",
+   "source": "verbs.json: იცის · imperfect · я ; [Tatoeba #7750146](https://tatoeba.org/en/sentences/show/7750146): «არ ვიცოდი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვსწავლობდი",
+   "tr": "всц’авлобди",
+   "ru": "я учился",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json (+2) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვმუშაობდი",
+   "tr": "вмушаобди",
+   "ru": "я работал",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions.json (+2) ; [Tatoeba #8465520](https://tatoeba.org/en/sentences/show/8465520): «მე ბანკში ვმუშაობდი.»"
+  },
+  {
+   "ka": "ვიღვიძებდი",
+   "tr": "вигхвидзэбди",
+   "ru": "я просыпался",
+   "status": "✔¹",
+   "source": "verbs.json: იღვიძებს · imperfect · я"
+  },
+  {
+   "ka": "ვწერდი",
+   "tr": "вц’эрди",
+   "ru": "я писал",
+   "status": "✔",
+   "source": "verbs.json: წერს · imperfect · я (+1) ; src/Trale/Lessons/GeorgianConditionals/questions6.json (+5) ; [Tatoeba #7749500](https://tatoeba.org/en/sentences/show/7749500): «წერილს ვწერდი.»"
+  },
+  {
+   "ka": "ვლაპარაკობდი",
+   "tr": "влап’арак’обди",
+   "ru": "я разговаривал",
+   "status": "✔¹",
+   "source": "verbs.json: ლაპარაკობს · imperfect · я"
+  },
+  {
+   "ka": "ვოცნებობდი",
+   "tr": "воцнэбобди",
+   "ru": "я мечтал",
+   "status": "✔",
+   "source": "verbs.json: ოცნებობს · imperfect · я ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვკრეფდი",
+   "tr": "вк’рэпди",
+   "ru": "я собирал (ягоды, фрукты)",
+   "status": "✔¹",
+   "source": "verbs.json: კრეფს · imperfect · я"
+  },
+  {
+   "ka": "აცხობდა",
+   "tr": "ацхобда",
+   "ru": "он пёк",
+   "status": "✔¹",
+   "source": "verbs.json: აცხობს · imperfect · он"
+  },
+  {
+   "ka": "ყეფდა",
+   "tr": "къэпда",
+   "ru": "она лаяла",
+   "status": "✔¹",
+   "source": "verbs.json: ყეფს · imperfect · он"
+  },
+  {
+   "ka": "იყო",
+   "tr": "икъо",
+   "ru": "был (он, она)",
+   "status": "✔",
+   "source": "verbs.json: არის · aorist · он (+1) ; src/Trale/Lessons/GeorgianPastWho/questions4.json (+2) ; [Tatoeba #3662963](https://tatoeba.org/en/sentences/show/3662963): «მზე იყო.»"
+  },
+  {
+   "ka": "ვიყავი",
+   "tr": "викъави",
+   "ru": "я был",
+   "status": "✔",
+   "source": "verbs.json: არის · aorist · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+1) ; [Tatoeba #8189632](https://tatoeba.org/en/sentences/show/8189632): «სახლში ვიყავი.»"
+  },
+  {
+   "ka": "ადრე სოფელში ვცხოვრობდი",
+   "tr": "адрэ сопэлши вцховробди",
+   "ru": "раньше я жил в деревне",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json"
+  },
+  {
+   "ka": "ბავშვობაში ყოველდღე ვთამაშობდი",
+   "tr": "бавшвобаши къовэлдгхэ втамашобди",
+   "ru": "в детстве я каждый день играл",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json"
+  },
+  {
+   "ka": "ბავშვობაში ყოველთვის ეზოში ვთამაშობდი",
+   "tr": "бавшвобаши къовэлтвис эзоши втамашобди",
+   "ru": "в детстве я всегда играл во дворе",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json"
+  },
+  {
+   "ka": "ბავშვობაში ხშირად ვთამაშობდი",
+   "tr": "бавшвобаши хширад втамашобди",
+   "ru": "в детстве я часто играл",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions5.json"
+  },
+  {
+   "ka": "ბავშვობაში ბევრს ვკითხულობდი",
+   "tr": "бавшвобаши бэврс вк’итхулобди",
+   "ru": "в детстве я много читал",
+   "status": "✔п",
+   "source": "ბავშვობაში ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ბევრს ← src/Trale/Lessons/GeorgianImperfect/questions4.json ; ვკითხულობდი ← verbs.json: კითხულობს · imperfect · я"
+  },
+  {
+   "ka": "ბავშვობაში ბევრს ვკითხულობდი, ახლა ნაკლებს ვკითხულობ",
+   "tr": "бавшвобаши бэврс вк’итхулобди, ахла нак’лэбс вк’итхулоб",
+   "ru": "в детстве много читал, сейчас меньше",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions4.json"
+  },
+  {
+   "ka": "ადრე ვსწავლობდი, ახლა ვმუშაობ",
+   "tr": "адрэ всц’авлобди, ахла вмушаоб",
+   "ru": "раньше я учился, теперь работаю",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions4.json"
+  },
+  {
+   "ka": "ეს ის სახლია, სადაც ბავშვობაში ვცხოვრობდი",
+   "tr": "эс ис сахлиа, садац бавшвобаши вцховробди",
+   "ru": "это дом, где я жил в детстве",
+   "status": "✔¹",
+   "source": "[Tatoeba #10854427](https://tatoeba.org/en/sentences/show/10854427): «ეს ის სახლია, სადაც ბავშვობაში ვცხოვრობდი.»"
+  },
+  {
+   "ka": "ზაფხულში ტყეში დავდიოდით",
+   "tr": "запхулши т’къэши давдиодит",
+   "ru": "летом мы ходили в лес",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "თითოეულ ჩვენგანს ბავშვობაში ჰქონდა ოცნება",
+   "tr": "титоэул чвэнганс бавшвобаши хконда оцнэба",
+   "ru": "у каждого из нас в детстве была мечта",
+   "status": "✔¹",
+   "source": "[Tatoeba #8488791](https://tatoeba.org/en/sentences/show/8488791): «თითოეულ ჩვენგანს ბავშვობაში ჰქონდა ოცნება.»"
+  },
+  {
+   "ka": "მიყვარს თამაში ჩემს ძაღლთან ერთად ეზოში",
+   "tr": "микъварс тамаши чэмс дзагхлтан эртад эзоши",
+   "ru": "люблю играть со своей собакой во дворе",
+   "status": "✔¹",
+   "source": "[Tatoeba #13052125](https://tatoeba.org/en/sentences/show/13052125): «მიყვარს თამაში ჩემს ძაღლთან ერთად ეზოში.»"
+  },
+  {
+   "ka": "ბავშვობაში სოფელში ვცხოვრობდი",
+   "tr": "бавшвобаши сопэлши вцховробди",
+   "ru": "в детстве я жил в деревне",
+   "status": "✔п",
+   "source": "ბავშვობაში ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ვცხოვრობდი ← verbs.json: ცხოვრობს · imperfect · я"
+  },
+  {
+   "ka": "ბავშვობაში ძაღლი მყავდა",
+   "tr": "бавшвобаши дзагхли мкъавда",
+   "ru": "в детстве у меня была собака",
+   "status": "✔п",
+   "source": "ბავშვობაში ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; მყავდა ← verbs.json: ჰყავს · imperfect · я"
+  },
+  {
+   "ka": "ძაღლი მყავდა",
+   "tr": "дзагхли мкъавда",
+   "ru": "у меня была собака",
+   "status": "✔п",
+   "source": "ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; მყავდა ← verbs.json: ჰყავს · imperfect · я"
+  },
+  {
+   "ka": "კატა მყავდა",
+   "tr": "к’ат’а мкъавда",
+   "ru": "у меня была кошка",
+   "status": "✔п",
+   "source": "კატა ← src/Trale/Lessons/GeorgianAdjectives/questions2.json ; მყავდა ← verbs.json: ჰყავს · imperfect · я"
+  },
+  {
+   "ka": "ველოსიპედი მყავდა",
+   "tr": "вэлосип’эди мкъавда",
+   "ru": "у меня был велосипед",
+   "status": "✔п",
+   "source": "ველოსიპედი ← [Tatoeba #8467202](https://tatoeba.org/en/sentences/show/8467202) ; მყავდა ← verbs.json: ჰყავს · imperfect · я"
+  },
+  {
+   "ka": "ბებია აცხობდა",
+   "tr": "бэбиа ацхобда",
+   "ru": "бабушка пекла",
+   "status": "✔п",
+   "source": "ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; აცხობდა ← verbs.json: აცხობს · imperfect · он"
+  },
+  {
+   "ka": "ბებია პურს აცხობდა",
+   "tr": "бэбиа п’урс ацхобда",
+   "ru": "бабушка пекла хлеб",
+   "status": "✔п",
+   "source": "ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; პურს ← src/Trale/Lessons/GeorgianVocabShopping/questions7.json ; აცხობდა ← verbs.json: აცხობს · imperfect · он"
+  },
+  {
+   "ka": "ვაშლი მიყვარდა",
+   "tr": "вашли микъварда",
+   "ru": "я любил яблоки",
+   "status": "✔п",
+   "source": "ვაშლი ← src/Trale/Lessons/GeorgianAdjectives/questions2.json ; მიყვარდა ← verbs.json: უყვარს · imperfect · я"
+  },
+  {
+   "ka": "ზღვა მიყვარდა",
+   "tr": "згхва микъварда",
+   "ru": "я любил море",
+   "status": "✔п",
+   "source": "ზღვა ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; მიყვარდა ← verbs.json: უყვარს · imperfect · я"
+  },
+  {
+   "ka": "სად ცხოვრობდი?",
+   "tr": "сад цховробди?",
+   "ru": "где ты жил?",
+   "status": "✔¹",
+   "source": "[Tatoeba #8459696](https://tatoeba.org/en/sentences/show/8459696): «სად ცხოვრობდი შენ გასულ წელს?»"
+  },
+  {
+   "ka": "რა გიყვარდა?",
+   "tr": "ра гикъварда?",
+   "ru": "что ты любил?",
+   "status": "✔п",
+   "source": "რა ← src/Trale/Lessons/GeorgianAlphabetCommon/questions.json ; გიყვარდა ← verbs.json: უყვარს · imperfect · ты"
+  },
+  {
+   "ka": "რას თამაშობდი?",
+   "tr": "рас тамашобди?",
+   "ru": "во что ты играл?",
+   "status": "✔п",
+   "source": "რას ← src/Trale/Lessons/GeorgianPresentTense/questions5.json ; თამაშობდი ← verbs.json: თამაშობს · imperfect · ты"
+  },
+  {
+   "ka": "სკოლაში დავდიოდი",
+   "tr": "ск’олаши давдиоди",
+   "ru": "я ходил в школу",
+   "status": "✔п",
+   "source": "სკოლაში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; დავდიოდი ← verbs.json: დადის · imperfect · я"
+  },
+  {
+   "ka": "სკოლაში ფეხით დავდიოდი",
+   "tr": "ск’олаши пэхит давдиоди",
+   "ru": "в школу я ходил пешком",
+   "status": "✔п",
+   "source": "სკოლაში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; ფეხით ← src/Trale/Lessons/GeorgianCases/questions5.json ; დავდიოდი ← verbs.json: დადის · imperfect · я"
+  },
+  {
+   "ka": "დილით ადრე ვიღვიძებდი",
+   "tr": "дилит адрэ вигхвидзэбди",
+   "ru": "утром я рано просыпался",
+   "status": "✔п",
+   "source": "დილით ← src/Trale/Lessons/GeorgianMyDay/questions8.json ; ადრე ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ვიღვიძებდი ← verbs.json: იღვიძებს · imperfect · я"
+  },
+  {
+   "ka": "საღამოს მულტფილმებს ვუყურებდი",
+   "tr": "сагхамос мулт’пилмэбс вукъурэбди",
+   "ru": "вечером я смотрел мультики",
+   "status": "✔п",
+   "source": "нет источника: მულტფილმებს ; Проверка 20.12: OK (უყურებს + дательный, T 7749751; მულტფილმი — ka.wikipedia)"
+  },
+  {
+   "ka": "ეზოში ფეხბურთს ვთამაშობდი",
+   "tr": "эзоши пэхбуртс втамашобди",
+   "ru": "во дворе я играл в футбол",
+   "status": "✔п",
+   "source": "ეზოში ← src/Trale/Lessons/GeorgianPlansDirections/questions2.json ; ფეხბურთს ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ვთამაშობდი ← verbs.json: თამაშობს · imperfect · я"
+  },
+  {
+   "ka": "ფეხბურთს ვთამაშობდი",
+   "tr": "пэхбуртс втамашобди",
+   "ru": "я играл в футбол",
+   "status": "✔п",
+   "source": "ფეხბურთს ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ვთამაშობდი ← verbs.json: თამაშობს · imperfect · я"
+  },
+  {
+   "ka": "ხშირად ვთამაშობდი ფეხბურთს",
+   "tr": "хширад втамашобди пэхбуртс",
+   "ru": "я часто играл в футбол",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json"
+  },
+  {
+   "ka": "ყოველ ზაფხულს ზღვაზე დავდიოდით",
+   "tr": "къовэл запхулс згхвазэ давдиодит",
+   "ru": "каждое лето мы ездили на море",
+   "status": "✔п",
+   "source": "ყოველ ← src/Trale/Lessons/GeorgianImperfect/questions5.json ; ზაფხულს ← src/Trale/Lessons/GeorgianImperfect/questions5.json ; ზღვაზე ← miniapp-src/src/city/engine.ts ; დავდიოდით ← verbs.json: დადის · imperfect · мы"
+  },
+  {
+   "ka": "ზაფხულში ბებიასთან დავდიოდი",
+   "tr": "запхулши бэбиастан давдиоди",
+   "ru": "летом я ездил к бабушке",
+   "status": "✔п",
+   "source": "ზაფხულში ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json ; ბებიასთან ← geofl.ge (текст) ; დავდიოდი ← verbs.json: დადის · imperfect · я"
+  },
+  {
+   "ka": "ახლა ქალაქში ვცხოვრობ",
+   "tr": "ахла калакши вцховроб",
+   "ru": "теперь я живу в городе",
+   "status": "✔п",
+   "source": "ახლა ← src/Trale/Lessons/GeorgianFutureTense/questions3.json ; ქალაქში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; ვცხოვრობ ← verbs.json: ცხოვრობს · present · я"
+  },
+  {
+   "ka": "ახლა არ მყავს",
+   "tr": "ахла ар мкъавс",
+   "ru": "теперь у меня нет",
+   "status": "✔п",
+   "source": "ახლა ← src/Trale/Lessons/GeorgianFutureTense/questions3.json ; არ ← src/Trale/Lessons/GeorgianConditionals/questions2.json ; მყავს ← verbs.json: ჰყავს · present · я"
+  },
+  {
+   "ka": "ვცხოვრობ",
+   "tr": "вцховроб",
+   "ru": "я живу",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · present · я ; src/Trale/Lessons/GeorgianCityHome/questions.json (+2) ; [Tatoeba #8086466](https://tatoeba.org/en/sentences/show/8086466): «მე ვცხოვრობ აქ.»"
+  },
+  {
+   "ka": "ვთამაშობ",
+   "tr": "втамашоб",
+   "ru": "я играю",
+   "status": "✔¹",
+   "source": "verbs.json: თამაშობს · present · я"
+  },
+  {
+   "ka": "მიყვარს",
+   "tr": "микъварс",
+   "ru": "я люблю",
+   "status": "✔",
+   "source": "verbs.json: უყვარს · present · я ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+13) ; [Tatoeba #11652483](https://tatoeba.org/en/sentences/show/11652483): «მიყვარს ძიუდო.»"
+  },
+  {
+   "ka": "დავდივარ",
+   "tr": "давдивар",
+   "ru": "я хожу",
+   "status": "✔",
+   "source": "verbs.json: დადის · present · я ; [Tatoeba #8804343](https://tatoeba.org/en/sentences/show/8804343): «მე ყოველ დღე დავდივარ სარბენად.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ძალიან",
+   "tr": "дзалиан",
+   "ru": "очень",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWeekend/questions11.json (+4) ; [Tatoeba #8459749](https://tatoeba.org/en/sentences/show/8459749): «ძალიან!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბევრს",
+   "tr": "бэврс",
+   "ru": "много",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions4.json (в составе фразы) ; [Tatoeba #8953649](https://tatoeba.org/en/sentences/show/8953649): «შენ ლაპარაკობ ძალიან ბევრს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ერთად",
+   "tr": "эртад",
+   "ru": "вместе",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWeekend/questions.json (+1) ; [Tatoeba #8543926](https://tatoeba.org/en/sentences/show/8543926): «ჩვენ ერთად ვჭამეთ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ამინდი",
+   "tr": "аминди",
+   "ru": "погода",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions5.json (+2) ; [Tatoeba #8467188](https://tatoeba.org/en/sentences/show/8467188): «ამინდი იყო ცხელი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "თბილი",
+   "tr": "тбили",
+   "ru": "тёплый",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWeekend/questions12.json ; [Tatoeba #2852609](https://tatoeba.org/en/sentences/show/2852609): «დღეს თბილი ამინდი იყო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ცივი",
+   "tr": "циви",
+   "ru": "холодный",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions.json (+6) ; [Tatoeba #8483842](https://tatoeba.org/en/sentences/show/8483842): «ის იყო ცივი?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ის დღე",
+   "tr": "ис дгхэ",
+   "ru": "тот день",
+   "status": "✔¹",
+   "source": "[Tatoeba #8467536](https://tatoeba.org/en/sentences/show/8467536): «მე კარგად მახსოვს ის დღე.»"
+  },
+  {
+   "ka": "მიყვარს ფეხბურთი",
+   "tr": "микъварс пэхбурти",
+   "ru": "люблю футбол",
+   "status": "✔¹",
+   "source": "[Tatoeba #12618130](https://tatoeba.org/en/sentences/show/12618130): «მიყვარს ფეხბურთი.»"
+  },
+  {
+   "ka": "გუშინ ფეხბურთი ვითამაშე",
+   "tr": "гушин пэхбурти витамашэ",
+   "ru": "вчера я играл в футбол",
+   "status": "✔¹",
+   "source": "[Tatoeba #13706903](https://tatoeba.org/en/sentences/show/13706903): «გუშინ ფეხბურთი ვითამაშე.»"
+  },
+  {
+   "ka": "ფეხბურთი",
+   "tr": "пэхбурти",
+   "ru": "футбол",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWeekend/questions7.json ; [Tatoeba #12618130](https://tatoeba.org/en/sentences/show/12618130): «მიყვარს ფეხბურთი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ეს რა არის?",
+   "tr": "эс ра арис?",
+   "ru": "что это?",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPronouns/questions5.json"
+  },
+  {
+   "ka": "ეს ძველი სურათია.",
+   "tr": "эс дзвэли суратиа.",
+   "ru": "это старая фотография",
+   "status": "✔¹",
+   "source": "[Tatoeba #8493684](https://tatoeba.org/en/sentences/show/8493684): «ეს ძველი სურათია.»"
+  },
+  {
+   "ka": "ეს ჩემი ბებიაა.",
+   "tr": "эс чэми бэбиаа.",
+   "ru": "это моя бабушка",
+   "status": "✔п",
+   "source": "ეს ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; ჩემი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions17.json ; ბებიაა ← [Tatoeba #8493587](https://tatoeba.org/en/sentences/show/8493587)"
+  },
+  {
+   "ka": "ბებია სოფელში ცხოვრობდა.",
+   "tr": "бэбиа сопэлши цховробда.",
+   "ru": "бабушка жила в деревне",
+   "status": "✔п",
+   "source": "ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ცხოვრობდა ← verbs.json: ცხოვრობს · imperfect · он"
+  },
+  {
+   "ka": "როცა ბავშვი ვიყავი, ზაფხულში სოფელში ვცხოვრობდი.",
+   "tr": "роца бавшви викъави, запхулши сопэлши вцховробди.",
+   "ru": "когда я была ребёнком, летом жила в деревне",
+   "status": "✔п",
+   "source": "როცა ← [Tatoeba #13048523](https://tatoeba.org/en/sentences/show/13048523) ; ბავშვი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions21.json ; ვიყავი ← verbs.json: არის · aorist · я ; ზაფხულში ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.j…"
+  },
+  {
+   "ka": "სოფელში ძაღლი გყავდა?",
+   "tr": "сопэлши дзагхли гкъавда?",
+   "ru": "у тебя была собака в деревне?",
+   "status": "✔п",
+   "source": "სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; გყავდა ← verbs.json: ჰყავს · imperfect · ты"
+  },
+  {
+   "ka": "კი, ძაღლი მყავდა.",
+   "tr": "к’и, дзагхли мкъавда.",
+   "ru": "да, у меня была собака",
+   "status": "✔п",
+   "source": "კი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions23.json ; ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; მყავდა ← verbs.json: ჰყავს · imperfect · я"
+  },
+  {
+   "ka": "ეს ის სახლია, სადაც ბავშვობაში ვცხოვრობდი.",
+   "tr": "эс ис сахлиа, садац бавшвобаши вцховробди.",
+   "ru": "это дом, где я жила в детстве",
+   "status": "✔¹",
+   "source": "[Tatoeba #10854427](https://tatoeba.org/en/sentences/show/10854427): «ეს ის სახლია, სადაც ბავშვობაში ვცხოვრობდი.»"
+  },
+  {
+   "ka": "შენ სად ცხოვრობდი?",
+   "tr": "шэн сад цховробди?",
+   "ru": "а ты где жил?",
+   "status": "✔п",
+   "source": "შენ ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; სად ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions13.json ; ცხოვრობდი ← verbs.json: ცხოვრობს · imperfect · ты"
+  },
+  {
+   "ka": "ადრე სოფელში ვცხოვრობდი.",
+   "tr": "адрэ сопэлши вцховробди.",
+   "ru": "раньше я жил в деревне",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json"
+  },
+  {
+   "ka": "სოფელში ძროხა გვყავდა.",
+   "tr": "сопэлши дзроха гвкъавда.",
+   "ru": "в деревне у нас была корова",
+   "status": "✔п",
+   "source": "სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ძროხა ← [Tatoeba #8484004](https://tatoeba.org/en/sentences/show/8484004) ; გვყავდა ← verbs.json: ჰყავს · imperfect · мы"
+  },
+  {
+   "ka": "ბებია პურს აცხობდა.",
+   "tr": "бэбиа п’урс ацхобда.",
+   "ru": "бабушка пекла хлеб",
+   "status": "✔п",
+   "source": "ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; პურს ← src/Trale/Lessons/GeorgianVocabShopping/questions7.json ; აცხობდა ← verbs.json: აცხობს · imperfect · он"
+  },
+  {
+   "ka": "ბაბუა ბაღში მუშაობდა.",
+   "tr": "бабуа багхши мушаобда.",
+   "ru": "дедушка работал в саду",
+   "status": "✔п",
+   "source": "ბაბუა ← src/Trale/Lessons/GeorgianAlphabetEasy/questions2.json ; ბაღში ← src/Trale/Lessons/GeorgianConditionals/questions2.json ; მუშაობდა ← src/Trale/Lessons/GeorgianImperfect/questions.json"
+  },
+  {
+   "ka": "მე ეზოში ვთამაშობდი.",
+   "tr": "мэ эзоши втамашобди.",
+   "ru": "я играл во дворе",
+   "status": "✔п",
+   "source": "მე ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions15.json ; ეზოში ← src/Trale/Lessons/GeorgianPlansDirections/questions2.json ; ვთამაშობდი ← verbs.json: თამაშობს · imperfect · я"
+  },
+  {
+   "ka": "ახლა?",
+   "tr": "ахла?",
+   "ru": "а сейчас?",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianFutureTense/questions3.json (+3) ; [Tatoeba #8459912](https://tatoeba.org/en/sentences/show/8459912): «ახლა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ახლა ქალაქში ვცხოვრობ.",
+   "tr": "ахла калакши вцховроб.",
+   "ru": "сейчас я живу в городе",
+   "status": "✔п",
+   "source": "ახლა ← src/Trale/Lessons/GeorgianFutureTense/questions3.json ; ქალაქში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; ვცხოვრობ ← verbs.json: ცხოვრობს · present · я"
+  },
+  {
+   "ka": "ბავშვობაში ძაღლი გყავდა?",
+   "tr": "бавшвобаши дзагхли гкъавда?",
+   "ru": "в детстве у тебя была собака?",
+   "status": "✔п",
+   "source": "ბავშვობაში ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; გყავდა ← verbs.json: ჰყავს · imperfect · ты"
+  },
+  {
+   "ka": "ძაღლი შავი იყო.",
+   "tr": "дзагхли шави икъо.",
+   "ru": "собака была чёрная",
+   "status": "✔п",
+   "source": "ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; შავი ← src/Trale/Lessons/GeorgianAdjectives/questions2.json ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "ძაღლს ბურთი უყვარდა.",
+   "tr": "дзагхлс бурти укъварда.",
+   "ru": "собака любила мяч",
+   "status": "✔п",
+   "source": "ძაღლს ← src/Trale/Lessons/GeorgianCases/questions10.json ; ბურთი ← [Tatoeba #10119040](https://tatoeba.org/en/sentences/show/10119040) ; უყვარდა ← verbs.json: უყვარს · imperfect · он"
+  },
+  {
+   "ka": "ყოველდღე ეზოში ვთამაშობდით.",
+   "tr": "къовэлдгхэ эзоши втамашобдит.",
+   "ru": "каждый день мы играли во дворе",
+   "status": "✔п",
+   "source": "ყოველდღე ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ეზოში ← src/Trale/Lessons/GeorgianPlansDirections/questions2.json ; ვთამაშობდით ← verbs.json: თამაშობს · imperfect · мы"
+  },
+  {
+   "ka": "სკოლაში დადიოდი?",
+   "tr": "ск’олаши дадиоди?",
+   "ru": "ты ходил в школу?",
+   "status": "✔п",
+   "source": "სკოლაში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; დადიოდი ← verbs.json: დადის · imperfect · ты"
+  },
+  {
+   "ka": "კი, სკოლაში ფეხით დავდიოდი.",
+   "tr": "к’и, ск’олаши пэхит давдиоди.",
+   "ru": "да, в школу я ходил пешком",
+   "status": "✔п",
+   "source": "კი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions23.json ; სკოლაში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; ფეხით ← src/Trale/Lessons/GeorgianCases/questions5.json ; დავდიოდი ← verbs.json: დადის · imperfect · я"
+  },
+  {
+   "ka": "ძაღლი ყოველთვის ჩემთან ერთად მოდიოდა.",
+   "tr": "дзагхли къовэлтвис чэмтан эртад модиода.",
+   "ru": "собака всегда шла со мной",
+   "status": "✔п",
+   "source": "ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; ყოველთვის ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ჩემთან ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json ; ერთად ← src/Trale/Lessons/GeorgianPastWeekend/questions.jso…"
+  },
+  {
+   "ka": "რა კარგია!",
+   "tr": "ра к’аргиа!",
+   "ru": "как здорово!",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მე კატა მყავდა.",
+   "tr": "мэ к’ат’а мкъавда.",
+   "ru": "а у меня была кошка",
+   "status": "✔п",
+   "source": "მე ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions15.json ; კატა ← src/Trale/Lessons/GeorgianAdjectives/questions2.json ; მყავდა ← verbs.json: ჰყავს · imperfect · я"
+  },
+  {
+   "ka": "ზაფხულში ბებიასთან დავდიოდი.",
+   "tr": "запхулши бэбиастан давдиоди.",
+   "ru": "летом я ездила к бабушке",
+   "status": "✔п",
+   "source": "ზაფხულში ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions5.json ; ბებიასთან ← geofl.ge (текст) ; დავდიოდი ← verbs.json: დადის · imperfect · я"
+  },
+  {
+   "ka": "დილით ადრე ვიღვიძებდი.",
+   "tr": "дилит адрэ вигхвидзэбди.",
+   "ru": "утром я рано просыпалась",
+   "status": "✔п",
+   "source": "დილით ← src/Trale/Lessons/GeorgianMyDay/questions8.json ; ადრე ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ვიღვიძებდი ← verbs.json: იღვიძებს · imperfect · я"
+  },
+  {
+   "ka": "ჭამე!",
+   "tr": "ч’амэ!",
+   "ru": "ешь!",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json ; [Tatoeba #13938290](https://tatoeba.org/en/sentences/show/13938290): «რა ჭამე?»"
+  },
+  {
+   "ka": "ბებია პურს აცხობდა, მე ხილს ვკრეფდი.",
+   "tr": "бэбиа п’урс ацхобда, мэ хилс вк’рэпди.",
+   "ru": "бабушка пекла хлеб, я собирала фрукты",
+   "status": "✔п",
+   "source": "ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; პურს ← src/Trale/Lessons/GeorgianVocabShopping/questions7.json ; აცხობდა ← verbs.json: აცხობს · imperfect · он ; მე ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions15.json ; ხილს ← src/Trale…"
+  },
+  {
+   "ka": "მერე ეზოში ვთამაშობდი.",
+   "tr": "мэрэ эзоши втамашобди.",
+   "ru": "потом я играла во дворе",
+   "status": "✔п",
+   "source": "მერე ← src/Trale/Lessons/GeorgianPastYesterday/questions5.json ; ეზოში ← src/Trale/Lessons/GeorgianPlansDirections/questions2.json ; ვთამაშობდი ← verbs.json: თამაშობს · imperfect · я"
+  },
+  {
+   "ka": "საღამოს ბაბუა წიგნს კითხულობდა.",
+   "tr": "сагхамос бабуа ц’игнс к’итхулобда.",
+   "ru": "вечером дедушка читал книгу",
+   "status": "✔п",
+   "source": "საღამოს ← src/Trale/Lessons/GeorgianFutureTense/questions4.json ; ბაბუა ← src/Trale/Lessons/GeorgianAlphabetEasy/questions2.json ; წიგნს ← src/Trale/Lessons/GeorgianPresentTense/questions7.json ; კითხულობდა ← verbs.json: კითხულობს · imperfect · он"
+  },
+  {
+   "ka": "მე ვუსმენდი.",
+   "tr": "мэ вусмэнди.",
+   "ru": "я слушала",
+   "status": "✔п",
+   "source": "მე ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions15.json ; ვუსმენდი ← verbs.json: უსმენს · imperfect · я"
+  },
+  {
+   "ka": "ზამთარში ქალაქში ვცხოვრობდი.",
+   "tr": "замтарши калакши вцховробди.",
+   "ru": "зимой я жила в городе",
+   "status": "✔п",
+   "source": "ზამთარში ← [Tatoeba #348229](https://tatoeba.org/en/sentences/show/348229) ; ქალაქში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; ვცხოვრობდი ← verbs.json: ცხოვრობს · imperfect · я"
+  },
+  {
+   "ka": "ზაფხული ყოველთვის მიყვარდა.",
+   "tr": "запхули къовэлтвис микъварда.",
+   "ru": "лето я всегда любила",
+   "status": "✔п",
+   "source": "ზაფხული ← план A2 (past-weekend): [Tatoeba #8475516](https://tatoeba.org/en/sentences/show/8475516): «იყო ზაფხული, და ამინდი იყო თბილი.» ; ყოველთვის ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; მიყვარდა ← verbs.json: უყვარს · imperfect · я"
+  },
+  {
+   "ka": "სკოლა ახლოს იყო.",
+   "tr": "ск’ола ахлос икъо.",
+   "ru": "школа была близко",
+   "status": "✔п",
+   "source": "სკოლა ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions24.json ; ახლოს ← src/Trale/Lessons/GeorgianVocabTaxi/questions2.json ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "ყოველ დილით შვიდ საათზე ვიღვიძებდი.",
+   "tr": "къовэл дилит швид саатзэ вигхвидзэбди.",
+   "ru": "каждое утро я просыпалась в семь",
+   "status": "✔п",
+   "source": "ყოველ ← src/Trale/Lessons/GeorgianImperfect/questions5.json ; დილით ← src/Trale/Lessons/GeorgianMyDay/questions8.json ; შვიდ ← src/Trale/Lessons/GeorgianMyDay/questions5.json ; საათზე ← src/Trale/Lessons/GeorgianMyDay/questions5.json ; ვიღვიძებდი ← verbs.js…"
+  },
+  {
+   "ka": "ჩაის ვსვამდი და სკოლაში მივდიოდი.",
+   "tr": "чаис всвамди да ск’олаши мивдиоди.",
+   "ru": "пила чай и шла в школу",
+   "status": "✔п",
+   "source": "ჩაის ← src/Trale/Lessons/GeorgianMyDay/questions2.json ; ვსვამდი ← verbs.json: სვამს · imperfect · я ; და ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions.json ; სკოლაში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; მივდიოდი ← verbs.js…"
+  },
+  {
+   "ka": "ჩემი მასწავლებელი ძალიან კარგი იყო.",
+   "tr": "чэми масц’авлэбэли дзалиан к’арги икъо.",
+   "ru": "моя учительница была очень хорошая",
+   "status": "✔п",
+   "source": "ჩემი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions17.json ; მასწავლებელი ← src/Trale/Lessons/GeorgianCases/questions10.json ; ძალიან ← src/Trale/Lessons/GeorgianPastWeekend/questions11.json ; კარგი ← src/Trale/Lessons/GeorgianAdjectives/question…"
+  },
+  {
+   "ka": "წიგნები მიყვარდა.",
+   "tr": "ц’игнэби микъварда.",
+   "ru": "я любила книги",
+   "status": "✔п",
+   "source": "წიგნები ← src/Trale/Lessons/GeorgianAorist/questions4.json ; მიყვარდა ← verbs.json: უყვარს · imperfect · я"
+  },
+  {
+   "ka": "ბევრს ვკითხულობდი.",
+   "tr": "бэврс вк’итхулобди.",
+   "ru": "я много читала",
+   "status": "✔п",
+   "source": "ბევრს ← src/Trale/Lessons/GeorgianImperfect/questions4.json ; ვკითხულობდი ← verbs.json: კითხულობს · imperfect · я"
+  },
+  {
+   "ka": "ფეხბურთს არ ვთამაშობდი.",
+   "tr": "пэхбуртс ар втамашобди.",
+   "ru": "в футбол я не играла",
+   "status": "✔п",
+   "source": "ფეხბურთს ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; არ ← src/Trale/Lessons/GeorgianConditionals/questions2.json ; ვთამაშობდი ← verbs.json: თამაშობს · imperfect · я"
+  },
+  {
+   "ka": "რატომ?",
+   "tr": "рат’ом?",
+   "ru": "почему?",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPronouns/questions4.json (+1) ; [Tatoeba #8450631](https://tatoeba.org/en/sentences/show/8450631): «რატომ?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "არ მიყვარდა!",
+   "tr": "ар микъварда!",
+   "ru": "не любила!",
+   "status": "✔п",
+   "source": "არ ← src/Trale/Lessons/GeorgianConditionals/questions2.json ; მიყვარდა ← verbs.json: უყვარს · imperfect · я"
+  },
+  {
+   "ka": "ადრე სად ცხოვრობდი?",
+   "tr": "адрэ сад цховробди?",
+   "ru": "где ты жил раньше?",
+   "status": "✔п",
+   "source": "ადრე ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; სად ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions13.json ; ცხოვრობდი ← verbs.json: ცხოვრობს · imperfect · ты"
+  },
+  {
+   "ka": "ბავშვობაში სოფელში ვცხოვრობდი.",
+   "tr": "бавшвобаши сопэлши вцховробди.",
+   "ru": "в детстве я жил в деревне",
+   "status": "✔п",
+   "source": "ბავშვობაში ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ვცხოვრობდი ← verbs.json: ცხოვრობს · imperfect · я"
+  },
+  {
+   "ka": "კი, მყავდა.",
+   "tr": "к’и, мкъавда.",
+   "ru": "да, была",
+   "status": "✔п",
+   "source": "კი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions23.json ; მყავდა ← verbs.json: ჰყავს · imperfect · я"
+  },
+  {
+   "ka": "ახლა კატა მყავს.",
+   "tr": "ахла к’ат’а мкъавс.",
+   "ru": "теперь у меня кот",
+   "status": "✔п",
+   "source": "ახლა ← src/Trale/Lessons/GeorgianFutureTense/questions3.json ; კატა ← src/Trale/Lessons/GeorgianAdjectives/questions2.json ; მყავს ← verbs.json: ჰყავს · present · я"
+  },
+  {
+   "ka": "ეს მე ვარ!",
+   "tr": "эс мэ вар!",
+   "ru": "это я!",
+   "status": "✔п",
+   "source": "ეს ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; მე ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions15.json ; ვარ ← verbs.json: არის · present · я"
+  },
+  {
+   "ka": "შენ რა გიყვარდა?",
+   "tr": "шэн ра гикъварда?",
+   "ru": "а ты что любил?",
+   "status": "✔п",
+   "source": "შენ ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; რა ← src/Trale/Lessons/GeorgianAlphabetCommon/questions.json ; გიყვარდა ← verbs.json: უყვარს · imperfect · ты"
+  },
+  {
+   "ka": "ზღვა მიყვარდა.",
+   "tr": "згхва микъварда.",
+   "ru": "я любил море",
+   "status": "✔п",
+   "source": "ზღვა ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; მიყვარდა ← verbs.json: უყვარს · imperfect · я"
+  },
+  {
+   "ka": "ყოველ ზაფხულს ზღვაზე დავდიოდით.",
+   "tr": "къовэл запхулс згхвазэ давдиодит.",
+   "ru": "каждое лето мы ездили на море",
+   "status": "✔п",
+   "source": "ყოველ ← src/Trale/Lessons/GeorgianImperfect/questions5.json ; ზაფხულს ← src/Trale/Lessons/GeorgianImperfect/questions5.json ; ზღვაზე ← miniapp-src/src/city/engine.ts ; დავდიოდით ← verbs.json: დადის · imperfect · мы"
+  },
+  {
+   "ka": "ახლა ზღვასთან ვცხოვრობ!",
+   "tr": "ахла згхвастан вцховроб!",
+   "ru": "сейчас я живу у моря!",
+   "status": "✔п",
+   "source": "ახლა ← src/Trale/Lessons/GeorgianFutureTense/questions3.json ; ზღვასთან ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions3.json ; ვცხოვრობ ← verbs.json: ცხოვრობს · present · я"
+  },
+  {
+   "ka": "ბებია და ბაბუა ძალიან მიყვარდა.",
+   "tr": "бэбиа да бабуа дзалиан микъварда.",
+   "ru": "я очень любила бабушку и дедушку",
+   "status": "✔п",
+   "source": "ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; და ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions.json ; ბაბუა ← src/Trale/Lessons/GeorgianAlphabetEasy/questions2.json ; ძალიან ← src/Trale/Lessons/GeorgianPastWeekend/questions11.json ; …"
+  },
+  {
+   "ka": "ზოგჯერ ბებია პურს აცხობდა.",
+   "tr": "зогджэр бэбиа п’урс ацхобда.",
+   "ru": "иногда бабушка пекла хлеб",
+   "status": "✔п",
+   "source": "ზოგჯერ ← src/Trale/Lessons/GeorgianMyDay/questions23.json ; ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; პურს ← src/Trale/Lessons/GeorgianVocabShopping/questions7.json ; აცხობდა ← verbs.json: აცხობს · imperfect · он"
+  },
+  {
+   "ka": "ახლა თბილისში ვცხოვრობ, მაგრამ სოფელი მიყვარს.",
+   "tr": "ахла тбилисши вцховроб, маграм сопэли микъварс.",
+   "ru": "сейчас я живу в Тбилиси, но люблю деревню",
+   "status": "✔п",
+   "source": "ახლა ← src/Trale/Lessons/GeorgianFutureTense/questions3.json ; თბილისში ← src/Trale/Lessons/GeorgianPostpositions/questions5.json ; ვცხოვრობ ← verbs.json: ცხოვრობს · present · я ; მაგრამ ← src/Trale/Lessons/GeorgianVerbsOfMovement/questions7.json ; სოფელი ←…"
+  },
+  {
+   "ka": "ბავშვობაში სად ცხოვრობდი?",
+   "tr": "бавшвобаши сад цховробди?",
+   "ru": "где ты жил в детстве?",
+   "status": "✔п",
+   "source": "ბავშვობაში ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; სად ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions13.json ; ცხოვრობდი ← verbs.json: ცხოვრობს · imperfect · ты"
+  },
+  {
+   "ka": "სკოლაში როგორ დადიოდი?",
+   "tr": "ск’олаши рогор дадиоди?",
+   "ru": "как ты ходил в школу?",
+   "status": "✔п",
+   "source": "სკოლაში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; როგორ ← src/Trale/Lessons/GeorgianCases/questions6.json ; დადიოდი ← verbs.json: დადის · imperfect · ты"
+  },
+  {
+   "ka": "ადრე სოფელში ვცხოვრობდი, ახლა ქალაქში ვცხოვრობ.",
+   "tr": "адрэ сопэлши вцховробди, ахла калакши вцховроб.",
+   "ru": "раньше жил в деревне, теперь живу в городе",
+   "status": "✔п",
+   "source": "ადრე ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ვცხოვრობდი ← verbs.json: ცხოვრობს · imperfect · я ; ახლა ← src/Trale/Lessons/GeorgianFutureTense/questions3.json ; ქალაქში ← src/T…"
+  },
+  {
+   "ka": "დედამ პური იყიდა.",
+   "tr": "дэдам п’ури икъида.",
+   "ru": "мама купила хлеб",
+   "status": "✔п",
+   "source": "დედამ ← src/Trale/Lessons/GeorgianAorist/questions2.json ; პური ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions27.json ; იყიდა ← verbs.json: ყიდულობს · aorist · он"
+  },
+  {
+   "ka": "დედა ბაზარში პურს ყიდულობდა.",
+   "tr": "дэда базарши п’урс къидулобда.",
+   "ru": "мама покупала хлеб на рынке",
+   "status": "✔п",
+   "source": "დედა ← src/Trale/Lessons/GeorgianAlphabetEasy/questions2.json ; ბაზარში ← план A2 (past-who):  ; პურს ← src/Trale/Lessons/GeorgianVocabShopping/questions7.json ; ყიდულობდა ← verbs.json: ყიდულობს · imperfect · он"
+  },
+  {
+   "ka": "შვიდ საათზე ვიღვიძებდი.",
+   "tr": "швид саатзэ вигхвидзэбди.",
+   "ru": "я просыпался в семь",
+   "status": "✔п",
+   "source": "შვიდ ← src/Trale/Lessons/GeorgianMyDay/questions5.json ; საათზე ← src/Trale/Lessons/GeorgianMyDay/questions5.json ; ვიღვიძებდი ← verbs.json: იღვიძებს · imperfect · я"
+  },
+  {
+   "ka": "სკოლაში არ დავდიოდი.",
+   "tr": "ск’олаши ар давдиоди.",
+   "ru": "я не ходил в школу",
+   "status": "✔п",
+   "source": "სკოლაში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; არ ← src/Trale/Lessons/GeorgianConditionals/questions2.json ; დავდიოდი ← verbs.json: დადის · imperfect · я"
+  },
+  {
+   "ka": "სკოლაში ვერ დავდიოდი.",
+   "tr": "ск’олаши вэр давдиоди.",
+   "ru": "я не мог ходить в школу",
+   "status": "✔п",
+   "source": "სკოლაში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; ვერ ← src/Trale/Lessons/GeorgianPlansTomorrow/questions12.json ; დავდიოდი ← verbs.json: დადის · imperfect · я"
+  },
+  {
+   "ka": "ქალაქში ვცხოვრობ.",
+   "tr": "калакши вцховроб.",
+   "ru": "я живу в городе",
+   "status": "✔п",
+   "source": "ქალაქში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; ვცხოვრობ ← verbs.json: ცხოვრობს · present · я"
+  },
+  {
+   "ka": "ბათუმში ვცხოვრობ.",
+   "tr": "батумши вцховроб.",
+   "ru": "я живу в Батуми",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianCityHome/questions.json"
+  },
+  {
+   "ka": "ძაღლი მყავს.",
+   "tr": "дзагхли мкъавс.",
+   "ru": "у меня есть собака",
+   "status": "✔¹",
+   "source": "[Tatoeba #13685499](https://tatoeba.org/en/sentences/show/13685499): «სამი ძაღლი მყავს.»"
+  },
+  {
+   "ka": "ძაღლი მყავდა.",
+   "tr": "дзагхли мкъавда.",
+   "ru": "у меня была собака",
+   "status": "✔п",
+   "source": "ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; მყავდა ← verbs.json: ჰყავს · imperfect · я"
+  },
+  {
+   "ka": "წიგნი მაქვს.",
+   "tr": "ц’игни маквс.",
+   "ru": "у меня есть книга",
+   "status": "✔¹",
+   "source": "[Tatoeba #2504494](https://tatoeba.org/en/sentences/show/2504494): «წიგნი მაქვს.»"
+  },
+  {
+   "ka": "წიგნი მქონდა.",
+   "tr": "ц’игни мконда.",
+   "ru": "у меня была книга",
+   "status": "✔п",
+   "source": "წიგნი ← src/Trale/Lessons/GeorgianAlphabetFull/questions.json ; მქონდა ← verbs.json: აქვს · imperfect · я"
+  },
+  {
+   "ka": "ზღვა მიყვარს.",
+   "tr": "згхва микъварс.",
+   "ru": "я люблю море",
+   "status": "✔п",
+   "source": "ზღვა ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; მიყვარს ← verbs.json: უყვარს · present · я"
+  },
+  {
+   "ka": "ყოველდღე ეზოში ვთამაშობდი.",
+   "tr": "къовэлдгхэ эзоши втамашобди.",
+   "ru": "каждый день я играл во дворе",
+   "status": "✔п",
+   "source": "ყოველდღე ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ეზოში ← src/Trale/Lessons/GeorgianPlansDirections/questions2.json ; ვთამაშობდი ← verbs.json: თამაშობს · imperfect · я"
+  },
+  {
+   "ka": "გუშინ ეზოში ვითამაშე.",
+   "tr": "гушин эзоши витамашэ.",
+   "ru": "вчера я поиграл во дворе",
+   "status": "✔п",
+   "source": "გუშინ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions26.json ; ეზოში ← src/Trale/Lessons/GeorgianPlansDirections/questions2.json ; ვითამაშე ← verbs.json: თამაშობს · aorist · я"
+  },
+  {
+   "ka": "მყავს",
+   "tr": "мкъавс",
+   "ru": "у меня есть (живое)",
+   "status": "✔",
+   "source": "verbs.json: ჰყავს · present · я ; src/Trale/Lessons/GeorgianPresentTense/questions2.json (+8) ; [Tatoeba #2659079](https://tatoeba.org/en/sentences/show/2659079): «კატა მყავს.»"
+  },
+  {
+   "ka": "მაქვს",
+   "tr": "маквс",
+   "ru": "у меня есть (вещь)",
+   "status": "✔",
+   "source": "verbs.json: აქვს · present · я ; src/Trale/Lessons/GeorgianPresentTense/questions2.json (+8) ; [Tatoeba #2659080](https://tatoeba.org/en/sentences/show/2659080): «გული მაქვს.»"
+  },
+  {
+   "ka": "ვიღვიძებ",
+   "tr": "вигхвидзэб",
+   "ru": "просыпаюсь",
+   "status": "✔",
+   "source": "verbs.json: იღვიძებს · present · я ; src/Trale/Lessons/GeorgianMyDay/questions.json (+4)"
+  },
+  {
+   "ka": "ვკითხულობ",
+   "tr": "вк’итхулоб",
+   "ru": "читаю",
+   "status": "✔",
+   "source": "verbs.json: კითხულობს · present · я ; src/Trale/Lessons/GeorgianFutureTense/questions2.json (+5) ; [Tatoeba #13166766](https://tatoeba.org/en/sentences/show/13166766): «ვკითხულობ წიგნს.»"
+  },
+  {
+   "ka": "ვჭამ",
+   "tr": "вч’ам",
+   "ru": "ем",
+   "status": "✔",
+   "source": "verbs.json: ჭამს · present · я ; src/Trale/Lessons/GeorgianFutureTense/questions2.json (+9) ; [Tatoeba #8463779](https://tatoeba.org/en/sentences/show/8463779): «ვჭამ.»"
+  },
+  {
+   "ka": "ვუყურებ",
+   "tr": "вукъурэб",
+   "ru": "смотрю",
+   "status": "✔",
+   "source": "verbs.json: უყურებს · present · я (+1) ; src/Trale/Lessons/GeorgianMyDay/questions11.json (в составе фразы) ; [Tatoeba #3755510](https://tatoeba.org/en/sentences/show/3755510): «ახალ ამბებს ვუყურებ ტელევიზორში.»"
+  },
+  {
+   "ka": "ვხატავ",
+   "tr": "вхат’ав",
+   "ru": "рисую",
+   "status": "✔",
+   "source": "verbs.json: ხატავს · present · я ; src/Trale/Lessons/GeorgianVersionVowels/questions4.json ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "აცხობს",
+   "tr": "ацхобс",
+   "ru": "печёт",
+   "status": "✔¹",
+   "source": "verbs.json: აცხობს · present · он"
+  },
+  {
+   "ka": "ვსწავლობ",
+   "tr": "всц’авлоб",
+   "ru": "учусь",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions4.json (+4) ; [Tatoeba #13706036](https://tatoeba.org/en/sentences/show/13706036): «ცეკვას ვსწავლობ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ცხოვრობს",
+   "tr": "цховробс",
+   "ru": "живёт",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · present · он ; src/Trale/Lessons/GeorgianVerbClasses/questions2.json ; [Tatoeba #8493396](https://tatoeba.org/en/sentences/show/8493396): «ის ცხოვრობს შორს.»"
+  },
+  {
+   "ka": "ცხოვრობდნენ",
+   "tr": "цховробднэн",
+   "ru": "они жили",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · imperfect · они (+1) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვცხოვრობდით",
+   "tr": "вцховробдит",
+   "ru": "мы жили",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · imperfect · мы ; src/Trale/Lessons/GeorgianImperfect/questions3.json (в составе фразы) ; [Tatoeba #11960387](https://tatoeba.org/en/sentences/show/11960387): «ჩვენ ერთმანეთთან ახლოს ვცხოვრობდით.»"
+  },
+  {
+   "ka": "ვთამაშობდით",
+   "tr": "втамашобдит",
+   "ru": "мы играли",
+   "status": "✔",
+   "source": "verbs.json: თამაშობს · imperfect · мы ; src/Trale/Lessons/GeorgianImperfect/questions5.json"
+  },
+  {
+   "ka": "დავდიოდით",
+   "tr": "давдиодит",
+   "ru": "мы ходили",
+   "status": "✔",
+   "source": "verbs.json: დადის · imperfect · мы ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "უყვარდათ",
+   "tr": "укъвардат",
+   "ru": "они любили",
+   "status": "✔¹",
+   "source": "verbs.json: უყვარს · imperfect · они"
+  },
+  {
+   "ka": "გვყავდა",
+   "tr": "гвкъавда",
+   "ru": "у нас было (живое)",
+   "status": "✔¹",
+   "source": "verbs.json: ჰყავს · imperfect · мы"
+  },
+  {
+   "ka": "გვქონდა",
+   "tr": "гвконда",
+   "ru": "у нас было",
+   "status": "✔",
+   "source": "verbs.json: აქვს · imperfect · мы ; [Tatoeba #9081104](https://tatoeba.org/en/sentences/show/9081104): «არ გვქონდა ტუალეტის ქაღალდი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ძროხა",
+   "tr": "дзроха",
+   "ru": "корова",
+   "status": "✔",
+   "source": "[Tatoeba #8484004](https://tatoeba.org/en/sentences/show/8484004): «ძროხა ჩვენ გვაძლევს რძეს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ქათამი",
+   "tr": "катами",
+   "ru": "курица",
+   "status": "✔",
+   "source": "[Tatoeba #11132911](https://tatoeba.org/en/sentences/show/11132911): «ქათამი ჭამს პეპელას.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ბაზარში",
+   "tr": "базарши",
+   "ru": "на рынке",
+   "status": "✔",
+   "source": "план A2 (past-who):  ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ჩემი ბებია",
+   "tr": "чэми бэбиа",
+   "ru": "моя бабушка",
+   "status": "✔п",
+   "source": "ჩემი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions17.json ; ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json"
+  },
+  {
+   "ka": "ბებიაჩემი",
+   "tr": "бэбиачэми",
+   "ru": "моя бабушка",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ფეხით",
+   "tr": "пэхит",
+   "ru": "пешком",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions5.json (+2) ; [Tatoeba #8467428](https://tatoeba.org/en/sentences/show/8467428): «მე არ მიყვარს ფეხით სიარული.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ახლოს",
+   "tr": "ахлос",
+   "ru": "близко",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabTaxi/questions2.json (+2) ; [Tatoeba #8467176](https://tatoeba.org/en/sentences/show/8467176): «არავინაა ახლოს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შორს",
+   "tr": "шорс",
+   "ru": "далеко",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVocabTaxi/questions2.json (+2) ; [Tatoeba #8457519](https://tatoeba.org/en/sentences/show/8457519): «შენ შორს აპირებ?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ტყეში",
+   "tr": "т’къэши",
+   "ru": "в лесу",
+   "status": "✔",
+   "source": "план A2 (past-weekend): https://tatoeba.org/en/sentences/show/7749608 ; [Tatoeba #7749608](https://tatoeba.org/en/sentences/show/7749608): «ტყეში ბევრი ცხოველია.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შავი",
+   "tr": "шави",
+   "ru": "чёрный",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions2.json (+3) ; [Tatoeba #7751192](https://tatoeba.org/en/sentences/show/7751192): «ოსვალდს ჰყავს შავი ზაზუნა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ლამაზი",
+   "tr": "ламази",
+   "ru": "красивый",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions.json (+7) ; [Tatoeba #8479019](https://tatoeba.org/en/sentences/show/8479019): «ლამაზი!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ძველი",
+   "tr": "дзвэли",
+   "ru": "старый",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions.json (+4) ; [Tatoeba #8467769](https://tatoeba.org/en/sentences/show/8467769): «ძველი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ახალი",
+   "tr": "ахали",
+   "ru": "новый",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions.json (+8) ; [Tatoeba #10463047](https://tatoeba.org/en/sentences/show/10463047): «ახალი ექიმი ხართ?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვუსმენდი",
+   "tr": "вусмэнди",
+   "ru": "я слушал",
+   "status": "✔¹",
+   "source": "verbs.json: უსმენს · imperfect · я"
+  },
+  {
+   "ka": "კითხულობდა",
+   "tr": "к’итхулобда",
+   "ru": "он читал",
+   "status": "✔",
+   "source": "verbs.json: კითხულობს · imperfect · он ; src/Trale/Lessons/GeorgianImperfect/questions.json"
+  },
+  {
+   "ka": "მუშაობდა",
+   "tr": "мушаобда",
+   "ru": "он работал",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions.json (+1) ; [Tatoeba #8465404](https://tatoeba.org/en/sentences/show/8465404): «ტომი მუშაობდა მერისთან.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "იცინოდა",
+   "tr": "ицинода",
+   "ru": "он смеялся",
+   "status": "✔¹",
+   "source": "verbs.json: იცინის · imperfect · он"
+  },
+  {
+   "ka": "ყიდულობდა",
+   "tr": "къидулобда",
+   "ru": "он покупал",
+   "status": "✔¹",
+   "source": "verbs.json: ყიდულობს · imperfect · он"
+  },
+  {
+   "ka": "მოდიოდა",
+   "tr": "модиода",
+   "ru": "он шёл сюда",
+   "status": "✔",
+   "source": "verbs.json: მოდის · imperfect · он ; src/Trale/Lessons/GeorgianVerbsOfMovement/questions11.json ; [Tatoeba #8450595](https://tatoeba.org/en/sentences/show/8450595): «სამიმ არ იცოდა საიდან მოდიოდა სუნი.»"
+  },
+  {
+   "ka": "დილით",
+   "tr": "дилит",
+   "ru": "утром",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianMyDay/questions8.json (+3) ; [Tatoeba #8465360](https://tatoeba.org/en/sentences/show/8465360): «მე ვმუშაობ დილით.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "საღამოს",
+   "tr": "сагхамос",
+   "ru": "вечером",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianFutureTense/questions4.json (+4) ; [Tatoeba #8978292](https://tatoeba.org/en/sentences/show/8978292): «შევხვდებით საღამოს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "შვიდ საათზე",
+   "tr": "швид саатзэ",
+   "ru": "в семь часов",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianMyDay/questions5.json (+1) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ნაკლებს",
+   "tr": "нак’лэбс",
+   "ru": "меньше",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions4.json (в составе фразы) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ჰაერი",
+   "tr": "хаэри",
+   "ru": "воздух",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions11.json (+3) ; [Tatoeba #8479022](https://tatoeba.org/en/sentences/show/8479022): «ჰაერი!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ყურძენი",
+   "tr": "къурдзэни",
+   "ru": "виноград",
+   "status": "✔¹",
+   "source": "[Tatoeba #3872061](https://tatoeba.org/en/sentences/show/3872061): «ყურძენი გაქვს.»"
+  },
+  {
+   "ka": "ვიყავით",
+   "tr": "викъавит",
+   "ru": "мы были",
+   "status": "✔",
+   "source": "verbs.json: არის · aorist · мы ; src/Trale/Lessons/GeorgianPastWeekend/questions.json ; [Tatoeba #8543902](https://tatoeba.org/en/sentences/show/8543902): «ჩვენ მეზობლები ვიყავით.»"
+  },
+  {
+   "ka": "იყავი",
+   "tr": "икъави",
+   "ru": "ты был",
+   "status": "✔",
+   "source": "verbs.json: არის · aorist · ты ; src/Trale/Lessons/GeorgianImperfect/questions6.json (+1) ; [Tatoeba #8479026](https://tatoeba.org/en/sentences/show/8479026): «იყავი!»"
+  },
+  {
+   "ka": "ვიცხოვრე",
+   "tr": "вицховрэ",
+   "ru": "я пожил",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · aorist · я ; [Tatoeba #8463760](https://tatoeba.org/en/sentences/show/8463760): «მე ცამეტი წელი ვიცხოვრე საზღვარგარეთ.»"
+  },
+  {
+   "ka": "ვითამაშე",
+   "tr": "витамашэ",
+   "ru": "я поиграл",
+   "status": "✔",
+   "source": "verbs.json: თამაშობს · aorist · я ; план A2 (past-weekend): verbs.json: თამაშობს · aorist · я ; src/Trale/Lessons/GeorgianImperfect/questions3.json ; [Tatoeba #13706903](https://tatoeba.org/en/sentences/show/13706903): «გუშინ ფეხბურთი ვითამაშე.»"
+  },
+  {
+   "ka": "ეზოში ვთამაშობ",
+   "tr": "эзоши втамашоб",
+   "ru": "играю во дворе",
+   "status": "✔п",
+   "source": "ეზოში ← src/Trale/Lessons/GeorgianPlansDirections/questions2.json ; ვთამაშობ ← verbs.json: თამაშობს · present · я"
+  },
+  {
+   "ka": "სოფელში ვცხოვრობდი",
+   "tr": "сопэлши вцховробди",
+   "ru": "я жил в деревне",
+   "status": "✔п",
+   "source": "სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ვცხოვრობდი ← verbs.json: ცხოვრობს · imperfect · я"
+  },
+  {
+   "ka": "სოფელში ვცხოვრობ",
+   "tr": "сопэлши вцховроб",
+   "ru": "я живу в деревне",
+   "status": "✔п",
+   "source": "სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ვცხოვრობ ← verbs.json: ცხოვრობს · present · я"
+  },
+  {
+   "ka": "ცხოვრობ",
+   "tr": "цховроб",
+   "ru": "ты живёшь",
+   "status": "✔",
+   "source": "verbs.json: ცხოვრობს · present · ты ; src/Trale/Lessons/GeorgianCityHome/questions.json (в составе фразы) ; [Tatoeba #13943548](https://tatoeba.org/en/sentences/show/13943548): «აქ ცხოვრობ?»"
+  },
+  {
+   "ka": "ძაღლი გყავდა?",
+   "tr": "дзагхли гкъавда?",
+   "ru": "у тебя была собака?",
+   "status": "✔п",
+   "source": "ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; გყავდა ← verbs.json: ჰყავს · imperfect · ты"
+  },
+  {
+   "ka": "ფეხბურთს",
+   "tr": "пэхбуртс",
+   "ru": "в футбол",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianImperfect/questions3.json (в составе фразы)"
+  },
+  {
+   "ka": "კი",
+   "tr": "к’и",
+   "ru": "да",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions23.json (+4) ; [Tatoeba #8479360](https://tatoeba.org/en/sentences/show/8479360): «კი?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "არა",
+   "tr": "ара",
+   "ru": "нет",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions12.json (+3) ; [Tatoeba #8457806](https://tatoeba.org/en/sentences/show/8457806): «არა?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვარ",
+   "tr": "вар",
+   "ru": "я есть",
+   "status": "✔",
+   "source": "verbs.json: არის · present · я ; src/Trale/Lessons/GeorgianAlphabetProgressive/questions16.json (+6) ; [Tatoeba #8466677](https://tatoeba.org/en/sentences/show/8466677): «მე ვარ.»"
+  },
+  {
+   "ka": "სკოლაში დავდივარ",
+   "tr": "ск’олаши давдивар",
+   "ru": "хожу в школу",
+   "status": "✔п",
+   "source": "სკოლაში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; დავდივარ ← verbs.json: დადის · present · я"
+  }
+ ]
+}
