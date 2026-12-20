@@ -110,7 +110,7 @@ export default function CourseMapScreen({ catalog, progress, navigate, setProgre
         startAt: station ?? gained ?? courseSession.lastStation(),
         street: station && trip ? { moduleId: trip.moduleId, lessonId: trip.lessonId } : null,
         exams: [...OPEN_EXAMS],
-        onExam: (code?: string) => live.current.navigate({ kind: 'exam', code: code === 'A2' ? 'A2' : 'A1' }),
+        onExam: (code?: string) => live.current.navigate({ kind: 'exam', code: code === 'A2' || code === 'B1' ? code : 'A1' }),
         onOpen: open,
         onEvent: event,
         onSound: setCourseMapSound,

@@ -52,6 +52,7 @@ public static class CourseExamRules
 {
     public const string A1 = "A1";
     public const string A2 = "A2";
+    public const string B1 = "B1";
 
     /// <summary>Attempts a person may start in one UTC day — the same day the streak and the task of the day count by.</summary>
     public const int AttemptsPerDay = 2;
@@ -88,7 +89,22 @@ public static class CourseExamRules
         A2, new[] { "listen", "read", "write", "speak" }, Tasks: 56, AttemptsPerDay: 2, MistakesAllowed: 4, PassXp: 400, A2Modules,
         new ExamByParts(PartTasks: 14, MinPerPart: 10, MinTotal: 45, KeepPassedPartsDays: 7, ResumeHours: 24));
 
-    private static readonly IReadOnlyDictionary<string, ExamSpec> Specs = new Dictionary<string, ExamSpec> { [A1] = A1Spec, [A2] = A2Spec };
+    /// <summary>Modules of the level B1 (the stations between the arches A2 and B1). The mini-app mirrors it (exam/b1.content.ts, B1_MODULE_IDS).</summary>
+    public static readonly IReadOnlyList<string> B1Modules = new[]
+    {
+        "before-child", "before-suddenly", "before-road", "like-taste", "like-feel", "like-gift", "if-then", "if-dream", "if-why"
+    };
+
+    /// <summary>
+    /// «Рубеж B1» (a week at Nino's in the village): four skills of 15 tasks. Passed when every part has at least 11 right
+    /// answers and all four together at least 48. Two attempts a day; a finished part is kept for 7 days; an unfinished attempt
+    /// can be continued for 24 hours. The numbers are those of the B1 plan (section 14.1).
+    /// </summary>
+    public static readonly ExamSpec B1Spec = new(
+        B1, new[] { "listen", "read", "write", "speak" }, Tasks: 60, AttemptsPerDay: 2, MistakesAllowed: 4, PassXp: 600, B1Modules,
+        new ExamByParts(PartTasks: 15, MinPerPart: 11, MinTotal: 48, KeepPassedPartsDays: 7, ResumeHours: 24));
+
+    private static readonly IReadOnlyDictionary<string, ExamSpec> Specs = new Dictionary<string, ExamSpec> { [A1] = A1Spec, [A2] = A2Spec, [B1] = B1Spec };
 
     public static bool Known(string? code) => code != null && Specs.ContainsKey(code);
 
@@ -221,8 +237,9 @@ public static class CourseExamRules
         var passed = PassedExams(progress);
         var closed = new HashSet<string>();
         // A passed arch closes every station before it — as on the course map: A2 closes the stations of A1 as well.
-        if (passed.ContainsKey(A1) || passed.ContainsKey(A2)) closed.UnionWith(A1Modules);
-        if (passed.ContainsKey(A2)) closed.UnionWith(A2Modules);
+        if (passed.ContainsKey(A1) || passed.ContainsKey(A2) || passed.ContainsKey(B1)) closed.UnionWith(A1Modules);
+        if (passed.ContainsKey(A2) || passed.ContainsKey(B1)) closed.UnionWith(A2Modules);
+        if (passed.ContainsKey(B1)) closed.UnionWith(B1Modules);
         return closed;
     }
 }

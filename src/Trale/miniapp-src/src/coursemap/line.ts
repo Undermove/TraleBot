@@ -1,5 +1,6 @@
 import { partSkills, skillsLine } from '../course/skills'
 import type { CatalogDto, ModuleDto } from '../types'
+import { B1_MODULES } from '../lessonkit/modules'
 
 // Курс как одна линия для карты: одиннадцать ступеней программы (лестница владельца от 02.12.2026; у B1 три ступени — план B1 от 20.12.2026) и четыре арки-рубежа.
 // Станция собирается из настоящих модулей каталога: «свои» модули дают уроки-дома, прежние модули (грамматика,
@@ -134,8 +135,10 @@ export function withPassedExams(o: LineOverrides, passed: Record<string, string>
   return { ...o, passedExams: [...new Set([...(o.passedExams ?? []), ...Object.keys(passed ?? {}).filter((c) => c !== except)])] }
 }
 
+/** «Рубеж B1» открывается, когда готовы все девять модулей B1 (без soon и с уроками): экзамен берёт задания из каждого. */
+export const B1_EXAM_READY = B1_MODULES.every((m) => !m.soon && m.lessons > 0)
 /** Рубежи, которые уже можно сдавать: у их арок на карте есть кнопка. Остальные экзамены ещё готовятся. */
-export const OPEN_EXAMS: readonly string[] = ['A1', 'A2']
+export const OPEN_EXAMS: readonly string[] = ['A1', 'A2', ...(B1_EXAM_READY ? ['B1'] : [])]
 
 /** Модули станций до арки рубежа: сданный рубеж показывает их пройденными и в прежнем списке курса. */
 export function modulesBeforeExam(code: string): string[] {

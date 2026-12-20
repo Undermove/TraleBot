@@ -1,0 +1,593 @@
+{
+ "from": "b1-plan.md, раздел 17.10 (экзамен «Рубеж B1») и строки раздела 14.3, с учётом «Проверки 20.12» (ka-check-b1/17.10.tsv)",
+ "rows": [
+  {
+   "ka": "ნინო",
+   "tr": "нино",
+   "ru": "Нино",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions10.json (+3) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სოფელში ძროხაა",
+   "tr": "сопэлши дзрохаа",
+   "ru": "в деревне есть корова",
+   "status": "✔¹",
+   "source": "[Tatoeba #2789152](https://tatoeba.org/en/sentences/show/2789152): «სოფელში ძროხაა.»"
+  },
+  {
+   "ka": "ბოსტანი",
+   "tr": "бост’ани",
+   "ru": "огород",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ვენახი",
+   "tr": "вэнахи",
+   "ru": "виноградник",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "მწვადი",
+   "tr": "мц’вади",
+   "ru": "шашлык",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPastWeekend/questions6.json (+1) ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ტყე",
+   "tr": "т’къэ",
+   "ru": "лес",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მდინარეზე",
+   "tr": "мдинарэзэ",
+   "ru": "на реке",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "კვირა",
+   "tr": "к’вира",
+   "ru": "неделя; воскресенье",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianNumbers/questions11.json ; [Tatoeba #348072](https://tatoeba.org/en/sentences/show/348072): «გუშინ იყო კვირა, შაბათი კი არა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ერთი კვირა",
+   "tr": "эрти к’вира",
+   "ru": "одна неделя",
+   "status": "✔¹",
+   "source": "[Tatoeba #8493731](https://tatoeba.org/en/sentences/show/8493731): «ჩემი და დაჯდა დიეტაზე ერთი კვირა და შემდეგ დანებდა.»"
+  },
+  {
+   "ka": "ორშაბათს",
+   "tr": "оршабатс",
+   "ru": "в понедельник",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPlansTomorrow/questions11.json ; [Tatoeba #8543773](https://tatoeba.org/en/sentences/show/8543773): «ორშაბათს იქნება თოვლი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სამშაბათს",
+   "tr": "самшабатс",
+   "ru": "во вторник",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPlansTomorrow/questions11.json ; [Tatoeba #8470892](https://tatoeba.org/en/sentences/show/8470892): «მე მოვალ სამშაბათს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ოთხშაბათს",
+   "tr": "отхшабатс",
+   "ru": "в среду",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPlansTomorrow/questions11.json"
+  },
+  {
+   "ka": "ხუთშაბათს",
+   "tr": "хутшабатс",
+   "ru": "в четверг",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPlansTomorrow/questions11.json ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "პარასკევს",
+   "tr": "п’араск’эвс",
+   "ru": "в пятницу",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPlansTomorrow/questions11.json"
+  },
+  {
+   "ka": "შაბათს",
+   "tr": "шабатс",
+   "ru": "в субботу",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianMyDay/questions22.json (+3) ; [Tatoeba #8491349](https://tatoeba.org/en/sentences/show/8491349): «შაბათს მოკლე სამუშაო დღეა; კვირას - დასვენებაა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "კვირას",
+   "tr": "к’вирас",
+   "ru": "в воскресенье",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianMyDay/questions22.json (+1) ; [Tatoeba #8482681](https://tatoeba.org/en/sentences/show/8482681): «მე არ ვმუშაობ კვირას.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "წერილი",
+   "tr": "ц’эрили",
+   "ru": "письмо",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPresentTense/questions3.json ; [Tatoeba #6681588](https://tatoeba.org/en/sentences/show/6681588): «წერილი დაგიწერე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ძვირფასო ნინო",
+   "tr": "дзвирпасо нино",
+   "ru": "дорогая Нино",
+   "status": "✔п",
+   "source": "ძვირფასო ← [Tatoeba #8465241](https://tatoeba.org/en/sentences/show/8465241) ; ნინო ← src/Trale/Lessons/GeorgianCases/questions10.json"
+  },
+  {
+   "ka": "გამარჯობა",
+   "tr": "гамарджоба",
+   "ru": "здравствуй",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetFull/questions3.json (+10) ; [Tatoeba #459552](https://tatoeba.org/en/sentences/show/459552): «გამარჯობა!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ნახვამდის",
+   "tr": "нахвамдис",
+   "ru": "до свидания",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json (+8) ; [Tatoeba #6365602](https://tatoeba.org/en/sentences/show/6365602): «ნახვამდის.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გკოცნი",
+   "tr": "гк’оцни",
+   "ru": "целую",
+   "status": "✔¹",
+   "source": "[Tatoeba #8464068](https://tatoeba.org/en/sentences/show/8464068): «გკოცნი!»"
+  },
+  {
+   "ka": "სტუმრად",
+   "tr": "ст’умрад",
+   "ru": "в гостях",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გამარჯობა!",
+   "tr": "гамарджоба!",
+   "ru": "привет!",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetFull/questions3.json (+10) ; [Tatoeba #459552](https://tatoeba.org/en/sentences/show/459552): «გამარჯობა!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ახლა სოფელში ვარ, ბებიასთან.",
+   "tr": "ахла сопэлши вар, бэбиастан.",
+   "ru": "сейчас я в деревне, у бабушки",
+   "status": "✔п",
+   "source": "ახლა ← src/Trale/Lessons/GeorgianFutureTense/questions3.json ; სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ვარ ← verbs.json: არის · present · я ; ბებიასთან ← geofl.ge (текст)"
+  },
+  {
+   "ka": "ბავშვობაში ყოველ ზაფხულს აქ ვცხოვრობდი.",
+   "tr": "бавшвобаши къовэл запхулс ак вцховробди.",
+   "ru": "в детстве я каждое лето жила здесь",
+   "status": "✔п",
+   "source": "ბავშვობაში ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ყოველ ← src/Trale/Lessons/GeorgianImperfect/questions5.json ; ზაფხულს ← src/Trale/Lessons/GeorgianImperfect/questions5.json ; აქ ← src/Trale/Lessons/GeorgianCity/questions5.json ; ვცხოვრობდი…"
+  },
+  {
+   "ka": "მაშინ ბებია ყოველდღე პურს აცხობდა.",
+   "tr": "машин бэбиа къовэлдгхэ п’урс ацхобда.",
+   "ru": "тогда бабушка каждый день пекла хлеб",
+   "status": "✔п",
+   "source": "მაშინ ← [Tatoeba #9992461](https://tatoeba.org/en/sentences/show/9992461) ; ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; ყოველდღე ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; პურს ← src/Trale/Lessons/GeorgianVocabShopping/questions7.…"
+  },
+  {
+   "ka": "მე ეზოში ვთამაშობდი და ხილს ვკრეფდი.",
+   "tr": "мэ эзоши втамашобди да хилс вк’рэпди.",
+   "ru": "я играла во дворе и собирала фрукты",
+   "status": "✔п",
+   "source": "მე ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions15.json ; ეზოში ← src/Trale/Lessons/GeorgianPlansDirections/questions2.json ; ვთამაშობდი ← verbs.json: თამაშობს · imperfect · я ; და ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions.json ;…"
+  },
+  {
+   "ka": "გუშინ მატარებლით ჩამოვედი.",
+   "tr": "гушин мат’арэблит чамовэди.",
+   "ru": "вчера я приехала на поезде",
+   "status": "✔п",
+   "source": "გუშინ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions26.json ; მატარებლით ← src/Trale/Lessons/GeorgianCases/questions5.json ; ჩამოვედი ← verbs.json: ჩამოდის · aorist · я"
+  },
+  {
+   "ka": "გზაში წვიმა დაიწყო, მაგრამ ქოლგა მქონდა.",
+   "tr": "гзаши ц’вима даиц’къо, маграм колга мконда.",
+   "ru": "в дороге начался дождь, но у меня был зонт",
+   "status": "✔п",
+   "source": "გზაში ← [Tatoeba #7700769](https://tatoeba.org/en/sentences/show/7700769) ; წვიმა ← план A2 (past-weekend): src/Trale/Lessons/GeorgianConditionals/questions2.json ; დაიწყო ← verbs.json: იწყებს · aorist · он ; მაგრამ ← src/Trale/Lessons/GeorgianVerbsOfMoveme…"
+  },
+  {
+   "ka": "ბაბუამ სადილი მოამზადა.",
+   "tr": "бабуам садили моамзада.",
+   "ru": "дедушка приготовил обед",
+   "status": "✔п",
+   "source": "ბაბუამ ← src/Trale/Lessons/GeorgianCases/questions10.json ; სადილი ← src/Trale/Lessons/GeorgianCases/questions2.json ; მოამზადა ← verbs.json: ამზადებს · aorist · он"
+  },
+  {
+   "ka": "ძალიან მომეწონა!",
+   "tr": "дзалиан момэц’она!",
+   "ru": "мне очень понравилось!",
+   "status": "✔п",
+   "source": "ძალიან ← src/Trale/Lessons/GeorgianPastWeekend/questions11.json ; მომეწონა ← [Tatoeba #8470177](https://tatoeba.org/en/sentences/show/8470177)"
+  },
+  {
+   "ka": "დღეს ცივა, ამიტომ სახლში ვართ.",
+   "tr": "дгхэс цива, амит’ом сахлши варт.",
+   "ru": "сегодня холодно, поэтому мы дома",
+   "status": "✔п",
+   "source": "დღეს ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; ცივა ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; ამიტომ ← [Tatoeba #13939181](https://tatoeba.org/en/sentences/show/13939181) ; სახლში ← src/Trale/Lessons/GeorgianCases/questions9.…"
+  },
+  {
+   "ka": "ბებიას ახალი ქურთუკი სჭირდება.",
+   "tr": "бэбиас ахали куртук’и сч’ирдэба.",
+   "ru": "бабушке нужна новая куртка",
+   "status": "✔п",
+   "source": "ბებიას ← src/Trale/Lessons/GeorgianVersionVowels/questions5.json ; ახალი ← src/Trale/Lessons/GeorgianAdjectives/questions.json ; ქურთუკი ← src/Trale/Lessons/GeorgianConditionals/questions.json ; სჭირდება ← [Tatoeba #13191817](https://tatoeba.org/en/sentence…"
+  },
+  {
+   "ka": "ხვალ ქალაქში წავალ, რომ ქურთუკი ვიყიდო.",
+   "tr": "хвал калакши ц’авал, ром куртук’и викъидо.",
+   "ru": "завтра поеду в город, чтобы купить куртку",
+   "status": "✔п",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json ; ქალაქში ← src/Trale/Lessons/GeorgianPostpositions/questions.json ; წავალ ← verbs.json: მიდის · future · я ; რომ ← src/Trale/Lessons/GeorgianConditionals/questions3.json ; ქურთუკი ← src/…"
+  },
+  {
+   "ka": "თუ დრო გექნება, დამირეკე.",
+   "tr": "ту дро гэкнэба, дамирэк’э.",
+   "ru": "если будет время, позвони",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "ნეტავ შენც აქ იყო!",
+   "tr": "нэт’ав шэнц ак икъо!",
+   "ru": "вот бы ты тоже был здесь!",
+   "status": "✔п",
+   "source": "ნეტავ ← [Tatoeba #12140679](https://tatoeba.org/en/sentences/show/12140679) ; შენც ← [Tatoeba #12472243](https://tatoeba.org/en/sentences/show/12472243) ; აქ ← src/Trale/Lessons/GeorgianCity/questions5.json ; იყო ← verbs.json: არის · aorist · он"
+  },
+  {
+   "ka": "ბაბუა ბაღში მუშაობს.",
+   "tr": "бабуа багхши мушаобс.",
+   "ru": "дедушка работает в саду",
+   "status": "✔п",
+   "source": "ბაბუა ← src/Trale/Lessons/GeorgianAlphabetEasy/questions2.json ; ბაღში ← src/Trale/Lessons/GeorgianConditionals/questions2.json ; მუშაობს ← src/Trale/Lessons/GeorgianCases/questions3.json"
+  },
+  {
+   "ka": "ბაბუას ყურძენი უყვარს.",
+   "tr": "бабуас къурдзэни укъварс.",
+   "ru": "дедушка любит виноград",
+   "status": "✔п",
+   "source": "ბაბუას ← geofl.ge (текст) ; ყურძენი ← [Tatoeba #3872061](https://tatoeba.org/en/sentences/show/3872061) ; უყვარს ← verbs.json: უყვარს · present · он"
+  },
+  {
+   "ka": "საღამოს ბაბუამ ძველი სურათები მაჩვენა.",
+   "tr": "сагхамос бабуам дзвэли суратэби мачвэна.",
+   "ru": "вечером дедушка показал мне старые фотографии",
+   "status": "✔п",
+   "source": "საღამოს ← src/Trale/Lessons/GeorgianFutureTense/questions4.json ; ბაბუამ ← src/Trale/Lessons/GeorgianCases/questions10.json ; ძველი ← src/Trale/Lessons/GeorgianAdjectives/questions.json ; სურათები ← [Tatoeba #8804282](https://tatoeba.org/en/sentences/show/8…"
+  },
+  {
+   "ka": "ერთ სურათზე პატარა ვიყავი.",
+   "tr": "эрт суратзэ п’ат’ара викъави.",
+   "ru": "на одной фотографии я была маленькая",
+   "status": "✔п",
+   "source": "ერთ ← [Tatoeba #13788762](https://tatoeba.org/en/sentences/show/13788762) ; სურათზე ← [Tatoeba #8477303](https://tatoeba.org/en/sentences/show/8477303) ; პატარა ← src/Trale/Lessons/GeorgianAdjectives/questions.json ; ვიყავი ← verbs.json: არის · aorist · я"
+  },
+  {
+   "ka": "ის დღე არ მახსოვს.",
+   "tr": "ис дгхэ ар махсовс.",
+   "ru": "тот день я не помню",
+   "status": "✔п",
+   "source": "ის ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; დღე ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; არ ← src/Trale/Lessons/GeorgianConditionals/questions2.json ; მახსოვს ← src/Trale/Lessons/GeorgianVerbClasses/questions3.json"
+  },
+  {
+   "ka": "შენ ძალიან პატარა იყავი!",
+   "tr": "шэн дзалиан п’ат’ара икъави!",
+   "ru": "ты была очень маленькая!",
+   "status": "✔п",
+   "source": "შენ ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; ძალიან ← src/Trale/Lessons/GeorgianPastWeekend/questions11.json ; პატარა ← src/Trale/Lessons/GeorgianAdjectives/questions.json ; იყავი ← verbs.json: არის · aorist · ты"
+  },
+  {
+   "ka": "კატამ ყველი შეჭამა.",
+   "tr": "к’ат’ам къвэли шэч’ама.",
+   "ru": "кот съел сыр",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPastWho/questions14.json"
+  },
+  {
+   "ka": "ბებია იცინოდა.",
+   "tr": "бэбиа ицинода.",
+   "ru": "бабушка смеялась",
+   "status": "✔п",
+   "source": "ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; იცინოდა ← verbs.json: იცინის · imperfect · он"
+  },
+  {
+   "ka": "ხვალ ბებიას საჩუქარს ვუყიდი.",
+   "tr": "хвал бэбиас сачукарс вукъиди.",
+   "ru": "завтра куплю бабушке подарок",
+   "status": "✔п",
+   "source": "ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json ; ბებიას ← src/Trale/Lessons/GeorgianVersionVowels/questions5.json ; საჩუქარს ← src/Trale/Lessons/GeorgianVersionVowels/questions.json ; ვუყიდი ← src/Trale/Lessons/GeorgianVersionVowels/q…"
+  },
+  {
+   "ka": "კვირას თბილისში დავბრუნდები.",
+   "tr": "к’вирас тбилисши давбрундэби.",
+   "ru": "в воскресенье вернусь в Тбилиси",
+   "status": "✔п",
+   "source": "კვირას ← src/Trale/Lessons/GeorgianMyDay/questions22.json ; თბილისში ← src/Trale/Lessons/GeorgianPostpositions/questions5.json ; დავბრუნდები ← src/Trale/Lessons/GeorgianFutureTense/questions4.json"
+  },
+  {
+   "ka": "გკოცნი, ნინო.",
+   "tr": "гк’оцни, нино.",
+   "ru": "целую, Нино",
+   "status": "✔п",
+   "source": "გკოცნი ← [Tatoeba #8464068](https://tatoeba.org/en/sentences/show/8464068) ; ნინო ← src/Trale/Lessons/GeorgianCases/questions10.json"
+  },
+  {
+   "ka": "რა მოგწონს სოფელში?",
+   "tr": "ра могц’онс сопэлши?",
+   "ru": "что тебе нравится в деревне?",
+   "status": "✔п",
+   "source": "რა ← src/Trale/Lessons/GeorgianAlphabetCommon/questions.json ; მოგწონს ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json"
+  },
+  {
+   "ka": "სოფელში ჰაერი მომწონს.",
+   "tr": "сопэлши хаэри момц’онс.",
+   "ru": "в деревне мне нравится воздух",
+   "status": "✔п",
+   "source": "სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ჰაერი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions11.json ; მომწონს ← [Tatoeba #7700811](https://tatoeba.org/en/sentences/show/7700811)"
+  },
+  {
+   "ka": "კი, ცოტა მცივა.",
+   "tr": "к’и, цот’а мцива.",
+   "ru": "да, немного холодно",
+   "status": "✔п",
+   "source": "კი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions23.json ; ცოტა ← [Tatoeba #8479254](https://tatoeba.org/en/sentences/show/8479254) ; მცივა ← src/Trale/Lessons/GeorgianVerbClasses/questions3.json"
+  },
+  {
+   "ka": "ეს ვისთვის იყიდე?",
+   "tr": "эс виствис икъидэ?",
+   "ru": "для кого ты это купил?",
+   "status": "✔п",
+   "source": "ეს ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; ვისთვის ← [Tatoeba #8470876](https://tatoeba.org/en/sentences/show/8470876) ; იყიდე ← verbs.json: ყიდულობს · aorist · ты"
+  },
+  {
+   "ka": "ეს დედისთვის ვიყიდე.",
+   "tr": "эс дэдиствис викъидэ.",
+   "ru": "это я купил для мамы",
+   "status": "✔п",
+   "source": "ეს ← src/Trale/Lessons/GeorgianAdjectives/questions3.json ; დედისთვის ← [Tatoeba #8459592](https://tatoeba.org/en/sentences/show/8459592) ; ვიყიდე ← verbs.json: ყიდულობს · aorist · я"
+  },
+  {
+   "ka": "ფული რომ მქონდეს, აქ სახლს ვიყიდდი.",
+   "tr": "пули ром мкондэс, ак сахлс викъидди.",
+   "ru": "если бы у меня были деньги, купил бы здесь дом",
+   "status": "✔п",
+   "source": "ფული ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions25.json ; რომ ← src/Trale/Lessons/GeorgianConditionals/questions3.json ; მქონდეს ← verbs.json: აქვს · presentSubjunctive · я ; აქ ← src/Trale/Lessons/GeorgianCity/questions5.json ; სახლს ← src/Tr…"
+  },
+  {
+   "ka": "რატომ მოხვედი?",
+   "tr": "рат’ом мохвэди?",
+   "ru": "почему ты приехал?",
+   "status": "✔п",
+   "source": "რატომ ← src/Trale/Lessons/GeorgianPronouns/questions4.json ; მოხვედი ← verbs.json: მოდის · aorist · ты"
+  },
+  {
+   "ka": "მოვედი, რომ ბებია ვნახო.",
+   "tr": "мовэди, ром бэбиа внахо.",
+   "ru": "я приехал, чтобы увидеть бабушку",
+   "status": "✔п",
+   "source": "მოვედი ← verbs.json: მოდის · aorist · я ; რომ ← src/Trale/Lessons/GeorgianConditionals/questions3.json ; ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; ვნახო ← [Tatoeba #12914172](https://tatoeba.org/en/sentences/show/12914172)"
+  },
+  {
+   "ka": "ბომბორა",
+   "tr": "бомбора",
+   "ru": "Бомбора",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPresentTense/questions7.json"
+  },
+  {
+   "ka": "ბებია ყოველ დილით ადრე დგება.",
+   "tr": "бэбиа къовэл дилит адрэ дгэба.",
+   "ru": "бабушка каждое утро рано встаёт",
+   "status": "✔п",
+   "source": "ბებია ← src/Trale/Lessons/GeorgianVocabIntro/words.json ; ყოველ ← src/Trale/Lessons/GeorgianImperfect/questions5.json ; დილით ← src/Trale/Lessons/GeorgianMyDay/questions8.json ; ადრე ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; დგება ← [Tatoeba #…"
+  },
+  {
+   "ka": "ბებიაჩემს ძაღლი და კატა ჰყავს.",
+   "tr": "бэбиачэмс дзагхли да к’ат’а хкъавс.",
+   "ru": "у моей бабушки собака и кошка",
+   "status": "✔п",
+   "source": "ბებიაჩემს ← [Tatoeba #8465592](https://tatoeba.org/en/sentences/show/8465592) ; ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; და ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions.json ; კატა ← src/Trale/Lessons/GeorgianAdjectives/qu…"
+  },
+  {
+   "ka": "ძაღლი ეზოში თამაშობს.",
+   "tr": "дзагхли эзоши тамашобс.",
+   "ru": "собака играет во дворе",
+   "status": "✔п",
+   "source": "ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; ეზოში ← src/Trale/Lessons/GeorgianPlansDirections/questions2.json ; თამაშობს ← verbs.json: თამაშობს · present · он"
+  },
+  {
+   "ka": "სოფელში ჰაერი ძალიან კარგია.",
+   "tr": "сопэлши хаэри дзалиан к’аргиа.",
+   "ru": "в деревне воздух очень хороший",
+   "status": "✔п",
+   "source": "სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ჰაერი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions11.json ; ძალიან ← src/Trale/Lessons/GeorgianPastWeekend/questions11.json ; კარგია ← src/Trale/Lessons/GeorgianPronounDeclension…"
+  },
+  {
+   "ka": "თუ კარგი ამინდი იქნება, ტყეში წავალთ.",
+   "tr": "ту к’арги аминди икнэба, т’къэши ц’авалт.",
+   "ru": "если будет хорошая погода, пойдём в лес",
+   "status": "✔п",
+   "source": "თუ ← src/Trale/Lessons/GeorgianConditionals/questions.json ; ხვალ ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions18.json ; კარგი ← src/Trale/Lessons/GeorgianAdjectives/questions.json ; ამინდი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json …"
+  },
+  {
+   "ka": "მე ბებიას ჩაის ვუმზადებ.",
+   "tr": "мэ бэбиас чаис вумзадэб.",
+   "ru": "я готовлю бабушке чай",
+   "status": "✔п",
+   "source": "მე ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions15.json ; ბებიას ← src/Trale/Lessons/GeorgianVersionVowels/questions5.json ; ჩაის ← src/Trale/Lessons/GeorgianMyDay/questions2.json ; ვუმზადებ ← src/Trale/Lessons/GeorgianVersionVowels/questions.json"
+  },
+  {
+   "ka": "დღეს ძალიან დავიღალე.",
+   "tr": "дгхэс дзалиан давигхалэ.",
+   "ru": "сегодня я очень устала",
+   "status": "✔п",
+   "source": "დღეს ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; ძალიან ← src/Trale/Lessons/GeorgianPastWeekend/questions11.json ; დავიღალე ← [Tatoeba #13938292](https://tatoeba.org/en/sentences/show/13938292)"
+  },
+  {
+   "ka": "ბავშვობაში ბებიასთან ბევრს ვკითხულობდი.",
+   "tr": "бавшвобаши бэбиастан бэврс вк’итхулобди.",
+   "ru": "в детстве у бабушки я много читала",
+   "status": "✔п",
+   "source": "ბავშვობაში ← src/Trale/Lessons/GeorgianImperfect/questions3.json ; ბებიასთან ← geofl.ge (текст) ; ბევრს ← src/Trale/Lessons/GeorgianImperfect/questions4.json ; ვკითხულობდი ← verbs.json: კითხულობს · imperfect · я"
+  },
+  {
+   "ka": "ახლა ნაკლებს ვკითხულობ.",
+   "tr": "ахла нак’лэбс вк’итхулоб.",
+   "ru": "сейчас читаю меньше",
+   "status": "✔п",
+   "source": "ახლა ← src/Trale/Lessons/GeorgianFutureTense/questions3.json ; ნაკლებს ← src/Trale/Lessons/GeorgianImperfect/questions4.json ; ვკითხულობ ← verbs.json: კითხულობს · present · я"
+  },
+  {
+   "ka": "სოფელში ძროხა გვყავს.",
+   "tr": "сопэлши дзроха гвкъавс.",
+   "ru": "в деревне у нас есть корова",
+   "status": "✔п",
+   "source": "სოფელში ← src/Trale/Lessons/GeorgianPastWeekend/questions2.json ; ძროხა ← [Tatoeba #8484004](https://tatoeba.org/en/sentences/show/8484004) ; გვყავს ← verbs.json: ჰყავს · present · мы"
+  },
+  {
+   "ka": "ძროხა ჩვენ გვაძლევს რძეს.",
+   "tr": "дзроха чвэн гвадзлэвс рдзэс.",
+   "ru": "корова даёт нам молоко",
+   "status": "✔¹",
+   "source": "[Tatoeba #8484004](https://tatoeba.org/en/sentences/show/8484004): «ძროხა ჩვენ გვაძლევს რძეს.»"
+  },
+  {
+   "ka": "საღამოს ცხელ ჩაის ვსვამთ.",
+   "tr": "сагхамос цхэл чаис всвамт.",
+   "ru": "вечером мы пьём горячий чай",
+   "status": "✔п",
+   "source": "საღამოს ← src/Trale/Lessons/GeorgianFutureTense/questions4.json ; ცხელ ← geofl.ge (текст) ; ჩაის ← src/Trale/Lessons/GeorgianMyDay/questions2.json ; ვსვამთ ← verbs.json: სვამს · present · мы"
+  },
+  {
+   "ka": "წავალთ",
+   "tr": "ц’авалт",
+   "ru": "пойдём",
+   "status": "✔",
+   "source": "verbs.json: მიდის · future · мы ; src/Trale/Lessons/GeorgianConditionals/questions2.json (+3) ; [Tatoeba #7749944](https://tatoeba.org/en/sentences/show/7749944): «წავალთ თქვენთან ერთად.»"
+  },
+  {
+   "ka": "დგება",
+   "tr": "дгэба",
+   "ru": "встаёт",
+   "status": "✔",
+   "source": "[Tatoeba #8463688](https://tatoeba.org/en/sentences/show/8463688): «ზაფხულში მზე დგება ადრე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ვსვამთ",
+   "tr": "всвамт",
+   "ru": "мы пьём",
+   "status": "✔¹",
+   "source": "verbs.json: სვამს · present · мы"
+  },
+  {
+   "ka": "ვართ",
+   "tr": "варт",
+   "ru": "мы есть",
+   "status": "✔",
+   "source": "verbs.json: არის · present · мы ; src/Trale/Lessons/GeorgianPresentTense/questions.json (+3) ; [Tatoeba #11444532](https://tatoeba.org/en/sentences/show/11444532): «მარტო ვართ.»"
+  },
+  {
+   "ka": "მაჩვენა",
+   "tr": "мачвэна",
+   "ru": "он показал мне",
+   "status": "✔¹",
+   "source": "[Tatoeba #8482759](https://tatoeba.org/en/sentences/show/8482759): «ტომა მაჩვენა მე წერილი მერისგან.»"
+  },
+  {
+   "ka": "დავბრუნდები",
+   "tr": "давбрундэби",
+   "ru": "вернусь",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianFutureTense/questions4.json (+2) ; [Tatoeba #7749807](https://tatoeba.org/en/sentences/show/7749807): «დავბრუნდები.»"
+  },
+  {
+   "ka": "დავლიე",
+   "tr": "давлиэ",
+   "ru": "я выпил",
+   "status": "✔",
+   "source": "verbs.json: სვამს · aorist · я ; src/Trale/Lessons/GeorgianAorist/questions6.json (+2)"
+  },
+  {
+   "ka": "როცა ბავშვი ვიყავი, ძაღლი მყავდა.",
+   "tr": "роца бавшви викъави, дзагхли мкъавда.",
+   "ru": "когда я была маленькой, у меня была собака",
+   "status": "✔п",
+   "source": "როცა ← [Tatoeba #13048523](https://tatoeba.org/en/sentences/show/13048523) ; ბავშვი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions21.json ; ვიყავი ← verbs.json: არის · aorist · я ; ძაღლი ← src/Trale/Lessons/GeorgianAdjectives/questions5.json ; მყ…"
+  },
+  {
+   "ka": "ქუჩაში მივდიოდი",
+   "tr": "",
+   "ru": "я шёл по улице",
+   "status": "✔п",
+   "source": "см. ka-check-b1/17.10.tsv (раздел 14.3)"
+  },
+  {
+   "ka": "წვიმა დაიწყო",
+   "tr": "",
+   "ru": "начался дождь",
+   "status": "✔п",
+   "source": "см. ka-check-b1/17.10.tsv (раздел 14.3)"
+  },
+  {
+   "ka": "კაფეში შევედი",
+   "tr": "",
+   "ru": "я зашёл в кафе",
+   "status": "✔п",
+   "source": "см. ka-check-b1/17.10.tsv (раздел 14.3)"
+  },
+  {
+   "ka": "ჩაი დავლიე",
+   "tr": "",
+   "ru": "я выпил чай",
+   "status": "✔п",
+   "source": "см. ka-check-b1/17.10.tsv (раздел 14.3)"
+  },
+  {
+   "ka": "კატას თევზი მოსწონს",
+   "tr": "",
+   "ru": "коту нравится рыба",
+   "status": "✔п",
+   "source": "см. ka-check-b1/17.10.tsv (раздел 14.3)"
+  },
+  {
+   "ka": "რას იზამდი?",
+   "tr": "",
+   "ru": "что бы ты сделал?",
+   "status": "✔п",
+   "source": "см. ka-check-b1/17.10.tsv (раздел 14.3)"
+  },
+  {
+   "ka": "ჩაი გინდა?",
+   "tr": "",
+   "ru": "хочешь чаю?",
+   "status": "✔п",
+   "source": "см. ka-check-b1/17.10.tsv (раздел 14.3)"
+  },
+  {
+   "ka": "კი, მადლობა",
+   "tr": "",
+   "ru": "да, спасибо",
+   "status": "✔п",
+   "source": "см. ka-check-b1/17.10.tsv (раздел 14.3)"
+  }
+ ]
+}
