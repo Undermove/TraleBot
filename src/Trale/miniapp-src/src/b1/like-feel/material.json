@@ -1,0 +1,590 @@
+{
+ "from": "b1-plan.md, раздел 17.5 (like-feel), с учётом «Проверки 20.12» (ka-check-b1/17.5.tsv: გცხელა снят — не брать; «დაძინება მინდა» → «მინდა დავიძინო»). repo — цитаты Tatoeba из столбца источников и строки репозитория (копией). compose — составные фразы модуля (⚑): каждое слово из rows или repo.",
+ "rows": [
+  {
+   "ka": "როგორ ხარ?",
+   "ru": "как ты?",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions7.json (+5) ; [Tatoeba #698756](https://tatoeba.org/en/sentences/show/698756): «როგორ ხარ?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "კარგად ვარ",
+   "ru": "я в порядке",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPlansDoctor/questions5.json ; [Tatoeba #8460241](https://tatoeba.org/en/sentences/show/8460241): «კარგად ვარ.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ცუდად ვარ",
+   "ru": "мне плохо",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მცივა",
+   "ru": "мне холодно",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianVerbClasses/questions3.json ; [Tatoeba #502686](https://tatoeba.org/en/sentences/show/502686): «მცივა. შეიძლება ფანჯარა დავხურო?»"
+  },
+  {
+   "ka": "გცივა",
+   "ru": "тебе холодно",
+   "status": "✔¹",
+   "source": "[Tatoeba #8477028](https://tatoeba.org/en/sentences/show/8477028): «არ გცივა შენ?»"
+  },
+  {
+   "ka": "სცივა",
+   "ru": "ему холодно",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გცივა?",
+   "ru": "тебе холодно?",
+   "status": "✔¹",
+   "source": "[Tatoeba #8477028](https://tatoeba.org/en/sentences/show/8477028): «არ გცივა შენ?»"
+  },
+  {
+   "ka": "მცხელა",
+   "ru": "мне жарко",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "სცხელა",
+   "ru": "ему жарко",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მწყურია",
+   "ru": "я хочу пить",
+   "status": "✔¹",
+   "source": "[Tatoeba #13939817](https://tatoeba.org/en/sentences/show/13939817): «მწყურია.»"
+  },
+  {
+   "ka": "გწყურია",
+   "ru": "ты хочешь пить",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "სწყურია",
+   "ru": "он хочет пить",
+   "status": "✔¹",
+   "source": "en.wiktionary.org/wiki/სწყურია («to be thirsty»)"
+  },
+  {
+   "ka": "მშია",
+   "ru": "я голоден",
+   "status": "✔",
+   "source": "verbs.json: შია · present · я ; src/Trale/Lessons/GeorgianPronounDeclension/questions5.json (+2) ; [Tatoeba #9547971](https://tatoeba.org/en/sentences/show/9547971): «მე მშია!»"
+  },
+  {
+   "ka": "გშია",
+   "ru": "ты голоден",
+   "status": "✔",
+   "source": "verbs.json: შია · present · ты ; src/Trale/Lessons/GeorgianVerbClasses/questions3.json ; [Tatoeba #3747064](https://tatoeba.org/en/sentences/show/3747064): «გშია.»"
+  },
+  {
+   "ka": "შია",
+   "ru": "он голоден",
+   "status": "✔¹",
+   "source": "verbs.json: შია · present · он"
+  },
+  {
+   "ka": "გშია?",
+   "ru": "ты голоден?",
+   "status": "✔",
+   "source": "verbs.json: შია · present · ты ; src/Trale/Lessons/GeorgianVerbClasses/questions3.json ; [Tatoeba #3747064](https://tatoeba.org/en/sentences/show/3747064): «გშია.»"
+  },
+  {
+   "ka": "მეძინება",
+   "ru": "я хочу спать",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "გეძინება",
+   "ru": "ты хочешь спать",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ეძინება",
+   "ru": "он хочет спать",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "მეზარება",
+   "ru": "мне лень",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "გეზარება",
+   "ru": "тебе лень",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "მიხარია",
+   "ru": "я рад",
+   "status": "✔",
+   "source": "[Tatoeba #8460232](https://tatoeba.org/en/sentences/show/8460232): «მიხარია შენი დანახვა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "გიხარია",
+   "ru": "ты рад",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "უხარია",
+   "ru": "он рад",
+   "status": "✔",
+   "source": "en.wiktionary.org/wiki/უხარია («to be happy because of something») ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ძალიან მიხარია",
+   "ru": "я очень рад",
+   "status": "✔п",
+   "source": "ძალიან ← src/Trale/Lessons/GeorgianPastWeekend/questions11.json ; მიხარია ← [Tatoeba #8460232](https://tatoeba.org/en/sentences/show/8460232)"
+  },
+  {
+   "ka": "მეშინია",
+   "ru": "мне страшно",
+   "status": "✔",
+   "source": "verbs.json: ეშინია · present · я ; [Tatoeba #8190492](https://tatoeba.org/en/sentences/show/8190492): «კოვზების მეშინია.»"
+  },
+  {
+   "ka": "გეშინია",
+   "ru": "тебе страшно",
+   "status": "✔",
+   "source": "verbs.json: ეშინია · present · ты ; src/Trale/Lessons/GeorgianConditionals/questions2.json (в составе фразы) ; [Tatoeba #8459940](https://tatoeba.org/en/sentences/show/8459940): «გეშინია?»"
+  },
+  {
+   "ka": "ეშინია",
+   "ru": "ему страшно",
+   "status": "✔",
+   "source": "verbs.json: ეშინია · present · он ; src/Trale/Lessons/GeorgianCases/questions3.json (+1) ; [Tatoeba #8482736](https://tatoeba.org/en/sentences/show/8482736): «მას ეშინია.»"
+  },
+  {
+   "ka": "არ მეშინია",
+   "ru": "мне не страшно",
+   "status": "✔п",
+   "source": "არ ← src/Trale/Lessons/GeorgianConditionals/questions2.json ; მეშინია ← verbs.json: ეშინია · present · я"
+  },
+  {
+   "ka": "მეცინება",
+   "ru": "мне смешно",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "მომბეზრდა",
+   "ru": "мне надоело",
+   "status": "✔¹",
+   "source": "[Tatoeba #8478962](https://tatoeba.org/en/sentences/show/8478962): «მე მომბეზრდა ტელევიზორის ყურება.»"
+  },
+  {
+   "ka": "დავიღალე",
+   "ru": "я устал",
+   "status": "✔",
+   "source": "[Tatoeba #13938292](https://tatoeba.org/en/sentences/show/13938292): «ცოტა დავიღალე.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "დაიღალე",
+   "ru": "ты устал",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json (в составе фразы) ; [Tatoeba #8459991](https://tatoeba.org/en/sentences/show/8459991): «დაიღალე?»"
+  },
+  {
+   "ka": "დაღლილი ვარ",
+   "ru": "я устал",
+   "status": "✔п",
+   "source": "დაღლილი ← src/Trale/Lessons/GeorgianPresentTense/questions5.json ; ვარ ← verbs.json: არის · present · я"
+  },
+  {
+   "ka": "ცივა",
+   "ru": "холодно",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPostpositions/questions.json ; [Tatoeba #3662958](https://tatoeba.org/en/sentences/show/3662958): «ცივა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ცხელა",
+   "ru": "жарко",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPronounDeclension/questions5.json ; [Tatoeba #8468176](https://tatoeba.org/en/sentences/show/8468176): «ცხელა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "აქ ყოველთვის ცივა",
+   "ru": "здесь всегда холодно",
+   "status": "✔¹",
+   "source": "[Tatoeba #13900388](https://tatoeba.org/en/sentences/show/13900388): «აქ ყოველთვის ცივა.»"
+  },
+  {
+   "ka": "ძაღლი მშიერია",
+   "ru": "собака голодная",
+   "status": "✔¹",
+   "source": "[Tatoeba #10361951](https://tatoeba.org/en/sentences/show/10361951): «ძაღლი მშიერია.»"
+  },
+  {
+   "ka": "მშიერი",
+   "ru": "голодный",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json (в составе фразы) ; [Tatoeba #8450652](https://tatoeba.org/en/sentences/show/8450652): «მშიერი?» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ცივა, ქურთუკი ჩაიცვი",
+   "ru": "холодно, надень куртку",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "ქურთუკი ჩაიცვი",
+   "ru": "надень куртку",
+   "status": "✔п",
+   "source": "ქურთუკი ← src/Trale/Lessons/GeorgianConditionals/questions.json ; ჩაიცვი ← verbs.json: იცვამს · aorist · ты"
+  },
+  {
+   "ka": "ქურთუკი",
+   "ru": "куртка",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json (в составе фразы) ; [Tatoeba #8466808](https://tatoeba.org/en/sentences/show/8466808): «მე მომწონს ეს ქურთუკი.»"
+  },
+  {
+   "ka": "წყალი",
+   "ru": "вода",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions29.json (+6) ; [Tatoeba #8491407](https://tatoeba.org/en/sentences/show/8491407): «წყალი!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "წყალი დალიე",
+   "ru": "выпей воды",
+   "status": "✔п",
+   "source": "წყალი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions29.json ; დალიე ← verbs.json: სვამს · aorist · ты"
+  },
+  {
+   "ka": "დალიე",
+   "ru": "выпей",
+   "status": "✔",
+   "source": "verbs.json: სვამს · aorist · ты ; src/Trale/Lessons/GeorgianPastYesterday/questions13.json (+1) ; [Tatoeba #13350684](https://tatoeba.org/en/sentences/show/13350684): «მეგონა, ორი ჭიქაღა დალიე.»"
+  },
+  {
+   "ka": "ჭამე",
+   "ru": "ешь",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json ; [Tatoeba #13938290](https://tatoeba.org/en/sentences/show/13938290): «რა ჭამე?»"
+  },
+  {
+   "ka": "თუ მშიერი ხარ, ჭამე",
+   "ru": "если голоден, ешь",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "დაისვენე",
+   "ru": "отдохни",
+   "status": "✔",
+   "source": "verbs.json: ისვენებს · aorist · ты ; src/Trale/Lessons/GeorgianConditionals/questions.json ; [Tatoeba #8464080](https://tatoeba.org/en/sentences/show/8464080): «დაისვენე!»"
+  },
+  {
+   "ka": "თუ დაიღალე, დაისვენე",
+   "ru": "если устал, отдохни",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianConditionals/questions.json"
+  },
+  {
+   "ka": "დაიძინე",
+   "ru": "поспи, ложись спать",
+   "status": "✔¹",
+   "source": "verbs.json: იძინებს · aorist · ты"
+  },
+  {
+   "ka": "ფანჯარა გააღე",
+   "ru": "открой окно",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPlansRequests/questions15.json (+1)"
+  },
+  {
+   "ka": "ფანჯარა დახურე",
+   "ru": "закрой окно",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianPlansRequests/questions14.json (+1)"
+  },
+  {
+   "ka": "წყალი გინდა?",
+   "ru": "хочешь воды?",
+   "status": "✔п",
+   "source": "წყალი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions29.json ; გინდა ← verbs.json: უნდა · present · ты"
+  },
+  {
+   "ka": "ჩაი გინდა?",
+   "ru": "хочешь чаю?",
+   "status": "✔п",
+   "source": "ჩაი ← src/Trale/Lessons/GeorgianAdjectives/questions2.json ; გინდა ← verbs.json: უნდა · present · ты"
+  },
+  {
+   "ka": "საბანი",
+   "ru": "одеяло",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ცხელი ჩაი",
+   "ru": "горячий чай",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianVocabCafe/questions6.json"
+  },
+  {
+   "ka": "ცხელი",
+   "ru": "горячий",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAdjectives/questions.json (+5) ; [Tatoeba #8467188](https://tatoeba.org/en/sentences/show/8467188): «ამინდი იყო ცხელი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ნაყინი",
+   "ru": "мороженое",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianCases/questions3.json (в составе фразы) ; [Tatoeba #9080799](https://tatoeba.org/en/sentences/show/9080799): «მინდა ნაყინი შევჭამო.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ცუდად ვარ, ექიმი მჭირდება",
+   "ru": "мне плохо, нужен врач",
+   "status": "✔¹",
+   "source": "geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "სამწუხაროდ",
+   "ru": "к сожалению",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPlansTomorrow/questions12.json ; [Tatoeba #8090904](https://tatoeba.org/en/sentences/show/8090904): «სამწუხაროდ, ფული არ მაქვს.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "არაფერი",
+   "ru": "ничего",
+   "status": "✔",
+   "source": "план A2 (past-yesterday): [Tatoeba #8475448](https://tatoeba.org/en/sentences/show/8475448): «ვფიცავ, რომ არაფერი არ ვიცი.» ; [Tatoeba #8459757](https://tatoeba.org/en/sentences/show/8459757): «არაფერი.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ცოტა",
+   "ru": "немного",
+   "status": "✔",
+   "source": "[Tatoeba #8479254](https://tatoeba.org/en/sentences/show/8479254): «ცოტა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ცოტა მცივა",
+   "ru": "мне немного холодно",
+   "status": "✔п",
+   "source": "ცოტა ← [Tatoeba #8479254](https://tatoeba.org/en/sentences/show/8479254) ; მცივა ← src/Trale/Lessons/GeorgianVerbClasses/questions3.json"
+  },
+  {
+   "ka": "ძალიან მცივა",
+   "ru": "мне очень холодно",
+   "status": "✔п",
+   "source": "ძალიან ← src/Trale/Lessons/GeorgianPastWeekend/questions11.json ; მცივა ← src/Trale/Lessons/GeorgianVerbClasses/questions3.json"
+  },
+  {
+   "ka": "ძალიან მცხელა",
+   "ru": "мне очень жарко",
+   "status": "✔п",
+   "source": "см. ka-check-b1"
+  },
+  {
+   "ka": "ძალიან მშია",
+   "ru": "я очень голоден",
+   "status": "✔п",
+   "source": "ძალიან ← src/Trale/Lessons/GeorgianPastWeekend/questions11.json ; მშია ← verbs.json: შია · present · я"
+  },
+  {
+   "ka": "მოიცადე",
+   "ru": "подожди",
+   "status": "✔",
+   "source": "verbs.json: იცდის · aorist · ты ; [Tatoeba #8457812](https://tatoeba.org/en/sentences/show/8457812): «მოიცადე!»"
+  },
+  {
+   "ka": "ახლავე",
+   "ru": "сейчас же",
+   "status": "✔",
+   "source": "[Tatoeba #8459612](https://tatoeba.org/en/sentences/show/8459612): «წადი შენს ოთახში ახლავე!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მადლობა",
+   "ru": "спасибо",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianAlphabetFull/questions3.json (+7) ; [Tatoeba #2791827](https://tatoeba.org/en/sentences/show/2791827): «მადლობა!» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "არ ინერვიულო",
+   "ru": "не волнуйся",
+   "status": "✔¹",
+   "source": "[Tatoeba #7749988](https://tatoeba.org/en/sentences/show/7749988): «არ ინერვიულო შედეგებზე.»"
+  },
+  {
+   "ka": "ყველაფერი კარგად იქნება",
+   "ru": "всё будет хорошо",
+   "status": "✔",
+   "source": "[Tatoeba #8516404](https://tatoeba.org/en/sentences/show/8516404): «ვფიქრობ, ყველაფერი კარგად იქნება.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "ცხელა.",
+   "ru": "жарко",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPronounDeclension/questions5.json ; [Tatoeba #8468176](https://tatoeba.org/en/sentences/show/8468176): «ცხელა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მწყურია.",
+   "ru": "я хочу пить",
+   "status": "✔¹",
+   "source": "[Tatoeba #13939817](https://tatoeba.org/en/sentences/show/13939817): «მწყურია.»"
+  },
+  {
+   "ka": "გწყურიათ",
+   "ru": "вы хотите пить",
+   "status": "✔¹",
+   "source": "[Tatoeba #11248494](https://tatoeba.org/en/sentences/show/11248494): «გწყურიათ.»"
+  },
+  {
+   "ka": "ვეღარ მძინავს",
+   "ru": "больше не могу спать",
+   "status": "✔¹",
+   "source": "[Tatoeba #7749942](https://tatoeba.org/en/sentences/show/7749942): «ვეღარ მძინავს.»"
+  },
+  {
+   "ka": "დაძინება გინდა?",
+   "ru": "хочешь спать?",
+   "status": "✔п",
+   "source": "დაძინება ← [Tatoeba #8478561](https://tatoeba.org/en/sentences/show/8478561) ; გინდა ← verbs.json: უნდა · present · ты"
+  },
+  {
+   "ka": "მინდა დავიძინო",
+   "ru": "хочу спать",
+   "status": "✔п",
+   "source": "დაძინება ← [Tatoeba #8478561](https://tatoeba.org/en/sentences/show/8478561) ; მინდა ← verbs.json: უნდა · present · я ; ka-check-b1/17.5.tsv: REPLACE «დაძინება მინდა» → «მინდა დავიძინო»"
+  },
+  {
+   "ka": "ამინდი იყო ცხელი",
+   "ru": "погода была жаркая",
+   "status": "✔¹",
+   "source": "[Tatoeba #8467188](https://tatoeba.org/en/sentences/show/8467188): «ამინდი იყო ცხელი.»"
+  },
+  {
+   "ka": "წყალი ძალიან ცხელია",
+   "ru": "вода очень горячая",
+   "status": "✔¹",
+   "source": "[Tatoeba #7749907](https://tatoeba.org/en/sentences/show/7749907): «წყალი ძალიან ცხელია.»"
+  },
+  {
+   "ka": "ნუ ჭამ!",
+   "ru": "не ешь!",
+   "status": "✔¹",
+   "source": "src/Trale/Lessons/GeorgianImperative/questions2.json (+2)"
+  },
+  {
+   "ka": "ჩაიცვი",
+   "ru": "надень",
+   "status": "✔",
+   "source": "verbs.json: იცვამს · aorist · ты ; src/Trale/Lessons/GeorgianConditionals/questions.json (в составе фразы)"
+  },
+  {
+   "ka": "კი, მადლობა",
+   "ru": "да, спасибо",
+   "status": "✔п",
+   "source": "კი ← src/Trale/Lessons/GeorgianAlphabetProgressive/questions23.json ; მადლობა ← src/Trale/Lessons/GeorgianAlphabetFull/questions3.json"
+  },
+  {
+   "ka": "მიხარია შენი დანახვა",
+   "ru": "рад тебя видеть",
+   "status": "✔¹",
+   "source": "[Tatoeba #8460232](https://tatoeba.org/en/sentences/show/8460232): «მიხარია შენი დანახვა.»"
+  },
+  {
+   "ka": "თავი მტკივა",
+   "ru": "болит голова",
+   "status": "✔",
+   "source": "src/Trale/Lessons/GeorgianPlansDoctor/questions.json (+2) ; [Tatoeba #12617409](https://tatoeba.org/en/sentences/show/12617409): «თავი მტკივა.» ; geofl.ge (описание уровней)"
+  },
+  {
+   "ka": "მტკივა",
+   "ru": "у меня болит",
+   "status": "✔",
+   "source": "verbs.json: სტკივა · present · я ; src/Trale/Lessons/GeorgianPlansDoctor/questions3.json (+5) ; [Tatoeba #12617409](https://tatoeba.org/en/sentences/show/12617409): «თავი მტკივა.»"
+  },
+  {
+   "ka": "მცივა. შეიძლება ფანჯარა დავხურო?",
+   "ru": "мне холодно, можно закрыть окно?",
+   "status": "✔¹",
+   "source": "[Tatoeba #502686](https://tatoeba.org/en/sentences/show/502686): «მცივა. შეიძლება ფანჯარა დავხურო?»"
+  },
+  {
+   "ka": "არ გცივა შენ?",
+   "ru": "тебе не холодно?",
+   "status": "✔¹",
+   "source": "[Tatoeba #8477028](https://tatoeba.org/en/sentences/show/8477028): «არ გცივა შენ?»"
+  }
+ ],
+ "repo": [
+  {
+   "ka": "ცოტა დავიღალე.",
+   "ru": "я немного устал",
+   "status": "✔",
+   "source": "[Tatoeba #13938292](https://tatoeba.org/en/sentences/show/13938292) — цитата из столбца «источник» таблицы 17.5"
+  },
+  {
+   "ka": "მე მომბეზრდა ტელევიზორის ყურება.",
+   "ru": "мне надоело смотреть телевизор",
+   "status": "✔",
+   "source": "[Tatoeba #8478962](https://tatoeba.org/en/sentences/show/8478962) — цитата из столбца «источник» таблицы 17.5"
+  },
+  {
+   "ka": "მინდა ნაყინი შევჭამო.",
+   "ru": "хочу съесть мороженое",
+   "status": "✔",
+   "source": "[Tatoeba #9080799](https://tatoeba.org/en/sentences/show/9080799) — цитата из столбца «источник» таблицы 17.5"
+  },
+  {
+   "ka": "მე მშია!",
+   "ru": "я голоден!",
+   "status": "✔",
+   "source": "[Tatoeba #9547971](https://tatoeba.org/en/sentences/show/9547971) — цитата из столбца «источник» таблицы 17.5"
+  },
+  {
+   "ka": "მას ეშინია.",
+   "ru": "ему страшно",
+   "status": "✔",
+   "source": "[Tatoeba #8482736](https://tatoeba.org/en/sentences/show/8482736) — цитата из столбца «источник» таблицы 17.5"
+  },
+  {
+   "ka": "გეშინია?",
+   "ru": "тебе страшно?",
+   "status": "✔",
+   "source": "[Tatoeba #8459940](https://tatoeba.org/en/sentences/show/8459940) — цитата из столбца «источник» таблицы 17.5"
+  },
+  {
+   "ka": "დაიღალე?",
+   "ru": "ты устал?",
+   "status": "✔",
+   "source": "[Tatoeba #8459991](https://tatoeba.org/en/sentences/show/8459991) — цитата из столбца «источник» таблицы 17.5"
+  },
+  {
+   "ka": "აქ ძალიან ცხელა",
+   "ru": "здесь очень жарко",
+   "status": "✔п",
+   "source": "b1-plan.md, раздел 17, «Проверка 20.12, модули 2–9»: «тебе жарко?» → აქ ძალიან ცხელა"
+  },
+  {
+   "ka": "კი",
+   "ru": "да",
+   "status": "repo",
+   "source": "src/Trale/Lessons/GeorgianAlphabetProgressive/questions23.json"
+  },
+  {
+   "ka": "მე",
+   "ru": "я",
+   "status": "repo",
+   "source": "src/Trale/Lessons/* («მე აივანზე ვარ.»)"
+  }
+ ],
+ "compose": []
+}

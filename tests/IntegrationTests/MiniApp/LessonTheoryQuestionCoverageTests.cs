@@ -53,6 +53,7 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         "before-child",
         "before-suddenly",
         "like-taste",
+        "like-feel",
         "like-gift"
     };
 
