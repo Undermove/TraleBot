@@ -175,7 +175,7 @@ export const WRITES: Record<string, WriteOpts> = {
 }
 
 /* ═════════ Уроки: три части по пять ═════════ */
-// разминка из «Если…» (if-then); пока её нет в сборке — «Ответь по-доброму» из «Как ты?»
+// разминка из «Если…» (if-then); запасной вариант — «Ответь по-доброму» из «Как ты?»
 const fromIfThen = () => recall.use('if-then.mustLevel', { rounds: 2, ask: 'must' }, recall.use('like-feel.kindLevel', { rounds: 2, mode: 'pick', pool: ['mtsiva', 'mtskhela', 'mshia'] }))
 
 const PLAN: LessonFactory[] = [
