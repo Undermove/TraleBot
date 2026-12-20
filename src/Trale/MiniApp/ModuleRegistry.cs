@@ -46,7 +46,7 @@ public static class ModuleRegistry
     };
 
     /// <summary>
-    /// Модули A2, вписанные заранее (план A2, раздел 14.3). Здесь <c>MaxLessons</c> — потолок, а не обещание:
+    /// Модули A2 и B1, вписанные заранее (план A2, раздел 14.3; план B1, раздел 15). Здесь <c>MaxLessons</c> — потолок, а не обещание:
     /// модуль существует, только когда в его папке лежат файлы вопросов, и уроков в нём столько, сколько
     /// файлов идёт подряд с первого (questions.json, questions2.json, questions3.json, …).
     /// Папки нет или она пуста — модуля нет: ни в <see cref="Get"/>, ни в <see cref="AllModuleIds"/>,
@@ -64,6 +64,16 @@ public static class ModuleRegistry
         new("plans-requests", "Lessons/GeorgianPlansRequests", 15),
         new("plans-directions", "Lessons/GeorgianPlansDirections", 15),
         new("plans-doctor", "Lessons/GeorgianPlansDoctor", 15),
+        // Модули B1, вписанные заранее (план B1, раздел 15). Живут по тем же правилам, что и A2 выше.
+        new("before-child", "Lessons/GeorgianBeforeChild", 15),
+        new("before-suddenly", "Lessons/GeorgianBeforeSuddenly", 15),
+        new("before-road", "Lessons/GeorgianBeforeRoad", 15),
+        new("like-taste", "Lessons/GeorgianLikeTaste", 15),
+        new("like-feel", "Lessons/GeorgianLikeFeel", 15),
+        new("like-gift", "Lessons/GeorgianLikeGift", 15),
+        new("if-then", "Lessons/GeorgianIfThen", 15),
+        new("if-dream", "Lessons/GeorgianIfDream", 15),
+        new("if-why", "Lessons/GeorgianIfWhy", 15),
     ];
 
     private static readonly FrozenDictionary<string, ModuleDefinition> Modules =

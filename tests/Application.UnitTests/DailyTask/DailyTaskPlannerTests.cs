@@ -316,11 +316,19 @@ public class CoursePlannerTests
         "city-home", "past-yesterday", "past-who", "past-weekend", "plans-tomorrow", "plans-requests", "plans-directions", "plans-doctor"
     ];
 
+    private static readonly string[] B1 =
+    [
+        "before-child", "before-suddenly", "before-road", "like-taste", "like-feel", "like-gift", "if-then", "if-dream", "if-why"
+    ];
+
+    /// <summary>All modules written in ahead of time, A2 then B1, in course order.</summary>
+    private static readonly string[] AheadOfTime = [.. A2, .. B1];
+
     [Test]
     public void A_module_without_lessons_is_never_offered()
     {
-        // The A2 modules stand in the course order ahead of time; until one is built it has no lessons.
-        List<CourseModule> catalog = [Module("city-food", 2), .. A2.Select(id => Module(id, 0)), Module("pronouns", 3)];
+        // The A2 and B1 modules stand in the course order ahead of time; until one is built it has no lessons.
+        List<CourseModule> catalog = [Module("city-food", 2), .. AheadOfTime.Select(id => Module(id, 0)), Module("pronouns", 3)];
 
         var next = CoursePlanner.Next(catalog, Done(("city-food", [1, 2])), new Dictionary<string, string>())!;
 
@@ -331,26 +339,26 @@ public class CoursePlannerTests
     [Test]
     public void Nothing_is_offered_when_only_modules_without_lessons_are_left()
     {
-        List<CourseModule> catalog = [Module("city-food", 2), .. A2.Select(id => Module(id, 0))];
+        List<CourseModule> catalog = [Module("city-food", 2), .. AheadOfTime.Select(id => Module(id, 0))];
 
         CoursePlanner.Next(catalog, Done(("city-food", [1, 2])), new Dictionary<string, string>()).ShouldBeNull();
     }
 
     [Test]
-    public void The_A2_modules_follow_the_city_in_course_order_once_they_have_lessons()
+    public void The_A2_then_B1_modules_follow_the_city_in_course_order_once_they_have_lessons()
     {
         // Catalog order is deliberately not the course order: the planner walks its own.
         List<CourseModule> catalog =
-            [Module("pronouns", 3), .. A2.AsEnumerable().Reverse().Select(id => Module(id, 15)), Module("city-food", 2)];
+            [Module("pronouns", 3), .. AheadOfTime.AsEnumerable().Reverse().Select(id => Module(id, 15)), Module("city-food", 2)];
         var done = Done(("city-food", [1, 2]));
         var walked = new List<string>();
 
-        while (CoursePlanner.Next(catalog, done, new Dictionary<string, string>()) is { } next && walked.Count < 10)
+        while (CoursePlanner.Next(catalog, done, new Dictionary<string, string>()) is { } next && walked.Count < 30)
         {
             walked.Add(next.ModuleId!);
             done[next.ModuleId!] = catalog.First(m => m.Id == next.ModuleId).Lessons.Select(l => l.Id).ToArray();
         }
 
-        walked.ShouldBe([.. A2, "pronouns"]);
+        walked.ShouldBe([.. A2, .. B1, "pronouns"]);
     }
 }

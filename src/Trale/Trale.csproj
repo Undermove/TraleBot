@@ -127,6 +127,17 @@
       <Content Update="Lessons\GeorgianPlans*\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
+      <!-- B1: модули «Раньше» (GeorgianBefore…), «Нравится» (GeorgianLike…) и «Если» (GeorgianIf…) одной маской
+           на группу, чтобы новый модуль не правил этот файл. Пока папок нет, маски ничего не находят. -->
+      <Content Update="Lessons\GeorgianBefore*\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <Content Update="Lessons\GeorgianLike*\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <Content Update="Lessons\GeorgianIf*\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
       <Content Update="Lessons\GeorgianPostpositions\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>

@@ -3,7 +3,8 @@ using Trale.MiniApp;
 
 namespace Infrastructure.UnitTests.MiniApp;
 
-// The A2 modules are written into the registries ahead of time (plan A2, section 14.3). Such a module
+// The A2 and B1 modules are written into the registries ahead of time (plan A2, section 14.3; plan B1,
+// section 15). Such a module
 // exists for the learner only while it has lessons: a description in MiniAppContentProvider.<Module>.cs
 // and a questions file in its Lessons folder. These tests need no edits when a module gets built.
 public class ModulesByLessonFilesTests
@@ -12,6 +13,14 @@ public class ModulesByLessonFilesTests
     [
         "city-home", "past-yesterday", "past-who", "past-weekend", "plans-tomorrow", "plans-requests", "plans-directions", "plans-doctor"
     ];
+
+    private static readonly string[] B1 =
+    [
+        "before-child", "before-suddenly", "before-road", "like-taste", "like-feel", "like-gift", "if-then", "if-dream", "if-why"
+    ];
+
+    /// <summary>All modules written in ahead of time, A2 then B1, in course order.</summary>
+    private static readonly string[] AheadOfTime = [.. A2, .. B1];
 
     private static readonly MiniAppContentProvider Content = new();
 
@@ -39,10 +48,10 @@ public class ModulesByLessonFilesTests
     }
 
     [Test]
-    public void All_A2_lesson_file_modules_are_registered_ahead_in_course_order() =>
-        ModuleRegistry.LessonFileModuleIds.ShouldBe(A2);
+    public void All_A2_and_B1_lesson_file_modules_are_registered_ahead_in_course_order() =>
+        ModuleRegistry.LessonFileModuleIds.ShouldBe(AheadOfTime);
 
-    [TestCaseSource(nameof(A2))]
+    [TestCaseSource(nameof(AheadOfTime))]
     public void A_module_shows_exactly_the_lessons_that_have_questions(string moduleId)
     {
         var withQuestions = ModuleRegistry.Get(moduleId)?.MaxLessons ?? 0;
@@ -52,7 +61,7 @@ public class ModulesByLessonFilesTests
             $"«{moduleId}»: the lessons in MiniAppContentProvider and the questions files in its Lessons folder must match");
     }
 
-    [TestCaseSource(nameof(A2))]
+    [TestCaseSource(nameof(AheadOfTime))]
     public void A_module_without_lesson_files_does_not_exist_for_the_learner(string moduleId)
     {
         if (ModuleRegistry.Get(moduleId) != null)
@@ -84,7 +93,7 @@ public class ModulesByLessonFilesTests
         {
             var registry = ModuleRegistry.Resolve(root);
 
-            registry.Keys.Intersect(A2).ShouldBeEmpty();
+            registry.Keys.Intersect(AheadOfTime).ShouldBeEmpty();
             registry["city"].ShouldBe(new ModuleDefinition("city", "Lessons/GeorgianCity", 15));
             registry["city-food"].MaxLessons.ShouldBe(15);
         }
@@ -103,7 +112,7 @@ public class ModulesByLessonFilesTests
             var registry = ModuleRegistry.Resolve(root);
 
             registry["past-yesterday"].ShouldBe(new ModuleDefinition("past-yesterday", "Lessons/GeorgianPastYesterday", 3));
-            registry.Keys.Intersect(A2).ShouldBe(["past-yesterday"]);
+            registry.Keys.Intersect(AheadOfTime).ShouldBe(["past-yesterday"]);
 
             var catalog = MiniAppContentProvider.OnlyBuilt(
                 [Module("city-food", 15), Module("past-yesterday", 15), Module("past-who", 15)], registry.GetValueOrDefault);
