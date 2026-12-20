@@ -136,7 +136,11 @@ export function withPassedExams(o: LineOverrides, passed: Record<string, string>
 }
 
 /** «Рубеж B1» открывается, когда готовы все девять модулей B1 (без soon и с уроками): экзамен берёт задания из каждого. */
-export const B1_EXAM_READY = B1_MODULES.every((m) => !m.soon && m.lessons > 0)
+export const B1_EXAM_READY = B1_MODULES.every((m) => !m.soon && m.lessons > 0) || b1ForTest()
+/** Тест экзамена B1 (?playwright=1&examb1=1) открывает рубеж, пока не влиты все модули B1. */
+function b1ForTest(): boolean {
+  try { const q = new URLSearchParams(globalThis.location?.search ?? ''); return q.get('playwright') === '1' && q.get('examb1') === '1' } catch { return false }
+}
 /** Рубежи, которые уже можно сдавать: у их арок на карте есть кнопка. Остальные экзамены ещё готовятся. */
 export const OPEN_EXAMS: readonly string[] = ['A1', 'A2', ...(B1_EXAM_READY ? ['B1'] : [])]
 
