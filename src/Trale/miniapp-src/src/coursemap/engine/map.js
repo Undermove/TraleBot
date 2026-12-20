@@ -408,7 +408,8 @@ function paintGoal() {
   const e = exams.find((n) => !n.d.passed);
   if (!e) { goal.innerHTML = 'все рубежи <b>сданы</b>'; return; }
   const k = toExam(L, e.code), open = stations.some((n) => n.lvl === e.lvl && isOpen(n));
-  goal.innerHTML = !open ? (exams[e.lvl - 1] ? `рубеж <b>${exams[e.lvl - 1].code}</b> сдан` : `дальше — рубеж <b>${e.code}</b>`) : k ? `до рубежа ${e.code} — <b>${k}</b> ${plural(k)}` : examOpen(e.d) ? `станции пройдены — сдай <b>рубеж ${e.code}</b>` : `станции до рубежа ${e.code} пройдены`;
+  // уровень без своих уроков (B2) ещё строится: «скоро»
+  goal.innerHTML = !open ? (exams[e.lvl - 1] ? `рубеж <b>${exams[e.lvl - 1].code}</b> сдан${e.code === 'B2' ? ' · <b>B2</b> скоро' : ''}` : `дальше — рубеж <b>${e.code}</b>`) : k ? `до рубежа ${e.code} — <b>${k}</b> ${plural(k)}` : examOpen(e.d) ? `станции пройдены — сдай <b>рубеж ${e.code}</b>` : `станции до рубежа ${e.code} пройдены`;
 }
 paintGoal();
 
@@ -421,7 +422,7 @@ const PEEK = 46;
 const PLACE = { A1: 'Дальше Тбилиси: большой город и метро', A2: 'Дальше Мцхета и Кутаиси: старые столицы', B1: 'Дальше горы: сванские башни и перевалы', B2: 'Казбеги: конец линии, выше только горы' };
 const SAY = { read: ['Читаю', 'вывески и меню без переводчика'], meet: ['Знакомлюсь', 'и называю цены без запинки'], day: ['Рассказываю', 'про своё утро по-грузински'] };
 // how long the exam of an arch takes — under its button
-const EXAM_TIME = { A1: 'около 10 минут', A2: 'около 25 минут' };
+const EXAM_TIME = { A1: 'около 10 минут', A2: 'около 25 минут', B1: 'около 35 минут' };
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const words = (acc, rest) => `<span class="cm-acc">${acc}</span> ${rest}`;
 const times = (k) => `${k} ${k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14) ? 'раза' : 'раз'}`;

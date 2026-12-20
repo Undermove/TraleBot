@@ -44,7 +44,7 @@ export interface ExamFinishDto { passed: boolean; xpEarned: number; progress: Pr
 export interface ExamSaveDto extends ExamFinishDto { finished: boolean }
 /** pass-part — только у экзамена по частям: сдать текущую часть (или первую несданную). */
 export type ExamDevAction = 'reset-attempts' | 'pass' | 'reset-pass' | 'pass-part'
-export type ExamCode = 'A1' | 'A2'
+export type ExamCode = 'A1' | 'A2' | 'B1'
 
 async function json<T>(resp: Response): Promise<T> {
   if (!resp.ok) throw new ApiError(resp.status, await resp.text().catch(() => ''))

@@ -97,6 +97,7 @@ export default function CourseLevels({ course, hasAccess, navigate, onPaywall }:
             <span className="cl-pc">
               {l.achieved ? <>✓<small>уровень пройден</small></>
                 : l.awaitsExam ? <small data-testid={`level-awaits-exam-${l.def.code}`}>ступени пройдены —<br />сдай рубеж</small>
+                : l.def.steps.every((s) => s.ids.length === 0) && !l.done ? <small data-testid={`level-soon-${l.def.code}`}>скоро</small>
                 : l.done ? <>{pct(l.done, l.total)}%<small>ещё {lessonsWord(l.total - l.done)}</small></>
                 : <small>{lessonsWord(l.total)}</small>}
             </span>
@@ -112,9 +113,9 @@ export default function CourseLevels({ course, hasAccess, navigate, onPaywall }:
                 onOpen={openModule} onStep={() => { appEvents.tap(`step-${s.def.code}`); setSheet({ kind: 'step', step: s }) }} />
             ))}
             {/* Рубеж стоит на границе уровней: после последней ступени своего уровня. Открыт всегда, без условий. */}
-            {(l.def.code === 'A1' || l.def.code === 'A2') && OPEN_EXAMS.includes(l.def.code) && (
+            {(l.def.code === 'A1' || l.def.code === 'A2' || l.def.code === 'B1') && OPEN_EXAMS.includes(l.def.code) && (
               <ExamCard code={l.def.code} passedAt={course.passedExams[l.def.code] ?? null}
-                onOpen={() => { const code = l.def.code as 'A1' | 'A2'; appEvents.tap(`exam-${code.toLowerCase()}`); navigate({ kind: 'exam', code }) }} />
+                onOpen={() => { const code = l.def.code as 'A1' | 'A2' | 'B1'; appEvents.tap(`exam-${code.toLowerCase()}`); navigate({ kind: 'exam', code }) }} />
             )}
           </div>
         </section>
@@ -191,6 +192,7 @@ function StepBlock({ step: s, nextId, hasAccess, onOpen, onStep }: { step: StepS
 const EXAM_LINE: Record<string, string> = {
   A1: 'экзамен по всему, что выше · 30 заданий',
   A2: 'слушаю, читаю, пишу, говорю · 56 заданий',
+  B1: 'неделя у Нино в деревне · 60 заданий',
 }
 
 /** Карточка экзамена-рубежа — та же, что стояла в прежнем списке курса после «Моего дня». */
