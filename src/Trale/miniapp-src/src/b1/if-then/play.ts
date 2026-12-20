@@ -248,7 +248,8 @@ export const mustLevel = (kit: Kit) => (stage: HTMLElement, o: MustOpts, done: (
     st.round = r; st.need = d.key
     root.dataset.need = d.key
     const preStamp = ask !== 'mix' && !o.build ? d.stamp : null
-    card.className = `it-card s-${d.stamp}`
+    // в «надо или можно» цвет карточки не подсказывает: он появляется вместе с печатью
+    card.className = ask === 'mix' ? 'it-card' : `it-card s-${d.stamp}`
     card.innerHTML = `<span class="it-cic">${kit.IC(String(W(d.key).ic))}</span><div class="it-ctx"><div class="it-cue2">${cue(d)}</div><div class="it-line" lang="ka">${line(d, preStamp, null)}</div></div>`
     if (o.ear) {
       card.querySelector<HTMLElement>('.it-ear')!.onclick = () => kit.say(d.key)
@@ -282,6 +283,7 @@ export const mustLevel = (kit: Kit) => (stage: HTMLElement, o: MustOpts, done: (
       const s = b.dataset.s as Stamp
       if (s !== d.stamp) { wrong(b, `«${W(d.key).ru}» — это ${STAMP_RU[d.stamp]}: ${ka(STAMP_KA[d.stamp])}`); return }
       fx.drop(); haptic('snap'); kit.tone(180, 0.08, 'square', 0.05)
+      card.classList.add(`s-${s}`)
       card.querySelector('.it-line')!.innerHTML = line(d, s, null)
       card.querySelector('.it-st')?.classList.add('thump')
       busy = true; later(() => { busy = false; formTray(d, s) }, 380)
@@ -336,12 +338,13 @@ export const mustLevel = (kit: Kit) => (stage: HTMLElement, o: MustOpts, done: (
     card.querySelector('.it-line')!.innerHTML = line(d, d.stamp, d.form, d.pre ? [d.pre] : [])
     card.querySelector('.it-cue2')!.innerHTML = `<span class="it-cuetx">${W(d.key).ru}</span><small class="it-tr">${cyr(W(d.key).ka)}</small>`
     card.classList.add('ok'); fx.ok(); haptic('good'); kit.say(d.key); burst(card, 8)
-    n++; streak++; score()
+    streak++; score()
     if (streak > 0 && streak % 3 === 0) { card.insertAdjacentHTML('beforeend', `<span class="it-gold">${ART.can_all}</span>`); kit.tone(784, 0.2, 'triangle', 0.05); later(() => kit.tone(1046, 0.3, 'triangle', 0.05), 140) }
     // дело летит в план, часы идут
     await kit.wait(1100); if (!alive) return
     const slotEl = plan.querySelector<HTMLElement>(`.it-slotd[data-i="${r}"]`)!
     slotEl.innerHTML = kit.IC(String(W(d.key).ic)); slotEl.classList.add('got', `s-${d.stamp}`)
+    n++; score()
     hour++; plan.querySelector('.it-clock b')!.textContent = `${hour}:00`
     plan.querySelector<SVGElement>('.it-hh')!.style.transform = `rotate(${(hour - 9) * 30}deg)`
     kit.tone(1320, 0.04, 'square', 0.02)

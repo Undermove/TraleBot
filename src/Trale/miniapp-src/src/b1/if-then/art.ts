@@ -113,10 +113,14 @@ const MUST = art('must', shadow(32, 60, 14) + `<path d="M30 60V40h4v20z" fill="u
 const MUST_NOT = withBadge(MUST.replace('data-art="it-must"', 'data-art="it-must_not"'), `<path d="M10 6l44 44" stroke="#2A1F18" stroke-width="5" stroke-linecap="round"/>`)
 const VASE = art('vase', shadow(26, 60, 16) + `<path d="M18 26q-6 14 2 30h14q8-16 2-30q-2-4 2-8H16q4 4 2 8z" fill="url(#it-blue)" stroke="#0F3C74" stroke-width="1.4" stroke-linejoin="round"/><path d="M19 38q8 3 16 0" stroke="#fff" stroke-width="2" opacity=".6"/>` +
   `<path d="M24 18q-4-8 2-12M30 18q2-9 8-10" stroke="#3E8E41" stroke-width="2" fill="none"/><circle cx="26" cy="6" r="3.4" fill="#F5B820"/><circle cx="38" cy="8" r="3.4" fill="#E01A3C"/>` + catHead(48, 36, 0.8) + `<path d="M40 44q-6 0-8-4" stroke="#8A8A94" stroke-width="4" stroke-linecap="round" fill="none"/>`)
+// реквизит мультиков: без кота (кот в мультике свой, живой)
+const VASE_P = art('vase_p', shadow(26, 60, 16) + `<path d="M18 26q-6 14 2 30h14q8-16 2-30q-2-4 2-8H16q4 4 2 8z" fill="url(#it-blue)" stroke="#0F3C74" stroke-width="1.4" stroke-linejoin="round"/><path d="M19 38q8 3 16 0" stroke="#fff" stroke-width="2" opacity=".6"/>` +
+  `<path d="M24 18q-4-8 2-12M30 18q2-9 8-10" stroke="#3E8E41" stroke-width="2" fill="none"/><circle cx="26" cy="6" r="3.4" fill="#F5B820"/><circle cx="38" cy="8" r="3.4" fill="#E01A3C"/>`)
 const ROOF_SNOW = art('roof_snow', shadow(32, 60, 26) + `<path d="M10 58V34h44v24z" fill="url(#it-wall)" stroke="#A88350" stroke-width="1.3"/><path d="M4 36l28-22 28 22z" fill="url(#it-roof)" stroke="#8A2C18" stroke-width="1.3" stroke-linejoin="round"/>` +
   `<path d="M6 34q8-6 12-8t14-10q10 6 14 9t14 9q-6 3-10 0t-10 2q-4-4-10-1t-12-1q-6 3-12 0z" fill="#fff" stroke="#9CC4EE" stroke-width="1.2"/>` +
   `<path d="M26 44h10v8H26z" fill="url(#it-glass)" stroke="#8A5424" stroke-width="1.2"/><path d="M48 8v18M44 26h8l-1 6h-6z" stroke="#5A3212" stroke-width="2.2" fill="url(#it-steel)"/>` + flakes([[12, 10], [56, 40]]))
 const MAY = art('may', shadow(32, 60, 20) + door(true) + `<path d="M26 36l5 5 9-10" stroke="#3E8E41" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`)
+const DOOR_P = art('door_p', shadow(32, 60, 20) + door(false))
 const MAY_GO = art('may_go', shadow(32, 60, 20) + door(false) + catHead(22, 46, 0.9) + `<circle cx="44" cy="16" r="8" fill="#FFFDF6" stroke="#6A3FB8" stroke-width="1.6"/><path d="M41.4 14q0-3 2.6-3t2.6 2.6q0 1.6-1.6 2.4t-1 2" stroke="#6A3FB8" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="44.2" cy="20.6" r="1.1" fill="#6A3FB8"/>`)
 const MAY_SEE = art('may_see', shadow(32, 60, 22) + `<g stroke="#2A1F18" stroke-width="1.4"><rect x="10" y="26" width="18" height="24" rx="8" fill="url(#it-blue)"/><rect x="36" y="26" width="18" height="24" rx="8" fill="url(#it-blue)"/><rect x="26" y="30" width="12" height="8" rx="3" fill="url(#it-steel)"/></g>` +
   `<circle cx="19" cy="44" r="6" fill="url(#it-glass)" stroke="#0F3C74" stroke-width="1.3"/><circle cx="45" cy="44" r="6" fill="url(#it-glass)" stroke="#0F3C74" stroke-width="1.3"/>` + gloss('M16 42l2-2M42 42l2-2', 1.6, 0.9) + `<path d="M14 26v-6h8v6M42 26v-6h8v6" fill="url(#it-blue)" stroke="#2A1F18" stroke-width="1.2"/>`)
@@ -142,7 +146,7 @@ export const ART: Record<string, string> = {
   stroll: BASE_ICONS.walk, call_me: CALL_ME, tell: TELL, call_you: CALL_YOU, help: PR.damekhmare, take: PR.aighe,
   stay_home: STAY_HOME, meet: PT.pt_meet, cook_for: COOK_FOR, metro_go: METRO_GO, buy: PR.iqide, can_all: CAN_ALL, letter_me: PT.pt_letter_f,
   // надо: предметы «Завтра» (A2) — дело как есть
-  must: MUST, must_not: MUST_NOT, vase: VASE, roof_snow: ROOF_SNOW, sleep_early: SLEEP_EARLY,
+  must: MUST, must_not: MUST_NOT, vase: VASE, vase_p: VASE_P, door_p: DOOR_P, roof_snow: ROOF_SNOW, sleep_early: SLEEP_EARLY,
   d_go: PT.pt_steps, d_go_you: withBadge(PT.pt_steps, youB), d_go_he: withBadge(PT.pt_steps, heB),
   d_buy: PT.pt_bag, d_call: PT.pt_handset, d_rest: PT.pt_chair, d_learn: PT.pt_book, d_cook: PT.pt_pot, d_drink: PT.pt_cup, d_eat: PT.pt_meal, d_work: PT.pt_tasks,
   want_eat: withBadge(PT.pt_meal, WANT_BADGE), want_learn: withBadge(PT.pt_book, WANT_BADGE), want_see: withBadge(MAY_SEE, WANT_BADGE),

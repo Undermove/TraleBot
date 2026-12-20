@@ -65,7 +65,7 @@ const EP_MUST: EpisodeDef = {
   },
 }
 const EP_NOT: EpisodeDef = {
-  title: 'Не надо', cat: { x: 58 }, props: [{ id: 'vase', ic: 'vase', x: 38, y: 12, w: 80 }],
+  title: 'Не надо', cat: { x: 58 }, props: [{ id: 'vase', ic: 'vase_p', x: 38, y: 12, w: 80 }],
   async run(a) {
     a.at(14); a.word('უნდა', 'надо', 'unda'); await a.wait(900)
     a.cat('happy', 'hop'); a.catSay('?'); await a.wait(800)
@@ -77,7 +77,7 @@ const EP_NOT: EpisodeDef = {
   },
 }
 const EP_MAY: EpisodeDef = {
-  title: 'Можно?', cat: { x: 30 }, props: [{ id: 'door', ic: 'may_go', x: 56, y: 12, w: 80 }, { id: 'open', ic: 'may', x: 56, y: 12, w: 80, off: true }],
+  title: 'Можно?', cat: { x: 30 }, props: [{ id: 'door', ic: 'door_p', x: 56, y: 12, w: 80 }, { id: 'open', ic: 'may', x: 56, y: 12, w: 80, off: true }],
   async run(a) {
     a.at(84); a.cat('happy', 'sit'); a.catSay('შეიძლება?', 'q_may'); await a.wait(1400)
     await a.tap('door', 'Кот просится в дверь. Нажми — пусть войдёт')
