@@ -30,8 +30,8 @@ vi.mock('../api', () => ({
 const api = vi.mocked(mocked)
 
 const SEVEN = ['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor']
-// модули на общем наборе: «Дом и адрес» (A2.1, третий «Города») и семь модулей A2.2–A2.3
-const KIT = ['city-home', ...SEVEN]
+// модули на общем наборе: «Дом и адрес» и «Что лучше?» (A2.1, третий и четвёртый «Города») и семь модулей A2.2–A2.3
+const KIT = ['city-home', 'city-compare', ...SEVEN]
 const lessons = (n: number) => Array.from({ length: n }, (_, i) => ({ id: i + 1, title: `Урок ${i + 1}`, short: '', theory: { title: '', goal: '', blocks: [] } }))
 const mod = (id: string, n: number) => ({ id, title: id, emoji: '', description: '', lessons: lessons(n) }) as unknown as ModuleDto
 const catalogOf = (mods: ModuleDto[]) => ({ botUsername: 'TraleBot', miniAppEnabled: true, modules: mods }) as unknown as CatalogDto
@@ -40,7 +40,7 @@ const OLD = LEVELS.flatMap((l) => l.steps.flatMap((s) => [...s.ids, ...(s.old ??
 describe('реестры: модули A2 на общем наборе вписаны заранее', () => {
   it('порядок курса и описания', () => {
     expect(A2_MODULE_IDS).toEqual(KIT)
-    expect(COURSE_ORDER.slice(-17, -9)).toEqual(KIT)
+    expect(COURSE_ORDER.slice(-18, -9)).toEqual(KIT)
     for (const m of A2_MODULES) {
       expect(m.parts).toHaveLength(3)
       expect(MODULE_SECTIONS[m.id].map((s) => s.from)).toEqual([1, 6, 11])

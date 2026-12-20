@@ -4,6 +4,7 @@ import { CITY_LESSONS, mountCity } from '../city/engine'
 import { gameLessonFinished, gameLessonPlayed, useGameLessonEvents } from '../analytics/useGameLessonEvents'
 import type { GameEngine, MountOpts } from './types'
 import { META as cityHome } from '../a2/city-home/meta'
+import { META as cityCompare } from '../a2/city-compare/meta'
 import { META as pastYesterday } from '../a2/past-yesterday/meta'
 import { META as pastWho } from '../a2/past-who/meta'
 import { META as pastWeekend } from '../a2/past-weekend/meta'
@@ -50,6 +51,7 @@ export const GAME_MODULES: Record<string, GameModuleEntry> = {
   city: { lessons: CITY_LESSONS, mount: city('city'), className: 'city' },
   'city-food': { lessons: CITY_LESSONS, mount: city('city-food'), className: 'city' },
   'city-home': { lessons: cityHome.lessons, load: () => import('../a2/city-home/engine') },
+  'city-compare': { lessons: cityCompare.lessons, load: () => import('../a2/city-compare/engine') },
   'past-yesterday': { lessons: pastYesterday.lessons, load: () => import('../a2/past-yesterday/engine') },
   'past-who': { lessons: pastWho.lessons, load: () => import('../a2/past-who/engine') },
   'past-weekend': { lessons: pastWeekend.lessons, load: () => import('../a2/past-weekend/engine') },
