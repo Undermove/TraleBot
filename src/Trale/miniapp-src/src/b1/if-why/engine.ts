@@ -81,6 +81,8 @@ const EP_THINK: EpisodeDef = {
 const many = <T,>(pool: T[], n: number): T[] => { const d = kit.deck(pool); return Array.from({ length: n }, () => d()) }
 // «потому что» или «поэтому»: на карточке фраза, мостик спрятан
 const GLUE_ZONES = { l: { cap: 'потому что', ka: 'იმიტომ, რომ' }, r: { cap: 'поэтому', ka: 'ამიტომ' } }
+/** «Нажми — услышишь» с длинными фразами: своя плотная сетка 2×2 (класс снимается после шага). */
+const learn = (keys: string[]): Step => Object.assign((s: HTMLElement, d: () => void) => { s.classList.add('iw-learn'); S.learnRow(keys)(s, () => { s.classList.remove('iw-learn'); d() }) }, { mech: 'learnRow' }) as Step
 const GLUE_CHAINS = CHAINS.filter((c) => c.parts.length === 3 && (c.glue === 'because' || c.glue === 'so') && c.parts[1] !== 'იმიტომ რომ')
 const glueCards = (n: number): SortCard[] => many(GLUE_CHAINS, n).map((c) => ({
   frame: `${c.parts[0]} … ${c.parts[2]}`, ru: '', side: c.glue === 'because' ? 'l' : 'r',
@@ -151,7 +153,7 @@ export const WRITES: Record<string, WriteOpts> = {
     topic: 'Почему? Ответь коту', ask: 'ratom', pics: ['f_hot', 'f_tired'], min: 2,
     need: [{ label: 'потому что: იმიტომ რომ', hasAny: ['იმიტომ'] }, { label: 'почему: жарко, холодно, устал…', hasAny: STATES, count: 2 }],
     rules: rules(['ფანჯარა გავაღე იმიტომ რომ მცხელა', 'მინდა დავიძინო იმიტომ რომ დავიღალე']),
-    bank: ['იმიტომ', 'რომ', 'ფანჯარა', 'გავაღე', 'მინდა', 'დავიძინო', 'მცხელა', 'მცივა', 'დავიღალე'],
+    bank: ['იმიტომ', 'რომ', 'ფანჯარა', 'გავაღე', 'მინდა', 'დავიძინო', 'მცხელა', 'მცივა', 'დავიღალე'], fold: true,
   },
   to: {
     topic: 'Зачем? Расскажи коту', ask: 'ratom', pics: ['ka_book', 'shop_jacket', 'early'], min: 3,
@@ -188,20 +190,20 @@ const PLAN: LessonFactory[] = [
   () => ({ act: 0, title: 'Потому что', sub: 'რადგან · იმიტომ რომ', levels: [
     { review: true, name: 'Спор с котом: повтори', run: argue({ rounds: 2, kinds: ['why'], part: 1 }) },
     { name: 'Цепочка: потому что', run: chain({ links: 3, glue: ['because'], hint: true }) },
-    { name: 'Так как, добрый, устал', run: S.learnRow(['radgan', 'p_kind', 'r_tired', 'r_hungry']) },
+    { name: 'Так как, добрый, устал', run: learn(['radgan', 'p_kind', 'r_tired', 'r_hungry']) },
     { name: 'История «Кот и сыр»', run: S.storyListen(STORY.cheese, 1, STORY_QS.cheese[1]!) },
   ], end: { big: 'იმიტომ, რომ მშია', text: 'Кот съел сыр, потому что голоден. Так как — რადგან.', items: kit.items(['radgan', 'p_kind', 'r_tired', 'r_hungry']) } }),
 
   () => ({ act: 0, title: 'Поэтому', sub: 'ამიტომ', levels: [
     { review: true, name: 'Из «Как ты?»: позаботься', run: recall.use('like-feel.cozyLevel', { needs: 2, who: 'me', pool: ['tsiva', 'mtsiva', 'mtskhela'] }) },
-    { name: 'Поэтому', run: S.learnRow(['amitom', 'tsiva_amitom', 'p_cold_home']) },
+    { name: 'Поэтому', run: learn(['amitom', 'tsiva_amitom', 'p_cold_home']) },
     { name: 'Цепочка: поэтому', run: chain({ links: 3, glue: ['so'], hint: true }) },
     { name: 'Потому что или поэтому', run: S.sortRounds({ cards: glueCards(5), zones: GLUE_ZONES, intro: 'Сначала дело, потом причина — «потому что», влево. Сначала причина — «поэтому», вправо' }) },
   ], end: { big: 'ცივა, ამიტომ…', text: 'Поэтому — ამიტომ: сначала причина, потом что из неё вышло. Холодно, поэтому мы дома.', items: kit.items(['amitom', 'tsiva_amitom', 'p_cold_home']) } }),
 
   () => ({ act: 0, title: 'Прав или нет', sub: 'მართალი ხარ · არ ვეთანხმები', levels: [
     { review: true, name: 'Потому что или поэтому: повтори', run: S.sortRounds({ cards: glueCards(4), zones: GLUE_ZONES, intro: '«Потому что» — влево, «поэтому» — вправо' }) },
-    { name: 'Ты прав, согласен, не согласен', run: S.learnRow(['martali_khar', 'vetankhmebi', 'ar_vetankhmebi', 'zustad']) },
+    { name: 'Ты прав, согласен, не согласен', run: learn(['martali_khar', 'vetankhmebi', 'ar_vetankhmebi', 'zustad']) },
     { name: 'Спор с котом: прав или нет', run: argue({ rounds: 4, kinds: ['stance'], part: 1, hint: true }) },
     { name: 'Пишу сам: почему?', run: S.writeLevel(WRITES.why) },
   ], end: { big: 'არ ვეთანხმები!', text: 'Ты прав — მართალი ხარ, согласен — ვეთანხმები, не согласен — არ ვეთანხმები.', items: kit.items(['martali_khar', 'vetankhmebi', 'ar_vetankhmebi']) } }),
@@ -209,7 +211,7 @@ const PLAN: LessonFactory[] = [
   () => ({ act: 0, title: 'Потому что и поэтому', sub: 'финал части', levels: [
     { review: true, name: 'Спор с котом', run: argue({ rounds: 3, kinds: ['why', 'stance'], part: 1 }) },
     { name: 'Цепочка на слух', run: chain({ links: 4, glue: ['because', 'so'], ear: true }) },
-    { name: 'Да, но… хотя… всё равно', run: S.learnRow(['ki_magram', 'tumca', 'mainc', 'ra_tkma_unda']) },
+    { name: 'Да, но… хотя… всё равно', run: learn(['ki_magram', 'tumca', 'mainc', 'ra_tkma_unda']) },
     { name: 'История «Холодный день»', run: S.storyListen(STORY.cold, 2, STORY_QS.cold[2]!) },
     { name: 'Всё вместе', run: kit.mix([
       chainPart({ links: 3, glue: ['because', 'so'], rounds: 1 }),
@@ -229,14 +231,14 @@ const PLAN: LessonFactory[] = [
 
   () => ({ act: 1, title: 'Учу, чтобы говорить', sub: 'ქართულს ვსწავლობ, რომ…', levels: [
     { review: true, name: 'Спор с котом: зачем?', run: argue({ rounds: 2, kinds: ['why'], part: 2 }) },
-    { name: 'Учу, купил, лёг, открыл', run: S.learnRow(['p_learn_talk', 'p_book', 'p_early', 'p_window_air']) },
+    { name: 'Учу, купил, лёг, открыл', run: learn(['p_learn_talk', 'p_book', 'p_early', 'p_window_air']) },
     { name: 'Цепочка: чтобы', run: chain({ links: 3, glue: ['to'] }) },
     { name: 'История «Зачем?»', run: S.storyListen(STORY.learn, 3, STORY_QS.learn[3]!) },
   ], end: { big: 'ქართულს ვსწავლობ, რომ ქართველებს ვესაუბრო', text: 'Учу грузинский, чтобы говорить с грузинами.', items: kit.items(['p_learn_talk']) } }),
 
   () => ({ act: 1, title: 'Пойду или чтобы пошёл', sub: 'წავალ · რომ წავიდე', levels: [
     { review: true, name: 'Цепочка: повтори', run: chain({ links: 3, glue: ['to'], rounds: 2 }) },
-    { name: 'Позвони, поеду, тихо', run: S.learnRow(['p_call_tell', 'p_town_jacket', 'p_quiet', 'tsaval']) },
+    { name: 'Позвони, поеду, тихо', run: learn(['p_call_tell', 'p_town_jacket', 'p_quiet', 'tsaval']) },
     { name: 'Спор с котом: собери довод', run: argue({ rounds: 3, mode: 'build', part: 2, hint: true }) },
     { name: 'Пойду или чтобы пошёл', run: S.sortRounds({ cards: formCards(6), zones: FORM_ZONES, intro: '«Пойду, куплю» — влево. «Чтобы пошёл, чтобы купил» — вправо' }) },
   ], end: { big: 'რომ ქურთუკი ვიყიდო', text: 'После რომ — ვიყიდო, წავიდე: «чтобы купил», «чтобы пошёл».', items: kit.items(['p_town_jacket']) } }),
@@ -279,14 +281,14 @@ const PLAN: LessonFactory[] = [
 
   () => ({ act: 2, title: 'Я знал, что…', sub: 'ვიცი, რომ', levels: [
     { review: true, name: 'Цепочка: думаю, что…', run: chain({ links: 3, glue: ['that'] }) },
-    { name: 'Знаю, знал, не знал, думал', run: S.learnRow(['vitsi_rom', 'p_knew', 'p_didnt_know', 'p_thought_alone']) },
+    { name: 'Знаю, знал, не знал, думал', run: learn(['vitsi_rom', 'p_knew', 'p_didnt_know', 'p_thought_alone']) },
     { name: 'История «Кто съел ужин?»', run: S.storyListen(STORY.dinner, 5, STORY_QS.dinner[5]!) },
     { name: 'Цепочка подлиннее', run: chain({ links: 4, glue: ['that'] }) },
   ], end: { big: 'ვიცი, რომ…', text: 'Я знаю, что — ვიცი, რომ. Я знал, что это ошибка — მე ვიცოდი, რომ ეს შეცდომაა.', items: kit.items(['vitsi_rom', 'p_knew']) } }),
 
   () => ({ act: 2, title: 'Который и где', sub: 'რომელიც · სადაც', levels: [
     { review: true, name: 'Спор с котом: прав или нет', run: argue({ rounds: 2, kinds: ['stance'], part: 3 }) },
-    { name: 'Который, где, то, что', run: S.learnRow(['romelits', 'p_chicken', 'sadats', 'p_house']) },
+    { name: 'Который, где, то, что', run: learn(['romelits', 'p_chicken', 'sadats', 'p_house']) },
     { name: 'Цепочка: который и где', run: chain({ links: 3, glue: ['which'], hint: true }) },
     { name: 'Спор с котом: собери довод', run: argue({ rounds: 3, mode: 'build', part: 3 }) },
   ], end: { big: 'ეს ის სახლია, სადაც…', text: 'Который — რომელიც, где — სადაც, то, что — ის, რაც.', items: kit.items(['romelits', 'sadats', 'is_rats']) } }),

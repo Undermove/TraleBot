@@ -40,6 +40,22 @@
 .md .iw-tile.used { visibility: hidden; }
 .md .iw-tile:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 
+/* Низкие экраны: стол уступает место плиткам */
+@media (max-height: 640px) {
+  .md .iw-table, .md .stage.fill > .iw-table { min-height: 84px; }
+  .md .stage.iw-ch-stage, .md.lk .stage.fill.iw-ch-stage { gap: 4px; }
+  .md .iw-goal { padding: 3px 8px 3px 4px; }
+  .md .iw-goal .t { font-size: 13px; }
+  .md .iw-say { width: 28px; height: 28px; }
+  .md .iw-strip { gap: 3px; min-height: 28px; }
+  .md .iw-slot { min-height: 24px; padding: 1px 5px; }
+  .md .iw-slot .w { font-size: 12.5px; }
+  .md .iw-tray { gap: 4px; padding: 4px; }
+  .md .iw-tile { min-height: 34px; padding: 2px 8px; }
+  .md .iw-tile b { font-size: 13.5px; }
+  .md .iw-tile small { font-size: 9px; line-height: 1; }
+}
+
 /* ═════ «Спор с котом» ═════ */
 .md .stage.iw-ar-stage, .md.lk .stage.fill.iw-ar-stage { display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
 .md .iw-arena, .md .stage.fill > .iw-arena { position: relative; flex: 1 1 0; min-height: 200px; max-height: 420px; border-radius: 16px; overflow: hidden; border: 2px solid var(--ink);
@@ -113,4 +129,16 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .md .iw-saw .plank, .md .iw-saw .blk, .md .iw-bub.pop, .md .iw-pic.pop, .md .iw-slot.got { transition: none; animation: none; }
+}
+
+/* Длинные фразы в «Нажми — услышишь»: сетка 2×2, картинка слева, текст плотнее — влезает без прокрутки */
+.md .iw-learn .learn { grid-template-columns: 1fr 1fr; gap: 6px; }
+.md .iw-learn .lcard { min-height: 0; padding: 6px 6px 8px; gap: 2px; }
+.md .iw-learn .lcard .ic svg { width: 40px; height: 40px; }
+.md .iw-learn .lcard .ka { font-size: 15px; line-height: 1.15; }
+.md .iw-learn .lcard .tr { font-size: 11px; line-height: 1.15; }
+.md .iw-learn .lcard .ru { font-size: 12px; line-height: 1.15; }
+@media (max-height: 620px) {
+  .md .iw-learn .lcard .ic svg { width: 30px; height: 30px; }
+  .md .iw-learn .lcard .ka { font-size: 13px; }
 }
