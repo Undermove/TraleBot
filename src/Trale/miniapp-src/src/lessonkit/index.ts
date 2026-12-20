@@ -7,3 +7,8 @@ export type * from './types'
 export type { ModuleMeta } from './meta'
 export { timeBadge, timed, photo } from './timeBadge'
 export type { TimeKind } from './timeBadge'
+// B1: истории на слух, «Пишу сам», клавиатура, голосовое
+export { shelfOf, VOICE_NAME, whoIcon, puppet, estimateTiming } from './story'
+export { checkWrite, matchCount, wordsOf, writtenOf } from './write'
+export { kbd, KA_LETTERS } from './keyboard'
+export { voiceMsg } from './voice'

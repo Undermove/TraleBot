@@ -1,4 +1,5 @@
 // @ts-nocheck — финал-разговор перенесён из city/engine.ts; правила разбора передаёт модуль. Подписи — в types.ts.
+import { kbd as makeKbd } from './keyboard'
 /* Финал модуля (урок 15): Нино спрашивает, ученик отвечает плитками (с ловушками) или пишет сам; в конце —
    разбор по одной фразе и диплом «Теперь умею». Без «жизней»: ошибки видны только в разборе. */
 
@@ -7,7 +8,8 @@ export function installTalk(k) {
   const say = key => k.say(key)
 
   /** Каркас разбора: исправления по словарю FIX модуля + его тематические проверки. */
-  function review(text, { fix = {}, ru: RU = {}, verbs = [], topics: TOPIC = {}, checks = [], praise = 'Всё получилось.', verbsHint } = {}) {
+  // soft (B1): незнакомое слово (нет ни в ru, ни в fix) не ругаем — пишем «это слово я не знаю — проверь сам», балл не снимаем
+  function review(text, { fix = {}, ru: RU = {}, verbs = [], topics: TOPIC = {}, checks = [], praise = 'Всё получилось.', verbsHint, soft = false } = {}) {
     const sentences = text.split(/[.!?\n]+/).map(s => s.trim()).filter(Boolean)
     if (!sentences.length) return [$(`<div class="coach">Ответов нет — вернись и собери хотя бы одну фразу.</div>`)]
     const cards = [], topics = new Set(); let good = 0
@@ -21,17 +23,20 @@ export function installTalk(k) {
       // проверки модуля видят слова фразы и могут заменить слово в out и дописать объяснение
       checks.forEach(c => c(words, out, fixes, topics))
       // одно слово — ещё не ответ: нужна целая фраза
-      const kind = fixes.length ? 'fix' : words.length > 1 && (verb || !verbs.length) ? 'ok' : 'unk'
+      const unknown = soft ? words.filter(w => !(w in RU) && !fix[w]) : []
+      const kind = fixes.length ? 'fix' : words.length > 1 && (verb || !verbs.length || unknown.length) ? 'ok' : 'unk'
       if (kind === 'ok') good++
+      const unkNote = unknown.length ? `<span class="unk">${unknown.length > 1 ? 'Эти слова я не знаю' : 'Это слово я не знаю'} — проверь сам: <b lang="ka">${unknown.join(', ')}</b></span>` : ''
       cards.push($(`<div class="rv ${kind}"><div class="src" lang="ka">${out.join(' ')}.</div><div class="ru">${ru.join(' ')}</div>
-        <div class="note">${kind === 'ok' ? 'Всё верно.' : kind === 'unk' ? (words.length < 2 ? 'Ответь целой фразой: что и что делаешь.' : (verbsHint ?? 'Не хватает слова-действия.')) : fixes.join('<br>')}</div></div>`))
+        <div class="note">${kind === 'ok' ? (unkNote ? `Ошибок по правилам нет. ${unkNote}` : 'Всё верно.') : kind === 'unk' ? (words.length < 2 ? 'Ответь целой фразой: что и что делаешь.' : (verbsHint ?? 'Не хватает слова-действия.')) : fixes.join('<br>')}</div></div>`))
     }
     const again = [...topics].map(t => TOPIC[t]).filter(Boolean)
     cards.unshift($(`<div class="coach"><b>Разбор</b><span>${good} из ${sentences.length} без ошибок.${again.length ? ` Стоит повторить: ${again.join(', ')}.` : ` ${praise}`}</span></div>`))
     return cards
   }
 
-  function talkGame({ title, sub, who, qs, ka, again, bank, final, pre = [], can = [], review: own, rules, placeholder = '' }) {
+  // kbd: 'ka' — «Написать самому» открывает грузинскую клавиатуру набора (keyboard.ts) вместо системной
+  function talkGame({ title, sub, who, qs, ka, again, bank, final, pre = [], can = [], review: own, rules, placeholder = '', kbd = null }) {
     const chat = $(`<div class="chat"><div class="chat-top"><div class="ava" lang="ka">ნ</div><div class="who">Нино<small>${who}</small></div></div></div>`)
     const answers = []
     const reviewOf = own ?? (text => review(text, rules))
@@ -58,7 +63,18 @@ export function installTalk(k) {
           row.querySelector('.send').disabled = sent || !words.length
         }
         tray.querySelectorAll('.chip').forEach(c => draggable(c, { targets: () => [ans], drop: () => { if (sent) return; words.push(c.dataset.w); fx.drop(); draw() }, tap: () => { if (sent) return; words.push(c.dataset.w); draw() } }))
-        row.querySelector('.type').onclick = () => { fx.pick(); ta.hidden = false; ans.hidden = true; tray.hidden = true; fit(); ta.focus(); ta.oninput = () => row.querySelector('.send').disabled = !ta.value.trim() }
+        let pad = null
+        row.querySelector('.type').onclick = () => {
+          fx.pick(); ta.hidden = false; ans.hidden = true; tray.hidden = true
+          if (kbd === 'ka') {
+            // своя клавиатура: системная не выезжает, поле только показывает набранное
+            ta.readOnly = true; ta.classList.add('kbd-on')
+            pad = makeKbd(stage, { tick: () => fx.tick(), onChange: v => { ta.value = v; row.querySelector('.send').disabled = !v.trim() } })
+            k.onReset(() => pad?.destroy())
+            fit(); return
+          }
+          fit(); ta.focus(); ta.oninput = () => row.querySelector('.send').disabled = !ta.value.trim()
+        }
         // ответ уходит один раз: до следующего вопроса «Отправить», плитки и поле не работают —
         // иначе второе нажатие за полсекунды перехода дублировало ответ в переписке
         const send = text => {
@@ -67,6 +83,7 @@ export function installTalk(k) {
           const b = row.querySelector('.send'); b.disabled = true; b.onclick = null
           row.querySelector('.type').disabled = true; ta.disabled = true
           tray.querySelectorAll('.chip').forEach(c => { c.disabled = true }); ans.style.pointerEvents = 'none'
+          pad?.destroy(); pad = null
           answers[i] = text; chat.append($(`<div class="msg me"><b lang="ka">${text}.</b></div>`)); tone(880, 0.06, 'sine', 0.06); haptic('pop'); done()
         }
         row.querySelector('.send').onclick = () => send(ta.hidden ? words.join(' ') : ta.value.trim().replace(/[.!?]+$/, ''))

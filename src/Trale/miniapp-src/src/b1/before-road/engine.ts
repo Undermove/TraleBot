@@ -6,13 +6,13 @@ import { META } from './meta'
 import { DATA } from './data'
 import { ART } from './art'
 import { MECHANICS } from './mechanics'
-import { STORIES } from './stories'
+import { STORIES, STORY_QS } from './stories'
 
 const kit = createKit({ module: META.id, name: META.title, words: DATA.WORDS, icons: ART })
 // свои механики на своём наборе: const albumLevel = MECHANICS.albumLevel(kit)
 void MECHANICS
-// истории: S.storyListen({ story: STORIES[0], level: 1, qs: […] }); «Пишу сам»: S.writeLevel({ … })
-void STORIES
+// истории: S.storyListen(STORIES[0], 1, STORY_QS[STORIES[0].id][1]); «Пишу сам»: S.writeLevel({ topic, ask, pics, min, need, rules })
+void STORIES; void STORY_QS
 
 /* ───────── СТРОИТЕЛЮ: уроки модуля — сюда, по порядку (15 штук, три части по 5) ─────────
    Урок — функция: ctx => ({ act, title, sub, levels, end }). Первый шаг каждого урока — разминка (review: true).

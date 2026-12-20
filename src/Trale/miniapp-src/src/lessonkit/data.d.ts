@@ -75,6 +75,8 @@ export interface StoryFrame {
   pup?: StoryPuppet
 }
 export interface StoryDef {
+  /** Свои движения сцен истории (CSS с классами .ss.on …): добавляется на страницу один раз. */
+  css?: string
   id: string
   title: string
   place: 'yard' | 'train' | 'cafe' | 'kitchen' | 'village' | 'street' | 'rain'

@@ -89,3 +89,34 @@
   .md.lk .pd-cell { height: clamp(132px, 24dvh, 210px); }
   .md.lk .pd-blister { max-width: 156px; gap: 7px; padding: 10px 9px; }
 }
+
+/* ───────── ходы мультика B1 (план B1, раздел 4.1) ───────── */
+/* a.sepia: «тогда» — кадр выцветает в сепию; «сейчас» — цвет возвращается */
+.md .reel { transition: filter .8s ease; }
+.md .reel.lk-sepia { filter: sepia(.85) saturate(.8) contrast(.95) brightness(1.02); }
+.md .reel .lk-sep-tap { position: absolute; inset: 0; z-index: 5; border: 0; padding: 0; background: transparent; cursor: pointer; }
+/* a.stretch: ручка у слова, слово растягивается в полосу */
+.md .lk-grip { display: inline-flex; gap: 3px; align-items: center; justify-content: center; margin-left: 8px; width: 48px; height: 48px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--gold-fill); box-shadow: 0 3px 0 rgb(var(--shadow) / .25); touch-action: none; vertical-align: middle; animation: lk-grip 1.2s ease-in-out infinite; }
+@keyframes lk-grip { 50% { box-shadow: 0 3px 0 rgb(var(--shadow) / .25), 0 0 0 7px rgb(245 184 32 / .4); } }
+.md .lk-grip i { width: 4px; height: 18px; border-radius: 2px; background: var(--ink); }
+.md .tword.lk-str-wait { border-style: solid; }
+.md .tword.lk-stretch { position: relative; letter-spacing: .18em; border-style: solid; border-color: var(--navy); background: linear-gradient(90deg, var(--navy-wash), #fff 50%, var(--navy-wash)); animation: lk-stretch .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+.md .tword.lk-stretch::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 6px; border-radius: 3px; background: var(--navy); transform-origin: left; animation: lk-band .7s ease both; }
+@keyframes lk-stretch { from { letter-spacing: 0; } }
+@keyframes lk-band { from { transform: scaleX(0); } }
+/* a.flash: вспышка и булавка */
+.md .tword.lk-flash { position: relative; border-style: solid; border-color: var(--ruby); background: #FFF6DA; animation: lk-flash .6s ease both; }
+@keyframes lk-flash { 0% { box-shadow: 0 0 0 0 rgb(245 184 32 / .9); transform: scale(1); } 30% { box-shadow: 0 0 0 16px rgb(245 184 32 / .35); transform: scale(1.08); } 100% { box-shadow: 0 0 0 0 rgb(245 184 32 / 0); transform: scale(1); } }
+.md .tword .lk-pin { position: absolute; right: -8px; top: -18px; width: 18px; height: 30px; background: radial-gradient(circle at 50% 28%, #FF8A96 0 6px, var(--ruby) 6px 9px, transparent 9.5px), linear-gradient(var(--ink), var(--ink)) 50% 16px / 2.5px 14px no-repeat; animation: lk-pin .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes lk-pin { from { transform: translateY(-24px) rotate(-30deg); opacity: 0; } }
+/* a.swapAt: буква меняется на другую */
+.md .tword b.lk-swap { text-decoration: underline 3px var(--ruby); text-underline-offset: 6px; }
+.md .tword b.lk-in { color: var(--ruby); animation: lk-stick-pre .38s cubic-bezier(.2, 1.6, .4, 1) both; max-width: 3em; }
+/* a.join: две половинки и место для склейки */
+.md .tword .lk-half { display: inline-block; padding: 0 2px; }
+.md .tword .lk-gap { display: inline-block; width: 46px; height: .9em; margin: 0 8px; border-radius: 10px; border: 2.5px dashed var(--ruby); align-self: center; }
+.md .tword i.lk-glue { color: var(--ruby); font-style: normal; animation: lk-stick-pre .38s cubic-bezier(.2, 1.6, .4, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .md .reel { transition: none; }
+  .md .lk-grip, .md .tword.lk-stretch, .md .tword.lk-stretch::after, .md .tword.lk-flash, .md .tword .lk-pin { animation: none; }
+}

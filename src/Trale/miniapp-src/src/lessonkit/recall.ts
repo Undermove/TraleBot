@@ -44,6 +44,35 @@ import { DATA as plansDoctor } from '../a2/plans-doctor/data'
 import { ART as plansDoctorArt } from '../a2/plans-doctor/art'
 import * as plansDoctorMech from '../a2/plans-doctor/mechanics'
 
+// Модули B1 (план B1, раздел 4.4): пока модуль строится, у него пустые слова и механики — в повторение он не попадает
+import { DATA as beforeChild } from '../b1/before-child/data'
+import { ART as beforeChildArt } from '../b1/before-child/art'
+import * as beforeChildMech from '../b1/before-child/mechanics'
+import { DATA as beforeSuddenly } from '../b1/before-suddenly/data'
+import { ART as beforeSuddenlyArt } from '../b1/before-suddenly/art'
+import * as beforeSuddenlyMech from '../b1/before-suddenly/mechanics'
+import { DATA as beforeRoad } from '../b1/before-road/data'
+import { ART as beforeRoadArt } from '../b1/before-road/art'
+import * as beforeRoadMech from '../b1/before-road/mechanics'
+import { DATA as likeTaste } from '../b1/like-taste/data'
+import { ART as likeTasteArt } from '../b1/like-taste/art'
+import * as likeTasteMech from '../b1/like-taste/mechanics'
+import { DATA as likeFeel } from '../b1/like-feel/data'
+import { ART as likeFeelArt } from '../b1/like-feel/art'
+import * as likeFeelMech from '../b1/like-feel/mechanics'
+import { DATA as likeGift } from '../b1/like-gift/data'
+import { ART as likeGiftArt } from '../b1/like-gift/art'
+import * as likeGiftMech from '../b1/like-gift/mechanics'
+import { DATA as ifThen } from '../b1/if-then/data'
+import { ART as ifThenArt } from '../b1/if-then/art'
+import * as ifThenMech from '../b1/if-then/mechanics'
+import { DATA as ifDream } from '../b1/if-dream/data'
+import { ART as ifDreamArt } from '../b1/if-dream/art'
+import * as ifDreamMech from '../b1/if-dream/mechanics'
+import { DATA as ifWhy } from '../b1/if-why/data'
+import { ART as ifWhyArt } from '../b1/if-why/art'
+import * as ifWhyMech from '../b1/if-why/mechanics'
+
 const A2 = [
   [cityHome, cityHomeArt, cityHomeMech],
   [pastYesterday, pastYesterdayArt, pastYesterdayMech],
@@ -54,10 +83,24 @@ const A2 = [
   [plansDirections, plansDirectionsArt, plansDirectionsMech],
   [plansDoctor, plansDoctorArt, plansDoctorMech],
 ]
+const B1 = [
+  [beforeChild, beforeChildArt, beforeChildMech],
+  [beforeSuddenly, beforeSuddenlyArt, beforeSuddenlyMech],
+  [beforeRoad, beforeRoadArt, beforeRoadMech],
+  [likeTaste, likeTasteArt, likeTasteMech],
+  [likeFeel, likeFeelArt, likeFeelMech],
+  [likeGift, likeGiftArt, likeGiftMech],
+  [ifThen, ifThenArt, ifThenMech],
+  [ifDream, ifDreamArt, ifDreamMech],
+  [ifWhy, ifWhyArt, ifWhyMech],
+]
+/** Модули A2 и B1 вместе: реестр слов, механик и раундов повторения. */
+const MODS = [...A2, ...B1]
 
 /** Порядок курса: повторять можно только то, что стоит раньше своего модуля. */
-export const COURSE_ORDER = ['alphabet', 'intro', 'numbers', 'my-day', 'city', 'city-food', ...A2.map(([d]) => d.id)]
+export const COURSE_ORDER = ['alphabet', 'intro', 'numbers', 'my-day', 'city', 'city-food', ...A2.map(([d]) => d.id), ...B1.map(([d]) => d.id)]
 const A1 = new Set(['alphabet', 'intro', 'numbers', 'my-day'])
+const B1_IDS = new Set(B1.map(([d]) => d.id))
 
 /** Префикс записи → папка в public/audio (если она не совпадает с префиксом). */
 export const AUDIO_DIR = { md: 'myday', intro: 'intro-story', num: 'numbers/n', abc: 'alphabet-words' }
@@ -76,14 +119,16 @@ const VOCS = {
   num: { id: 'num', words: numWords, icons: BASE_ICONS },
   abc: { id: 'abc', words: abcWords, icons: BASE_ICONS },
 }
-for (const [data, art] of A2) VOCS[data.id] = { id: data.id, words: data.WORDS, icons: { ...BASE_ICONS, ...art } }
+for (const [data, art] of MODS) VOCS[data.id] = { id: data.id, words: data.WORDS, icons: { ...BASE_ICONS, ...art } }
 /** Слова, картинки и записи модуля по префиксу ключа. */
 export const vocOf = id => VOCS[id] ?? null
 /** Для тестов и особых случаев (демо-урок, экзамен): добавить свой набор слов в реестр. */
 export const registerVoc = (id, words, icons = {}) => { VOCS[id] = { id, words, icons: { ...BASE_ICONS, ...icons } } }
 
 /** Механики модулей по имени: «past-yesterday.stampLevel». */
-export const MECHANICS = Object.fromEntries(A2.map(([d, , m]) => [d.id, m.MECHANICS ?? {}]))
+export const MECHANICS = Object.fromEntries(MODS.map(([d, , m]) => [d.id, m.MECHANICS ?? {}]))
+/** Раунды повторения модулей по id: на них стоят готовые шаги recall.pastYesterday.stamp() и т. п. */
+const MOD_RECALL = Object.fromEntries(MODS.map(([d, , m]) => [d.id, m.RECALL ?? {}]))
 export const mechanicOf = name => { const i = name.indexOf('.'); return MECHANICS[name.slice(0, i)]?.[name.slice(i + 1)] ?? null }
 
 // ───────── Колоды: тег → ключи (с префиксом), из какого модуля ─────────
@@ -107,8 +152,8 @@ export const DECKS = [
   { tag: 'food', from: 'city-food', keys: keys('city', [...Object.keys(CITY_DATA.FOOD), ...Object.keys(CITY_DATA.MARKET)]) },
   { tag: 'prices', from: 'city-food', keys: keys('city', Object.keys(CITY_DATA.NUM).map(n => 'lari_' + n)) },
 ]
-// Модули A2: теги — из поля tags слова, без него — id модуля
-for (const [data] of A2) {
+// Модули A2 и B1: теги — из поля tags слова, без него — id модуля
+for (const [data] of MODS) {
   const by = {}
   for (const [k, w] of Object.entries(data.WORDS)) for (const t of (w.tags ?? [data.id])) (by[t] ??= []).push(`${data.id}:${k}`)
   for (const [t, list] of Object.entries(by)) DECKS.push({ tag: t, from: data.id, keys: list })
@@ -122,11 +167,16 @@ const rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(se
 const today = () => { try { return window.__lkDate ?? new Date().toISOString().slice(0, 10) } catch { return '1970-01-01' } }
 const seededShuffle = (a, r) => a.map(x => [r(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1])
 
-/** Что уже пройдено к модулю id и с каким весом: прошлый модуль 40%, остальные A2 35%, A1 25%. */
+/** Что уже пройдено к модулю id и с каким весом: прошлый модуль 40%, остальные A2 35%, A1 25%.
+ *  Для модуля B1 (план B1, раздел 4.4): прошлый модуль 40%, остальные B1 30%, A2 20%, A1 10%. */
 export function pastOf(id, have = m => true) {
   const at = COURSE_ORDER.indexOf(id)
   const past = (at < 0 ? COURSE_ORDER : COURSE_ORDER.slice(0, at)).filter(have)
   const prev = [...past].reverse().find(m => !A1.has(m)) ?? null
+  if (B1_IDS.has(id)) {
+    const rest = past.filter(m => m !== prev)
+    return { past, groups: [[0.4, past.filter(m => m === prev)], [0.3, rest.filter(m => B1_IDS.has(m))], [0.2, rest.filter(m => !B1_IDS.has(m) && !A1.has(m))], [0.1, rest.filter(m => A1.has(m))]] }
+  }
   return { past, groups: [[0.4, past.filter(m => m === prev)], [0.35, past.filter(m => m !== prev && !A1.has(m))], [0.25, past.filter(m => A1.has(m))]] }
 }
 // взвешенный выбор группы; пустые группы отдают свой вес остальным
@@ -176,6 +226,12 @@ export function installRecall(k) {
       why: me ? `<b lang="ka">${A.ka}</b> — «я ${A.ru}». Про Нино было бы <b lang="ka">${A.she}</b>` : `<b lang="ka">${A.she}</b> — «она ${A.sru}». Про себя — <b lang="ka">${A.ka}</b>` } }) }
   const MORNING = ['wake', 'dress', 'coffee', 'tea', 'breakfast', 'towork']
 
+  const ready = (mod, key, mech, opts) => {
+    if (opts) return api.use(`${mod}.${mech}`, opts)
+    const R = MOD_RECALL[mod]?.[key]
+    if (!R) return api.use(`${mod}.${mech}`, {})
+    return both(mech, (s, lbl, d) => R(k.scope(mod))(s, lbl ?? (() => ''), d))
+  }
   const api = {
     use(name, opts = {}, fallback) {
       const M = mechanicOf(name), mod = name.slice(0, name.indexOf('.')), mech = name.slice(name.indexOf('.') + 1)
@@ -217,6 +273,12 @@ export function installRecall(k) {
       cheap: cityStep('cheapLevel', (b, s, o, d) => b.steps.cheapLevel(s, { rounds: o.lbl ? 1 : 3, ...o }, d)),
       wantBuy: cityStep('sortRounds', (b, s, o, d) => b.steps.sortRounds(s, { cards: b.cards.wbCards(o.n ?? (o.lbl ? 1 : 4)), zones: b.zones.WB_ZONES, hint: !o.lbl, ...o }, d)),
     },
+    // Готовые шаги разминок B1 (план B1, раздел 2.2): один раунд родной механики модуля A2 на его материале.
+    // Без параметров — раунд из RECALL модуля; с параметрами — та же механика через recall.use('модуль.механика', opts).
+    pastYesterday: { stamp: o => ready('past-yesterday', 'stamp', 'stampLevel', o), trail: o => ready('past-yesterday', 'trail', 'trailLevel', o) },
+    plansTomorrow: { timeline: o => ready('plans-tomorrow', 'timeline', 'timelineLevel', o), week: o => ready('plans-tomorrow', 'week', 'weekLevel', o) },
+    plansRequests: { do: o => ready('plans-requests', 'doOne', 'doLevel', o), queue: o => ready('plans-requests', 'queueOne', 'queueLevel', o) },
+    plansDirections: { house: o => ready('plans-directions', 'house', 'houseLevel', o), flick: o => ready('plans-directions', 'flick', 'flickLevel', o) },
     myDay: {
       order: (o = {}) => both('orderLevel', (s, lbl, d) => md().orderLevel(s, { keys: ['wake', 'coffee', 'towork'], sub: 'пишет, что делает утром', ...o }, d)),
       hand: (o = {}) => both('handRounds', (s, lbl, d) => md().handRounds(s, { rounds: lbl ? 1 : 2, hint: !lbl, ...one(lbl, o) }, d)),
@@ -234,7 +296,7 @@ export function installRecall(k) {
     'city-food': [() => api.cityFood.wantBuy(), r => api.cityFood.price({ rounds: [[pickOf(r, ['f_coffee', 'f_khach', 'f_tea', 'f_wine'])]] }),
       r => api.cityFood.counter({ orders: [[pickOf(r, ['f_coffee', 'f_khinkali', 'f_beer', 'f_khach'])]] })],
   }
-  for (const [d, , m] of A2) {
+  for (const [d, , m] of MODS) {
     const list = Object.values(m.RECALL ?? {}).map(f => () => { const p = f(k.scope(d.id)); return both(p.mech ?? 'recall', (s, lbl, done) => p(s, lbl, done)) })
     if (list.length) ROUNDS[d.id] = list
   }

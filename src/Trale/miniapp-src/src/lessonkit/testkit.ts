@@ -1,6 +1,7 @@
 // Проверки данных модуля для vitest (раздел 4.4 плана, пункт 1). Вызывать из a2/<id>/<id>.test.ts:
 //   const r = checkModule(engine, DATA, { material })   →   expect(r.problems).toEqual([])
-import type { GameEngine, LessonCtx, LessonDef, ModuleData } from './types'
+import type { GameEngine, LessonCtx, LessonDef, ModuleData, StoryDef, StoryQ, WriteOpts } from './types'
+import { checkWrite, wordsOf } from './write'
 
 export interface CheckOpts {
   /** Грузинские строки из таблицы материала плана (снимок material.json рядом с модулем). Не задан — не сверяем. */
@@ -60,4 +61,53 @@ export function checkModule(engine: GameEngine, data: ModuleData, o: CheckOpts =
     }
   }
   return { lessons, problems }
+}
+
+/* ───────── B1: истории на слух и «Пишу сам» (план B1, раздел 4.6, пункт 1) ───────── */
+export interface StoryCheckOpts {
+  /** Вопросы по историям и ступеням: STORY_QS модуля. */
+  qs?: Record<string, Partial<Record<number, StoryQ[]>>>
+  /** Сколько реплик допустимо (по умолчанию 8–12). */
+  lines?: [number, number]
+  /** Есть ли файл истории: (папка модуля, имя файла) → boolean. Проверяются story-<id>.m4a и story-<id>.json. */
+  hasFile?: (dir: string, file: string) => boolean
+  dir?: string
+}
+const VOICES = ['nino', 'bombora', 'cat', 'old', 'grand', 'kid', 'teller']
+/** У каждой истории 8–12 реплик, у каждой реплики — кадр и голос, каждый кадр звучит, у вопроса line — существующая реплика. */
+export function checkStories(stories: StoryDef[], o: StoryCheckOpts = {}): string[] {
+  const problems: string[] = []
+  const [lo, hi] = o.lines ?? [8, 12]
+  const ids = new Set<string>()
+  for (const st of stories) {
+    const at = `история «${st.id}»`
+    if (ids.has(st.id)) problems.push(`${at}: id повторяется`)
+    ids.add(st.id)
+    if (st.lines.length < lo || st.lines.length > hi) problems.push(`${at}: ${st.lines.length} реплик (нужно ${lo}–${hi})`)
+    if (st.frames.length < 4 || st.frames.length > 8) problems.push(`${at}: ${st.frames.length} кадров (нужно 4–8)`)
+    st.lines.forEach((l, i) => {
+      if (!(l.frame >= 0 && l.frame < st.frames.length)) problems.push(`${at}, реплика ${i + 1}: кадра ${l.frame} нет`)
+      if (!VOICES.includes(l.who)) problems.push(`${at}, реплика ${i + 1}: неизвестный голос «${l.who}»`)
+      if (!KA.test(l.ka) || !l.ru) problems.push(`${at}, реплика ${i + 1}: нет текста или перевода`)
+    })
+    st.frames.forEach((_, f) => { if (!st.lines.some((l) => l.frame === f)) problems.push(`${at}: кадр ${f + 1} без реплик`) })
+    if (o.hasFile && o.dir) for (const file of [`story-${st.id}.m4a`, `story-${st.id}.json`]) if (!o.hasFile(o.dir, file)) problems.push(`${at}: нет public/audio/${o.dir}/${file}`)
+    for (const [lvl, qs] of Object.entries(o.qs?.[st.id] ?? {})) (qs ?? []).forEach((q, j) => {
+      const w = `${at}, ступень ${lvl}, вопрос ${j + 1}`
+      if (!(q.line >= 0 && q.line < st.lines.length)) problems.push(`${w}: реплики ${q.line} нет`)
+      if (q.options.length < 2 || q.options.length > 4) problems.push(`${w}: ${q.options.length} вариантов (нужно 2–4)`)
+      if (!(q.right >= 0 && q.right < q.options.length)) problems.push(`${w}: верного варианта ${q.right} нет`)
+      if (q.icons && q.icons.length !== q.options.length) problems.push(`${w}: картинок не столько, сколько вариантов`)
+    })
+  }
+  return problems
+}
+/** «Пишу сам»: образцы rules.sample — от двух слов, их не меньше min, и они закрывают весь чек-лист. */
+export function checkWriteOpts(o: WriteOpts, where = 'writeLevel'): string[] {
+  const problems: string[] = []
+  const sample = o.rules.sample ?? []
+  if (sample.length < o.min) problems.push(`${where}: образцов ${sample.length}, а просим ${o.min}`)
+  sample.forEach((s) => { if (wordsOf(s).length < 2) problems.push(`${where}: образец «${s}» — меньше двух слов`) })
+  checkWrite(sample, o.need).forEach((ok, i) => { if (!ok) problems.push(`${where}: образцы не закрывают «${o.need[i].label}»`) })
+  return problems
 }

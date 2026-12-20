@@ -9,6 +9,8 @@ import { BASE_ICONS, EAR, BACK } from './icons'
 import { installMechanics } from './mechanics'
 import { installEpisode } from './episode'
 import { installTalk } from './talk'
+import { installStory } from './story'
+import { installWrite } from './write'
 import { installRecall, vocOf, AUDIO_DIR } from './recall'
 import type { Kit, KitOptions } from './types'
 
@@ -374,6 +376,8 @@ export function createKit(opts: KitOptions): Kit {
     Object.assign(k, installMechanics(k))
     Object.assign(k, installEpisode(k))
     Object.assign(k, installTalk(k))
+    Object.assign(k, installStory(k))
+    Object.assign(k, installWrite(k))
     // шаги с меткой механики и раунды для смесей
     const S = (name, f) => (...a) => tag((s, d) => f(s, ...a, d), name)
     k.S = {
@@ -382,6 +386,9 @@ export function createKit(opts: KitOptions): Kit {
       catchLevel: S('catchLevel', k.catchLevel), sortRounds: S('sortRounds', k.sortRounds), orderLevel: S('orderLevel', k.orderLevel),
       truthRounds: S('truthRounds', k.truthRounds), handRounds: S('handRounds', k.handRounds), readLevel: S('readLevel', k.readLevel),
       episode: S('episode', k.episode),
+      // B1: история на слух (ступень 1–5) и «Пишу сам»
+      storyListen: (story, level, qs, o = {}) => tag((s, d) => k.storyListen(s, { ...o, story, level, qs }, d), 'storyListen'),
+      writeLevel: o => tag((s, d) => k.writeLevel(s, o, d), 'writeLevel'),
       ninoStep: (step, chat) => tag(k.ninoStep(step, chat), 'ninoStep'),
       mix,
       of: (name, f, o) => tag((s, d) => f(s, o, d), name),
@@ -394,6 +401,8 @@ export function createKit(opts: KitOptions): Kit {
       nino: (step, chat) => tag((s, lbl, d) => { round(s, lbl); k.ninoStep({ ...step, intro: undefined, guide: undefined }, chat)(s, d) }, 'ninoStep'),
       truth: o => tag((s, lbl, d) => k.truthRounds(s, { ...o, rounds: 1, lbl }, d), 'truthRounds'),
       hand: (o = {}) => tag((s, lbl, d) => k.handRounds(s, { ...o, rounds: 1, hint: false, lbl }, d), 'handRounds'),
+      storyListen: (story, level, qs, o = {}) => tag((s, lbl, d) => k.storyListen(s, { ...o, story, level, qs, lbl }, d), 'storyListen'),
+      writeLevel: o => tag((s, lbl, d) => k.writeLevel(s, { ...o, lbl }, d), 'writeLevel'),
       of: (name, f, o) => tag((s, lbl, d) => f(s, { ...o, lbl }, d), name),
     }
     k.scope = other => {
