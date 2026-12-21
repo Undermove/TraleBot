@@ -55,6 +55,11 @@ const PHRASE_MAP: Record<string, ModulePhrase> = {
     georgian: 'ეს არის ჩემი მისამართი',
     translation: 'Вот мой адрес',
   },
+  // Что лучше?
+  'city-compare': {
+    georgian: 'თბილისი უფრო დიდია ბათუმზე',
+    translation: 'Тбилиси больше Батуми',
+  },
   'past-weekend': {
     georgian: 'მეგობრებთან ერთად ზღვაზე ვიყავით',
     translation: 'Мы были на море вместе с друзьями',

@@ -222,8 +222,9 @@ public class TryActivateReferralServiceTests : CommandTestsBase
                 Id = Guid.NewGuid(),
                 ReferrerUserId = referrer.Id,
                 RefereeUserId = Guid.NewGuid(),
-                CreatedAtUtc = DateTime.UtcNow.AddHours(-3),
-                ActivatedAtUtc = DateTime.UtcNow.AddHours(-1),
+                // «Сегодня» считается с полуночи UTC: активации датируем минутой назад, иначе тест падает с 00:00 до 01:00 UTC.
+                CreatedAtUtc = DateTime.UtcNow.AddMinutes(-2),
+                ActivatedAtUtc = DateTime.UtcNow.AddMinutes(-1),
                 BonusReferrerDays = TryActivateReferralService.ReferrerTrialBonusDays,
                 BonusRefereeDays = RecordReferralLinkService.RefereeTrialBonusDays
             });

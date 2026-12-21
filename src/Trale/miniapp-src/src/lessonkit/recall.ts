@@ -22,6 +22,9 @@ import { hourKa } from './mechanics'
 import { DATA as cityHome } from '../a2/city-home/data'
 import { ART as cityHomeArt } from '../a2/city-home/art'
 import * as cityHomeMech from '../a2/city-home/mechanics'
+import { DATA as cityCompare } from '../a2/city-compare/data'
+import { ART as cityCompareArt } from '../a2/city-compare/art'
+import * as cityCompareMech from '../a2/city-compare/mechanics'
 import { DATA as pastYesterday } from '../a2/past-yesterday/data'
 import { ART as pastYesterdayArt } from '../a2/past-yesterday/art'
 import * as pastYesterdayMech from '../a2/past-yesterday/mechanics'
@@ -75,6 +78,7 @@ import * as ifWhyMech from '../b1/if-why/mechanics'
 
 const A2 = [
   [cityHome, cityHomeArt, cityHomeMech],
+  [cityCompare, cityCompareArt, cityCompareMech],
   [pastYesterday, pastYesterdayArt, pastYesterdayMech],
   [pastWho, pastWhoArt, pastWhoMech],
   [pastWeekend, pastWeekendArt, pastWeekendMech],

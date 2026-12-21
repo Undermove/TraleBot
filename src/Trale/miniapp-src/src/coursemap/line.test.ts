@@ -66,16 +66,16 @@ describe('линия курса из каталога', () => {
     expect(line.filter((x) => x.kind === 'exam').map((x) => (x as any).code)).toEqual(['A1', 'A2', 'B1', 'B2'])
     expect(line.map((x) => x.kind === 'exam' ? x.code : x.id)).toEqual(['start',
       'read', 'read-2', 'read-3', 'meet', 'meet-2', 'meet-3', 'meet-4', 'day', 'day-2', 'A1',
-      'city', 'city-2', 'city-3', 'past', 'past-2', 'past-3', 'plans', 'plans-2', 'plans-3', 'plans-4', 'A2',
+      'city', 'city-2', 'city-3', 'city-4', 'past', 'past-2', 'past-3', 'plans', 'plans-2', 'plans-3', 'plans-4', 'A2',
       'before', 'before-2', 'before-3', 'like', 'like-2', 'like-3', 'if', 'if-2', 'if-3', 'B1', 'say', 'mind', 'B2'])
     expect(stationsOf(line).map((s) => s.title)).toEqual([
       'Все 33 буквы', 'Первые слова', 'Кафе и улица', 'Привет и имя', 'Страна и работа', 'Семья и о себе', 'numbers', 'Утро и часы', 'Еда и выходные',
-      'city', 'city-food', 'city-home', 'past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor',
+      'city', 'city-food', 'city-home', 'city-compare', 'past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor',
       'before-child', 'before-suddenly', 'before-road', 'like-taste', 'like-feel', 'like-gift', 'if-then', 'if-dream', 'if-why',
       'Говорят, что…', 'Моё мнение'])
     // номер на кружке идёт по всей линии; грузинская подпись и «что я смогу» — от станции
-    expect(stationsOf(line).map((s) => s.n)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1))
-    expect(stationsOf(line).filter((s) => s.program === 'city').map((s) => s.ka)).toEqual(['ქალაქი', 'ქალაქი', 'ქალაქი'])
+    expect(stationsOf(line).map((s) => s.n)).toEqual(Array.from({ length: 31 }, (_, i) => i + 1))
+    expect(stationsOf(line).filter((s) => s.program === 'city').map((s) => s.ka)).toEqual(['ქალაქი', 'ქალაქი', 'ქალაქი', 'ქალაქი'])
     expect(COURSE_LINE.length).toBe(15)
   })
 
@@ -210,7 +210,7 @@ describe('линия курса из каталога', () => {
     const cat = catalogOf(REGISTRY_IDS)
     const a2 = buildLine(cat, {}, { passedExams: ['A2'] }).line
     expect(a2.filter((x) => x.kind === 'exam').map((x) => (x as any).passed)).toEqual([true, true, false, false])
-    expect(stationsOf(a2).map((s) => s.done === s.total)).toEqual([...Array(19).fill(true), ...Array(11).fill(false)])
+    expect(stationsOf(a2).map((s) => s.done === s.total)).toEqual([...Array(20).fill(true), ...Array(11).fill(false)])
     const forced = buildLine(cat, {}, { forced: { 'day-2': { except: 'my-day:30' } } }).line
     const day = stationsOf(forced).find((s) => s.id === 'day-2')!
     expect(day.done).toBe(14)
@@ -229,13 +229,13 @@ describe('линия курса из каталога', () => {
     expect(withPassedExams({}, { A1: 'x' }, 'A1').passedExams).toEqual([])
   })
 
-  it('«Город»: «По городу», «Кафе и рынок» и «Дом и адрес» — три остановки станции, прежних тем на улице нет', () => {
+  it('«Город»: «По городу», «Кафе и рынок», «Дом и адрес» и «Что лучше?» — четыре остановки станции, прежних тем на улице нет', () => {
     expect(REGISTRY_IDS.map((m) => m.id)).toEqual(expect.arrayContaining(['city', 'city-food']))
     const { line } = buildLine(catalogOf(REGISTRY_IDS), { city: [1, 2], 'city-food': [1] })
     const city = stationsOf(line).filter((s) => s.program === 'city')
-    expect(city.map((s) => s.state)).toEqual(['open', 'open', 'open'])
-    expect(city.map((s) => [...new Set(s.lessons.map((l) => l.moduleId))])).toEqual([['city'], ['city-food'], ['city-home']])
-    expect(city.map((s) => [s.done, s.total])).toEqual([[2, 15], [1, 15], [0, 15]])
+    expect(city.map((s) => s.state)).toEqual(['open', 'open', 'open', 'open'])
+    expect(city.map((s) => [...new Set(s.lessons.map((l) => l.moduleId))])).toEqual([['city'], ['city-food'], ['city-home'], ['city-compare']])
+    expect(city.map((s) => [s.done, s.total])).toEqual([[2, 15], [1, 15], [0, 15], [0, 15]])
     expect(city.flatMap((s) => s.exits)).toEqual([])
     // рубеж A1 «Город» не закрывает и его модули не проверяет
     expect(modulesBeforeExam('A1')).not.toContain('city')
