@@ -303,7 +303,10 @@ export const towerLevel: Mechanic<TowerOpts> = (kit: Kit) => (stage, o, done) =>
     kit.fx.ok(); el.classList.add('won'); flag.classList.add('gone')
     el.insertAdjacentHTML('beforeend', `<i class="cc-pin"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M8 54 V4" stroke="#3A2412" stroke-width="3" stroke-linecap="round"/><path d="M9 5 L36 13 L9 22 Z" fill="#E01A3C" stroke="#3A2412" stroke-width="2" stroke-linejoin="round"/></svg></i>`)
     // этаж падает в башню, Бомбора запрыгивает на него; за серию от трёх — золотой этаж
-    const b = $(`<i class="cc-block${streak >= 3 ? ' gold' : ''}" style="--c:${['#E01A3C', '#F5B820', '#1B5FB0', '#2E8B57', '#F0506C'][floors % 5]}"></i>`)
+    // цвета этажей: коричневый через один (рубин, коричневый, зелёный, коричневый, кремовый, коричневый…) — соседние этажи
+    // никогда не складываются в полосы флага; золото — только звёздочка серии на этаже, а не цвет этажа
+    const FLOOR = ['#C0213F', '#8C5A31', '#2E8B57', '#8C5A31', '#F3E3C0', '#8C5A31']
+    const b = $(`<i class="cc-block${streak >= 3 ? ' gold' : ''}" style="--c:${FLOOR[(floors - 1) % FLOOR.length]}"></i>`)
     blocks.prepend(b)
     bomb.style.setProperty('--up', String(floors))
     bomb.classList.remove('hop'); void bomb.offsetWidth; bomb.classList.add('hop')
