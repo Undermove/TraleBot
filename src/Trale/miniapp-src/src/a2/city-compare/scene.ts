@@ -54,8 +54,8 @@ export function makeMarket(host: HTMLElement, o: { lesson: number; reduced?: boo
 
   function geo(W, H) {
     const cx = W / 2, counter = H - Math.max(38, H * 0.16)
-    const L = Math.min(W * 0.3, 130), hang = Math.max(54, Math.min(H * 0.3, 110)), pr = Math.min(54, L * 0.46)
-    const py = Math.max(H * 0.2, counter - hang - 70)
+    const L = Math.min(W * 0.31, 140), hang = Math.max(54, Math.min(H * 0.26, 120)), pr = Math.min(62, L * 0.5)
+    const py = Math.max(H * 0.2, counter - hang - 128)
     return { W, H, cx, counter, L, hang, pr, py, jar: { x: W - Math.max(30, W * 0.09), y: counter - 2 } }
   }
   const spot = (s, a = 0) => {
@@ -73,7 +73,7 @@ export function makeMarket(host: HTMLElement, o: { lesson: number; reduced?: boo
     g.fillStyle = sky; g.fillRect(0, 0, W, H)
     const horizon = counter - Math.max(46, H * 0.2)
     // солнце / луна
-    g.fillStyle = evening ? '#FFE08A' : '#FFD65A'; g.beginPath(); g.arc(W * 0.8, horizon - (evening ? 10 : H * 0.18), evening ? 16 : 20, 0, 7); g.fill()
+    g.fillStyle = evening ? '#FFE08A' : '#FFD65A'; g.beginPath(); g.arc(W * 0.62, Math.max(26, H * 0.09) + 62, evening ? 12 : 15, 0, 7); g.fill()
     // горы
     g.fillStyle = evening ? '#5B4E86' : '#9DB7D6'
     g.beginPath(); g.moveTo(0, horizon); g.lineTo(W * 0.12, horizon - 38); g.lineTo(W * 0.26, horizon - 14); g.lineTo(W * 0.4, horizon - 52); g.lineTo(W * 0.58, horizon - 10); g.lineTo(W * 0.74, horizon - 34); g.lineTo(W, horizon - 8); g.lineTo(W, horizon); g.closePath(); g.fill()
@@ -129,25 +129,31 @@ export function makeMarket(host: HTMLElement, o: { lesson: number; reduced?: boo
     g.fillStyle = '#C98B4A'; g.fillRect(J.x - 16, J.y - 36, 32, 5); g.strokeRect(J.x - 16, J.y - 36, 32, 5)
   }
 
-  // вещь на чаше: картинка, ценник; падает сверху (t от 0 до 1)
-  function drawThing(g, P, th) {
-    const s = G.pr * 1.25
-    let dy = 0
-    if (th.t < 1) { const u = th.t; dy = -(1 - u) * (1 - u) * 160 }
+  // вещь в чаше: стоит на дне (низ картинки — ниже края чаши, передний край чаши рисуется поверх); t — падение сверху
+  function thingBox(P, th) {
+    const s = G.pr * 1.35
+    const u = Math.min(1, th.t), dy = -(1 - u) * (1 - u) * 120
     const sq = th.t >= 1 && th.bump > 0 ? Math.sin(th.bump * Math.PI) * 0.12 : 0
-    if (th.img.complete && th.img.naturalWidth) g.drawImage(th.img, P.x - s / 2 * (1 + sq), P.y - s + 2 + dy + s * sq, s * (1 + sq), s * (1 - sq))
-    if (th.label && th.t >= 1) {
-      g.font = '800 12px system-ui, sans-serif'; const w = g.measureText(th.label).width + 12
-      g.fillStyle = '#FFFDF6'; roundRect(g, P.x - w / 2, P.y - s - 14, w, 17, 8); g.fill(); g.strokeStyle = INK; g.lineWidth = 1.2; g.stroke()
-      g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(th.label, P.x, P.y - s - 5)
-    }
+    return { s, sq, x: P.x, bottom: P.y + G.pr * 0.3 + dy }
   }
-  function drawPan(g, P, pivot) {
-    // цепочки к точке подвеса
+  function drawThing(g, P, th) {
+    const { s, sq, x, bottom } = thingBox(P, th)
+    if (th.img.complete && th.img.naturalWidth) g.drawImage(th.img, x - s / 2 * (1 + sq), bottom - s * (1 - sq), s * (1 + sq), s * (1 - sq))
+  }
+  function drawLabel(g, P, th) {
+    if (!th.label || th.t < 1) return
+    const { s, bottom } = thingBox(P, th)
+    g.font = '800 13px system-ui, sans-serif'; const w = g.measureText(th.label).width + 14, y = bottom - s - 6
+    g.fillStyle = '#FFFDF6'; roundRect(g, P.x - w / 2, y - 10, w, 19, 9); g.fill(); g.strokeStyle = INK; g.lineWidth = 1.3; g.stroke()
+    g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(th.label, P.x, y)
+  }
+  function drawChains(g, P, pivot) {
     g.strokeStyle = '#8C7A5E'; g.lineWidth = 1.6
     g.beginPath(); g.moveTo(pivot.x, pivot.y); g.lineTo(P.x - G.pr * 0.9, P.y); g.moveTo(pivot.x, pivot.y); g.lineTo(P.x + G.pr * 0.9, P.y); g.stroke()
+  }
+  function drawDish(g, P) {
     const dish = g.createLinearGradient(P.x - G.pr, 0, P.x + G.pr, 0); dish.addColorStop(0, '#FFE9A6'); dish.addColorStop(0.5, '#E0A93A'); dish.addColorStop(1, '#9C6A12')
-    g.fillStyle = dish; g.beginPath(); g.moveTo(P.x - G.pr, P.y); g.lineTo(P.x + G.pr, P.y); g.quadraticCurveTo(P.x, P.y + G.pr * 0.55, P.x - G.pr, P.y); g.closePath(); g.fill()
+    g.fillStyle = dish; g.beginPath(); g.moveTo(P.x - G.pr, P.y); g.lineTo(P.x + G.pr, P.y); g.quadraticCurveTo(P.x, P.y + G.pr * 0.62, P.x - G.pr, P.y); g.closePath(); g.fill()
     g.strokeStyle = INK; g.lineWidth = 1.8; g.stroke()
   }
 
@@ -191,13 +197,16 @@ export function makeMarket(host: HTMLElement, o: { lesson: number; reduced?: boo
     const { cx, py, L } = G
     const el = { x: cx - L * Math.cos(a), y: py - L * Math.sin(a) }, er = { x: cx + L * Math.cos(a), y: py + L * Math.sin(a) }
     const Pl = { x: el.x, y: el.y + G.hang }, Pr = { x: er.x, y: er.y + G.hang }
-    drawPan(g, Pl, el); drawPan(g, Pr, er)
+    drawChains(g, Pl, el); drawChains(g, Pr, er)
     for (const [side, P] of [['l', Pl], ['r', Pr]]) {
       const th = pan[side]
-      if (!th) continue
-      if (th.t < 1) { th.t = Math.min(1, th.t + dt * (o.reduced ? 99 : 2.6)); moving = true; if (th.t >= 1) { th.bump = 1; th.onLand?.() } }
-      if (th.bump > 0) { th.bump = Math.max(0, th.bump - dt * 3.5); moving = true }
-      drawThing(g, P, th)
+      if (th) {
+        if (th.t < 1) { th.t = Math.min(1, th.t + dt * (o.reduced ? 99 : 3.2)); moving = true; if (th.t >= 1) { th.bump = 1; th.onLand?.() } }
+        if (th.bump > 0) { th.bump = Math.max(0, th.bump - dt * 3.5); moving = true }
+        drawThing(g, P, th)
+      }
+      drawDish(g, P)
+      if (th) drawLabel(g, P, th)
     }
     // коромысло поверх цепочек
     g.strokeStyle = INK; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(el.x, el.y); g.lineTo(er.x, er.y); g.stroke()
@@ -206,8 +215,8 @@ export function makeMarket(host: HTMLElement, o: { lesson: number; reduced?: boo
     g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, py); g.lineTo(cx + Math.sin(a) * 26, py - Math.cos(a) * 26); g.stroke()
     g.fillStyle = '#F5B820'; g.beginPath(); g.arc(cx, py, 6, 0, 7); g.fill(); g.lineWidth = 1.6; g.stroke()
     // снятые вещи улетают
-    flying = flying.filter(f => (f.t += dt * 2.2) < 1)
-    for (const f of flying) { const s = G.pr * 1.25 * (1 - f.t * 0.4); g.globalAlpha = 1 - f.t; if (f.img.complete) g.drawImage(f.img, f.x - s / 2, f.y - s - f.t * 120, s, s); g.globalAlpha = 1; moving = true }
+    flying = flying.filter(f => (f.t += dt * (o.reduced ? 99 : 4)) < 1)
+    for (const f of flying) { const s = G.pr * 1.35 * (1 - f.t * 0.7); g.globalAlpha = (1 - f.t) * 0.8; if (f.img.complete) g.drawImage(f.img, f.x - s / 2, f.y + G.pr * 0.3 - s, s, s); g.globalAlpha = 1; moving = true }
     // монеты в банку и стопка в банке
     const J = G.jar
     let stacked = 0

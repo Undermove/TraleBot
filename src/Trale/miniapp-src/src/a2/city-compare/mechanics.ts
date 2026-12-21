@@ -115,7 +115,9 @@ export const scaleLevel: Mechanic<ScaleOpts> = (kit: Kit) => (stage, o, done) =>
       R = { than: false, base: r.base, ask: r.ask, key: ASK_KEY[r.ask], cards: kit.shuffle(trayFor(r)), right: rightOf(r) }
       R.t = textOf(kit, R.key)
       signEl.l.hidden = true; signEl.r.hidden = true
-      M.put('l', kit.IC(r.base), valOf(r.base), priceLbl(r.base))
+      // старые вещи уходят с чаш, потом на пустую левую чашу ложится товар покупателя
+      const base = r.base
+      kit.later(() => { if (!MM.dead() && R && !R.than) M.put('l', kit.IC(base), valOf(base), priceLbl(base)) }, 280)
     }
     tray.replaceChildren(...R.cards.map(k => {
       const el = $(`<button class="cc-good" data-k="${k}" aria-label="${goodRu(kit, k)}"><span class="ic">${kit.IC(k)}</span>${priceLbl(k) ? `<small>${priceLbl(k)}</small>` : ''}</button>`)
@@ -232,12 +234,20 @@ export const towerLevel: Mechanic<TowerOpts> = (kit: Kit) => (stage, o, done) =>
   const head = $(`<div class="round"></div>`)
   const spk = kit.speaker(1)
   const bar = $(`<div class="fuse"${fuse ? '' : ' hidden'}><i></i></div>`)
-  const field = $(`<div class="cc-field"><div class="cc-street"></div><div class="cc-stack"><div class="cc-blocks"></div><div class="cc-bomb">${bomboraBody('happy')}</div></div>
+  const field = $(`<div class="cc-field"><div class="cc-street"></div><div class="cc-stack"><i class="cc-goal"></i><div class="cc-blocks"></div><div class="cc-bomb">${bomboraBody('happy')}</div><i class="cc-ground"></i></div>
     <button class="cc-flag" aria-label="Флажок"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M8 54 V4" stroke="#3A2412" stroke-width="3" stroke-linecap="round"/><path d="M9 5 L36 13 L9 22 Z" fill="#E01A3C" stroke="#3A2412" stroke-width="2" stroke-linejoin="round"/></svg></button></div>`)
   root.append(head, spk.el, bar, field); stage.append(root)
   const street = field.querySelector('.cc-street'), blocks = field.querySelector('.cc-blocks'), bomb = field.querySelector('.cc-bomb'), flag = field.querySelector('.cc-flag')
   const total = rounds.length
   let i = 0, streak = 0, R = null, busy = true, first = true, timer = 0, floors = 0, best = 0
+  // высота этажа: башня из всех раундов как раз дорастает до вершины столбика
+  const stackEl = field.querySelector('.cc-stack')
+  const sizeTower = () => {
+    const h = stackEl.clientHeight, bh = Math.max(10, Math.min(64, (h - Math.min(150, h * 0.4) - 30) / Math.max(total, 1)))
+    stackEl.style.setProperty('--bh', `${bh}px`); stackEl.style.setProperty('--total', String(total))
+  }
+  const tro = new ResizeObserver(sizeTower); tro.observe(stackEl); kit.onReset(() => tro.disconnect())
+  sizeTower()
   const count = () => { head.innerHTML = `${lbl ? lbl() : `Флажок ${Math.min(i + 1, total)} из ${total}`}${streak >= 2 ? ` <span class="streak">серия ×${streak}</span>` : ''}` }
   const stop = () => { clearInterval(timer); timer = 0; bar.classList.remove('low') }
   const startFuse = () => {
@@ -292,11 +302,13 @@ export const towerLevel: Mechanic<TowerOpts> = (kit: Kit) => (stage, o, done) =>
     spk.reveal(R.t.ka); spk.ru(R.t.ru)
     kit.fx.ok(); el.classList.add('won'); flag.classList.add('gone')
     el.insertAdjacentHTML('beforeend', `<i class="cc-pin"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M8 54 V4" stroke="#3A2412" stroke-width="3" stroke-linecap="round"/><path d="M9 5 L36 13 L9 22 Z" fill="#E01A3C" stroke="#3A2412" stroke-width="2" stroke-linejoin="round"/></svg></i>`)
-    const b = $(`<i class="cc-block" style="--c:${['#E01A3C', '#F5B820', '#1B5FB0', '#2E8B57', '#F0506C'][floors % 5]}"></i>`)
+    // этаж падает в башню, Бомбора запрыгивает на него; за серию от трёх — золотой этаж
+    const b = $(`<i class="cc-block${streak >= 3 ? ' gold' : ''}" style="--c:${['#E01A3C', '#F5B820', '#1B5FB0', '#2E8B57', '#F0506C'][floors % 5]}"></i>`)
     blocks.prepend(b)
     bomb.style.setProperty('--up', String(floors))
+    bomb.classList.remove('hop'); void bomb.offsetWidth; bomb.classList.add('hop')
     kit.tone(330 + floors * 60, 0.14, 'triangle', 0.09)
-    if (streak >= 3) kit.burst(bomb, 12)
+    if (streak >= 3) { kit.burst(bomb, 14); kit.tone(990, 0.12, 'triangle', 0.07, 1320) }
     await kit.wait(1000)
     R = null
     if (i < total) return round()
