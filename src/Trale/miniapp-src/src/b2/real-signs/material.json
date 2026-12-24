@@ -1,0 +1,1601 @@
+{
+ "from": "_plans/b2/step-2.md, раздел 2.10 «Материал» (228 строк); проверка — _plans/b2/ka-check/step-2.tsv",
+ "rows": [
+  {
+   "ka": "ღიაა",
+   "ru": "открыто",
+   "status": "✔",
+   "source": "[Tatoeba #8493411](https://tatoeba.org/en/sentences/show/8493411); [Tatoeba #8979439](https://tatoeba.org/en/sentences/show/8979439); [Tatoeba #12403405](https://tatoeba.org/en/sentences/show/12403405)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "დახურულია",
+   "ru": "закрыто",
+   "status": "✔",
+   "source": "[ambebi.ge](https://www.ambebi.ge/article/264496-vakcinologiis-istoriashi-riskis-agmochena-6-tves-ar/), примеров 1211",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "დაკეტილია",
+   "ru": "заперто, закрыто",
+   "status": "✔",
+   "source": "[Tatoeba #8459974](https://tatoeba.org/en/sentences/show/8459974); [Tatoeba #8463941](https://tatoeba.org/en/sentences/show/8463941); [Tatoeba #8467349](https://tatoeba.org/en/sentences/show/8467349)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "შესვენება",
+   "ru": "перерыв",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [all.auf.ge](http://all.auf.ge/news/2010-05-14-2245), примеров 1129",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "შესვენებაა",
+   "ru": "перерыв (сейчас)",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [4love.ge](https://4love.ge/istoria/127186-mandzili-araferia-tu-giyvars-srulad.html), примеров 63",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "რემონტია",
+   "ru": "ремонт (идёт)",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [mymaika.ge](https://mymaika.ge/hot-dog/?v=79cba1185463), примеров 48",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "არ მუშაობს",
+   "ru": "не работает",
+   "status": "✔",
+   "source": "[Tatoeba #8483311](https://tatoeba.org/en/sentences/show/8483311); [Tatoeba #12405388](https://tatoeba.org/en/sentences/show/12405388); [Tatoeba #12405390](https://tatoeba.org/en/sentences/show/12405390)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "იყიდება",
+   "ru": "продаётся",
+   "status": "✔",
+   "source": "[Tatoeba #8090958](https://tatoeba.org/en/sentences/show/8090958); [Tatoeba #8467465](https://tatoeba.org/en/sentences/show/8467465); [Tatoeba #13191815](https://tatoeba.org/en/sentences/show/13191815)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ქირავდება",
+   "ru": "сдаётся",
+   "status": "✔",
+   "source": "[Tatoeba #13704419](https://tatoeba.org/en/sentences/show/13704419); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [servisebi.ge](https://servisebi.ge/ka/product/305/%E1%83%A5%E1%83%98%E1%83%A0%E1%83%90%E1%83%95%E1%83%93%E1%83%94%E1%83%91%E1%83%90-%E1%83%91%E1%83%98%E1%83%9C%E1%83%90), примеров 8306",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "გაყიდულია",
+   "ru": "продано",
+   "status": "✔",
+   "source": "[alia.ge](https://www.alia.ge/saakashvili-opozitsiis-opozitsias-qmnis-da-tqhuili-romelits-ivanishvilis-mogonilia-daatsesebs-thu-ara-sanqtsiebs-amerika/), примеров 533",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "დაკავებულია",
+   "ru": "занято",
+   "status": "✔",
+   "source": "[Tatoeba #8091051](https://tatoeba.org/en/sentences/show/8091051); [Tatoeba #8459724](https://tatoeba.org/en/sentences/show/8459724); [Tatoeba #8459914](https://tatoeba.org/en/sentences/show/8459914)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "თავისუფალია",
+   "ru": "свободно",
+   "status": "✔",
+   "source": "[Tatoeba #12141146](https://tatoeba.org/en/sentences/show/12141146); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [ndoba.ge](http://www.ndoba.ge/?p=165), примеров 3813",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "დაჯავშნილია",
+   "ru": "забронировано",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [4love.ge](https://4love.ge/istoria/148428-nabidjebi-1-tavi.html), примеров 111",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "შესასვლელი",
+   "ru": "вход",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [gethome.ge](https://gethome.ge/udzravi-koneba?keyword=75000-%E1%83%93%E1%83%9D%E1%83%9A%E1%83%90%E1%83%A0%E1%83%90%E1%83%9B%E1%83%93%E1%83%94), примеров 2647",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "გასასვლელი",
+   "ru": "выход",
+   "status": "✔",
+   "source": "[jokeyforever.blogspot.com](http://jokeyforever.blogspot.com/), примеров 1021",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "სამუშაო საათები",
+   "ru": "часы работы",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [awork.ge](https://awork.ge/user/vacancy/633ab623b92f094f8b3f4ede-e-commerce-%E1%83%99%E1%83%9D%E1%83%9C%E1%83%A2%E1%83%94%E1%83%9C%E1%83%A2-%E1%83%9B%E1%83%94%E1%83%9C%E1%83%94%E1%83%AF%E1%83%94%E1%83%A0%E1%83%98-%E1%83%98%E1%83%A1%E1%83%97-%E1%83%A4%E1%83%9D%E1%83%98%E1%83%9C%E1%83%97%E1%83%98), примеров 884",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "დასვენების დღე",
+   "ru": "выходной",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [mix.metronome.ge](https://mix.metronome.ge/%E1%83%93%E1%83%A6%E1%83%98%E1%83%A1-%E1%83%B0%E1%83%9D%E1%83%A0%E1%83%9D%E1%83%A1%E1%83%99%E1%83%9D%E1%83%9E%E1%83%98-20-%E1%83%9B%E1%83%90%E1%83%98%E1%83%A1%E1%83%98%E1%83%A1-%E1%83%90/), примеров 252",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ფასდაკლება",
+   "ru": "скидка",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [potato.ge](http://potato.ge/product/51), примеров 2774",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "უფასო",
+   "ru": "бесплатно",
+   "status": "✔",
+   "source": "[Tatoeba #8493801](https://tatoeba.org/en/sentences/show/8493801); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [dkhome.ge](https://dkhome.ge/show/6641), примеров 12772",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ფრთხილად!",
+   "ru": "осторожно!",
+   "status": "✔",
+   "source": "[Tatoeba #8457803](https://tatoeba.org/en/sentences/show/8457803); [Tatoeba #8467104](https://tatoeba.org/en/sentences/show/8467104); [Tatoeba #8470205](https://tatoeba.org/en/sentences/show/8470205)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "მოწევა აკრძალულია!",
+   "ru": "курить запрещено!",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [hotel24.ge](https://hotel24.ge/ka/%E1%83%A1%E1%83%90%E1%83%A5%E1%83%90%E1%83%A0%E1%83%97%E1%83%95%E1%83%94%E1%83%9A%E1%83%9D/%E1%83%9A%E1%83%90%E1%83%92%E1%83%9D%E1%83%93%E1%83%94%E1%83%AE%E1%83%98/%E1%83%90%E1%83%9E%E1%83%90%E1%83%A0%E1%83%A2%E1%83%90%E1%83%9B%E1%83%94%E1%83%9C%E1%83%A2%E1%83%98-%E1%83%91%E1%83%98%E1%83%9C%E1%83%90/%E1%83%9C%E1%83%98%E1%83%99%E1%83%90%E1%83%9A%E1%83%90/2773), примеров 59",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "შესვლა აკრძალულია",
+   "ru": "вход запрещён",
+   "status": "✔",
+   "source": "[movie.ge](https://movie.ge/movie/NTAwMjI), примеров 104",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "აკრძალულია",
+   "ru": "запрещено",
+   "status": "✔",
+   "source": "[Tatoeba #8457580](https://tatoeba.org/en/sentences/show/8457580); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [kartuli.kvira.ge](http://kartuli.kvira.ge/2020/12/27/%E1%83%98%E1%83%9C%E1%83%A4%E1%83%9D%E1%83%A0%E1%83%9B%E1%83%90%E1%83%AA%E1%83%98%E1%83%90-%E1%83%98%E1%83%A1%E1%83%A0%E1%83%90%E1%83%94%E1%83%9A%E1%83%A8%E1%83%98-%E1%83%A1%E1%83%90%E1%83%A5-3/), примеров 5585",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "შეღებილია",
+   "ru": "окрашено",
+   "status": "✔",
+   "source": "[ka.wikipedia.org](https://ka.wikipedia.org/wiki/%E1%83%A4%E1%83%A0%E1%83%90%E1%83%9C%E1%83%99%E1%83%98%E1%83%A1_%E1%83%A1%E1%83%90%E1%83%AE%E1%83%9A%E1%83%98), примеров 108",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "გაფუჭებულია",
+   "ru": "сломано, испорчено",
+   "status": "✔",
+   "source": "[Tatoeba #12617184](https://tatoeba.org/en/sentences/show/12617184); [1tv.ge](https://1tv.ge/elit/sada-khar-chemo-guliko/), примеров 136",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "შეკეთებულია",
+   "ru": "починено",
+   "status": "✔",
+   "source": "[ruis-urbnisi.gweb.ge](http://www.ruis-urbnisi.gweb.ge/ka/eklesia-monastrebi), примеров 23",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "მზად არის",
+   "ru": "готово",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [genius.ge](https://genius.ge/28897-adigiuri-yvelis-momzadeba/), примеров 8632",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "გაკეთებულია",
+   "ru": "сделано",
+   "status": "✔",
+   "source": "[Tatoeba #8459931](https://tatoeba.org/en/sentences/show/8459931); [Tatoeba #8468070](https://tatoeba.org/en/sentences/show/8468070); [Tatoeba #8476384](https://tatoeba.org/en/sentences/show/8476384)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "მოზელილია",
+   "ru": "замешано",
+   "status": "✔¹",
+   "source": "«დუღაბი უკვე მოზელილია» [kids.ge](https://kids.ge/story?id=418)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "გამომცხვარია",
+   "ru": "испечено",
+   "status": "✔",
+   "source": "[radiotavisupleba.ge](https://www.radiotavisupleba.ge/a/32271556.html), примеров 14",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "შეფუთულია",
+   "ru": "упаковано",
+   "status": "✔",
+   "source": "[kirurgia.ge](https://kirurgia.ge/full-medicine/saloveri-MR-04mg-30t/78261), примеров 153",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "გაგზავნილია",
+   "ru": "отправлено",
+   "status": "✔",
+   "source": "[msm.ge](https://msm.ge/ru/what-tasks-does-the-crm-solve/), примеров 322",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "გადახდილია",
+   "ru": "оплачено",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/148115-anuki-gagrdzeleba-tavi-metxutmete.html), примеров 310",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "დაიკარგა",
+   "ru": "пропал",
+   "status": "✔",
+   "source": "[Tatoeba #487377](https://tatoeba.org/en/sentences/show/487377); [Tatoeba #8189533](https://tatoeba.org/en/sentences/show/8189533); [poetry.ge](https://poetry.ge/users/khatuna-zhordania/prose/zrza-tabitas-udabno), примеров 2521",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "განცხადება",
+   "ru": "объявление",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [ss.ge](https://ss.ge/ka/udzravi-qoneba/l/bina/giravdeba/tbilisi?CityId=95&subdistr=33&stId=380), примеров 41008",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "საცხობი",
+   "ru": "пекарня",
+   "status": "✔",
+   "source": "[Tatoeba #11994053](https://tatoeba.org/en/sentences/show/11994053); [Tatoeba #11994054](https://tatoeba.org/en/sentences/show/11994054); [Tatoeba #11994057](https://tatoeba.org/en/sentences/show/11994057)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ცომი",
+   "ru": "тесто",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [receptebi.ge](https://receptebi.ge/%E1%83%9E%E1%83%90%E1%83%A1%E1%83%99%E1%83%90-%E1%83%99%E1%83%9D%E1%83%9C%E1%83%98%E1%83%90%E1%83%99%E1%83%98%E1%83%97-%E1%83%93%E1%83%90-%E1%83%AA%E1%83%A3%E1%83%99%E1%83%90%E1%83%A2%E1%83%94/), примеров 3272",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ღუმელი",
+   "ru": "печь",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [rcheuli.ge](https://rcheuli.ge/products/chasashenebeli-gumeli-electrolux-ezb53430ak), примеров 1294",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ახალი პური",
+   "ru": "свежий хлеб",
+   "status": "✔",
+   "source": "[gastronomia.ge](https://gastronomia.ge/%E1%83%91%E1%83%9D%E1%83%A8%E1%83%90-%E1%83%A5%E1%83%90%E1%83%9A%E1%83%98%E1%83%A1-%E1%83%A0%E1%83%94%E1%83%AA%E1%83%94%E1%83%9E%E1%83%A2%E1%83%98%E1%83%97-%E1%83%9C%E1%83%9D%E1%83%A7%E1%83%98/), примеров 12",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ნუ",
+   "ru": "не (делай)",
+   "status": "✔",
+   "source": "[Tatoeba #348240](https://tatoeba.org/en/sentences/show/348240); [Tatoeba #3208086](https://tatoeba.org/en/sentences/show/3208086); [Tatoeba #7749797](https://tatoeba.org/en/sentences/show/7749797)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "აფთიაქი",
+   "ru": "аптека",
+   "status": "✔",
+   "source": "[Tatoeba #8457725](https://tatoeba.org/en/sentences/show/8457725); [Tatoeba #8479663](https://tatoeba.org/en/sentences/show/8479663); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ბანკი",
+   "ru": "банк",
+   "status": "✔",
+   "source": "[Tatoeba #8480868](https://tatoeba.org/en/sentences/show/8480868); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [pond.ge](https://pond.ge/beneficiaries/%E1%83%92%E1%83%98%E1%83%9D%E1%83%A0%E1%83%92%E1%83%98-%E1%83%A0%E1%83%90%E1%83%9B%E1%83%98%E1%83%A8%E1%83%95%E1%83%98%E1%83%9A%E1%83%98%E1%83%94%E1%83%9E%E1%83%98%E1%83%9A%E1%83%94%E1%83%A4%E1%83%A1/), примеров 22600",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ბაზარი",
+   "ru": "рынок",
+   "status": "✔",
+   "source": "[Tatoeba #8476242](https://tatoeba.org/en/sentences/show/8476242); [Tatoeba #13352882](https://tatoeba.org/en/sentences/show/13352882); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "მაღაზია",
+   "ru": "магазин",
+   "status": "✔",
+   "source": "[Tatoeba #486615](https://tatoeba.org/en/sentences/show/486615); [Tatoeba #2782465](https://tatoeba.org/en/sentences/show/2782465); [Tatoeba #8457623](https://tatoeba.org/en/sentences/show/8457623)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "კაფე",
+   "ru": "кафе",
+   "status": "✔",
+   "source": "[Tatoeba #8803969](https://tatoeba.org/en/sentences/show/8803969); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [newsaunje.ge](https://newsaunje.ge/index.php?do=full&id=30), примеров 2619",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "მაღაზია ღიაა.",
+   "ru": "Магазин открыт.",
+   "status": "✔",
+   "source": "[Tatoeba #8493411](https://tatoeba.org/en/sentences/show/8493411); [Tatoeba #12403405](https://tatoeba.org/en/sentences/show/12403405); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მაღაზია დაკეტილია.",
+   "ru": "Магазин закрыт.",
+   "status": "✔",
+   "source": "[ghn.ge](https://ghn.ge/news/36876-asobit-atasi-iaponeli-sasmeli-tsqlisa-da-sakvebi-produktebis-ukmarisobas-ganitsdis), примеров 5",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ბანკი დაკეტილია.",
+   "ru": "Банк закрыт.",
+   "status": "✔¹",
+   "source": "[Tatoeba #8480868](https://tatoeba.org/en/sentences/show/8480868)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "აფთიაქი ღიაა.",
+   "ru": "Аптека открыта.",
+   "status": "✔п",
+   "source": "К12; «აფთიაქი»: [desa.ge](http://desa.ge/); «ღიაა»: [newsaunje.ge](https://newsaunje.ge/index.php?do=full&id=38)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კაფე ღიაა დილის ცხრა საათიდან საღამოს შვიდ საათამდე.",
+   "ru": "Кафе открыто с девяти утра до семи вечера.",
+   "status": "✔п",
+   "source": "К12; «კაფე ღიაა»: [4love.ge](https://4love.ge/istoria/145335-darabebs-mighma-tavi-3.html); «ღიაა დილის»: [imogzauret.ge](http://imogzauret.ge/berlinis-zooparki.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "შესვენება აქვს პირველიდან ორამდე.",
+   "ru": "Перерыв с часу до двух.",
+   "status": "✔¹",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ლიფტი არ მუშაობს.",
+   "ru": "Лифт не работает.",
+   "status": "✔",
+   "source": "курс: exam; курс: plans-directions; курс: city-home",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "იყიდება ბინა",
+   "ru": "Продаётся квартира",
+   "status": "✔",
+   "source": "[mytop.ge](https://mytop.ge/ka/search?keyword=binebi-qirit-isan-samgorshi), примеров 445",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "იყიდება სახლი",
+   "ru": "Продаётся дом",
+   "status": "✔",
+   "source": "[hom.ge](https://hom.ge/ka/search?keyword=%E1%83%98%E1%83%A7%E1%83%98%E1%83%93%E1%83%94%E1%83%91%E1%83%90-%E1%83%98%E1%83%A1%E1%83%90%E1%83%9C%E1%83%98-%E1%83%A1%E1%83%90%E1%83%9B%E1%83%92%E1%83%9D%E1%83%A0%E1%83%98%E1%83%A1-%E1%83%A0%E1%83%90%E1%83%98%E1%83%9D%E1%83%9C%E1%83%A8%E1%83%98), примеров 203",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "იყიდება მანქანა",
+   "ru": "Продаётся машина",
+   "status": "✔",
+   "source": "[manqanebi.ge](https://manqanebi.ge/ka/auto?keyword=%E1%83%90%E1%83%95%E1%83%A2%E1%83%9D%E1%83%91%E1%83%90%E1%83%9C%E1%83%98-%E1%83%9C%E1%83%90%E1%83%AC%E1%83%98%E1%83%9A%E1%83%94%E1%83%91%E1%83%98-%E1%83%A4%E1%83%90%E1%83%A0%E1%83%94%E1%83%91%E1%83%98), примеров 6",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "იყიდება ველოსიპედი",
+   "ru": "Продаётся велосипед",
+   "status": "✔",
+   "source": "[sale.saqme.ge](http://sale.saqme.ge/cat-yidva,-gayidva-momsaxureba-44?from_url=view), примеров 2",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ქირავდება ბინა",
+   "ru": "Сдаётся квартира",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [mytop.ge](https://mytop.ge/ka/search?keyword=200-dan-250laramde-binebis-qiraoba), примеров 452",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ქირავდება ოთახი",
+   "ru": "Сдаётся комната",
+   "status": "✔",
+   "source": "[flatfy.ge](https://flatfy.ge/%E1%83%A5%E1%83%98%E1%83%A0%E1%83%90%E1%83%95%E1%83%93%E1%83%94%E1%83%91%E1%83%90-%E1%83%91%E1%83%98%E1%83%9C%E1%83%94%E1%83%91%E1%83%98-%E1%83%A5%E1%83%A3%E1%83%97%E1%83%90%E1%83%98%E1%83%A1%E1%83%98), примеров 8",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ყველა ბილეთი გაყიდულია.",
+   "ru": "Все билеты проданы.",
+   "status": "✔",
+   "source": "[1tv.ge](https://1tv.ge/news/jvarosnebi-erta-ligaze-bulgaretis-winaaghmdeg-meore-matchs-gamartaven-ugulshematkivret-chvens-nakrebs-saqartvelos-pirvel-arkhze-1tvsport/), примеров 58",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ადგილები აღარ არის.",
+   "ru": "Мест больше нет.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [4love.ge](https://4love.ge/istoria/111879-bauntis-vali-1.html), примеров 26",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს მაგიდა თავისუფალია?",
+   "ru": "Этот столик свободен?",
+   "status": "✔¹",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს სკამი თავისუფალია?",
+   "ru": "Этот стул свободен?",
+   "status": "✔¹",
+   "source": "[Tatoeba #12141146](https://tatoeba.org/en/sentences/show/12141146)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მაგიდა დაკავებულია.",
+   "ru": "Столик занят.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/143295-chemi-profesia-33_e-34_e-da-35_e-tavi-ertad.html), примеров 2",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მაგიდა დაჯავშნილია.",
+   "ru": "Столик забронирован.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [4love.ge](https://4love.ge/istoria/153136-erti-ghamis-qali-srulad-.html), примеров 2",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კარი დაკეტილია.",
+   "ru": "Дверь заперта.",
+   "status": "✔",
+   "source": "[Tatoeba #8482885](https://tatoeba.org/en/sentences/show/8482885); [Tatoeba #8483303](https://tatoeba.org/en/sentences/show/8483303); курс: if-why",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კარი ღიაა.",
+   "ru": "Дверь открыта.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/128306-nu-gaagheb-fandjrebs-srulad.html), примеров 452",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ფანჯარა ღიაა.",
+   "ru": "Окно открыто.",
+   "status": "✔",
+   "source": "[1tv.ge](https://1tv.ge/elit/40-dghe-saqartveloshi-tiflisidan-shav-zghvamde/), примеров 27",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ფანჯარა დახურულია.",
+   "ru": "Окно закрыто.",
+   "status": "✔",
+   "source": "[forzajuve.ge](https://forzajuve.ge/%E1%83%9B%E1%83%90%E1%83%A0%E1%83%9D%E1%83%A2%E1%83%90-%E1%83%A9%E1%83%95%E1%83%94%E1%83%9C%E1%83%98-%E1%83%A1%E1%83%90%E1%83%A2%E1%83%A0%E1%83%90%E1%83%9C%E1%83%A1%E1%83%A4%E1%83%94%E1%83%A0/), примеров 10",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "პური აღარ არის.",
+   "ru": "Хлеба больше нет.",
+   "status": "✔п",
+   "source": "К24; «პური აღარ»: [batumelebi.netgazeti.ge](https://batumelebi.netgazeti.ge/news/388328/); «აღარ არის»: [itv.ge](https://itv.ge/?m=7&CID=54892)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "სახლი გაყიდულია.",
+   "ru": "Дом продан.",
+   "status": "✔",
+   "source": "[newsline.ge](https://newsline.ge/axali-ambebi/6696--.html), примеров 3",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ცომი მზად არის.",
+   "ru": "Тесто готово.",
+   "status": "✔",
+   "source": "[gemrielia.ge](https://gemrielia.ge/recipe/5287-franguli-comi/), примеров 7",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ცომი მოზელილია.",
+   "ru": "Тесто замешано.",
+   "status": "✔п",
+   "source": "К18; «ცომი»: [receptebi.ge](https://receptebi.ge/%E1%83%9E%E1%83%90%E1%83%A1%E1%83%99%E1%83%90-%E1%83%99%E1%83%9D%E1%83%9C%E1%83%98%E1%83%90%E1%83%99%E1%83%98%E1%83%97-%E1%83%93%E1%83%90-%E1%83%AA%E1%83%A3%E1%83%99%E1%83%90%E1%83%A2%E1%83%94/); «დუღაბი უკვე მოზელილია» [kids.ge](https://kids.ge/story?id=418)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ხაჭაპური გამომცხვარია.",
+   "ru": "Хачапури испечён.",
+   "status": "✔¹",
+   "source": "[versia.ge](http://versia.ge/index.php/wprld/34-2020-09-20-04-56-48/2080-2021-12-01-10-29-33), примеров 1",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "პური გამომცხვარია.",
+   "ru": "Хлеб испечён.",
+   "status": "✔п",
+   "source": "К18; «პური»: [oxotv.ge](https://oxotv.ge/?p=22195); «გამომცხვარია»: [radiotavisupleba.ge](https://www.radiotavisupleba.ge/a/32271556.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ხაჭაპური მზად არის.",
+   "ru": "Хачапури готов.",
+   "status": "✔п",
+   "source": "К17; «მზად არის»: [genius.ge](https://genius.ge/28897-adigiuri-yvelis-momzadeba/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ღუმელი ცხელია.",
+   "ru": "Печь горячая.",
+   "status": "✔п",
+   "source": "К18, К34; «ღუმელი»: [rcheuli.ge](https://rcheuli.ge/products/chasashenebeli-gumeli-electrolux-ezb53430ak); «ცხელია»: [poetry.ge](https://poetry.ge/poets/guram-rcheulishvili/prose/9363.sasamartlo-gadis-ganachenze.htm)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ყველაფერი გაკეთებულია.",
+   "ru": "Всё сделано.",
+   "status": "✔",
+   "source": "[girl.ge](https://girl.ge/article/23673), примеров 36",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ყველაფერი მზად არის.",
+   "ru": "Всё готово.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/137152-bosis-shvili-nawili-i.html), примеров 82",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ანგარიში გადახდილია.",
+   "ru": "Счёт оплачен.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/153221-ori-kari1-tavi.html), примеров 2",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "წერილი გაგზავნილია.",
+   "ru": "Письмо отправлено.",
+   "status": "✔",
+   "source": "[alion.ge](http://alion.ge/2022/04/%E1%83%95%E1%83%98%E1%83%A6%E1%83%90%E1%83%AA-%E1%83%9B%E1%83%98%E1%83%9A%E1%83%98%E1%83%9D%E1%83%9C%E1%83%94%E1%83%91%E1%83%A1-%E1%83%A8%E1%83%9D%E1%83%A3%E1%83%9A%E1%83%9D%E1%83%91%E1%83%A1/), примеров 6",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "საჩუქარი შეფუთულია.",
+   "ru": "Подарок упакован.",
+   "status": "✔п",
+   "source": "К18; «საჩუქარი»: [ambebi.ge](https://www.ambebi.ge/article/272667-sheizine-sauketeso-sachukari-martis-dgesascaulebistv/); «შეფუთულია»: [kirurgia.ge](https://kirurgia.ge/full-medicine/saloveri-MR-04mg-30t/78261)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "დარბაზში მოწევა აკრძალულია!",
+   "ru": "В зале курить запрещено!",
+   "status": "✔¹",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ხელით ნუ შეეხებით!",
+   "ru": "Руками не трогать!",
+   "status": "✔",
+   "source": "[palitravideo.ge](https://palitravideo.ge/video/157706-inpekcionistis-gaprtxileba-zgvaze-damsveneblebistvis-am-videos-naxvis-shemdeg-gadavcqvite-damedo-es-posti/), примеров 2",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "დააჭირე ღილაკს.",
+   "ru": "Нажми кнопку.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [faq.coinmania.ge](https://faq.coinmania.ge/), примеров 24",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "შეინახეთ მაცივარში.",
+   "ru": "Хранить в холодильнике.",
+   "status": "✔",
+   "source": "[mkurnali.ge](https://mkurnali.ge/fitotherapia/samkurnalo-tserilebi/1855-2010-04-17-14-58-27.html), примеров 340",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "შეინახეთ გრილ ადგილას.",
+   "ru": "Хранить в прохладном месте.",
+   "status": "✔",
+   "source": "[caparol.ge](https://www.caparol.ge/products/heritage/histolithr-leinoelfarbe), примеров 55",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "დარეკეთ ნომერზე",
+   "ru": "Звоните по номеру",
+   "status": "✔",
+   "source": "[servisebi.ge](https://servisebi.ge/ka/product/detail/24834/%E1%83%AE%E1%83%9B%E1%83%9D%E1%83%95%E1%83%90%E1%83%9C%E1%83%98-%E1%83%96%E1%83%A3%E1%83%9B%E1%83%94%E1%83%A0%E1%83%98%E1%83%A1-%E1%83%93%E1%83%90%E1%83%A7%E1%83%94%E1%83%9C%E1%83%94%E1%83%91%E1%83%90-%E1%83%9B%E1%83%9D%E1%83%91%E1%83%98%E1%83%9A%E1%83%A3%E1%83%A0-%E1%83%A2%E1%83%94%E1%83%9A%E1%83%94%E1%83%A4%E1%83%9D%E1%83%9C%E1%83%96%E1%83%94), примеров 201",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კარგად მოზელილი ცომი",
+   "ru": "хорошо вымешенное тесто",
+   "status": "✔¹",
+   "source": "[gemrielia.ge](https://gemrielia.ge/article/detail/3587/), примеров 1",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "გახეხილი ყველი",
+   "ru": "тёртый сыр",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [ratatui.ge](http://ratatui.ge/martivi-sauzme/), примеров 190",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ახალი გამომცხვარი პური",
+   "ru": "свежеиспечённый хлеб",
+   "status": "✔п",
+   "source": "«ახალი გამომცხვარი»: [paparazzi.ge](https://paparazzi.ge/article/12778); «გამომცხვარი პური»: [genius.ge](https://genius.ge/68048-puris-recepti-comis-mozelis-gareshe/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ხაჭაპური შეფუთულია.",
+   "ru": "Хачапури упакован.",
+   "status": "✔п",
+   "source": "К18; «ხაჭაპური»: [ratatui.ge](http://ratatui.ge/category/%E1%83%AA%E1%83%9D%E1%83%9B%E1%83%94%E1%83%A3%E1%83%9A%E1%83%98/); «შეფუთულია»: [kirurgia.ge](https://kirurgia.ge/full-medicine/saloveri-MR-04mg-30t/78261)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ჯერ მზად არ არის.",
+   "ru": "Ещё не готово.",
+   "status": "✔",
+   "source": "[kar.ge](https://kar.ge/products-production/page/39/), примеров 55",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "უკვე გამომცხვარია.",
+   "ru": "Уже испечено.",
+   "status": "✔п",
+   "source": "К18; «უკვე»: [arilimag.ge](http://arilimag.ge/%E1%83%A1%E1%83%90%E1%83%A0%E1%83%90-%E1%83%99%E1%83%94%E1%83%98%E1%83%9C%E1%83%98-%E1%83%AC%E1%83%A7%E1%83%A3%E1%83%A0%E1%83%95%E1%83%98%E1%83%9A%E1%83%98/); «გამომცხვარია»: [radiotavisupleba.ge](https://www.radiotavisupleba.ge/a/32271556.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "პური აღარ გვაქვს.",
+   "ru": "Хлеба у нас больше нет.",
+   "status": "✔п",
+   "source": "К24; «პური აღარ»: [batumelebi.netgazeti.ge](https://batumelebi.netgazeti.ge/news/388328/); «აღარ გვაქვს»: [4love.ge](https://4love.ge/istoria/140636-siyvaruli-usiyvarulod-18.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ყველაფერი გაყიდულია.",
+   "ru": "Всё продано.",
+   "status": "✔",
+   "source": "[msnews.ge](http://msnews.ge/news/635/), примеров 6",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მალე გაიხსნება",
+   "ru": "скоро открытие",
+   "status": "✔",
+   "source": "[marketer.ge](https://www.marketer.ge/tavaduri-renewed/), примеров 100",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მიმდინარეობს რემონტი.",
+   "ru": "Идёт ремонт.",
+   "status": "✔",
+   "source": "[flatfy.ge](https://flatfy.ge/%E1%83%98%E1%83%A7%E1%83%98%E1%83%93%E1%83%94%E1%83%91%E1%83%90-%E1%83%90%E1%83%92%E1%83%90%E1%83%A0%E1%83%90%E1%83%99%E1%83%94%E1%83%91%E1%83%98-%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98), примеров 18",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ტელეფონი გაფუჭებულია.",
+   "ru": "Телефон сломан.",
+   "status": "✔",
+   "source": "[Tatoeba #12617184](https://tatoeba.org/en/sentences/show/12617184); [chernovetskyifund.ge](https://chernovetskyifund.ge/ge/projects/finished/740-kevlishvili/), примеров 3",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მანქანა გაფუჭებულია.",
+   "ru": "Машина сломана.",
+   "status": "✔¹",
+   "source": "[4love.ge](https://4love.ge/istoria/152461-datarsuli-kaci-tavi-9.html), примеров 1",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მაცივარი გაფუჭებულია.",
+   "ru": "Холодильник сломан.",
+   "status": "✔п",
+   "source": "К18; «მაცივარი»: [servisebi.ge](https://servisebi.ge/detail/%E1%83%90%E1%83%95%E1%83%A2%E1%83%9D%E1%83%91%E1%83%A3%E1%83%A1%E1%83%98%E1%83%A1-%E1%83%9B%E1%83%9D%E1%83%9B%E1%83%A1%E1%83%90%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%94%E1%83%91%E1%83%90-%E1%83%9B%E1%83%AB%E1%83%A6%E1%83%9D%E1%83%9A%E1%83%98%E1%83%97); «გაფუჭებულია»: [1tv.ge](https://1tv.ge/elit/sada-khar-chemo-guliko/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ტელეფონი შეკეთებულია.",
+   "ru": "Телефон починен.",
+   "status": "✔п",
+   "source": "К18; «ტელეფონი შეკეთებულია»: [file.ge](http://www.file.ge/?cat=1)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "გარემონტებულია",
+   "ru": "отремонтировано",
+   "status": "✔",
+   "source": "[flatfy.ge](https://flatfy.ge/%E1%83%98%E1%83%A7%E1%83%98%E1%83%93%E1%83%94%E1%83%91%E1%83%90-%E1%83%A1%E1%83%90%E1%83%AE%E1%83%9A%E1%83%98-%E1%83%96%E1%83%94%E1%83%A1%E1%83%A2%E1%83%90%E1%83%A4%E1%83%9D%E1%83%9C%E1%83%98), примеров 259",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ბინა გარემონტებულია.",
+   "ru": "Квартира отремонтирована.",
+   "status": "✔",
+   "source": "[flatfy.ge](https://flatfy.ge/%E1%83%98%E1%83%A7%E1%83%98%E1%83%93%E1%83%94%E1%83%91%E1%83%90-%E1%83%91%E1%83%98%E1%83%9C%E1%83%94%E1%83%91%E1%83%98-%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98-%E1%83%A2%E1%83%94%E1%83%9A%E1%83%94%E1%83%A4%E1%83%9D%E1%83%9C%E1%83%98), примеров 31",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კედელი შეღებილია.",
+   "ru": "Стена покрашена.",
+   "status": "✔п",
+   "source": "К18; «კედელი»: [alltime.ge](https://alltime.ge/20-%E1%83%92%E1%83%94%E1%83%9C%E1%83%98%E1%83%90%E1%83%9A%E1%83%A3%E1%83%A0%E1%83%98-%E1%83%98%E1%83%93%E1%83%94%E1%83%90-%E1%83%AB%E1%83%95%E1%83%94%E1%83%9A%E1%83%98-%E1%83%A1%E1%83%90%E1%83%91/); «შეღებილია»: [ka.wikipedia.org](https://ka.wikipedia.org/wiki/%E1%83%A4%E1%83%A0%E1%83%90%E1%83%9C%E1%83%99%E1%83%98%E1%83%A1_%E1%83%A1%E1%83%90%E1%83%AE%E1%83%9A%E1%83%98)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "დაიკარგა ძაღლი",
+   "ru": "Пропала собака",
+   "status": "✔",
+   "source": "[euronews.ge](http://euronews.ge/%E1%83%93%E1%83%90%E1%83%98%E1%83%99%E1%83%90%E1%83%A0%E1%83%92%E1%83%90-%E1%83%AB%E1%83%90%E1%83%A6%E1%83%9A%E1%83%98-2/), примеров 4",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "დაიკარგა კატა",
+   "ru": "Пропал кот",
+   "status": "✔п",
+   "source": "К22; «დაიკარგა კატა»: [ambebi.ge](https://www.ambebi.ge/article/103039-kata-adolp-hitlertan-msgavsebis-gamo-daabrmaves/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ქირავდება კომერციული ფართი",
+   "ru": "Сдаётся коммерческое помещение",
+   "status": "✔",
+   "source": "[remax-georgia.ge](http://www.remax-georgia.ge/105003021-328?Lang=ru-RU), примеров 137",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "იკეტება",
+   "ru": "закрывается",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [kvirispalitra.ge](https://kvirispalitra.ge/article/10984-1-sapatimro-arasapatio-adgili-evropashi/), примеров 702",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "იხსნება",
+   "ru": "открывается",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [geotimes.ge](https://geotimes.ge/shesadzloa-khabeishvilis-khelmdzghvaneloba-ukmaqhophilo-iqhos-misi-saqmianobith-da-gadaadgilebis-mtsdeloba-hqondeth-nika-melia/), примеров 3333",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მაღაზია შვიდ საათზე იკეტება.",
+   "ru": "Магазин закрывается в семь.",
+   "status": "✔п",
+   "source": "К19, К31; «საათზე იკეტება»: [4love.ge](https://4love.ge/istoria/116686-ghalatitavi2.html); «შვიდ საათზე»: [4love.ge](https://4love.ge/istoria/128861-siyvarulitkiviliimedgacrueba-taviii.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "პური უნდა ვიყიდო.",
+   "ru": "Надо купить хлеб.",
+   "status": "✔п",
+   "source": "К23; «პური უნდა»: [allnews.ge](https://www.allnews.ge/saintereso/167821-shokoladi-mavnebelia-ar-ivaxshmot-cnobili-mitebi-conis-klebis-shesaxeb/); «უნდა ვიყიდო»: [argacherde.bog.ge](https://argacherde.bog.ge/news/mobilbankshi-samogzauro-dazgvevis-yidva-ukve-sxvistvisac-shegidzlia-da-tan-30-ian-qeshbeqs-miigeb/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "წამალი უნდა ვიყიდო.",
+   "ru": "Надо купить лекарство.",
+   "status": "✔п",
+   "source": "К23; «წამალი უნდა»: [timer.ge](https://www.timer.ge/soso-robaqidze-mikheil-saakashvilthan-shekhvedras-ithkhovs/); «უნდა ვიყიდო»: [argacherde.bog.ge](https://argacherde.bog.ge/news/mobilbankshi-samogzauro-dazgvevis-yidva-ukve-sxvistvisac-shegidzlia-da-tan-30-ian-qeshbeqs-miigeb/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ფული უნდა გამოვიტანო.",
+   "ru": "Надо снять деньги.",
+   "status": "✔п",
+   "source": "К23; «უნდა გამოვიტანო»: [4love.ge](https://4love.ge/istoria/146202-erti-ghamis-shemdeg-srulad.html); «ფული უნდა»: [itar.ge](https://itar.ge/shownews/9081/%E1%83%90%E1%83%98++%E1%83%90%E1%83%A1%E1%83%94%E1%83%97%E1%83%98%E1%83%90++%E1%83%AA%E1%83%9D%E1%83%9A-%E1%83%A5%E1%83%9B%E1%83%A0%E1%83%98%E1%83%A1++%E1%83%9E%E1%83%98%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98++%E1%83%A6%E1%83%90%E1%83%9B%E1%83%94++%E1%83%A1%E1%83%AE%E1%83%95%E1%83%90%E1%83%93%E1%83%90%E1%83%A1%E1%83%AE%E1%83%95%E1%83%90++%E1%83%A5%E1%83%95%E1%83%94%E1%83%A7%E1%83%9C%E1%83%94%E1%83%91%E1%83%A8%E1%83%98+%2812++%E1%83%A4%E1%83%9D%E1%83%A2%E1%83%9D%29)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "წერილი უნდა გავგზავნო.",
+   "ru": "Надо отправить письмо.",
+   "status": "✔п",
+   "source": "К23; «უნდა გავგზავნო»: [burusi.wordpress.com](https://burusi.wordpress.com/2009/05/30/%E1%83%92%E1%83%A0%E1%83%98%E1%83%92%E1%83%9D%E1%83%9A-%E1%83%A0%E1%83%9D%E1%83%91%E1%83%90%E1%83%A5%E1%83%98%E1%83%AB%E1%83%94-%E1%83%92%E1%83%95%E1%83%94%E1%83%9A%E1%83%98%E1%83%A1-%E1%83%9E/); «წერილი უნდა»: [4love.ge](https://4love.ge/istoria/149239-isev-shen-iv.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ყავა უნდა დავლიო.",
+   "ru": "Надо выпить кофе.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/102781-chemi-tu-ara-aba-visi-unda-iyo-dasasruli.html), примеров 5",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ფოსტა",
+   "ru": "почта",
+   "status": "✔",
+   "source": "[Tatoeba #8493405](https://tatoeba.org/en/sentences/show/8493405); [Tatoeba #12472244](https://tatoeba.org/en/sentences/show/12472244); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ფოსტა დაკეტილია.",
+   "ru": "Почта закрыта.",
+   "status": "✔п",
+   "source": "К13, К18; «ფოსტა»: [ambebi.ge](https://www.ambebi.ge/article/281693-istoriul-shemecnebiti-zhurnalis-istorianis-shemodg/); «დაკეტილია»: [lese.ge](https://lese.ge/chvens-shesakheb/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კაფე ღიაა.",
+   "ru": "Кафе открыто.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [4love.ge](https://4love.ge/istoria/145335-darabebs-mighma-tavi-3.html), примеров 2",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ბაზარი ღიაა.",
+   "ru": "Рынок открыт.",
+   "status": "✔",
+   "source": "[bpn.ge](https://www.bpn.ge/article/54055-ra-bedi-ecia-pirvel-kartul-tvitmprinav-lizis-am-produktistvis-msoplio-bazari-giaa/), примеров 19",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ღიაა 24 საათი",
+   "ru": "Открыто 24 часа",
+   "status": "✔",
+   "source": "[infonet.ge](https://infonet.ge/listing/%E1%83%A4%E1%83%9D%E1%83%A2%E1%83%9D-%E1%83%93%E1%83%90-%E1%83%95%E1%83%98%E1%83%93%E1%83%94%E1%83%9D%E1%83%A1-%E1%83%92%E1%83%90%E1%83%93%E1%83%90%E1%83%A6%E1%83%94%E1%83%91%E1%83%90-dynamic-studio/), примеров 11",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კარზე წერია",
+   "ru": "на двери написано",
+   "status": "✔п",
+   "source": "К21; «კარზე»: [4love.ge](https://4love.ge/istoria/139592-akrdzaluli-xili-srulad.html); «წერია»: [4love.ge](https://4love.ge/istoria/142433-mogadishos-elferdakarguli-mchqefare-siyvaruli.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "აბრა",
+   "ru": "вывеска",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [gza.kvirispalitra.ge](http://gza.kvirispalitra.ge/life/8721-meciskvile-guruli-gogo-biblioteka-ciskvilshi-da-istoria-romelic-saukune-naxevris-cin-daicqo/), примеров 248",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "აქ მოწევა აკრძალულია.",
+   "ru": "Здесь курить запрещено.",
+   "status": "✔п",
+   "source": "К18, К20; «აქ მოწევა»: [4love.ge](https://4love.ge/istoria/136214-xeli-ar-gamishva-2-.html); «მოწევა აკრძალულია»: [hotel24.ge](https://hotel24.ge/ka/%E1%83%A1%E1%83%90%E1%83%A5%E1%83%90%E1%83%A0%E1%83%97%E1%83%95%E1%83%94%E1%83%9A%E1%83%9D/%E1%83%9A%E1%83%90%E1%83%92%E1%83%9D%E1%83%93%E1%83%94%E1%83%AE%E1%83%98/%E1%83%90%E1%83%9E%E1%83%90%E1%83%A0%E1%83%A2%E1%83%90%E1%83%9B%E1%83%94%E1%83%9C%E1%83%A2%E1%83%98-%E1%83%91%E1%83%98%E1%83%9C%E1%83%90/%E1%83%9C%E1%83%98%E1%83%99%E1%83%90%E1%83%9A%E1%83%90/2773)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ნუ ჩქარობ!",
+   "ru": "Не спеши!",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/147382-matanel-srulad-.html), примеров 35",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ნუ მიეყრდნობით!",
+   "ru": "Не прислоняться!",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [helloblog.ge](https://www.helloblog.ge/story/dekembris-qarTuli-musika), примеров 6",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კატა ბედნიერია.",
+   "ru": "Кот счастлив.",
+   "status": "✔¹",
+   "source": "[funtime.ge](https://funtime.ge/ka/news/icit-tu-ara/ratom-aghmerteben-stambolelebi-katebs), примеров 1",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "პური ცხვება.",
+   "ru": "Хлеб печётся.",
+   "status": "✔",
+   "source": "[iheduge.blogspot.com](http://iheduge.blogspot.com/2019/03/blog-post_64.html), примеров 10",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "სახლი შენდება.",
+   "ru": "Дом строится.",
+   "status": "✔",
+   "source": "[batumelebi.netgazeti.ge](https://batumelebi.netgazeti.ge/news/340496/), примеров 48",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "სახლი აშენებულია.",
+   "ru": "Дом построен.",
+   "status": "✔",
+   "source": "[flatfy.ge](https://flatfy.ge/%E1%83%A5%E1%83%98%E1%83%A0%E1%83%90%E1%83%95%E1%83%93%E1%83%94%E1%83%91%E1%83%90-%E1%83%91%E1%83%98%E1%83%9C%E1%83%94%E1%83%91%E1%83%98-%E1%83%95%E1%83%90%E1%83%99%E1%83%94-vake-%E1%83%90%E1%83%98%E1%83%95%E1%83%90%E1%83%9C%E1%83%98), примеров 72",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "სურათი იხატება.",
+   "ru": "Картина рисуется.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [gtradio.ge](https://gtradio.ge/ukrainisatvis-akhali-2024-tseli-sheidzleba-ghalatit-dasruldes-ras-tsers-deili-telegrafi/), примеров 17",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "სურათი დახატულია.",
+   "ru": "Картина нарисована.",
+   "status": "✔¹",
+   "source": "[ka.wikipedia.org](https://ka.wikipedia.org/wiki/%E1%83%99%E1%83%9D%E1%83%91%E1%83%98%E1%83%A1_%E1%83%9E%E1%83%9D%E1%83%A0%E1%83%A2%E1%83%A0%E1%83%94%E1%83%A2%E1%83%98), примеров 1",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს კეთდება",
+   "ru": "это делается",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [batumelebi.netgazeti.ge](https://batumelebi.netgazeti.ge/slideshow/57836/), примеров 183",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მაღაზია იხსნება.",
+   "ru": "Магазин открывается.",
+   "status": "✔",
+   "source": "[bm.ge](https://www.bm.ge/ka/article/kojorshi-axalgazrduli-sofeli-ashendeba-/37083/), примеров 13",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კარი იღება.",
+   "ru": "Дверь открывается.",
+   "status": "✔",
+   "source": "[Tatoeba #8466722](https://tatoeba.org/en/sentences/show/8466722); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [trail.ge](http://trail.ge/516/%E1%83%A9%E1%83%90%E1%83%93%E1%83%A0%E1%83%98/), примеров 126",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კარი იკეტება.",
+   "ru": "Дверь закрывается.",
+   "status": "✔",
+   "source": "[kvirispalitra.ge](https://kvirispalitra.ge/article/10984-1-sapatimro-arasapatio-adgili-evropashi/), примеров 15",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "სახლი იყიდება.",
+   "ru": "Дом продаётся.",
+   "status": "✔",
+   "source": "[Tatoeba #8090958](https://tatoeba.org/en/sentences/show/8090958); [4love.ge](https://4love.ge/istoria/126437-codvili-mamakaci-ix-.html), примеров 60",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "დარეკეთ!",
+   "ru": "Звоните!",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [servisebi.ge](https://servisebi.ge/ka/product/detail/16495/%E1%83%A0%E1%83%94%E1%83%9B%E1%83%9D%E1%83%9C%E1%83%A2%E1%83%98%E1%83%A1-%E1%83%A8%E1%83%94%E1%83%9B%E1%83%93%E1%83%92%E1%83%9D%E1%83%9B%E1%83%98-%E1%83%93%E1%83%90%E1%83%9A%E1%83%90%E1%83%92%E1%83%94%E1%83%91%E1%83%90-%E1%83%99%E1%83%9D%E1%83%AE%E1%83%A2%E1%83%90-%E1%83%A1%E1%83%90%E1%83%AE%E1%83%9A%E1%83%98-), примеров 2089",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ფასი: 20 ლარი",
+   "ru": "цена: 20 лари",
+   "status": "✔",
+   "source": "[mp.com.ge](https://mp.com.ge/service/spiromatre/), примеров 57",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ფასი: 50 ლარი",
+   "ru": "цена: 50 лари",
+   "status": "✔",
+   "source": "[manqanebi.ge](https://manqanebi.ge/ka/auto?keyword=E-500), примеров 98",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "საცხობი დღეს დაკეტილია.",
+   "ru": "Пекарня сегодня закрыта.",
+   "status": "✔п",
+   "source": "К13, К18; «დღეს დაკეტილია»: [blog.turebi.ge](http://blog.turebi.ge/ka/blog/8233)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ხვალ მოდი.",
+   "ru": "Приходи завтра.",
+   "status": "✔",
+   "source": "[poetry.ge](https://poetry.ge/poets/guram-dochanashvili/prose/9606.nabiji.htm), примеров 29",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ორ საათზე მოვალ.",
+   "ru": "Приду в два часа.",
+   "status": "✔п",
+   "source": "К31; «საათზე მოვალ»: [4love.ge](https://4love.ge/istoria/98375-wvimas-tu-ara-tavs-mainc-shegayvareb-6-tavi.html); «ორ საათზე»: [library.accept.ge](http://library.accept.ge/index.php?id=69)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ერთი ხაჭაპური, გთხოვთ.",
+   "ru": "Один хачапури, пожалуйста.",
+   "status": "✔п",
+   "source": "К35; «ერთი ხაჭაპური»: [netmedia.ge](https://netmedia.ge/2021/05/%E1%83%A0%E1%83%9D%E1%83%92%E1%83%9D%E1%83%A0-%E1%83%9B%E1%83%9D%E1%83%95%E1%83%90%E1%83%9B%E1%83%96%E1%83%90%E1%83%93%E1%83%9D%E1%83%97-%E1%83%AE%E1%83%90%E1%83%AD%E1%83%90%E1%83%9E%E1%83%A3%E1%83%A0/?lang=ge)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ბოდიში, ყველაფერი გაყიდულია.",
+   "ru": "Извините, всё продано.",
+   "status": "✔п",
+   "source": "К14, К18; «ბოდიში ყველაფერი»: [4love.ge](https://4love.ge/istoria/96402-bayayi-romelic-princesad-aqcies-nawili5.html); «ყველაფერი გაყიდულია»: [msnews.ge](http://msnews.ge/news/635/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მოვზილოთ ცომი.",
+   "ru": "Замесим тесто.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [receptebi.ge](https://receptebi.ge/%E1%83%99%E1%83%98%E1%83%94%E1%83%95%E1%83%A3%E1%83%A0%E1%83%98-%E1%83%A2%E1%83%9D%E1%83%A0%E1%83%A2%E1%83%98/), примеров 64",
+   "section": "Рецепт"
+  },
+  {
+   "ka": "ცომი გავაბრტყელოთ.",
+   "ru": "Раскатаем тесто.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [livemaster.ge](http://livemaster.ge/563), примеров 27",
+   "section": "Рецепт"
+  },
+  {
+   "ka": "მოვაყაროთ გახეხილი ყველი.",
+   "ru": "Посыплем тёртым сыром.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [livemaster.ge](http://livemaster.ge/13618), примеров 9",
+   "section": "Рецепт"
+  },
+  {
+   "ka": "ჩავდოთ ყველი, შევკრათ.",
+   "ru": "Положим сыр, защипнём.",
+   "status": "✔¹",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Рецепт"
+  },
+  {
+   "ka": "შევდოთ ცხელ ღუმელში.",
+   "ru": "Поставим в горячую печь.",
+   "status": "✔¹",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Рецепт"
+  },
+  {
+   "ka": "გამოვაცხოთ ორივე მხრიდან.",
+   "ru": "Испечём с обеих сторон.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [plus.kvira.ge](http://plus.kvira.ge/%E1%83%99%E1%83%A0%E1%83%94%E1%83%9E%E1%83%98-%E1%83%9B%E1%83%90%E1%83%A0%E1%83%AC%E1%83%A7%E1%83%95%E1%83%98%E1%83%97-%E1%83%93%E1%83%90-%E1%83%9C%E1%83%90%E1%83%A7%E1%83%98%E1%83%9C%E1%83%98/), примеров 5",
+   "section": "Рецепт"
+  },
+  {
+   "ka": "გადავუსვათ კარაქი და გემრიელად მივირთვათ!",
+   "ru": "Смажем маслом и поедим с удовольствием!",
+   "status": "✔¹",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Рецепт"
+  },
+  {
+   "ka": "კარგად ავურიოთ.",
+   "ru": "Хорошо перемешаем.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [presa.ge](https://presa.ge/?m=Gourmet&AID=30250), примеров 85",
+   "section": "Рецепт"
+  },
+  {
+   "ka": "დავამატოთ ფქვილი.",
+   "ru": "Добавим муку.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [gemrielia.ge](https://gemrielia.ge/recipe/1311-torti-mTvrali-alubali/), примеров 15",
+   "section": "Рецепт"
+  },
+  {
+   "ka": "სახლში პური არ არის.",
+   "ru": "Дома нет хлеба.",
+   "status": "✔п",
+   "source": "«სახლში პური»: [arilimag.ge](http://arilimag.ge/%E1%83%94%E1%83%99%E1%83%90-%E1%83%A5%E1%83%94%E1%83%95%E1%83%90%E1%83%9C%E1%83%98%E1%83%A8%E1%83%95%E1%83%98%E1%83%9A%E1%83%98-%E1%83%90%E1%83%95%E1%83%90%E1%83%93-%E1%83%92%E1%83%90/); «პური არ»: [for.ge](https://for.ge/view/230751/ukraineli-milioni-jariskaci-udris-rusebis-3-4-milion-jariskacs-radgan-rusebs-omi-ar-undaT-ukrainelebi-mzad-arian-sisxlis-ukanasknel-wveTamde-iomon.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "მაღაზიაში წავალ.",
+   "ru": "Схожу в магазин.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/152582-siyvarulis-shvidi-saidumlo-tavi-6.html), примеров 4",
+   "section": "Истории"
+  },
+  {
+   "ka": "მაღაზია დაკეტილია!",
+   "ru": "Магазин закрыт!",
+   "status": "✔",
+   "source": "[ghn.ge](https://ghn.ge/news/36876-asobit-atasi-iaponeli-sasmeli-tsqlisa-da-sakvebi-produktebis-ukmarisobas-ganitsdis), примеров 5",
+   "section": "Истории"
+  },
+  {
+   "ka": "შესვენებაა.",
+   "ru": "Перерыв.",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [4love.ge](https://4love.ge/istoria/127186-mandzili-araferia-tu-giyvars-srulad.html), примеров 63",
+   "section": "Истории"
+  },
+  {
+   "ka": "ორ საათზე მოდით.",
+   "ru": "Приходите в два часа.",
+   "status": "✔п",
+   "source": "К31; «საათზე მოდით»: [4love.ge](https://4love.ge/istoria/140892-momashoret-es-bavshvi-meore-nawili.html); «ორ საათზე»: [library.accept.ge](http://library.accept.ge/index.php?id=69)",
+   "section": "Истории"
+  },
+  {
+   "ka": "აფთიაქი ღიაა, მაგრამ იქ პური არ არის.",
+   "ru": "Аптека открыта, но там нет хлеба.",
+   "status": "✔п",
+   "source": "К12; «ღიაა მაგრამ»: [sarkenews.ge](https://sarkenews.ge/2023/06/vnanob-rom-ganqortsineba-chemi-ki-ara-qmris-initsiativith-mokhda-than-dzalian-tsudi-phormebith-rogor-daitsqho-ema-tukhiashvilma-akhali-tskhovreba-20-tsliani-ojakhis-dangrevis-shemdeg/); «პური არ»: [for.ge](https://for.ge/view/230751/ukraineli-milioni-jariskaci-udris-rusebis-3-4-milion-jariskacs-radgan-rusebs-omi-ar-undaT-ukrainelebi-mzad-arian-sisxlis-ukanasknel-wveTamde-iomon.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ბაზარი ღიაა!",
+   "ru": "Рынок открыт!",
+   "status": "✔",
+   "source": "[bpn.ge](https://www.bpn.ge/article/54055-ra-bedi-ecia-pirvel-kartul-tvitmprinav-lizis-am-produktistvis-msoplio-bazari-giaa/), примеров 19",
+   "section": "Истории"
+  },
+  {
+   "ka": "ხაჭაპური გაქვთ?",
+   "ru": "У вас есть хачапури?",
+   "status": "✔п",
+   "source": "«ხაჭაპური»: [ratatui.ge](http://ratatui.ge/category/%E1%83%AA%E1%83%9D%E1%83%9B%E1%83%94%E1%83%A3%E1%83%9A%E1%83%98/); «გაქვთ»: [imedinews.ge](https://imedinews.ge/ge/politika/205261/jigimantas-pavilionisi-akhla-saqartveloshi-ivanishvilis-tsinaagmdeg-chems-oms-vatsarmoeb)",
+   "section": "Истории"
+  },
+  {
+   "ka": "დიახ, ხაჭაპური ცხელია!",
+   "ru": "Да, хачапури горячий!",
+   "status": "✔п",
+   "source": "К18, К34; «დიახ»: [ihow.ge](http://ihow.ge/%E1%83%A0%E1%83%9D%E1%83%92%E1%83%9D%E1%83%A0-%E1%83%9B%E1%83%98%E1%83%95%E1%83%98%E1%83%96%E1%83%98%E1%83%93%E1%83%9D%E1%83%97-%E1%83%9C%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%9B%E1%83%98/); «ხაჭაპური»: [ratatui.ge](http://ratatui.ge/category/%E1%83%AA%E1%83%9D%E1%83%9B%E1%83%94%E1%83%A3%E1%83%9A%E1%83%98/); «ცხელია»: [poetry.ge](https://poetry.ge/poets/guram-rcheulishvili/prose/9363.sasamartlo-gadis-ganachenze.htm)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ნახე, აქ წერია: „ქირავდება“.",
+   "ru": "Смотри, тут написано: «Сдаётся».",
+   "status": "✔п",
+   "source": "К21; «ნახე აქ»: [4love.ge](https://4love.ge/istoria/153410-mtroba-ii-nawili.html); «აქ წერია»: [tabula.ge](http://www.tabula.ge/ge/story/145511-bavshvta-kodeqsit-eqskursia-ver-shedgeba-pirveladi-samedicino-daxmarebis-mcodne-piris)",
+   "section": "Истории"
+  },
+  {
+   "ka": "რა ქირავდება?",
+   "ru": "Что сдаётся?",
+   "status": "✔п",
+   "source": "«რა»: [geonews.ge](http://geonews.ge/geo/news/story/40321-dekanozma_iakob_maxniashvilma); «ქირავდება»: [servisebi.ge](https://servisebi.ge/ka/product/305/%E1%83%A5%E1%83%98%E1%83%A0%E1%83%90%E1%83%95%E1%83%93%E1%83%94%E1%83%91%E1%83%90-%E1%83%91%E1%83%98%E1%83%9C%E1%83%90)",
+   "section": "Истории"
+  },
+  {
+   "ka": "პატარა მაღაზია.",
+   "ru": "Маленький магазин.",
+   "status": "✔",
+   "source": "[kvirispalitra.ge](https://kvirispalitra.ge/article/96091-es-tkveni-saxli-ar-aris-ambobda-apxazi-gaxdeba-pasuxobda-rusetidan-chamosuli-rusuli-sheteva-apxazetze/), примеров 67",
+   "section": "Истории"
+  },
+  {
+   "ka": "დარეკე!",
+   "ru": "Позвони!",
+   "status": "✔",
+   "source": "[Tatoeba #6365591](https://tatoeba.org/en/sentences/show/6365591); [tbiliselebi.ge](http://tbiliselebi.ge/index.php?newsid=268457703), примеров 307",
+   "section": "Истории"
+  },
+  {
+   "ka": "თევზიც იქნება?",
+   "ru": "А рыба тоже будет?",
+   "status": "✔п",
+   "source": "К26; «თევზიც»: [sknews.ge](http://sknews.ge/index.php?newsid=4639); «იქნება»: [geotimes.ge](https://geotimes.ge/phrontis-khazebze-qarishkhlis-tsina-chachumebaa-aleqsi-petriashvili/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ცომი მზად არის?",
+   "ru": "Тесто готово?",
+   "status": "✔",
+   "source": "[gemrielia.ge](https://gemrielia.ge/recipe/5287-franguli-comi/), примеров 7",
+   "section": "Истории"
+  },
+  {
+   "ka": "კი, ცომი მოზელილია.",
+   "ru": "Да, тесто замешано.",
+   "status": "✔п",
+   "source": "К18; «კი ცომი»: [chocolatecake-men.blogspot.com](http://chocolatecake-men.blogspot.com/2012/09/chicken-pot-pie.html); «დუღაბი უკვე მოზელილია» [kids.ge](https://kids.ge/story?id=418)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ყველი სად არის?",
+   "ru": "А сыр где?",
+   "status": "✔п",
+   "source": "«ყველი სად»: [tbiliselebi.ge](https://tbiliselebi.ge/ka/news/society/tbilisshi-pirveli-prophesori-kalis-lamara-kokiauris-urtulesi-tskhovrebis-gza-did-tsarmatebamde); «სად არის»: [4love.ge](https://4love.ge/istoria/148029-sportis-maswavleblebi-tavi-2.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ღუმელი უკვე ცხელია!",
+   "ru": "Печь уже горячая!",
+   "status": "✔п",
+   "source": "К18, К34; «ღუმელი უკვე»: [4love.ge](https://4love.ge/istoria/115140-ocnebis-sharavandedi-6-dasasruli.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ხაჭაპური გამომცხვარია!",
+   "ru": "Хачапури испечён!",
+   "status": "✔¹",
+   "source": "[versia.ge](http://versia.ge/index.php/wprld/34-2020-09-20-04-56-48/2080-2021-12-01-10-29-33), примеров 1",
+   "section": "Истории"
+  },
+  {
+   "ka": "რა კარგი სუნია!",
+   "ru": "Как вкусно пахнет!",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/144772-mtvaris-witeli-sonata-naw-xiv.html), примеров 8",
+   "section": "Истории"
+  },
+  {
+   "ka": "კატა სად არის?",
+   "ru": "А где кот?",
+   "status": "✔¹",
+   "source": "[svetnov.wordpress.com](https://svetnov.wordpress.com/category/%E1%83%A0%E1%83%9D%E1%83%9B%E1%83%90%E1%83%9C%E1%83%94%E1%83%91%E1%83%98/), примеров 1",
+   "section": "Истории"
+  },
+  {
+   "ka": "ქუჩაში განცხადება ვნახე.",
+   "ru": "Я увидела на улице объявление.",
+   "status": "✔п",
+   "source": "«ქუჩაში განცხადება»: [4love.ge](https://4love.ge/istoria/146525-marilisi-3.html); «განცხადება ვნახე»: [4love.ge](https://4love.ge/istoria/142716-sabediswero-shedjaxeba.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "მაგრამ ჩვენი კატა სახლშია.",
+   "ru": "Но наш кот дома.",
+   "status": "✔п",
+   "source": "«ჩვენი კატა»: [lib.ge](http://lib.ge/book.php?author=1104&book=10653); «მაგრამ ჩვენი»: [literatura.mcvane.ge](http://literatura.mcvane.ge/main/literatura/poezia/page/373/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "მას სძინავს.",
+   "ru": "Он спит.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/144575-futkari-tavi-5.html), примеров 22",
+   "section": "Истории"
+  },
+  {
+   "ka": "ნომერზე დავრეკე.",
+   "ru": "Я позвонила по номеру.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/143444-tqveno-aghmatebulebav-10.html), примеров 18",
+   "section": "Истории"
+  },
+  {
+   "ka": "კატამ მიპასუხა!",
+   "ru": "Мне ответил кот!",
+   "status": "✔п",
+   "source": "К29; «კატამ»: [4love.ge](https://4love.ge/istoria/146045-eva-7.html); «მიპასუხა»: [library.accept.ge](http://library.accept.ge/?id=25)",
+   "section": "Истории"
+  },
+  {
+   "ka": "თევზი მინდოდა.",
+   "ru": "Я хотел рыбы.",
+   "status": "✔п",
+   "source": "«თევზი»: [lui.ge](https://lui.ge/archives/22609); «მინდოდა»: [4love.ge](https://4love.ge/leqsebi/130271-mindoda-metqva.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "კარი ჯერ დაკეტილია.",
+   "ru": "Дверь пока заперта.",
+   "status": "✔п",
+   "source": "К13, К18; «ჯერ დაკეტილია»: [commersant.ge](https://commersant.ge/ge/post/tea-wulukiani-tbilisshi-notariusebi-xval-or-lokaciaze-imorigeveben-da-ganaxldeba-sanotaro-momsaxureba); «კარი ჯერ»: [leadersport.ge](https://leadersport.ge/ge/news/details/16358)",
+   "section": "Истории"
+  },
+  {
+   "ka": "რატომ? უკვე რვა საათია!",
+   "ru": "Почему? Уже восемь часов!",
+   "status": "✔",
+   "source": "[Tatoeba #348067](https://tatoeba.org/en/sentences/show/348067); [samyarosblogi.wordpress.com](https://samyarosblogi.wordpress.com/2017/03/02/%E1%83%9B%E1%83%A8%E1%83%9D%E1%83%91%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%A2%E1%83%A7%E1%83%A3%E1%83%98%E1%83%9A%E1%83%94%E1%83%91%E1%83%98-vs-%E1%83%9B%E1%83%9D%E1%83%96%E1%83%90/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "გასაღები დავკარგე.",
+   "ru": "Я потерял ключ.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/130998-shavi-mtvare-1-tavi.html), примеров 7",
+   "section": "Истории"
+  },
+  {
+   "ka": "„ფრთხილად, შეღებილია!“",
+   "ru": "«Осторожно, окрашено!»",
+   "status": "✔п",
+   "source": "К18, К20; «ფრთხილად»: [4love.ge](https://4love.ge/istoria/134813-es-realobaa-tavi-2.html); «შეღებილია»: [ka.wikipedia.org](https://ka.wikipedia.org/wiki/%E1%83%A4%E1%83%A0%E1%83%90%E1%83%9C%E1%83%99%E1%83%98%E1%83%A1_%E1%83%A1%E1%83%90%E1%83%AE%E1%83%9A%E1%83%98)",
+   "section": "Истории"
+  },
+  {
+   "ka": "გასაღები მე მაქვს.",
+   "ru": "Ключ у меня.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/111528-tvalebs-bindi-efareba-3.html), примеров 8",
+   "section": "Истории"
+  },
+  {
+   "ka": "კარი ღიაა! მობრძანდით!",
+   "ru": "Дверь открыта! Заходите!",
+   "status": "✔¹",
+   "source": "[old.tbiliselebi.ge](http://old.tbiliselebi.ge/index.php?newsid=268444752), примеров 1",
+   "section": "Истории"
+  },
+  {
+   "ka": "აქ ნომერი წერია.",
+   "ru": "Тут написан номер.",
+   "status": "✔¹",
+   "source": "[4love.ge](https://4love.ge/istoria/149396-gergetisken-mimavalni-srulad.html), примеров 1",
+   "section": "Истории"
+  },
+  {
+   "ka": "გამარჯობა! ფართი ისევ ქირავდება?",
+   "ru": "Здравствуйте! Помещение ещё сдаётся?",
+   "status": "✔п",
+   "source": "«გამარჯობა»: [4love.ge](https://4love.ge/istoria/147444-me-da-cxovreba-srulad-18.html); «ფართი»: [artinfo.ge](https://artinfo.ge/tag/samkhatvro-akademia/); «ისევ»: [4love.ge](https://4love.ge/istoria/141908-sikvdilmisdjili-dasasruli.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "დიახ. ხვალ მოდით.",
+   "ru": "Да. Приходите завтра.",
+   "status": "✔",
+   "source": "[Tatoeba #477092](https://tatoeba.org/en/sentences/show/477092); [4love.ge](https://4love.ge/istoria/153080-lurdji-chrdilebis-qveshsrulad.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ნინო, აქ პურის საცხობი იქნება!",
+   "ru": "Нино, здесь будет пекарня!",
+   "status": "✔п",
+   "source": "К26; «ნინო აქ»: [georgianencyclopedia.ge](http://georgianencyclopedia.ge/index.php/%E1%83%94%E1%83%A0%E1%83%AC%E1%83%9D-%E1%83%97%E1%83%98%E1%83%90%E1%83%9C%E1%83%94%E1%83%97%E1%83%98); «აქ პურის»: [bu.org.ge](http://www.bu.org.ge/x2546?lang=geo)",
+   "section": "Истории"
+  },
+  {
+   "ka": "აი, გახეხილი ყველი.",
+   "ru": "Вот тёртый сыр.",
+   "status": "✔п",
+   "source": "«გახეხილი ყველი»: [ratatui.ge](http://ratatui.ge/martivi-sauzme/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ღუმელი უკვე ცხელია.",
+   "ru": "Печь уже горячая.",
+   "status": "✔п",
+   "source": "К18, К34; «ღუმელი უკვე»: [4love.ge](https://4love.ge/istoria/115140-ocnebis-sharavandedi-6-dasasruli.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "სად არის ერთი ხაჭაპური?",
+   "ru": "Где один хачапури?",
+   "status": "✔п",
+   "source": "«ერთი ხაჭაპური»: [netmedia.ge](https://netmedia.ge/2021/05/%E1%83%A0%E1%83%9D%E1%83%92%E1%83%9D%E1%83%A0-%E1%83%9B%E1%83%9D%E1%83%95%E1%83%90%E1%83%9B%E1%83%96%E1%83%90%E1%83%93%E1%83%9D%E1%83%97-%E1%83%AE%E1%83%90%E1%83%AD%E1%83%90%E1%83%9E%E1%83%A3%E1%83%A0/?lang=ge); «არის ერთი»: [batumelebi.netgazeti.ge](https://batumelebi.netgazeti.ge/news/452498/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "გაყიდულია!",
+   "ru": "Продан!",
+   "status": "✔",
+   "source": "[alia.ge](https://www.alia.ge/saakashvili-opozitsiis-opozitsias-qmnis-da-tqhuili-romelits-ivanishvilis-mogonilia-daatsesebs-thu-ara-sanqtsiebs-amerika/), примеров 533",
+   "section": "Истории"
+  },
+  {
+   "ka": "ვინ იყიდა?",
+   "ru": "Кто купил?",
+   "status": "✔",
+   "source": "[Tatoeba #8452942](https://tatoeba.org/en/sentences/show/8452942); курс: exam; курс: past-who",
+   "section": "Истории"
+  },
+  {
+   "ka": "მე!",
+   "ru": "Я!",
+   "status": "✔",
+   "source": "[Tatoeba #348064](https://tatoeba.org/en/sentences/show/348064); [Tatoeba #348074](https://tatoeba.org/en/sentences/show/348074); [Tatoeba #348199](https://tatoeba.org/en/sentences/show/348199)",
+   "section": "Истории"
+  },
+  {
+   "ka": "აქ წერია: „დაიკარგა შავი კატა“.",
+   "ru": "Тут написано: «Пропал чёрный кот».",
+   "status": "✔п",
+   "source": "К21, К22; «დაიკარგა შავი»: [2020news.ge](http://2020news.ge/index.php/%E1%83%A1%E1%83%98%E1%83%90%E1%83%AE%E1%83%9A%E1%83%94%E1%83%94%E1%83%91%E1%83%98/item/33867-%E1%83%90%E1%83%9B%E1%83%90%E1%83%A1%E1%83%9D%E1%83%91%E1%83%90%E1%83%A8%E1%83%98-%E1%83%A8%E1%83%98%E1%83%9B%E1%83%A8%E1%83%98%E1%83%9A%E1%83%98-%E1%83%AC%E1%83%90%E1%83%9B%E1%83%9D%E1%83%92%E1%83%95%E1%83%94%E1%83%AC%E1%83%98%E1%83%90-%E1%83%95%E1%83%90%E1%83%A8%E1%83%90%E1%83%AB%E1%83%94-%E1%83%9B%E1%83%98%E1%83%98%E1%83%A9%E1%83%9C%E1%83%94%E1%83%95%E1%83%A1,-%E1%83%A0%E1%83%9D%E1%83%9B-%E1%83%90%E1%83%AE%E1%83%90%E1%83%9A%E1%83%98-%E1%83%99%E1%83%9A%E1%83%90%E1%83%A1%E1%83%A2%E1%83%94%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%90%E1%83%A0%E1%83%90%E1%83%A0%E1%83%A1%E1%83%94%E1%83%91%E1%83%9D%E1%83%91%E1%83%98%E1%83%A1-%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D-%E1%83%A9%E1%83%9C%E1%83%93%E1%83%94%E1%83%91%E1%83%90); «აქ წერია»: [tabula.ge](http://www.tabula.ge/ge/story/145511-bavshvta-kodeqsit-eqskursia-ver-shedgeba-pirveladi-samedicino-daxmarebis-mcodne-piris)",
+   "section": "Истории"
+  },
+  {
+   "ka": "კატას თევზი ძალიან უყვარს.",
+   "ru": "Кот очень любит рыбу.",
+   "status": "✔п",
+   "source": "«კატას თევზი»: курс: exam; «თევზი ძალიან»: [gastronomia.ge](https://gastronomia.ge/%E1%83%A1%E1%83%99%E1%83%A3%E1%83%9B%E1%83%91%E1%83%A0%E1%83%98%E1%83%90-%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%E1%83%9D%E1%83%9C%E1%83%A8%E1%83%98/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ჩვენი კატაც შავია!",
+   "ru": "Наш кот тоже чёрный!",
+   "status": "✔п",
+   "source": "К34; «ჩვენი კატაც»: [at.ge](https://at.ge/2021/04/04/cxovelebi-2/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "იმ ნომერზე დავრეკე.",
+   "ru": "Я позвонила по этому номеру.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/104089-ise-mtchirdebi-rogorc-chais-erti-tchiqa-wyali-10.html), примеров 3",
+   "section": "Истории"
+  },
+  {
+   "ka": "ჩვენმა კატამ მიპასუხა!",
+   "ru": "Мне ответил наш кот!",
+   "status": "✔п",
+   "source": "К29; «ჩვენმა კატამ»: [library.accept.ge](http://library.accept.ge/index.php?id=80)",
+   "section": "Истории"
+  },
+  {
+   "ka": "დღეს ახალი საცხობი იხსნება!",
+   "ru": "Сегодня открывается новая пекарня!",
+   "status": "✔п",
+   "source": "К19; «ახალი საცხობი»: [magma.ge](https://magma.ge/book/molecule/867); «დღეს ახალი»: [4love.ge](https://4love.ge/chanaxatebi/148991-axali-wlis-ghames-alaparakebuli-me.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "რა წერია აქ?",
+   "ru": "Что тут написано?",
+   "status": "✔",
+   "source": "[face.exclusivenews.ge](http://face.exclusivenews.ge/12117), примеров 6",
+   "section": "Истории"
+  },
+  {
+   "ka": "საღამოს ყველაფერი გაყიდულია!",
+   "ru": "Вечером всё продано!",
+   "status": "✔п",
+   "source": "К14, К18; «ყველაფერი გაყიდულია»: [msnews.ge](http://msnews.ge/news/635/); «საღამოს ყველაფერი»: [4love.ge](https://4love.ge/istoria/149997-roca-sulshi-shemoitchra-tuta-srulad.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ხელი თეთრი მაქვს!",
+   "ru": "У меня рука белая!",
+   "status": "✔п",
+   "source": "«თეთრი მაქვს»: [on.ge](https://on.ge/story/103398-%E1%83%A1%E1%83%90%E1%83%A5%E1%83%90%E1%83%A0%E1%83%97%E1%83%95%E1%83%94%E1%83%9A%E1%83%9D%E1%83%9B-%E1%83%91%E1%83%A0%E1%83%98%E1%83%A2%E1%83%90%E1%83%9C%E1%83%94%E1%83%9A%E1%83%98-%E1%83%A5%E1%83%90%E1%83%9A%E1%83%98-%E1%83%93%E1%83%90%E1%83%91%E1%83%90%E1%83%93%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%90%E1%83%93%E1%83%92%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1-%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D-%E1%83%A5%E1%83%95%E1%83%94%E1%83%A7%E1%83%90%E1%83%9C%E1%83%90%E1%83%A8%E1%83%98-%E1%83%90%E1%83%A0-%E1%83%93%E1%83%90%E1%83%A3%E1%83%A8%E1%83%95%E1%83%90); «ხელი თეთრი»: [starvision.ge](https://starvision.ge/sazogadoeba/the-guardian-is-shtambechdavi-fotoreportaji/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ფასი: ორასი ლარი.",
+   "ru": "Цена: двести лари.",
+   "status": "✔",
+   "source": "[Tatoeba #8460443](https://tatoeba.org/en/sentences/show/8460443); [4love.ge](https://4love.ge/istoria/131093-odjaxi-erti-wlit-srulad.html)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "დაიკარგა შავი ქოლგა.",
+   "ru": "Пропал чёрный зонт.",
+   "status": "✔п",
+   "source": "К22; «შავი ქოლგა»: [alia.ge](https://www.alia.ge/khval-sheidzleba-ver-gadavrche-thu-shav-qolgas-ar-viqhidi-aleko-shughladze/); «დაიკარგა შავი»: [2020news.ge](http://2020news.ge/index.php/%E1%83%A1%E1%83%98%E1%83%90%E1%83%AE%E1%83%9A%E1%83%94%E1%83%94%E1%83%91%E1%83%98/item/33867-%E1%83%90%E1%83%9B%E1%83%90%E1%83%A1%E1%83%9D%E1%83%91%E1%83%90%E1%83%A8%E1%83%98-%E1%83%A8%E1%83%98%E1%83%9B%E1%83%A8%E1%83%98%E1%83%9A%E1%83%98-%E1%83%AC%E1%83%90%E1%83%9B%E1%83%9D%E1%83%92%E1%83%95%E1%83%94%E1%83%AC%E1%83%98%E1%83%90-%E1%83%95%E1%83%90%E1%83%A8%E1%83%90%E1%83%AB%E1%83%94-%E1%83%9B%E1%83%98%E1%83%98%E1%83%A9%E1%83%9C%E1%83%94%E1%83%95%E1%83%A1,-%E1%83%A0%E1%83%9D%E1%83%9B-%E1%83%90%E1%83%AE%E1%83%90%E1%83%9A%E1%83%98-%E1%83%99%E1%83%9A%E1%83%90%E1%83%A1%E1%83%A2%E1%83%94%E1%83%A0%E1%83%94%E1%83%91%E1%83%98-%E1%83%A2%E1%83%94%E1%83%A1%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%90%E1%83%A0%E1%83%90%E1%83%A0%E1%83%A1%E1%83%94%E1%83%91%E1%83%9D%E1%83%91%E1%83%98%E1%83%A1-%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D-%E1%83%A9%E1%83%9C%E1%83%93%E1%83%94%E1%83%91%E1%83%90)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "თუ იპოვეთ, გთხოვთ, დაგვირეკოთ.",
+   "ru": "Если нашли, пожалуйста, позвоните нам.",
+   "status": "✔п",
+   "source": "К33, К35; «იპოვეთ გთხოვთ»: [abada.ge](http://abada.ge/index.php/ka/services/real-estate-service); «გთხოვთ დაგვირეკოთ»: [tbcbank.ge](https://www.tbcbank.ge/web/ka/web/guest/e-commerce)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "კვირა დასვენების დღეა.",
+   "ru": "Воскресенье — выходной.",
+   "status": "✔",
+   "source": "[farmasi.ge](https://farmasi.ge/ge/info/shippingreturn), примеров 8",
+   "section": "Чтение"
+  },
+  {
+   "ka": "ქირავდება ოთახი ქალაქის ცენტრში.",
+   "ru": "Сдаётся комната в центре города.",
+   "status": "✔п",
+   "source": "К16; «ქირავდება ოთახი»: [flatfy.ge](https://flatfy.ge/%E1%83%A5%E1%83%98%E1%83%A0%E1%83%90%E1%83%95%E1%83%93%E1%83%94%E1%83%91%E1%83%90-%E1%83%91%E1%83%98%E1%83%9C%E1%83%94%E1%83%91%E1%83%98-%E1%83%A5%E1%83%A3%E1%83%97%E1%83%90%E1%83%98%E1%83%A1%E1%83%98); «ქალაქის ცენტრში»: [ss.ge](https://ss.ge/ka/udzravi-qoneba/l/bina/qiravdeba?Rooms=2)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "ოთახი თბილი და ნათელია.",
+   "ru": "Комната тёплая и светлая.",
+   "status": "✔п",
+   "source": "К18, К34; «ოთახი თბილი»: веб-собрание FineWeb-2; «და ნათელია»: [4love.ge](https://4love.ge/istoria/147386-motyuebit-chatreuli-srulad-.html)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "იყიდება მაგიდა და ოთხი სკამი.",
+   "ru": "Продаются стол и четыре стула.",
+   "status": "✔п",
+   "source": "К15; «იყიდება მაგიდა»: [extra.ge](https://extra.ge/%E1%83%92%E1%83%90%E1%83%9C%E1%83%AA%E1%83%AE%E1%83%90%E1%83%93%E1%83%94%E1%83%91%E1%83%90/ka/%E1%83%9B%E1%83%90%E1%83%92%E1%83%98%E1%83%93%E1%83%90,-%E1%83%A1%E1%83%99%E1%83%90%E1%83%9B%E1%83%94%E1%83%91%E1%83%98/1620/); «ოთხი სკამი»: [library.accept.ge](http://library.accept.ge/index.php?id=69)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "ფასი: 200 ლარი.",
+   "ru": "Цена: 200 лари.",
+   "status": "✔",
+   "source": "[servisebi.ge](https://servisebi.ge/detail/%E1%83%9B%E1%83%98%E1%83%9C%E1%83%98%E1%83%95%E1%83%94%E1%83%9C%E1%83%98), примеров 34",
+   "section": "Чтение"
+  },
+  {
+   "ka": "საცხობი ყოველდღე ღიაა.",
+   "ru": "Пекарня открыта каждый день.",
+   "status": "✔п",
+   "source": "К12; «ყოველდღე ღიაა»: [tbilisi.gov.ge](http://www.tbilisi.gov.ge/index.php?lang_id=GEO&sec_id=3440)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "ახალი პური დილის რვა საათზე მზად არის.",
+   "ru": "Свежий хлеб готов в восемь утра.",
+   "status": "✔п",
+   "source": "К17, К31; «ახალი პური»: [gastronomia.ge](https://gastronomia.ge/%E1%83%91%E1%83%9D%E1%83%A8%E1%83%90-%E1%83%A5%E1%83%90%E1%83%9A%E1%83%98%E1%83%A1-%E1%83%A0%E1%83%94%E1%83%AA%E1%83%94%E1%83%9E%E1%83%A2%E1%83%98%E1%83%97-%E1%83%9C%E1%83%9D%E1%83%A7%E1%83%98/); «საათზე მზად»: [4love.ge](https://4love.ge/istoria/132426-kafandra-7.html)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "მაგიდა თითქმის ახალია.",
+   "ru": "Стол почти новый.",
+   "status": "✔п",
+   "source": "К18, К34; «მაგიდა თითქმის»: [homeis.ge](https://www.homeis.ge/rogor-movatsqhoth-qhavis-mag/); «თითქმის ახალია»: [extra.ge](https://extra.ge/%E1%83%A2%E1%83%90%E1%83%9C%E1%83%A1%E1%83%90%E1%83%AA%E1%83%9B%E1%83%94%E1%83%9A%E1%83%98-%E1%83%93%E1%83%90-%E1%83%A4%E1%83%94%E1%83%AE%E1%83%A1%E1%83%90%E1%83%AA%E1%83%9B%E1%83%94%E1%83%9A%E1%83%98/ka/%E1%83%99%E1%83%90%E1%83%AA%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%94%E1%83%AE%E1%83%A1%E1%83%90%E1%83%AA%E1%83%9B%E1%83%94%E1%83%9A%E1%83%98/%E1%83%AB%E1%83%98%E1%83%94%E1%83%91%E1%83%90/1/d.1)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "საცხობი ღიაა?",
+   "ru": "Пекарня открыта?",
+   "status": "✔п",
+   "source": "К12; «საცხობი»: [kop.ge](https://kop.ge/archives/37382); «ღიაა»: [newsaunje.ge](https://newsaunje.ge/index.php?do=full&id=38)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "დიახ, ღიაა.",
+   "ru": "Да, открыта.",
+   "status": "✔п",
+   "source": "К12; «დიახ»: [ihow.ge](http://ihow.ge/%E1%83%A0%E1%83%9D%E1%83%92%E1%83%9D%E1%83%A0-%E1%83%9B%E1%83%98%E1%83%95%E1%83%98%E1%83%96%E1%83%98%E1%83%93%E1%83%9D%E1%83%97-%E1%83%9C%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%9B%E1%83%98/); «ღიაა»: [newsaunje.ge](https://newsaunje.ge/index.php?do=full&id=38)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "რომელ საათამდე მუშაობთ?",
+   "ru": "До которого часа вы работаете?",
+   "status": "✔¹",
+   "source": "[oneweddingstory.ge](http://oneweddingstory.ge/%e1%83%9e%e1%83%98%e1%83%a0%e1%83%9d%e1%83%91%e1%83%94%e1%83%91%e1%83%98/), примеров 1",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "საღამოს შვიდ საათამდე.",
+   "ru": "До семи вечера.",
+   "status": "✔",
+   "source": "[svetnov.wordpress.com](https://svetnov.wordpress.com/category/%E1%83%A0%E1%83%9D%E1%83%9B%E1%83%90%E1%83%9C%E1%83%94%E1%83%91%E1%83%98/), примеров 5",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "პური გაქვთ?",
+   "ru": "Хлеб есть?",
+   "status": "✔",
+   "source": "[orthodoxy.ge](http://www.orthodoxy.ge/tserili/saxareba/2-3paseqi.htm), примеров 7",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "კი, უკვე მზად არის.",
+   "ru": "Да, уже готов.",
+   "status": "✔п",
+   "source": "К17; «უკვე მზად»: [popsugar.ge](https://popsugar.ge/articles/15153); «კი უკვე»: [factcheck.ge](https://factcheck.ge/ka/story/24540-gaqhalbebis-saphrthkhe-da-khmebith-manipulatsiis-methodebi)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "რომელ საათზე იხსნება?",
+   "ru": "Во сколько открывается?",
+   "status": "✔п",
+   "source": "К19, К31; «საათზე იხსნება»: [4love.ge](https://4love.ge/istoria/148206-qvishis-qarishxali-tavi-1.html); «რომელ საათზე»: [4love.ge](https://4love.ge/istoria/130258-biznes-garigeba-3.html)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "დილის ცხრა საათზე.",
+   "ru": "В девять утра.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/147357-chemi-moragbe-srulad.html), примеров 51",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "არა, პური აღარ გვაქვს.",
+   "ru": "Нет, хлеба у нас больше нет.",
+   "status": "✔п",
+   "source": "К24; «პური აღარ»: [batumelebi.netgazeti.ge](https://batumelebi.netgazeti.ge/news/388328/); «არა პური»: [1tv.ge](https://1tv.ge/video/gaiafdeba-tu-ara-puri/)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "ხაჭაპური მზად არის?",
+   "ru": "Хачапури готов?",
+   "status": "✔п",
+   "source": "К17; «მზად არის»: [genius.ge](https://genius.ge/28897-adigiuri-yvelis-momzadeba/)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "კი, ახალი გამომცხვარია.",
+   "ru": "Да, только что испечён.",
+   "status": "✔п",
+   "source": "К18; «ახალი გამომცხვარია»: [4love.ge](https://4love.ge/istoria/153235-saxifato-fantazia-6-.html); «კი ახალი»: [mastsavlebeli.ge](https://mastsavlebeli.ge/?p=31817)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "არა, ეს მაგიდა დაკავებულია.",
+   "ru": "Нет, этот столик занят.",
+   "status": "✔п",
+   "source": "К18; «მაგიდა დაკავებულია»: [4love.ge](https://4love.ge/istoria/143295-chemi-profesia-33_e-34_e-da-35_e-tavi-ertad.html); «ეს მაგიდა»: [loft.ge](https://loft.ge/en/product-category/bedroom/)",
+   "section": "Финальный разговор"
+  }
+ ]
+}
