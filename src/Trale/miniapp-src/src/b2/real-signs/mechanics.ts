@@ -1,12 +1,19 @@
-// Новые механики модуля «Сделано, закрыто» (концепция B2, B2.2): errandLevel, bakeryLevel — «Дела в городе», «Пекарня».
-// Механика — функция от набора: kit => (stage, opts, done) => { … }. Всё, что ей нужно (слова, звук, подсказки,
-// перетаскивание), она берёт из kit — так её смогут запустить и другие модули (recall.use('real-signs.<имя>', opts)),
-// и слова с записями при этом останутся её родными. Этот файл не импортирует engine.ts и не создаёт набор сам.
-import type { Kit, ModuleMechanics, Part } from '../../lessonkit/types'
+// Новые механики модуля «Сделано, закрыто» (план B2, шаг 2, раздел 2.3): errandLevel «Дела в городе» и bakeryLevel «Пекарня».
+// Механика — функция от набора: kit => (stage, opts, done) => { … }. Слова, звук и подсказки она берёт из kit — так её запускают
+// и другие модули (recall.use('real-signs.<имя>', opts)), а слова с записями остаются её родными.
+import type { Kit, Lbl, ModuleMechanics, Part } from '../../lessonkit/types'
+import { errandLevel } from './errand'
+import { bakeryLevel } from './bakery'
+import './real-signs.css'
 
-// СТРОИТЕЛЮ: механики модуля. Имена — из шапки: экзамен и соседи зовут их по имени, не переименовывай.
-export const MECHANICS: ModuleMechanics = {}
+export type { ErrandOpts } from './errand'
+export type { BakeryOpts } from './bakery'
+export const MECHANICS: ModuleMechanics = { errandLevel, bakeryLevel }
 
-// СТРОИТЕЛЮ: раунды для случайного повторения в следующих модулях (recall.random): один ход родной механики
-// на материале модуля. Пример: { one: kit => (stage, lbl, done) => MECHANICS.errandLevel(kit)(stage, { rounds: 1, lbl }, done) }
-export const RECALL: Record<string, (kit: Kit) => Part> = {}
+const part = (mech: string, run: (stage: HTMLElement, lbl: Lbl, done: () => void) => void): Part => Object.assign(run, { mech })
+// Раунды для случайного повторения в следующих модулях (recall.random): один ход родной механики на материале модуля.
+export const RECALL: Record<string, (kit: Kit) => Part> = {
+  errand: (kit) => part('errandLevel', (stage, lbl, done) => errandLevel(kit)(stage, { errands: 2, doors: 4, lbl }, done)),
+  owner: (kit) => part('errandLevel', (stage, lbl, done) => errandLevel(kit)(stage, { owner: 1, lbl }, done)),
+  bakery: (kit) => part('bakeryLevel', (stage, lbl, done) => bakeryLevel(kit)(stage, { stations: ['table', 'oven', 'pack', 'counter'], trays: 3, lbl }, done)),
+}
