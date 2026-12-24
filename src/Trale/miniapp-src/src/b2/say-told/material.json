@@ -1,0 +1,747 @@
+{
+ "from": "_plans/b2/step-1.md, раздел 3.11 (say-told); вердикты — _plans/b2/ka-check/step-1.tsv. Снимок таблицы без правок. extra — формы «ты» и прямые слова из готовых модулей курса.",
+ "rows": [
+  {
+   "ka": "-ო",
+   "ru": "„мол“: чужие слова один в один",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/-ო"
+  },
+  {
+   "ka": "-თქო",
+   "ru": "„скажи, что я сказал“: мои слова через тебя",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/თქო"
+  },
+  {
+   "ka": "-მეთქი",
+   "ru": "„я же сказал“: повторяю свои слова",
+   "status": "✔¹",
+   "source": "https://en.wiktionary.org/wiki/მეთქი"
+  },
+  {
+   "ka": "თქვა",
+   "ru": "сказал",
+   "status": "✔",
+   "source": "курс if-dream ; https://tatoeba.org/en/sentences/show/348212"
+  },
+  {
+   "ka": "მითხრა",
+   "ru": "сказал мне",
+   "status": "✔",
+   "source": "курс like-gift ; https://tatoeba.org/en/sentences/show/348234"
+  },
+  {
+   "ka": "მკითხა",
+   "ru": "спросил меня",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8469920 ; https://24media.ge/7176/"
+  },
+  {
+   "ka": "ამბობს",
+   "ru": "говорит",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/4832459 ; http://kvira.ge/399297"
+  },
+  {
+   "ka": "ამბობენ",
+   "ru": "говорят",
+   "status": "✔",
+   "source": "курс before-suddenly ; https://tatoeba.org/en/sentences/show/8457570"
+  },
+  {
+   "ka": "უთხარი",
+   "ru": "скажи ему",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8460413 ; http://kvira.ge/838620"
+  },
+  {
+   "ka": "ვუთხარი",
+   "ru": "я сказал ему",
+   "status": "✔",
+   "source": "курс like-gift ; https://tatoeba.org/en/sentences/show/8463845"
+  },
+  {
+   "ka": "გითხარი",
+   "ru": "я сказал тебе",
+   "status": "✔",
+   "source": "курс like-gift ; https://tatoeba.org/en/sentences/show/8090881"
+  },
+  {
+   "ka": "რომ",
+   "ru": "что",
+   "status": "✔",
+   "source": "курс before-road ; https://tatoeba.org/en/sentences/show/348066"
+  },
+  {
+   "ka": "მოვალო",
+   "ru": "„приду“, мол",
+   "status": "✔",
+   "source": "http://unipress.ge/post/416 ; http://vangogen.blogspot.com/"
+  },
+  {
+   "ka": "მშიაო",
+   "ru": "„я голоден“, мол",
+   "status": "✔",
+   "source": "https://place69.ge/archives/115 ; http://newsaunje.ge/index.php?do=full&id=180"
+  },
+  {
+   "ka": "მცივაო",
+   "ru": "„мне холодно“, мол",
+   "status": "✔",
+   "source": "https://www.alia.ge/ministrma-600-adgiliao-chemi/ ; https://inforustavi.ge/index.php?m=31&news_id=19471"
+  },
+  {
+   "ka": "მინდაო",
+   "ru": "„хочу“, мол",
+   "status": "✔",
+   "source": "http://versia.ge/ ; http://kvira.ge/592983"
+  },
+  {
+   "ka": "იყიდეო",
+   "ru": "„купи“, мол",
+   "status": "✔",
+   "source": "https://mix.metronome.ge/news/38928 ; http://exclusivenews.ge/post/121534"
+  },
+  {
+   "ka": "მაგვიანდება",
+   "ru": "я опаздываю",
+   "status": "✔",
+   "source": "https://girl.ge/article/23706 ; http://mastsavlebeli.ge/?p=2538"
+  },
+  {
+   "ka": "თუთიყუში",
+   "ru": "попугай",
+   "status": "✔",
+   "source": "http://kvira.ge/546045 ; https://imedinews.ge/ge/"
+  },
+  {
+   "ka": "მეზობელი",
+   "ru": "сосед",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8480815 ; https://mcm.ge/5545/"
+  },
+  {
+   "ka": "მართლა?",
+   "ru": "правда?",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8090877 ; http://kvira.ge/579896"
+  },
+  {
+   "ka": "გელოდები",
+   "ru": "жду тебя",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8459952 ; http://lexi.ge/?page237"
+  },
+  {
+   "ka": "მშია.",
+   "ru": "Я голоден.",
+   "status": "✔",
+   "source": "курс like-feel"
+  },
+  {
+   "ka": "კატამ თქვა, მშიაო.",
+   "ru": "Кот сказал: я, мол, голоден.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download"
+  },
+  {
+   "ka": "კატამ თქვა, რომ შია.",
+   "ru": "Кот сказал, что он голоден.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://undergalaxy.wordpress.com/ ; http://versia.ge/"
+  },
+  {
+   "ka": "ხვალ მოვალ.",
+   "ru": "Завтра приду.",
+   "status": "✔",
+   "source": "курс plans-tomorrow"
+  },
+  {
+   "ka": "ნინომ თქვა, ხვალ მოვალო.",
+   "ru": "Нино сказала: завтра, мол, приду.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://4love.ge/istoria/152609-narekala.html ; https://primeambebi.ge/qhvela-qalis-dasaqhrdenia-kargi-ojakhi-da-kargi-shvilebi-nino-chkheidzem-sazogadoebas-mama-gaatsno/"
+  },
+  {
+   "ka": "ნინომ თქვა, რომ ხვალ მოვა.",
+   "ru": "Нино сказала, что завтра придёт.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://for.ge/view/177245/axla-burTi-qarTuli-ocnebis-moedanzea-da-Tu-surT-politikuri-krizisidan-gamosvla-es-aris-gamosavali.html ; https://mcm.ge/176331/"
+  },
+  {
+   "ka": "ნინომ თქვა, მალე მოვალო.",
+   "ru": "Нино сказала: скоро, мол, приду.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://primeambebi.ge/qhvela-qalis-dasaqhrdenia-kargi-ojakhi-da-kargi-shvilebi-nino-chkheidzem-sazogadoebas-mama-gaatsno/ ; https://at.ge/2020/05/26/horoskopi/"
+  },
+  {
+   "ka": "მცივა.",
+   "ru": "Мне холодно.",
+   "status": "✔",
+   "source": "курс like-feel"
+  },
+  {
+   "ka": "ნინომ თქვა, მცივაო.",
+   "ru": "Нино сказала: мне, мол, холодно.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://primeambebi.ge/qhvela-qalis-dasaqhrdenia-kargi-ojakhi-da-kargi-shvilebi-nino-chkheidzem-sazogadoebas-mama-gaatsno/"
+  },
+  {
+   "ka": "ნინომ თქვა, რომ სცივა.",
+   "ru": "Нино сказала, что ей холодно.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://for.ge/view/177245/axla-burTi-qarTuli-ocnebis-moedanzea-da-Tu-surT-politikuri-krizisidan-gamosvla-es-aris-gamosavali.html"
+  },
+  {
+   "ka": "თევზი არ მინდა!",
+   "ru": "Не хочу рыбу!",
+   "status": "✔п",
+   "source": "http://kvira.ge/492839 ; https://mcm.ge/4370/"
+  },
+  {
+   "ka": "კატამ თქვა, თევზი არ მინდაო.",
+   "ru": "Кот сказал: рыбу, мол, не хочу.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://www.radiotavisupleba.ge/a/%E1%83%A3%E1%83%90%E1%83%A5%E1%83%AA%E1%83%98%E1%83%96%E1%83%9D-%E1%83%A1%E1%83%98%E1%83%92%E1%83%90%E1%83%A0%E1%83%94%E1%83%A2%E1%83%98-%E1%83%90%E1%83%A4%E1%83%AE%E1%83%90%E1%83%96%E1%83%94%E1%83%97%E1%83%98%E1%83%93%E1%83%90%E1%83%9C/32662553.html"
+  },
+  {
+   "ka": "კატამ თქვა, რომ თევზი არ უნდა.",
+   "ru": "Кот сказал, что не хочет рыбу.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://www.radiotavisupleba.ge/a/31792590.html ; https://www.hipp.ge/index.php?id=59389"
+  },
+  {
+   "ka": "თევზი მინდა!",
+   "ru": "Хочу рыбу!",
+   "status": "✔п",
+   "source": ""
+  },
+  {
+   "ka": "კატამ თქვა, თევზი მინდაო.",
+   "ru": "Кот сказал: хочу, мол, рыбу.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://www.radiotavisupleba.ge/a/%E1%83%A3%E1%83%90%E1%83%A5%E1%83%AA%E1%83%98%E1%83%96%E1%83%9D-%E1%83%A1%E1%83%98%E1%83%92%E1%83%90%E1%83%A0%E1%83%94%E1%83%A2%E1%83%98-%E1%83%90%E1%83%A4%E1%83%AE%E1%83%90%E1%83%96%E1%83%94%E1%83%97%E1%83%98%E1%83%93%E1%83%90%E1%83%9C/32662553.html"
+  },
+  {
+   "ka": "კატამ თქვა, რომ თევზი უნდა.",
+   "ru": "Кот сказал, что хочет рыбу.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://unique.ge/article/21566"
+  },
+  {
+   "ka": "ხაჭაპური მინდა!",
+   "ru": "Хочу хачапури!",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/143002-gaivlis-dro-4-.html ; https://4love.ge/istoria/143002-gaivlis-dro-4-.html"
+  },
+  {
+   "ka": "კატამ თქვა, ხაჭაპური მინდაო.",
+   "ru": "Кот сказал: хочу, мол, хачапури.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://4love.ge/istoria/145445-meqanikurad-9-tavi.html"
+  },
+  {
+   "ka": "სახლში ვარ.",
+   "ru": "Я дома.",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/13939000"
+  },
+  {
+   "ka": "ნინომ თქვა, სახლში ვარო.",
+   "ru": "Нино сказала: я, мол, дома.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://primeambebi.ge/qhvela-qalis-dasaqhrdenia-kargi-ojakhi-da-kargi-shvilebi-nino-chkheidzem-sazogadoebas-mama-gaatsno/ ; https://kvirispalitra.ge/article/110806-gana-axla-ar-xdeba-kargi-xdeba-magram-politikam-shechama-qvelaperi/"
+  },
+  {
+   "ka": "ნინომ თქვა, რომ სახლშია.",
+   "ru": "Нино сказала, что она дома.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://for.ge/view/177245/axla-burTi-qarTuli-ocnebis-moedanzea-da-Tu-surT-politikuri-krizisidan-gamosvla-es-aris-gamosavali.html"
+  },
+  {
+   "ka": "ნინომ თქვა, არ ვიციო.",
+   "ru": "Нино сказала: не знаю, мол.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://primeambebi.ge/qhvela-qalis-dasaqhrdenia-kargi-ojakhi-da-kargi-shvilebi-nino-chkheidzem-sazogadoebas-mama-gaatsno/ ; https://mcm.ge/5031/"
+  },
+  {
+   "ka": "ნინომ თქვა, რომ არ იცის.",
+   "ru": "Нино сказала, что не знает.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://for.ge/view/177245/axla-burTi-qarTuli-ocnebis-moedanzea-da-Tu-surT-politikuri-krizisidan-gamosvla-es-aris-gamosavali.html ; https://mcm.ge/219171/"
+  },
+  {
+   "ka": "ნინომ მითხრა, გელოდებიო.",
+   "ru": "Нино сказала мне: жду, мол, тебя.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://batumelebi.netgazeti.ge/news/80920/"
+  },
+  {
+   "ka": "ნინომ მითხრა, მაგვიანდებაო.",
+   "ru": "Нино сказала мне: опаздываю, мол.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://batumelebi.netgazeti.ge/news/80920/"
+  },
+  {
+   "ka": "მითხრა, მიყვარხარო.",
+   "ru": "Сказал мне: люблю, мол, тебя.",
+   "status": "✔",
+   "source": "http://sknews.ge/index.php?newsid=19657 ; http://old.tbiliselebi.ge/index.php?newsid=268454908 ; https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download"
+  },
+  {
+   "ka": "პური იყიდე.",
+   "ru": "Купи хлеб.",
+   "status": "✔п",
+   "source": "https://batumelebi.netgazeti.ge/news/494862/"
+  },
+  {
+   "ka": "ბებიამ მითხრა, პური იყიდეო.",
+   "ru": "Бабушка сказала мне: купи, мол, хлеб.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://4love.ge/istoria/142713-tango-4.html ; https://girl.ge/article/6463"
+  },
+  {
+   "ka": "ბებიამ მითხრა, თევზი იყიდეო.",
+   "ru": "Бабушка сказала мне: купи, мол, рыбу.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://girl.ge/article/6463"
+  },
+  {
+   "ka": "ნინომ მითხრა, დამირეკეო.",
+   "ru": "Нино сказала мне: позвони, мол.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://batumelebi.netgazeti.ge/news/80920/"
+  },
+  {
+   "ka": "ბებიამ მითხრა, საღამოს მოდიო.",
+   "ru": "Бабушка сказала мне: приходи, мол, вечером.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; http://tbiliselebi.ge/index.php?newsid=268454421 ; https://girl.ge/article/6463"
+  },
+  {
+   "ka": "ნინომ მითხრა, დამეხმარეო.",
+   "ru": "Нино сказала мне: помоги, мол.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://batumelebi.netgazeti.ge/news/80920/"
+  },
+  {
+   "ka": "ნინომ მითხრა, კარი დახურეო.",
+   "ru": "Нино сказала мне: закрой, мол, дверь.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://4love.ge/chanaxatebi/147560-daiana.html ; https://batumelebi.netgazeti.ge/news/80920/"
+  },
+  {
+   "ka": "ნინომ მითხრა, კარი გააღეო.",
+   "ru": "Нино сказала мне: открой, мол, дверь.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://4love.ge/istoria/150126-dabruneba-ori-kvirit-4.html ; https://4love.ge/chanaxatebi/147560-daiana.html"
+  },
+  {
+   "ka": "ბებიამ მკითხა, როგორ ხარო.",
+   "ru": "Бабушка спросила меня: как ты, мол.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://kvirispalitra.ge/article/92069-odesme-roca-chems-dangreul-kveqanashi-davbrundebi-aucileblad-davcer-kartvelebis-siketeze/"
+  },
+  {
+   "ka": "ნინომ მკითხა, სად ხარო.",
+   "ru": "Нино спросила меня: где ты, мол.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; http://arilimag.ge/%E1%83%A9%E1%83%94%E1%83%96%E1%83%90%E1%83%A0%E1%83%94-%E1%83%9E%E1%83%90%E1%83%95%E1%83%94%E1%83%96%E1%83%94-%E1%83%9E%E1%83%98%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98-%E1%83%A1%E1%83%98/ ; https://mastsavlebeli.ge/?p=37558"
+  },
+  {
+   "ka": "მკითხა, რა გინდაო.",
+   "ru": "Спросил меня: чего, мол, хочешь.",
+   "status": "✔",
+   "source": "https://kvirispalitra.ge/article/52169-qchvens-thuthiyushs-qbehemothiq-hqviaq/ ; https://fortuna.ge/nana-butkhuzi-chems-qmars-chemtvis-rom-ar-gaego-23-weli-ertad-ver-gavcherdebodit/ ; https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download"
+  },
+  {
+   "ka": "მკითხა, როდის მოხვალო.",
+   "ru": "Спросил меня: когда, мол, придёшь.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; http://face.exclusivenews.ge/25652 ; https://netgazeti.ge/life/715355/"
+  },
+  {
+   "ka": "კატა ამბობს, რომ შია.",
+   "ru": "Кот говорит, что голоден.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://4love.ge/istoria/119669-tchinkobistve.html ; https://undergalaxy.wordpress.com/"
+  },
+  {
+   "ka": "ამბობენ, რომ ნინო ბათუმში მიდის.",
+   "ru": "Говорят, что Нино едет в Батуми.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8463851 ; https://netgazeti.ge/news/428006/ ; https://www.alia.ge/qmars-rom-eubnebi-rom-sakhlshi-khar-da-am-dros-ghamis-klubshi-tusovkaze-khar-bathumshi-es-ar-aris-ghalati/"
+  },
+  {
+   "ka": "ამბობენ, რომ ხვალ წვიმა იქნება.",
+   "ru": "Говорят, что завтра будет дождь.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8463851 ; https://netgazeti.ge/news/652471/"
+  },
+  {
+   "ka": "ბებიას უთხარი, მეზობელი მოვიდა-თქო.",
+   "ru": "Скажи бабушке: сосед, мол, пришёл.",
+   "status": "✔п",
+   "source": "https://en.wiktionary.org/wiki/თქო ; https://4love.ge/istoria/148920-tqvens-saxelmwifoshi-gaasachivretsrulad.html"
+  },
+  {
+   "ka": "ნინოს უთხარი, მალე მოვალ-თქო.",
+   "ru": "Скажи Нино: я, мол, скоро приду.",
+   "status": "✔п",
+   "source": "https://en.wiktionary.org/wiki/თქო ; https://safiqreti.wordpress.com/about/ ; https://4love.ge/istoria/114824-lili-srulad.html"
+  },
+  {
+   "ka": "ნინოს უთხარი, მაგვიანდება-თქო.",
+   "ru": "Скажи Нино: я, мол, опаздываю.",
+   "status": "✔п",
+   "source": "https://en.wiktionary.org/wiki/თქო ; https://safiqreti.wordpress.com/about/"
+  },
+  {
+   "ka": "ნინოს უთხარი, გელოდები-თქო.",
+   "ru": "Скажи Нино: я, мол, тебя жду.",
+   "status": "✔п",
+   "source": "https://en.wiktionary.org/wiki/თქო ; https://safiqreti.wordpress.com/about/"
+  },
+  {
+   "ka": "ბებიას უთხარი, მიყვარხარ-თქო.",
+   "ru": "Скажи бабушке: я, мол, тебя люблю.",
+   "status": "✔п",
+   "source": "https://en.wiktionary.org/wiki/თქო ; https://4love.ge/istoria/148920-tqvens-saxelmwifoshi-gaasachivretsrulad.html"
+  },
+  {
+   "ka": "ვუთხარი, არ მინდა-მეთქი.",
+   "ru": "Я ему сказал: не хочу, мол.",
+   "status": "✔п",
+   "source": "https://en.wiktionary.org/wiki/მეთქი ; http://library.accept.ge/?id=25 ; http://versia.ge/"
+  },
+  {
+   "ka": "ვუთხარი, მალე მოვალ-მეთქი.",
+   "ru": "Я ему сказал: скоро, мол, приду.",
+   "status": "✔п",
+   "source": "https://en.wiktionary.org/wiki/მეთქი ; http://gza.kvirispalitra.ge/saxe/9684-chemi-bajaglo-gulis-kaci-carieli-guli-ugalato/ ; http://mastsavlebeli.ge/?p=24622"
+  },
+  {
+   "ka": "ხომ გითხარი, არა-მეთქი!",
+   "ru": "Я же тебе сказал: нет!",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/140668-gamoghvidzeba-srulad-18.html ; https://en.wiktionary.org/wiki/მეთქი ; https://4love.ge/istoria/140668-gamoghvidzeba-srulad-18.html"
+  },
+  {
+   "ka": "ხომ გითხარი, არ მინდა-მეთქი!",
+   "ru": "Я же тебе сказал: не хочу!",
+   "status": "✔п",
+   "source": "https://en.wiktionary.org/wiki/მეთქი ; https://mematiane.ge/product-details.php?id=6188 ; http://library.accept.ge/?id=25"
+  },
+  {
+   "ka": "რა თქვა?",
+   "ru": "Что он сказал?",
+   "status": "✔",
+   "source": "http://lelo.ge/ ; https://mcm.ge/179425/"
+  },
+  {
+   "ka": "რა გითხრა?",
+   "ru": "Что он тебе сказал?",
+   "status": "✔",
+   "source": "https://mcm.ge/39928/ ; http://biblia.ge/paralel/212"
+  },
+  {
+   "ka": "ნინომ რა თქვა?",
+   "ru": "Что сказала Нино?",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/145001-qars-gatanebuli-werilebi-srulad.html ; https://4love.ge/istoria/145001-qars-gatanebuli-werilebi-srulad.html"
+  },
+  {
+   "ka": "კიდევ რა თქვა?",
+   "ru": "Что ещё сказал?",
+   "status": "✔",
+   "source": "https://www.radiotavisupleba.ge/a/31585695.html ; https://www.radiotavisupleba.ge/a/31360661.html"
+  },
+  {
+   "ka": "მე ეს არ მითქვამს!",
+   "ru": "Я этого не говорил!",
+   "status": "✔",
+   "source": "https://bfm.ge/kote-ioseliani-sandro-gi/ ; https://netsport.ge/index.php?newsid=19601 ; https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "ასე მითხრა.",
+   "ru": "Так он мне сказал.",
+   "status": "✔",
+   "source": "https://kids.ge/poesy ; http://kvira.ge/243940"
+  },
+  {
+   "ka": "არავის უთხრა!",
+   "ru": "Никому не говори!",
+   "status": "✔",
+   "source": "http://buki.ge/news-8166.html ; http://geworld.ge/ge/ori-geniosi/"
+  },
+  {
+   "ka": "ეს საიდუმლოა.",
+   "ru": "Это секрет.",
+   "status": "✔",
+   "source": "http://mastsavlebeli.ge/?p=7108 ; http://www.bu.org.ge/x1163?lang=geo"
+  },
+  {
+   "ka": "ახლა მოვალ.",
+   "ru": "Сейчас приду.",
+   "status": "✔",
+   "source": "https://civil.ge/ka/archives/306076 ; http://nikoart.auf.ge/news/vnakhe_erti_poto_romelits_unda_qopiliqo_chemtvisats_sakhaliso_magram_veraperi_vipove_masshi_gasatsini/2020-01-17-288"
+  },
+  {
+   "ka": "ნინომ თქვა, ახლა მოვალო.",
+   "ru": "Нино сказала: сейчас, мол, приду.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://primeambebi.ge/qhvela-qalis-dasaqhrdenia-kargi-ojakhi-da-kargi-shvilebi-nino-chkheidzem-sazogadoebas-mama-gaatsno/ ; https://netgazeti.ge/life/412655/"
+  },
+  {
+   "ka": "სამ საათზე მოვალ.",
+   "ru": "Приду в три часа.",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/130400-nisliani-ghame-srulad.html ; http://imedinews.ge/"
+  },
+  {
+   "ka": "რვა საათზე მოვალ.",
+   "ru": "Приду в восемь.",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/130400-nisliani-ghame-srulad.html ; https://gnn.ge/?p=31841"
+  },
+  {
+   "ka": "ნინომ თქვა, სამ საათზე მოვალო.",
+   "ru": "Нино сказала: в три, мол, приду.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://www.interpressnews.ge/ka/article/650303-giorgi-vashaze-mesame-raundi-aucileblad-unda-gaimartos-tumca-manamde-seriozuli-momzadebaa-sachiro-rom-ar-iqos-isev-puchi-shexvedra/ ; https://primeambebi.ge/qhvela-qalis-dasaqhrdenia-kargi-ojakhi-da-kargi-shvilebi-nino-chkheidzem-sazogadoebas-mama-gaatsno/"
+  },
+  {
+   "ka": "ნინომ თქვა, რვა საათზე მოვალო.",
+   "ru": "Нино сказала: в восемь, мол, приду.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://primeambebi.ge/qhvela-qalis-dasaqhrdenia-kargi-ojakhi-da-kargi-shvilebi-nino-chkheidzem-sazogadoebas-mama-gaatsno/ ; https://metronome.ge/story/391623"
+  },
+  {
+   "ka": "მშია!",
+   "ru": "Я голоден!",
+   "status": "✔",
+   "source": "курс like-feel"
+  },
+  {
+   "ka": "ნინო, კატამ თქვა, მშიაო.",
+   "ru": "Нино, кот сказал: я, мол, голоден.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download"
+  },
+  {
+   "ka": "თევზი უნდა?",
+   "ru": "Он хочет рыбу?",
+   "status": "✔",
+   "source": "https://odisea.ge/detals/473 ; https://unique.ge/article/21566"
+  },
+  {
+   "ka": "რა უნდა?",
+   "ru": "А чего он хочет?",
+   "status": "✔",
+   "source": "http://unm.ge/ge ; http://orsuli.ge/"
+  },
+  {
+   "ka": "მეც მინდა!",
+   "ru": "Я тоже хочу!",
+   "status": "✔",
+   "source": "http://lelo.ge/ ; http://www.demo.ge/"
+  },
+  {
+   "ka": "ბებიამ დარეკა.",
+   "ru": "Бабушка звонила.",
+   "status": "✔¹",
+   "source": "https://primetime.ge/politsiam-5-bavshvis-tskhedari-ipova-romlebits-dedam-dakhotsa-germania/"
+  },
+  {
+   "ka": "მე არ წავალ!",
+   "ru": "А я не пойду!",
+   "status": "✔",
+   "source": "http://kvira.ge/453989 ; https://netgazeti.ge/news/410818/"
+  },
+  {
+   "ka": "ხაჭაპური გამოვაცხვე!",
+   "ru": "Я испекла хачапури!",
+   "status": "✔¹",
+   "source": "https://momsedu.ge/%E1%83%99%E1%83%95%E1%83%94%E1%83%91%E1%83%90/10153/%E2%80%9E%E1%83%90%E1%83%A0%20%E1%83%A8%E1%83%94%E1%83%98%E1%83%AB%E1%83%9A%E1%83%94%E1%83%91%E1%83%90,%20%E1%83%A0%E1%83%9D%E1%83%9B%20%E1%83%91%E1%83%90%E1%83%95%E1%83%A8%E1%83%95%E1%83%97%E1%83%90%20%E1%83%90%E1%83%A1%E1%83%90%E1%83%99%E1%83%A8%E1%83%98%20%E1%83%AC%E1%83%90%E1%83%AE%E1%83%90%E1%83%9A%E1%83%98%E1%83%A1%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%A1%E1%83%90%E1%83%AE%E1%83%98%E1%83%97%20%E1%83%A2%E1%83%99%E1%83%91%E1%83%98%E1%83%9A%E1%83%94%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%98%E1%83%A7%E1%83%9D%E1%83%A1"
+  },
+  {
+   "ka": "ნინო სად არის?",
+   "ru": "А где Нино?",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/151820-gayiduli-ghirseba-tavi-2.html ; https://4love.ge/istoria/151820-gayiduli-ghirseba-tavi-2.html"
+  },
+  {
+   "ka": "ხაჭაპური ვის უნდა?",
+   "ru": "Кто хочет хачапури?",
+   "status": "✔п",
+   "source": "https://tvm.ge/page/4"
+  },
+  {
+   "ka": "მე მინდა!",
+   "ru": "Я хочу!",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/2506571"
+  },
+  {
+   "ka": "ნინო, ბომბორამ თქვა, მაგვიანდებაო.",
+   "ru": "Нино, Бомбора сказал: опаздываю, мол.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download"
+  },
+  {
+   "ka": "ბომბორამ თქვა, რვა საათზე მოვალო.",
+   "ru": "Бомбора сказал: в восемь, мол, приду.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://metronome.ge/story/391623 ; https://gnn.ge/?p=31841"
+  },
+  {
+   "ka": "ტორტი კატას მიეციო!",
+   "ru": "Торт, мол, отдай коту!",
+   "status": "✔п",
+   "source": "https://www.aversi.ge/cnobari/2742/"
+  },
+  {
+   "ka": "ნინომ მითხრა, სვანეთში მივდივარო.",
+   "ru": "Нино сказала мне: еду, мол, в Сванети.",
+   "status": "✔п",
+   "source": "https://dspace.tsu.ge/bitstreams/87287265-0d6f-4410-81cc-5229abc7c18d/download ; https://batumelebi.netgazeti.ge/news/80920/"
+  },
+  {
+   "ka": "ნინო სვანეთში არასდროს ყოფილა!",
+   "ru": "Нино ни разу не была в Сванети!",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8465874 ; https://4love.ge/istoria/118068-bedis-borbali-srulad.html ; http://srff.ge/"
+  },
+  {
+   "ka": "თურმე ნინოს ბილეთი უყიდია!",
+   "ru": "Оказывается, Нино купила билет!",
+   "status": "✔п",
+   "source": "http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf ; https://kvirispalitra.ge/article/50036"
+  },
+  {
+   "ka": "ნინო, სად მიდიხარ?",
+   "ru": "Нино, куда ты идёшь?",
+   "status": "✔п",
+   "source": "https://batumelebi.netgazeti.ge/sport/13622/ ; http://literatura.mcvane.ge/"
+  },
+  {
+   "ka": "მაღაზიაში მივდივარ.",
+   "ru": "Я иду в магазин.",
+   "status": "✔",
+   "source": "https://www.izrune.ge/?id=56 ; http://library.accept.ge/?id=25"
+  },
+  {
+   "ka": "ვუთხარი, მაღაზიაში მივდივარ-მეთქი!",
+   "ru": "Я же ему сказала: иду, мол, в магазин!",
+   "status": "✔п",
+   "source": "https://en.wiktionary.org/wiki/მეთქი"
+  },
+  {
+   "ka": "მე მეძინა.",
+   "ru": "А я спал.",
+   "status": "✔",
+   "source": "http://bt.pvt.ge/news/ ; http://www.bazieri.ge/publ/37-1-0-695"
+  },
+  {
+   "ka": "კატამ რა თქვა?",
+   "ru": "Что сказал кот?",
+   "status": "✔п",
+   "source": "http://lelo.ge/"
+  },
+  {
+   "ka": "ბებიამ რა გითხრა?",
+   "ru": "Что тебе сказала бабушка?",
+   "status": "✔п",
+   "source": "https://face.ge/blogs?page=5 ; https://mcm.ge/39928/"
+  },
+  {
+   "ka": "ბებიამ რა გკითხა?",
+   "ru": "Что тебя спросила бабушка?",
+   "status": "✔п",
+   "source": "https://face.ge/blogs?page=5 ; https://4love.ge/istoria/142555-deteqtivobana-5.html"
+  }
+ ],
+ "extra": [
+  {
+   "ka": "გშია",
+   "ru": "ты голоден",
+   "source": "src/b1/like-feel/material.json; Verbs/verbs.json"
+  },
+  {
+   "ka": "გცივა",
+   "ru": "тебе холодно",
+   "source": "src/b1/like-feel/data.ts"
+  },
+  {
+   "ka": "სცივა",
+   "ru": "ему холодно",
+   "source": "src/b1/like-feel/material.json"
+  },
+  {
+   "ka": "გინდა",
+   "ru": "ты хочешь",
+   "source": "src/a2/plans-doctor/material.json"
+  },
+  {
+   "ka": "მოხვალ",
+   "ru": "ты придёшь",
+   "source": "src/a2/plans-tomorrow/material.json"
+  },
+  {
+   "ka": "სახლში ხარ",
+   "ru": "ты дома",
+   "source": "Verbs/verbs.json"
+  },
+  {
+   "ka": "არ იცი",
+   "ru": "ты не знаешь",
+   "source": "src/a2/past-who/material.json"
+  },
+  {
+   "ka": "არ ვიცი",
+   "ru": "не знаю",
+   "source": "src/a2/past-who/material.json"
+  },
+  {
+   "ka": "სად ხარ?",
+   "ru": "где ты?",
+   "source": "src/a2/past-yesterday/data.ts"
+  },
+  {
+   "ka": "როგორ ხარ?",
+   "ru": "как ты?",
+   "source": "src/b1/like-feel/material.json"
+  },
+  {
+   "ka": "დამირეკე",
+   "ru": "позвони мне",
+   "source": "src/b1/if-why/material.json"
+  },
+  {
+   "ka": "დამეხმარე",
+   "ru": "помоги мне",
+   "source": "src/a2/plans-requests/material.json"
+  },
+  {
+   "ka": "კარი გააღე",
+   "ru": "открой дверь",
+   "source": "src/a2/plans-requests/material.json"
+  },
+  {
+   "ka": "დახურე",
+   "ru": "закрой",
+   "source": "src/a2/plans-requests/material.json"
+  },
+  {
+   "ka": "ნინომ მკითხა, როგორ ხარო.",
+   "ru": "Нино спросила меня: как ты, мол.",
+   "source": "план, раздел 3.10, урок 5 (вариант), 3.2 (пара სად ხარო / როგორ ხარო)"
+  },
+  {
+   "ka": "ნინოს რა ვუთხრა?",
+   "ru": "Что мне сказать Нино?",
+   "source": "план, раздел 3.9"
+  }
+ ]
+}
