@@ -3,7 +3,7 @@ using Trale.MiniApp;
 
 namespace Infrastructure.UnitTests.MiniApp;
 
-// The A2 and B1 modules are written into the registries ahead of time (plan A2, section 14.3; plan B1,
+// The A2, B1 and B2 modules are written into the registries ahead of time (plan A2, section 14.3; plan B1,
 // section 15). Such a module
 // exists for the learner only while it has lessons: a description in MiniAppContentProvider.<Module>.cs
 // and a questions file in its Lessons folder. These tests need no edits when a module gets built.
@@ -19,8 +19,13 @@ public class ModulesByLessonFilesTests
         "before-child", "before-suddenly", "before-road", "like-taste", "like-feel", "like-gift", "if-then", "if-dream", "if-why"
     ];
 
-    /// <summary>All modules written in ahead of time, A2 then B1, in course order.</summary>
-    private static readonly string[] AheadOfTime = [.. A2, .. B1];
+    private static readonly string[] B2 =
+    [
+        "say-turns-out", "say-never", "say-told", "real-which", "real-signs", "real-news", "mind-agree", "mind-should", "mind-debate"
+    ];
+
+    /// <summary>All modules written in ahead of time, A2, B1, then B2, in course order.</summary>
+    private static readonly string[] AheadOfTime = [.. A2, .. B1, .. B2];
 
     private static readonly MiniAppContentProvider Content = new();
 
@@ -48,7 +53,7 @@ public class ModulesByLessonFilesTests
     }
 
     [Test]
-    public void All_A2_and_B1_lesson_file_modules_are_registered_ahead_in_course_order() =>
+    public void All_A2_B1_and_B2_lesson_file_modules_are_registered_ahead_in_course_order() =>
         ModuleRegistry.LessonFileModuleIds.ShouldBe(AheadOfTime);
 
     [TestCaseSource(nameof(AheadOfTime))]

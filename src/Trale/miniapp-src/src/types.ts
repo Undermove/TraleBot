@@ -164,6 +164,8 @@ export const PRO_MODULE_IDS: ReadonlySet<string> = new Set([
   'past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor',
   // модули B1 (план уровня B1): вписаны заранее, у ученика появляются, когда модуль готов (meta.ts без soon)
   'before-child', 'before-suddenly', 'before-road', 'like-taste', 'like-feel', 'like-gift', 'if-then', 'if-dream', 'if-why',
+  // модули B2: тоже вписаны заранее
+  'say-turns-out', 'say-never', 'say-told', 'real-which', 'real-signs', 'real-news', 'mind-agree', 'mind-should', 'mind-debate',
   'pronouns', 'present-tense', 'cases', 'postpositions', 'adjectives',
   'cafe', 'shopping', 'taxi', 'doctor', 'emergency',
   'verb-classes', 'version-vowels', 'preverbs', 'imperfect', 'aorist',

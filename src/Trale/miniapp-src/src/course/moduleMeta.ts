@@ -1,5 +1,5 @@
 // Иконка, грузинская подпись и цвет модуля — общие для «Курса» и шторок.
-import { A2_MODULES, B1_MODULES } from '../lessonkit/modules'
+import { A2_MODULES, B1_MODULES, B2_MODULES } from '../lessonkit/modules'
 
 export const MODULE_ICONS: Record<string, string> = {
   'alphabet-progressive': 'ა', 'alphabet': 'ა', 'numbers': '①', 'my-day': 'დ', 'city': 'ქ', 'city-food': 'ყ', 'city-home': 'ბ', 'city-compare': 'უ',
@@ -15,6 +15,8 @@ export const MODULE_ICONS: Record<string, string> = {
   // модули B1: первая буква грузинской подписи модуля
   'before-child': 'ბ', 'before-suddenly': 'უ', 'before-road': 'გ', 'like-taste': 'მ', 'like-feel': 'რ', 'like-gift': 'ვ',
   'if-then': 'თ', 'if-dream': 'ნ', 'if-why': 'რ',
+  // модули B2 — так же
+  'say-turns-out': 'თ', 'say-never': 'ა', 'say-told': 'მ', 'real-which': 'რ', 'real-signs': 'დ', 'real-news': 'ა', 'mind-agree': 'გ', 'mind-should': 'უ', 'mind-debate': 'კ',
 }
 
 export const MODULE_GEO: Record<string, string> = {
@@ -31,6 +33,8 @@ export const MODULE_GEO: Record<string, string> = {
   ...Object.fromEntries(A2_MODULES.map((m) => [m.id, m.ka])),
   // модули B1: подписи — из шапок разделов 5–13 плана B1 (b1/<id>/meta.ts)
   ...Object.fromEntries(B1_MODULES.map((m) => [m.id, m.ka])),
+  // модули B2: подписи и источники — в b2/<id>/meta.ts
+  ...Object.fromEntries(B2_MODULES.map((m) => [m.id, m.ka])),
 }
 
 export const MODULE_ACCENTS: Record<string, 'navy' | 'ruby' | 'gold'> = {
@@ -42,5 +46,6 @@ export const MODULE_ACCENTS: Record<string, 'navy' | 'ruby' | 'gold'> = {
   'plans-tomorrow': 'navy', 'plans-requests': 'gold', 'plans-directions': 'navy', 'plans-doctor': 'ruby',
   'before-child': 'gold', 'before-suddenly': 'ruby', 'before-road': 'navy', 'like-taste': 'ruby', 'like-feel': 'navy', 'like-gift': 'gold',
   'if-then': 'navy', 'if-dream': 'gold', 'if-why': 'ruby',
+  'say-turns-out': 'navy', 'say-never': 'gold', 'say-told': 'ruby', 'real-which': 'navy', 'real-signs': 'ruby', 'real-news': 'gold', 'mind-agree': 'navy', 'mind-should': 'ruby', 'mind-debate': 'gold',
 }
 

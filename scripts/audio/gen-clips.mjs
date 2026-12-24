@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Озвучка модуля-игры и историй на слух (ElevenLabs, модель eleven_v4, язык ka).
 //
-// ЗАПИСИ МОДУЛЯ (как раньше): берёт DATA.AUDIO из src/a2/<id>/data.ts (нет такого — из src/b1/<id>/data.ts) и кладёт
+// ЗАПИСИ МОДУЛЯ (как раньше): берёт DATA.AUDIO из src/a2/<id>/data.ts (нет такого — из src/b1/ или src/b2/<id>/data.ts) и кладёт
 // src/Trale/miniapp-src/public/audio/<id>/<запись>.m4a (mp3 → обрезка тишины, loudnorm −16 LUFS → AAC моно 64k).
 // Голос записи — DATA.VOICES[запись] (см. VOICES ниже); записи без него читает Нино.
 //
@@ -11,7 +11,7 @@
 //   node scripts/audio/gen-clips.mjs past-yesterday --force    переозвучить (с --only — только их)
 //   node scripts/audio/gen-clips.mjs lk-demo --data src/lessonkit/demo/data.ts
 //
-// ИСТОРИИ НА СЛУХ (B1): берёт STORIES из src/b1/<id>/stories.ts (или из --data <файл>). Каждую реплику читает голос
+// ИСТОРИИ НА СЛУХ (B1): берёт STORIES из src/b1/<id>/stories.ts или src/b2/<id>/stories.ts (или из --data <файл>). Каждую реплику читает голос
 // её героя (line.who → VOICES) через /with-timestamps; тишину режем по выравниванию символов (−30 мс до первого,
 // +150 мс после последнего), громкость реплики — loudnorm −16 LUFS, реплики склеиваются с паузой 350 мс.
 // Выход: public/audio/<id>/story-<storyId>.m4a (AAC моно 64k, +faststart) и story-<storyId>.json (StoryTiming:
@@ -179,8 +179,8 @@ if (!id) { console.error('Какой модуль озвучить? Пример
 const storyArg = value('story')
 const pick = (...cands) => cands.map((c) => resolve(app, c)).find((f) => existsSync(f)) ?? resolve(app, cands[0])
 const dataFile = value('data') ? resolve(app, value('data'))
-  : storyArg ? resolve(app, `src/b1/${id}/stories.ts`)
-  : pick(`src/a2/${id}/data.ts`, `src/b1/${id}/data.ts`)
+  : storyArg ? pick(`src/b1/${id}/stories.ts`, `src/b2/${id}/stories.ts`)
+  : pick(`src/a2/${id}/data.ts`, `src/b1/${id}/data.ts`, `src/b2/${id}/data.ts`)
 if (!existsSync(dataFile)) { console.error(`Нет файла данных: ${dataFile}`); process.exit(2) }
 const only = value('only')?.split(',').map((s) => s.trim()).filter(Boolean)
 const pause = Number(value('pause') ?? 400)

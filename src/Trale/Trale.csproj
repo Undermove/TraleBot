@@ -141,6 +141,16 @@
       <Content Update="Lessons\GeorgianIf*\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
+      <!-- B2: «Говорят» (GeorgianSay…), «Читаю настоящее» (GeorgianReal…) и «Моё мнение» (GeorgianMind…) — так же. -->
+      <Content Update="Lessons\GeorgianSay*\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <Content Update="Lessons\GeorgianReal*\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <Content Update="Lessons\GeorgianMind*\**\*.json">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
       <Content Update="Lessons\GeorgianPostpositions\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>

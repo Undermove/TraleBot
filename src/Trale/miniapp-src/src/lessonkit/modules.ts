@@ -26,5 +26,18 @@ import { META as ifWhy } from '../b1/if-why/meta'
 
 export const B1_MODULES: ModuleMeta[] = [beforeChild, beforeSuddenly, beforeRoad, likeTaste, likeFeel, likeGift, ifThen, ifDream, ifWhy]
 export const B1_MODULE_IDS = B1_MODULES.map((m) => m.id)
+// Модули B2 по порядку курса (_plans/b2/00-concept.md). Заготовки с soon: true — строитель правит свой b2/<id>/meta.ts.
+import { META as sayTurnsOut } from '../b2/say-turns-out/meta'
+import { META as sayNever } from '../b2/say-never/meta'
+import { META as sayTold } from '../b2/say-told/meta'
+import { META as realWhich } from '../b2/real-which/meta'
+import { META as realSigns } from '../b2/real-signs/meta'
+import { META as realNews } from '../b2/real-news/meta'
+import { META as mindAgree } from '../b2/mind-agree/meta'
+import { META as mindShould } from '../b2/mind-should/meta'
+import { META as mindDebate } from '../b2/mind-debate/meta'
+
+export const B2_MODULES: ModuleMeta[] = [sayTurnsOut, sayNever, sayTold, realWhich, realSigns, realNews, mindAgree, mindShould, mindDebate]
+export const B2_MODULE_IDS = B2_MODULES.map((m) => m.id)
 /** Модули, которых у ученика пока нет: строятся (soon) или без готовых уроков. Каталог с сервера их не показывает (api.ts). */
-export const HIDDEN_MODULE_IDS: ReadonlySet<string> = new Set(B1_MODULES.filter((m) => m.soon || m.lessons === 0).map((m) => m.id))
+export const HIDDEN_MODULE_IDS: ReadonlySet<string> = new Set([...B1_MODULES, ...B2_MODULES].filter((m) => m.soon || m.lessons === 0).map((m) => m.id))

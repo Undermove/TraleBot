@@ -21,6 +21,15 @@ import { META as likeGift } from '../b1/like-gift/meta'
 import { META as ifThen } from '../b1/if-then/meta'
 import { META as ifDream } from '../b1/if-dream/meta'
 import { META as ifWhy } from '../b1/if-why/meta'
+import { META as sayTurnsOut } from '../b2/say-turns-out/meta'
+import { META as sayNever } from '../b2/say-never/meta'
+import { META as sayTold } from '../b2/say-told/meta'
+import { META as realWhich } from '../b2/real-which/meta'
+import { META as realSigns } from '../b2/real-signs/meta'
+import { META as realNews } from '../b2/real-news/meta'
+import { META as mindAgree } from '../b2/mind-agree/meta'
+import { META as mindShould } from '../b2/mind-should/meta'
+import { META as mindDebate } from '../b2/mind-debate/meta'
 import '../myday/myday.css'
 import '../city/city.css'
 import './lessonkit.css'
@@ -69,7 +78,17 @@ export const GAME_MODULES: Record<string, GameModuleEntry> = {
   'if-then': { lessons: ifThen.lessons, load: () => import('../b1/if-then/engine') },
   'if-dream': { lessons: ifDream.lessons, load: () => import('../b1/if-dream/engine') },
   'if-why': { lessons: ifWhy.lessons, load: () => import('../b1/if-why/engine') },
-  ...(TEST ? { 'lk-demo': { lessons: 4, load: () => import('./demo/engine') } } : {}),
+  // модули B2 (_plans/b2/00-concept.md): заготовки, пока lessons: 0 — не игра
+  'say-turns-out': { lessons: sayTurnsOut.lessons, load: () => import('../b2/say-turns-out/engine') },
+  'say-never': { lessons: sayNever.lessons, load: () => import('../b2/say-never/engine') },
+  'say-told': { lessons: sayTold.lessons, load: () => import('../b2/say-told/engine') },
+  'real-which': { lessons: realWhich.lessons, load: () => import('../b2/real-which/engine') },
+  'real-signs': { lessons: realSigns.lessons, load: () => import('../b2/real-signs/engine') },
+  'real-news': { lessons: realNews.lessons, load: () => import('../b2/real-news/engine') },
+  'mind-agree': { lessons: mindAgree.lessons, load: () => import('../b2/mind-agree/engine') },
+  'mind-should': { lessons: mindShould.lessons, load: () => import('../b2/mind-should/engine') },
+  'mind-debate': { lessons: mindDebate.lessons, load: () => import('../b2/mind-debate/engine') },
+  ...(TEST ? { 'lk-demo': { lessons: 6, load: () => import('./demo/engine') } } : {}),
 }
 
 export const isGameLesson = (moduleId: string, lessonId: number) => {

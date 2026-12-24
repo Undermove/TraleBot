@@ -1,4 +1,4 @@
-# lessonkit — памятка строителю модуля A2 и B1
+# lessonkit — памятка строителю модуля A2, B1 и B2
 
 Общий набор урока-игры. Рабочий образец целиком — `lessonkit/demo/engine.ts` (его проходит `e2e/lessonkit-demo.spec.ts`).
 Все примеры ниже компилируются: они лежат в `lessonkit/demo/readme.ts`.
@@ -150,3 +150,14 @@ Playwright (образец — `e2e/lessonkit-demo.spec.ts`): `prepareGame(page)
 **Прочее:** метка времени `timed(svg, 'long')` — фотокарточка «раньше, подолгу»; `photo(svg, id)` — картинка дела в сепии в рамке; разминки из A2 одной строкой — `recall.pastYesterday.stamp()`, `.trail()`, `recall.plansTomorrow.timeline()`, `recall.plansRequests.do()`, `recall.plansDirections.house()`; веса повторения для B1 — прошлый модуль 40%, другие B1 30%, A2 20%, A1 10%.
 
 **Тесты модуля B1:** к `checkModule` добавь `checkStories(STORIES, { qs: STORY_QS, hasFile, dir: id })` и для каждого `writeLevel` — `checkWriteOpts(opts)`; ожидается `[]`. Образец e2e — `e2e/lessonkit-b1.spec.ts` (демо-уроки 3–4: все пять ступеней и «Пишу сам»).
+
+## B2: что добавилось
+
+Модуль B2 живёт в `src/b2/<id>/`, устройство то же, что у B1; список файлов и имён механик — `src/b2/README.md`.
+
+**Разминки из B1 одной строкой** — один раунд родной механики на её словах и записях, годятся и шагом урока, и раундом смеси:
+`recall.beforeChild.album() / shutter()`, `beforeSuddenly.stretch() / comic()`, `beforeRoad.train() / route()`,
+`likeTaste.showcase() / taste()`, `likeFeel.cozy() / kind()`, `likeGift.wrap() / guests()`, `ifThen.forecast() / must()`,
+`ifDream.balloon() / would()`, `ifWhy.chain() / argue()`. С параметрами — та же механика с твоими `opts`. Все восемнадцать проходит `e2e/lessonkit-b2.spec.ts`.
+
+**Веса повторения для B2** (`recall.pick`, `recall.random`): прошлый модуль 35%, другие B2 25%, B1 25%, A2 10%, A1 5%. Пустая группа отдаёт свой вес остальным.

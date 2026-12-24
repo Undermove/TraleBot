@@ -321,13 +321,18 @@ public class CoursePlannerTests
         "before-child", "before-suddenly", "before-road", "like-taste", "like-feel", "like-gift", "if-then", "if-dream", "if-why"
     ];
 
-    /// <summary>All modules written in ahead of time, A2 then B1, in course order.</summary>
-    private static readonly string[] AheadOfTime = [.. A2, .. B1];
+    private static readonly string[] B2 =
+    [
+        "say-turns-out", "say-never", "say-told", "real-which", "real-signs", "real-news", "mind-agree", "mind-should", "mind-debate"
+    ];
+
+    /// <summary>All modules written in ahead of time, A2, B1, then B2, in course order.</summary>
+    private static readonly string[] AheadOfTime = [.. A2, .. B1, .. B2];
 
     [Test]
     public void A_module_without_lessons_is_never_offered()
     {
-        // The A2 and B1 modules stand in the course order ahead of time; until one is built it has no lessons.
+        // The A2, B1 and B2 modules stand in the course order ahead of time; until one is built it has no lessons.
         List<CourseModule> catalog = [Module("city-food", 2), .. AheadOfTime.Select(id => Module(id, 0)), Module("pronouns", 3)];
 
         var next = CoursePlanner.Next(catalog, Done(("city-food", [1, 2])), new Dictionary<string, string>())!;
@@ -345,7 +350,7 @@ public class CoursePlannerTests
     }
 
     [Test]
-    public void The_A2_then_B1_modules_follow_the_city_in_course_order_once_they_have_lessons()
+    public void The_A2_B1_and_B2_modules_follow_the_city_in_course_order_once_they_have_lessons()
     {
         // Catalog order is deliberately not the course order: the planner walks its own.
         List<CourseModule> catalog =
@@ -359,6 +364,6 @@ public class CoursePlannerTests
             done[next.ModuleId!] = catalog.First(m => m.Id == next.ModuleId).Lessons.Select(l => l.Id).ToArray();
         }
 
-        walked.ShouldBe([.. A2, .. B1, "pronouns"]);
+        walked.ShouldBe([.. AheadOfTime, "pronouns"]);
     }
 }

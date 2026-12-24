@@ -1,6 +1,6 @@
 // Подразделы длинных модулей в списке уроков (ModuleMap): заголовок над первым уроком каждой части.
 // Переехало из city/acts.ts (там остался реэкспорт). Части модулей A2 берутся из их meta.ts — модуль правит свой файл.
-import { A2_MODULES, B1_MODULES } from './modules'
+import { A2_MODULES, B1_MODULES, B2_MODULES } from './modules'
 
 export const CITY_ACTS = [
   { from: 1, title: 'Где это?' },
@@ -18,5 +18,5 @@ export const CITY_FOOD_ACTS = [
 export const MODULE_SECTIONS: Record<string, { from: number; title: string }[]> = {
   city: CITY_ACTS,
   'city-food': CITY_FOOD_ACTS,
-  ...Object.fromEntries([...A2_MODULES, ...B1_MODULES].map((m) => [m.id, m.parts.map((title, i) => ({ from: 1 + i * 5, title }))])),
+  ...Object.fromEntries([...A2_MODULES, ...B1_MODULES, ...B2_MODULES].map((m) => [m.id, m.parts.map((title, i) => ({ from: 1 + i * 5, title }))])),
 }
