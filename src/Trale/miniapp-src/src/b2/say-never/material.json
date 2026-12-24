@@ -1,0 +1,779 @@
+{
+ "note": "Снимок таблицы 2.11 плана B2.1 (_plans/b2/step-1.md) и трёх строк таблицы 1.11; вердикты по каждой строке — ka-check/step-1.tsv. Собрано скриптом, не перепечатано.",
+ "rows": [
+  {
+   "ka": "არასდროს",
+   "ru": "никогда, ни разу",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "ოდესმე",
+   "ru": "когда-нибудь",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/7751655"
+  },
+  {
+   "ka": "ჯერ არ",
+   "ru": "ещё не",
+   "status": "✔",
+   "source": "http://srff.ge/ ; http://srff.ge/"
+  },
+  {
+   "ka": "ერთხელ",
+   "ru": "один раз",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/348073"
+  },
+  {
+   "ka": "ბევრჯერ",
+   "ru": "много раз",
+   "status": "✔",
+   "source": "http://gza.ifact.ge/ ; http://mcm.ge/85339/"
+  },
+  {
+   "ka": "ერთხელაც არ",
+   "ru": "ни разу (сильнее)",
+   "status": "✔",
+   "source": "https://versia.ge/ ; http://kvira.ge/584323"
+  },
+  {
+   "ka": "ნამყოფი",
+   "ru": "бывал",
+   "status": "✔",
+   "source": "http://geofl.ge/resource/doneebi/დეტალური%20აღწერილობა.pdf ; https://tatoeba.org/en/sentences/show/8467127"
+  },
+  {
+   "ka": "სვანეთში",
+   "ru": "в Сванети",
+   "status": "✔",
+   "source": "http://kvira.ge/698486 ; https://mcm.ge/209458/"
+  },
+  {
+   "ka": "ცხენზე",
+   "ru": "на лошади",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/348619 ; http://kvira.ge/442251"
+  },
+  {
+   "ka": "ვყოფილვარ",
+   "ru": "я бывал",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "ყოფილხარ",
+   "ru": "ты бывал",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8593409"
+  },
+  {
+   "ka": "ყოფილა",
+   "ru": "он бывал",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8465874"
+  },
+  {
+   "ka": "ვყოფილვართ",
+   "ru": "мы бывали",
+   "status": "✔",
+   "source": "https://mcm.ge/77013/"
+  },
+  {
+   "ka": "მიჭამია",
+   "ru": "мне доводилось есть",
+   "status": "✔",
+   "source": "http://geofl.ge/resource/grammar/ფუნქციური%20გრამატიკა.pdf ; http://icej.ge/?p=11453"
+  },
+  {
+   "ka": "გიჭამია",
+   "ru": "тебе доводилось есть",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/7751655 ; https://mastsavlebeli.ge/?p=33858"
+  },
+  {
+   "ka": "უჭამია",
+   "ru": "ему доводилось есть",
+   "status": "✔",
+   "source": "http://geofl.ge/resource/grammar/ფუნქციური%20გრამატიკა.pdf ; http://kvira.ge/586669"
+  },
+  {
+   "ka": "მინახავს",
+   "ru": "я видел (хоть раз)",
+   "status": "✔",
+   "source": "https://en.wiktionary.org/wiki/ნახავს ; https://tatoeba.org/en/sentences/show/8491229"
+  },
+  {
+   "ka": "გინახავს",
+   "ru": "ты видел (хоть раз)",
+   "status": "✔",
+   "source": "https://en.wiktionary.org/wiki/ნახავს ; https://tatoeba.org/en/sentences/show/8450299"
+  },
+  {
+   "ka": "უნახავს",
+   "ru": "он видел (хоть раз)",
+   "status": "✔",
+   "source": "https://en.wiktionary.org/wiki/ნახავს ; https://tatoeba.org/en/sentences/show/9622644"
+  },
+  {
+   "ka": "დამილევია",
+   "ru": "я пил (хоть раз)",
+   "status": "✔",
+   "source": "https://en.wiktionary.org/wiki/დალევს ; http://biblia.ge/paralel/467"
+  },
+  {
+   "ka": "დაგილევია",
+   "ru": "ты пил (хоть раз)",
+   "status": "✔",
+   "source": "https://en.wiktionary.org/wiki/დალევს ; https://versia.ge/"
+  },
+  {
+   "ka": "გამისინჯავს",
+   "ru": "я пробовал",
+   "status": "✔",
+   "source": "http://katiee.ge/"
+  },
+  {
+   "ka": "გაგისინჯავს",
+   "ru": "ты пробовал",
+   "status": "✔",
+   "source": "https://gmnews.com.ge/geo/97"
+  },
+  {
+   "ka": "მიცეკვია",
+   "ru": "я танцевал (хоть раз)",
+   "status": "✔",
+   "source": "http://library.accept.ge/?id=25"
+  },
+  {
+   "ka": "მიმღერია",
+   "ru": "я пел (хоть раз)",
+   "status": "✔",
+   "source": "https://kutaisitoday.ge/?p=12778"
+  },
+  {
+   "ka": "მითამაშია",
+   "ru": "я играл (хоть раз)",
+   "status": "✔",
+   "source": "http://kvira.ge/587003"
+  },
+  {
+   "ka": "მომიპარავს",
+   "ru": "я крал (хоть раз)",
+   "status": "✔",
+   "source": "http://kvira.ge/538247"
+  },
+  {
+   "ka": "მოგიპარავს",
+   "ru": "ты, оказывается, украл",
+   "status": "✔",
+   "source": "http://tbiliselebi.ge/index.php?newsid=9049"
+  },
+  {
+   "ka": "ვმჯდარვარ",
+   "ru": "я сидел (хоть раз)",
+   "status": "✔",
+   "source": "http://kvira.ge/822819 ; https://emsi.ge/full_news?id=60"
+  },
+  {
+   "ka": "თოვლი",
+   "ru": "снег",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8457775"
+  },
+  {
+   "ka": "კუბდარი",
+   "ru": "кубдари (сванский пирог с мясом)",
+   "status": "✔",
+   "source": "https://tvm.ge/archives/8546 ; http://svanetiinfo.ge/?p=1612"
+  },
+  {
+   "ka": "ჩურჩხელა",
+   "ru": "чурчхела",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/7749545 ; http://srff.ge/"
+  },
+  {
+   "ka": "ლიმონათი",
+   "ru": "лимонад",
+   "status": "✔",
+   "source": "http://livemaster.ge/4951 ; http://unipress.ge/post/2601"
+  },
+  {
+   "ka": "ტარხუნის ლიმონათი",
+   "ru": "лимонад «Тархун»",
+   "status": "✔",
+   "source": "http://blog.turebi.ge/ka/blog/7849 ; https://www.marketer.ge/smartweb-2023-projects/"
+  },
+  {
+   "ka": "ტყუილია",
+   "ru": "неправда, враньё",
+   "status": "✔",
+   "source": "http://mcm.ge/82571/ ; http://kvira.ge/93954"
+  },
+  {
+   "ka": "არასდროს ვყოფილვარ.",
+   "ru": "Я ни разу не был.",
+   "status": "✔",
+   "source": "http://friends.ge/ ; https://mcm.ge/103508/ ; https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "სვანეთში არასდროს ვყოფილვარ.",
+   "ru": "В Сванети я ни разу не был.",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/118068-bedis-borbali-srulad.html ; https://tatoeba.org/en/sentences/show/8190489 ; https://4love.ge/istoria/118068-bedis-borbali-srulad.html"
+  },
+  {
+   "ka": "თბილისში არასდროს ვყოფილვარ.",
+   "ru": "В Тбилиси я ни разу не был.",
+   "status": "✔",
+   "source": "http://newsday.ge/new/index.php/ka/component/k2/itemlist/date/2019/12/16 ; https://bm.ge/ka/article/ratom-ecvleba-tbiliss-sazgvrebi-investoris-pasuxi-saxelmwifo-tavis-shecdomas-asworebs/96373 ; https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "ბათუმში არასდროს ვყოფილვარ.",
+   "ru": "В Батуми я ни разу не был.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; https://batumelebi.netgazeti.ge/news/21942/ ; http://friends.ge/"
+  },
+  {
+   "ka": "კახეთში არასდროს ვყოფილვარ.",
+   "ru": "В Кахети я ни разу не был.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; http://psnews.ge/index.php?m=68&news_id=57137 ; http://friends.ge/"
+  },
+  {
+   "ka": "მთაში არასდროს ვყოფილვარ.",
+   "ru": "В горах я ни разу не был.",
+   "status": "✔¹",
+   "source": "https://tourismcenter.ge/%E1%83%AE%E1%83%94%E1%83%95%E1%83%A1%E1%83%A3%E1%83%A0%E1%83%A3%E1%83%9A%E1%83%98-%E1%83%91%E1%83%90%E1%83%9A%E1%83%90%E1%83%93%E1%83%90-3/ ; https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "თბილისში ყოფილხარ?",
+   "ru": "Ты бывал в Тбилиси?",
+   "status": "✔¹",
+   "source": "http://www.bazieri.ge/publ/97-1-0-1260 ; https://tatoeba.org/en/sentences/show/7751655"
+  },
+  {
+   "ka": "სვანეთში ყოფილხარ?",
+   "ru": "Ты бывал в Сванети?",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/7751655"
+  },
+  {
+   "ka": "ოდესმე ყოფილხარ სვანეთში?",
+   "ru": "Ты когда-нибудь бывал в Сванети?",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/7751655 ; https://mastsavlebeli.ge/?p=38089"
+  },
+  {
+   "ka": "სად ყოფილხარ?",
+   "ru": "Где ты бывал?",
+   "status": "✔",
+   "source": "http://kids.ge/poesy-verse?id=225 ; http://www.bu.org.ge/x3179?lang=geo ; https://tatoeba.org/en/sentences/show/7751655"
+  },
+  {
+   "ka": "კი, ვყოფილვარ.",
+   "ru": "Да, бывал.",
+   "status": "✔",
+   "source": "https://24media.ge/6472/ ; http://www.gsf.ge/ge/node/816 ; https://1tv.ge/news/irakli-gharibashvili-chven-mkhars-vuchert-mshvidobas-regionshi-rasac-konfliqtebis-mshvidobiani-gadachra-da-mshvidobiani-molaparakebebi-schirdeba/"
+  },
+  {
+   "ka": "არა, არასდროს.",
+   "ru": "Нет, ни разу.",
+   "status": "✔",
+   "source": "https://rubpage.ge/faqs/ ; http://face.exclusivenews.ge/17775 ; https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "ერთხელ ვყოფილვარ.",
+   "ru": "Один раз был.",
+   "status": "✔",
+   "source": "http://opentext.org.ge/index.php?m=68&y=2001&art=212 ; https://eqvtimetayaishvili.wordpress.com/2013/02/09/private-letters/ ; https://1tv.ge/news/irakli-gharibashvili-chven-mkhars-vuchert-mshvidobas-regionshi-rasac-konfliqtebis-mshvidobiani-gadachra-da-mshvidobiani-molaparakebebi-schirdeba/"
+  },
+  {
+   "ka": "ბევრჯერ ვყოფილვარ.",
+   "ru": "Много раз бывал.",
+   "status": "✔",
+   "source": "https://tvm.ge/archives/2367 ; https://droni.ge/?m=1&AID=5169 ; https://1tv.ge/news/irakli-gharibashvili-chven-mkhars-vuchert-mshvidobas-regionshi-rasac-konfliqtebis-mshvidobiani-gadachra-da-mshvidobiani-molaparakebebi-schirdeba/"
+  },
+  {
+   "ka": "ხინკალი გიჭამია?",
+   "ru": "Ты ел хинкали?",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/7751655"
+  },
+  {
+   "ka": "ოდესმე გიჭამია ხინკალი?",
+   "ru": "Ты когда-нибудь ел хинкали?",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/7751655"
+  },
+  {
+   "ka": "არასდროს მიჭამია.",
+   "ru": "Я ни разу не ел.",
+   "status": "✔",
+   "source": "https://sakhareba.ge/sakme/sakme/sakme.html ; https://batumelebi.netgazeti.ge/weekly1/12447/ ; https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "ხინკალი არასდროს მიჭამია.",
+   "ru": "Я ни разу не ел хинкали.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; http://gza.kvirispalitra.ge/kveqana/9824-kartuli-ojaxi-rusuli-imperiis-cinaagmdeg/ ; https://sakhareba.ge/sakme/sakme/sakme.html"
+  },
+  {
+   "ka": "ხინკალი არ მიჭამია.",
+   "ru": "Я не ел хинкали (не доводилось).",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; https://gemrielia.ge/article/detail/804/ ; http://biblia.ge/paralel/571"
+  },
+  {
+   "ka": "ხინკალი არ ვჭამე.",
+   "ru": "Я не стал есть хинкали (не захотел).",
+   "status": "✔п",
+   "source": "https://repository.dl.itc.u-tokyo.ac.jp/record/27518/files/ggr033008.pdf ; https://batumelebi.netgazeti.ge/news/518427/ ; https://gemrielia.ge/article/detail/804/"
+  },
+  {
+   "ka": "ტარხუნის ლიმონათი დაგილევია?",
+   "ru": "Ты пил лимонад «Тархун»?",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/7751655 ; http://blog.turebi.ge/ka/blog/7849"
+  },
+  {
+   "ka": "ტარხუნის ლიმონათი არასდროს დამილევია.",
+   "ru": "Я ни разу не пил лимонад «Тархун».",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; http://blog.turebi.ge/ka/blog/7849 ; https://www.marketer.ge/komli-gurian-hospitality/"
+  },
+  {
+   "ka": "ზღვა გინახავს?",
+   "ru": "Ты видел море?",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/7751655"
+  },
+  {
+   "ka": "ზღვა არასდროს მინახავს.",
+   "ru": "Я ни разу не видел моря.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; https://spectrum.ge/ge/stories/interior-design/nautical-interior-design-style ; http://kvira.ge/773217"
+  },
+  {
+   "ka": "თოვლი არასდროს მინახავს.",
+   "ru": "Я ни разу не видел снега.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; https://veluriorqidea.wordpress.com/2011/08/26/%e1%83%9e%e1%83%9d%e1%83%94%e1%83%96%e1%83%98%e1%83%98%e1%83%a1-%e1%83%ac%e1%83%a7%e1%83%a3%e1%83%a0%e1%83%95%e1%83%98%e1%83%9a%e1%83%98/ ; http://kvira.ge/773217"
+  },
+  {
+   "ka": "თოვლი არასდროს გინახავს?",
+   "ru": "Ты ни разу не видел снега?",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; https://veluriorqidea.wordpress.com/2011/08/26/%e1%83%9e%e1%83%9d%e1%83%94%e1%83%96%e1%83%98%e1%83%98%e1%83%a1-%e1%83%ac%e1%83%a7%e1%83%a3%e1%83%a0%e1%83%95%e1%83%98%e1%83%9a%e1%83%98/ ; https://1tv.ge/elit/leqsebi-44/2/"
+  },
+  {
+   "ka": "ბევრჯერ მინახავს.",
+   "ru": "Много раз видел.",
+   "status": "✔",
+   "source": "http://www.bazieri.ge/ ; http://sportvideo.ge/6182--.html ; https://1tv.ge/news/irakli-gharibashvili-chven-mkhars-vuchert-mshvidobas-regionshi-rasac-konfliqtebis-mshvidobiani-gadachra-da-mshvidobiani-molaparakebebi-schirdeba/"
+  },
+  {
+   "ka": "ერთხელ მინახავს.",
+   "ru": "Один раз видел.",
+   "status": "✔",
+   "source": "http://psnews.ge/index.php?m=68&news_id=55011 ; https://siyvarulovna.wordpress.com/tag/%E1%83%99%E1%83%9D%E1%83%AA%E1%83%9C%E1%83%90/ ; https://1tv.ge/news/irakli-gharibashvili-chven-mkhars-vuchert-mshvidobas-regionshi-rasac-konfliqtebis-mshvidobiani-gadachra-da-mshvidobiani-molaparakebebi-schirdeba/"
+  },
+  {
+   "ka": "ნინო სვანეთში არასდროს ყოფილა.",
+   "ru": "Нино ни разу не была в Сванети.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8465874 ; https://4love.ge/istoria/118068-bedis-borbali-srulad.html ; http://srff.ge/"
+  },
+  {
+   "ka": "კატა ზღვაზე არასდროს ყოფილა.",
+   "ru": "Кот ни разу не был на море.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8465874 ; https://agatako.wordpress.com/2012/09/09/zgva/ ; http://srff.ge/"
+  },
+  {
+   "ka": "ბომბორას ზღვა არასდროს უნახავს.",
+   "ru": "Бомбора ни разу не видел моря.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8465874 ; https://spectrum.ge/ge/stories/interior-design/nautical-interior-design-style ; https://versia.ge/"
+  },
+  {
+   "ka": "კატას თოვლი არასდროს უნახავს.",
+   "ru": "Кот ни разу не видел снега.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8465874 ; https://veluriorqidea.wordpress.com/2011/08/26/%e1%83%9e%e1%83%9d%e1%83%94%e1%83%96%e1%83%98%e1%83%98%e1%83%a1-%e1%83%ac%e1%83%a7%e1%83%a3%e1%83%a0%e1%83%95%e1%83%98%e1%83%9a%e1%83%98/ ; https://versia.ge/"
+  },
+  {
+   "ka": "კატას ხინკალი არასდროს უჭამია.",
+   "ru": "Кот ни разу не ел хинкали.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8465874 ; http://gza.kvirispalitra.ge/kveqana/9824-kartuli-ojaxi-rusuli-imperiis-cinaagmdeg/ ; https://mysesxi.ge/archives/945"
+  },
+  {
+   "ka": "თურმე ნინო სვანეთში ყოფილა!",
+   "ru": "Оказывается, Нино бывала в Сванети!",
+   "status": "✔п",
+   "source": "https://kvirispalitra.ge/article/32396 ; http://tbiliselebi.ge/index.php?newsid=268446447 ; https://4love.ge/istoria/133633-sayvareli-venebi-dghe-xi.html"
+  },
+  {
+   "ka": "ჯერ არ ვყოფილვარ.",
+   "ru": "Я ещё не был.",
+   "status": "✔",
+   "source": "http://www.tabula.ge/ge/story/54096-samchedlo ; http://www.busuna.ge/2011/04/blog-post_11.html ; http://kvira.ge/711011"
+  },
+  {
+   "ka": "ჯერ არ მინახავს.",
+   "ru": "Я ещё не видел.",
+   "status": "✔",
+   "source": "http://kvira.ge/711011 ; http://kvira.ge/589079 ; http://kvira.ge/711011"
+  },
+  {
+   "ka": "ჯერ არ გამისინჯავს.",
+   "ru": "Я ещё не пробовал.",
+   "status": "✔",
+   "source": "https://primetime.ge/gansakutrebit-dilaobit-mitchirs-ra-dakhmareba-gautsia-shvilishvilma-gela-charkvians/ ; https://cookingblog4u.blogspot.com/search/label/%E1%83%A1%E1%83%90%E1%83%93%E1%83%A6%E1%83%94%E1%83%A1%E1%83%90%E1%83%A1%E1%83%AC%E1%83%90%E1%83%A3%E1%83%9A%E1%83%9D ; http://kvira.ge/711011"
+  },
+  {
+   "ka": "სვანეთში ჯერ არ ვყოფილვარ.",
+   "ru": "В Сванети я ещё не был.",
+   "status": "✔п",
+   "source": "http://kvira.ge/711011 ; https://www.timer.ge/tsulukiani-senatoris-tviteri-svanethshi-jer-ar-amosula/ ; http://www.tabula.ge/ge/story/54096-samchedlo"
+  },
+  {
+   "ka": "კუბდარი გაგისინჯავს?",
+   "ru": "Ты пробовал кубдари?",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/7751655"
+  },
+  {
+   "ka": "ჩურჩხელა გაგისინჯავს?",
+   "ru": "Ты пробовал чурчхелу?",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/7751655"
+  },
+  {
+   "ka": "კუბდარი არასდროს გამისინჯავს.",
+   "ru": "Я ни разу не пробовал кубдари.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; https://mastsavlebeli.ge/?p=38542"
+  },
+  {
+   "ka": "არასდროს მიცეკვია.",
+   "ru": "Я ни разу не танцевал.",
+   "status": "✔",
+   "source": "https://popmusic.ge/article/12172-jeniper-lopesi-iqo-dro-striptiziorobaze-vpikrobdi ; http://gza.kvirispalitra.ge/saxe/10744-datuna-mgelazis-2023-clis-mtavari-ambavi-da-sul-sxvagvari-gamopxizleba/ ; https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "არასდროს მიმღერია.",
+   "ru": "Я ни разу не пел.",
+   "status": "✔",
+   "source": "https://marshalpress.ge/archives/33977 ; http://tbiliselebi.ge/index.php?newsid=3270 ; https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "ფეხბურთი არასდროს მითამაშია.",
+   "ru": "Я ни разу не играл в футбол.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; https://gtu.ge/News/24600/ ; http://artnews.ge/?p=20006"
+  },
+  {
+   "ka": "ცხენზე არასდროს ვმჯდარვარ.",
+   "ru": "Я ни разу не сидел на лошади.",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/153136-erti-ghamis-qali-srulad-.html ; https://tatoeba.org/en/sentences/show/8190489 ; https://4love.ge/istoria/153136-erti-ghamis-qali-srulad-.html"
+  },
+  {
+   "ka": "თევზი არასდროს მომიპარავს!",
+   "ru": "Я ни разу не крал рыбу!",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; https://batumelebi.netgazeti.ge/news/517576/"
+  },
+  {
+   "ka": "ერთხელაც არ მინახავს.",
+   "ru": "Ни разу не видел.",
+   "status": "✔",
+   "source": "http://exclusivenews.ge/post/40246 ; http://www.bazieri.ge/publ/97-1-0-1314 ; https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "ერთხელაც არ ვყოფილვარ.",
+   "ru": "Ни разу не был.",
+   "status": "✔",
+   "source": "http://mastsavlebeli.ge/?p=4424 ; https://www.radiotavisupleba.ge/a/31685144.html ; https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "აქ არასდროს ვყოფილვართ.",
+   "ru": "Мы здесь ни разу не были.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; https://geotoday.ge/?cat=29 ; https://mcm.ge/77077/"
+  },
+  {
+   "ka": "ბათუმში ნამყოფი ხარ?",
+   "ru": "Ты бывал в Батуми?",
+   "status": "✔п",
+   "source": "http://geofl.ge/resource/doneebi/დეტალური%20აღწერილობა.pdf ; https://1tv.ge/elit/mgeli-majaze/"
+  },
+  {
+   "ka": "კი, ნამყოფი ვარ.",
+   "ru": "Да, бывал.",
+   "status": "✔п",
+   "source": "http://geofl.ge/resource/doneebi/დეტალური%20აღწერილობა.pdf ; http://www.lovetravel.ge/ka/blog/49 ; https://mcm.ge/200813/"
+  },
+  {
+   "ka": "სვანეთში არ ვიყავი.",
+   "ru": "Меня не было в Сванети (тогда).",
+   "status": "✔п",
+   "source": "https://repository.dl.itc.u-tokyo.ac.jp/record/27518/files/ggr033008.pdf ; https://face.exclusivenews.ge/24567 ; http://gabo.ge/"
+  },
+  {
+   "ka": "ასეთი გემრიელი ხინკალი არასდროს მიჭამია!",
+   "ru": "Таких вкусных хинкали я ещё никогда не ел!",
+   "status": "✔п",
+   "source": "http://batumelebi.netgazeti.ge/weekly1/12447 ; http://gza.kvirispalitra.ge/kveqana/9824-kartuli-ojaxi-rusuli-imperiis-cinaagmdeg/ ; http://gza.kvirispalitra.ge/kveqana/9824-kartuli-ojaxi-rusuli-imperiis-cinaagmdeg/"
+  },
+  {
+   "ka": "ასეთი ლამაზი ზღვა არასდროს მინახავს!",
+   "ru": "Такого красивого моря я ещё никогда не видел!",
+   "status": "✔п",
+   "source": "http://batumelebi.netgazeti.ge/weekly1/12447 ; http://argocablecar.ge/ge/blog/4-excellent-places-which-you-definitely-need-to-see-in-batumi/30 ; https://spectrum.ge/ge/stories/interior-design/nautical-interior-design-style"
+  },
+  {
+   "ka": "არასდროს ვყოფილვარ, მაგრამ მინდა.",
+   "ru": "Ни разу не был, но хочу.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; http://face.exclusivenews.ge/28992"
+  },
+  {
+   "ka": "აუცილებლად წავალ!",
+   "ru": "Обязательно поеду!",
+   "status": "✔",
+   "source": "http://srff.ge/ ; https://gnn.ge/?p=9439"
+  },
+  {
+   "ka": "აუცილებლად გავსინჯავ!",
+   "ru": "Обязательно попробую!",
+   "status": "✔",
+   "source": "https://primetime.ge/zhurnalist-teona-tskhomelidzes-prezidentma-tkbileuli-gaugzavna/ ; http://myrecipe.ge/recipe/%E1%83%9B%E1%83%AD%E1%83%90%E1%83%93%E1%83%98-%E1%83%A5%E1%83%98%E1%83%9C%E1%83%AB%E1%83%98%E1%83%97-%E1%83%93%E1%83%90-%E1%83%A1%E1%83%A3%E1%83%9A%E1%83%92%E1%83%A3%E1%83%9C%E1%83%98%E1%83%A1/"
+  },
+  {
+   "ka": "წავიდეთ!",
+   "ru": "Пойдём!",
+   "status": "✔",
+   "source": "verbs.json (მიდის, optative)"
+  },
+  {
+   "ka": "რა დიდია!",
+   "ru": "Какие большие!",
+   "status": "✔",
+   "source": "http://srff.ge/ ; http://biblia.ge/paralel/411"
+  },
+  {
+   "ka": "ხელით ჭამე!",
+   "ru": "Ешь руками!",
+   "status": "✔п",
+   "source": "http://lib.ge/book.php?author=409&book=4345"
+  },
+  {
+   "ka": "და შენ?",
+   "ru": "А ты?",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/6365600"
+  },
+  {
+   "ka": "მე ყოველდღე ვჭამ!",
+   "ru": "А я ем каждый день!",
+   "status": "✔п",
+   "source": "http://old.tbiliselebi.ge/index.php?newsid=268439174 ; https://webiz.ge/ge/"
+  },
+  {
+   "ka": "და კატა?",
+   "ru": "А кот?",
+   "status": "✔",
+   "source": "https://petverse.ge/ ; http://kvira.ge/590797"
+  },
+  {
+   "ka": "მე სახლი მიყვარს.",
+   "ru": "Я люблю дом.",
+   "status": "✔п",
+   "source": "http://newpress.ge/staties_id/1298 ; https://legaladvice.ge"
+  },
+  {
+   "ka": "თოვლი მოდის!",
+   "ru": "Идёт снег!",
+   "status": "✔",
+   "source": "http://library.accept.ge/?id=25 ; https://paparazzi.ge/article/16005"
+  },
+  {
+   "ka": "წავიდეთ ეზოში!",
+   "ru": "Пойдём во двор!",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/148531-chemi-chumi-milioneri-7.html ; https://4love.ge/istoria/148531-chemi-chumi-milioneri-7.html"
+  },
+  {
+   "ka": "ცივია!",
+   "ru": "Холодный!",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8465969"
+  },
+  {
+   "ka": "მოგწონს?",
+   "ru": "Нравится?",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/7749788"
+  },
+  {
+   "ka": "ასეთი ცივი რძე არასდროს დამილევია!",
+   "ru": "Такого холодного молока я ещё никогда не пил!",
+   "status": "✔п",
+   "source": "http://batumelebi.netgazeti.ge/weekly1/12447 ; https://www.marketer.ge/komli-gurian-hospitality/ ; http://livemaster.ge/238"
+  },
+  {
+   "ka": "ბომბორა, გამარჯობა!",
+   "ru": "Бомбора, привет!",
+   "status": "✔п",
+   "source": "приветствие — курс, имя добавлено"
+  },
+  {
+   "ka": "სვანეთში ვარ.",
+   "ru": "Я в Сванети.",
+   "status": "✔",
+   "source": "https://rss.com.ge/?cat=3 ; https://rss.com.ge/?cat=3"
+  },
+  {
+   "ka": "აქ არასდროს ვყოფილვარ.",
+   "ru": "Я здесь ни разу не была.",
+   "status": "✔¹",
+   "source": "https://on.ge/story/953-%E1%83%A0%E1%83%9D%E1%83%91%E1%83%98-%E1%83%A3%E1%83%98%E1%83%9A%E1%83%98%E1%83%90%E1%83%9B%E1%83%A1%E1%83%98-%E1%83%AB%E1%83%90%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C-%E1%83%91%E1%83%94%E1%83%93%E1%83%9C%E1%83%98%E1%83%94%E1%83%A0%E1%83%98-%E1%83%95%E1%83%90%E1%83%A0-%E1%83%93%E1%83%90-%E1%83%9B%E1%83%9D%E1%83%A3%E1%83%97%E1%83%9B%E1%83%94%E1%83%9C%E1%83%9A%E1%83%90%E1%83%93-%E1%83%95%E1%83%94%E1%83%9A%E1%83%9D%E1%83%93%E1%83%94%E1%83%91%E1%83%98-%E1%83%97%E1%83%A5%E1%83%95%E1%83%94%E1%83%9C%E1%83%97%E1%83%90%E1%83%9C-%E1%83%93%E1%83%90%E1%83%91%E1%83%A0%E1%83%A3%E1%83%9C%E1%83%94%E1%83%91%E1%83%90%E1%83%A1-%E1%83%A4%E1%83%9D%E1%83%A2%E1%83%9D%E1%83%94%E1%83%91%E1%83%98"
+  },
+  {
+   "ka": "ასეთი მაღალი მთები არასდროს მინახავს!",
+   "ru": "Таких высоких гор я ещё никогда не видела!",
+   "status": "✔п",
+   "source": "http://batumelebi.netgazeti.ge/weekly1/12447 ; http://newsday.ge/new/index.php/ka/component/k2/itemlist/tag/%E1%83%91%E1%83%90%E1%83%99%E1%83%A3%E1%83%A0%E1%83%98%E1%83%90%E1%83%9C%E1%83%98"
+  },
+  {
+   "ka": "ძალიან გემრიელია.",
+   "ru": "Очень вкусно.",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8463960"
+  },
+  {
+   "ka": "ცოტა მეშინია.",
+   "ru": "Мне немного страшно.",
+   "status": "✔",
+   "source": "https://mastsavlebeli.ge/?p=4618 ; http://www.bu.org.ge/x2724?lang=geo"
+  },
+  {
+   "ka": "მალე მოვალ!",
+   "ru": "Скоро приеду!",
+   "status": "✔",
+   "source": "https://apocalypse.ge/ ; https://apocalypse.ge/"
+  },
+  {
+   "ka": "ვითამაშოთ!",
+   "ru": "Давайте играть!",
+   "status": "✔",
+   "source": "verbs.json (თამაშობს, optative)"
+  },
+  {
+   "ka": "ტყუილია!",
+   "ru": "Враньё!",
+   "status": "✔",
+   "source": "http://mcm.ge/82571/"
+  },
+  {
+   "ka": "გუშინ იცეკვე!",
+   "ru": "Ты вчера танцевал!",
+   "status": "✔п",
+   "source": "«вчера» + простое прошедшее — курс past-yesterday"
+  },
+  {
+   "ka": "ვის უნახავს?",
+   "ru": "А кто видел?",
+   "status": "✔",
+   "source": "http://kvira.ge/840967 ; http://kvira.ge/753543"
+  },
+  {
+   "ka": "მე ვნახე!",
+   "ru": "Я видел!",
+   "status": "✔",
+   "source": "http://mcm.ge/69651/ ; https://mcm.ge/24842/"
+  },
+  {
+   "ka": "ეს თევზია.",
+   "ru": "Это рыба.",
+   "status": "✔",
+   "source": "http://www.bazieri.ge/news/1-0-5 ; https://indigo.com.ge/articles/neva-lukic"
+  },
+  {
+   "ka": "თურმე მოგიპარავს!",
+   "ru": "Оказывается, украл!",
+   "status": "✔п",
+   "source": "https://tam-e2016.sciencesconf.org/110954/110954.pdf"
+  },
+  {
+   "ka": "კუბდარი ჯერ არ გამისინჯავს.",
+   "ru": "Кубдари я ещё не пробовала.",
+   "status": "✔п",
+   "source": "http://kvira.ge/711011 ; https://primetime.ge/gansakutrebit-dilaobit-mitchirs-ra-dakhmareba-gautsia-shvilishvilma-gela-charkvians/"
+  },
+  {
+   "ka": "ძალიან მინდა!",
+   "ru": "Очень хочу!",
+   "status": "✔",
+   "source": "http://sweet.ge/ ; http://www.demo.ge/"
+  },
+  {
+   "ka": "ბათუმში ბევრჯერ ვყოფილვარ.",
+   "ru": "В Батуми я была много раз.",
+   "status": "✔п",
+   "source": "https://1tv.ge/news/irakli-gharibashvili-chven-mkhars-vuchert-mshvidobas-regionshi-rasac-konfliqtebis-mshvidobiani-gadachra-da-mshvidobiani-molaparakebebi-schirdeba/ ; https://tvm.ge/archives/2367"
+  },
+  {
+   "ka": "სვანეთში არასდროს ვყოფილვარ, მაგრამ მინდა.",
+   "ru": "В Сванети я ни разу не был, но хочу.",
+   "status": "✔п",
+   "source": "https://tatoeba.org/en/sentences/show/8190489 ; https://4love.ge/istoria/118068-bedis-borbali-srulad.html ; http://face.exclusivenews.ge/28992"
+  },
+  {
+   "ka": "ზღვა ბევრჯერ მინახავს.",
+   "ru": "Море я видел много раз.",
+   "status": "✔п",
+   "source": "https://1tv.ge/news/irakli-gharibashvili-chven-mkhars-vuchert-mshvidobas-regionshi-rasac-konfliqtebis-mshvidobiani-gadachra-da-mshvidobiani-molaparakebebi-schirdeba/ ; http://www.bazieri.ge/"
+  },
+  {
+   "ka": "თბილისში ბევრჯერ ვყოფილვარ.",
+   "ru": "В Тбилиси я бывал много раз.",
+   "status": "✔п",
+   "source": "https://1tv.ge/news/irakli-gharibashvili-chven-mkhars-vuchert-mshvidobas-regionshi-rasac-konfliqtebis-mshvidobiani-gadachra-da-mshvidobiani-molaparakebebi-schirdeba/ ; https://for.ge/view/25205/epitafia.html ; https://tvm.ge/archives/2367"
+  },
+  {
+   "ka": "თურმე",
+   "ru": "оказывается",
+   "status": "✔",
+   "source": "https://en.wiktionary.org/wiki/თურმე ; http://chemistry.ge/"
+  },
+  {
+   "ka": "თურმე კატას რძე დაულევია.",
+   "ru": "Оказывается, кот выпил молоко.",
+   "status": "✔п",
+   "source": "http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ეს რა არის?",
+   "ru": "Что это?",
+   "status": "✔",
+   "source": "курс before-child"
+  },
+  {
+   "ka": "კი",
+   "ru": "да",
+   "status": "✔",
+   "source": "курс, модули A1–B1"
+  },
+  {
+   "ka": "ვჭამ",
+   "ru": "я ем",
+   "status": "✔",
+   "source": "курс, модули A1–B1"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+/* Модуль «Ни разу не был»: «Я никогда не…» (neverLevel) и «Скретч-карта» (scratchLevel).
+   Всё остальное — общие стили уроков-игр (myday.css, city.css, lessonkit.css). */
+.md .sn-nv, .md .sn-sm { display: flex; flex-direction: column; gap: 7px; height: 100%; min-height: 0; }
+.md .sn-head { margin: 0; }
+.md .sn-head b { font-family: var(--f-num); font-size: 1.15em; }
+.md .sn-scene { position: relative; flex: 1 1 auto; min-height: 200px; max-height: 480px; border-radius: 22px; overflow: hidden; border: 2px solid #2A1F18; background: #C9617A; }
+.md .sn-scene.map { background: #F3E3BF; }
+.md .sn-scene canvas { position: absolute; inset: 0; display: block; }
+.md .sn-seat, .md .sn-spot, .md .sn-glass { position: absolute; border: 0; padding: 0; background: transparent; border-radius: 16px; touch-action: none; }
+.md .sn-glass { z-index: 2; cursor: grab; }
+.md .sn-glass[hidden] { display: none; }
+.md .sn-seat:active { background: rgb(255 253 246 / .14); }
+.md .sn-seat.talks { box-shadow: inset 0 0 0 3px #F5B820; animation: sn-talk .8s ease-in-out infinite alternate; }
+@keyframes sn-talk { to { box-shadow: inset 0 0 0 3px rgb(245 184 32 / .35); } }
+
+.md .sn-say { position: relative; flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 62px; padding: 5px 10px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--edge); overflow: hidden; }
+.md .sn-say.in { animation: sn-in .3s ease both; }
+.md .sn-face { position: relative; flex: none; width: 48px; height: 48px; padding: 0; border: 0; background: transparent; }
+.md .sn-face > svg { display: block; width: 100%; height: 100%; border-radius: 50%; background: #F9EAC1; box-shadow: 0 0 0 2px #2A1F18; }
+.md .sn-face i { position: absolute; right: -5px; bottom: -4px; width: 22px; height: 22px; border-radius: 50%; background: #1B5FB0; color: #fff; display: grid; place-items: center; }
+.md .sn-face i svg { width: 14px; height: 14px; }
+.md .sn-ph { min-width: 0; text-align: center; user-select: none; }
+.md .sn-ph > b { font: 800 16px/1.2 var(--f-ui); }
+.md .sn-say b[lang="ka"] { font: 800 clamp(16px, 5vw, 20px)/1.22 var(--f-ka); }
+.md .sn-ph .sn-q { font-size: clamp(13px, 3.9vw, 15px) !important; color: #1B5FB0; display: block; }
+.md .sn-ph small { display: block; font: 600 12.5px/1.25 var(--f-ui); color: var(--ink-soft); }
+.md .sn-no { color: #B0102C; }
+.md .sn-say.blink .sn-no, .md .sn-say.blink .sn-ph b[lang="ka"]:last-of-type { animation: sn-blink .28s linear 5 alternate; }
+@keyframes sn-blink { to { opacity: .2; } }
+.md .sn-gong { position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: #F5B820; transform-origin: 0 50%; animation: sn-gong 14s linear both; }
+@keyframes sn-gong { to { transform: scaleX(0); background: #E01A3C; } }
+.md .m-author .sn-say { flex-direction: column; gap: 3px; }
+.md .sn-goal b { font: 800 15px/1.2 var(--f-ui); }
+.md .sn-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; }
+.md .sn-gap { display: inline-block; min-width: 54px; height: 28px; border-radius: 9px; border: 2px dashed #1B5FB0; background: #EAF3FD; }
+.md .sn-gap.got { display: inline-flex; align-items: center; min-width: 0; padding: 0 7px; border: 2px solid #8A5A08; background: #FFE9A6; animation: sn-snap .28s ease both; }
+.md .sn-gap b[lang="ka"] { font-size: clamp(14px, 4.3vw, 17px); }
+@keyframes sn-snap { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } }
+.md .sn-ears { display: flex; justify-content: center; gap: 12px; margin-top: 3px; }
+.md .sn-ear { position: relative; width: 48px; height: 44px; border-radius: 14px; border: 2px solid #2A1F18; background: #EAF3FD; display: grid; place-items: center; }
+.md .sn-ear svg { width: 22px; height: 22px; } .md .sn-ear.on { background: #F5B820; }
+.md .sn-ear i { position: absolute; right: -6px; top: -7px; width: 19px; height: 19px; border-radius: 50%; background: #2A1F18; color: #fff; font: 800 11px/19px var(--f-num); text-align: center; }
+
+.md .sn-tray { flex: none; display: flex; align-items: center; justify-content: center; min-height: 54px; }
+.md .sn-sm .sn-tray { min-height: 102px; }
+.md .m-author .sn-tray { min-height: 112px; }
+.md .sn-done, .md .sn-lie { min-height: 48px; padding: 6px 22px; border-radius: 16px; border: 2px solid #2A1F18; box-shadow: 0 4px 0 #2A1F18; background: #FFE48A; }
+.md .sn-done b { font: 800 16px/1.2 var(--f-ui); }
+.md .sn-lie { min-width: 220px; background: #E01A3C; color: #fff; }
+.md .sn-lie b { display: block; font: 800 20px/1.1 var(--f-ka); } .md .sn-lie small { font: 700 12px/1.1 var(--f-ui); }
+.md .sn-done:active, .md .sn-lie:active, .md .sn-lie.hit { transform: translateY(3px); box-shadow: 0 1px 0 #2A1F18; }
+.md .sn-rule { margin: 0; text-align: center; font: 600 13.5px/1.3 var(--f-ui); color: var(--ink-soft); }
+.md .sn-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.md .sn-tile { min-height: 46px; min-width: 52px; padding: 5px 12px; border-radius: 14px; background: var(--surface); border: 2px solid #2A1F18; box-shadow: 0 3px 0 #2A1F18; animation: sn-in .26s ease both; }
+.md .sn-tile b { font: 800 clamp(15px, 4.5vw, 18px)/1.1 var(--f-ka); }
+.md .sn-tile.obj { background: #EAF3FD; } .md .sn-tile.on { background: #F5B820; }
+.md .sn-tile.used { visibility: hidden; }
+@keyframes sn-in { from { opacity: 0; transform: translateY(9px); } }
+.md .sn-fin { text-align: center; font: 800 18px/1.25 var(--f-ui); } .md .sn-fin small { display: block; font: 600 13px/1.3 var(--f-ui); color: var(--ink-soft); }
+@media (max-height: 640px) {
+  .md .sn-nv, .md .sn-sm { gap: 5px; }
+  .md .sn-say { min-height: 56px; padding: 3px 8px; }
+  .md .sn-face { width: 42px; height: 42px; }
+  .md .sn-tray { min-height: 50px; } .md .sn-sm .sn-tray { min-height: 96px; } .md .m-author .sn-tray { min-height: 98px; }
+  .md .sn-tile { min-height: 44px; padding: 3px 10px; } .md .sn-tiles { gap: 5px; }
+}
+@media (max-width: 370px) { .md .sn-tile { padding: 3px 8px; } .md .sn-tile b { font-size: 14.5px; } .md .sn-gap { min-width: 44px; } }
+/* длинная фраза в рамке мультика: помещается и на 320 */
+.md .sub .tword:has(> b:nth-child(16)) { font-size: min(5vw, 24px) !important; padding-inline: 10px; }
+.md .sub .tword:has(> b:nth-child(22)) { font-size: min(4.2vw, 21px) !important; }
+/* «Пишу сам» с одной картинкой: вопрос получает место второй колонки (320 px) */
+.md .lk-w-pics:not(:has(> :nth-child(2))) { grid-template-columns: 1fr; }
+@media (prefers-reduced-motion: reduce) { .md .sn-seat.talks, .md .sn-say.in, .md .sn-tile, .md .sn-gap.got { animation: none; } }
+/* верёвка с кадрами (ступень 4): ряды по высоте карточек. Тот же фикс для всех модулей едет в PR #1163 */
+.md .lk-st-grid { grid-auto-rows: max-content; }
+.md .sn-wag { animation: sn-wag .5s ease-in-out infinite alternate; }
+@keyframes sn-wag { from { rotate: -4deg; } to { rotate: 4deg; } }
+/* длинная фраза в рамке мультика помещается и на 320 */
+.md .sub .tword:has(> .lk-half), .md .sub .tword:has(> b:nth-child(16)) { font-size: min(5vw, 22px) !important; padding-inline: 10px; }
+.md .sub .tword:has(> .lk-glue), .md .sub .tword:has(> .pre + b.sp), .md .sub .tword:has(> b:nth-child(22)) { font-size: min(4.7vw, 21px) !important; padding-inline: 8px; white-space: nowrap; }
+.md .sub .tword .lk-gap { width: 34px; margin: 0 5px; }
+.md .sn-ph .sn-q + .sn-line { margin-top: 5px; }
+/* длинная похвала: три клетки и под ними «никогда …» во всю ширину */
+.md .slots:has(> :nth-child(4)) { flex-wrap: wrap; }
+.md .slots:has(> :nth-child(4)) .slot { flex-basis: 28%; min-height: 50px; }
+.md .slots:has(> :nth-child(4)) .slot:nth-child(4) { flex-basis: 100%; max-width: 100%; min-height: 46px; }
+.md .msg.pics svg { flex: 0 0 auto; }
+/* «Пишу сам» с одной картинкой: вторая колонка не нужна, вопрос получает её место (320 px) */
+.md .lk-w-pics:not(:has(> :nth-child(2))) { grid-template-columns: 1fr; }
