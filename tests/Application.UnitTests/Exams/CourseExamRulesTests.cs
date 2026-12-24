@@ -82,7 +82,7 @@ public class CourseExamRulesTests
         CourseExamRules.Normalize("a1").ShouldBe("A1");
         CourseExamRules.Normalize("a2").ShouldBe("A2");
         CourseExamRules.Normalize("b1").ShouldBe("B1");
-        CourseExamRules.Normalize("B2").ShouldBeNull();
+        CourseExamRules.Normalize("C1").ShouldBeNull();
         CourseExamRules.Normalize(null).ShouldBeNull();
     }
 
@@ -261,5 +261,48 @@ public class CourseExamRulesTests
         closed.ShouldContain("my-day");
         closed.Count.ShouldBe(CourseExamRules.A1Modules.Count + CourseExamRules.A2Modules.Count + CourseExamRules.B1Modules.Count);
         progress.CompletedLessonsJson.ShouldBe("{}");
+    }
+
+    // ───────── «Рубеж B2»: the numbers of B1, +800 XP ─────────
+
+    [Test]
+    public void The_numbers_of_b2_are_those_of_the_plan()
+    {
+        var b2 = CourseExamRules.B2Spec;
+        b2.Code.ShouldBe("B2");
+        b2.Parts.ShouldBe(new[] { "listen", "read", "write", "speak" });
+        b2.Tasks.ShouldBe(60);
+        b2.AttemptsPerDay.ShouldBe(2);
+        b2.MistakesAllowed.ShouldBe(4);
+        b2.PassXp.ShouldBe(800);
+        b2.ByParts.ShouldBe(new ExamByParts(PartTasks: 15, MinPerPart: 11, MinTotal: 48, KeepPassedPartsDays: 7, ResumeHours: 24));
+        b2.Modules.ShouldBe(new[] { "say-turns-out", "say-never", "say-told", "real-which", "real-signs", "real-news", "mind-agree", "mind-should", "mind-debate" });
+        CourseExamRules.For("B2").ShouldBeSameAs(b2);
+        CourseExamRules.Normalize("b2").ShouldBe("B2");
+    }
+
+    [Test]
+    public void B2_is_passed_with_eleven_in_every_part_and_forty_eight_in_all()
+    {
+        var b2 = CourseExamRules.B2Spec;
+        CourseExamRules.Passed(b2, CourseExamRules.Standing(b2, new[] { DoneB1("listen", 12), DoneB1("read", 12), DoneB1("write", 12), DoneB1("speak", 12) }, Now)).ShouldBeTrue();
+        CourseExamRules.Passed(b2, CourseExamRules.Standing(b2, new[] { DoneB1("listen", 11), DoneB1("read", 12), DoneB1("write", 12), DoneB1("speak", 12) }, Now)).ShouldBeFalse();
+        CourseExamRules.Passed(b2, CourseExamRules.Standing(b2, new[] { DoneB1("listen", 10), DoneB1("read", 15), DoneB1("write", 15), DoneB1("speak", 15) }, Now)).ShouldBeFalse();
+    }
+
+    [Test]
+    public void A_pass_of_b2_closes_the_modules_of_all_four_levels_and_a_pass_of_b1_leaves_b2_open()
+    {
+        var progress = new MiniAppUserProgress { CompletedLessonsJson = "{}" };
+        CourseExamRules.SetPassed(progress, CourseExamRules.B1, Now);
+        CourseExamRules.ClosedModules(progress).Overlaps(CourseExamRules.B2Modules).ShouldBeFalse();
+
+        CourseExamRules.SetPassed(progress, CourseExamRules.B1, null);
+        CourseExamRules.SetPassed(progress, CourseExamRules.B2, Now);
+        var closed = CourseExamRules.ClosedModules(progress);
+        closed.IsSupersetOf(CourseExamRules.A1Modules).ShouldBeTrue();
+        closed.IsSupersetOf(CourseExamRules.A2Modules).ShouldBeTrue();
+        closed.IsSupersetOf(CourseExamRules.B1Modules).ShouldBeTrue();
+        closed.IsSupersetOf(CourseExamRules.B2Modules).ShouldBeTrue();
     }
 }

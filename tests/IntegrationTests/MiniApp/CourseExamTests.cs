@@ -159,7 +159,7 @@ public class CourseExamTests : TestBase
             .StatusCode.Should().Be(HttpStatusCode.BadRequest);
         (await client.PostAsJsonAsync("/api/miniapp/exam/a1/finish", new { attemptId, parts = Parts((9, 6), (7, 7), (6, 6), (6, 6), (5, 5)) }))
             .StatusCode.Should().Be(HttpStatusCode.BadRequest);
-        (await client.GetAsync("/api/miniapp/exam/b2")).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        (await client.GetAsync("/api/miniapp/exam/c1")).StatusCode.Should().Be(HttpStatusCode.NotFound);
 
         using var stranger = _app.CreateClient();
         (await stranger.GetAsync("/api/miniapp/exam/a1")).StatusCode.Should().Be(HttpStatusCode.Unauthorized);
