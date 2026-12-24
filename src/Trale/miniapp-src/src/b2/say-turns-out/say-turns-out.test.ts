@@ -1,7 +1,7 @@
 // Проверки модуля «Оказывается…»: план уроков, копилка, записи, истории, дела фонарика, плёнка, «Пишу сам»
 // и главное — весь грузинский взят из таблицы материала (1.11 плана B2.1, material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkTalk, checkWriteOpts } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./say-turns-out.css', () => ({}))
@@ -130,6 +130,21 @@ describe('say-turns-out', () => {
     expect(txt('კატას ყველი შეჭამა')).toMatch(/<ins>შეუჭამია/)
     expect(txt('კატამ ყველი შეჭამა')).not.toMatch(/<ins>/)
     expect(txt('ბებია მოსულა')).not.toMatch(/<ins>/)
+  })
+
+  it('разговор с Нино: верный ответ принят, каждая ловушка поправлена, у всех слов есть перевод', async () => {
+    const { TALK_RULES, TALK_QS, FINE } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    const kit = createKit({ module: 'it-test', words: {} })
+    expect(TALK_QS).toHaveLength(11)
+    expect(checkTalk(kit.review, TALK_RULES, TALK_QS, { fine: FINE })).toEqual([])
+    const html = (s: string) => kit.review(s, TALK_RULES)[1]!.innerHTML
+    expect(html('კატას ყველი შემიჭამია')).toMatch(/<ins>შეუჭამია/)
+    expect(html('თურმე ჩასძინებია')).toMatch(/<ins>ჩამძინებია/)
+    expect(html('ეს ნინოს')).toMatch(/<ins>ნინოსთვის/)
+    // ответ другими словами, но верный — не трогаем
+    expect(html('კატამ ყველი შეჭამა')).not.toMatch(/<ins>/)
+    expect(html('დედისთვის ყვავილები ვიყიდე')).not.toMatch(/<ins>|не знаю/)
   })
 })
 

@@ -1,7 +1,7 @@
 // Проверки модуля «Ни разу не был»: план уроков, копилка, записи, истории, раунды обеих игр, «Пишу сам»
 // и главное — весь грузинский взят из таблицы материала (2.11 плана B2.1, material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkTalk, checkWriteOpts } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./say-never.css', () => ({}))
@@ -135,23 +135,15 @@ describe('say-never', () => {
     expect([...new Set(offered)].filter((w) => !ru[w])).toEqual([])
   })
 
-  it('разговор с Нино: верный ответ — «Всё верно», ловушка — поправка; слова прошлых модулей разбор знает', async () => {
-    const { TALK_RULES } = await import('./engine')
+  it('разговор с Нино: верный ответ принят, каждая ловушка поправлена, у всех слов есть перевод', async () => {
+    const { TALK_RULES, TALK_QS, FINE } = await import('./engine')
     const { createKit } = await import('../../lessonkit')
-    const { DATA: OWN } = await import('./data')
-    const { DATA: BEFORE } = await import('../say-turns-out/data')
-    const { DATA: ROAD } = await import('../../b1/before-road/data')
     const kit = createKit({ module: 'it-test', words: {} })
-    const card = (w: string[]) => kit.review(w.join(' '), TALK_RULES)[1]!
-    const bad: string[] = []
-    for (const q of [...OWN.QUESTIONS, ...BEFORE.QUESTIONS, ...ROAD.QUESTIONS]) {
-      const c = card(q.answer)
-      if (!c.classList.contains('ok') || /не знаю|…/.test(c.textContent!)) bad.push(`верный: ${q.answer.join(' ')} → ${c.textContent}`)
-      for (const t of q.traps ?? []) if (!TALK_RULES.ru![t]) bad.push(`нет перевода: ${t}`)
-    }
-    expect(bad).toEqual([])
-    expect(card(['კატამ', 'ყველი', 'შეუჭამია']).innerHTML).toMatch(/<ins>კატას/)
-    expect(card(['სვანეთში', 'არასდროს', 'ყოფილხარ']).innerHTML).toMatch(/<ins>ვყოფილვარ/)
-    expect(card(['ბევრჯერ', 'ვნახე']).innerHTML).not.toMatch(/<ins>/)
+    expect(TALK_QS).toHaveLength(14)
+    expect(checkTalk(kit.review, TALK_RULES, TALK_QS, { fine: FINE })).toEqual([])
+    const html = (s: string) => kit.review(s, TALK_RULES)[1]!.innerHTML
+    expect(html('კატამ ყველი შეუჭამია')).toMatch(/<ins>კატას/)
+    expect(html('სვანეთში არასდროს ყოფილხარ')).toMatch(/<ins>ვყოფილვარ/)
+    expect(html('ბევრჯერ ვნახე')).not.toMatch(/<ins>/)
   })
 })

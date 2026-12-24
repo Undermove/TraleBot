@@ -3,7 +3,7 @@
 // Бомбора (он) объездил полстраны, но не был в Сванети; Нино (она) едет туда впервые; кот (он) уверяет, что рыбу не крал.
 // Часть I — «я ни разу…», II — кто что пробовал, III — правда и враньё.
 // Грузинский — копией из таблицы 2.11 плана (material.json рядом). Кто ел, пил, видел — с хвостиком -ს, кто бывал — без.
-import { createKit } from '../../lessonkit'
+import { createKit, questionRu, trapCheck } from '../../lessonkit'
 import type { EpisodeDef, Level, LessonFactory, NinoStepDef, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
 import { DATA as ROAD } from '../../b1/before-road/data'
 import { DATA as TURNS_OUT } from '../say-turns-out/data'
@@ -202,28 +202,14 @@ const OLD_RU: Record<string, string[]> = {
   q_rodis: ['вчера', 'я вернулся', 'ты вернулся', 'я возвращался', 'назад'],
 }
 const OLD_QS = [...TURNS_OUT.QUESTIONS, ...ROAD.QUESTIONS]
-const oldWords = OLD_QS.flatMap((q) => [...q.answer, ...(q.traps ?? [])].map((w, i) => [w, OLD_RU[q.audio!]?.[i]] as [string, string])).filter(([, ru]) => ru)
 // «много раз увидел» тоже говорят — за это не поправляем
-const FINE = ['ვნახე']
+export const FINE = ['ვნახე']
+export const TALK_QS = [...DATA.QUESTIONS, ...OLD_QS]
 export const TALK_RULES: ReviewRules = {
   ...RULES,
-  ru: { ...Object.fromEntries(oldWords), ...RULES.ru },
+  ru: { ...questionRu(OLD_QS, OLD_RU), ...RULES.ru },
   verbs: [...RULES.verbs!, ...OLD_QS.flatMap((q) => q.answer.slice(-1))],
-  checks: [
-    ...RULES.checks!,
-    // ответ верный, кроме одной плитки-ловушки: показываем, какое слово сюда просится
-    (words, out, fixes) => {
-      if (fixes.length) return
-      for (const q of [...DATA.QUESTIONS, ...OLD_QS]) {
-        const extra = words.filter((w) => !q.answer.includes(w)), lost = q.answer.filter((w) => !words.includes(w))
-        if (words.length !== q.answer.length || extra.length !== 1 || lost.length !== 1) continue
-        if (!(q.traps ?? []).includes(extra[0]!) || FINE.includes(extra[0]!)) continue
-        out[words.indexOf(extra[0]!)] = `<s>${extra[0]}</s> <ins>${lost[0]}</ins>`
-        fixes.push(`На вопрос ${ka(q.ka)} здесь ответь ${ka(lost[0]!)}`)
-        return
-      }
-    },
-  ],
+  checks: [...RULES.checks!, trapCheck(TALK_QS, { fine: FINE })],
 }
 // образцы — без запятых и точек: на грузинской клавиатуре набора их нет, разбор их не требует
 const rules = (sample: string[]): ReviewRules => ({ ...RULES, sample })
