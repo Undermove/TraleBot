@@ -1,0 +1,1034 @@
+{
+ "note": "Снимок таблицы 3.11 плана B2.3 (_plans/b2/step-3.md) и фраз, уже проверенных в соседних модулях B2 (поле module). Все строки — с вердиктом OK из ka-check. Собрано скриптом, не перепечатано.",
+ "rows": [
+  {
+   "ka": "პირველ რიგში",
+   "ru": "прежде всего",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8467476 ; origin/main:src/Trale/Lessons/GeorgianVerbsOfMovement/questions6.json ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 7388)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ჯერ ერთი",
+   "ru": "во-первых",
+   "module": "mind-debate",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 7386) ; OPUS OpenSubtitles v2024 ka, строка 233881 ; OPUS TED ka, строка 8104",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მაგალითად",
+   "ru": "например",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8467869 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 12210) ; OPUS OpenSubtitles v2024 ka, строка 9799",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "გარდა ამისა",
+   "ru": "кроме того",
+   "module": "mind-debate",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 13991) ; OPUS OpenSubtitles v2024 ka, строка 22973 ; OPUS TED ka, строка 15368",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ერთი მხრივ",
+   "ru": "с одной стороны",
+   "module": "mind-debate",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 11011) ; OPUS TED ka, строка 7921 ; OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მეორე მხრივ",
+   "ru": "с другой стороны",
+   "module": "mind-debate",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 11012) ; OPUS TED ka, строка 10853 ; OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "სამაგიეროდ",
+   "ru": "зато",
+   "module": "mind-debate",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 299262 ; OPUS TED ka, строка 934 ; OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ასე რომ",
+   "ru": "так что",
+   "module": "mind-debate",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 14236) ; OPUS OpenSubtitles v2024 ka, строка 7400 ; OPUS TED ka, строка 16719",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოკლედ",
+   "ru": "короче",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/348225 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 7400) ; OPUS OpenSubtitles v2024 ka, строка 42548",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "საბოლოოდ",
+   "ru": "в итоге",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8450644 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 9338) ; OPUS OpenSubtitles v2024 ka, строка 2476",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თურმე",
+   "ru": "оказывается",
+   "module": "mind-debate",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 14133) ; OPUS OpenSubtitles v2024 ka, строка 217918 ; OPUS TED ka, строка 19476",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თქვა, რომ",
+   "ru": "сказал, что",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8487026 ; origin/main:src/Trale/miniapp-src/src/b1/if-dream/material.json ; OPUS OpenSubtitles v2024 ka, строка 12360",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "რომელიც",
+   "ru": "который",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8484011 ; origin/main:src/Trale/Lessons/GeorgianIfWhy/questions13.json ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 10076)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოსამართლე",
+   "ru": "судья",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8493487 ; OPUS OpenSubtitles v2024 ka, строка 228641 ; OPUS TED ka, строка 19640",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოწმე",
+   "ru": "свидетель",
+   "module": "mind-debate",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 20805 ; OPUS TED ka, строка 20234 ; OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ადვოკატი",
+   "ru": "адвокат",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/11444564 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 206) ; OPUS OpenSubtitles v2024 ka, строка 228046",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მტკიცებულება",
+   "ru": "улика",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8475434 ; OPUS OpenSubtitles v2024 ka, строка 99470 ; OPUS TED ka, строка 14991",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "დამნაშავე",
+   "ru": "виновный",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8459949 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 10554) ; OPUS OpenSubtitles v2024 ka, строка 40599",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "უდანაშაულო",
+   "ru": "невиновный",
+   "module": "mind-debate",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 228043 ; OPUS TED ka, строка 16513 ; OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "კატა დამნაშავეა",
+   "ru": "кот виновен",
+   "module": "mind-debate",
+   "source": "слова: კატა=T8492317, დამნაშავეა=OS:4312",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "კატა დამნაშავე არ არის",
+   "ru": "кот не виновен",
+   "module": "mind-debate",
+   "source": "слова: კატა=T8492317, დამნაშავე=T8459949, არ=T13704455, არის=T13938224 ; конструкция: https://tatoeba.org/ka/sentences/show/8804409",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "კატა უდანაშაულოა",
+   "ru": "кот невиновен",
+   "module": "mind-debate",
+   "source": "слова: კატა=T8492317, უდანაშაულოა=OS:228813",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ეს არაფერს ნიშნავს",
+   "ru": "это ничего не значит",
+   "module": "mind-debate",
+   "source": "OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მაგალითი",
+   "ru": "пример",
+   "module": "mind-debate",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 7441) ; OPUS OpenSubtitles v2024 ka, строка 4711 ; OPUS TED ka, строка 24930",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ბინა პატარაა, სამაგიეროდ ნათელი და მყუდროა",
+   "ru": "квартира маленькая, зато светлая и уютная",
+   "module": "mind-debate",
+   "source": "https://en.wiktionary.org/wiki/სამაგიეროდ (фраза целиком)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ჩემი აზრით, კატა უკეთესია, ვიდრე ძაღლი",
+   "ru": "по-моему, кошка лучше собаки",
+   "module": "mind-debate",
+   "source": "слова: ჩემი=T3747207, აზრით=T8493716, კატა=T8492317, უკეთესია=T8482677, ვიდრე=T8470240, ძაღლი=T12617601 ; конструкция: X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "პირველ რიგში, კატა ჭკვიანია",
+   "ru": "прежде всего, кошка умная",
+   "module": "mind-debate",
+   "source": "слова: პირველ=T11652464, რიგში=T8467476, კატა=T8492317, ჭკვიანია=T8469977 ; конструкция: https://tatoeba.org/ka/sentences/show/8467476",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მაგალითად, კატამ კარი გააღო",
+   "ru": "например, кот открыл дверь",
+   "module": "mind-debate",
+   "source": "слова: მაგალითად=T8467869, კატამ=курс, კარი=T8091127, გააღო=T8478616 ; конструкция: https://en.wiktionary.org/wiki/მაგალითად",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "გარდა ამისა, კატა ლამაზია",
+   "ru": "кроме того, кошка красивая",
+   "module": "mind-debate",
+   "source": "слова: გარდა=T8478715, ამისა=T8483878, კატა=T8492317, ლამაზია=T8463934 ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ასე რომ, კატა მირჩევნია",
+   "ru": "так что я предпочитаю кошку",
+   "module": "mind-debate",
+   "source": "слова: ასე=T13411184, რომ=T11959896, კატა=T8492317, მირჩევნია=geofl ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ჩემი აზრით, ზღვა უკეთესია, ვიდრე მთა",
+   "ru": "по-моему, море лучше гор",
+   "module": "mind-debate",
+   "source": "слова: ჩემი=T3747207, აზრით=T8493716, ზღვა=T2311257, უკეთესია=T8482677, ვიდრე=T8470240, მთა=T8457730 ; конструкция: X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "პირველ რიგში, ზღვა ლამაზია",
+   "ru": "прежде всего, море красивое",
+   "module": "mind-debate",
+   "source": "слова: პირველ=T11652464, რიგში=T8467476, ზღვა=T2311257, ლამაზია=T8463934 ; конструкция: https://tatoeba.org/ka/sentences/show/8467476",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მაგალითად, გუშინ ზღვაზე ვიყავი და ძალიან მომეწონა",
+   "ru": "например, вчера я был на море, и мне очень понравилось",
+   "module": "mind-debate",
+   "source": "слова: მაგალითად=T8467869, გუშინ=T8491479, ზღვაზე=курс, ვიყავი=T8189632, და=T6365600, ძალიან=T8459749, მომეწონა=T8470177 ; конструкция: https://en.wiktionary.org/wiki/მაგალითად",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "გარდა ამისა, ზღვაზე თბილა",
+   "ru": "кроме того, на море тепло",
+   "module": "mind-debate",
+   "source": "слова: გარდა=T8478715, ამისა=T8483878, ზღვაზე=курс, თბილა=T8463933 ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ასე რომ, ზღვაზე წავიდეთ",
+   "ru": "так что поехали на море",
+   "module": "mind-debate",
+   "source": "слова: ასე=T13411184, რომ=T11959896, ზღვაზე=курс, წავიდეთ=T8493741 ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "პირველ რიგში, მთაში სუფთა ჰაერია",
+   "ru": "прежде всего, в горах чистый воздух",
+   "module": "mind-debate",
+   "source": "слова: პირველ=T11652464, რიგში=T8467476, მთაში=курс, სუფთა=T9081108, ჰაერია=OS:164304 ; конструкция: https://tatoeba.org/ka/sentences/show/8467476",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ასე რომ, მთაში წავიდეთ",
+   "ru": "так что поехали в горы",
+   "module": "mind-debate",
+   "source": "слова: ასე=T13411184, რომ=T11959896, მთაში=курс, წავიდეთ=T8493741 ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "პირველ რიგში, ხაჭაპური გემრიელია",
+   "ru": "прежде всего, хачапури вкусный",
+   "module": "mind-debate",
+   "source": "слова: პირველ=T11652464, რიგში=T8467476, ხაჭაპური=курс, გემრიელია=T8464012 ; конструкция: https://tatoeba.org/ka/sentences/show/8467476",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მაგალითად, აქ ხაჭაპური ხუთი ლარი ღირს",
+   "ru": "например, здесь хачапури стоит пять лари",
+   "module": "mind-debate",
+   "source": "слова: მაგალითად=T8467869, აქ=T8459759, ხაჭაპური=курс, ხუთი=T2750839, ლარი=курс, ღირს=T13051204 ; конструкция: https://en.wiktionary.org/wiki/მაგალითად",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "გარდა ამისა, ხაჭაპური იაფია",
+   "ru": "кроме того, хачапури дешёвый",
+   "module": "mind-debate",
+   "source": "слова: გარდა=T8478715, ამისა=T8483878, ხაჭაპური=курс, იაფია=курс ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოკლედ, ხაჭაპური ჯობია",
+   "ru": "короче, хачапури лучше",
+   "module": "mind-debate",
+   "source": "слова: მოკლედ=T348225, ხაჭაპური=курс, ჯობია=T8483140 ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ავტობუსი იაფია, სამაგიეროდ მატარებელი უფრო სწრაფია",
+   "ru": "автобус дешёвый, зато поезд быстрее",
+   "module": "mind-debate",
+   "source": "слова: ავტობუსი=T9992410, იაფია=курс, სამაგიეროდ=OS:299262, მატარებელი=T12140797, უფრო=T8463971, სწრაფია=T2789401 ; конструкция: https://en.wiktionary.org/wiki/სამაგიეროდ",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ზღვაზე ბევრი ხალხია, სამაგიეროდ თბილა",
+   "ru": "на море много народу, зато тепло",
+   "module": "mind-debate",
+   "source": "слова: ზღვაზე=курс, ბევრი=T11438411, ხალხია=T8487109, სამაგიეროდ=OS:299262, თბილა=T8463933 ; конструкция: https://en.wiktionary.org/wiki/სამაგიეროდ",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ერთი მხრივ, მთაში ცივა, მეორე მხრივ, სუფთა ჰაერია",
+   "ru": "с одной стороны, в горах холодно, с другой — чистый воздух",
+   "module": "mind-debate",
+   "source": "слова: ერთი=T8463733, მხრივ=geofl, მთაში=курс, ცივა=T3662958, მეორე=T11652465, სუფთა=T9081108, ჰაერია=OS:164304 ; конструкция: ერთი მხრივ…, მეორე მხრივ…: https://en.wiktionary.org/wiki/მხრივ ; geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ერთი მხრივ, ძვირია, მეორე მხრივ, გემრიელია",
+   "ru": "с одной стороны, дорого, с другой — вкусно",
+   "module": "mind-debate",
+   "source": "слова: ერთი=T8463733, მხრივ=geofl, ძვირია=T8470745, მეორე=T11652465, გემრიელია=T8464012 ; конструкция: ერთი მხრივ…, მეორე მხრივ…: https://en.wiktionary.org/wiki/მხრივ ; geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ვინ შეჭამა თევზი?",
+   "ru": "кто съел рыбу?",
+   "module": "mind-debate",
+   "source": "слова: ვინ=T8459743, შეჭამა=T7746143, თევზი=T10392466",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "კატას ეძინა",
+   "ru": "кот спал",
+   "module": "mind-debate",
+   "source": "слова: კატას=T12405527, ეძინა=курс ; конструкция: before-suddenly (origin/main)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მე მეძინა",
+   "ru": "я спал",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8477485 ; OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ნინომ თქვა, რომ კატას ეძინა",
+   "ru": "Нино сказала, что кот спал",
+   "module": "mind-debate",
+   "source": "слова: ნინომ=имя, თქვა=T2926304, რომ=T11959896, კატას=T12405527, ეძინა=курс ; конструкция: თქვა, რომ …: https://tatoeba.org/ka/sentences/show/8487026",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოწმემ თქვა, რომ ფანჯარა ღია იყო",
+   "ru": "свидетель сказал, что окно было открыто",
+   "module": "mind-debate",
+   "source": "слова: მოწმემ=https://en.wiktionary.org/wiki/მოწმე, თქვა=T2926304, რომ=T11959896, ფანჯარა=T3664263, ღია=T9549637, იყო=T3662963 ; конструкция: თქვა, რომ …: https://tatoeba.org/ka/sentences/show/8487026",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოწმემ თქვა, რომ ბომბორა სამზარეულოში იყო",
+   "ru": "свидетель сказал, что Бомбора был на кухне",
+   "module": "mind-debate",
+   "source": "слова: მოწმემ=https://en.wiktionary.org/wiki/მოწმე, თქვა=T2926304, რომ=T11959896, ბომბორა=имя, სამზარეულოში=T13939061, იყო=T3662963 ; конструкция: თქვა, რომ …: https://tatoeba.org/ka/sentences/show/8487026",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თურმე თევზი მაცივარში ყოფილა",
+   "ru": "оказывается, рыба была в холодильнике",
+   "module": "mind-debate",
+   "source": "слова: თურმე=geofl, თევზი=T10392466, მაცივარში=T12293379, ყოფილა=T8804269 ; конструкция: თურმე + форма «оказывается»: https://en.wiktionary.org/wiki/თურმე",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თურმე კატას თევზი არ შეუჭამია",
+   "ru": "оказывается, кот рыбу не ел",
+   "module": "mind-debate",
+   "source": "слова: თურმე=geofl, კატას=T12405527, თევზი=T10392466, არ=T13704455, შეუჭამია=verbs.json ჭამს/perfect ; конструкция: თურმე + форма «оказывается»: https://en.wiktionary.org/wiki/თურმე",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თურმე ძაღლს ყველი შეუჭამია",
+   "ru": "оказывается, сыр съела собака",
+   "module": "mind-debate",
+   "source": "слова: თურმე=geofl, ძაღლს=T11875716, ყველი=T11875952, შეუჭამია=verbs.json ჭამს/perfect ; конструкция: თურმე + форма «оказывается»: https://en.wiktionary.org/wiki/თურმე",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თევზი, რომელიც ბომბორამ იყიდა, მაცივარში იყო",
+   "ru": "рыба, которую купил Бомбора, была в холодильнике",
+   "module": "mind-debate",
+   "source": "слова: თევზი=T10392466, რომელიც=T8484011, ბომბორამ=имя (кто сделал: -მ после гласной, как ნინომ), იყიდა=T8493465, მაცივარში=T12293379, იყო=T3662963 ; конструкция: …, რომელიც … იყო: https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ბომბორას ჯერ მაცივარი უნდა გაეღო",
+   "ru": "Бомборе надо было сначала открыть холодильник",
+   "module": "mind-debate",
+   "source": "слова: ბომბორას=имя (origin/main, дательный как ნინოს), ჯერ=T8091028, მაცივარი=курс, უნდა=T8463687, გაეღო=T13059682 ; конструкция: უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "კატას თევზი უყვარს",
+   "ru": "кот любит рыбу",
+   "module": "mind-debate",
+   "source": "origin/main:src/Trale/miniapp-src/src/b1/if-why/material.json",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "კატას უნდა ეთქვა სიმართლე",
+   "ru": "коту надо было сказать правду",
+   "module": "mind-debate",
+   "source": "слова: კატას=T12405527, უნდა=T8463687, ეთქვა=T8481012, სიმართლე=T8470934 ; конструкция: უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ვინ შეჭამა ტორტი?",
+   "ru": "кто съел торт?",
+   "module": "mind-debate",
+   "source": "слова: ვინ=T8459743, შეჭამა=T7746143, ტორტი=T8491237",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ნინომ თქვა, რომ ტორტი მაგიდაზე იყო",
+   "ru": "Нино сказала, что торт был на столе",
+   "module": "mind-debate",
+   "source": "слова: ნინომ=имя, თქვა=T2926304, რომ=T11959896, ტორტი=T8491237, მაგიდაზე=T13547118, იყო=T3662963 ; конструкция: თქვა, რომ …: https://tatoeba.org/ka/sentences/show/8487026",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თურმე ტორტი ბომბორას შეუჭამია",
+   "ru": "оказывается, торт съел Бомбора",
+   "module": "mind-debate",
+   "source": "слова: თურმე=geofl, ტორტი=T8491237, ბომბორას=имя (origin/main, дательный как ნინოს), შეუჭამია=verbs.json ჭამს/perfect ; конструкция: თურმე + форма «оказывается»: https://en.wiktionary.org/wiki/თურმე",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ვინ გააღო ფანჯარა?",
+   "ru": "кто открыл окно?",
+   "module": "mind-debate",
+   "source": "origin/main:src/Trale/Lessons/GeorgianPastWho/questions12.json",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოწმემ თქვა, რომ კატა ეზოში იყო",
+   "ru": "свидетель сказал, что кот был во дворе",
+   "module": "mind-debate",
+   "source": "слова: მოწმემ=https://en.wiktionary.org/wiki/მოწმე, თქვა=T2926304, რომ=T11959896, კატა=T8492317, ეზოში=T13052125, იყო=T3662963 ; конструкция: თქვა, რომ …: https://tatoeba.org/ka/sentences/show/8487026",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თურმე ფანჯარა ნინოს გაუღია",
+   "ru": "оказывается, окно открыла Нино",
+   "module": "mind-debate",
+   "source": "слова: თურმე=geofl, ფანჯარა=T3664263, ნინოს=имя, გაუღია=verbs.json აღებს/perfect ; конструкция: თურმე + форма «оказывается»: https://en.wiktionary.org/wiki/თურმე",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ვინ აიღო გასაღები?",
+   "ru": "кто взял ключ?",
+   "module": "mind-debate",
+   "source": "слова: ვინ=T8459743, აიღო=T7980340, გასაღები=T13934552",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ბომბორამ თქვა, რომ გასაღები მაგიდაზე იყო",
+   "ru": "Бомбора сказал, что ключ был на столе",
+   "module": "mind-debate",
+   "source": "слова: ბომბორამ=имя (кто сделал: -მ после гласной, как ნინომ), თქვა=T2926304, რომ=T11959896, გასაღები=T13934552, მაგიდაზე=T13547118, იყო=T3662963 ; конструкция: თქვა, რომ …: https://tatoeba.org/ka/sentences/show/8487026",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თურმე გასაღები ბომბორას აუღია",
+   "ru": "оказывается, ключ взял Бомбора",
+   "module": "mind-debate",
+   "source": "слова: თურმე=geofl, გასაღები=T13934552, ბომბორას=имя (origin/main, дательный как ნინოს), აუღია=verbs.json იღებს/perfect ; конструкция: თურმე + форма «оказывается»: https://en.wiktionary.org/wiki/თურმე",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ბომბორას უნდა ეთქვა",
+   "ru": "Бомборе надо было сказать",
+   "module": "mind-debate",
+   "source": "слова: ბომბორას=имя (origin/main, дательный как ნინოს), უნდა=T8463687, ეთქვა=T8481012 ; конструкция: უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ძაღლი, რომელიც ეზოში ცხოვრობს",
+   "ru": "собака, которая живёт во дворе",
+   "module": "mind-debate",
+   "source": "слова: ძაღლი=T12617601, რომელიც=T8484011, ეზოში=T13052125, ცხოვრობს=T8493396 ; конструкция: …, რომელიც … იყო: https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "პირველ რიგში, ხაჭაპური გემრიელია.",
+   "ru": "Прежде всего, хачапури вкусный.",
+   "module": "mind-debate",
+   "source": "слова: პირველ=T11652464, რიგში=T8467476, ხაჭაპური=курс, გემრიელია=T8464012 ; конструкция: https://tatoeba.org/ka/sentences/show/8467476",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მე კატა მირჩევნია",
+   "ru": "я предпочитаю кошку",
+   "module": "mind-debate",
+   "source": "слова: მე=T8467824, კატა=T8492317, მირჩევნია=geofl ; конструкция: X მირჩევნია: OS «კინო მირჩევნია» = I like movies better",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "პირველ რიგში, ზღვა ლამაზია.",
+   "ru": "Прежде всего, море красивое.",
+   "module": "mind-debate",
+   "source": "слова: პირველ=T11652464, რიგში=T8467476, ზღვა=T2311257, ლამაზია=T8463934 ; конструкция: https://tatoeba.org/ka/sentences/show/8467476",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მთაში ცივა, სამაგიეროდ ლამაზია.",
+   "ru": "В горах холодно, зато красиво.",
+   "module": "mind-debate",
+   "source": "слова: მთაში=курс, ცივა=T3662958, სამაგიეროდ=OS:299262, ლამაზია=T8463934 ; конструкция: https://en.wiktionary.org/wiki/სამაგიეროდ",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოკლედ, მთაში წავიდეთ!",
+   "ru": "Короче, поехали в горы!",
+   "module": "mind-debate",
+   "source": "слова: მოკლედ=T348225, მთაში=курс, წავიდეთ=T8493741 ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ჩემი აზრით, ხინკალი უკეთესია, ვიდრე ხაჭაპური.",
+   "ru": "По-моему, хинкали лучше хачапури.",
+   "module": "mind-debate",
+   "source": "слова: ჩემი=T3747207, აზრით=T8493716, ხინკალი=курс, უკეთესია=T8482677, ვიდრე=T8470240, ხაჭაპური=курс ; конструкция: X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "რატომ?",
+   "ru": "Почему?",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8450631 ; origin/main:src/Trale/Lessons/GeorgianPronouns/questions4.json ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 9311)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "პირველ რიგში, ხინკალი გემრიელია.",
+   "ru": "Прежде всего, хинкали вкусные.",
+   "module": "mind-debate",
+   "source": "слова: პირველ=T11652464, რიგში=T8467476, ხინკალი=курс, გემრიელია=T8464012 ; конструкция: https://tatoeba.org/ka/sentences/show/8467476",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "გარდა ამისა, იაფია.",
+   "ru": "Кроме того, это дёшево.",
+   "module": "mind-debate",
+   "source": "слова: გარდა=T8478715, ამისა=T8483878, იაფია=курс ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ხაჭაპურიც იაფია. მაგალითად, აქ ხუთი ლარი ღირს.",
+   "ru": "Хачапури тоже дешёвый. Например, здесь он стоит пять лари.",
+   "module": "mind-debate",
+   "source": "слова: ხაჭაპურიც=курс + -ც «тоже», იაფია=курс, მაგალითად=T8467869, აქ=T8459759, ხუთი=T2750839, ლარი=курс, ღირს=T13051204 ; конструкция: https://en.wiktionary.org/wiki/მაგალითად",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ერთი მხრივ, მართალი ხარ.",
+   "ru": "С одной стороны, ты права.",
+   "module": "mind-debate",
+   "source": "слова: ერთი=T8463733, მხრივ=geofl, მართალი=T9992421, ხარ=T6365633 ; конструкция: ერთი მხრივ…, მეორე მხრივ…: https://en.wiktionary.org/wiki/მხრივ ; geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მეორე მხრივ?",
+   "ru": "А с другой?",
+   "module": "mind-debate",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 11012) ; OPUS TED ka, строка 10853 ; OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მეორე მხრივ, მე უკვე ხინკალს ვჭამ!",
+   "ru": "С другой — я уже ем хинкали!",
+   "module": "mind-debate",
+   "source": "слова: მეორე=T11652465, მხრივ=geofl, მე=T8467824, უკვე=T8479156, ხინკალს=курс, ვჭამ=T8463779 ; конструкция: ერთი მხრივ…, მეორე მხრივ…: https://en.wiktionary.org/wiki/მხრივ ; geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ეს ბინა მომწონს.",
+   "ru": "Мне нравится эта квартира.",
+   "module": "mind-debate",
+   "source": "слова: ეს=T8466406, ბინა=T13704419, მომწონს=T7700811",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ბინა ძალიან პატარაა.",
+   "ru": "Квартира очень маленькая.",
+   "module": "mind-debate",
+   "source": "слова: ბინა=T13704419, ძალიან=T8459749, პატარაა=T2413028",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "პატარაა, სამაგიეროდ ნათელია.",
+   "ru": "Маленькая, зато светлая.",
+   "module": "mind-debate",
+   "source": "слова: პატარაა=T2413028, სამაგიეროდ=OS:299262, ნათელია=T8459771 ; конструкция: https://en.wiktionary.org/wiki/სამაგიეროდ",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ქუჩაში ხმაურია.",
+   "ru": "На улице шумно.",
+   "module": "mind-debate",
+   "source": "слова: ქუჩაში=T8953672, ხმაურია=OS:225494 ; конструкция: X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ერთი მხრივ, ხმაურია, მეორე მხრივ, მეტრო ახლოს არის.",
+   "ru": "С одной стороны, шумно, с другой — метро близко.",
+   "module": "mind-debate",
+   "source": "слова: ერთი=T8463733, მხრივ=geofl, ხმაურია=OS:225494, მეორე=T11652465, მეტრო=T9841611, ახლოს=T8467176, არის=T13938224 ; конструкция: ერთი მხრივ…, მეორე მხრივ…: https://en.wiktionary.org/wiki/მხრივ ; geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ძვირია?",
+   "ru": "Дорого?",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8470745 ; origin/main:src/Trale/Lessons/GeorgianCityCompare/questions2.json ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 2019)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "არა, იაფია.",
+   "ru": "Нет, дёшево.",
+   "module": "mind-debate",
+   "source": "слова: არა=T8450656, იაფია=курс ; конструкция: X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მაცივარი დიდია?",
+   "ru": "А холодильник большой?",
+   "module": "mind-debate",
+   "source": "слова: მაცივარი=курс, დიდია=T8469894",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "დიდია.",
+   "ru": "Большой.",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8469894 ; origin/main:src/Trale/miniapp-src/src/a2/city-compare/material.json ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 4817)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოკლედ, ბინა კარგია!",
+   "ru": "Короче, квартира хорошая!",
+   "module": "mind-debate",
+   "source": "слова: მოკლედ=T348225, ბინა=T13704419, კარგია=T8468104 ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მე არ ვიცი. კატა სად იყო?",
+   "ru": "Я не знаю. А где был кот?",
+   "module": "mind-debate",
+   "source": "слова: მე=T8467824, არ=T13704455, ვიცი=T8463753, კატა=T8492317, სად=T8463758, იყო=T3662963 ; конструкция: X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მე მეძინა!",
+   "ru": "Я спал!",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8477485 ; OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "კატას თევზი უყვარს.",
+   "ru": "Кот любит рыбу.",
+   "module": "mind-debate",
+   "source": "origin/main:src/Trale/miniapp-src/src/b1/if-why/material.json",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მართალია, მაგრამ ეს არაფერს ნიშნავს.",
+   "ru": "Верно, но это ничего не значит.",
+   "module": "mind-debate",
+   "source": "слова: მართალია=T8468129, მაგრამ=T8464113, ეს=T8466406, არაფერს=T8470211, ნიშნავს=T8450214 ; конструкция: მართალია, …, მაგრამ …: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "სამზარეულოს კარი ღია იყო.",
+   "ru": "Дверь кухни была открыта.",
+   "module": "mind-debate",
+   "source": "слова: სამზარეულოს=курс, კარი=T8091127, ღია=T9549637, იყო=T3662963 ; конструкция: OS 14308 «კარი ღიაა» ; TED «კარი … ღია იყო»",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ფანჯარაც ღია იყო.",
+   "ru": "И окно было открыто.",
+   "module": "mind-debate",
+   "source": "слова: ფანჯარაც=NLLB, ღია=T9549637, იყო=T3662963 ; конструкция: OS 14308 «კარი ღიაა» ; TED «კარი … ღია იყო»",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოწმე მყავს!",
+   "ru": "У меня есть свидетель!",
+   "module": "mind-debate",
+   "source": "OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ვინ არის?",
+   "ru": "Кто это?",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/13938224 ; origin/main:src/Trale/Lessons/GeorgianVocabEmergency/questions4.json ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 3340)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ძაღლი, რომელიც ეზოში ცხოვრობს.",
+   "ru": "Собака, которая живёт во дворе.",
+   "module": "mind-debate",
+   "source": "слова: ძაღლი=T12617601, რომელიც=T8484011, ეზოში=T13052125, ცხოვრობს=T8493396 ; конструкция: …, რომელიც … იყო: https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოწმე, სად იყავით გუშინ?",
+   "ru": "Свидетель, где вы были вчера?",
+   "module": "mind-debate",
+   "source": "слова: მოწმე=OS:20805, სად=T8463758, იყავით=T3096573, გუშინ=T8491479 ; конструкция: https://tatoeba.org/ka/sentences/show/8953686",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "საღამოს ეზოში ვიყავი.",
+   "ru": "Вечером я была во дворе.",
+   "module": "mind-debate",
+   "source": "слова: საღამოს=T8978292, ეზოში=T13052125, ვიყავი=T8189632 ; конструкция: X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "რა დაინახეთ?",
+   "ru": "Что вы увидели?",
+   "module": "mind-debate",
+   "source": "OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "კატას ფანჯარასთან ეძინა.",
+   "ru": "Кот спал у окна.",
+   "module": "mind-debate",
+   "source": "слова: კატას=T12405527, ფანჯარასთან=T11253818, ეძინა=курс ; конструкция: before-suddenly (origin/main)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ბომბორა სად იყო?",
+   "ru": "А Бомбора где был?",
+   "module": "mind-debate",
+   "source": "слова: ბომბორა=имя, სად=T8463758, იყო=T3662963 ; конструкция: X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ბომბორა სამზარეულოში იყო. მან მაცივარი გააღო.",
+   "ru": "Бомбора был на кухне. Он открыл холодильник.",
+   "module": "mind-debate",
+   "source": "слова: ბომბორა=имя, სამზარეულოში=T13939061, იყო=T3662963, მან=T12772290, მაცივარი=курс, გააღო=T8478616 ; конструкция: https://tatoeba.org/ka/sentences/show/8478616",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ბომბორამ რა თქვა?",
+   "ru": "Что сказал Бомбора?",
+   "module": "mind-debate",
+   "source": "слова: ბომბორამ=имя (кто сделал: -მ после гласной, как ნინომ), რა=T8450630, თქვა=T2926304",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თქვა, რომ ხვალ სტუმრები მოვლენ.",
+   "ru": "Сказал, что завтра придут гости.",
+   "module": "mind-debate",
+   "source": "слова: თქვა=T2926304, რომ=T11959896, ხვალ=T8479095, სტუმრები=T11960199, მოვლენ=T13061627 ; конструкция: თქვა, რომ …: https://tatoeba.org/ka/sentences/show/8487026",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ძალიან საინტერესოა.",
+   "ru": "Очень интересно.",
+   "module": "mind-debate",
+   "source": "https://tatoeba.org/ka/sentences/show/8470923 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 9115) ; OPUS OpenSubtitles v2024 ka, строка 11924",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოკლედ, მე მეძინა!",
+   "ru": "Короче, я спал!",
+   "module": "mind-debate",
+   "source": "слова: მოკლედ=T348225, მე=T8467824, მეძინა=T11443421 ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოკლედ, ვინ შეჭამა თევზი?",
+   "ru": "Итак, кто съел рыбу?",
+   "module": "mind-debate",
+   "source": "слова: მოკლედ=T348225, ვინ=T8459743, შეჭამა=T7746143, თევზი=T10392466 ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თურმე თევზი არავის შეუჭამია!",
+   "ru": "Оказывается, рыбу никто не ел!",
+   "module": "mind-debate",
+   "source": "слова: თურმე=geofl, თევზი=T10392466, არავის=T3501466, შეუჭამია=verbs.json ჭამს/perfect ; конструкция: თურმე + форма «оказывается»: https://en.wiktionary.org/wiki/თურმე",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მაშინ სად არის?",
+   "ru": "Тогда где она?",
+   "module": "mind-debate",
+   "source": "слова: მაშინ=T9992461, სად=T8463758, არის=T13938224 ; конструкция: X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თევზი, რომელიც ბომბორამ იყიდა, მაცივარშია.",
+   "ru": "Рыба, которую купил Бомбора, в холодильнике.",
+   "module": "mind-debate",
+   "source": "слова: თევზი=T10392466, რომელიც=T8484011, ბომბორამ=имя (кто сделал: -მ после гласной, как ნინომ), იყიდა=T8493465, მაცივარშია=geofl ; конструкция: …, რომელიც … იყო: https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "რა? დამავიწყდა!",
+   "ru": "Что? Я забыл!",
+   "module": "mind-debate",
+   "source": "слова: რა=T8450630, დამავიწყდა=T8492371",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ბომბორა, ჯერ მაცივარი უნდა გაგეღო!",
+   "ru": "Бомбора, сначала надо было открыть холодильник!",
+   "module": "mind-debate",
+   "source": "слова: ბომბორა=имя, ჯერ=T8091028, მაცივარი=курс, უნდა=T8463687, გაგეღო=T8465245 ; конструкция: უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მართალი ხარ. კატა, მაპატიე!",
+   "ru": "Ты права. Кот, прости!",
+   "module": "mind-debate",
+   "source": "слова: მართალი=T9992421, ხარ=T6365633, კატა=T8492317, მაპატიე=T8468036 ; конструкция: X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "კარგი. სამაგიეროდ თევზი მე მინდა!",
+   "ru": "Ладно. Зато рыбу хочу я!",
+   "module": "mind-debate",
+   "source": "слова: კარგი=T8450668, სამაგიეროდ=OS:299262, თევზი=T10392466, მე=T8467824, მინდა=T2506571 ; конструкция: https://en.wiktionary.org/wiki/სამაგიეროდ",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "კატა უდანაშაულოა!",
+   "ru": "Кот невиновен!",
+   "module": "mind-debate",
+   "source": "слова: კატა=T8492317, უდანაშაულოა=OS:228813",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ჩემი აზრით, კატა დამნაშავე არ არის.",
+   "ru": "По-моему, кот не виновен.",
+   "module": "mind-debate",
+   "source": "слова: ჩემი=T3747207, აზრით=T8493716, კატა=T8492317, დამნაშავე=T8459949, არ=T13704455, არის=T13938224 ; конструкция: https://tatoeba.org/ka/sentences/show/8493716",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "პირველ რიგში, კატას ეძინა.",
+   "ru": "Прежде всего, кот спал.",
+   "module": "mind-debate",
+   "source": "слова: პირველ=T11652464, რიგში=T8467476, კატას=T12405527, ეძინა=курс ; конструкция: https://tatoeba.org/ka/sentences/show/8467476",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მოწმემ თქვა, რომ კატა ფანჯარასთან იყო.",
+   "ru": "Свидетель сказал, что кот был у окна.",
+   "module": "mind-debate",
+   "source": "слова: მოწმემ=https://en.wiktionary.org/wiki/მოწმე, თქვა=T2926304, რომ=T11959896, კატა=T8492317, ფანჯარასთან=T11253818, იყო=T3662963 ; конструкция: თქვა, რომ …: https://tatoeba.org/ka/sentences/show/8487026",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "გარდა ამისა, სამზარეულოს კარი ღია იყო.",
+   "ru": "Кроме того, дверь кухни была открыта.",
+   "module": "mind-debate",
+   "source": "слова: გარდა=T8478715, ამისა=T8483878, სამზარეულოს=курс, კარი=T8091127, ღია=T9549637, იყო=T3662963 ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ერთი მხრივ, კატას თევზი უყვარს.",
+   "ru": "С одной стороны, кот любит рыбу.",
+   "module": "mind-debate",
+   "source": "слова: ერთი=T8463733, მხრივ=geofl, კატას=T12405527, თევზი=T10392466, უყვარს=T8466968 ; конструкция: ერთი მხრივ…, მეორე მხრივ…: https://en.wiktionary.org/wiki/მხრივ ; geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მეორე მხრივ, ეს არაფერს ნიშნავს.",
+   "ru": "С другой стороны, это ничего не значит.",
+   "module": "mind-debate",
+   "source": "слова: მეორე=T11652465, მხრივ=geofl, ეს=T8466406, არაფერს=T8470211, ნიშნავს=T8450214 ; конструкция: ერთი მხრივ…, მეორე მხრივ…: https://en.wiktionary.org/wiki/მხრივ ; geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "თურმე თევზი მაცივარში ყოფილა!",
+   "ru": "Оказывается, рыба была в холодильнике!",
+   "module": "mind-debate",
+   "source": "слова: თურმე=geofl, თევზი=T10392466, მაცივარში=T12293379, ყოფილა=T8804269 ; конструкция: თურმე + форма «оказывается»: https://en.wiktionary.org/wiki/თურმე",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ბომბორას ჯერ მაცივარი უნდა გაეღო.",
+   "ru": "Бомборе надо было сначала открыть холодильник.",
+   "module": "mind-debate",
+   "source": "слова: ბომბორას=имя (origin/main, дательный как ნინოს), ჯერ=T8091028, მაცივარი=курс, უნდა=T8463687, გაეღო=T13059682 ; конструкция: უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ასე რომ, კატა უდანაშაულოა.",
+   "ru": "Так что кот невиновен.",
+   "module": "mind-debate",
+   "source": "слова: ასე=T13411184, რომ=T11959896, კატა=T8492317, უდანაშაულოა=OS:228813 ; конструкция: geofl.ge B1",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "შენი აზრით, ვინ არის დამნაშავე?",
+   "ru": "по-твоему, кто виноват?",
+   "module": "mind-debate",
+   "source": "слова: შენი=T10482155, აზრით=T8493716, ვინ=T8459743, არის=T13938224, დამნაშავე=T8459949 ; конструкция: https://tatoeba.org/ka/sentences/show/8493716",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "რა თქვა მოწმემ?",
+   "ru": "что сказал свидетель?",
+   "module": "mind-debate",
+   "source": "слова: რა=T8450630, თქვა=T2926304, მოწმემ=https://en.wiktionary.org/wiki/მოწმე",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "სად იყო თევზი?",
+   "ru": "где была рыба?",
+   "module": "mind-debate",
+   "source": "слова: სად=T8463758, იყო=T3662963, თევზი=T10392466 ; конструкция: X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "რა უნდა გაეკეთებინა ბომბორას?",
+   "ru": "что надо было сделать Бомборе?",
+   "module": "mind-debate",
+   "source": "слова: რა=T8450630, უნდა=T8463687, გაეკეთებინა=T8483313, ბომბორას=имя (origin/main, дательный как ნინოს) ; конструкция: უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "კატა თუ ძაღლი? რატომ?",
+   "ru": "кошка или собака? почему?",
+   "module": "mind-debate",
+   "source": "слова: კატა=T8492317, თუ=T13943682, ძაღლი=T12617601, რატომ=T8450631 ; конструкция: X თუ Y?: geofl.ge «ჩაი თუ ყავა?»",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "არ გეთანხმები",
+   "ru": "не согласен с тобой",
+   "module": "mind-agree",
+   "source": "https://tatoeba.org/ka/sentences/show/7749538 ; OPUS OpenSubtitles v2024 ka, строка 225895 ; OPUS NLLB ka (веб-текст)",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ჩემი აზრით",
+   "ru": "по-моему",
+   "module": "mind-agree",
+   "source": "https://tatoeba.org/ka/sentences/show/8493716 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 7385) ; OPUS OpenSubtitles v2024 ka, строка 11954",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ჩემი აზრით, მთაში უკეთესია.",
+   "ru": "По-моему, в горах лучше.",
+   "module": "mind-agree",
+   "source": "слова: ჩემი=T3747207, აზრით=T8493716, მთაში=курс, უკეთესია=T8482677 ; конструкция: https://tatoeba.org/ka/sentences/show/8493716",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ძაღლი უფრო ერთგულია, ვიდრე კატა",
+   "ru": "собака вернее кошки",
+   "module": "mind-agree",
+   "source": "слова: ძაღლი=T12617601, უფრო=T8463971, ერთგულია=OS:66288, ვიდრე=T8470240, კატა=T8492317 ; конструкция: X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ხინკალი უფრო გემრიელია, ვიდრე ხაჭაპური",
+   "ru": "хинкали вкуснее, чем хачапури",
+   "module": "mind-agree",
+   "source": "слова: ხინკალი=курс, უფრო=T8463971, გემრიელია=T8464012, ვიდრე=T8470240, ხაჭაპური=курс ; конструкция: X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მთაში სუფთა ჰაერია",
+   "ru": "в горах чистый воздух",
+   "module": "mind-agree",
+   "source": "слова: მთაში=курс, სუფთა=T9081108, ჰაერია=OS:164304 ; конструкция: https://tatoeba.org/ka/sentences/show/12407340",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "მთაში ცივა",
+   "ru": "в горах холодно",
+   "module": "mind-agree",
+   "source": "слова: მთაში=курс, ცივა=T3662958",
+   "check": "step-3.tsv"
+  },
+  {
+   "ka": "ტორტი, რომელიც მაგიდაზე დევს, ჩემია.",
+   "ru": "Торт, который лежит на столе, мой.",
+   "module": "real-which",
+   "source": "К2, К32; «ტორტი რომელიც»: radiotavisupleba.ge https://www.radiotavisupleba.ge/a/24318228.html; «რომელიც მაგიდაზე»: 4love.ge https://4love.ge/istoria/152724-elferis-sasaxlis-qurdi-srulad.html",
+   "check": "step-2.tsv"
+  },
+  {
+   "ka": "ის, რომელიც მაგიდაზე დევს.",
+   "ru": "Тот, который лежит на столе.",
+   "module": "real-which",
+   "source": "4love.ge https://4love.ge/istoria/112529-sasurveli-xizani-17-18.html, примеров 3",
+   "check": "step-2.tsv"
+  },
+  {
+   "ka": "კატა, რომელიც ძაღლს ელოდება",
+   "ru": "кот, который ждёт собаку",
+   "module": "real-which",
+   "source": "К2; «რომელიც ძაღლს»: report.ge https://report.ge/society/avariis-adgili-miatoskhverpla/; «კატა რომელიც»: 4love.ge https://4love.ge/istoria/151667-teo-3-shavi-katatarsi-kata.html",
+   "check": "step-2.tsv"
+  },
+  {
+   "ka": "თურმე კატას ყველი შეუჭამია.",
+   "ru": "Оказывается, кот съел сыр.",
+   "module": "say-turns-out",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია» http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf ; слова: თურმე (Викисловарь), კატას (курс like-taste), ყველი (курс past-yesterday), შეუჭამია (verbs.json (ჭამს, перфект))",
+   "check": "step-1.tsv"
+  },
+  {
+   "ka": "ვინ შეჭამა ყველი?",
+   "ru": "Кто съел сыр?",
+   "module": "say-turns-out",
+   "source": "«ვინ შეჭამა» ×19 https://metronome.ge/story/272717 ; слова: ვინ (курс if-then), შეჭამა (verbs.json (ჭამს, аорист)), ყველი (курс past-yesterday)",
+   "check": "step-1.tsv"
+  },
+  {
+   "ka": "ბომბორას გასაღები დაუკარგავს.",
+   "ru": "Бомбора, оказывается, потерял ключ.",
+   "module": "say-turns-out",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია» http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf ; слова: ბომბორას (корпус), გასაღები (курс city-home), დაუკარგავს (verbs.json (კარგავს, перфект))",
+   "check": "step-1.tsv"
+  }
+ ]
+}
