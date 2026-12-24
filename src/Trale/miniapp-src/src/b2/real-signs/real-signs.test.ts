@@ -1,7 +1,7 @@
 // Проверки модуля «Сделано, закрыто»: план уроков, копилка, записи, истории, «Пишу сам», обе игры и главное — весь
 // грузинский взят из таблицы материала (раздел 2.10 плана B2, шаг 2; снимок — material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkTalk, checkWriteOpts } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./real-signs.css', () => ({}))
@@ -22,9 +22,7 @@ describe('real-signs', () => {
   it('план уроков, копилка, записи, материал', async () => {
     const { default: engine, ADDS } = await import('./engine')
     const { DATA } = await import('./data')
-    // разминки из модулей, которых ещё нет в main, идут запасным шагом
-    const mods = await Promise.all([import('../real-which/mechanics'), import('../say-never/mechanics'), import('../say-told/mechanics')])
-    const r = checkModule(engine, DATA, { adds: ADDS, material: rows.map((x) => x.ka), allowFallback: mods.some((m) => !Object.keys(m.MECHANICS).length), hasClip: (d, id) => CLIPS.includes(`/public/audio/${d}/${id}.m4a`) })
+    const r = checkModule(engine, DATA, { adds: ADDS, material: rows.map((x) => x.ka), hasClip: (d, id) => CLIPS.includes(`/public/audio/${d}/${id}.m4a`) })
     expect(r.problems).toEqual([])
     expect(r.lessons).toHaveLength(15)
     expect(ADDS.reduce((a, b) => a + b)).toBe(35)
@@ -120,5 +118,15 @@ describe('real-signs', () => {
     expect(txt('პური უკვე ცხვება')).toContain('<ins>გამომცხვარია</ins>')
     expect(txt('მაღაზია დაკეტილია არის')).toContain('<s>არის</s>')
     for (const good of ['ცომი მზად არის', 'პური ცხვება', 'ხაჭაპური უკვე გამომცხვარია', 'მაღაზია დახურულია']) expect(txt(good), good).not.toMatch(/<ins>|<s>/)
+  })
+
+  it('разговор: верный ответ принят, каждая ловушка поправлена — и в своих вопросах, и в чужих; условие вопроса видно сразу', async () => {
+    const { TALK_QS, TALK_RULES, askQ } = await import('./engine')
+    const { SEEN } = await import('./data')
+    const { createKit } = await import('../../lessonkit')
+    const review = createKit({ module: 'sg-talk', words: {} }).review
+    expect(TALK_QS).toHaveLength(8)
+    expect(checkTalk(review, TALK_RULES, TALK_QS)).toEqual([])
+    for (const q of TALK_QS) { const own = q.audio! in SEEN, t = askQ(q, own ? 'real-signs' : 'x'); expect(t.q, q.ru).not.toMatch(/[()]/); expect(!!t.note, q.ru).toBe(own || q.ru.includes('(')) }
   })
 })

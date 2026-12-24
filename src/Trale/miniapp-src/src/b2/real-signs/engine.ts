@@ -3,12 +3,12 @@
 // Кот — дегустатор, хотя его никто не нанимал. Табличка лавки (scene.ts) меняется от урока к уроку.
 // Правила без терминов: делается — იკეტება, შენდება, ცხვება; уже сделано — хвост ულია или ილია: დაკეტილია, აშენებულია.
 // დახურულია и დაკეტილია не противопоставляем: и то и другое «закрыто». Грузинский — копией из таблицы плана (material.json).
-import { createKit } from '../../lessonkit'
-import type { EndItem, EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, TruthCard, WriteOpts } from '../../lessonkit'
+import { createKit, questionRu, trapCheck } from '../../lessonkit'
+import type { EndItem, EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, TrapQuestion, TruthCard, WriteOpts } from '../../lessonkit'
+import type { QuestionData } from '../../lessonkit/data'
 import { META } from './meta'
-import { DATA } from './data'
-import { DATA as REAL_WHICH } from '../real-which/data'
-import { DATA as LIKE_TASTE } from '../../b1/like-taste/data'
+import { ANSWER_RU, DATA, SEEN } from './data'
+import { ANSWER_RU as WHICH_RU, DATA as REAL_WHICH } from '../real-which/data'
 import { DATA as DIRECTIONS } from '../../a2/plans-directions/data'
 import { ART } from './art'
 import { MECHANICS } from './mechanics'
@@ -211,7 +211,7 @@ Object.assign(RU, {
   'იყიდება': 'продаётся', 'ქირავდება': 'сдаётся', 'ფასი': 'цена', 'ლარი': 'лари', 'ორასი': 'двести', 'ბინა': 'квартира', 'სახლი': 'дом', 'მანქანა': 'машина', 'ველოსიპედი': 'велосипед', 'ოთახი': 'комната', 'მაგიდა': 'стол', 'სკამი': 'стул', 'და': 'и', 'ოთხი': 'четыре',
   'დარეკეთ': 'звоните', 'ნომერზე': 'по номеру', 'ქალაქის': 'города', 'ცენტრში': 'в центре', 'თითქმის': 'почти', 'ახალია': 'новый', 'თბილი': 'тёплый', 'ნათელია': 'светлый', 'მზად': 'готов', 'არის': 'есть', 'ცხელია': 'горячий', 'ხაჭაპური': 'хачапури', 'პური': 'хлеб', 'ცომი': 'тесто', 'ღუმელი': 'печь',
   'უკვე': 'уже', 'ჯერ': 'пока, ещё', 'არ': 'не', 'აღარ': 'больше не', 'გვაქვს': 'у нас есть', 'ყველაფერი': 'всё', 'საჩუქარი': 'подарок', 'ცხვება': 'печётся', 'შავი': 'чёрный', 'ქოლგა': 'зонт', 'კატა': 'кот', 'ძაღლი': 'собака', 'თუ': 'если', 'იპოვეთ': 'нашли', 'გთხოვთ': 'пожалуйста', 'დაგვირეკოთ': 'позвоните нам',
-  'საცხობი': 'пекарня', 'ყოველდღე': 'каждый день', 'დღეს': 'сегодня', 'კვირა': 'воскресенье', 'დასვენების': 'отдыха', 'დღეა': '(это) день', 'ახალი': 'новый, свежий', 'დილის': 'утра', 'საღამოს': 'вечера', 'რვა': 'восемь', 'ცხრა': 'девять', 'შვიდ': 'семь', 'საათზე': 'в … часов', 'საათიდან': 'с … часов', 'საათამდე': 'до … часов', 'აქ': 'здесь', 'მოწევა': 'курить', 'გამომცხვარი': 'испечённый', 'გასაღები': 'ключ',
+  'საცხობი': 'пекарня', 'ყოველდღე': 'каждый день', 'დღეს': 'сегодня', 'კვირა': 'воскресенье', 'დასვენების': 'отдыха', 'დღეა': '(это) день', 'ახალი': 'новый, свежий', 'დილის': 'утра', 'საღამოს': 'вечера', 'რვა': 'восемь', 'ცხრა': 'девять', 'შვიდ': 'семь', 'საათზე': 'часов (в)', 'საათიდან': 'часов (с)', 'საათამდე': 'часов (до)', 'აქ': 'здесь', 'მოწევა': 'курить', 'გამომცხვარი': 'испечённый', 'გასაღები': 'ключ',
 })
 const STATES = ['დაკეტილია', 'დახურულია', 'გაყიდულია', 'დაკავებულია', 'დაჯავშნილია', 'მოზელილია', 'გამომცხვარია', 'შეფუთულია', 'აკრძალულია', 'გაფუჭებულია', 'შეკეთებულია', 'შეღებილია', 'აშენებულია', 'დახატულია', 'გაკეთებულია', 'გარემონტებულია']
 const TIME = ['ყოველდღე', 'საათზე', 'საათიდან', 'საათამდე', 'საათი', 'დილის', 'საღამოს', 'დღეს', 'კვირა', 'დღეა']
@@ -229,6 +229,25 @@ const RULES: ReviewRules = {
   ],
 }
 const rules = (sample: string[]): ReviewRules => ({ ...RULES, sample })
+/* ═════════ Разговор финала: свои вопросы и по одному из «Который» и «Куда идёшь» ═════════ */
+const SEEK = REAL_WHICH.QUESTIONS.find((q) => q.audio === 'who_seek')!, WHERE_WAS = DIRECTIONS.QUESTIONS.find((q) => q.audio === 'q_sad_iqavi')!
+const TALK: [string, QuestionData][] = [...DATA.QUESTIONS.map((q) => [DATA.id, q] as [string, QuestionData]), [REAL_WHICH.id, SEEK], [DIRECTIONS.id, WHERE_WAS]]
+const TALK_RU: Record<string, string[]> = { ...WHICH_RU, ...ANSWER_RU, q_sad_iqavi: ['в магазин', 'я зашёл', 'я вышел', 'я зайду'] }
+/** Разбор видит слова без запятых — и вопросы проверяем в таком же виде. */
+const cut = (a: string[] = []) => a.map((w) => w.replace(/,/g, ''))
+export const TALK_QS: (TrapQuestion & QuestionData)[] = TALK.map(([, q]) => ({ ...q, answer: cut(q.answer), traps: cut(q.traps) }))
+export const TALK_RULES: ReviewRules = {
+  ...RULES,
+  ru: { ...questionRu(TALK_QS, TALK_RU), ...RULES.ru },
+  verbs: [...RULES.verbs!, ...TALK_QS.map((q) => q.answer[q.answer.length - 1])],
+  checks: [...RULES.checks!, trapCheck(TALK_QS)],
+}
+/** Что видно, когда Нино спрашивает (витрина, а у чужих вопросов — условие из скобок перевода): по этому и поправляем. */
+export const askQ = (q: QuestionData, id: string): TalkQ => {
+  const [, ask, why] = /^(.*?)\s*\((.+)\)$/.exec(q.ru) ?? [, q.ru, '']
+  const note = id === DATA.id ? SEEN[q.audio!] : why && why[0].toUpperCase() + why.slice(1)
+  return { ka: q.ka, q: ask!, audio: id === DATA.id ? q.audio : `${id}:${q.audio}`, words: [...q.answer, ...(q.traps ?? [])], ...(note ? { note } : {}) }
+}
 // образцы — без знаков и цифр: на клавиатуре урока их нет, разбор их не требует
 export const WRITES: Record<string, WriteOpts> = {
   ad: {
@@ -402,8 +421,8 @@ const PLAN: LessonFactory[] = [
   // ── Урок 15. День открытия ──
   (ctx) => {
     kit.talkGame({
-      title: 'Открытие', sub: ctx.sub, who: 'звонит в пекарню', qs: finalQs(), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN_DO, rules: RULES,
+      title: 'Открытие', sub: ctx.sub, who: 'звонит в пекарню', qs: kit.shuffle(TALK.map(([id, q]) => askQ(q, id))), ka: true, kbd: 'ka',
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN_DO, rules: TALK_RULES,
     })
   },
 ]
@@ -415,16 +434,6 @@ const FINAL_PRE: Level[] = [
   shopTurns(15),
 ]
 const CAN_DO = ['пойму табличку на двери: открыто, перерыв, ремонт, занято', 'скажу, что уже сделано: დაკეტილია, გამომცხვარია', 'прочту объявление и рецепт', 'напишу своё объявление']
-/** Что видно на витрине, когда Нино спрашивает: ответ должен с ней совпасть. */
-const SEEN: Record<string, string> = { q_open: 'На двери пекарни табличка «открыто»', q_when: 'На двери часы работы: 9:00–19:00', q_till: 'На двери часы работы: 9:00–19:00', q_bread: 'Полка для хлеба пустая', q_kh: 'Хачапури только что из печи', q_table: 'За столиком сидит кот' }
-function finalQs(): TalkQ[] {
-  const own = DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])], note: SEEN[q.audio ?? ''] }))
-  // два вопроса из прошлого: «Который» (пока его финала нет в сборке — «Нравится») и «Где это?»
-  const from = (d: typeof DATA, i: number) => { const q = d.QUESTIONS[i]; return q ? [{ ka: q.ka, q: q.ru, audio: q.audio?.includes(':') ? q.audio : `${d.id}:${q.audio}`, words: [...q.answer, ...(q.traps ?? [])] }] : [] }
-  const which = from(REAL_WHICH, 0)
-  return kit.shuffle([...own, ...(which.length ? which : from(LIKE_TASTE, 0)), ...from(DIRECTIONS, 1)])
-}
-
 /** Сколько слов и фраз добавляет каждый урок в копилку (план, раздел 2.5). */
 export const ADDS: number[] = [3, 3, 3, 3, 3, 3, 3, 2, 3, 0, 3, 3, 3, 0, 0]
 
