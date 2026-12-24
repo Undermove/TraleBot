@@ -1,0 +1,1181 @@
+{
+ "about": "Снимок таблицы 3.10 плана B2.2 (step-2.md): откуда взята каждая грузинская строка модуля. Сверяет real-news.test.ts.",
+ "rows": [
+  {
+   "ka": "ახალი ამბები",
+   "ru": "новости",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 http://mandaturi.gov.ge/new/284-ashshis-mandaturta-erovnuli-asociacia-qartvel-kolegebtan-tanamshromlobis-gaghrmavebas-gegmavs"
+  },
+  {
+   "ka": "ამინდის პროგნოზი",
+   "ru": "прогноз погоды",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/13298623 https://tatoeba.org/en/sentences/show/13298624 http://geofl.ge/lego/referenceLevels.php?parent=55"
+  },
+  {
+   "ka": "მოსალოდნელია",
+   "ru": "ожидается",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://www.interpressnews.ge/ka/article/613054-kartuli-presis-mimoxilva-10082020/"
+  },
+  {
+   "ka": "წვიმა",
+   "ru": "дождь",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8190508 https://tatoeba.org/en/sentences/show/8463683 https://tatoeba.org/en/sentences/show/8467099"
+  },
+  {
+   "ka": "თოვლი",
+   "ru": "снег",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8457775 https://tatoeba.org/en/sentences/show/8487087 https://tatoeba.org/en/sentences/show/8543773"
+  },
+  {
+   "ka": "ქარი",
+   "ru": "ветер",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/12009282 https://tatoeba.org/en/sentences/show/13051256 http://geofl.ge/lego/referenceLevels.php?parent=55"
+  },
+  {
+   "ka": "ძლიერი ქარი",
+   "ru": "сильный ветер",
+   "status": "✔",
+   "source": "https://netgazeti.ge/life/605429/"
+  },
+  {
+   "ka": "მცირე ნალექი",
+   "ru": "небольшие осадки",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://imedinews.ge/ge/sazogadoeba/176061/rogori-amindia-mosalodneli-dges-saqartveloshi"
+  },
+  {
+   "ka": "უნალექო ამინდი",
+   "ru": "погода без осадков",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://1tv.ge/news/sinoptikosebi-uakhloes-dgheebshi-unaleqo-aminds-12-tebervlidan-ki-civi-haeris-nakadis-shemochras-prognozireben/"
+  },
+  {
+   "ka": "მზიანი ამინდი",
+   "ru": "солнечная погода",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://www.interviu.ge/post/interview-giorgi-shermazanashvili"
+  },
+  {
+   "ka": "ღრუბლიანი ამინდი",
+   "ru": "облачная погода",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 http://arilimag.ge/%E1%83%9B%E1%83%90%E1%83%A0%E1%83%92%E1%83%90%E1%83%A0%E1%83%94%E1%83%A2-%E1%83%94%E1%83%A2%E1%83%95%E1%83%A3%E1%83%93%E1%83%98-%E1%83%9E%E1%83%A0%E1%83%A3%E1%83%A1%E1%83%A2%E1%83%98%E1%83%A1/"
+  },
+  {
+   "ka": "ჰაერის ტემპერატურა",
+   "ru": "температура воздуха",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 http://dianews.ge/search?datetime=2020-11-09"
+  },
+  {
+   "ka": "გრადუსი",
+   "ru": "градус",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://movie.ge/sort/query/0/27/1895-2018/0/0/0/1"
+  },
+  {
+   "ka": "აღმოსავლეთ საქართველოში",
+   "ru": "в Восточной Грузии",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 http://www.bazieri.ge/publ/66-1-0-756"
+  },
+  {
+   "ka": "დასავლეთ საქართველოში",
+   "ru": "в Западной Грузии",
+   "status": "✔",
+   "source": "http://umurgulia82.blogspot.com/2016/09/blog-post_27.html"
+  },
+  {
+   "ka": "მთაში",
+   "ru": "в горах",
+   "status": "✔",
+   "source": "курс: if-dream; курс: before-road; курс: exam"
+  },
+  {
+   "ka": "ღამით",
+   "ru": "ночью",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8460245 https://tatoeba.org/en/sentences/show/8465451 https://tatoeba.org/en/sentences/show/8470161"
+  },
+  {
+   "ka": "გაიხსნა",
+   "ru": "открылся",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8457623 http://geofl.ge/lego/referenceLevels.php?parent=55 https://4love.ge/axalbeda-mwerlebi/keke-kutchava/105971-bedniereba-gaziarebit-28.html"
+  },
+  {
+   "ka": "გაიხსნება",
+   "ru": "откроется",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/486615 https://bm.ge/ka/article/karfuri-gorsa-da-zugdidshi-shedis/60417/"
+  },
+  {
+   "ka": "დაიხურა",
+   "ru": "закрылся",
+   "status": "✔",
+   "source": "https://norlag.ge/goslim.html"
+  },
+  {
+   "ka": "გაიმართება",
+   "ru": "состоится",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://iliauni.edu.ge/ge/abiturientebistvis/sainformacio-shexvedrebi-abiturientebisatvis/regionebi/chatarebuli-shexvedrebi/davit-tarxnishvilisa-da-zurab-gurielidzis-shexvedra-abiturientebtan-foti-19-maisi.page"
+  },
+  {
+   "ka": "გაიმართა",
+   "ru": "состоялся",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 http://georgianencyclopedia.ge/index.php/%E1%83%95%E1%83%90%E1%83%A8%E1%83%9A%E1%83%9D%E1%83%95%E1%83%9C%E1%83%98%E1%83%A1_%E1%83%91%E1%83%A0%E1%83%AB%E1%83%9D%E1%83%9A%E1%83%90"
+  },
+  {
+   "ka": "ჩატარდა",
+   "ru": "прошёл (состоялся)",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://tma.edu.ge/geo/news"
+  },
+  {
+   "ka": "დაიწყება",
+   "ru": "начнётся",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8465881 https://tatoeba.org/en/sentences/show/8722877 https://tatoeba.org/en/sentences/show/13061627"
+  },
+  {
+   "ka": "დასრულდა",
+   "ru": "закончился",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/12944263 https://tatoeba.org/en/sentences/show/12944264 https://4love.ge/istoria/133427-shenive-maxeshi-gaebisrulad.html"
+  },
+  {
+   "ka": "ფესტივალი",
+   "ru": "фестиваль",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 http://24saati.ge/weekend/story/44361-qartulivelitshepyrobili%E1%83%A4%E1%83%B0%E1%83%A4%E1%83%B0%E1%83%A4%E1%83%B0"
+  },
+  {
+   "ka": "კონცერტი",
+   "ru": "концерт",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8463847 https://tatoeba.org/en/sentences/show/8481002 https://tatoeba.org/en/sentences/show/8482908"
+  },
+  {
+   "ka": "პარკი",
+   "ru": "парк",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 http://imogzauret.ge/yvelaferi-barselonis-shesaxeb.html"
+  },
+  {
+   "ka": "ხიდი",
+   "ru": "мост",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8482983 https://tatoeba.org/en/sentences/show/11251123 https://tatoeba.org/en/sentences/show/13486731"
+  },
+  {
+   "ka": "ბიბლიოთეკა",
+   "ru": "библиотека",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8457466 https://tatoeba.org/en/sentences/show/8470800 https://tatoeba.org/en/sentences/show/13939799"
+  },
+  {
+   "ka": "შესვლა უფასოა",
+   "ru": "вход бесплатный",
+   "status": "✔",
+   "source": "https://geoecohub.ge/2022/01/28/%E1%83%9C%E1%83%98%E1%83%99%E1%83%9D-%E1%83%A4%E1%83%98%E1%83%A0%E1%83%9D%E1%83%A1%E1%83%9B%E1%83%90%E1%83%9C%E1%83%98%E1%83%A1-%E1%83%A1%E1%83%90%E1%83%AE%E1%83%94%E1%83%9A%E1%83%9B%E1%83%AC%E1%83%98/"
+  },
+  {
+   "ka": "გუნდი",
+   "ru": "команда",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8460318 http://www.orthodoxy.ge/lotsvani/paraklisi/shalva.htm"
+  },
+  {
+   "ka": "მატჩი",
+   "ru": "матч",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/12944263 https://tatoeba.org/en/sentences/show/12944264 https://www.crystalsport.ge/news/52417"
+  },
+  {
+   "ka": "მოიგო",
+   "ru": "выиграл",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8465811 https://tatoeba.org/en/sentences/show/13061596 http://library.accept.ge/?id=25"
+  },
+  {
+   "ka": "წააგო",
+   "ru": "проиграл",
+   "status": "✔",
+   "source": "https://www.interpressnews.ge/ka/article/603060-archil-talakvaze-me-ar-vici-ra-ikneba-shedegi-cinascar-aravis-vurchev-rom-an-iqos-srul-pesimizmshi-an-srul-tvitdajerebashi-rom-qvela-olks-caagebs-an-qvelas-moigebs/"
+  },
+  {
+   "ka": "გოლი გაიტანა",
+   "ru": "забил гол",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/11993708 https://api.leadersport.ge/tag/%E1%83%92%E1%83%9D%E1%83%9A%E1%83%98/"
+  },
+  {
+   "ka": "ანგარიში",
+   "ru": "счёт",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8465964 https://tatoeba.org/en/sentences/show/9081201 https://tatoeba.org/en/sentences/show/12140791"
+  },
+  {
+   "ka": "ფინალი",
+   "ru": "финал",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8487092 https://esport.ge/fexburti/baza/6007-gvardiolas-epoqa-i-nawili.html"
+  },
+  {
+   "ka": "გაიმარჯვა",
+   "ru": "победил",
+   "status": "✔",
+   "source": "https://4love.ge/istoria/118376-ghame-ori-cis-qvesh-tavi-2.html"
+  },
+  {
+   "ka": "სიმართლე",
+   "ru": "правда",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8460442 https://tatoeba.org/en/sentences/show/8463792 https://tatoeba.org/en/sentences/show/8470934"
+  },
+  {
+   "ka": "ტყუილი",
+   "ru": "ложь, неправда",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/487393 https://tatoeba.org/en/sentences/show/8460126 https://tatoeba.org/en/sentences/show/8468059"
+  },
+  {
+   "ka": "სათაური",
+   "ru": "заголовок",
+   "status": "✔",
+   "source": "http://2014.getc.ge/en/registration-info"
+  },
+  {
+   "ka": "გაზეთი",
+   "ru": "газета",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/6681593 https://tatoeba.org/en/sentences/show/6681595 https://www.bpn.ge/article/17037-meriam-ararsebuli-korpusebis-sheketebistvis-atasobit-lari-gamoqo/"
+  },
+  {
+   "ka": "რადიო",
+   "ru": "радио",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8483107 https://tatoeba.org/en/sentences/show/10482187 https://www.mymarket.ge/ka/search/?CatID=12&Page=68"
+  },
+  {
+   "ka": "ჟურნალისტი",
+   "ru": "журналист",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/2789144 https://tatoeba.org/en/sentences/show/2789147 http://geofl.ge/lego/referenceLevels.php?parent=55"
+  },
+  {
+   "ka": "ხვალ მოსალოდნელია წვიმა.",
+   "ru": "Завтра ожидается дождь.",
+   "status": "✔п",
+   "source": "https://www.marketer.ge/the-local-mosquito-forecast/ https://tbilisipost.ge/news/rogori-amindia-dghes-saqartveloshi/4577"
+  },
+  {
+   "ka": "ხვალ მოსალოდნელია ძლიერი ქარი.",
+   "ru": "Завтра ожидается сильный ветер.",
+   "status": "✔п",
+   "source": "https://www.marketer.ge/the-local-mosquito-forecast/ http://www.tabula.ge/ge/story/147586-naleqi-da-dzlieri-qari-rogori-amindi-iqneba-26-aprilamde"
+  },
+  {
+   "ka": "მოსალოდნელია მცირე ნალექი.",
+   "ru": "Ожидаются небольшие осадки.",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://imedinews.ge/ge/sazogadoeba/176061/rogori-amindia-mosalodneli-dges-saqartveloshi"
+  },
+  {
+   "ka": "მთაში მოსალოდნელია თოვლი.",
+   "ru": "В горах ожидается снег.",
+   "status": "✔",
+   "source": "https://palitravideo.ge/video/91720-zogierth-raionshi-itsvimebs-mosalodnelia-thovli-uakhloesi-dgheebis-amindis-prognozi/"
+  },
+  {
+   "ka": "ხვალიდან მზიანი ამინდია.",
+   "ru": "С завтрашнего дня солнечная погода.",
+   "status": "✔¹",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55"
+  },
+  {
+   "ka": "ღამით ხუთი გრადუსი იქნება.",
+   "ru": "Ночью будет пять градусов.",
+   "status": "✔п",
+   "source": "http://tbiliselebi.ge/index.php?newsid=268447079 http://mcenareebi.com.ge/load/otakhis_mtsenareebi/chrdilis_amtanebi/dionea_dionea/9-1-0-84"
+  },
+  {
+   "ka": "დასავლეთ საქართველოში წვიმა იქნება.",
+   "ru": "В Западной Грузии будет дождь.",
+   "status": "✔п",
+   "source": "https://poetry.ge/pages/tornike-abulashvili/poems/b-mgvdeli-da-iuda https://imedinews.ge/ge/saqartvelo/113083/zura-adeishvili-mkholod-chitebis-meshinia-siskhlis-da-nemsis-shishits-ver-gadavlakhe"
+  },
+  {
+   "ka": "აღმოსავლეთ საქართველოში მზიანი ამინდი იქნება.",
+   "ru": "В Восточной Грузии будет солнечная погода.",
+   "status": "✔п",
+   "source": "https://imedinews.ge/ge/politika/166964/givi-miqanadze-gvsurs-es-archevnebi-bolomde-mshvidobianad-mivikvanot https://www.interviu.ge/post/interview-giorgi-shermazanashvili"
+  },
+  {
+   "ka": "ხანმოკლე წვიმა ელჭექით",
+   "ru": "кратковременный дождь с грозой",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://report.ge/society/rogori-amindia-dghes-mosalodneli/"
+  },
+  {
+   "ka": "დილიდან წვიმს.",
+   "ru": "С утра идёт дождь.",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://www.bpn.ge/article/26510-batumshi-cvimis-shedegad-shekmnili-problemebis-gamo-samashvelo-samsaxurshi-70-shetqobineba-shevida/"
+  },
+  {
+   "ka": "ქალაქში ახალი პარკი გაიხსნა.",
+   "ru": "В городе открылся новый парк.",
+   "status": "✔п",
+   "source": "https://ibusiness.ge/%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%A8%E1%83%98-%E1%83%95%E1%83%90%E1%83%A0%E1%83%99%E1%83%94%E1%83%97%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1-%E1%83%9E%E1%83%90%E1%83%A0/ https://imedinews.ge/ge/politika/145213/irakli-sesiashvili-opozitsias-dzlieri-sakhelmtsipo-da-qveknis-tsarmateba-ar-atskobs"
+  },
+  {
+   "ka": "თბილისში ახალი სკოლა გაიხსნა.",
+   "ru": "В Тбилиси открылась новая школа.",
+   "status": "✔п",
+   "source": "https://poetry.ge/pages/nino-mzeseli/childish/7-tkeshi-skola-gaixsna https://mkurnali.ge/pediatria/bavshvis-aghzrda/1853-2010-04-17-14-27-09.html"
+  },
+  {
+   "ka": "ბათუმში ახალი ბიბლიოთეკა გაიხსნა.",
+   "ru": "В Батуми открылась новая библиотека.",
+   "status": "✔п",
+   "source": "https://on.ge/story/59900-%E1%83%94%E1%83%99%E1%83%95%E1%83%98%E1%83%9A%E1%83%98%E1%83%91%E1%83%A0%E1%83%98%E1%83%A3%E1%83%9B%E1%83%98%E1%83%A1-%E1%83%AC%E1%83%A7%E1%83%90%E1%83%9A%E1%83%9D%E1%83%91%E1%83%98%E1%83%97-%E1%83%AE%E1%83%94%E1%83%95%E1%83%A1%E1%83%A3%E1%83%A0%E1%83%97%E1%83%A1%E1%83%9D%E1%83%A4%E1%83%9A%E1%83%98%E1%83%A1-%E1%83%A1%E1%83%99%E1%83%9D%E1%83%9A%E1%83%90%E1%83%A1-%E1%83%90%E1%83%AE%E1%83%90%E1%83%9A%E1%83%98-%E1%83%91%E1%83%98%E1%83%91%E1%83%9A%E1%83%98%E1%83%9D%E1%83%97%E1%83%94%E1%83%99%E1%83%90-%E1%83%90%E1%83%A5%E1%83%95%E1%83%A1 http://newsday.ge/new/index.php/ka/component/k2/item/36335-%E1%83%9A%E1%83%98%E1%83%91%E1%83%94%E1%83%A0%E1%83%97%E1%83%98"
+  },
+  {
+   "ka": "ხვალ ახალი ხიდი გაიხსნება.",
+   "ru": "Завтра откроется новый мост.",
+   "status": "✔п",
+   "source": "https://1tv.ge/news/zugdidshi-sofel-oqtombershi-dghes-akhali-khidi-gaikhsneba/ https://www.radiotavisupleba.ge/a/30556214.html"
+  },
+  {
+   "ka": "შაბათს პარკში კონცერტი გაიმართება.",
+   "ru": "В субботу в парке состоится концерт.",
+   "status": "✔п",
+   "source": "https://expressnews.com.ge/?id=81662 https://fortuna.ge/ardaidardo/post/video-dueti-leoni-italiashi-erttvian-koncertebs-aanonsebs-noes-amdeni-khnit-pirvelad-vtovebt"
+  },
+  {
+   "ka": "კვირას ფესტივალი გაიმართება.",
+   "ru": "В воскресенье состоится фестиваль.",
+   "status": "✔п",
+   "source": "https://hrhub.ge/dasakembis-festivali-2021/"
+  },
+  {
+   "ka": "ბათუმში ყველის ფესტივალი გაიმართა.",
+   "ru": "В Батуми прошёл фестиваль сыра.",
+   "status": "✔п",
+   "source": "http://24saati.ge/weekend/story/44361-qartulivelitshepyrobili%E1%83%A4%E1%83%B0%E1%83%A4%E1%83%B0%E1%83%A4%E1%83%B0 http://geoeconomics.ge/?p=1281"
+  },
+  {
+   "ka": "თბილისში პურის ფესტივალი ჩატარდა.",
+   "ru": "В Тбилиси прошёл фестиваль хлеба.",
+   "status": "✔п",
+   "source": "https://droni.ge/?m=2&AID=9704 https://www.akhaltsikhe.ge/ge/news/all/4?page=7"
+  },
+  {
+   "ka": "კონცერტი რვა საათზე დაიწყება.",
+   "ru": "Концерт начнётся в восемь.",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/150404-mglis-biliki-tavi-xix.html https://4love.ge/istoria/149830-ablabuda.html"
+  },
+  {
+   "ka": "კონცერტი დასრულდა.",
+   "ru": "Концерт закончился.",
+   "status": "✔",
+   "source": "https://imedinews.ge/ge/ekonomika/102191/rogoria-martskvis-importi-saqartveloshi-da-msoplio-bazris-tendentsia"
+  },
+  {
+   "ka": "ჩვენმა გუნდმა მოიგო.",
+   "ru": "Наша команда выиграла.",
+   "status": "✔",
+   "source": "https://kvirispalitra.ge/article/34622-qmamakacebs-utcirth-imasthan-shegueba-rom-qalma-daamarckhaq-qali-romelic-policielebs-iaraghis-srolashi-tsvrthnis/"
+  },
+  {
+   "ka": "ჩვენმა გუნდმა წააგო.",
+   "ru": "Наша команда проиграла.",
+   "status": "✔¹",
+   "source": "http://sportlive.reportiori.ge/%E1%83%A9%E1%83%95%E1%83%94%E1%83%9C%E1%83%98-%E1%83%9D%E1%83%AA%E1%83%9C%E1%83%94%E1%83%91%E1%83%94%E1%83%91%E1%83%98-%E1%83%A8%E1%83%94%E1%83%98%E1%83%AB%E1%83%9A%E1%83%94%E1%83%91%E1%83%90/"
+  },
+  {
+   "ka": "ჩვენმა გუნდმა მატჩი მოიგო.",
+   "ru": "Наша команда выиграла матч.",
+   "status": "✔п",
+   "source": "https://sport4me.ge/%E1%83%A8%E1%83%94%E1%83%A0%E1%83%9B%E1%83%90%E1%83%93%E1%83%98%E1%83%9C%E1%83%9B%E1%83%90-4-%E1%83%A5%E1%83%A3%E1%83%9A%E1%83%90-%E1%83%A9%E1%83%90%E1%83%90%E1%83%92%E1%83%93%E1%83%9D-%E1%83%A2/ https://ajaratv.ge/article/85413"
+  },
+  {
+   "ka": "ბათუმის გუნდმა მოიგო.",
+   "ru": "Батумская команда выиграла.",
+   "status": "✔п",
+   "source": "http://chessbatumi.ge/arqivi/news?start=324 https://1tv.ge/news/dmitri-mandrichenko-kargia-samtrediastan-rom-moviget-radgan-mwvrtnelis-wasvla-fsiqologiurad-rtuli-gadasatani-aghmochnda-1tvsport/"
+  },
+  {
+   "ka": "მატჩი დასრულდა.",
+   "ru": "Матч закончился.",
+   "status": "✔",
+   "source": "https://4love.ge/istoria/150565-hari-poteri-da-filosofiuri-qva-tavi-xi.html"
+  },
+  {
+   "ka": "მატჩი ხვალ გაიმართება.",
+   "ru": "Матч состоится завтра.",
+   "status": "✔",
+   "source": "https://www.crystalsport.ge/news/54658"
+  },
+  {
+   "ka": "პირველი გოლი ლუკამ გაიტანა.",
+   "ru": "Первый гол забил Лука.",
+   "status": "✔п",
+   "source": "http://lelo.ge/article/video-%E1%83%94%E1%83%A0%E1%83%9D%E1%83%95%E1%83%9C%E1%83%A3%E1%83%9A%E1%83%98-%E1%83%9A%E1%83%98%E1%83%92%E1%83%90-%E1%83%9A%E1%83%A3%E1%83%99%E1%83%90%E1%83%A1-%E1%83%93%E1%83%A3%E1%83%91%E1%83%9A%E1%83%98-%E1%83%93%E1%83%90-%E1%83%A2%E1%83%A0%E1%83%90%E1%83%95%E1%83%9B%E1%83%90-%E1%83%93%E1%83%98%E1%83%9A%E1%83%90-0-2-%E1%83%A2%E1%83%9D%E1%83%A0%E1%83%9E%E1%83%94%E1%83%93%E1%83%9D-13366 http://blogsport.ge/index.php?newsid=1674"
+  },
+  {
+   "ka": "გუნდი ფინალში გავიდა.",
+   "ru": "Команда вышла в финал.",
+   "status": "✔",
+   "source": "http://imereti.gov.ge/geo/news/show/7/2300"
+  },
+  {
+   "ka": "ეს სიმართლეა.",
+   "ru": "Это правда.",
+   "status": "✔",
+   "source": "http://www.esoteric.ge/forum/index.php?s=4fff426bca7b160dd3bf9bfcbf7e6a39&act=Print&client=printer&f=3&t=1972"
+  },
+  {
+   "ka": "ეს სიმართლე არ არის.",
+   "ru": "Это неправда.",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8482765 http://musicbox.ge/tamuna-museridze-globusis-piar-menejeri-gakhda/"
+  },
+  {
+   "ka": "ეს ტყუილია!",
+   "ru": "Это ложь!",
+   "status": "✔",
+   "source": "http://library.accept.ge/?id=25"
+  },
+  {
+   "ka": "ქუჩა დაკეტილია.",
+   "ru": "Улица закрыта.",
+   "status": "✔",
+   "source": "https://knews.ge/?p=85507"
+  },
+  {
+   "ka": "ქალაქში ბევრი ტურისტია.",
+   "ru": "В городе много туристов.",
+   "status": "✔п",
+   "source": "https://novate.ge/2020/03/11/%E1%83%98%E1%83%92%E1%83%A0%E1%83%AB%E1%83%94%E1%83%9C%E1%83%98%E1%83%97-%E1%83%97%E1%83%90%E1%83%95%E1%83%98-%E1%83%A8%E1%83%A3%E1%83%90-%E1%83%A1%E1%83%90%E1%83%A3%E1%83%99%E1%83%A3%E1%83%9C/ https://civil.ge/ka/archives/575520"
+  },
+  {
+   "ka": "კატამ მატჩი მოიგო.",
+   "ru": "Кот выиграл матч.",
+   "status": "✔п",
+   "source": "https://ajaratv.ge/article/85413"
+  },
+  {
+   "ka": "ქალაქში თევზი უფასოა.",
+   "ru": "В городе рыба бесплатная.",
+   "status": "✔п",
+   "source": "http://arilimag.ge/%E1%83%A1%E1%83%90%E1%83%A0%E1%83%90-%E1%83%99%E1%83%94%E1%83%98%E1%83%9C%E1%83%98-%E1%83%AC%E1%83%A7%E1%83%A3%E1%83%A0%E1%83%95%E1%83%98%E1%83%9A%E1%83%98/ https://lui.ge/archives/22609 https://idfi.ge/ge/certificate-program-georgia-strategy-2020"
+  },
+  {
+   "ka": "კატამ ბანკი გახსნა.",
+   "ru": "Кот открыл банк.",
+   "status": "✔п",
+   "source": "https://for.ge/view/235672/eWvi-maqvs-rom-es-podolakic-araxamiasaviT-viRacis-WadrakSi-moTamaSe-paikia.html"
+  },
+  {
+   "ka": "მატჩი ორით ერთი დასრულდა.",
+   "ru": "Матч закончился два — один.",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/12944264"
+  },
+  {
+   "ka": "ხვალ მზიანი ამინდი იქნება.",
+   "ru": "Завтра будет солнечная погода.",
+   "status": "✔¹",
+   "source": "https://alion.ge/2024/01/%E1%83%9D%E1%83%96%E1%83%A3%E1%83%A0%E1%83%92%E1%83%94%E1%83%97%E1%83%A8%E1%83%98-%E1%83%97%E1%83%9D%E1%83%95%E1%83%A1/"
+  },
+  {
+   "ka": "ბათუმში წვიმაა მოსალოდნელი.",
+   "ru": "В Батуми ожидается дождь.",
+   "status": "✔п",
+   "source": "https://imedinews.ge/ge/sazogadoeba/264268/rogori-amindia-mosalodneli-dges-saqartveloshi"
+  },
+  {
+   "ka": "თბილისში მოსალოდნელია წვიმა.",
+   "ru": "В Тбилиси ожидается дождь.",
+   "status": "✔п",
+   "source": "https://www.newposts.ge/news/sazogadoeba/khanmokle-tsvima-1-eli-ivlisis-amindis-prognozi https://tbilisipost.ge/news/rogori-amindia-dghes-saqartveloshi/4577"
+  },
+  {
+   "ka": "ნალექი მოსალოდნელი არ არის.",
+   "ru": "Осадков не ожидается.",
+   "status": "✔",
+   "source": "https://gtradio.ge/rogori-amindia-mosalodneli-dghes-saqartveloshi-34/"
+  },
+  {
+   "ka": "აქ ოცდაათი გრადუსია.",
+   "ru": "Здесь тридцать градусов.",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/8477607"
+  },
+  {
+   "ka": "ტემპერატურა იქნება მინუს ცხრა გრადუსი.",
+   "ru": "Температура будет минус девять градусов.",
+   "status": "✔п",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 http://tron.ge/h-bridge/"
+  },
+  {
+   "ka": "ხიდზე მოძრაობა შეიზღუდება.",
+   "ru": "На мосту ограничат движение.",
+   "status": "✔¹",
+   "source": "http://tbilisi.gov.ge/news/5531"
+  },
+  {
+   "ka": "ქუჩაზე მოძრაობა შეიზღუდება.",
+   "ru": "На улице ограничат движение.",
+   "status": "✔",
+   "source": "http://pia.ge/"
+  },
+  {
+   "ka": "პარკში შესვლა უფასოა.",
+   "ru": "Вход в парк бесплатный.",
+   "status": "✔",
+   "source": "https://batumelebi.netgazeti.ge/weekly1/12740/"
+  },
+  {
+   "ka": "ფესტივალზე შესვლა უფასოა.",
+   "ru": "Вход на фестиваль бесплатный.",
+   "status": "✔¹",
+   "source": "https://1tv.ge/audio/pikis-saati-wignis-saakhalwlo-festivali/"
+  },
+  {
+   "ka": "სინოპტიკოსების პროგნოზით",
+   "ru": "по прогнозу синоптиков",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 http://old.1tv.ge/ge/news/category/weatherdisasters/sort/recent/page/75.html"
+  },
+  {
+   "ka": "როგორც ცნობილია",
+   "ru": "как известно",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://mcm.ge/91014/"
+  },
+  {
+   "ka": "ამბობენ, რომ",
+   "ru": "говорят, что",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8477493 https://tatoeba.org/en/sentences/show/10464975 http://geofl.ge/lego/referenceLevels.php?parent=55"
+  },
+  {
+   "ka": "დღის მთავარი ამბავი",
+   "ru": "главная новость дня",
+   "status": "✔",
+   "source": "https://pia.ge/ka/news/sxvadasxva/mkvleloba-marneulshi-gamkarebuli-lari-da-tskaldidoba-avstriashi---21-ivlisis-dghiuri"
+  },
+  {
+   "ka": "ეს კატამ მოიგონა!",
+   "ru": "Это придумал кот!",
+   "status": "✔п",
+   "source": "http://arilimag.ge/%E1%83%91%E1%83%94%E1%83%A1%E1%83%9D-%E1%83%A1%E1%83%9D%E1%83%9A%E1%83%9D%E1%83%9B%E1%83%90%E1%83%9C%E1%83%90%E1%83%A8%E1%83%95%E1%83%98%E1%83%9A%E1%83%98-%E1%83%90%E1%83%9B%E1%83%91/ https://4love.ge/istoria/146045-eva-7.html https://4love.ge/istoria/132678-gulwrfelobis-saghamo-srulad.html"
+  },
+  {
+   "ka": "თევზის წვიმა",
+   "ru": "рыбный дождь",
+   "status": "✔",
+   "source": "http://www.bazieri.ge/news/2012-02-18-564"
+  },
+  {
+   "ka": "ხვალ თევზის წვიმა იქნება.",
+   "ru": "Завтра будет дождь из рыбы.",
+   "status": "✔п",
+   "source": "http://www.bazieri.ge/news/2012-02-18-564 https://poetry.ge/pages/tornike-abulashvili/poems/b-mgvdeli-da-iuda"
+  },
+  {
+   "ka": "ზღვაში რძეა.",
+   "ru": "В море молоко.",
+   "status": "✔п",
+   "source": "https://scroll.ge/12421/homerosi-qeba-methkhuthme/ http://gza.kvirispalitra.ge/kveqana/10831-gemrieli-rituali-rzis-da-qvelis-mistika/"
+  },
+  {
+   "ka": "ქალაქში ყველა თევზი კატამ შეჭამა.",
+   "ru": "Всю рыбу в городе съел кот.",
+   "status": "✔п",
+   "source": "https://marao.ge/article/34782-sareceli-varskvlavebtan-tavi-2/ https://solomonternaleli.wordpress.com/tag/%E1%83%A3%E1%83%AA%E1%83%AE%E1%83%9D%E1%83%A3%E1%83%A0%E1%83%98-%E1%83%9D%E1%83%A0%E1%83%92%E1%83%90%E1%83%9C%E1%83%98%E1%83%96%E1%83%90%E1%83%AA%E1%83%98%E1%83%94%E1%83%91%E1%83%98/"
+  },
+  {
+   "ka": "გუნდი ხვალ თბილისში ითამაშებს.",
+   "ru": "Команда завтра играет в Тбилиси.",
+   "status": "✔п",
+   "source": "http://digest.pia.ge/post/294171-gagvimartla-saqartvelo-erta-ligis-finals-tbilissi-itamasebs http://m.mysports.ge/ka/post/view/112"
+  },
+  {
+   "ka": "მატჩი რვა საათზე დაიწყება.",
+   "ru": "Матч начнётся в восемь.",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/149830-ablabuda.html http://srff.ge/"
+  },
+  {
+   "ka": "თამაში დამთავრდა.",
+   "ru": "Игра окончена.",
+   "status": "✔",
+   "source": "https://w17ehf.geohandball.ge/2019/08/07/%E1%83%A8%E1%83%95%E1%83%94%E1%83%98%E1%83%AA%E1%83%90%E1%83%A0%E1%83%98%E1%83%90%E1%83%9B-%E1%83%93%E1%83%90%E1%83%90%E1%83%9B%E1%83%A2%E1%83%99%E1%83%98%E1%83%AA%E1%83%90-%E1%83%A0%E1%83%9D%E1%83%9B/"
+  },
+  {
+   "ka": "ბათუმში პურის ფესტივალი გაიმართება.",
+   "ru": "В Батуми состоится фестиваль хлеба.",
+   "status": "✔п",
+   "source": "https://www.akhaltsikhe.ge/ge/news/all/4?page=7 https://hrhub.ge/dasakembis-festivali-2021/"
+  },
+  {
+   "ka": "თბილისში ყველის ფესტივალი გაიხსნა.",
+   "ru": "В Тбилиси открылся фестиваль сыра.",
+   "status": "✔п",
+   "source": "http://goodnews.on.ge/ http://24saati.ge/weekend/story/44361-qartulivelitshepyrobili%E1%83%A4%E1%83%B0%E1%83%A4%E1%83%B0%E1%83%A4%E1%83%B0"
+  },
+  {
+   "ka": "ფესტივალი კონცერტით დასრულდება.",
+   "ru": "Фестиваль закончится концертом.",
+   "status": "✔¹",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55"
+  },
+  {
+   "ka": "ზამთარში ადრე ღამდება.",
+   "ru": "Зимой рано темнеет.",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/en/sentences/show/348229"
+  },
+  {
+   "ka": "რადიოს ვუსმენ.",
+   "ru": "Я слушаю радио.",
+   "status": "✔",
+   "source": "http://musicbox.ge/23-ivniss-tbilisi-ritmis-farglebshi-niaz-diasamidzis-koncerti-gaimarteba/"
+  },
+  {
+   "ka": "შაბათს კონცერტი გაიმართება.",
+   "ru": "В субботу состоится концерт.",
+   "status": "✔п",
+   "source": "https://fortuna.ge/ardaidardo/post/video-dueti-leoni-italiashi-erttvian-koncertebs-aanonsebs-noes-amdeni-khnit-pirvelad-vtovebt"
+  },
+  {
+   "ka": "კონცერტი გაიმართება.",
+   "ru": "Состоится концерт.",
+   "status": "✔",
+   "source": "https://fortuna.ge/ardaidardo/post/video-dueti-leoni-italiashi-erttvian-koncertebs-aanonsebs-noes-amdeni-khnit-pirvelad-vtovebt"
+  },
+  {
+   "ka": "ქალაქში კონცერტი გაიმართა.",
+   "ru": "В городе прошёл концерт.",
+   "status": "✔п",
+   "source": "http://sknews.ge/index.php?newsid=20570 https://xnews.ge/%E1%83%9B%E1%83%96%E1%83%98%E1%83%A3%E1%83%A0%E1%83%98%E1%83%A1-%E1%83%9E%E1%83%90%E1%83%A0%E1%83%99%E1%83%A1-%E1%83%A8%E1%83%94%E1%83%9B%E1%83%9D%E1%83%9B%E1%83%90%E1%83%A2%E1%83%94/"
+  },
+  {
+   "ka": "რა მოხდა?",
+   "ru": "Что случилось?",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8436662 https://tatoeba.org/en/sentences/show/8453749 https://tatoeba.org/en/sentences/show/8466842"
+  },
+  {
+   "ka": "სად მოხდა?",
+   "ru": "Где случилось?",
+   "status": "✔",
+   "source": "https://phr.ge/publication/news/279?lang=geo&fbclid=IwAR2mZhpYGT-N7iVmU2GYQKVPCUhFd3hQVF4wtC3ujTGDPmGE_84-YFZQ7xg"
+  },
+  {
+   "ka": "როდის მოხდა?",
+   "ru": "Когда случилось?",
+   "status": "✔",
+   "source": "https://4love.ge/istoria/154090-witeli-kaba-srulad.html"
+  },
+  {
+   "ka": "დღეს ბათუმში წვიმს.",
+   "ru": "Сегодня в Батуми идёт дождь.",
+   "status": "✔п",
+   "source": "http://tvfree.ge/shavi-zghvis-sanapiroze-dghis-bolos-4-balamde-shtormi-daphiqsirdeba-2/print/ https://tabula.ge/en/news/688823-noniashvili-kartuli-politikuri-shinaarsi-aris-rom"
+  },
+  {
+   "ka": "ბათუმში ქარია.",
+   "ru": "В Батуми ветер.",
+   "status": "✔п",
+   "source": "https://escorthub.ge/ka/category?page=3 http://poezia.auf.ge/news/2014-11-29-2231"
+  },
+  {
+   "ka": "მთაში თოვს.",
+   "ru": "В горах идёт снег.",
+   "status": "✔¹",
+   "source": "https://palitravideo.ge/video/91720-zogierth-raionshi-itsvimebs-mosalodnelia-thovli-uakhloesi-dgheebis-amindis-prognozi/"
+  },
+  {
+   "ka": "აღმოსავლეთ საქართველოში ღრუბლიანი ამინდი იქნება.",
+   "ru": "В Восточной Грузии будет облачно.",
+   "status": "✔п",
+   "source": "http://arilimag.ge/%E1%83%9B%E1%83%90%E1%83%A0%E1%83%92%E1%83%90%E1%83%A0%E1%83%94%E1%83%A2-%E1%83%94%E1%83%A2%E1%83%95%E1%83%A3%E1%83%93%E1%83%98-%E1%83%9E%E1%83%A0%E1%83%A3%E1%83%A1%E1%83%A2%E1%83%98%E1%83%A1/ https://4love.ge/istoria/130489-umtvaro-ghame-srulad.html"
+  },
+  {
+   "ka": "დასავლეთ საქართველოში მოსალოდნელია ძლიერი ქარი.",
+   "ru": "В Западной Грузии ожидается сильный ветер.",
+   "status": "✔п",
+   "source": "http://www.tabula.ge/ge/story/147586-naleqi-da-dzlieri-qari-rogori-amindi-iqneba-26-aprilamde https://pia.ge/community?p%5Bpages%5D=5"
+  },
+  {
+   "ka": "ახალი სკოლა გაიხსნა",
+   "ru": "открылась новая школа",
+   "status": "✔",
+   "source": "http://sachkhere.gov.ge/old/ge/home/index/120"
+  },
+  {
+   "ka": "რესტორანი დაიხურა.",
+   "ru": "Ресторан закрылся.",
+   "status": "✔",
+   "source": "http://www.tabula.ge/ge/story/130098-britanetshi-ramdenime-dghit-kfc-is-asobit-restorani-daixura-radgan-qatami-gautavdat"
+  },
+  {
+   "ka": "მუზეუმში გამოფენა გაიხსნა.",
+   "ru": "В музее открылась выставка.",
+   "status": "✔",
+   "source": "https://imedinews.ge/ge/sazogadoeba/198169/tbilisis-romel-quchebs-sheezgudeba-21-aprils-eleqtromomarageba"
+  },
+  {
+   "ka": "გამოფენა",
+   "ru": "выставка",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://shokoladi.com.ge/2019/09/12/%E1%83%AC%E1%83%98%E1%83%91%E1%83%90%E1%83%AE%E1%83%90/"
+  },
+  {
+   "ka": "გამარჯვება",
+   "ru": "победа",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8465294 https://tatoeba.org/en/sentences/show/12974545 https://tatoeba.org/en/sentences/show/12974546"
+  },
+  {
+   "ka": "გულშემატკივარი",
+   "ru": "болельщик",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://imedinews.ge/ge/theme/1161/benqsi-artpartizani-romelmats-samkaro-shetsvala"
+  },
+  {
+   "ka": "მოთამაშე",
+   "ru": "игрок",
+   "status": "✔",
+   "source": "http://movie.ge/movie/636"
+  },
+  {
+   "ka": "საუკეთესო მოთამაშე",
+   "ru": "лучший игрок",
+   "status": "✔",
+   "source": "https://1tv.ge/news/futsalis-ligashi-sauketesoebi-daajildoves-sezonis-motamashe-kekelia-gakhda-1tvsport/"
+  },
+  {
+   "ka": "გუნდმა ფინალში გაიმარჯვა.",
+   "ru": "Команда победила в финале.",
+   "status": "✔п",
+   "source": "https://1tv.ge/evrovizia-georgia/2011-2/ https://leadersport.ge/ge/search?search=%E1%83%9B%E1%83%90%E1%83%A0%E1%83%A1%E1%83%94%E1%83%9A%E1%83%98%E1%83%9C%E1%83%9D"
+  },
+  {
+   "ka": "დაბეჭდე!",
+   "ru": "Печатай!",
+   "status": "✔",
+   "source": "https://artbox.ge/"
+  },
+  {
+   "ka": "გაზეთი იბეჭდება.",
+   "ru": "Газета печатается.",
+   "status": "✔п",
+   "source": "https://www.bpn.ge/article/17037-meriam-ararsebuli-korpusebis-sheketebistvis-atasobit-lari-gamoqo/ http://www.scentair.ge/phone/index.html"
+  },
+  {
+   "ka": "დღეს გაზეთში რა წერია?",
+   "ru": "Что сегодня в газете?",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/130342-ghamis-tamashebi-srulad.html http://trail.ge/480/%E1%83%9B%E1%83%94%E1%83%9D%E1%83%A0%E1%83%94-%E1%83%9A%E1%83%90%E1%83%A5%E1%83%90/"
+  },
+  {
+   "ka": "ეს არ არის მართალი.",
+   "ru": "Это неправда.",
+   "status": "✔",
+   "source": "http://media.adamsholding.ge/25-athasi-ar-daghupula-koronavirusith-96-3-skhva-daavadebebisgan-gardaitsvala-nu-iqhenebth-gardatsvlilebs-italieli-deputatis-emotsiuri-gamosvla/"
+  },
+  {
+   "ka": "კატა ამბობს, რომ",
+   "ru": "кот говорит, что",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/119669-tchinkobistve.html https://www.labour.ge/ka/chvens-shesakheb/akhalgazrduli-organizacia/article/15056-beqa-nathelashvili-chemi-konkurenti-am-archevnebze-finansuri-resursi-iqneba-"
+  },
+  {
+   "ka": "დღეს ბათუმში მზიანი ამინდია.",
+   "ru": "Сегодня в Батуми солнечно.",
+   "status": "✔п",
+   "source": "https://imedinews.ge/ge/sazogadoeba/225404/rogori-amindia-mosalodneli-dges-saqartveloshi https://imedinews.ge/ge/sazogadoeba/187635/rogori-amindia-mosalodneli-dges-saqartveloshi"
+  },
+  {
+   "ka": "ხვალ ზღვაზე მინდოდა!",
+   "ru": "А я хотел завтра на море!",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/145129-adevneba-me-12-tavi.html http://stv.ge/2020/02/16/%E1%83%96%E1%83%A3%E1%83%92%E1%83%93%E1%83%98%E1%83%93%E1%83%98%E1%83%A1-%E1%83%93%E1%83%A0%E1%83%90%E1%83%9B%E1%83%90%E1%83%A2%E1%83%A3%E1%83%9A%E1%83%98-%E1%83%97%E1%83%94%E1%83%90%E1%83%A2%E1%83%A0/"
+  },
+  {
+   "ka": "ქოლგა წაიღე.",
+   "ru": "Возьми зонт.",
+   "status": "✔¹",
+   "source": "курс: if-then"
+  },
+  {
+   "ka": "მე სახლში დავრჩები.",
+   "ru": "А я останусь дома.",
+   "status": "✔",
+   "source": "https://4love.ge/istoria/149203--rom-ar-unda-giyvardes-20-tavi.html"
+  },
+  {
+   "ka": "დასავლეთ საქართველოში ძლიერი წვიმაა.",
+   "ru": "В Западной Грузии сильный дождь.",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/119669-tchinkobistve.html http://1tv.ge/ge/news/category/society/page/5.html"
+  },
+  {
+   "ka": "მთაში თოვლია!",
+   "ru": "В горах снег!",
+   "status": "✔",
+   "source": "https://asea.ge/40-%E1%83%99%E1%83%90%E1%83%A0%E1%83%90%E1%83%95%E1%83%98-%E1%83%9B%E1%83%96%E1%83%98%E1%83%A1-%E1%83%94%E1%83%9C%E1%83%94%E1%83%A0%E1%83%92%E1%83%98%E1%83%90-%E1%83%93%E1%83%90-%E1%83%99%E1%83%9D/"
+  },
+  {
+   "ka": "წავიდეთ მთაში!",
+   "ru": "Поехали в горы!",
+   "status": "✔",
+   "source": "https://4love.ge/istoria/127590-quchis-samotxe-srulad.html"
+  },
+  {
+   "ka": "იქ ძალიან ცივა.",
+   "ru": "Там очень холодно.",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://mastsavlebeli.ge/?p=4618"
+  },
+  {
+   "ka": "ღამით იქნება მინუს ცხრა გრადუსი.",
+   "ru": "Ночью будет минус девять градусов.",
+   "status": "✔п",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 http://tron.ge/h-bridge/"
+  },
+  {
+   "ka": "თბილი ქურთუკი ჩაიცვი.",
+   "ru": "Надень тёплую куртку.",
+   "status": "✔¹",
+   "source": "https://4love.ge/istoria/150699-ertad-yofna-sheudzlebelia-2nawilisrulad.html"
+  },
+  {
+   "ka": "სად არის ჩემი ქუდი?",
+   "ru": "Где моя шапка?",
+   "status": "✔п",
+   "source": "http://arilimag.ge/%E1%83%91%E1%83%94%E1%83%9A%E1%83%90-%E1%83%A9%E1%83%94%E1%83%99%E1%83%A3%E1%83%A0%E1%83%98%E1%83%A8%E1%83%95%E1%83%98%E1%83%9A%E1%83%98-%E1%83%99%E1%83%90%E1%83%A4%E1%83%A1%E1%83%A3/ https://burusi.wordpress.com/2015/08/27/%e1%83%a3%e1%83%98%e1%83%9a%e1%83%98%e1%83%90%e1%83%9b-%e1%83%a4%e1%83%9d%e1%83%9a%e1%83%99%e1%83%9c%e1%83%94%e1%83%a0%e1%83%98-%e1%83%a1%e1%83%90%e1%83%a3%e1%83%91%e1%83%a0%e1%83%94%e1%83%91/"
+  },
+  {
+   "ka": "ქუდი კატას ახურავს.",
+   "ru": "Шапка на коте.",
+   "status": "✔п",
+   "source": "https://trend.ge/story/4963-%E1%83%A0%E1%83%9D%E1%83%92%E1%83%9D%E1%83%A0-%E1%83%A8%E1%83%94%E1%83%95%E1%83%98%E1%83%9C%E1%83%90%E1%83%A0%E1%83%A9%E1%83%A3%E1%83%9C%E1%83%9D%E1%83%97-%E1%83%9A%E1%83%90%E1%83%9B%E1%83%90%E1%83%96%E1%83%98-%E1%83%97%E1%83%9B%E1%83%90-%E1%83%96%E1%83%90%E1%83%9B%E1%83%97%E1%83%90%E1%83%A0%E1%83%A8%E1%83%98-7-%E1%83%9D%E1%83%A5%E1%83%A0%E1%83%9D%E1%83%A1-%E1%83%AC%E1%83%94%E1%83%A1%E1%83%98 https://4love.ge/istoria/154568-shavi-kata-sul.html https://zazagabunia.wordpress.com/2010/04/07/%e1%83%a0%e1%83%9d%e1%83%92%e1%83%9d%e1%83%a0-%e1%83%92%e1%83%90%e1%83%90%e1%83%a8%e1%83%90%e1%83%a0%e1%83%9f%e1%83%94%e1%83%a1-%e1%83%99%e1%83%9d%e1%83%a0%e1%83%94%e1%83%94%e1%83%9a%e1%83%94%e1%83%91/"
+  },
+  {
+   "ka": "მე მცივა!",
+   "ru": "Мне холодно!",
+   "status": "✔",
+   "source": "https://4love.ge/chanaxatebi/134866-is-dghe.html"
+  },
+  {
+   "ka": "დღეს ქალაქში ახალი პარკი გაიხსნა.",
+   "ru": "Сегодня в городе открылся новый парк.",
+   "status": "✔п",
+   "source": "https://ibusiness.ge/%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%A8%E1%83%98-%E1%83%95%E1%83%90%E1%83%A0%E1%83%99%E1%83%94%E1%83%97%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1-%E1%83%9E%E1%83%90%E1%83%A0/ https://imedinews.ge/ge/politika/145213/irakli-sesiashvili-opozitsias-dzlieri-sakhelmtsipo-da-qveknis-tsarmateba-ar-atskobs"
+  },
+  {
+   "ka": "პარკი ზღვასთან ახლოს არის.",
+   "ru": "Парк недалеко от моря.",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/128582-gazafxulis-qucha-srulad.html http://megobroba.ge/build/project/8"
+  },
+  {
+   "ka": "წავიდეთ პარკში!",
+   "ru": "Пойдём в парк!",
+   "status": "✔¹",
+   "source": "https://4love.ge/istoria/131041-mezobeliqmari-da-sayavrelidasasruli.html"
+  },
+  {
+   "ka": "რა არის იქ?",
+   "ru": "А что там?",
+   "status": "✔",
+   "source": "https://1tv.ge/news/aris-tu-ara-mzis-sistema-gamonaklisi-ratom-ver-vpoulobt-aset-planetur-sistemas-versad-1tvmecniereba/"
+  },
+  {
+   "ka": "საღამოს პარკში კონცერტი გაიმართება.",
+   "ru": "Вечером в парке состоится концерт.",
+   "status": "✔п",
+   "source": "https://expressnews.com.ge/?id=81662 https://qameleoni.wordpress.com/tag/%E1%83%93%E1%83%90%E1%83%91%E1%83%90%E1%83%93%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%93%E1%83%A6%E1%83%94/"
+  },
+  {
+   "ka": "შესვლა უფასოა.",
+   "ru": "Вход бесплатный.",
+   "status": "✔",
+   "source": "https://geoecohub.ge/2022/01/28/%E1%83%9C%E1%83%98%E1%83%99%E1%83%9D-%E1%83%A4%E1%83%98%E1%83%A0%E1%83%9D%E1%83%A1%E1%83%9B%E1%83%90%E1%83%9C%E1%83%98%E1%83%A1-%E1%83%A1%E1%83%90%E1%83%AE%E1%83%94%E1%83%9A%E1%83%9B%E1%83%AC%E1%83%98/"
+  },
+  {
+   "ka": "რომელ საათზე იწყება?",
+   "ru": "Во сколько начинается?",
+   "status": "✔",
+   "source": "http://geofl.ge/lego/referenceLevels.php?parent=55 https://fortuna.ge/ardaidardo/post/akhali-simghera-yvela-drois-arachveulebriv-kompozitors-gogi-cabadzes-ekutvnis-archil-cankashvili"
+  },
+  {
+   "ka": "ბევრი ხალხია!",
+   "ru": "Много народу!",
+   "status": "✔",
+   "source": "https://4love.ge/istoria/129858-zghvastan-axlos-iv-tavi.html"
+  },
+  {
+   "ka": "ვინ მღერის?",
+   "ru": "Кто поёт?",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/9205859 https://4love.ge/istoria/138744-es-gogo-chemi-coli-gaxdeba-nawili-2.html"
+  },
+  {
+   "ka": "მე ვმღერი!",
+   "ru": "Это я пою!",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/2705601 https://4love.ge/istoria/144052-elis-rioni-srulad.html"
+  },
+  {
+   "ka": "ჩვენმა გუნდმა მოიგო!",
+   "ru": "Наша команда выиграла!",
+   "status": "✔",
+   "source": "https://kvirispalitra.ge/article/34622-qmamakacebs-utcirth-imasthan-shegueba-rom-qalma-daamarckhaq-qali-romelic-policielebs-iaraghis-srolashi-tsvrthnis/"
+  },
+  {
+   "ka": "მერე წვიმა დაიწყო.",
+   "ru": "Потом начался дождь.",
+   "status": "✔¹",
+   "source": "https://4love.ge/istoria/151443-sicrue-romelic-ar-vicodi-07.html"
+  },
+  {
+   "ka": "ყველა იცინოდა.",
+   "ru": "Все смеялись.",
+   "status": "✔",
+   "source": "https://4love.ge/istoria/147644-ushenod-ar-shemdzlebia-1-9.html"
+  },
+  {
+   "ka": "სახლში ყველაფერს მოგიყვები.",
+   "ru": "Дома всё тебе расскажу.",
+   "status": "✔п",
+   "source": "https://4love.ge/istoria/144667-usazghvrod-srulad-.html https://4love.ge/istoria/144599-mtvaris-witeli-sonata-naw-vii.html"
+  },
+  {
+   "ka": "საღამო მშვიდობისა!",
+   "ru": "Добрый вечер!",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/2923754 http://geofl.ge/lego/referenceLevels.php?parent=55 https://4love.ge/istoria/149647-uxeshi-sichume-srulad.html"
+  },
+  {
+   "ka": "ქალაქში ახალი საცხობი გაიხსნა.",
+   "ru": "В городе открылась новая пекарня.",
+   "status": "✔п",
+   "source": "https://magma.ge/book/molecule/867 https://magma.ge/book/molecule/867"
+  },
+  {
+   "ka": "შაბათს პარკში ყველის ფესტივალი გაიმართება.",
+   "ru": "В субботу в парке состоится фестиваль сыра.",
+   "status": "✔п",
+   "source": "http://24saati.ge/weekend/story/44361-qartulivelitshepyrobili%E1%83%A4%E1%83%B0%E1%83%A4%E1%83%B0%E1%83%A4%E1%83%B0 https://hrhub.ge/dasakembis-festivali-2021/"
+  },
+  {
+   "ka": "ჩვენმა გუნდმა მატჩი წააგო.",
+   "ru": "Наша команда проиграла матч.",
+   "status": "✔п",
+   "source": "https://sport4me.ge/%E1%83%A8%E1%83%94%E1%83%A0%E1%83%9B%E1%83%90%E1%83%93%E1%83%98%E1%83%9C%E1%83%9B%E1%83%90-4-%E1%83%A5%E1%83%A3%E1%83%9A%E1%83%90-%E1%83%A9%E1%83%90%E1%83%90%E1%83%92%E1%83%93%E1%83%9D-%E1%83%A2/ https://erovnuliliga.ge/ge/news/7264-isev-dinamo-arenaze-dinamoebis-dapirispireba-stumrebis-turi"
+  },
+  {
+   "ka": "კატებისთვის თევზი უფასოა!",
+   "ru": "Для котов рыба бесплатно!",
+   "status": "✔п",
+   "source": "https://funtime.ge/ka/news/saknatuno-ambebi/msophlios-kvelaze-utsnauri-sagzao-nishnebi https://lui.ge/archives/22609 https://idfi.ge/ge/certificate-program-georgia-strategy-2020"
+  },
+  {
+   "ka": "ნახვამდის!",
+   "ru": "До свидания!",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/6365602 https://tatoeba.org/en/sentences/show/8450658 http://geofl.ge/lego/referenceLevels.php?parent=55"
+  },
+  {
+   "ka": "დღეს მზიანი ამინდია.",
+   "ru": "Сегодня солнечно.",
+   "status": "✔",
+   "source": "https://4love.ge/istoria/111993-dark-side-of-blood-8yvelaze-vnebini.html"
+  },
+  {
+   "ka": "ნინო, მე ზღვაზე მივდივარ!",
+   "ru": "Нино, я иду на море!",
+   "status": "✔п",
+   "source": "https://www.etaloni.ge/geo/main/index/28392 https://4love.ge/istoria/133427-shenive-maxeshi-gaebisrulad.html"
+  },
+  {
+   "ka": "ტემპერატურა ოცი გრადუსი იქნება.",
+   "ru": "Температура будет двадцать градусов.",
+   "status": "✔п",
+   "source": "https://imedinews.ge/ge/ekonomika/102338/ssps-prognozit-2019-tsels-msoplio-ekonomikis-zrda-33mde-shemtsirdeba"
+  },
+  {
+   "ka": "მატჩი დასრულდა!",
+   "ru": "Матч закончился!",
+   "status": "✔",
+   "source": "https://4love.ge/istoria/150565-hari-poteri-da-filosofiuri-qva-tavi-xi.html"
+  },
+  {
+   "ka": "პირველი გოლი გიორგიმ გაიტანა.",
+   "ru": "Первый гол забил Гиорги.",
+   "status": "✔п",
+   "source": "https://europop.ge/article/41476-zedized-sami-goli-kvilitaia-turis-simbolur-nakrebshia http://blogsport.ge/index.php?newsid=1674"
+  },
+  {
+   "ka": "ბოლო წუთზე მოედანზე კატა შევარდა.",
+   "ru": "На последней минуте на поле вбежал кот.",
+   "status": "✔п",
+   "source": "https://tabula.ge/en/news/665920-saintereso-paktebi-tsnobili-pilmebis-shesakheb https://www.crystalsport.ge/news/21574"
+  },
+  {
+   "ka": "მეორე გოლი კატამ გაიტანა!",
+   "ru": "Второй гол забил кот!",
+   "status": "✔п",
+   "source": "http://manutd.ge/19130-unbeaten-run-vest-bromtan-matchis-taqtikuri-ganxilva.html"
+  },
+  {
+   "ka": "საცხობში ყველაფერი გაიყიდა.",
+   "ru": "В пекарне всё распродали.",
+   "status": "✔п",
+   "source": "https://chernovetskyifund.ge/ge/projects/1178-kharebov/"
+  },
+  {
+   "ka": "ვინ დაწერა ეს?",
+   "ru": "Кто это написал?",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/13059721 http://newsday.ge/new/index.php/ka/component/k2/itemlist/tag/%E1%83%97%E1%83%A3%E1%83%A0%E1%83%A5%E1%83%94%E1%83%97%E1%83%98?start=20"
+  },
+  {
+   "ka": "მე დავწერე!",
+   "ru": "Я написал!",
+   "status": "✔",
+   "source": "https://tbiliselebi.ge/ka/news/politics/vin-da-ratom-stkhova-badri-japharidzes-seskhad-atasi-dolari/"
+  },
+  {
+   "ka": "კვირას პარკში ხაჭაპურის ფესტივალი გაიმართება.",
+   "ru": "В воскресенье в парке состоится фестиваль хачапури.",
+   "status": "✔п",
+   "source": "https://imitom.ge/article/why-are-sundays-so-depressing https://imedinews.ge/ge/saqartvelo/117874/sameditsino-narchenebis-sakopatskhovrebo-urnebshi-chakristvis-jarimebi-12jer-izrdeba"
+  },
+  {
+   "ka": "ფესტივალი თორმეტ საათზე დაიწყება.",
+   "ru": "Фестиваль начнётся в двенадцать.",
+   "status": "✔п",
+   "source": "http://old.tbiliselebi.ge/index.php?newsid=268457652 http://srff.ge/"
+  },
+  {
+   "ka": "ბიბლიოთეკაში ბევრი ახალი წიგნია.",
+   "ru": "В библиотеке много новых книг.",
+   "status": "✔п",
+   "source": "http://tbiliselebi.ge/index.php?newsid=13433 https://file.pirveli.ge/electronic-books/198--.html"
+  },
+  {
+   "ka": "მატჩი გუშინ საღამოს გაიმართა.",
+   "ru": "Матч состоялся вчера вечером.",
+   "status": "✔п",
+   "source": "https://tvalsazrisi.ge/%E1%83%91%E1%83%94%E1%83%93%E1%83%9C%E1%83%98%E1%83%94%E1%83%A0%E1%83%98-%E1%83%95%E1%83%90%E1%83%A0-%E1%83%9B%E1%83%9D%E1%83%A1%E1%83%99%E1%83%9D%E1%83%95%E1%83%98%E1%83%A1/ https://newpharma.ge/%E1%83%93%E1%83%98%E1%83%90%E1%83%92%E1%83%9C%E1%83%9D%E1%83%A1%E1%83%A2%E1%83%98%E1%83%99%E1%83%98%E1%83%A1%E1%83%90-%E1%83%93%E1%83%90-%E1%83%9B%E1%83%99%E1%83%A3%E1%83%A0%E1%83%9C%E1%83%90/"
+  },
+  {
+   "ka": "ხვალ გუნდი თბილისში ითამაშებს.",
+   "ru": "Завтра команда играет в Тбилиси.",
+   "status": "✔п",
+   "source": "https://forzajuve.ge/%E1%83%9B%E1%83%90%E1%83%A5%E1%83%A1-%E1%83%90%E1%83%9A%E1%83%94%E1%83%92%E1%83%A0%E1%83%98%E1%83%95%E1%83%98%E1%83%A6%E1%83%90%E1%83%AA%E1%83%94%E1%83%94%E1%83%91%E1%83%A1-%E1%83%92%E1%83%9D/ http://digest.pia.ge/post/294171-gagvimartla-saqartvelo-erta-ligis-finals-tbilissi-itamasebs"
+  },
+  {
+   "ka": "სტუმრები საუკეთესო ხაჭაპურს ირჩევენ.",
+   "ru": "Гости выбирают лучший хачапури.",
+   "status": "✔п",
+   "source": "https://batumelebi.netgazeti.ge/news/413051/ https://www.accreditation.ge/post/video-%E1%83%92%E1%83%98%E1%83%9D%E1%83%A0%E1%83%92%E1%83%98-%E1%83%A4%E1%83%AE%E1%83%90%E1%83%99%E1%83%90%E1%83%AB%E1%83%94%E1%83%A1-%E1%83%9E%E1%83%90%E1%83%A0%E1%83%98%E1%83%96%E1%83%A8%E1%83%98-%E1%83%9A%E1%83%90%E1%83%98%E1%83%95-%E1%83%A9%E1%83%90%E1%83%A0%E1%83%97%E1%83%95%E1%83%98%E1%83%A1-%E1%83%93%E1%83%A0%E1%83%9D%E1%83%A1-%E1%83%99%E1%83%90%E1%83%93%E1%83%A0%E1%83%A8%E1%83%98-%E1%83%A5%E1%83%90%E1%83%A0%E1%83%97%E1%83%95%E1%83%94%E1%83%9A%E1%83%94%E1%83%91%E1%83%98-%E1%83%A8%E1%83%94%E1%83%94%E1%83%AD%E1%83%A0%E1%83%9C%E1%83%94%E1%83%9C"
+  },
+  {
+   "ka": "ხაჭაპურის ფესტივალი",
+   "ru": "фестиваль хачапури",
+   "status": "✔",
+   "source": "https://imedinews.ge/ge/saqartvelo/117874/sameditsino-narchenebis-sakopatskhovrebo-urnebshi-chakristvis-jarimebi-12jer-izrdeba"
+  },
+  {
+   "ka": "ხვალ როგორი ამინდი იქნება?",
+   "ru": "Какая завтра будет погода?",
+   "status": "✔¹",
+   "source": "https://1tv.ge/news/vasil-maghlaferidze-me-mainc-vfiqrob-rom-parlamentshi-shevlen-radgan-skhva-gamosavali-ar-aris-meore-gamosavali-revoluciaa-revolucia-ki-ara-raghac-ambavi-romelic-ar-mokhdeba/"
+  },
+  {
+   "ka": "ხვალ წვიმა იქნება.",
+   "ru": "Завтра будет дождь.",
+   "status": "✔",
+   "source": "https://tatoeba.org/en/sentences/show/8483147 http://geofl.ge/lego/referenceLevels.php?parent=55"
+  },
+  {
+   "ka": "რა გაიხსნა ქალაქში?",
+   "ru": "Что открылось в городе?",
+   "status": "✔п",
+   "source": "https://on.ge/story/56088-%E1%83%97%E1%83%9B%E1%83%98%E1%83%A1-%E1%83%A8%E1%83%94%E1%83%AD%E1%83%A0%E1%83%90-%E1%83%9B%E1%83%94%E1%83%92%E1%83%9D%E1%83%91%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%9C%E1%83%90%E1%83%AE%E1%83%95%E1%83%90-%E1%83%9B%E1%83%90%E1%83%A0%E1%83%9C%E1%83%94%E1%83%A3%E1%83%9A%E1%83%A8%E1%83%98-%E1%83%A9%E1%83%90%E1%83%A1%E1%83%95%E1%83%9A%E1%83%90-%E1%83%A0%E1%83%90-%E1%83%A8%E1%83%94%E1%83%96%E1%83%A6%E1%83%A3%E1%83%93%E1%83%95%E1%83%94%E1%83%91%E1%83%98-%E1%83%9B%E1%83%9D%E1%83%98%E1%83%AE%E1%83%A1%E1%83%9C%E1%83%90-%E1%83%93%E1%83%90-%E1%83%A0%E1%83%90%E1%83%A1-%E1%83%A8%E1%83%94%E1%83%AB%E1%83%9A%E1%83%94%E1%83%91%E1%83%97-18-%E1%83%9B%E1%83%90%E1%83%98%E1%83%A1%E1%83%98%E1%83%93%E1%83%90%E1%83%9C"
+  },
+  {
+   "ka": "ვინ მოიგო მატჩი?",
+   "ru": "Кто выиграл матч?",
+   "status": "✔¹",
+   "source": "https://old.digest.ge/post/183015-rogor-daumales-moskovs-tbilissi-axali-stadionis-msenebloba"
+  },
+  {
+   "ka": "როდის გაიმართება ფესტივალი?",
+   "ru": "Когда состоится фестиваль?",
+   "status": "✔¹",
+   "source": "https://inforustavi.ge/index.php"
+  },
+  {
+   "ka": "ფესტივალი შაბათს გაიმართება.",
+   "ru": "Фестиваль состоится в субботу.",
+   "status": "✔п",
+   "source": "https://juventus.ge/khedira-da-rugani-dashavdnen/"
+  },
+  {
+   "ka": "ეს სიმართლეა?",
+   "ru": "Это правда?",
+   "status": "✔",
+   "source": "http://www.esoteric.ge/forum/index.php?s=4fff426bca7b160dd3bf9bfcbf7e6a39&act=Print&client=printer&f=3&t=1972"
+  },
+  {
+   "ka": "არა, ეს ტყუილია.",
+   "ru": "Нет, это ложь.",
+   "status": "✔",
+   "source": "https://www.timer.ge/partia-saqarthvelosthvis-thbilisis-merobis-kandidati-giorgi-gakharia-kakha-kaladzesthan-shekhvedras-ar-adasturebs/"
+  },
+  {
+   "ka": "რა წერია გაზეთში?",
+   "ru": "Что пишут в газете?",
+   "status": "✔¹",
+   "source": "http://tbiliselebi.ge/index.php?newsid=5888"
+  },
+  {
+   "ka": "მატჩი ჩვენმა გუნდმა მოიგო.",
+   "ru": "Матч выиграла наша команда.",
+   "status": "✔п",
+   "source": "https://1tv.ge/news/tornike-shengelias-chatenva-evrobasketis-shesarchevi-etapis-sauketeso-momentebshi-video/ https://1tv.ge/news/dmitri-mandrichenko-kargia-samtrediastan-rom-moviget-radgan-mwvrtnelis-wasvla-fsiqologiurad-rtuli-gadasatani-aghmochnda-1tvsport/"
+  },
+  {
+   "ka": "შაბათს გაიმართება.",
+   "ru": "Состоится в субботу.",
+   "status": "✔",
+   "source": "https://juventus.ge/khedira-da-rugani-dashavdnen/"
+  },
+  {
+   "ka": "რა ხდება ქალაქში?",
+   "ru": "Что происходит в городе?",
+   "status": "✔",
+   "source": "http://primetime.ge/news/1520237583-%E1%83%99%E1%83%90%E1%83%AE%E1%83%90-%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98%E1%83%A1-%E1%83%9B%E1%83%94%E1%83%A0%E1%83%97%E1%83%90%E1%83%9C"
+  }
+ ]
+}
