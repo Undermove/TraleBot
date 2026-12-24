@@ -1404,7 +1404,7 @@ function talkReview(stage, answers, chat, { again, bank, final }) {
     const good = cards.slice(1).filter(c => c.classList.contains('ok')).length
     // В финале — итог модуля: сколько всего знаешь и сколько ответов Нино без ошибок
     const fin = final ? $(`<div class="card end diploma"><span class="eyebrow">модуль «Мой день» пройден</span>
-      <p class="soft">Ты ответил Нино на ${answers.length} вопросов по-грузински, ${good} — без единой ошибки.</p>${bankEl(bank)}</div>`) : bank ? $(bankEl(bank)) : null
+      <p class="soft">Ты ответил Нино на ${answers.length} вопросов по-грузински${good ? `, ${good} — без единой ошибки` : ''}.</p>${bankEl(bank)}</div>`) : bank ? $(bankEl(bank)) : null
     const row = $(`<div class="cta-row pin"><button class="cta ghost again">Ещё раз</button><button class="cta nx" id="level-next">Дальше</button></div>`)
     row.querySelector('.again').onclick = () => { fx.pick(); again() }
     row.querySelector('.nx').onclick = () => { fx.pick(); doneFn() }
@@ -1455,7 +1455,7 @@ function review(text) {
     cards.push($(`<div class="rv ${kind}"><div class="src" lang="ka">${out.join(' ')}.</div><div class="ru">${ru.join(' ')}</div>
       <div class="note">${kind === 'ok' ? 'Всё верно.' : kind === 'unk' ? 'Не нашёл, что ты делаешь. Добавь действие: ვსვამ, მივდივარ…' : fixes.join('<br>')}</div></div>`))
   }
-  cards.unshift($(`<div class="coach"><b>Разбор</b><span>${good} из ${sentences.length} без ошибок.${topics.size ? ` Стоит повторить: ${[...topics].map(t => TOPIC_LESSON[t]).join(', ')}.` : ' Ты рассказал про своё утро по-грузински.'}</span></div>`))
+  cards.unshift($(`<div class="coach"><b>Разбор</b><span>${good ? `${good} из ${sentences.length} без ошибок.` : 'Посмотри, как ответить, и попробуй ещё раз.'}${topics.size ? ` Стоит повторить: ${[...topics].map(t => TOPIC_LESSON[t]).join(', ')}.` : good ? ' Ты рассказал про своё утро по-грузински.' : ''}</span></div>`))
   return cards
 }
 

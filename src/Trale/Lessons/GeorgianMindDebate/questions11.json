@@ -1,0 +1,88 @@
+{
+  "lesson_id": "mind-debate-11",
+  "title": "Суд идёт — მოსამართლე",
+  "lexicon": [
+    {
+      "lemma": "მოსამართლე",
+      "ru": "судья"
+    },
+    {
+      "lemma": "მოწმე",
+      "ru": "свидетель"
+    },
+    {
+      "lemma": "ადვოკატი",
+      "ru": "адвокат"
+    },
+    {
+      "lemma": "მტკიცებულება",
+      "ru": "улика"
+    }
+  ],
+  "questions": [
+    {
+      "id": "minddebate11_q01",
+      "lemma": "მოსამართლე",
+      "question": "Что значит «მოსამართლე»?",
+      "options": [
+        "адвокат",
+        "улика",
+        "судья"
+      ],
+      "answer_index": 2,
+      "explanation": "«მოსამართლე» (мосамартлэ) — судья.",
+      "tags": [
+        "mind-debate"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "minddebate11_q02",
+      "lemma": "მოწმე",
+      "question": "Как сказать «свидетель»?",
+      "options": [
+        "მოსამართლე",
+        "მოწმე",
+        "ადვოკატი"
+      ],
+      "answer_index": 1,
+      "explanation": "«свидетель» — «მოწმე» (моц’мэ).",
+      "tags": [
+        "mind-debate"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "minddebate11_q03",
+      "lemma": "ადვოკატი",
+      "question": "Что значит «ადვოკატი»?",
+      "options": [
+        "судья",
+        "улика",
+        "адвокат"
+      ],
+      "answer_index": 2,
+      "explanation": "«ადვოკატი» (адвок’ат’и) — адвокат.",
+      "tags": [
+        "mind-debate"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "minddebate11_q04",
+      "lemma": "მტკიცებულება",
+      "question": "Как сказать «улика»?",
+      "options": [
+        "მტკიცებულება",
+        "მოსამართლე",
+        "მოწმე"
+      ],
+      "answer_index": 0,
+      "explanation": "«улика» — «მტკიცებულება» (мт’к’ицэбулэба).",
+      "tags": [
+        "mind-debate"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

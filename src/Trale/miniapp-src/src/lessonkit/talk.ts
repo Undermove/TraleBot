@@ -3,6 +3,9 @@ import { kbd as makeKbd } from './keyboard'
 /* Финал модуля (урок 15): Нино спрашивает, ученик отвечает плитками (с ловушками) или пишет сам; в конце —
    разбор по одной фразе и диплом «Теперь умею». Без «жизней»: ошибки видны только в разборе. */
 
+/** Верных ответов нет: ни «0 из 5», ни похвалы. */
+const ZERO = 'Посмотри, как ответить, и попробуй ещё раз.'
+
 export function installTalk(k) {
   const { $, shuffle, cyr, fx, haptic, later, tip, untip, unghost, ghost, draggable, liveChat, fill, tone, runGame, bankEl, countUp, confetti } = k
   const say = key => k.say(key)
@@ -33,7 +36,7 @@ export function installTalk(k) {
         <div class="note">${kind === 'ok' ? (unkNote ? `Ошибок по правилам нет. ${unkNote}` : 'Всё верно.') : kind === 'unk' ? (words.length < 2 ? 'Ответь целой фразой: что и что делаешь.' : (verbsHint ?? 'Не хватает слова-действия.')) : fixes.join('<br>')}</div></div>`))
     }
     const again = [...topics].map(t => TOPIC[t]).filter(Boolean)
-    cards.unshift($(`<div class="coach"><b>Разбор</b><span>${good} из ${sentences.length} без ошибок.${again.length ? ` Стоит повторить: ${again.join(', ')}.` : ` ${praise}`}</span></div>`))
+    cards.unshift($(`<div class="coach"><b>Разбор</b><span>${good ? `${good} из ${sentences.length} без ошибок.` : ZERO}${again.length ? ` Стоит повторить: ${again.join(', ')}.` : good ? ` ${praise}` : ''}</span></div>`))
     return cards
   }
 
@@ -111,7 +114,7 @@ export function installTalk(k) {
       const good = cards.slice(1).filter(c => c.classList.contains('ok')).length
       // В финале — итог модуля: сколько всего знаешь и сколько ответов Нино без ошибок
       const fin = final ? $(`<div class="card end diploma"><span class="eyebrow">модуль «${k.name}» пройден</span>
-        <p class="soft">Ты ответил Нино на ${answers.length} вопросов, ${good} — без единой ошибки.</p>${bank ? bankEl(bank) : ''}
+        <p class="soft">Ты ответил Нино на ${answers.length} вопросов${good ? `, ${good} — без единой ошибки` : ''}.</p>${bank ? bankEl(bank) : ''}
         <div class="can"><b>Теперь умею</b>${can.map(c => `<span>${c}</span>`).join('')}</div></div>`) : bank ? $(bankEl(bank)) : null
       const row = $(`<div class="cta-row pin"><button class="cta ghost again">Ещё раз</button><button class="cta nx" id="level-next">Дальше</button></div>`)
       row.querySelector('.again').onclick = () => { fx.pick(); again() }

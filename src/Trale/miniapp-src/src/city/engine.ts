@@ -1630,7 +1630,7 @@ function review(text) {
     cards.push($(`<div class="rv ${kind}"><div class="src" lang="ka">${out.join(' ')}.</div><div class="ru">${ru.join(' ')}</div>
       <div class="note">${kind === 'ok' ? 'Всё верно.' : kind === 'unk' ? (words.length < 2 ? 'Ответь целой фразой: что и что делаешь.' : 'Не хватает слова-действия: ვარ, მივდივარ, მოვდივარ…') : fixes.join('<br>')}</div></div>`))
   }
-  cards.unshift($(`<div class="coach"><b>Разбор</b><span>${good} из ${sentences.length} без ошибок.${topics.size ? ` Стоит повторить: ${[...topics].map(t => TOPIC_LESSON[t]).join(', ')}.` : ' Ты рассказал Нино, где ты и куда едешь.'}</span></div>`))
+  cards.unshift($(`<div class="coach"><b>Разбор</b><span>${good ? `${good} из ${sentences.length} без ошибок.` : 'Посмотри, как ответить, и попробуй ещё раз.'}${topics.size ? ` Стоит повторить: ${[...topics].map(t => TOPIC_LESSON[t]).join(', ')}.` : good ? ' Ты рассказал Нино, где ты и куда едешь.' : ''}</span></div>`))
   return cards
 }
 
@@ -1716,7 +1716,7 @@ function talkReview(stage, answers, chat, { again, bank, final, modName, can }) 
     const good = cards.slice(1).filter(c => c.classList.contains('ok')).length
     // В финале — итог модуля: сколько всего знаешь и сколько ответов Нино без ошибок
     const fin = final ? $(`<div class="card end diploma"><span class="eyebrow">модуль «${modName}» пройден</span>
-      <p class="soft">Ты ответил Нино на ${answers.length} вопросов, ${good} — без единой ошибки.</p>${bankEl(bank)}
+      <p class="soft">Ты ответил Нино на ${answers.length} вопросов${good ? `, ${good} — без единой ошибки` : ''}.</p>${bankEl(bank)}
       <div class="can"><b>Теперь умею</b>${can.map(c => `<span>${c}</span>`).join('')}</div></div>`) : bank ? $(bankEl(bank)) : null
     const row = $(`<div class="cta-row pin"><button class="cta ghost again">Ещё раз</button><button class="cta nx" id="level-next">Дальше</button></div>`)
     row.querySelector('.again').onclick = () => { fx.pick(); again() }
