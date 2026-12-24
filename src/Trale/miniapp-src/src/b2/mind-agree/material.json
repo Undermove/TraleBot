@@ -1,0 +1,773 @@
+{
+ "from": "_plans/b2/step-3.md, раздел 1.11 (mind-agree); вердикты — _plans/b2/ka-check/step-3.tsv (все OK). Снимок таблицы без правок.",
+ "rows": [
+  {
+   "ka": "ჩემი აზრით",
+   "ru": "по-моему",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8493716 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 7385) ; OPUS OpenSubtitles v2024 ka, строка 11954"
+  },
+  {
+   "ka": "შენი აზრით?",
+   "ru": "а по-твоему?",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/13298857 ; OPUS OpenSubtitles v2024 ka, строка 32505 ; OPUS TED ka, строка 13533"
+  },
+  {
+   "ka": "რას ფიქრობ?",
+   "ru": "что думаешь?",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8460436 ; origin/main:src/Trale/miniapp-src/src/a2/past-who/material.json ; OPUS OpenSubtitles v2024 ka, строка 6187"
+  },
+  {
+   "ka": "გეთანხმები",
+   "ru": "согласен с тобой",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/7749538 ; OPUS OpenSubtitles v2024 ka, строка 225895 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "არ გეთანხმები",
+   "ru": "не согласен с тобой",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/7749538 ; OPUS OpenSubtitles v2024 ka, строка 225895 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "სრულიად გეთანხმები",
+   "ru": "полностью с тобой согласен",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8450312 ; OPUS OpenSubtitles v2024 ka, строка 44602 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "მეც ასე ვფიქრობ",
+   "ru": "я тоже так думаю",
+   "status": "✔",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 8287) ; OPUS OpenSubtitles v2024 ka, строка 66646 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "მართალი ხარ, მაგრამ",
+   "ru": "ты прав, но",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "მართალია, მაგრამ",
+   "ru": "это верно, но",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 38059 ; OPUS TED ka, строка 5521 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "მესმის, მაგრამ",
+   "ru": "понимаю, но",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8475428 ; OPUS OpenSubtitles v2024 ka, строка 10434 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "არ ვარ დარწმუნებული",
+   "ru": "я не уверен",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8487139 ; OPUS OpenSubtitles v2024 ka, строка 1612 ; OPUS TED ka, строка 1251"
+  },
+  {
+   "ka": "მე ასე არ ვფიქრობ",
+   "ru": "я так не думаю",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 11140 ; OPUS TED ka, строка 19267 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "შეიძლება მართალი ხარ",
+   "ru": "может, ты и прав",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 33649 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "მგონი, ცდები",
+   "ru": "кажется, ты ошибаешься",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "პირიქით",
+   "ru": "наоборот",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8470243 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 10760) ; OPUS OpenSubtitles v2024 ka, строка 40526"
+  },
+  {
+   "ka": "სიმართლე გითხრა",
+   "ru": "честно говоря",
+   "status": "✔",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 11086) ; OPUS OpenSubtitles v2024 ka, строка 235640 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ეს მირჩევნია",
+   "ru": "я предпочитаю это",
+   "status": "✔",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 7403) ; OPUS OpenSubtitles v2024 ka, строка 239885 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ასე ჯობია",
+   "ru": "так лучше",
+   "status": "✔",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 7401) ; OPUS OpenSubtitles v2024 ka, строка 58735 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "დამიჯერე, ეს ჯობია",
+   "ru": "поверь, это лучше",
+   "status": "✔¹",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 7405)"
+  },
+  {
+   "ka": "კარგი იდეაა",
+   "ru": "хорошая идея",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8515980 ; OPUS OpenSubtitles v2024 ka, строка 227344 ; OPUS TED ka, строка 10719"
+  },
+  {
+   "ka": "ორივე მომწონს",
+   "ru": "мне нравятся оба",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "შევთანხმდით!",
+   "ru": "договорились!",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8459953 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 6199) ; OPUS OpenSubtitles v2024 ka, строка 9280"
+  },
+  {
+   "ka": "ერთი წუთით",
+   "ru": "одну минуту",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8511204 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 2593) ; OPUS OpenSubtitles v2024 ka, строка 4164"
+  },
+  {
+   "ka": "მაპატიე",
+   "ru": "прости",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8468036 ; OPUS OpenSubtitles v2024 ka, строка 41076 ; OPUS TED ka, строка 5844"
+  },
+  {
+   "ka": "გეთანხმები, მაგრამ",
+   "ru": "согласен, но",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "სისულელეა!",
+   "ru": "ерунда!",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8450305 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 13939) ; OPUS OpenSubtitles v2024 ka, строка 2454"
+  },
+  {
+   "ka": "ტყუილია!",
+   "ru": "неправда!",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 211204 ; OPUS TED ka, строка 6618 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ცუდი იდეაა!",
+   "ru": "плохая идея!",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 217848 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "შენ ცდები!",
+   "ru": "ты ошибаешься!",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 299675 ; OPUS TED ka, строка 6285 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "გაჩუმდი!",
+   "ru": "замолчи!",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8463982 ; OPUS OpenSubtitles v2024 ka, строка 235951 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "საშინელია!",
+   "ru": "ужас!",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 228586 ; OPUS TED ka, строка 14263 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ზღვა უკეთესია, ვიდრე მთა",
+   "ru": "море лучше, чем горы",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039"
+  },
+  {
+   "ka": "კატა უფრო ჭკვიანია, ვიდრე ძაღლი",
+   "ru": "кошка умнее собаки",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039"
+  },
+  {
+   "ka": "ძაღლი უფრო ერთგულია, ვიდრე კატა",
+   "ru": "собака вернее кошки",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039"
+  },
+  {
+   "ka": "ხინკალი უფრო გემრიელია, ვიდრე ხაჭაპური",
+   "ru": "хинкали вкуснее, чем хачапури",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039"
+  },
+  {
+   "ka": "ზღვაზე ბევრი ხალხია",
+   "ru": "на море много народу",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "მთაში სუფთა ჰაერია",
+   "ru": "в горах чистый воздух",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/12407340"
+  },
+  {
+   "ka": "მთაში ცივა",
+   "ru": "в горах холодно",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "სოფელში მოსაწყენია",
+   "ru": "в деревне скучно",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "ქალაქში ხმაურია",
+   "ru": "в городе шумно",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "ჩაი მირჩევნია",
+   "ru": "я предпочитаю чай",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ზღვა მირჩევნია",
+   "ru": "я предпочитаю море",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "მართალია, ზღვა ლამაზია, მაგრამ იქ ბევრი ხალხია",
+   "ru": "верно, море красивое, но там много народу",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); მართალია, …, მაგრამ …: geofl.ge B1"
+  },
+  {
+   "ka": "მართალია, ხინკალი გემრიელია, მაგრამ ხაჭაპური მირჩევნია",
+   "ru": "верно, хинкали вкусные, но я предпочитаю хачапури",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); მართალია, …, მაგრამ …: geofl.ge B1"
+  },
+  {
+   "ka": "მართალი ხარ, მაგრამ ძაღლი უფრო ერთგულია",
+   "ru": "ты прав, но собака вернее",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); …, მაგრამ …: geofl.ge B1; NLLB «მართალი ხარ, მაგრამ …», «გეთანხმები, მაგრამ …»"
+  },
+  {
+   "ka": "მართალია, კატა ჭკვიანია, მაგრამ ძაღლი უფრო ერთგულია",
+   "ru": "верно, кошка умная, но собака вернее",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); მართალია, …, მაგრამ …: geofl.ge B1"
+  },
+  {
+   "ka": "მესმის, მაგრამ ზღვა მირჩევნია",
+   "ru": "понимаю, но я предпочитаю море",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); …, მაგრამ …: geofl.ge B1; NLLB «მართალი ხარ, მაგრამ …», «გეთანხმები, მაგრამ …»"
+  },
+  {
+   "ka": "მართალია, ავტობუსი იაფია, მაგრამ მატარებელი უფრო სწრაფია",
+   "ru": "верно, автобус дешёвый, но поезд быстрее",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); მართალია, …, მაგრამ …: geofl.ge B1"
+  },
+  {
+   "ka": "მართალია, სოფელში მოსაწყენია, მაგრამ იქ სუფთა ჰაერია",
+   "ru": "верно, в деревне скучно, но там чистый воздух",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); მართალია, …, მაგრამ …: geofl.ge B1"
+  },
+  {
+   "ka": "პირიქით, სოფელში ძალიან საინტერესოა",
+   "ru": "наоборот, в деревне очень интересно",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); სოფელში მოსაწყენია — тот же порядок; საინტერესოა: курс"
+  },
+  {
+   "ka": "არ გეთანხმები, კატა უფრო ჭკვიანია",
+   "ru": "не согласен, кошка умнее",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უფრო + признак: OS 90407 (NLLB), city-compare (origin/main)"
+  },
+  {
+   "ka": "გეთანხმები, აქ ძალიან ცხელა",
+   "ru": "согласен, здесь очень жарко",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/7749538"
+  },
+  {
+   "ka": "სიმართლე გითხრა, არ მომწონს",
+   "ru": "честно говоря, мне не нравится",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); geofl.ge B2"
+  },
+  {
+   "ka": "ჩემი აზრით, ეს კარგი იდეაა",
+   "ru": "по-моему, это хорошая идея",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8493716"
+  },
+  {
+   "ka": "არ ვარ დარწმუნებული, რომ ეს კარგი იდეაა",
+   "ru": "я не уверен, что это хорошая идея",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8460280"
+  },
+  {
+   "ka": "შეიძლება მართალი ხარ, მაგრამ მატარებელი უფრო სწრაფია",
+   "ru": "может, ты и прав, но поезд быстрее",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); …, მაგრამ …: geofl.ge B1; NLLB «მართალი ხარ, მაგრამ …», «გეთანხმები, მაგრამ …»"
+  },
+  {
+   "ka": "რესტორანი",
+   "ru": "ресторан (ловушка-плитка)",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8477188 ; origin/main:src/Trale/Lessons/GeorgianPostpositions/questions6.json ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 467)"
+  },
+  {
+   "ka": "ჩემი აზრით, ძაღლი უკეთესია, ვიდრე კატა.",
+   "ru": "По-моему, собака лучше кошки.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039"
+  },
+  {
+   "ka": "რა? არ გეთანხმები!",
+   "ru": "Что? Не согласен!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/7749538"
+  },
+  {
+   "ka": "ძაღლი ძალიან ერთგულია.",
+   "ru": "Собака очень верная.",
+   "status": "✔¹",
+   "source": "OPUS TED ka, строка 8844"
+  },
+  {
+   "ka": "კატა უფრო ჭკვიანია!",
+   "ru": "Кошка умнее!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უფრო + признак: OS 90407 (NLLB), city-compare (origin/main)"
+  },
+  {
+   "ka": "ბომბორა, შენი აზრით?",
+   "ru": "Бомбора, а по-твоему?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8493716"
+  },
+  {
+   "ka": "ორივე მომწონს.",
+   "ru": "Мне нравятся оба.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "კატა ჭკვიანია, ძაღლი კი ერთგულია.",
+   "ru": "Кошка умная, а собака верная.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X …, Y კი …: https://tatoeba.org/ka/sentences/show/8475548 ; https://tatoeba.org/ka/sentences/show/8953653"
+  },
+  {
+   "ka": "სრულიად გეთანხმები. კატა ჭკვიანია!",
+   "ru": "Полностью с тобой согласен. Кошка умная!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/7749538"
+  },
+  {
+   "ka": "ზაფხულში ზღვაზე წავიდეთ!",
+   "ru": "Летом поехали на море!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8482799 (давай сделаем) ; OS «სად წავიდეთ»"
+  },
+  {
+   "ka": "მართალია, ზღვა ლამაზია, მაგრამ იქ ბევრი ხალხია.",
+   "ru": "Верно, море красивое, но там много народу.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); მართალია, …, მაგრამ …: geofl.ge B1"
+  },
+  {
+   "ka": "მთაში წავიდეთ. იქ სუფთა ჰაერია.",
+   "ru": "Поехали в горы. Там чистый воздух.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8482799 (давай сделаем) ; OS «სად წავიდეთ»"
+  },
+  {
+   "ka": "მართალი ხარ, მაგრამ მთაში ცივა.",
+   "ru": "Ты права, но в горах холодно.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); …, მაგრამ …: geofl.ge B1; NLLB «მართალი ხარ, მაგრამ …», «გეთანხმები, მაგრამ …»"
+  },
+  {
+   "ka": "მე სახლი მირჩევნია.",
+   "ru": "А я предпочитаю дом.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X მირჩევნია: OS «კინო მირჩევნია» = I like movies better"
+  },
+  {
+   "ka": "რატომ?",
+   "ru": "Почему?",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8450631 ; origin/main:src/Trale/Lessons/GeorgianPronouns/questions4.json ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 9311)"
+  },
+  {
+   "ka": "სახლში თევზია.",
+   "ru": "Дома рыба.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379"
+  },
+  {
+   "ka": "კარგი. ჯერ მთაში წავალთ, მერე ზღვაზე.",
+   "ru": "Хорошо. Сначала поедем в горы, потом на море.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); ჯერ …, მერე …: OS 42607"
+  },
+  {
+   "ka": "სადილი მოვამზადე!",
+   "ru": "Я приготовил обед!",
+   "status": "✔¹",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 99073"
+  },
+  {
+   "ka": "მადლობა! რა არის ეს?",
+   "ru": "Спасибо! Что это?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379"
+  },
+  {
+   "ka": "ხინკალი. ჩემი აზრით, ძალიან გემრიელია.",
+   "ru": "Хинкали. По-моему, очень вкусно.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8493716"
+  },
+  {
+   "ka": "ერთი წუთით. ბომბორა, სიმართლე გითხრა, ცოტა მარილიანია.",
+   "ru": "Минуту. Бомбора, честно говоря, немного солоно.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); geofl.ge B2"
+  },
+  {
+   "ka": "მართლა?",
+   "ru": "Правда?",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8450641 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 6187) ; OPUS OpenSubtitles v2024 ka, строка 1931"
+  },
+  {
+   "ka": "კი, მაგრამ იდეა კარგია.",
+   "ru": "Да, но идея хорошая.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); …, მაგრამ …: geofl.ge B1; NLLB «მართალი ხარ, მაგრამ …», «გეთანხმები, მაგრამ …»"
+  },
+  {
+   "ka": "მართალი ხარ. ძალიან მარილიანია.",
+   "ru": "Ты права. Очень солоно.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379"
+  },
+  {
+   "ka": "მე თევზი მირჩევნია.",
+   "ru": "А я предпочитаю рыбу.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X მირჩევნია: OS «კინო მირჩევნია» = I like movies better"
+  },
+  {
+   "ka": "მაშინ რესტორანში წავიდეთ!",
+   "ru": "Тогда пойдём в ресторан!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8482799 (давай сделаем) ; OS «სად წავიდეთ»"
+  },
+  {
+   "ka": "საღამოს სად წავიდეთ?",
+   "ru": "Куда пойдём вечером?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8482799 (давай сделаем) ; OS «სად წავიდეთ»"
+  },
+  {
+   "ka": "ჩემი აზრით, რესტორანში. იქ ხინკალი გემრიელია.",
+   "ru": "По-моему, в ресторан. Там хинкали вкусные.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8493716"
+  },
+  {
+   "ka": "მართალია, გემრიელია, მაგრამ ძვირია.",
+   "ru": "Верно, вкусно, но дорого.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); მართალია, …, მაგრამ …: geofl.ge B1"
+  },
+  {
+   "ka": "მე თევზი მინდა.",
+   "ru": "А я хочу рыбу.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "კაფეში წავიდეთ. იქ ხაჭაპური უფრო იაფია.",
+   "ru": "Пойдём в кафе. Там хачапури дешевле.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უფრო + признак: OS 90407 (NLLB), city-compare (origin/main)"
+  },
+  {
+   "ka": "არ ვარ დარწმუნებული. კაფეში ბევრი ხალხია.",
+   "ru": "Я не уверен. В кафе много народу.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8460280"
+  },
+  {
+   "ka": "მაშინ სახლში მოვამზადოთ.",
+   "ru": "Тогда приготовим дома.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "კარგი იდეაა! მე ხინკალს მოვამზადებ.",
+   "ru": "Хорошая идея! Я приготовлю хинкали.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); таблица глагола в verbs.json, порядок слов как T8478616"
+  },
+  {
+   "ka": "მე კი ხაჭაპურს.",
+   "ru": "А я — хачапури.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X …, Y კი …: https://tatoeba.org/ka/sentences/show/8475548 ; https://tatoeba.org/ka/sentences/show/8953653"
+  },
+  {
+   "ka": "მე კი თევზს შევჭამ!",
+   "ru": "А я съем рыбу!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X …, Y კი …: https://tatoeba.org/ka/sentences/show/8475548 ; https://tatoeba.org/ka/sentences/show/8953653"
+  },
+  {
+   "ka": "ნინო, რას ფიქრობ? ჩაი თუ ყავა?",
+   "ru": "Нино, что думаешь? Чай или кофе?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X თუ Y?: geofl.ge «ჩაი თუ ყავა?»"
+  },
+  {
+   "ka": "ჩაი მირჩევნია.",
+   "ru": "Я предпочитаю чай.",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "არ გეთანხმები. დილით ყავა უკეთესია.",
+   "ru": "Не согласен. Утром лучше кофе.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/7749538"
+  },
+  {
+   "ka": "მართალია, დილით ყავა კარგია, მაგრამ საღამოს ჩაი ჯობია.",
+   "ru": "Верно, утром кофе хорош, но вечером лучше чай.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); მართალია, …, მაგრამ …: geofl.ge B1"
+  },
+  {
+   "ka": "საღამოს? შეიძლება მართალი ხარ.",
+   "ru": "Вечером? Может, ты и права.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379"
+  },
+  {
+   "ka": "პირიქით! დილით თევზი ჯობია.",
+   "ru": "Наоборот! Утром лучше рыба.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); geofl.ge «დამიჯერე, ეს ჯობია»"
+  },
+  {
+   "ka": "საღამოს?",
+   "ru": "А вечером?",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8978292 ; origin/main:src/Trale/Lessons/GeorgianFutureTense/questions4.json ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 1336)"
+  },
+  {
+   "ka": "საღამოს ორი თევზი!",
+   "ru": "Вечером — две рыбы!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "კარგი, შევთანხმდით. ბომბორას ყავა, მე ჩაი, კატას კი თევზი.",
+   "ru": "Ладно, договорились. Бомборе кофе, мне чай, а коту рыба.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X …, Y კი …: https://tatoeba.org/ka/sentences/show/8475548 ; https://tatoeba.org/ka/sentences/show/8953653"
+  },
+  {
+   "ka": "გამარჯობა, ბომბორა!",
+   "ru": "Привет, Бомбора!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "ვიცი, რომ ზღვა გიყვარს.",
+   "ru": "Я знаю, что ты любишь море.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/9081122"
+  },
+  {
+   "ka": "მართალია, ზღვა ლამაზია, მაგრამ ზაფხულში იქ ძალიან ცხელა.",
+   "ru": "Верно, море красивое, но летом там очень жарко.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); მართალია, …, მაგრამ …: geofl.ge B1"
+  },
+  {
+   "ka": "ჩემი აზრით, მთაში უკეთესია.",
+   "ru": "По-моему, в горах лучше.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8493716"
+  },
+  {
+   "ka": "იქ სუფთა ჰაერია და ხმაური არ არის.",
+   "ru": "Там чистый воздух и нет шума.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/12407340"
+  },
+  {
+   "ka": "კატა არ მეთანხმება.",
+   "ru": "Кот со мной не согласен.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "ის ფიქრობს, რომ მთაში თევზი არ არის.",
+   "ru": "Он думает, что в горах нет рыбы.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/13704439"
+  },
+  {
+   "ka": "შენ რას ფიქრობ?",
+   "ru": "А ты что думаешь?",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 34464 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ზღვა თუ მთა?",
+   "ru": "море или горы?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X თუ Y?: geofl.ge «ჩაი თუ ყავა?»"
+  },
+  {
+   "ka": "კატა თუ ძაღლი?",
+   "ru": "кошка или собака?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X თუ Y?: geofl.ge «ჩაი თუ ყავა?»"
+  },
+  {
+   "ka": "ხინკალი თუ ხაჭაპური?",
+   "ru": "хинкали или хачапури?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X თუ Y?: geofl.ge «ჩაი თუ ყავა?»"
+  },
+  {
+   "ka": "ჩაი თუ ყავა?",
+   "ru": "чай или кофе?",
+   "status": "✔",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 3579) ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ეს კარგი იდეაა?",
+   "ru": "это хорошая идея?",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8515980 ; OPUS OpenSubtitles v2024 ka, строка 163148 ; OPUS TED ka, строка 26534"
+  },
+  {
+   "ka": "სად წავიდეთ?",
+   "ru": "куда пойдём?",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 38716 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "სიმართლე გითხრა, ცოტა მარილიანია, მაგრამ იდეა კარგია.",
+   "ru": "Честно говоря, немного солоно, но идея хорошая.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); …, მაგრამ …: geofl.ge B1; NLLB «მართალი ხარ, მაგრამ …», «გეთანხმები, მაგრამ …»"
+  },
+  {
+   "ka": "ხინკალი უფრო გემრიელია",
+   "ru": "хинкали вкуснее",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უფრო + признак: OS 90407 (NLLB), city-compare (origin/main)"
+  },
+  {
+   "ka": "რესტორანში წავიდეთ",
+   "ru": "пойдём в ресторан",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8482799 (давай сделаем) ; OS «სად წავიდეთ»"
+  },
+  {
+   "ka": "მე კატა მირჩევნია.",
+   "ru": "Я предпочитаю кошку.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X მირჩევნია: OS «კინო მირჩევნია» = I like movies better"
+  },
+  {
+   "ka": "ჩემი აზრით, კატა უფრო ჭკვიანია, ვიდრე ძაღლი.",
+   "ru": "По-моему, кошка умнее собаки.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039"
+  },
+  {
+   "ka": "მართალია, ძაღლი უფრო ერთგულია, მაგრამ მე კატა მირჩევნია.",
+   "ru": "Верно, собака вернее, но я предпочитаю кошку.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); მართალია, …, მაგრამ …: geofl.ge B1"
+  },
+  {
+   "ka": "სიმართლე გითხრა, არ ვარ დარწმუნებული.",
+   "ru": "Честно говоря, я не уверен.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); geofl.ge B2"
+  },
+  {
+   "ka": "რესტორანში წავიდეთ!",
+   "ru": "Пойдём в ресторан!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8482799 (давай сделаем) ; OS «სად წავიდეთ»"
+  },
+  {
+   "ka": "გამარჯობა, ნინო!",
+   "ru": "Привет, Нино!",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "მართალი ხარ, მთაში სუფთა ჰაერია, მაგრამ ზღვა მირჩევნია.",
+   "ru": "Ты права, в горах чистый воздух, но я предпочитаю море.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); …, მაგრამ …: geofl.ge B1; NLLB «მართალი ხარ, მაგრამ …», «გეთანხმები, მაგრამ …»"
+  },
+  {
+   "ka": "ჯერ მთაში წავიდეთ, მერე ზღვაზე.",
+   "ru": "Сначала поедем в горы, потом на море.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); ჯერ …, მერე …: OS 42607"
+  },
+  {
+   "ka": "ჩემი აზრით, ხინკალი უფრო გემრიელია, ვიდრე ხაჭაპური.",
+   "ru": "По-моему, хинкали вкуснее хачапури.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X უფრო …, ვიდრე Y: https://tatoeba.org/ka/sentences/show/6365039"
+  },
+  {
+   "ka": "მართალია, ხინკალი ძვირია, მაგრამ ძალიან გემრიელია.",
+   "ru": "Верно, хинкали дорогие, но очень вкусные.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); მართალია, …, მაგრამ …: geofl.ge B1"
+  }
+ ]
+}
