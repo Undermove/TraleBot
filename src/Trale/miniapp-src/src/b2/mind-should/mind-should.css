@@ -1,0 +1,97 @@
+/* Модуль «Надо было…»: «Машина времени» (rewindLevel) и «До поезда и после» (platformLevel).
+   Всё остальное — общие стили уроков-игр (myday.css, city.css, lessonkit.css). */
+.md .ms-rw, .md .ms-pf { display: flex; flex-direction: column; gap: 7px; height: 100%; min-height: 0; }
+.md .ms-head { margin: 0; }
+.md .ms-head b { font-family: var(--f-num); font-size: 1.15em; }
+.md .ms-scene { position: relative; flex: 1 1 auto; min-height: 170px; max-height: 380px; border-radius: 22px; overflow: hidden; border: 2px solid #2A1F18; background: #6B4A30; }
+.md .ms-pf .ms-scene { background: #BFE3FF; max-height: 420px; }
+.md .ms-scene canvas { position: absolute; inset: 0; display: block; }
+.md .ms-hit { position: absolute; transform: translate(-50%, -50%); padding: 0; border: 3px dashed #E01A3C; border-radius: 50%; background: rgb(255 253 246 / .22); touch-action: none; animation: ms-pulse .7s ease-in-out infinite alternate; }
+.md .ms-hit.grab { border-style: solid; }
+@keyframes ms-pulse { from { box-shadow: 0 0 0 0 rgb(224 26 60 / .5); } to { box-shadow: 0 0 0 10px rgb(224 26 60 / 0); } }
+.md .ms-hit[hidden], .md .ms-stamp[hidden], .md .ms-zone[hidden], .md .ms-thing[hidden] { display: none; }
+.md .ms-stamp { position: absolute; left: 50%; top: 14px; transform: translateX(-50%) rotate(-4deg); padding: 6px 14px; border: 3px solid #E01A3C; border-radius: 10px; background: #FFFDF6; color: #B0102C; font: 800 17px/1.15 var(--f-ui); white-space: nowrap; animation: ms-stamp .28s cubic-bezier(.3, 1.6, .5, 1) both; pointer-events: none; }
+@keyframes ms-stamp { from { opacity: 0; transform: translateX(-50%) rotate(-4deg) scale(1.7); } }
+
+/* плёнка: вся ширина — дорожка, по краям отступ, чтобы не спорить с жестом «назад» */
+.md .ms-film { position: relative; flex: none; height: 56px; margin: 0 8px; padding: 9px 16px; border-radius: 8px; background-color: #2A1F18; cursor: grab; touch-action: none; user-select: none;
+  background-image: repeating-linear-gradient(90deg, transparent 0 5px, #F6EEDB 5px 11px, transparent 11px 16px), repeating-linear-gradient(90deg, transparent 0 5px, #F6EEDB 5px 11px, transparent 11px 16px); background-size: 16px 4px; background-repeat: repeat-x; background-position: 0 3px, 0 calc(100% - 3px); }
+.md .ms-film.in .ms-frames { animation: ms-slide .4s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes ms-slide { from { transform: translateX(60px); opacity: 0; } }
+.md .ms-frames { position: relative; display: flex; height: 100%; }
+.md .ms-fr { flex: 1; min-width: 0; border-left: 2px solid #2A1F18; overflow: hidden; background: #E9D7B4; }
+.md .ms-fr canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.md .ms-fr.mark { box-shadow: inset 0 0 0 4px #F5B820; position: relative; }
+.md .ms-fr.mark::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px #F5B820; animation: ms-blink .8s ease-in-out infinite alternate; }
+@keyframes ms-blink { to { opacity: .25; } }
+
+.md .ms-play { position: absolute; left: 100%; top: -5px; bottom: -5px; width: 8px; margin-left: -4px; border-radius: 5px; background: #E01A3C; border: 2px solid #FFFDF6; box-shadow: 0 0 0 2px #2A1F18; pointer-events: none; }
+.md .ms-play::before { content: ''; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: #E01A3C; border: 3px solid #FFFDF6; box-shadow: 0 0 0 2px #2A1F18; }
+.md .ms-play.run { transition: left 1s linear; }
+
+.md .ms-ask { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; text-align: left; }
+.md .ms-ask small { display: block; font: 600 12px/1.25 var(--f-ui); color: var(--ink-soft); }
+.md .ms-ask b { display: block; font: 800 16px/1.2 var(--f-ui); }
+.md .ms-ask b[lang="ka"] { display: inline; font: 800 clamp(17px, 5.4vw, 21px)/1.25 var(--f-ka); }
+.md .ms-face { flex: none; width: 44px; height: 44px; }
+.md .ms-face svg { display: block; width: 100%; height: 100%; }
+.md .ms-cue { user-select: none; }
+.md .ms-ear { flex: none; width: 48px; height: 48px; }
+.md .ms-fin { text-align: center; font-size: 19px !important; }
+.md .ms-line { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; min-height: 40px; }
+.md .ms-line > b[lang="ka"] { font: 800 20px/1.2 var(--f-ka); }
+.md .ms-todo { font: 600 14px/1.3 var(--f-ui); font-style: normal; color: var(--ink-soft); text-align: center; }
+.md .ms-gap { display: inline-block; min-width: 52px; height: 34px; border-radius: 10px; border: 2px dashed #A8780A; background: #FFFBEF; vertical-align: middle; }
+.md .ms-gap.on { border-color: #1B5FB0; background: #EAF3FD; }
+.md .ms-gap.got { display: inline-flex; align-items: center; min-width: 0; padding: 0 9px; border: 2px solid #8A5A08; background: #FFE9A6; animation: ms-snap .3s ease both; }
+.md .ms-gap b { font: 800 clamp(15px, 4.6vw, 18px)/1 var(--f-ka); }
+.md .ms-line.ok .ms-gap { border-color: #3E8E41; background: #D8ECD3; }
+@keyframes ms-snap { 0% { transform: scale(.85); } 60% { transform: scale(1.08); } }
+.md .ms-tray { flex: none; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 7px; min-height: 102px; }
+.md .ms-pf .ms-tray { min-height: 54px; }
+.md .ms-pf.m-show .ms-tray, .md .ms-pf.m-ear .ms-tray { display: none; }
+.md .ms-rw:not(.say):not(.movie) .ms-tray { min-height: 0; height: 0; }
+.md .ms-rw.movie .ms-film { display: none; }
+.md .ms-tile { min-height: 46px; min-width: 56px; padding: 6px 13px; border-radius: 14px; background: var(--surface); border: 2px solid #2A1F18; box-shadow: 0 3px 0 #2A1F18; touch-action: none; animation: ms-in .28s ease both; }
+.md .ms-tile b { font: 800 clamp(16px, 4.9vw, 19px)/1.1 var(--f-ka); }
+.md .ms-tile.used { visibility: hidden; }
+.md .ms-tile.wrong { background: #F7D4DB; border-color: #B0102C; }
+@keyframes ms-in { from { opacity: 0; transform: translateY(9px); } }
+.md .ms-tr { text-align: center; }
+.md .ms-tr b { display: block; font: 800 16px/1.25 var(--f-ui); }
+.md .ms-tr small { font: 600 13px/1.3 var(--f-ui); color: var(--ink-soft); }
+
+.md .ms-zone { position: absolute; border: 0; padding: 0; background: transparent; border-radius: 16px; }
+.md .ms-zone.over { background: rgb(245 184 32 / .3); box-shadow: inset 0 0 0 3px #F5B820; }
+.md .ms-zone.pulse { box-shadow: 0 0 0 3px #E01A3C; animation: ms-pulse .7s ease-in-out infinite alternate; }
+.md .ms-zone small { position: absolute; left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: 8px; background: rgb(255 253 246 / .92); color: #2A1F18; font: 700 12px/1.3 var(--f-ui); white-space: nowrap; }
+.md .ms-zone.up small { top: 2px; } .md .ms-zone.down small { bottom: 0; }
+.md .ms-pf:not(.m-show) .ms-zone small { display: none; }
+.md .ms-thing { position: absolute; border: 0; background: transparent; padding: 0; touch-action: none; cursor: grab; }
+.md .ms-pf .ms-ask { min-height: 64px; padding: 4px 10px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--edge); text-align: center; }
+.md .ms-ph { display: block; } .md .ms-ph .ms-gap { min-width: 74px; height: 28px; }
+.md .ms-ph .hot { color: #B0102C; }
+.md .ms-ask .ms-who { font-weight: 800; color: #1B5FB0; font-size: 13px; }
+.md .ms-wait { font: 700 15px/1.3 var(--f-ui); color: var(--ink-soft); }
+@media (max-height: 640px) {
+  .md .ms-rw, .md .ms-pf { gap: 5px; }
+  .md .ms-rw .ms-scene { min-height: 132px; }
+  .md .ms-line { gap: 5px; }
+  .md .ms-film { height: 52px; }
+  .md .ms-ask { min-height: 40px; } .md .ms-pf .ms-ask { min-height: 56px; }
+  .md .ms-tray { min-height: 98px; gap: 5px; }
+  .md .ms-tile { min-height: 44px; padding: 4px 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .md .ms-hit, .md .ms-stamp, .md .ms-zone.pulse, .md .ms-fr.mark::after, .md .ms-film.in .ms-frames, .md .ms-tile, .md .ms-gap.got { animation: none; } }
+.md .ms-wag { animation: ms-wag .5s ease-in-out infinite alternate; }
+@keyframes ms-wag { from { rotate: -4deg; } to { rotate: 4deg; } }
+/* длинная фраза в рамке мультика: помещается и на 320 */
+.md .sub .tword:has(> b:nth-child(16)) { font-size: min(5vw, 24px) !important; padding-inline: 10px; }
+.md .sub .tword:has(> b:nth-child(22)) { font-size: min(4.4vw, 22px) !important; }
+@media (max-width: 370px) {
+  .md .ms-gap:not(.got) { min-width: 40px; }
+  .md .ms-gap.got { padding: 0 6px; } .md .ms-gap b { font-size: 14px; }
+  .md .ms-tile { padding: 4px 9px; min-width: 48px; }
+}
+/* «Пишу сам» с одной картинкой: вторая колонка не нужна, вопрос получает её место (320 px) */
+.md .lk-w-pics:not(:has(> :nth-child(2))) { grid-template-columns: 1fr; }
