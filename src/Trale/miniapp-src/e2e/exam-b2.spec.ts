@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { exam, next, realTempo, fill, answer, playPart, playOn } from './exam-b2.play'
 
 // Экзамен «Рубеж B2» — «Ключ от пекарни»: один день, четыре части по 15 отметок, двадцать видов заданий, развязка у двери.
 // Порог — 11 из 15 в каждой части и 48 из 60 всего, +800 опыта. Всё проходится настоящими нажатиями; экран задания не
@@ -165,82 +166,6 @@ async function shot(page: Page, file: string) {
   await page.screenshot({ path: resolve(SHOTS, `${file}.png`) })
 }
 
-const exam = (page: Page) => page.evaluate(() => (window as any).__exam)
-const geoOnly = (s: string) => s.replace(/[^Ⴀ-ჿ ]/g, '').replace(/\s+/g, ' ').trim()
-const typeGeo = async (page: Page, word: string) => {
-  for (const ch of [...geoOnly(word)]) {
-    if (ch === ' ') await page.locator('.geo-keyboard button[aria-label="Пробел"]').click()
-    else await page.locator('.geo-keyboard button', { hasText: new RegExp(`^${ch}$`) }).first().click()
-  }
-}
-
-/** Выставить ответ на текущее задание настоящими нажатиями (без «Проверить»). */
-async function fill(page: Page, right: boolean) {
-  const t = (await exam(page)).task
-  const tap = (id: string) => page.getByTestId(id).click()
-  if (t.type === 'pick') {
-    const n = (t.says ?? t.stations ?? t.cells ?? t.people ?? t.doors ?? t.pics).length
-    const i = right ? t.answer : (t.answer + 1) % n
-    await tap(`exam-option-${i}`)
-    // в дверь входят вторым нажатием: первое — подойти и прочитать табличку
-    if (t.kind === 'r-street') await tap(`exam-option-${i}`)
-  } else if (t.type === 'map') {
-    const figs = t.def.figs
-    for (let i = 0; i < figs.length; i++) { await tap(`exam-fig-${figs[i].who}`); await tap(`exam-place-${figs[right ? i : (i + 1) % figs.length].place}`) }
-  } else if (t.type === 'pencil') {
-    const at = t.def.lines.map((l: any, i: number) => (!!l.lie === right ? i : -1)).filter((i: number) => i >= 0).slice(0, 4)
-    for (const i of at) await tap(`exam-line-${i}`)
-  } else if (t.type === 'torn') {
-    for (const i of right ? [0, 1, 2, 3, 4, 5] : [5, 4, 3, 2, 1, 0]) await tap(`exam-scrap-${i}`)
-  } else if (t.type === 'tower') {
-    for (const i of right ? [0, 1, 2, 3] : [3, 2, 1, 0]) await tap(`exam-block-${i}`)
-  } else if (t.type === 'note') {
-    for (const s of right ? t.def.sample : t.def.sample.slice(0, 1)) { await typeGeo(page, s.ka); await tap('exam-letter-add') }
-  } else if (t.type === 'type') {
-    await typeGeo(page, right ? t.answer : 'ა')
-  } else if (t.type === 'build') {
-    const words: string[] = right ? t.answers[0] : [t.tiles.find((w: string) => !t.answers[0].includes(w))]
-    for (const w of words) await page.locator(`[data-testid="exam-tile"][data-word="${w}"]:not([disabled])`).first().click()
-  } else {
-    await tap(`exam-fix-word-${right ? t.at : (t.at + 1) % t.words.length}`)
-    await typeGeo(page, t.answer)
-  }
-  return t
-}
-
-async function answer(page: Page, right: boolean) {
-  const t = await fill(page, right)
-  await page.getByTestId('exam-check').click()
-  await expect(page.getByTestId('exam-feedback')).toHaveAttribute('data-right', right ? '1' : '0')
-  return t
-}
-const next = (page: Page) => page.getByTestId('exam-next').click()
-
-/** Пройти часть: wrong — сколько первых одиночных заданий ответить с ошибкой. Возвращает id заданий. */
-async function playPart(page: Page, part: string, wrong: number, each?: (t: any, i: number) => Promise<void>) {
-  await expect(page.getByTestId('exam-part-intro')).toHaveAttribute('data-part', part)
-  await page.getByTestId('exam-part-go').click()
-  return playOn(page, part, wrong, each)
-}
-async function playOn(page: Page, part: string, wrong: number, each?: (t: any, i: number) => Promise<void>) {
-  const ids: string[] = []
-  let bad = 0
-  for (;;) {
-    await expect(page.getByTestId('exam-run')).toHaveAttribute('data-part', part)
-    const { task: t, index } = await exam(page)
-    if (each) await each(t, index)
-    const right = !!t.group || bad >= wrong
-    if (!right) bad++
-    await answer(page, right)
-    ids.push(t.id)
-    const last = await page.getByTestId('exam-next').textContent()
-    await next(page)
-    if (last?.includes('К итогу')) break
-    await expect(page.getByTestId('exam-run')).not.toHaveAttribute('data-index', String(index))
-  }
-  return ids
-}
-
 async function openExam(page: Page, query = '') {
   await page.goto(`/?playwright=1${query}`)
   await page.getByTestId('home-tab-course').click()
@@ -308,6 +233,7 @@ test('сдача: карточка → один день → дверь была
   // развязка: дверь ведут пальцем вправо
   await expect(page.getByTestId('exam-door')).toContainText('Попробуй сам')
   const leaf = (await page.getByTestId('exam-door-leaf').boundingBox())!
+  await realTempo(page)
   await page.mouse.move(leaf.x + 40, leaf.y + 160); await page.mouse.down(); await page.mouse.move(leaf.x + 90, leaf.y + 160); await page.mouse.move(leaf.x + 230, leaf.y + 160, { steps: 6 }); await page.mouse.up()
   for (const line of ['თურმე კარი ღია ყოფილა!', 'აი გასაღები, რომელსაც მე ვეძებდი.', 'უნდა გეთქვა!', 'მე მეძინა!', 'კარი ღიაა! მობრძანდით!']) {
     await expect(page.getByTestId('exam-door-line')).toHaveText(line)
@@ -458,8 +384,15 @@ for (const [w, h, seed] of [[390, 844, 777], [390, 700, 11], [390, 600, 222], [3
       expect(kinds.size).toBe(20)
       await expectNoScroll(page, 'дверь')
       await shot(page, `${w}x${h}-500-door`)
+      await realTempo(page)
       await page.getByTestId('exam-door-push').click()
-      for (let i = 0; i < 5; i++) { await expect(page.getByTestId('exam-door')).toHaveAttribute('data-line', String(i)); await expectNoScroll(page, `дверь, реплика ${i}`); await shot(page, `${w}x${h}-50${i + 1}-door`); await page.getByTestId('exam-door-next').click() }
+      if (w === 320) {
+        // никто не нажимает «Дальше»: озвученная сценка сама доходит до последней реплики и ждёт у двери
+        await expect(page.getByTestId('exam-door')).toHaveAttribute('data-line', '4', { timeout: 20_000 })
+        await expect(page.getByTestId('exam-door-next')).toHaveText('Войти')
+        await expectNoScroll(page, 'дверь после озвучки')
+        await page.getByTestId('exam-door-next').click()
+      } else for (let i = 0; i < 5; i++) { await expect(page.getByTestId('exam-door')).toHaveAttribute('data-line', String(i)); await expectNoScroll(page, `дверь, реплика ${i}`); await shot(page, `${w}x${h}-50${i + 1}-door`); await page.getByTestId('exam-door-next').click() }
       await expect(page.getByTestId('exam-passed')).toBeVisible()
       await shot(page, `${w}x${h}-600-passed`)
     })
