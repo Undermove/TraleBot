@@ -97,6 +97,7 @@ test('курс разбит на A1/A2/B1/B2 и ступени, порядок �
 
   await expect(page.getByTestId('step-Город')).toBeVisible()
   await expect(page.getByTestId('module-tile-aorist')).toContainText('Расскажешь, что сделал вчера')
+  await expect(page.getByTestId('step-Читаю настоящее')).toBeVisible()
   await expect(page.getByTestId('step-Моё мнение')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   await shot(page, 'course')
@@ -276,7 +277,10 @@ test('на экране уровней и в шторках нет «скоро�
   me.progress.completedLessons = {}
   await openCourse(page)
   await expect(page.getByTestId('course-levels')).not.toContainText(NO_PROMISES)
-  // «Моё мнение» — единственная ступень без модулей: заголовок без счёта и без строки-дубля названия
+  // «Читаю настоящее» и «Моё мнение» — ступени без модулей: заголовок без счёта и без строки-дубля названия
+  await expect(page.getByTestId('step-Читаю настоящее')).toContainText('читать объявления и новости')
+  await expect(page.getByTestId('step-Читаю настоящее')).not.toContainText('/')
+  await expect(page.getByTestId('course-levels').getByText('Читаю настоящее', { exact: true })).toHaveCount(1)
   const empty = page.getByTestId('step-Моё мнение')
   await expect(empty).toContainText('спорить и соглашаться')
   await expect(empty).not.toContainText('/')
@@ -285,7 +289,7 @@ test('на экране уровней и в шторках нет «скоро�
   await expect(page.getByTestId('step-Говорят, что…')).toContainText('0/6')
   await expect(page.getByTestId('module-tile-pronoun-declension')).toContainText('0/6')
   await expect(page.getByTestId('course-levels').getByText('Говорят, что…', { exact: true })).toHaveCount(1)
-  for (const id of ['level-b2', 'step-Моё мнение', 'step-Говорят, что…', 'step-Что было']) {
+  for (const id of ['level-b2', 'step-Читаю настоящее', 'step-Моё мнение', 'step-Говорят, что…', 'step-Что было']) {
     await tap(page, id)
     await expect(page.getByTestId('course-sheet')).toBeVisible()
     await expect(page.getByTestId('course-sheet')).not.toContainText(NO_PROMISES)

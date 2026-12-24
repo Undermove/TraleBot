@@ -169,6 +169,16 @@ public partial class MiniAppContentProvider : IMiniAppContentProvider, ITraleMin
                 BuildIfThenModule(),
                 BuildIfDreamModule(),
                 BuildIfWhyModule(),
+                // B2 «Говорят», «Читаю настоящее», «Моё мнение»: так же, каждый в своём файле.
+                BuildSayTurnsOutModule(),
+                BuildSayNeverModule(),
+                BuildSayToldModule(),
+                BuildRealWhichModule(),
+                BuildRealSignsModule(),
+                BuildRealNewsModule(),
+                BuildMindAgreeModule(),
+                BuildMindShouldModule(),
+                BuildMindDebateModule(),
                 // Phase 3: Basic Grammar
                 BuildPronounsModule(),
                 BuildPresentTenseModule(),

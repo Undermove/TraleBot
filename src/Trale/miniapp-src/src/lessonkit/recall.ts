@@ -76,6 +76,35 @@ import { DATA as ifWhy } from '../b1/if-why/data'
 import { ART as ifWhyArt } from '../b1/if-why/art'
 import * as ifWhyMech from '../b1/if-why/mechanics'
 
+// Модули B2: пока модуль строится, у него пустые слова и механики — в повторение он не попадает
+import { DATA as sayTurnsOut } from '../b2/say-turns-out/data'
+import { ART as sayTurnsOutArt } from '../b2/say-turns-out/art'
+import * as sayTurnsOutMech from '../b2/say-turns-out/mechanics'
+import { DATA as sayNever } from '../b2/say-never/data'
+import { ART as sayNeverArt } from '../b2/say-never/art'
+import * as sayNeverMech from '../b2/say-never/mechanics'
+import { DATA as sayTold } from '../b2/say-told/data'
+import { ART as sayToldArt } from '../b2/say-told/art'
+import * as sayToldMech from '../b2/say-told/mechanics'
+import { DATA as realWhich } from '../b2/real-which/data'
+import { ART as realWhichArt } from '../b2/real-which/art'
+import * as realWhichMech from '../b2/real-which/mechanics'
+import { DATA as realSigns } from '../b2/real-signs/data'
+import { ART as realSignsArt } from '../b2/real-signs/art'
+import * as realSignsMech from '../b2/real-signs/mechanics'
+import { DATA as realNews } from '../b2/real-news/data'
+import { ART as realNewsArt } from '../b2/real-news/art'
+import * as realNewsMech from '../b2/real-news/mechanics'
+import { DATA as mindAgree } from '../b2/mind-agree/data'
+import { ART as mindAgreeArt } from '../b2/mind-agree/art'
+import * as mindAgreeMech from '../b2/mind-agree/mechanics'
+import { DATA as mindShould } from '../b2/mind-should/data'
+import { ART as mindShouldArt } from '../b2/mind-should/art'
+import * as mindShouldMech from '../b2/mind-should/mechanics'
+import { DATA as mindDebate } from '../b2/mind-debate/data'
+import { ART as mindDebateArt } from '../b2/mind-debate/art'
+import * as mindDebateMech from '../b2/mind-debate/mechanics'
+
 const A2 = [
   [cityHome, cityHomeArt, cityHomeMech],
   [cityCompare, cityCompareArt, cityCompareMech],
@@ -98,13 +127,25 @@ const B1 = [
   [ifDream, ifDreamArt, ifDreamMech],
   [ifWhy, ifWhyArt, ifWhyMech],
 ]
-/** Модули A2 и B1 вместе: реестр слов, механик и раундов повторения. */
-const MODS = [...A2, ...B1]
+const B2 = [
+  [sayTurnsOut, sayTurnsOutArt, sayTurnsOutMech],
+  [sayNever, sayNeverArt, sayNeverMech],
+  [sayTold, sayToldArt, sayToldMech],
+  [realWhich, realWhichArt, realWhichMech],
+  [realSigns, realSignsArt, realSignsMech],
+  [realNews, realNewsArt, realNewsMech],
+  [mindAgree, mindAgreeArt, mindAgreeMech],
+  [mindShould, mindShouldArt, mindShouldMech],
+  [mindDebate, mindDebateArt, mindDebateMech],
+]
+/** Модули A2, B1 и B2 вместе: реестр слов, механик и раундов повторения. */
+const MODS = [...A2, ...B1, ...B2]
 
 /** Порядок курса: повторять можно только то, что стоит раньше своего модуля. */
-export const COURSE_ORDER = ['alphabet', 'intro', 'numbers', 'my-day', 'city', 'city-food', ...A2.map(([d]) => d.id), ...B1.map(([d]) => d.id)]
+export const COURSE_ORDER = ['alphabet', 'intro', 'numbers', 'my-day', 'city', 'city-food', ...A2.map(([d]) => d.id), ...B1.map(([d]) => d.id), ...B2.map(([d]) => d.id)]
 const A1 = new Set(['alphabet', 'intro', 'numbers', 'my-day'])
 const B1_IDS = new Set(B1.map(([d]) => d.id))
+const B2_IDS = new Set(B2.map(([d]) => d.id))
 
 /** Префикс записи → папка в public/audio (если она не совпадает с префиксом). */
 export const AUDIO_DIR = { md: 'myday', intro: 'intro-story', num: 'numbers/n', abc: 'alphabet-words' }
@@ -156,7 +197,7 @@ export const DECKS = [
   { tag: 'food', from: 'city-food', keys: keys('city', [...Object.keys(CITY_DATA.FOOD), ...Object.keys(CITY_DATA.MARKET)]) },
   { tag: 'prices', from: 'city-food', keys: keys('city', Object.keys(CITY_DATA.NUM).map(n => 'lari_' + n)) },
 ]
-// Модули A2 и B1: теги — из поля tags слова, без него — id модуля
+// Модули A2, B1 и B2: теги — из поля tags слова, без него — id модуля
 for (const [data] of MODS) {
   const by = {}
   for (const [k, w] of Object.entries(data.WORDS)) for (const t of (w.tags ?? [data.id])) (by[t] ??= []).push(`${data.id}:${k}`)
@@ -172,11 +213,16 @@ const today = () => { try { return window.__lkDate ?? new Date().toISOString().s
 const seededShuffle = (a, r) => a.map(x => [r(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1])
 
 /** Что уже пройдено к модулю id и с каким весом: прошлый модуль 40%, остальные A2 35%, A1 25%.
- *  Для модуля B1 (план B1, раздел 4.4): прошлый модуль 40%, остальные B1 30%, A2 20%, A1 10%. */
+ *  Для модуля B1 (план B1, раздел 4.4): прошлый модуль 40%, остальные B1 30%, A2 20%, A1 10%.
+ *  Для модуля B2: прошлый модуль 35%, остальные B2 25%, B1 25%, A2 10%, A1 5%. */
 export function pastOf(id, have = m => true) {
   const at = COURSE_ORDER.indexOf(id)
   const past = (at < 0 ? COURSE_ORDER : COURSE_ORDER.slice(0, at)).filter(have)
   const prev = [...past].reverse().find(m => !A1.has(m)) ?? null
+  if (B2_IDS.has(id)) {
+    const rest = past.filter(m => m !== prev), old = m => !B2_IDS.has(m) && !B1_IDS.has(m)
+    return { past, groups: [[0.35, past.filter(m => m === prev)], [0.25, rest.filter(m => B2_IDS.has(m))], [0.25, rest.filter(m => B1_IDS.has(m))], [0.1, rest.filter(m => old(m) && !A1.has(m))], [0.05, rest.filter(m => A1.has(m))]] }
+  }
   if (B1_IDS.has(id)) {
     const rest = past.filter(m => m !== prev)
     return { past, groups: [[0.4, past.filter(m => m === prev)], [0.3, rest.filter(m => B1_IDS.has(m))], [0.2, rest.filter(m => !B1_IDS.has(m) && !A1.has(m))], [0.1, rest.filter(m => A1.has(m))]] }
@@ -283,6 +329,16 @@ export function installRecall(k) {
     plansTomorrow: { timeline: o => ready('plans-tomorrow', 'timeline', 'timelineLevel', o), week: o => ready('plans-tomorrow', 'week', 'weekLevel', o) },
     plansRequests: { do: o => ready('plans-requests', 'doOne', 'doLevel', o), queue: o => ready('plans-requests', 'queueOne', 'queueLevel', o) },
     plansDirections: { house: o => ready('plans-directions', 'house', 'houseLevel', o), flick: o => ready('plans-directions', 'flick', 'flickLevel', o) },
+    // Готовые шаги разминок B2: то же для механик модулей B1.
+    beforeChild: { album: o => ready('before-child', 'album', 'albumLevel', o), shutter: o => ready('before-child', 'shutter', 'shutterLevel', o) },
+    beforeSuddenly: { stretch: o => ready('before-suddenly', 'stretch', 'stretchLevel', o), comic: o => ready('before-suddenly', 'comic', 'comicLevel', o) },
+    beforeRoad: { train: o => ready('before-road', 'train', 'trainLevel', o), route: o => ready('before-road', 'route', 'routeLevel', o) },
+    likeTaste: { showcase: o => ready('like-taste', 'showcase', 'showcaseLevel', o), taste: o => ready('like-taste', 'taste', 'tasteLevel', o) },
+    likeFeel: { cozy: o => ready('like-feel', 'cozy', 'cozyLevel', o), kind: o => ready('like-feel', 'kind', 'kindLevel', o) },
+    likeGift: { wrap: o => ready('like-gift', 'wrap', 'wrapLevel', o), guests: o => ready('like-gift', 'guests', 'guestsLevel', o) },
+    ifThen: { forecast: o => ready('if-then', 'forecast', 'forecastLevel', o), must: o => ready('if-then', 'must', 'mustLevel', o) },
+    ifDream: { balloon: o => ready('if-dream', 'balloon', 'balloonLevel', o), would: o => ready('if-dream', 'would', 'wouldLevel', o) },
+    ifWhy: { chain: o => ready('if-why', 'chain', 'chainLevel', o), argue: o => ready('if-why', 'argue', 'catArgueLevel', o) },
     myDay: {
       order: (o = {}) => both('orderLevel', (s, lbl, d) => md().orderLevel(s, { keys: ['wake', 'coffee', 'towork'], sub: 'пишет, что делает утром', ...o }, d)),
       hand: (o = {}) => both('handRounds', (s, lbl, d) => md().handRounds(s, { rounds: lbl ? 1 : 2, hint: !lbl, ...one(lbl, o) }, d)),

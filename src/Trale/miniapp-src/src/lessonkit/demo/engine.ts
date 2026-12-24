@@ -108,6 +108,29 @@ const PLAN: LessonFactory[] = [
     { name: 'Пишу сам', run: S.writeLevel({ ...WRITE_DEMO, fold: true }) },
     { name: 'Голосовое', run: S.storyListen(SATURDAY, 5, SATURDAY_QS[5]) },
   ], end: { big: 'голосовое понятно', text: 'Пять ступеней истории пройдены.', items: kit.items(['gushin', 'tsavedi']) } }),
+  // уроки 5–6: B2 — разминки из всех девяти модулей B1 одной строкой, чужие механики на чужом наборе
+  () => ({ act: 0, title: 'Демо B2: повторение 1', sub: 'только для тестов', levels: [
+    { review: true, name: 'Из B1: albumLevel', run: recall.beforeChild.album() },
+    { name: 'Из B1: stretchLevel', run: recall.beforeSuddenly.stretch() },
+    { name: 'Из B1: trainLevel', run: recall.beforeRoad.train() },
+    { name: 'Из B1: showcaseLevel', run: recall.likeTaste.showcase() },
+    { name: 'Из B1: cozyLevel', run: recall.likeFeel.cozy() },
+    { name: 'Из B1: wrapLevel', run: recall.likeGift.wrap() },
+    { name: 'Из B1: forecastLevel', run: recall.ifThen.forecast() },
+    { name: 'Из B1: balloonLevel', run: recall.ifDream.balloon() },
+    { name: 'Из B1: chainLevel', run: recall.ifWhy.chain() },
+  ], end: { big: 'B1 повторяется', text: 'Механики модулей B1 играют в чужом уроке.', items: kit.items(['gushin', 'tsavedi']) } }),
+  () => ({ act: 0, title: 'Демо B2: повторение 2', sub: 'только для тестов', levels: [
+    { review: true, name: 'Из B1: shutterLevel', run: recall.beforeChild.shutter() },
+    { name: 'Из B1: comicLevel', run: recall.beforeSuddenly.comic() },
+    { name: 'Из B1: routeLevel', run: recall.beforeRoad.route() },
+    { name: 'Из B1: tasteLevel', run: recall.likeTaste.taste() },
+    { name: 'Из B1: kindLevel', run: recall.likeFeel.kind() },
+    { name: 'Из B1: guestsLevel', run: recall.likeGift.guests() },
+    { name: 'Из B1: mustLevel', run: recall.ifThen.must() },
+    { name: 'Из B1: wouldLevel', run: recall.ifDream.would() },
+    { name: 'Из B1: catArgueLevel', run: recall.ifWhy.argue() },
+  ], end: { big: 'B1 повторяется', text: 'Механики модулей B1 играют в чужом уроке.', items: kit.items(['gushin', 'tsavedi']) } }),
 ]
 
-export default kit.module({ acts: ['Демо'], plan: PLAN, adds: [2, 0, 0, 0] })
+export default kit.module({ acts: ['Демо'], plan: PLAN, adds: [2, 0, 0, 0, 0, 0] })

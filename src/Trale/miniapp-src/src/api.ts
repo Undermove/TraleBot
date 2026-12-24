@@ -145,7 +145,7 @@ export type VocabularyQuizMode = 'all' | 'new' | 'weak' | 'custom' | 'starter'
 import { CatalogDto } from './types'
 import { HIDDEN_MODULE_IDS } from './lessonkit/modules'
 
-/** Модули, которые ещё строятся (B1 с soon: true), ученик не видит, даже если сервер уже отдаёт их уроки. */
+/** Модули, которые ещё строятся (B1 и B2 с soon: true), ученик не видит, даже если сервер уже отдаёт их уроки. */
 export const withoutHidden = (c: CatalogDto): CatalogDto => (c?.modules ? { ...c, modules: c.modules.filter((m) => !HIDDEN_MODULE_IDS.has(m.id)) } : c)
 
 export const api = {

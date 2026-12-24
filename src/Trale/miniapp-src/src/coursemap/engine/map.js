@@ -200,13 +200,15 @@ const RIV_A = WF(1220), RIV_B = WF(2500), RIV_DA = WF(1250), RIV_DB = WF(2470);
 const riverDist = (x, f) => { if (f < RIV_A || f > RIV_B) return 1e9; let m = 1e9; for (const [rx, rf] of RIVER_PTS) { const d = Math.hypot(rx - x, rf - f); if (d < m) m = d; } return m; };
 
 // ---- the sights (each is a toy) and where they stand
+// The places are given for one stop per station (see WF): a new station moves everything behind it 300 further. The Svan towers stand
+// right behind the arch of B1, Gergeti before the arch of B2 (moved when «Нравится и нужно» and «Читаю настоящее» joined the line).
 const LETTERS = [...new Set(L.flatMap((d) => [d.ka || '', ...(d.exits || []).map((x) => x.ka)]).join('').replace(/\s/g, ''))];
 const LM = art.landmarks(LETTERS), GATES = art.gates();
 const SIGHTS = [
   ['alphabet', 150, 410, 24], ['wheel', 160, 708, 44], ['alinino', 150, 990, 30],
   ['tower', -206, 1690, 92], ['bridge', 190, 1640, 0], ['baths', -158, 1945, 50], ['narikala', -208, 2265, 96],
   ['sveti', -170, 2905, 80], ['jvari', 206, 2890, 92], ['bagrati', 206, 3205, 92],
-  ['svan', -164, 3545, 66], ['gergeti', 212, 4150, 112],
+  ['svan', -164, 3845, 66], ['gergeti', 212, 4750, 112],
 ].map(([id, x, f, r]) => ({ id, x, f: WF(f), r, lm: LM[id], st: { t: -1, a: 0, w: 0 }, sp: null }));
 const toys = Object.fromEntries(SIGHTS.map((s) => [s.id, s]));
 const boat = { id: 'boat', x: -330, f: WF(520), st: { t: -1 }, sp: art.boatSprite(true) };

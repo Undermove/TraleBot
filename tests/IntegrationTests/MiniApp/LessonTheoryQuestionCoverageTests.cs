@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using FluentAssertions;
+using Trale.MiniApp;
 
 namespace IntegrationTests.MiniApp;
 
@@ -60,6 +61,23 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         "if-why"
     };
 
+    // The B2 modules are checked from the moment they have lesson files: their builders need not edit this list.
+    private static readonly string[] B2ModuleIds =
+    {
+        "say-turns-out",
+        "say-never",
+        "say-told",
+        "real-which",
+        "real-signs",
+        "real-news",
+        "mind-agree",
+        "mind-should",
+        "mind-debate"
+    };
+
+    private static IEnumerable<string> CheckedModuleIds =>
+        VocabularyModuleIds.Concat(B2ModuleIds.Where(id => ModuleRegistry.Get(id) != null));
+
     [Test]
     public async Task Intro_module_every_quiz_lemma_appears_in_its_lesson_theory()
     {
@@ -67,7 +85,7 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         await AssertCoverageForModule("intro");
     }
 
-    [TestCaseSource(nameof(VocabularyModuleIds))]
+    [TestCaseSource(nameof(CheckedModuleIds))]
     public async Task Every_quiz_lemma_appears_in_its_lesson_theory(string moduleId)
     {
         await AssertCoverageForModule(moduleId);

@@ -358,7 +358,7 @@ test('карта без стройки: ни пометок «строим / с�
   expect(await map(page, 'works')).toEqual(['meet', 'city', 'past'])
   await shot(page, 'clean-1-batumi')
   const root = page.getByTestId('course-map')
-  for (const [id, name] of [['day', ''], ['exam-A1', ''], ['city', 'clean-2-tbilisi'], ['past', 'clean-4-station-with-themes'], ['plans', ''], ['exam-A2', 'clean-5-arch-a2'], ['before', 'clean-3-far'], ['like', ''], ['if', ''], ['exam-B1', ''], ['say', ''], ['mind', 'clean-6-empty-station'], ['exam-B2', '']]) {
+  for (const [id, name] of [['day', ''], ['exam-A1', ''], ['city', 'clean-2-tbilisi'], ['past', 'clean-4-station-with-themes'], ['plans', ''], ['exam-A2', 'clean-5-arch-a2'], ['before', 'clean-3-far'], ['like', ''], ['if', ''], ['exam-B1', 'clean-10-arch-b1'], ['say', 'clean-8-say'], ['real', 'clean-9-real'], ['mind', 'clean-6-empty-station'], ['exam-B2', 'clean-11-arch-b2']]) {
     await page.evaluate((st) => (window as any).__courseMap.hooks.go(st), id)
     await idle(page)
     await expect(root).not.toContainText(NO_PROMISES)
@@ -391,7 +391,15 @@ test('станция без единого модуля: название и ч�
   await page.evaluate(() => (window as any).__courseMap.hooks.go('mind'))
   await idle(page)
   await expect(board).toContainText('Моё мнение')
-  await expect(board).toContainText('газету')
+  await expect(board).toContainText('докажу своё')
+  await expect(page.getByTestId('course-map-go')).toBeHidden()
+  await expect(page.getByTestId('course-street')).toHaveCount(0)
+  await expect(board).not.toContainText(NO_PROMISES)
+  // новая станция B2 «Читаю настоящее» — так же
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('real'))
+  await idle(page)
+  await expect(board).toContainText('Читаю настоящее')
+  await expect(board).toContainText('Прочитаю объявления и новости')
   await expect(page.getByTestId('course-map-go')).toBeHidden()
   await expect(page.getByTestId('course-street')).toHaveCount(0)
   await expect(board).not.toContainText(NO_PROMISES)

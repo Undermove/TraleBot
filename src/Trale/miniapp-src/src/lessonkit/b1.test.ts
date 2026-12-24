@@ -37,7 +37,7 @@ describe('заготовки модулей B1', () => {
   it('модули B1 стоят в порядке курса после A2; пустой модуль в повторение не попадает', () => {
     const at = COURSE_ORDER.indexOf('before-child')
     expect(at).toBeGreaterThan(COURSE_ORDER.indexOf('plans-doctor'))
-    expect(COURSE_ORDER.slice(at)).toEqual(B1_MODULE_IDS)
+    expect(COURSE_ORDER.slice(at, at + B1_MODULE_IDS.length)).toEqual(B1_MODULE_IDS)
     for (const m of B1_MODULES.filter((x) => x.soon)) expect(Object.keys(vocOf(m.id)!.words), m.id).toEqual([])
   })
 })

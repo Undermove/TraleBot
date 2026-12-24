@@ -325,6 +325,16 @@ export interface RecallApi {
   plansTomorrow: Record<'timeline' | 'week', (opts?: Record<string, unknown>) => RecallStep>
   plansRequests: Record<'do' | 'queue', (opts?: Record<string, unknown>) => RecallStep>
   plansDirections: Record<'house' | 'flick', (opts?: Record<string, unknown>) => RecallStep>
+  /** B2: разминки из B1 одной строкой, по тем же правилам. */
+  beforeChild: Record<'album' | 'shutter', (opts?: Record<string, unknown>) => RecallStep>
+  beforeSuddenly: Record<'stretch' | 'comic', (opts?: Record<string, unknown>) => RecallStep>
+  beforeRoad: Record<'train' | 'route', (opts?: Record<string, unknown>) => RecallStep>
+  likeTaste: Record<'showcase' | 'taste', (opts?: Record<string, unknown>) => RecallStep>
+  likeFeel: Record<'cozy' | 'kind', (opts?: Record<string, unknown>) => RecallStep>
+  likeGift: Record<'wrap' | 'guests', (opts?: Record<string, unknown>) => RecallStep>
+  ifThen: Record<'forecast' | 'must', (opts?: Record<string, unknown>) => RecallStep>
+  ifDream: Record<'balloon' | 'would', (opts?: Record<string, unknown>) => RecallStep>
+  ifWhy: Record<'chain' | 'argue', (opts?: Record<string, unknown>) => RecallStep>
 }
 
 /** Новая механика модуля: получает набор (свой или чужой — слова и записи будут её модуля) и отдаёт функцию-шаг. */

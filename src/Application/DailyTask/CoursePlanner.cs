@@ -41,6 +41,8 @@ public static class CoursePlanner
         "past-yesterday", "past-who", "past-weekend", "plans-tomorrow", "plans-requests", "plans-directions", "plans-doctor",
         // B1: тоже вписаны заранее, по тем же правилам.
         "before-child", "before-suddenly", "before-road", "like-taste", "like-feel", "like-gift", "if-then", "if-dream", "if-why",
+        // B2: тоже вписаны заранее, по тем же правилам.
+        "say-turns-out", "say-never", "say-told", "real-which", "real-signs", "real-news", "mind-agree", "mind-should", "mind-debate",
         "pronouns", "present-tense", "cases",
         "postpositions", "adjectives", "cafe", "taxi", "shopping", "doctor", "emergency", "verbs-of-movement"
     };
