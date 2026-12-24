@@ -28,6 +28,18 @@ describe('ловушки в разговоре', () => {
     const [c] = see('ხარ ვარ', [QS[1]])
     expect(c.text).not.toContain('Про себя'); expect(c.text).toContain('«хорошо»')
   })
+  it('лишняя ловушка, две сразу и ловушка без нужного слова — не «Всё верно»; свои слова ученика не трогаем', () => {
+    const [extra] = see('ზღვა მიყვარდა უყვარდა', [QS[0]])
+    expect(extra.cls).toContain('fix'); expect(extra.text).toContain('лишнее')
+    const two = see('ცუდად ხარ', [{ ...QS[1], also: [] }])[0]
+    expect(two.cls).toContain('fix')
+    expect(see('მთა ზღვა მიყვარდა', [QS[0]])[0].cls).toContain('ok')
+  })
+  it('верных ответов нет — ни «0 из», ни похвалы; есть — счёт и похвала', () => {
+    const sum = (t: string) => createKit({ module: 'traps-test', words: {} }).review(t, { ...RULES, praise: 'Молодец' }, [QS[0]])[0].textContent
+    expect(sum('ზღვა უყვარდა')).not.toMatch(/0 из|Молодец/)
+    expect(sum('ზღვა მიყვარდა')).toMatch(/1 из 1 без ошибок.*Молодец/)
+  })
   it('ловушка чужого вопроса здесь не ловушка', () => {
     expect(see('ცუდად ვარ', [QS[0]])[0].text).not.toContain('კარგად')
   })

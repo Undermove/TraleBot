@@ -1,7 +1,7 @@
 // Проверки данных модуля для vitest (раздел 4.4 плана, пункт 1). Вызывать из a2/<id>/<id>.test.ts:
 //   const r = checkModule(engine, DATA, { material })   →   expect(r.problems).toEqual([])
 import type { GameEngine, LessonCtx, LessonDef, ModuleData, ReviewRules, StoryDef, StoryQ, TalkQ, WriteOpts } from './types'
-import { plain } from './traps'
+import { fitsOf, plain } from './traps'
 import type { TrapQuestion } from './traps'
 import { checkWrite, wordsOf } from './write'
 
@@ -125,10 +125,19 @@ export function checkTalk(review: (text: string, rules: ReviewRules, qs?: Pick<T
     for (const r of right.map(see)) if (r.kind !== 'ok' || /не знаю|…/.test(r.html)) problems.push(`верный ответ не принят: ${r.text}`)
     for (const t of q.traps ?? []) q.answer.forEach((_, i) => {
       const w = plain(...q.answer.map((x, j) => (j === i ? t : x)))
-      if (right.some((x) => key(x) === key(w))) return
+      if ([...right, ...fitsOf(q)].some((x) => key(x) === key(w))) return
       const r = see(w)
       if (fine.includes(t) ? r.kind === 'fix' : r.kind !== 'fix' || !r.html.includes('<ins>')) problems.push(`${fine.includes(t) ? 'исключение поправлено' : 'ловушка засчитана'}: ${r.text}`)
     })
+    // любой набор плиток с ловушкой: лишняя, две сразу, ловушка и пропуск — не «Всё верно»; «тоже подходит» — не поправляем
+    const fits = fitsOf(q).filter((f) => f.every((w) => plain(...ask.words).includes(w)))
+    for (const f of fits) if (see(f).kind === 'fix') problems.push(`подходящий ответ поправлен: ${f.join(' ')}`)
+    const tiles = ask.words, wrong = plain(...(q.traps ?? [])).filter((w) => !fine.includes(w))
+    if (tiles.length < 11) for (let bits = 1; bits < 1 << tiles.length; bits++) {
+      const w = plain(...tiles.filter((_, i) => bits >> i & 1))
+      if (w.length < 2 || !w.some((x) => wrong.includes(x) && !right.some((r) => r.includes(x))) || [...right, ...fits].some((x) => key(x) === key(w))) continue
+      if (see(w).kind === 'ok') problems.push(`ловушка засчитана: ${w.join(' ')}`)
+    }
   }
   return [...new Set(problems)]
 }
