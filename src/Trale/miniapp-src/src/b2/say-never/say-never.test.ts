@@ -123,4 +123,35 @@ describe('say-never', () => {
     expect(txt('კატას თოვლი არასდროს მინახავს')).toMatch(/<ins>უნახავს/)
     expect(txt('ხინკალი არასოდეს არ მიჭამია')).not.toMatch(/<ins>|<s>/)
   })
+
+  it('разбор знает перевод каждого слова, которое сам предлагает', async () => {
+    const { WRITES } = await import('./engine')
+    const { DATA } = await import('./data')
+    const ru = WRITES.map.rules.ru!
+    const offered = [
+      ...DATA.QUESTIONS.flatMap((q) => [...q.answer, ...(q.traps ?? [])]),
+      ...Object.values(WRITES).flatMap((o) => [...(o.bank ?? []), ...(o.rules.verbs ?? []), ...(o.need ?? []).flatMap((n) => n.hasAny ?? []), ...(o.rules.sample ?? []).flatMap((x) => x.split(' '))]),
+    ]
+    expect([...new Set(offered)].filter((w) => !ru[w])).toEqual([])
+  })
+
+  it('разговор с Нино: верный ответ — «Всё верно», ловушка — поправка; слова прошлых модулей разбор знает', async () => {
+    const { TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    const { DATA: OWN } = await import('./data')
+    const { DATA: BEFORE } = await import('../say-turns-out/data')
+    const { DATA: ROAD } = await import('../../b1/before-road/data')
+    const kit = createKit({ module: 'it-test', words: {} })
+    const card = (w: string[]) => kit.review(w.join(' '), TALK_RULES)[1]!
+    const bad: string[] = []
+    for (const q of [...OWN.QUESTIONS, ...BEFORE.QUESTIONS, ...ROAD.QUESTIONS]) {
+      const c = card(q.answer)
+      if (!c.classList.contains('ok') || /не знаю|…/.test(c.textContent!)) bad.push(`верный: ${q.answer.join(' ')} → ${c.textContent}`)
+      for (const t of q.traps ?? []) if (!TALK_RULES.ru![t]) bad.push(`нет перевода: ${t}`)
+    }
+    expect(bad).toEqual([])
+    expect(card(['კატამ', 'ყველი', 'შეუჭამია']).innerHTML).toMatch(/<ins>კატას/)
+    expect(card(['სვანეთში', 'არასდროს', 'ყოფილხარ']).innerHTML).toMatch(/<ins>ვყოფილვარ/)
+    expect(card(['ბევრჯერ', 'ვნახე']).innerHTML).not.toMatch(/<ins>/)
+  })
 })
