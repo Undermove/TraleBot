@@ -2,13 +2,14 @@
 // Сюжет: Бомбора (он) и Нино (она) делают вечерний выпуск двора — радио и газету. Кот (он) подбрасывает выдумки.
 // Часть I — погода, II — город, III — спорт и выдумки. На верёвке в редакции — по странице за каждый урок.
 // Грузинский — копией из таблицы 3.10 плана (material.json рядом): «уже» — хвост ა, «ещё будет» — хвост ება.
-import { createKit } from '../../lessonkit'
-import type { EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, TruthCard, WriteOpts } from '../../lessonkit'
-import { DATA as SIGNS } from '../real-signs/data'
-import { DATA as WHICH } from '../real-which/data'
+import { createKit, questionRu, trapCheck } from '../../lessonkit'
+import type { EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, TrapQuestion, TruthCard, WriteOpts } from '../../lessonkit'
+import type { QuestionData } from '../../lessonkit/data'
+import { ANSWER_RU as SIGNS_RU, DATA as SIGNS, SEEN } from '../real-signs/data'
+import { ANSWER_RU as WHICH_RU, DATA as WHICH } from '../real-which/data'
 import { RECALL as WHICH_RECALL } from '../real-which/mechanics'
 import { META } from './meta'
-import { DATA } from './data'
+import { ANSWER_RU, DATA } from './data'
 import { ART } from './art'
 import { MECHANICS } from './mechanics'
 import type { FrontPageOpts, RadioOpts } from './mechanics'
@@ -131,14 +132,17 @@ const N_WON: NinoStepDef = {
 const SOON: Record<string, string> = { 'გაიხსნა': 'გაიხსნება', 'გაიმართა': 'გაიმართება' }, PAST: Record<string, string> = { 'გაიხსნება': 'გაიხსნა', 'გაიმართება': 'გაიმართა' }
 const WEATHER = ['წვიმა', 'წვიმს', 'თოვლი', 'თოვს', 'ქარი', 'ქარია', 'მზიანი', 'ღრუბლიანი', 'ნალექი', 'ტემპერატურა', 'გრადუსი', 'გრადუსია'], CITY = ['პარკი', 'პარკში', 'სკოლა', 'ხიდი', 'ბიბლიოთეკა', 'საცხობი', 'რესტორანი', 'გამოფენა', 'კონცერტი', 'ფესტივალი', 'ქუჩა'], SPORT = ['გუნდი', 'გუნდმა', 'მატჩი', 'გოლი', 'ფინალში'], HOAX = ['თევზი', 'თევზის', 'რძეა', 'კატამ']
 const PLACE = ['ბათუმში', 'თბილისში', 'ქალაქში', 'პარკში', 'მუზეუმში', 'მთაში', 'საცხობში'], TIME = ['დღეს', 'ხვალ', 'გუშინ', 'შაბათს', 'კვირას', 'საღამოს', 'ღამით']
-/** Вопросы финалов соседей: их слова ответов с переводом — чтобы разбор не ругал чужие слова. */
-const NEAR = [SIGNS, WHICH].map((d) => ({ id: d.id, qs: d.QUESTIONS }))
+/** Вопросы финалов соседей и их слова с переводом — чтобы разбор знал чужие слова. */
+/** Разбор видит слова без запятых — и вопросы проверяем в таком же виде. */
+const cut = (a: string[] = []) => a.map((w) => w.replace(/,/g, ''))
+const bareQ = (q: QuestionData): TrapQuestion & QuestionData => ({ ...q, answer: cut(q.answer), traps: cut(q.traps) })
+const NEAR = [{ d: SIGNS, ru: SIGNS_RU }, { d: WHICH, ru: WHICH_RU }].map(({ d, ru }) => ({ id: d.id, qs: d.QUESTIONS, ru: questionRu(d.QUESTIONS.map(bareQ), ru) }))
 const RULES: ReviewRules = {
-  verbs: ['გაიხსნა', 'გაიხსნება', 'დაიხურა', 'გაიმართა', 'გაიმართება', 'ჩატარდა', 'დაიწყება', 'დასრულდა', 'გაიყიდა', 'შეიზღუდება', 'მოიგო', 'წააგო', 'გაიტანა', 'გავიდა', 'ითამაშებს', 'მოიგონა', 'შეჭამა', 'გახსნა', 'იქნება', 'მოსალოდნელია', 'წვიმს', 'თოვს', 'ამინდია', 'გრადუსია', 'ქარია', 'უფასოა', 'რძეა', 'ტყუილია', 'სიმართლეა', 'დაკეტილია', 'არის', ...NEAR.flatMap((d) => d.qs.flatMap((q) => q.answer))],
+  verbs: ['გაიხსნა', 'გაიხსნება', 'დაიხურა', 'გაიმართა', 'გაიმართება', 'ჩატარდა', 'დაიწყება', 'დასრულდა', 'გაიყიდა', 'შეიზღუდება', 'მოიგო', 'წააგო', 'გაიტანა', 'გავიდა', 'ითამაშებს', 'მოიგონა', 'შეჭამა', 'გახსნა', 'იქნება', 'მოსალოდნელია', 'წვიმს', 'თოვს', 'ამინდია', 'გრადუსია', 'ქარია', 'უფასოა', 'რძეა', 'ტყუილია', 'სიმართლეა', 'დაკეტილია', 'არის'],
   verbsHint: 'Не хватает слова-действия: открылся, состоится, будет…',
-  ru: { ...Object.fromEntries(NEAR.flatMap((d) => d.qs.flatMap((q) => q.answer.map((w) => [w, '…'])))),
+  ru: { ...NEAR[0].ru, ...NEAR[1].ru,
     'დღეს': 'сегодня', 'ხვალ': 'завтра', 'გუშინ': 'вчера', 'შაბათს': 'в субботу', 'კვირას': 'в воскресенье', 'საღამოს': 'вечером', 'ღამით': 'ночью', 'ბათუმში': 'в Батуми', 'თბილისში': 'в Тбилиси', 'ქალაქში': 'в городе', 'პარკში': 'в парке', 'მუზეუმში': 'в музее', 'მთაში': 'в горах', 'საცხობში': 'в пекарне', 'ზღვაში': 'в море', 'ფინალში': 'в финал', 'აქ': 'здесь',
-    'ახალი': 'новый', 'ძლიერი': 'сильный', 'მზიანი': 'солнечный', 'ღრუბლიანი': 'облачный', 'მცირე': 'небольшой', 'პირველი': 'первый', 'მეორე': 'второй', 'ყველა': 'все', 'ყველაფერი': 'всё', 'ამინდი': 'погода', 'ამინდია': 'погода', 'წვიმა': 'дождь', 'წვიმს': 'идёт дождь', 'თოვლი': 'снег', 'თოვს': 'идёт снег', 'ქარი': 'ветер', 'ქარია': 'ветрено', 'ნალექი': 'осадки', 'ტემპერატურა': 'температура', 'გრადუსი': 'градусов', 'გრადუსია': 'градусов', 'ოცი': 'двадцать', 'ოცდაათი': 'тридцать', 'ხუთი': 'пять', 'მინუს': 'минус', 'ცხრა': 'девять', 'რვა': 'восемь', 'საათზე': 'в … часов',
+    'ახალი': 'новый', 'ძლიერი': 'сильный', 'მზიანი': 'солнечный', 'ღრუბლიანი': 'облачный', 'მცირე': 'небольшой', 'პირველი': 'первый', 'მეორე': 'второй', 'ყველა': 'все', 'ყველაფერი': 'всё', 'ამინდი': 'погода', 'ამინდია': 'погода', 'წვიმა': 'дождь', 'წვიმს': 'идёт дождь', 'თოვლი': 'снег', 'თოვს': 'идёт снег', 'ქარი': 'ветер', 'ქარია': 'ветрено', 'ნალექი': 'осадки', 'ტემპერატურა': 'температура', 'გრადუსი': 'градусов', 'გრადუსია': 'градусов', 'ოცი': 'двадцать', 'ოცდაათი': 'тридцать', 'ხუთი': 'пять', 'მინუს': 'минус', 'ცხრა': 'девять', 'რვა': 'восемь', 'საათზე': 'часов (в)',
     'იქნება': 'будет', 'მოსალოდნელია': 'ожидается', 'გაიხსნა': 'открылся', 'გაიხსნება': 'откроется', 'დაიხურა': 'закрылся', 'გაიმართა': 'состоялся', 'გაიმართება': 'состоится', 'ჩატარდა': 'прошёл', 'დაიწყება': 'начнётся', 'დასრულდა': 'закончился', 'გაიყიდა': 'распродали', 'შეიზღუდება': 'ограничат', 'მოძრაობა': 'движение', 'დაკეტილია': 'закрыта', 'უფასოა': 'бесплатный', 'შესვლა': 'вход',
     'პარკი': 'парк', 'სკოლა': 'школа', 'ხიდი': 'мост', 'ბიბლიოთეკა': 'библиотека', 'საცხობი': 'пекарня', 'რესტორანი': 'ресторан', 'გამოფენა': 'выставка', 'ქუჩა': 'улица', 'კონცერტი': 'концерт', 'ფესტივალი': 'фестиваль', 'ყველის': 'сыра', 'პურის': 'хлеба', 'ხაჭაპურის': 'хачапури',
     'გუნდი': 'команда', 'გუნდმა': 'команда', 'ჩვენმა': 'наша', 'მატჩი': 'матч', 'გოლი': 'гол', 'მოიგო': 'выиграла', 'წააგო': 'проиграла', 'გაიტანა': 'забил', 'გავიდა': 'вышла', 'ითამაშებს': 'сыграет', 'ორით': 'два', 'ერთი': 'один', 'გიორგიმ': 'Гиорги',
@@ -161,6 +165,20 @@ const RULES: ReviewRules = {
 }
 // образцы — без запятых и точек: на грузинской клавиатуре набора их нет, разбор их не требует
 const rules = (sample: string[]): ReviewRules => ({ ...RULES, sample })
+/* ═════════ Разговор финала: свои вопросы и по одному из «Сделано, закрыто» и «Который» ═════════ */
+export const TALK_QS = [...DATA.QUESTIONS, ...NEAR.flatMap((d) => d.qs)].map(bareQ)
+export const TALK_RULES: ReviewRules = {
+  ...RULES,
+  ru: { ...questionRu(DATA.QUESTIONS, ANSWER_RU), ...RULES.ru },
+  verbs: [...RULES.verbs!, ...TALK_QS.map((q) => q.answer[q.answer.length - 1])],
+  checks: [...RULES.checks!, trapCheck(TALK_QS)],
+}
+/** Условие вопроса (в скобках перевода, у «Сделано, закрыто» — что видно на витрине) видно сразу: по нему и поправляем. */
+export const askQ = (q: QuestionData, id = DATA.id): TalkQ => {
+  const [, ask, why] = /^(.*?)\s*\((.+)\)$/.exec(q.ru) ?? [, q.ru, '']
+  const note = id === SIGNS.id ? SEEN[q.audio!] : why && why[0].toUpperCase() + why.slice(1)
+  return { ka: q.ka, q: ask!, audio: id === DATA.id ? q.audio : `${id}:${q.audio}`, words: [...q.answer, ...(q.traps ?? [])], ...(note ? { note } : {}) }
+}
 const ask = (k: string) => ({ ka: Ph(k).ka, ru: Ph(k).ru, a: k })
 export const WRITES: Record<string, WriteOpts> = {
   forecast: {
@@ -203,9 +221,8 @@ const lineup = (fallback: Part): Step => WHICH_RECALL.lineup
   : recall.use('real-which.lineupLevel', {}, fallback)
 
 /* ═════════ Уроки (раздел 3.5): три части по пять ═════════ */
-const talk = (): TalkQ[] => DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] }))
 /** Два вопроса из финалов соседей: «Сделано, закрыто» и «Который». */
-const past = (): TalkQ[] => NEAR.filter((d) => d.qs.length).map((d) => { const q = kit.shuffle([...d.qs])[0]; return { ka: q.ka, q: q.ru, audio: q.audio ? `${d.id}:${q.audio}` : undefined, words: [...q.answer, ...(q.traps ?? [])] } })
+const past = (): TalkQ[] => NEAR.map((d) => askQ(kit.shuffle([...d.qs])[0], d.id))
 const PLAN: LessonFactory[] = [
   // ── Часть I. Погода ──
   () => ({ act: 0, title: 'Дождь и ветер', sub: 'ამინდის პროგნოზი', levels: [
@@ -325,8 +342,8 @@ const PLAN: LessonFactory[] = [
   // урок 15 — финал модуля: обе игры, история, разговор в эфире и свой выпуск
   (ctx) => {
     kit.talkGame({
-      title: 'Вечерний выпуск', sub: ctx.sub, who: 'ведёт эфир, ты — корреспондент', ka: true, kbd: 'ka', again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE(), can: CAN, rules: RULES,
-      qs: kit.shuffle([...talk(), ...past()]),
+      title: 'Вечерний выпуск', sub: ctx.sub, who: 'ведёт эфир, ты — корреспондент', ka: true, kbd: 'ka', again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE(), can: CAN, rules: TALK_RULES,
+      qs: kit.shuffle([...DATA.QUESTIONS.map((q) => askQ(q)), ...past()]),
     })
   },
 ]

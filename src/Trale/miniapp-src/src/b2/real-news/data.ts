@@ -66,13 +66,23 @@ const PHRASES: Record<string, PhraseData> = {
 
 /** Вопросы финала (урок 15): порядок слов эталона и ловушки. */
 const QUESTIONS: QuestionData[] = [
-  { ka: PHRASES.q_weather.ka, ru: PHRASES.q_weather.ru, audio: 'q_weather', answer: ['ხვალ', 'წვიმა', 'იქნება'], traps: ['წვიმს', 'დღეს', 'თოვლი'] },
+  { ka: PHRASES.q_weather.ka, ru: `${PHRASES.q_weather.ru} (в прогнозе дождь)`, audio: 'q_weather', answer: ['ხვალ', 'წვიმა', 'იქნება'], traps: ['წვიმს', 'დღეს', 'თოვლი'] },
   { ka: PHRASES.q_open.ka, ru: PHRASES.q_open.ru, audio: 'q_open', answer: ['ქალაქში', 'ახალი', 'პარკი', 'გაიხსნა'], traps: ['გაიხსნება', 'დაიხურა'] },
-  { ka: PHRASES.q_who.ka, ru: PHRASES.q_who.ru, audio: 'q_who', answer: ['მატჩი', 'ჩვენმა', 'გუნდმა', 'მოიგო'], traps: ['გუნდი', 'წააგო'] },
-  { ka: PHRASES.q_when.ka, ru: PHRASES.q_when.ru, audio: 'q_when', answer: ['ფესტივალი', 'შაბათს', 'გაიმართება'], traps: ['გაიმართა', 'კვირას', 'გუშინ'] },
-  { ka: PHRASES.q_true.ka, ru: PHRASES.q_true.ru, audio: 'q_true', answer: ['არა', 'ეს', 'ტყუილია'], traps: ['სიმართლეა', 'კატამ'] },
-  { ka: PHRASES.q_paper.ka, ru: PHRASES.q_paper.ru, audio: 'q_paper', answer: ['თბილისში', 'ყველის', 'ფესტივალი', 'გაიხსნა'], traps: ['გაიხსნება', 'თევზი'] },
+  { ka: PHRASES.q_who.ka, ru: `${PHRASES.q_who.ru} (на табло 2 : 1, наши радуются)`, audio: 'q_who', answer: ['მატჩი', 'ჩვენმა', 'გუნდმა', 'მოიგო'], traps: ['გუნდი', 'წააგო'] },
+  { ka: PHRASES.q_when.ka, ru: `${PHRASES.q_when.ru} (на афише суббота)`, audio: 'q_when', answer: ['ფესტივალი', 'შაბათს', 'გაიმართება'], traps: ['გაიმართა', 'კვირას', 'გუშინ'] },
+  { ka: PHRASES.q_true.ka, ru: `${PHRASES.q_true.ru} (кот сочинил, что рыба теперь бесплатная)`, audio: 'q_true', answer: ['არა', 'ეს', 'ტყუილია'], traps: ['სიმართლეა', 'კატამ'] },
+  { ka: PHRASES.q_paper.ka, ru: `${PHRASES.q_paper.ru} (сырный фестиваль уже идёт)`, audio: 'q_paper', answer: ['თბილისში', 'ყველის', 'ფესტივალი', 'გაიხსნა'], traps: ['გაიხსნება', 'თევზი'] },
 ]
+
+/** Переводы слов из QUESTIONS по порядку: слова ответа, потом ловушки. */
+export const ANSWER_RU: Record<string, string[]> = {
+  q_weather: ['завтра', 'дождь', 'будет', 'идёт дождь', 'сегодня', 'снег'],
+  q_open: ['в городе', 'новый', 'парк', 'открылся', 'откроется', 'закрылся'],
+  q_who: ['матч', 'наша', 'команда', 'выиграла', 'команда', 'проиграла'],
+  q_when: ['фестиваль', 'в субботу', 'состоится', 'состоялся', 'в воскресенье', 'вчера'],
+  q_true: ['нет', 'это', 'ложь', 'правда', 'кот'],
+  q_paper: ['в Тбилиси', 'сыра', 'фестиваль', 'открылся', 'откроется', 'рыба'],
+}
 
 export const DATA: ModuleData = { id: 'real-news', WORDS, PHRASES, QUESTIONS, AUDIO: audioOf(WORDS, PHRASES), VOICES: voicesOf(WORDS, PHRASES) }
 /** Имя для экзамена «Рубеж B2»: данные модуля. */

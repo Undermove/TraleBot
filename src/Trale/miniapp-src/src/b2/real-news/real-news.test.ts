@@ -1,7 +1,7 @@
 // Проверки модуля «Новости»: план уроков, копилка, записи, истории, раунды «Радио» и «Первой полосы», «Пишу сам»
 // и главное — весь грузинский взят из таблицы материала (3.10 плана B2.2, material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkTalk, checkWriteOpts } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./real-news.css', () => ({}))
@@ -20,8 +20,7 @@ describe('real-news', () => {
   it('план уроков, копилка, записи, материал', async () => {
     const { default: engine, ADDS } = await import('./engine')
     const { DATA } = await import('./data')
-    const near = await Promise.all([import('../real-signs/mechanics'), import('../real-which/mechanics'), import('../say-told/mechanics')])
-    const r = checkModule(engine, DATA, { adds: ADDS, material: rows, allowFallback: near.some((m) => !Object.keys(m.MECHANICS).length), hasClip: (d, id) => CLIPS.includes(`/public/audio/${d}/${id}.m4a`) })
+    const r = checkModule(engine, DATA, { adds: ADDS, material: rows, hasClip: (d, id) => CLIPS.includes(`/public/audio/${d}/${id}.m4a`) })
     expect(r.problems).toEqual([])
     expect(r.lessons).toHaveLength(15)
   })
@@ -127,5 +126,17 @@ describe('real-news', () => {
     expect(txt('ხვალ მოსალოდნელია მზიანი ამინდი')).toMatch(/<ins>იქნება/)
     expect(txt('ხვალ ხიდი გაიხსნება')).not.toMatch(/<ins>/)
     expect(txt('გუნდი ფინალში გავიდა')).not.toMatch(/<ins>/)
+  })
+
+  it('разговор: верный ответ принят, каждая ловушка поправлена — и в своих вопросах, и в чужих; условие вопроса видно сразу', async () => {
+    const { TALK_QS, TALK_RULES, askQ } = await import('./engine')
+    const { DATA } = await import('./data')
+    const { DATA: SIGNS } = await import('../real-signs/data')
+    const { createKit } = await import('../../lessonkit')
+    const review = createKit({ module: 'rn-talk', words: {} }).review
+    expect(TALK_QS).toHaveLength(18)
+    expect(checkTalk(review, TALK_RULES, TALK_QS)).toEqual([])
+    for (const q of DATA.QUESTIONS) { const t = askQ(q); expect(t.q, q.ru).not.toMatch(/[()]/); expect(!!t.note, q.ru).toBe(q.ru.includes('(')) }
+    for (const q of SIGNS.QUESTIONS) expect(askQ(q, SIGNS.id).note, q.ru).toBeTruthy()
   })
 })
