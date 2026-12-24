@@ -8,6 +8,7 @@ import {
   WHEN_LABEL, WHEN_PHRASES, WHOM_LABEL, WHOM_PHRASES, type Comic, type Gap, type LetterTask, type LetterText, type ListenDef, type OrderText, type WhenKind, type Whom,
 } from './b1.content'
 import { geoOpt, permutations, ruOpt, seeded, shuffle, uniqBy, type Answer, type AnyTask, type BuildTask, type ChoiceTask, type FixTask, type Option, type PartScoreOf, type Rng, type TaskBase, type TypeTask, isRight as coreIsRight } from './core'
+import { PARTS_RULES, examClipId, hash, normText, plain, strip, tokens, type LetterResult, type LetterWord } from './partsCore'
 
 // Экзамен «Рубеж B1»: из чего собирается попытка. Чистая логика без экрана (её гоняет b1.test.ts).
 //
@@ -21,6 +22,7 @@ import { geoOpt, permutations, ruOpt, seeded, shuffle, uniqBy, type Answer, type
 // Задания не повторяются между попытками: порядок запаса задаёт сид человека, попытка номер N берёт N-й отрезок (pick).
 // Правила (пороги, попытки, сколько хранится сданная часть) — серверные: Application/Exams/CourseExamRules.cs.
 
+export { LISTEN_PLAYS, examClipId, modulesToReview, partOver, plain, scoreByModule, tokens, type LetterResult, type LetterWord } from './partsCore'
 export type B1Part = 'listen' | 'read' | 'write' | 'speak'
 export type B1Kind =
   | 'l-voice' | 'l-talk' | 'l-when' | 'l-whom'
@@ -85,22 +87,10 @@ export const B1_KIND_TITLES: Readonly<Record<B1Kind, string>> = {
 }
 
 /** Зеркало серверных правил — для тестов и на случай, когда ответа сервера ещё нет. Главные — на сервере. */
-export const B1_RULES = { partTasks: 15, minPerPart: 11, minTotal: 48, tasks: 60 } as const
+export const B1_RULES = PARTS_RULES
 /** Секунд на ответ в «Говорю» (план: дольше, чем в A2 — фразы длиннее). */
 export const SPEAK_SECONDS = 60
-/** Сколько раз можно включить запись в «Слушаю». */
-export const LISTEN_PLAYS = 2
-
 // ───────────────────────── Материал ─────────────────────────
-
-const strip = (w: string) => w.replace(/[.,!?—«»:]/g, '')
-export const tokens = (ka: string): string[] => ka.split(/\s+/).map(strip).filter(Boolean)
-export const plain = (ka: string) => tokens(ka).join(' ')
-function hash(s: string): number {
-  let h = 0x811c9dc5
-  for (const ch of s) { h ^= ch.codePointAt(0)!; h = Math.imul(h, 0x01000193) }
-  return h >>> 0
-}
 
 export interface Entry { ka: string; ru: string; mod: string; audio?: string }
 /** Строки модулей с переводом и записью: слова, фразы, вопросы финала (без ответов), реплики историй. */
@@ -127,7 +117,6 @@ const entry = (ka: string) => INDEX.get(plain(ka))
 export const ruOf = (ka: string) => entry(ka)?.ru ?? ''
 
 /** Запись фразы: из папки модуля, если она там есть, иначе своя запись экзамена (public/audio/exam-b1/). */
-export const examClipId = (ka: string) => `c${hash(plain(ka)).toString(16).padStart(8, '0')}`
 export const clipOf = (ka: string) => entry(ka)?.audio ?? `/audio/exam-b1/${examClipId(ka)}.m4a`
 const needClip = new Set<string>()
 /** Своя запись экзамена; reply — это ответ, его читает Бомбора (вопросы и фразы — Нино). */
@@ -449,7 +438,6 @@ export const buildB1Exam = (seed: number, round: number): B1Task[] => B1_PARTS.f
 
 // ───────────────────────── Проверка ответа ─────────────────────────
 
-const normText = (s: string) => s.trim().replace(/[.,!?—«»:]/g, ' ').replace(/\s+/g, ' ').trim()
 /** Верно ли. Плитки можно не собирать, а набрать («Наберу сам»): тогда сверяется текст. Абзацы — порядок номеров. */
 export function isRight(task: B1Task, answer: Answer): boolean {
   if (task.type === 'order') return Array.isArray(answer) && answer.length === task.answer.length && task.answer.every((x, i) => x === answer[i])
@@ -470,10 +458,6 @@ const NOW_FORMS = new Set(['ვცხოვრობ', 'ვთამაშობ
 const THEN_WORDS = new Set(['ბავშვობაში', 'ადრე', 'მაშინ'])
 const THIRD = /^(ნინოს|ბებიას|ბაბუას|კატას|დედას|მამას|ძაღლს)$/
 const FIRST_LIKE: Record<string, string> = { მომწონს: 'მოსწონს', მჭირდება: 'სჭირდება', მიყვარს: 'უყვარს' }
-
-/** Слово письма: найдено правилом (ok и номер пункта), ошибка (bad + подсказка) или правила его не знают (unknown). */
-export interface LetterWord { w: string; state: 'ok' | 'bad' | 'plain' | 'unknown'; hint?: string; check?: number }
-export interface LetterResult { sentences: LetterWord[][]; checks: boolean[]; marks: boolean[] }
 
 // «тогда, подолгу» — хвост დი / და; …ედი — это «пришёл, вошёл» (один раз), не «тогда»
 const thenForm = (w: string) => w.length > 3 && /(დი|და|დით|დნენ)$/.test(w) && !/ედი$/.test(w) && !THEN_WORDS.has(w)
@@ -503,25 +487,6 @@ export function checkLetter(sentences: readonly string[]): LetterResult {
 // ───────────────────────── Счёт ─────────────────────────
 
 export type B1PartScore = PartScoreOf<B1Part>
-export function partOver(marks: readonly boolean[], partTasks: number = B1_RULES.partTasks, minPerPart: number = B1_RULES.minPerPart): boolean {
-  return marks.length >= partTasks || marks.filter((m) => !m).length > partTasks - minPerPart
-}
-/** Модули, которые стоит повторить: где ошибок больше — те первыми. */
-export function modulesToReview(tasks: readonly B1Task[], marks: readonly (boolean | undefined)[]): string[] {
-  const missed = new Map<string, number>()
-  tasks.forEach((t, i) => { if (marks[i] === false && t.mod) missed.set(t.mod, (missed.get(t.mod) ?? 0) + 1) })
-  return [...missed.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id)
-}
-export function scoreByModule(tasks: readonly B1Task[], marks: readonly (boolean | undefined)[]): Map<string, [number, number]> {
-  const out = new Map<string, [number, number]>()
-  tasks.forEach((t, i) => {
-    if (marks[i] === undefined || !t.mod) return
-    const s = out.get(t.mod) ?? [0, 0]
-    out.set(t.mod, [s[0] + (marks[i] ? 1 : 0), s[1] + 1])
-  })
-  return out
-}
-
 // ───────────────────────── Озвучка ─────────────────────────
 
 /** Фразы, которые звучат в экзамене и у которых нет записи модуля: их озвучивает сам экзамен (b1.audio.ts). */
