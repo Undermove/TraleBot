@@ -10,7 +10,7 @@ import { modulesBeforeExam, OPEN_EXAMS } from '../coursemap/line'
 // собственных модулей которой ещё нет, считаются прежние. Порядок фиксированный.
 // Сданный рубеж закрывает собственные модули всех ступеней до него («по рубежу»), как на карте.
 // Уровень, у которого есть экзамен-рубеж, даётся только сдачей рубежа: уроки доводят до последнего ранга ступени
-// (A1.3), дальше — «ступени пройдены — сдай рубеж». Уровень без экзамена даётся пройденными ступенями.
+// (A1.3), дальше — «ступени пройдены — сдай рубеж». Рубеж ещё закрыт (нет в OPEN_EXAMS) — «ступени пройдены», без приглашения.
 // Уровни — примерный ориентир по общей шкале, не сертификат.
 
 export interface StepDef {
@@ -142,8 +142,9 @@ export const MODULE_PROMISES: Record<string, string> = {
   'pronoun-declension': 'Он, его, ему: местоимения во всех падежах',
 }
 
-/** Есть ли у уровня экзамен-рубеж. Единственное условие: откроется «Рубеж A2» (OPEN_EXAMS) — уровень A2 тоже станет даваться экзаменом. */
-export const levelHasExam = (code: string) => OPEN_EXAMS.includes(code)
+/** Уровни, которые даёт только рубеж. От того, открыт ли рубеж, не зависит: пока он закрыт, уровень ждёт, а не выдаётся по урокам. */
+export const EXAM_LEVELS: readonly string[] = ['A1', 'A2', 'B1', 'B2']
+export const levelHasExam = (code: string) => EXAM_LEVELS.includes(code)
 
 export interface ModuleState {
   module: ModuleDto; done: number; total: number
@@ -160,7 +161,9 @@ export interface LevelState {
   /** Уровень получен: рубеж сдан, а у уровня без экзамена — пройдены все ступени. */
   achieved: boolean
   hasExam: boolean
-  /** Все ступени пройдены уроками, рубеж ещё не сдан: «ступени пройдены — сдай рубеж». */
+  /** Рубеж уже можно сдать. Закрыт — на экранах ни кнопки, ни приглашения, ни обещаний. */
+  examOpen: boolean
+  /** Все ступени пройдены уроками, рубеж ещё не сдан. Звать на него — только вместе с examOpen. */
   awaitsExam: boolean
 }
 export interface CourseState {
@@ -175,7 +178,7 @@ export interface CourseState {
   passedExams: Record<string, string>
 }
 
-export function computeCourse(modules: ModuleDto[], completed: Record<string, number[]>, passedExams: Record<string, string> = {}): CourseState {
+export function computeCourse(modules: ModuleDto[], completed: Record<string, number[]>, passedExams: Record<string, string> = {}, openExams: readonly string[] = OPEN_EXAMS): CourseState {
   const byId = new Map(modules.map((m) => [m.id, m]))
   // Тот же источник, что у карты и прежнего списка: модули станций до арки сданного рубежа.
   const closed = new Set(Object.keys(passedExams).flatMap((code) => modulesBeforeExam(code)))
@@ -201,7 +204,7 @@ export function computeCourse(modules: ModuleDto[], completed: Record<string, nu
     const stepsDone = steps.every((s) => s.status === 'done')
     const hasExam = levelHasExam(def.code)
     const achieved = hasExam ? def.code in passedExams : stepsDone
-    return { def, steps, done, total, achieved, hasExam, awaitsExam: hasExam && !achieved && stepsDone }
+    return { def, steps, done, total, achieved, hasExam, examOpen: hasExam && openExams.includes(def.code), awaitsExam: hasExam && !achieved && stepsDone }
   })
   const all = levels.flatMap((l) => l.steps)
   const current = all.find((s) => s.status === 'todo') ?? null

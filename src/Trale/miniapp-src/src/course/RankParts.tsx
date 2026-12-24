@@ -8,7 +8,9 @@ export function RankCard({ course, onOpen }: { course: CourseState; onOpen: () =
   const { rank, current } = course
   const lvl = current ? course.levels.find((l) => l.def === current.level) : null
   const fill = current ? pct(current.done, current.total) : 100
-  const awaits = course.levels.find((l) => l.awaitsExam)
+  const awaits = course.levels.find((l) => l.awaitsExam && l.examOpen)
+  // рубеж закрыт: только факт, без приглашения. Пройдено вообще всё — хватает «Все ступени пройдены.»
+  const quiet = current ? course.levels.find((l) => l.awaitsExam && !l.examOpen) : undefined
   return (
     <button type="button" className="jewel-tile cl-rank mb-3" data-testid="profile-rank" onClick={() => { appEvents.tap('profile-rank'); onOpen() }}>
       <span className={`cl-seal${rank ? '' : ' cl-none'}`} style={{ background: `conic-gradient(#F5B820 0 ${fill}%, #E8DEC5 0)` }}>
@@ -18,9 +20,10 @@ export function RankCard({ course, onOpen }: { course: CourseState; onOpen: () =
         <b>{rank ? `${rank.code} · ${rank.title}` : 'Пока без ранга'}</b>
         <small>
           {current
-            ? <>Следующий ранг {current.def.code} · {current.def.title}: ещё {lessonsWord(current.total - current.done)}.{lvl && !lvl.achieved ? <> До уровня {lvl.def.code}: {lessonsWord(lvl.total - lvl.done)}.</> : null}</>
+            ? <>Следующий ранг {current.def.code} · {current.def.title}: ещё {lessonsWord(current.total - current.done)}.{lvl && !lvl.achieved && lvl.examOpen ? <> До уровня {lvl.def.code}: {lessonsWord(lvl.total - lvl.done)}.</> : null}</>
             : 'Все ступени пройдены.'}
           {awaits && <span data-testid="profile-rank-exam"> Ступени {awaits.def.code} пройдены — сдай рубеж {awaits.def.code}.</span>}
+          {quiet && <span data-testid="profile-rank-steps"> Ступени {quiet.def.code} пройдены.</span>}
         </small>
       </span>
     </button>
@@ -93,7 +96,9 @@ export function RankUp({ course, onNext, onExam }: { course: CourseState; onNext
   const nextStep = course.current
   const leftInLevel = isLevel ? 0 : level.steps.length - 1 - level.steps.findIndex((s) => s.code === rank.code)
   // Последняя ступень уровня с экзаменом: уровень даст только рубеж — зовём на него.
-  const exam = !isLevel && course.levels.find((l) => l.def === level)?.awaitsExam ? level.code : null
+  const lvl = course.levels.find((l) => l.def === level)
+  const allSteps = !isLevel && !!lvl?.awaitsExam
+  const exam = allSteps && lvl!.examOpen ? level.code : null
   return (
     <div className="cl-party" data-testid="rank-up" role="dialog" aria-modal="true">
       <canvas ref={cv} />
@@ -103,7 +108,8 @@ export function RankUp({ course, onNext, onExam }: { course: CourseState; onNext
         {isLevel
           ? `Все ступени уровня «${level.name}» пройдены. Это ориентир по общей шкале, а не сертификат, но ты честно его заработал.`
           : exam ? `Ступень «${rank.title}» пройдена — все ступени уровня ${exam} позади. Сдай рубеж ${exam}, и уровень твой.`
-          : `Ступень «${rank.title}» пройдена.${leftInLevel > 0 ? ` До уровня ${level.code} ${leftInLevel === 1 ? 'осталась одна ступень' : `осталось ступеней: ${leftInLevel}`}.` : ''}`}
+          : allSteps ? `Ступень «${rank.title}» пройдена — все ступени уровня ${level.code} позади.`
+          : `Ступень «${rank.title}» пройдена.${leftInLevel > 0 ? ` ${lvl?.examOpen ? `До уровня ${level.code}` : `В уровне ${level.code}`} ${leftInLevel === 1 ? 'осталась одна ступень' : `осталось ступеней: ${leftInLevel}`}.` : ''}`}
       </p>
       <div className="cl-unlock">Теперь ты можешь:<br />{rank.step.def.learn.map((x) => <span key={x}>· {x}<br /></span>)}</div>
       {exam && (

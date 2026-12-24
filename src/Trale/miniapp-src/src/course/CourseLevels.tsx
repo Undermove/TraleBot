@@ -6,7 +6,6 @@ import ProBadge from '../components/ProBadge'
 import { appEvents } from '../analytics/appEvents'
 import { MODULE_ACCENTS, MODULE_ICONS } from './moduleMeta'
 import { MODULE_PROMISES, lessonsWord, levelHasExam, pct, type CourseState, type LevelState, type ModuleState, type StepState } from './levels'
-import { OPEN_EXAMS } from '../coursemap/line'
 import './course.css'
 
 interface Props {
@@ -96,7 +95,7 @@ export default function CourseLevels({ course, hasAccess, navigate, onPaywall }:
             <span className="cl-nm"><b>{l.def.name}</b><span>{l.def.can}</span></span>
             <span className="cl-pc">
               {l.achieved ? <>✓<small>уровень пройден</small></>
-                : l.awaitsExam ? <small data-testid={`level-awaits-exam-${l.def.code}`}>ступени пройдены —<br />сдай рубеж</small>
+                : l.awaitsExam ? <small data-testid={`level-awaits-exam-${l.def.code}`}>{l.examOpen ? <>ступени пройдены —<br />сдай рубеж</> : 'ступени пройдены'}</small>
                 : l.done ? <>{pct(l.done, l.total)}%<small>ещё {lessonsWord(l.total - l.done)}</small></>
                 : <small>{lessonsWord(l.total)}</small>}
             </span>
@@ -112,7 +111,7 @@ export default function CourseLevels({ course, hasAccess, navigate, onPaywall }:
                 onOpen={openModule} onStep={() => { appEvents.tap(`step-${s.def.code}`); setSheet({ kind: 'step', step: s }) }} />
             ))}
             {/* Рубеж стоит на границе уровней: после последней ступени своего уровня. Открыт всегда, без условий. */}
-            {(l.def.code === 'A1' || l.def.code === 'A2' || l.def.code === 'B1') && OPEN_EXAMS.includes(l.def.code) && (
+            {(l.def.code === 'A1' || l.def.code === 'A2' || l.def.code === 'B1') && l.examOpen && (
               <ExamCard code={l.def.code} passedAt={course.passedExams[l.def.code] ?? null}
                 onOpen={() => { const code = l.def.code as 'A1' | 'A2' | 'B1'; appEvents.tap(`exam-${code.toLowerCase()}`); navigate({ kind: 'exam', code }) }} />
             )}
@@ -124,7 +123,7 @@ export default function CourseLevels({ course, hasAccess, navigate, onPaywall }:
         <Sheet onClose={() => setSheet(null)}>
           {sheet.kind === 'level'
             ? <LevelSheet level={sheet.level} current={course.current} />
-            : <StepSheet step={sheet.step} onOpen={(m) => { setSheet(null); openModule(m) }} />}
+            : <StepSheet step={sheet.step} examOpen={course.levels.some((l) => l.def === sheet.step.level && l.examOpen)} onOpen={(m) => { setSheet(null); openModule(m) }} />}
         </Sheet>
       )}
     </div>
@@ -254,8 +253,8 @@ function LevelSheet({ level: l, current }: { level: LevelState; current: StepSta
         <Bar value={pct(l.done, l.total)} accent={l.def.accent === 'navy' ? '' : 'navy'} />
         <div className="cl-left">
           {l.achieved ? <>Уровень <b>{l.def.code}</b> пройден</>
-            : l.awaitsExam ? <>Ступени пройдены — сдай <b>рубеж {l.def.code}</b></>
-            : l.done ? <><b>{pct(l.done, l.total)}%</b> пройдено · ещё <b>{lessonsWord(left)}</b> до уровня {l.def.code}</>
+            : l.awaitsExam ? (l.examOpen ? <>Ступени пройдены — сдай <b>рубеж {l.def.code}</b></> : <>Ступени <b>{l.def.code}</b> пройдены</>)
+            : l.done ? <><b>{pct(l.done, l.total)}%</b> пройдено · ещё <b>{lessonsWord(left)}</b>{l.examOpen ? ` до уровня ${l.def.code}` : ''}</>
             : <>Всего {lessonsWord(l.total)}</>}
         </div>
       </div>
@@ -268,13 +267,13 @@ function LevelSheet({ level: l, current }: { level: LevelState; current: StepSta
             </div>
           </div>
         ))}
-        <div className="cl-r cl-goal"><span className="cl-dot">{l.def.code}</span><div className="cl-tx"><b>Уровень {l.def.code}</b><span>{l.def.can}</span>{l.hasExam && !l.achieved && <em>после рубежа {l.def.code}</em>}</div></div>
+        <div className="cl-r cl-goal"><span className="cl-dot">{l.def.code}</span><div className="cl-tx"><b>Уровень {l.def.code}</b><span>{l.def.can}</span>{l.examOpen && !l.achieved && <em>после рубежа {l.def.code}</em>}</div></div>
       </div>
       {can.length > 0 && (
         <div className="cl-box"><h5>Уже умеешь</h5><ul>{can.map((x) => <li key={x}><Tick /><span>{x}</span></li>)}</ul></div>
       )}
       {rest.length > 0 && (
-        <div className="cl-box"><h5>Осталось до {l.def.code}</h5><div className="cl-mini">
+        <div className="cl-box"><h5>{l.examOpen ? `Осталось до ${l.def.code}` : 'Осталось пройти'}</h5><div className="cl-mini">
           {rest.map((m) => (
             <div className="cl-m" key={m.module.id}><span>{m.module.title}</span><Bar value={pct(m.done, m.total)} accent={accentOf(m.module.id) === 'ruby' ? 'ruby' : 'navy'} /><small>{m.total - m.done} ур.</small></div>
           ))}
@@ -285,7 +284,7 @@ function LevelSheet({ level: l, current }: { level: LevelState; current: StepSta
   )
 }
 
-function StepSheet({ step: s, onOpen }: { step: StepState; onOpen: (m: ModuleState) => void }) {
+function StepSheet({ step: s, examOpen, onOpen }: { step: StepState; examOpen: boolean; onOpen: (m: ModuleState) => void }) {
   const l = s.level
   const pool = s.modules.filter((m) => m.counted)
   const next = pool.find((m) => m.done > 0 && m.done < m.total) ?? pool.find((m) => m.done < m.total)
@@ -298,7 +297,7 @@ function StepSheet({ step: s, onOpen }: { step: StepState; onOpen: (m: ModuleSta
       {s.status !== 'empty' && (
         <div className="cl-becomes" data-testid="step-becomes">
           <span className="cl-medal">{toLevel ? l.code : s.def.code}</span>
-          <span>{done ? 'Пройдено: ' : 'Пройдёшь — '}{toLevel ? <>{done ? 'это ' : 'и будет '}<b>уровень {l.code}</b></> : <>{done ? 'ты ' : 'станешь '}<b>{s.def.code} · {s.def.title}</b>{s.isLast && !done ? <>, дальше рубеж {l.code}</> : null}</>}</span>
+          <span>{done ? 'Пройдено: ' : 'Пройдёшь — '}{toLevel ? <>{done ? 'это ' : 'и будет '}<b>уровень {l.code}</b></> : <>{done ? 'ты ' : 'станешь '}<b>{s.def.code} · {s.def.title}</b>{s.isLast && !done && examOpen ? <>, дальше рубеж {l.code}</> : null}</>}</span>
         </div>
       )}
       <div className="cl-box"><h5>{done ? 'Ты уже умеешь' : 'Научишься'}</h5><ul>{s.def.learn.map((x) => <li key={x}>{done ? <Tick /> : <Todo />}<span>{x}</span></li>)}</ul></div>
