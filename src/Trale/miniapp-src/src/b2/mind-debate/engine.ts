@@ -53,7 +53,7 @@ const EP_SIDES: EpisodeDef = {
 }
 const EP_COURT: EpisodeDef = {
   title: 'Как говорить в суде', cat: { x: 90 },
-  props: [{ id: 'dog', ic: 'ep_dog', x: 34, y: 8, w: 84 }, { id: 'shade', ic: 'ep_shade', x: 62, y: 44, w: 84, off: true }, { id: 'fish', ic: 'ep_fish', x: 58, y: 12, w: 72, off: true }, { id: 'tag', ic: 'ep_tag', x: 30, y: 48, w: 60, off: true }, { id: 'fridge', ic: 'ep_fridge', x: 60, y: 6, w: 104, off: true }, { id: 'judge', ic: 'ep_judge', x: 54, y: 8, w: 104, off: true }],
+  props: [{ id: 'dog', ic: 'ep_dog', x: 47, y: 8, w: 84 }, { id: 'shade', ic: 'ep_shade', x: 67, y: 44, w: 84, off: true }, { id: 'fish', ic: 'ep_fish', x: 58, y: 12, w: 72, off: true }, { id: 'tag', ic: 'ep_tag', x: 30, y: 48, w: 60, off: true }, { id: 'fridge', ic: 'ep_fridge', x: 60, y: 6, w: 104, off: true }, { id: 'judge', ic: 'ep_judge', x: 54, y: 8, w: 104, off: true }],
   async run(a) {
     a.at(10); a.word('თქვა, რომ', 'сказал, что', 'tkva')
     await a.tap('dog', 'Свидетель что-то видел. Нажми — пусть расскажет'); a.show('shade'); a.note(`${ka('თქვა, რომ')} — и дальше что угодно.`); await a.wait(2300); a.unnote()

@@ -32,7 +32,7 @@
 .md .db-flip[hidden] { display: none; }
 @keyframes db-nudge { to { box-shadow: 0 4px 0 #2A1F18, 0 0 0 9px rgb(224 26 60 / .3); } }
 
-.md .db-ct .db-ask { justify-content: flex-start; min-height: 60px; padding: 4px 8px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--edge); text-align: left; }
+.md .db-ct .db-ask { justify-content: flex-start; min-height: 80px; padding: 4px 8px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--edge); text-align: left; }
 .md .db-ct .db-ask:has(.db-fin) { justify-content: center; text-align: center; }
 .md .db-ph { flex: 1; min-width: 0; } .md .db-ph > b { display: block; } .md .db-ph > b[hidden] { display: none; }
 .md .db-ph .ru { color: var(--ink); }
@@ -68,7 +68,7 @@
   .md .db-scene { min-height: 170px; }
   .md .db-tray { min-height: 146px; gap: 4px; } .md .m-arms .db-tray { min-height: 98px; } .md .db-ct .db-tray { min-height: 98px; }
   .md .db-tile { min-height: 45px; }
-  .md .db-ask { min-height: 34px; } .md .db-ct .db-ask { min-height: 54px; }
+  .md .db-ask { min-height: 34px; } .md .db-ct .db-ask { min-height: 76px; }
   .md .db-fig { height: 84px; width: 76px; } .md .db-paw { min-height: 88px; } .md .db-paw i { width: 42px; height: 42px; }
 }
 @media (prefers-reduced-motion: reduce) { .md .db-tile, .md .db-flip, .md .db-line .in, .md .db-screen, .md .db-screen.ask svg { animation: none; } }
