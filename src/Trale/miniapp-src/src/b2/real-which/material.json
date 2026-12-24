@@ -1,0 +1,1314 @@
+{
+ "from": "_plans/b2/step-2.md, раздел 1.10 «Материал» (187 строк); проверка — _plans/b2/ka-check/step-2.tsv",
+ "rows": [
+  {
+   "ka": "რომელიც",
+   "ru": "который (кто делает, какой)",
+   "status": "✔",
+   "source": "[Tatoeba #8450713](https://tatoeba.org/en/sentences/show/8450713); [Tatoeba #8452948](https://tatoeba.org/en/sentences/show/8452948); [Tatoeba #8457735](https://tatoeba.org/en/sentences/show/8457735)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "რომელსაც",
+   "ru": "у которого; которого (кого вижу, ищу, жду)",
+   "status": "✔",
+   "source": "[Tatoeba #6365002](https://tatoeba.org/en/sentences/show/6365002); [Tatoeba #8464377](https://tatoeba.org/en/sentences/show/8464377); [Tatoeba #8467195](https://tatoeba.org/en/sentences/show/8467195)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "რომელმაც",
+   "ru": "который (сделал)",
+   "status": "✔",
+   "source": "[Tatoeba #13042315](https://tatoeba.org/en/sentences/show/13042315); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [4love.ge](https://4love.ge/istoria/114824-lili-srulad.html), примеров 68054",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "რომლის",
+   "ru": "чей, у которого (что-то)",
+   "status": "✔",
+   "source": "[Tatoeba #487388](https://tatoeba.org/en/sentences/show/487388); [Tatoeba #13061605](https://tatoeba.org/en/sentences/show/13061605); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "რომელშიც",
+   "ru": "в котором",
+   "status": "✔",
+   "source": "[Tatoeba #8470217](https://tatoeba.org/en/sentences/show/8470217); [Tatoeba #8475998](https://tatoeba.org/en/sentences/show/8475998); [Tatoeba #13844151](https://tatoeba.org/en/sentences/show/13844151)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "რომელზეც",
+   "ru": "на котором",
+   "status": "✔",
+   "source": "[Tatoeba #8457794](https://tatoeba.org/en/sentences/show/8457794); [Tatoeba #8464384](https://tatoeba.org/en/sentences/show/8464384); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "რომლებიც",
+   "ru": "которые",
+   "status": "✔",
+   "source": "[Tatoeba #9077333](https://tatoeba.org/en/sentences/show/9077333); [Tatoeba #9077334](https://tatoeba.org/en/sentences/show/9077334); [Tatoeba #10253645](https://tatoeba.org/en/sentences/show/10253645)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "სადაც",
+   "ru": "где",
+   "status": "✔",
+   "source": "[Tatoeba #348218](https://tatoeba.org/en/sentences/show/348218); [Tatoeba #8463683](https://tatoeba.org/en/sentences/show/8463683); [Tatoeba #8464407](https://tatoeba.org/en/sentences/show/8464407)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "მეზობელი",
+   "ru": "сосед, соседка",
+   "status": "✔",
+   "source": "[Tatoeba #8480815](https://tatoeba.org/en/sentences/show/8480815); [Tatoeba #8979441](https://tatoeba.org/en/sentences/show/8979441); [Tatoeba #10361996](https://tatoeba.org/en/sentences/show/10361996)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "კაცი",
+   "ru": "мужчина",
+   "status": "✔",
+   "source": "[Tatoeba #486606](https://tatoeba.org/en/sentences/show/486606); [Tatoeba #2506482](https://tatoeba.org/en/sentences/show/2506482); [Tatoeba #2922524](https://tatoeba.org/en/sentences/show/2922524)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ქალი",
+   "ru": "женщина",
+   "status": "✔",
+   "source": "[Tatoeba #2922524](https://tatoeba.org/en/sentences/show/2922524); [Tatoeba #3747204](https://tatoeba.org/en/sentences/show/3747204); [Tatoeba #8459962](https://tatoeba.org/en/sentences/show/8459962)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ბიჭი",
+   "ru": "мальчик",
+   "status": "✔",
+   "source": "[Tatoeba #2504048](https://tatoeba.org/en/sentences/show/2504048); [Tatoeba #2507106](https://tatoeba.org/en/sentences/show/2507106); [Tatoeba #3755599](https://tatoeba.org/en/sentences/show/3755599)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "გოგო",
+   "ru": "девочка",
+   "status": "✔",
+   "source": "[Tatoeba #2504049](https://tatoeba.org/en/sentences/show/2504049); [Tatoeba #2507100](https://tatoeba.org/en/sentences/show/2507100); [Tatoeba #2626685](https://tatoeba.org/en/sentences/show/2626685)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ბებია",
+   "ru": "бабушка",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [4love.ge](https://4love.ge/istoria/133915-sulieri-gamocda-tavi-15.html), примеров 4368",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ბაბუა",
+   "ru": "дедушка",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [mkurnali.ge](https://mkurnali.ge/pediatria/rchevebi-mshoblebs/1728-bavshvi-da-akhali-tseli.html), примеров 2906",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "იცინის",
+   "ru": "смеётся",
+   "status": "✔",
+   "source": "[Tatoeba #8804079](https://tatoeba.org/en/sentences/show/8804079); [Tatoeba #13547488](https://tatoeba.org/en/sentences/show/13547488); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "მღერის",
+   "ru": "поёт",
+   "status": "✔",
+   "source": "[Tatoeba #7749941](https://tatoeba.org/en/sentences/show/7749941); [Tatoeba #8189621](https://tatoeba.org/en/sentences/show/8189621); [Tatoeba #8480058](https://tatoeba.org/en/sentences/show/8480058)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ცეკვავს",
+   "ru": "танцует",
+   "status": "✔",
+   "source": "[Tatoeba #8470256](https://tatoeba.org/en/sentences/show/8470256); [Tatoeba #8470265](https://tatoeba.org/en/sentences/show/8470265); [Tatoeba #8543796](https://tatoeba.org/en/sentences/show/8543796)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ხატავს",
+   "ru": "рисует",
+   "status": "✔",
+   "source": "[geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [4love.ge](https://4love.ge/istoria/134619-mourdjulebeli-srulad.html), примеров 783",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ზის",
+   "ru": "сидит",
+   "status": "✔",
+   "source": "[Tatoeba #2772641](https://tatoeba.org/en/sentences/show/2772641); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55); [4love.ge](https://4love.ge/istoria/144045-cirkshi-srulad.html), примеров 3982",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "დგას",
+   "ru": "стоит",
+   "status": "✔",
+   "source": "[Tatoeba #8459704](https://tatoeba.org/en/sentences/show/8459704); [Tatoeba #8476321](https://tatoeba.org/en/sentences/show/8476321); [geofl.ge, A1–B2](http://geofl.ge/lego/referenceLevels.php?parent=55)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "გაზეთს კითხულობს",
+   "ru": "читает газету",
+   "status": "✔",
+   "source": "[Tatoeba #13166782](https://tatoeba.org/en/sentences/show/13166782); [ambebi.ge](https://www.ambebi.ge/article/79233-kianu-rivzi-tkven-gchirdebat-bedniereba-imistvis-rom-icxovrot-me-ki-ara/), примеров 11",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ყავას სვამს",
+   "ru": "пьёт кофе",
+   "status": "✔",
+   "source": "[Tatoeba #10465201](https://tatoeba.org/en/sentences/show/10465201); [Tatoeba #10983838](https://tatoeba.org/en/sentences/show/10983838); [4love.ge](https://4love.ge/istoria/129683-damabrune-warsulshi-18-srulad.html), примеров 48",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "აივანზე დგას",
+   "ru": "стоит на балконе",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/144703-futkari-tavi-7.html), примеров 14",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "სკამზე ზის",
+   "ru": "сидит на стуле",
+   "status": "✔",
+   "source": "[Tatoeba #2772641](https://tatoeba.org/en/sentences/show/2772641); [interpressnews.ge](https://www.interpressnews.ge/ka/article/714191-davit-usupashvili-ratom-ver-davagciet-tavi-komunistur-gadmonashtebs-komunistur-mentalitets-rodesac-cheshmaritebaze-monopolia-dakavshirebulia-skamtan/), примеров 76",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ქუდი ახურავს",
+   "ru": "на нём шапка",
+   "status": "✔",
+   "source": "[cartveli.blogspot.com](http://cartveli.blogspot.com/2012/04/), примеров 47",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "სათვალე უკეთია",
+   "ru": "он в очках",
+   "status": "✔",
+   "source": "[newsaunje.ge](https://newsaunje.ge/index.php?do=full&id=212), примеров 46",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "წითელი კაბა აცვია",
+   "ru": "на ней красное платье",
+   "status": "✔",
+   "source": "[ambebi.ge](https://www.ambebi.ge/article/299548-megobroba-madonastan-avril-lavintan-jorjinastan/), примеров 36",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ქოლგა უჭირავს",
+   "ru": "держит зонт",
+   "status": "✔",
+   "source": "[novate.ge](https://novate.ge/2019/11/16/10-%E1%83%A4%E1%83%9D%E1%83%A2%E1%83%9D-%E1%83%A0%E1%83%9D%E1%83%9B%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%AA-%E1%83%90%E1%83%9B%E1%83%A2%E1%83%99%E1%83%98%E1%83%AA%E1%83%94%E1%83%91%E1%83%A1/), примеров 2",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "წიგნი უჭირავს",
+   "ru": "держит книгу",
+   "status": "✔",
+   "source": "[progressnews.ge](http://progressnews.ge/mikheil-javakhishvilis-chanatserebi-jaqhos-khiznebis-shesakheb/), примеров 11",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ყვავილები უჭირავს",
+   "ru": "держит цветы",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/153230-yvelaferi-kargad-iqneba-1_10.html), примеров 5",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ძაღლი ჰყავს",
+   "ru": "у него есть собака",
+   "status": "✔",
+   "source": "[Tatoeba #9549629](https://tatoeba.org/en/sentences/show/9549629); [homeis.ge](https://www.homeis.ge/interieri-stambashi/), примеров 46",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "კატა ჰყავს",
+   "ru": "у неё есть кот",
+   "status": "✔",
+   "source": "[Tatoeba #2789194](https://tatoeba.org/en/sentences/show/2789194); [Tatoeba #13942020](https://tatoeba.org/en/sentences/show/13942020); курс: exam",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "გრძელი თმა აქვს",
+   "ru": "у неё длинные волосы",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/153617-varskvlavi-mzesumziris-tavze-srulad.html), примеров 22",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "სძინავს",
+   "ru": "спит",
+   "status": "✔",
+   "source": "[Tatoeba #2659034](https://tatoeba.org/en/sentences/show/2659034); [Tatoeba #2789184](https://tatoeba.org/en/sentences/show/2789184); [Tatoeba #8479853](https://tatoeba.org/en/sentences/show/8479853)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "კარი გააღო",
+   "ru": "открыл дверь",
+   "status": "✔",
+   "source": "[Tatoeba #8453176](https://tatoeba.org/en/sentences/show/8453176); [Tatoeba #13704309](https://tatoeba.org/en/sentences/show/13704309); [tbiliselebi.ge](http://tbiliselebi.ge/index.php?newsid=268443788), примеров 676",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ფანჯარა დახურა",
+   "ru": "закрыл окно",
+   "status": "✔",
+   "source": "[mtisambebi.ge](https://mtisambebi.ge/news/people/item/1437-sami-apetqebis-mere-isev-chavida-shaxtshi,-sxva-gza-ar-iybo-ras-bybvebian-dashavebul-meshaxteebze), примеров 9",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ყველი შეჭამა",
+   "ru": "съел сыр",
+   "status": "✔",
+   "source": "курс: if-why; курс: before-suddenly; [primetime.ge](https://primetime.ge/news/istoriebi/rotsa-jvaris-moakhloebas-grdznobda-khelze-samkadreos-gadaifenda-legendaruli-mkadres-sastsauli-romelsats-jvari-khelze-moudioda), примеров 1",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "გასაღები დაკარგა",
+   "ru": "потерял ключ",
+   "status": "✔",
+   "source": "[mtisambebi.ge](https://mtisambebi.ge/news/item/1616-mtvrali-mesazgvreebi-da-srola-vashlovanis-parkshi-turistebis-mimartulebit), примеров 7",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ქოლგა იპოვა",
+   "ru": "нашёл зонт",
+   "status": "✔п",
+   "source": "«ქოლგა»: [elnews.ge](https://elnews.ge/2023/08/09/5-%E1%83%9B%E1%83%90%E1%83%A0%E1%83%A2%E1%83%98%E1%83%95%E1%83%98-%E1%83%A0%E1%83%A9%E1%83%94%E1%83%95%E1%83%90-%E1%83%97%E1%83%A3-%E1%83%A0%E1%83%9D%E1%83%92%E1%83%9D%E1%83%A0-%E1%83%93%E1%83%90/); «იპოვა»: [4love.ge](https://4love.ge/istoria/128347-gulwrfelobis-saghamo-1234-tavebi.html)",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ტორტი მოიტანა",
+   "ru": "принёс торт",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/130068-mxolod-davamatot-shaqari-srulad.html), примеров 2",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ყვავილები იყიდა",
+   "ru": "купил цветы",
+   "status": "✔",
+   "source": "[gza.kvirispalitra.ge](http://gza.kvirispalitra.ge/ultrix/344-ultrix-realur-ambavze-shekmnili-romani-kalze-romelmac-kmris-mkvlelis-sisxli-aigo/), примеров 5",
+   "section": "Слова и короткие куски"
+  },
+  {
+   "ka": "ეს ის კაცია, რომელმაც ფანჯარა დახურა.",
+   "ru": "Это тот мужчина, который закрыл окно.",
+   "status": "✔п",
+   "source": "К1, К4; «ფანჯარა დახურა»: [mtisambebi.ge](https://mtisambebi.ge/news/people/item/1437-sami-apetqebis-mere-isev-chavida-shaxtshi,-sxva-gza-ar-iybo-ras-bybvebian-dashavebul-meshaxteebze); «კაცია რომელმაც»: [4love.ge](https://4love.ge/istoria/147508-tavisufali-suntqva-srulad.html)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის ქალია, რომელმაც ტორტი მოიტანა.",
+   "ru": "Это та женщина, которая принесла торт.",
+   "status": "✔п",
+   "source": "К1, К4, К18; «ტორტი მოიტანა»: [4love.ge](https://4love.ge/istoria/130068-mxolod-davamatot-shaqari-srulad.html); «ის ქალია»: [orthodoxy.ge](https://www.orthodoxy.ge/tserili/biblia_sruli/dzveli/4mepeta/4mepeta-8.htm)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის ბებიაა, რომელიც სკამზე ზის.",
+   "ru": "Это та бабушка, которая сидит на стуле.",
+   "status": "✔п",
+   "source": "К1, К2; «ის ბებიაა»: [4love.ge](https://4love.ge/istoria/116785-ghalatitavi3.html); «ბებიაა რომელიც»: [chkhorotsku.ge](https://chkhorotsku.ge/en/category/municipality/%E1%83%A1%E1%83%9E%E1%83%9D%E1%83%A0%E1%83%A2%E1%83%98/page/2/)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის ბებიაა, რომელმაც ტორტი მოიტანა.",
+   "ru": "Это та бабушка, которая принесла торт.",
+   "status": "✔п",
+   "source": "К1, К4; «ბებიაა რომელმაც»: [trend.ge](https://trend.ge/story/5202-gaitsanit-64-tslis-fitnes-modeli-romelmats-dro-sheachera); «ტორტი მოიტანა»: [4love.ge](https://4love.ge/istoria/130068-mxolod-davamatot-shaqari-srulad.html)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის ბაბუაა, რომელსაც ქუდი ახურავს.",
+   "ru": "Это тот дедушка, на котором шапка.",
+   "status": "✔п",
+   "source": "К1, К3; «ის ბაბუაა»: [asiatv.ge](https://asiatv.ge/genre/romantikuli/74--2.html); «რომელსაც ქუდი»: [mastsavlebeli.ge](http://mastsavlebeli.ge/?p=35375)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის ბაბუაა, რომელმაც გასაღები დაკარგა.",
+   "ru": "Это тот дедушка, который потерял ключ.",
+   "status": "✔п",
+   "source": "К1, К4; «ის ბაბუაა»: [asiatv.ge](https://asiatv.ge/genre/romantikuli/74--2.html); «რომელმაც გასაღები»: [palitranews.ge](https://palitranews.ge/video/187649-tu-ruseti-gamoiqenebs-birtvul-iarags-mat-cinaagmdeg-amokmeddeba-iseti-sankciebi-romlebic-or-dgeshi-gatexavs-amis-shemdeg-vpikrob-putini-sicocxles-kepashi-tqviit-daasrulebs-aleksei-arestovichi/)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის კაცია, რომელსაც ძაღლი ჰყავს.",
+   "ru": "Это тот мужчина, у которого есть собака.",
+   "status": "✔п",
+   "source": "К1, К3; «რომელსაც ძაღლი»: [tabula.ge](http://www.tabula.ge/ge/story/145537-10-ilustracia-romelic-dzaghltan-ertad-cxovrebis-taviseburebebs-gamoxatavs-galerea); «ძაღლი ჰყავს»: [homeis.ge](https://www.homeis.ge/interieri-stambashi/)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის კაცია, რომელმაც ყვავილები იყიდა.",
+   "ru": "Это тот мужчина, который купил цветы.",
+   "status": "✔п",
+   "source": "К1, К4; «რომელმაც ყვავილები»: [4love.ge](https://4love.ge/istoria/149647-uxeshi-sichume-srulad.html); «ყვავილები იყიდა»: [gza.kvirispalitra.ge](http://gza.kvirispalitra.ge/ultrix/344-ultrix-realur-ambavze-shekmnili-romani-kalze-romelmac-kmris-mkvlelis-sisxli-aigo/)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის გოგოა, რომელსაც წიგნი უჭირავს.",
+   "ru": "Это та девочка, которая держит книгу.",
+   "status": "✔п",
+   "source": "К1, К3; «რომელსაც წიგნი»: [for.ge](https://for.ge/view/150596/inteleqtualuri-TamaSi-ra-sad-rodis.html); «წიგნი უჭირავს»: [progressnews.ge](http://progressnews.ge/mikheil-javakhishvilis-chanatserebi-jaqhos-khiznebis-shesakheb/)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის გოგოა, რომელმაც ფანჯარა დახურა.",
+   "ru": "Это та девочка, которая закрыла окно.",
+   "status": "✔п",
+   "source": "К1, К4; «ფანჯარა დახურა»: [mtisambebi.ge](https://mtisambebi.ge/news/people/item/1437-sami-apetqebis-mere-isev-chavida-shaxtshi,-sxva-gza-ar-iybo-ras-bybvebian-dashavebul-meshaxteebze); «გოგოა რომელმაც»: [4love.ge](https://4love.ge/istoria/140668-gamoghvidzeba-srulad-18.html)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის ქალია, რომელიც ცეკვავს.",
+   "ru": "Это та женщина, которая танцует.",
+   "status": "✔п",
+   "source": "К1, К2, К18; «რომელიც ცეკვავს»: [chernovetskyifund.ge](https://chernovetskyifund.ge/ge/projects/699-kheladze/); «ის ქალია»: [orthodoxy.ge](https://www.orthodoxy.ge/tserili/biblia_sruli/dzveli/4mepeta/4mepeta-8.htm)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის ქალია, რომელსაც სათვალე უკეთია.",
+   "ru": "Это та женщина, которая в очках.",
+   "status": "✔п",
+   "source": "К1, К3, К18; «რომელსაც სათვალე»: [on.ge](https://on.ge/story/118993-%E1%83%9B%E1%83%94%E1%83%A5%E1%83%90%E1%83%9C%E1%83%98%E1%83%99%E1%83%A3%E1%83%A0%E1%83%98-%E1%83%A9%E1%83%98%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%98%E1%83%A1%E1%83%A2%E1%83%9D%E1%83%A0%E1%83%98%E1%83%90-%E1%83%9D%E1%83%AA%E1%83%9C%E1%83%94%E1%83%91%E1%83%98%E1%83%93%E1%83%90%E1%83%9C-%E1%83%A0%E1%83%94%E1%83%90%E1%83%9A%E1%83%9D%E1%83%91%E1%83%90%E1%83%9B%E1%83%93%E1%83%94); «სათვალე უკეთია»: [newsaunje.ge](https://newsaunje.ge/index.php?do=full&id=212)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის ქალია, რომელმაც კარი გააღო.",
+   "ru": "Это та женщина, которая открыла дверь.",
+   "status": "✔п",
+   "source": "К1, К4, К18; «რომელმაც კარი»: [4love.ge](https://4love.ge/istoria/110157-sxvisi-grdznobebi-srulad.html); «ის ქალია»: [orthodoxy.ge](https://www.orthodoxy.ge/tserili/biblia_sruli/dzveli/4mepeta/4mepeta-8.htm)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის ბიჭია, რომელიც იცინის.",
+   "ru": "Это тот мальчик, который смеётся.",
+   "status": "✔п",
+   "source": "К1, К2; «რომელიც იცინის»: [old.tbiliselebi.ge](http://old.tbiliselebi.ge/index.php?newsid=268437414); «ის ბიჭია»: [4love.ge](https://4love.ge/istoria/135994-berosrulad-18.html)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის ბიჭია, რომელსაც ყვავილები უჭირავს.",
+   "ru": "Это тот мальчик, который держит цветы.",
+   "status": "✔п",
+   "source": "К1, К3; «რომელსაც ყვავილები»: [novate.ge](https://novate.ge/2020/06/25/%E1%83%A0%E1%83%9D%E1%83%92%E1%83%9D%E1%83%A0-%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%95%E1%83%98%E1%83%A7%E1%83%94%E1%83%9C%E1%83%9D%E1%83%97-%E1%83%A7%E1%83%98%E1%83%9C%E1%83%A3%E1%83%9A%E1%83%98/); «ყვავილები უჭირავს»: [4love.ge](https://4love.ge/istoria/153230-yvelaferi-kargad-iqneba-1_10.html)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის ბიჭია, რომელმაც ქოლგა იპოვა.",
+   "ru": "Это тот мальчик, который нашёл зонт.",
+   "status": "✔п",
+   "source": "К1, К4; «ბიჭია რომელმაც»: [4love.ge](https://4love.ge/istoria/151617-shen-xar-aisi-ivtavi.html); «ის ბიჭია»: [4love.ge](https://4love.ge/istoria/135994-berosrulad-18.html)",
+   "section": "Улики для окон (вместе с «ეს ის…» из следующей таблицы это все 36 улик)"
+  },
+  {
+   "ka": "ეს ის კაცია, რომელიც იცინის.",
+   "ru": "Это тот мужчина, который смеётся.",
+   "status": "✔п",
+   "source": "К1, К2; «რომელიც იცინის»: [old.tbiliselebi.ge](http://old.tbiliselebi.ge/index.php?newsid=268437414); «ის კაცია»: [4love.ge](https://4love.ge/istoria/138744-es-gogo-chemi-coli-gaxdeba-nawili-2.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ქალია, რომელიც მღერის.",
+   "ru": "Это та женщина, которая поёт.",
+   "status": "✔п",
+   "source": "К1, К2, К18; «რომელიც მღერის»: [4u.ge](https://4u.ge/ka/irma-sokhadze-titoeul-chvengans-uwevs-mskhverplis-gageba-magram-dzalze-mnishvnelovania-am-mskhverplis-khariskhi); «ის ქალია»: [orthodoxy.ge](https://www.orthodoxy.ge/tserili/biblia_sruli/dzveli/4mepeta/4mepeta-8.htm)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ბიჭია, რომელიც ხატავს.",
+   "ru": "Это тот мальчик, который рисует.",
+   "status": "✔п",
+   "source": "К1, К2; «რომელიც ხატავს»: [genius.ge](https://genius.ge/61951-ras-nishnavs-ushinaarso-naxatebi/); «ის ბიჭია»: [4love.ge](https://4love.ge/istoria/135994-berosrulad-18.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის გოგოა, რომელიც ცეკვავს.",
+   "ru": "Это та девочка, которая танцует.",
+   "status": "✔п",
+   "source": "К1, К2; «რომელიც ცეკვავს»: [chernovetskyifund.ge](https://chernovetskyifund.ge/ge/projects/699-kheladze/); «გოგოა რომელიც»: [hammockmagazine.ge](https://hammockmagazine.ge/post/happy-birthday-you-are-not-a-teenager-anymore-masu-mtsariashvilis-fotoambavi/1767)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის კაცია, რომელიც გაზეთს კითხულობს.",
+   "ru": "Это тот мужчина, который читает газету.",
+   "status": "✔п",
+   "source": "К1, К2; «რომელიც გაზეთს»: [ambebi.ge](https://www.ambebi.ge/article/79233-kianu-rivzi-tkven-gchirdebat-bedniereba-imistvis-rom-icxovrot-me-ki-ara/); «გაზეთს კითხულობს»: [ambebi.ge](https://www.ambebi.ge/article/79233-kianu-rivzi-tkven-gchirdebat-bedniereba-imistvis-rom-icxovrot-me-ki-ara/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ქალია, რომელიც ყავას სვამს.",
+   "ru": "Это та женщина, которая пьёт кофе.",
+   "status": "✔п",
+   "source": "К1, К2, К18; «რომელიც ყავას»: [on.ge](https://on.ge/story/86938-%E1%83%A0%E1%83%9D%E1%83%92%E1%83%9D%E1%83%A0-%E1%83%AC%E1%83%90%E1%83%A0%E1%83%9B%E1%83%9D%E1%83%94%E1%83%93%E1%83%92%E1%83%98%E1%83%9C%E1%83%90%E1%83%97-%E1%83%A1%E1%83%90%E1%83%9D%E1%83%AF%E1%83%90%E1%83%AE%E1%83%9D-%E1%83%A2%E1%83%94%E1%83%A5%E1%83%9C%E1%83%98%E1%83%99%E1%83%98%E1%83%A1-%E1%83%9B%E1%83%9D%E1%83%9B%E1%83%90%E1%83%95%E1%83%90%E1%83%9A%E1%83%98-%E1%83%AB%E1%83%95%E1%83%94%E1%83%9A%E1%83%90%E1%83%93-9-%E1%83%A4%E1%83%9D%E1%83%A2%E1%83%9D); «ყავას სვამს»: [4love.ge](https://4love.ge/istoria/129683-damabrune-warsulshi-18-srulad.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის კაცია, რომელიც აივანზე დგას.",
+   "ru": "Это тот мужчина, который стоит на балконе.",
+   "status": "✔п",
+   "source": "К1, К2; «აივანზე დგას»: [4love.ge](https://4love.ge/istoria/144703-futkari-tavi-7.html); «რომელიც აივანზე»: [metra.ge](https://metra.ge/ka/blog/buneba-chvens-satskhovrebel-garemoshi-anu-rogor-gavamtsvanot-aivani-da-terasa-martivad)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის გოგოა, რომელიც სკამზე ზის.",
+   "ru": "Это та девочка, которая сидит на стуле.",
+   "status": "✔п",
+   "source": "К1, К2; «რომელიც სკამზე»: [1tv.ge](https://1tv.ge/infographic/ninia-chantladze-rokva-mkvdartatvis/); «გოგოა რომელიც»: [hammockmagazine.ge](https://hammockmagazine.ge/post/happy-birthday-you-are-not-a-teenager-anymore-masu-mtsariashvilis-fotoambavi/1767)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის კაცია, რომელსაც ქუდი ახურავს.",
+   "ru": "Это тот мужчина, на котором шапка.",
+   "status": "✔п",
+   "source": "К1, К3; «რომელსაც ქუდი»: [mastsavlebeli.ge](http://mastsavlebeli.ge/?p=35375); «ქუდი ახურავს»: [cartveli.blogspot.com](http://cartveli.blogspot.com/2012/04/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის კაცია, რომელსაც სათვალე უკეთია.",
+   "ru": "Это тот мужчина, который в очках.",
+   "status": "✔п",
+   "source": "К1, К3; «რომელსაც სათვალე»: [on.ge](https://on.ge/story/118993-%E1%83%9B%E1%83%94%E1%83%A5%E1%83%90%E1%83%9C%E1%83%98%E1%83%99%E1%83%A3%E1%83%A0%E1%83%98-%E1%83%A9%E1%83%98%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%98%E1%83%A1%E1%83%A2%E1%83%9D%E1%83%A0%E1%83%98%E1%83%90-%E1%83%9D%E1%83%AA%E1%83%9C%E1%83%94%E1%83%91%E1%83%98%E1%83%93%E1%83%90%E1%83%9C-%E1%83%A0%E1%83%94%E1%83%90%E1%83%9A%E1%83%9D%E1%83%91%E1%83%90%E1%83%9B%E1%83%93%E1%83%94); «სათვალე უკეთია»: [newsaunje.ge](https://newsaunje.ge/index.php?do=full&id=212)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ქალია, რომელსაც წითელი კაბა აცვია.",
+   "ru": "Это та женщина, на которой красное платье.",
+   "status": "✔п",
+   "source": "К1, К3, К18; «რომელსაც წითელი»: [paparazzi.ge](https://paparazzi.ge/article/85711); «ის ქალია»: [orthodoxy.ge](https://www.orthodoxy.ge/tserili/biblia_sruli/dzveli/4mepeta/4mepeta-8.htm)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ქალია, რომელსაც ქოლგა უჭირავს.",
+   "ru": "Это та женщина, которая держит зонт.",
+   "status": "✔п",
+   "source": "К1, К3, К18; «ქოლგა უჭირავს»: [novate.ge](https://novate.ge/2019/11/16/10-%E1%83%A4%E1%83%9D%E1%83%A2%E1%83%9D-%E1%83%A0%E1%83%9D%E1%83%9B%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%AA-%E1%83%90%E1%83%9B%E1%83%A2%E1%83%99%E1%83%98%E1%83%AA%E1%83%94%E1%83%91%E1%83%A1/); «ის ქალია»: [orthodoxy.ge](https://www.orthodoxy.ge/tserili/biblia_sruli/dzveli/4mepeta/4mepeta-8.htm)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ბიჭია, რომელსაც ძაღლი ჰყავს.",
+   "ru": "Это тот мальчик, у которого есть собака.",
+   "status": "✔п",
+   "source": "К1, К3; «რომელსაც ძაღლი»: [tabula.ge](http://www.tabula.ge/ge/story/145537-10-ilustracia-romelic-dzaghltan-ertad-cxovrebis-taviseburebebs-gamoxatavs-galerea); «ძაღლი ჰყავს»: [homeis.ge](https://www.homeis.ge/interieri-stambashi/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის გოგოა, რომელსაც გრძელი თმა აქვს.",
+   "ru": "Это та девочка, у которой длинные волосы.",
+   "status": "✔п",
+   "source": "К1, К3; «გოგოა რომელსაც»: [sazogadoeba.ge](http://sazogadoeba.ge/index.php?view=all&page=121); «რომელსაც გრძელი»: [4love.ge](https://4love.ge/istoria/140611-mxolod-sheni-srulad.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ბებიაა, რომელსაც კატა ჰყავს.",
+   "ru": "Это та бабушка, у которой есть кот.",
+   "status": "✔п",
+   "source": "К1, К3; «ბებიაა რომელსაც»: [ttimes.ge](https://www.ttimes.ge/archives/112886); «ის ბებიაა»: [4love.ge](https://4love.ge/istoria/116785-ghalatitavi3.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ბაბუაა, რომელსაც სძინავს.",
+   "ru": "Это тот дедушка, который спит.",
+   "status": "✔п",
+   "source": "К1, К3; «ის ბაბუაა»: [asiatv.ge](https://asiatv.ge/genre/romantikuli/74--2.html); «რომელსაც სძინავს»: [newsaunje.ge](https://newsaunje.ge/index.php?do=full&id=389)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის კაცია, რომელმაც კარი გააღო.",
+   "ru": "Это тот мужчина, который открыл дверь.",
+   "status": "✔п",
+   "source": "К1, К4; «კაცია რომელმაც»: [4love.ge](https://4love.ge/istoria/147508-tavisufali-suntqva-srulad.html); «რომელმაც კარი»: [4love.ge](https://4love.ge/istoria/110157-sxvisi-grdznobebi-srulad.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ქალია, რომელმაც ყვავილები იყიდა.",
+   "ru": "Это та женщина, которая купила цветы.",
+   "status": "✔п",
+   "source": "К1, К4, К18; «რომელმაც ყვავილები»: [4love.ge](https://4love.ge/istoria/149647-uxeshi-sichume-srulad.html); «ყვავილები იყიდა»: [gza.kvirispalitra.ge](http://gza.kvirispalitra.ge/ultrix/344-ultrix-realur-ambavze-shekmnili-romani-kalze-romelmac-kmris-mkvlelis-sisxli-aigo/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ბიჭია, რომელმაც გასაღები დაკარგა.",
+   "ru": "Это тот мальчик, который потерял ключ.",
+   "status": "✔п",
+   "source": "К1, К4; «რომელმაც გასაღები»: [palitranews.ge](https://palitranews.ge/video/187649-tu-ruseti-gamoiqenebs-birtvul-iarags-mat-cinaagmdeg-amokmeddeba-iseti-sankciebi-romlebic-or-dgeshi-gatexavs-amis-shemdeg-vpikrob-putini-sicocxles-kepashi-tqviit-daasrulebs-aleksei-arestovichi/); «გასაღები დაკარგა»: [mtisambebi.ge](https://mtisambebi.ge/news/item/1616-mtvrali-mesazgvreebi-da-srola-vashlovanis-parkshi-turistebis-mimartulebit)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის გოგოა, რომელმაც ქოლგა იპოვა.",
+   "ru": "Это та девочка, которая нашла зонт.",
+   "status": "✔п",
+   "source": "К1, К4; «გოგოა რომელმაც»: [4love.ge](https://4love.ge/istoria/140668-gamoghvidzeba-srulad-18.html); «ის გოგოა»: [4love.ge](https://4love.ge/istoria/153786-damatebiti-dro-ii-srulad.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის კატაა, რომელმაც ყველი შეჭამა.",
+   "ru": "Это тот кот, который съел сыр.",
+   "status": "✔п",
+   "source": "К1, К4; «ის კატაა»: [old.nationalgeographic.ge](https://old.nationalgeographic.ge/wm.php?page=blogs&id=27); «ყველი შეჭამა»: [primetime.ge](https://primetime.ge/news/istoriebi/rotsa-jvaris-moakhloebas-grdznobda-khelze-samkadreos-gadaifenda-legendaruli-mkadres-sastsauli-romelsats-jvari-khelze-moudioda)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ბიჭია, რომლის სახელიც არ ვიცი.",
+   "ru": "Это тот мальчик, имени которого я не знаю.",
+   "status": "✔п",
+   "source": "К1, К5; «ბიჭია რომლის»: [asiandrama.ge](https://asiandrama.ge/filmebi/164-.html); «ის ბიჭია»: [4love.ge](https://4love.ge/istoria/135994-berosrulad-18.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ვეძებ ქალს, რომელიც წიგნს კითხულობს.",
+   "ru": "Ищу женщину, которая читает книгу.",
+   "status": "✔п",
+   "source": "К2, К10; «ვეძებ ქალს»: [kvirispalitra.ge](https://kvirispalitra.ge/article/32228-6-clis-cin-gavige-rom-nashvilebi-vqopilvar-vezeb-kals-romelmac-sicocxle-machuka-gamomexmaure-deda/); «რომელიც წიგნს»: [amerikiskhma.com](https://www.amerikiskhma.com/a/article-456456-33-138479284/538170.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ვეძებ ბიჭს, რომელსაც ძაღლი ჰყავს.",
+   "ru": "Ищу мальчика, у которого есть собака.",
+   "status": "✔п",
+   "source": "К3, К10; «რომელსაც ძაღლი»: [tabula.ge](http://www.tabula.ge/ge/story/145537-10-ilustracia-romelic-dzaghltan-ertad-cxovrebis-taviseburebebs-gamoxatavs-galerea); «ვეძებ ბიჭს»: [vedzeb.com.ge](https://www.vedzeb.com.ge/%E1%83%92%E1%83%90%E1%83%9C%E1%83%AA%E1%83%AE%E1%83%90%E1%83%93%E1%83%94%E1%83%91%E1%83%94%E1%83%91%E1%83%98/%E1%83%95%E1%83%94%E1%83%AB%E1%83%94%E1%83%91-%E1%83%91%E1%83%98%E1%83%AD%E1%83%A1-2/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ვეძებ ქალს, რომელმაც ყვავილები იყიდა.",
+   "ru": "Ищу женщину, которая купила цветы.",
+   "status": "✔п",
+   "source": "К4, К10; «რომელმაც ყვავილები»: [4love.ge](https://4love.ge/istoria/149647-uxeshi-sichume-srulad.html); «ვეძებ ქალს»: [kvirispalitra.ge](https://kvirispalitra.ge/article/32228-6-clis-cin-gavige-rom-nashvilebi-vqopilvar-vezeb-kals-romelmac-sicocxle-machuka-gamomexmaure-deda/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მაქვს წიგნი, რომელიც ძალიან მიყვარს.",
+   "ru": "У меня есть книга, которую я очень люблю.",
+   "status": "✔п",
+   "source": "К2; «მაქვს წიგნი»: [kvira.ge](http://kvira.ge/531745); «რომელიც ძალიან»: [4love.ge](https://4love.ge/istoria/148062-shurisdziebashi-napovni-sikete-tavi-merve.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ქალაქი, სადაც დავიბადე, პატარაა.",
+   "ru": "Город, где я родился, маленький.",
+   "status": "✔п",
+   "source": "К9, К34; «სადაც დავიბადე»: [4love.ge](https://4love.ge/istoria/131300-shebindebis-qalwuli-2.html); «ქალაქი სადაც»: [aversi.ge](https://www.aversi.ge/ka/cnobari/1943/samkhret-italia-limonis-aromatit-gadjghentili-mkhare)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ადამიანი, რომელიც შენზე ჭკვიანია",
+   "ru": "человек, который умнее тебя",
+   "status": "✔¹",
+   "source": "[Tatoeba #8464688](https://tatoeba.org/en/sentences/show/8464688)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "მაჩვენე!",
+   "ru": "Покажи!",
+   "status": "✔",
+   "source": "[Tatoeba #8459964](https://tatoeba.org/en/sentences/show/8459964); [Tatoeba #8470820](https://tatoeba.org/en/sentences/show/8470820); [Tatoeba #8479061](https://tatoeba.org/en/sentences/show/8479061)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ვიპოვე!",
+   "ru": "Нашёл!",
+   "status": "✔",
+   "source": "[Tatoeba #8450182](https://tatoeba.org/en/sentences/show/8450182); [Tatoeba #8470002](https://tatoeba.org/en/sentences/show/8470002); [Tatoeba #8470693](https://tatoeba.org/en/sentences/show/8470693)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის არ არის.",
+   "ru": "Это не тот.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/142011-gamiznuli-shxami-15-.html), примеров 123",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კიდევ ერთი",
+   "ru": "ещё один",
+   "status": "✔",
+   "source": "[Tatoeba #6365055](https://tatoeba.org/en/sentences/show/6365055); [Tatoeba #8450256](https://tatoeba.org/en/sentences/show/8450256); [Tatoeba #8460295](https://tatoeba.org/en/sentences/show/8460295)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ნინო ბიჭს ხედავს, რომელიც ხატავს.",
+   "ru": "Нино видит мальчика, который рисует.",
+   "status": "✔п",
+   "source": "К2; «ნინო ბიჭს»: [4love.ge](https://4love.ge/leqsebi/142237-ar-gazafxulda-chemtan.html); «ბიჭს ხედავს»: [4love.ge](https://4love.ge/istoria/130916-shegiyvare-da-ver-dagiviwye-srulad.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის ქალია, რომლის კარიც ღიაა.",
+   "ru": "Это та женщина, чья дверь открыта.",
+   "status": "✔п",
+   "source": "К1, К5, К12; «კარიც ღიაა»: [4love.ge](https://4love.ge/istoria/140197-siyvaruli-usiyvarulod.html); «ქალია რომლის»: [ambebi.ge](https://www.ambebi.ge/article/270728-xalxi-ushukod-zis-xelisupleba-ki-mshvenier-dros-at/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "სახლი, რომლის კარიც ღიაა",
+   "ru": "дом, дверь которого открыта",
+   "status": "✔п",
+   "source": "К5, К12; «კარიც ღიაა»: [4love.ge](https://4love.ge/istoria/140197-siyvaruli-usiyvarulod.html); «რომლის კარიც»: [akhalitaoba.ge](http://akhalitaoba.ge/2018/07/indoeli-biznesmenis-sakhl/)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ხედავ იმ ქალს, რომელიც მღერის?",
+   "ru": "Видишь ту женщину, которая поёт?",
+   "status": "✔п",
+   "source": "К2, К11; «რომელიც მღერის»: [4u.ge](https://4u.ge/ka/irma-sokhadze-titoeul-chvengans-uwevs-mskhverplis-gageba-magram-dzalze-mnishvnelovania-am-mskhverplis-khariskhi); «ხედავ იმ»: [4love.ge](https://4love.ge/istoria/138376-sashinlad-mshvenieri-tavi-meore.html)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "ეს ის მასწავლებელია, რომელზეც შენ გიყვებოდი.",
+   "ru": "Это тот учитель, о котором я тебе рассказывал.",
+   "status": "✔¹",
+   "source": "[Tatoeba #8457794](https://tatoeba.org/en/sentences/show/8457794)",
+   "section": "Фразы игр и мультиков"
+  },
+  {
+   "ka": "კატა, რომელიც ძაღლს ელოდება",
+   "ru": "кот, который ждёт собаку",
+   "status": "✔п",
+   "source": "К2; «რომელიც ძაღლს»: [report.ge](https://report.ge/society/avariis-adgili-miatoskhverpla/); «კატა რომელიც»: [4love.ge](https://4love.ge/istoria/151667-teo-3-shavi-katatarsi-kata.html)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "კატა, რომელსაც ძაღლი ელოდება",
+   "ru": "кот, которого ждёт собака",
+   "status": "✔п",
+   "source": "К3; «ძაღლი ელოდება»: [versia.ge](http://versia.ge/2013-07-31-11-23-15/item/6006-21-%E1%83%94-%E1%83%A1%E1%83%90%E1%83%A3%E1%83%99%E1%83%A3%E1%83%9C%E1%83%98%E1%83%A1-%E2%80%9E%E1%83%B0%E1%83%90%E1%83%A9%E1%83%98%E1%83%99%E1%83%9D%E2%80%9C.html); «რომელსაც ძაღლი»: [tabula.ge](http://www.tabula.ge/ge/story/145537-10-ilustracia-romelic-dzaghltan-ertad-cxovrebis-taviseburebebs-gamoxatavs-galerea)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ბიჭი, რომელიც კატას ხატავს",
+   "ru": "мальчик, который рисует кота",
+   "status": "✔п",
+   "source": "К2; «რომელიც კატას»: [momsedu.ge](https://momsedu.ge/%E1%83%A4%E1%83%A1%E1%83%98%E1%83%A5%E1%83%9D%E1%83%9A%E1%83%9D%E1%83%92%E1%83%98%E1%83%90/6281/%E1%83%99%E1%83%90%E1%83%A2%E1%83%90%E1%83%A1_%E1%83%A0%E1%83%9D%E1%83%9B_%E1%83%90%E1%83%AC%E1%83%95%E1%83%90%E1%83%9A%E1%83%94%E1%83%91%E1%83%A1_%E1%83%95%E1%83%98%E1%83%A6%E1%83%90%E1%83%AA,_%E1%83%98%E1%83%A1_%E1%83%99%E1%83%90%E1%83%A2%E1%83%90_%E1%83%A8%E1%83%94%E1%83%9C_%E1%83%AE%E1%83%90%E1%83%A0._%E1%83%98%E1%83%9B_%E1%83%99%E1%83%90%E1%83%AA%E1%83%A1_%E1%83%A0%E1%83%9D%E1%83%9B_%E1%83%93%E1%83%90%E1%83%90%E1%83%99%E1%83%95%E1%83%98%E1%83%A0%E1%83%93%E1%83%94,_%E1%83%A0%E1%83%9D%E1%83%9B%E1%83%94%E1%83%9A%E1%83%98%E1%83%AA_%E1%83%99%E1%83%90%E1%83%A2%E1%83%90%E1%83%A1_%E1%83%90%E1%83%AC%E1%83%95%E1%83%90%E1%83%9A%E1%83%94%E1%83%91%E1%83%A1,_%E1%83%98%E1%83%A1_%E1%83%99%E1%83%90%E1%83%AA%E1%83%98%E1%83%AA_%E1%83%A8%E1%83%94%E1%83%9C_%E1%83%AE%E1%83%90%E1%83%A0._%E1%83%94%E1%83%A1_%E1%83%90%E1%83%A0%E1%83%98%E1%83%A1_%E1%83%A1%E1%83%98%E1%83%9C%E1%83%97%E1%83%94%E1%83%96%E1%83%A3%E1%83%A0%E1%83%98_%E1%83%AC%E1%83%94%E1%83%A0%E1%83%A2%E1%83%98%E1%83%9A%E1%83%98,_%E1%83%A1%E1%83%90%E1%83%98%E1%83%93%E1%83%90%E1%83%9C%E1%83%90%E1%83%AA_%E1%83%93%E1%83%90%E1%83%B0%E1%83%A7%E1%83%A3%E1%83%A0%E1%83%94%E1%83%91_%E1%83%A7%E1%83%95%E1%83%94%E1%83%9A%E1%83%90%E1%83%A4%E1%83%94%E1%83%A0%E1%83%A1,%E1%83%90%E1%83%9C%E1%83%93%E1%83%A0%E1%83%9D_%E1%83%93%E1%83%92%E1%83%94%E1%83%91%E1%83%A3%E1%83%90%E1%83%AB%E1%83%94); «ბიჭი რომელიც»: [4love.ge](https://4love.ge/istoria/144146-ar-damiviwyo-ii.html)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ბიჭი, რომელსაც კატა ხატავს",
+   "ru": "мальчик, которого рисует кот",
+   "status": "✔п",
+   "source": "К3; «რომელსაც კატა»: [marketer.ge](https://www.marketer.ge/temptations-treat-them-too-cats/); «ბიჭი რომელსაც»: [4love.ge](https://4love.ge/istoria/118845-shens-mezoblad-nawili-23.html)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "გოგო, რომელიც ძაღლს ეძებს",
+   "ru": "девочка, которая ищет собаку",
+   "status": "✔п",
+   "source": "К2; «რომელიც ძაღლს»: [report.ge](https://report.ge/society/avariis-adgili-miatoskhverpla/); «გოგო რომელიც»: [4love.ge](https://4love.ge/istoria/142564-ghalato-srulad.html)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "გოგო, რომელსაც ძაღლი ეძებს",
+   "ru": "девочка, которую ищет собака",
+   "status": "✔п",
+   "source": "К3; «ძაღლი ეძებს»: [gza.kvirispalitra.ge](http://gza.kvirispalitra.ge/kveqana/10247-coptan-xumroba-ar-sheizleba/); «რომელსაც ძაღლი»: [tabula.ge](http://www.tabula.ge/ge/story/145537-10-ilustracia-romelic-dzaghltan-ertad-cxovrebis-taviseburebebs-gamoxatavs-galerea)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "კატა, რომელიც მაცივარში იყო, თევზს ჭამს.",
+   "ru": "Кот, который был в холодильнике, ест рыбу.",
+   "status": "✔п",
+   "source": "К2; «თევზს ჭამს»: [batumelebi.netgazeti.ge](https://batumelebi.netgazeti.ge/news/206789/); «მაცივარში იყო»: [popsugar.ge](https://popsugar.ge/articles/15161)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "კატა თევზს ჭამს, რომელიც მაცივარში იყო.",
+   "ru": "Кот ест рыбу, которая была в холодильнике.",
+   "status": "✔п",
+   "source": "К2; «კატა თევზს»: [tabula.ge](https://tabula.ge/ge/news/712055-tailandeli-permeri-brinjis-nargavebit-katebis); «თევზს ჭამს»: [batumelebi.netgazeti.ge](https://batumelebi.netgazeti.ge/news/206789/)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "კაცი, რომელსაც ქუდი ახურავს, ძაღლს ელოდება.",
+   "ru": "Мужчина, на котором шапка, ждёт собаку.",
+   "status": "✔п",
+   "source": "К3; «რომელსაც ქუდი»: [mastsavlebeli.ge](http://mastsavlebeli.ge/?p=35375); «ქუდი ახურავს»: [cartveli.blogspot.com](http://cartveli.blogspot.com/2012/04/)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "კაცი ძაღლს ელოდება, რომელსაც ქუდი ახურავს.",
+   "ru": "Мужчина ждёт собаку, на которой шапка.",
+   "status": "✔п",
+   "source": "К3; «რომელსაც ქუდი»: [mastsavlebeli.ge](http://mastsavlebeli.ge/?p=35375); «კაცი ძაღლს»: [tv25.ge](https://tv25.ge/news/abroad/katsma-dzaghli-mekhute-sartulidan-gadaagdo)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ბებია, რომელიც ხეზე ზის, კატას ეძებს.",
+   "ru": "Бабушка, которая сидит на дереве, ищет кота.",
+   "status": "✔п",
+   "source": "К2; «ხეზე ზის»: [arilimag.ge](http://arilimag.ge/%E1%83%9B%E1%83%98%E1%83%A8%E1%83%90-%E1%83%91%E1%83%90%E1%83%AE%E1%83%A1%E1%83%9D%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%90%E1%83%9C%E1%83%AF%E1%83%A0%E1%83%98%E1%83%93/); «კატას ეძებს»: [region.kvira.ge](https://region.kvira.ge/64569/)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ბებია კატას ეძებს, რომელიც ხეზე ზის.",
+   "ru": "Бабушка ищет кота, который сидит на дереве.",
+   "status": "✔п",
+   "source": "К2; «ბებია კატას»: [bazieri.ge](http://www.bazieri.ge/news/2015-01-20-2259); «კატას ეძებს»: [region.kvira.ge](https://region.kvira.ge/64569/)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ქათამი შევჭამე, რომელიც მაცივარში იყო.",
+   "ru": "Я съел курицу, которая была в холодильнике.",
+   "status": "✔",
+   "source": "[Tatoeba #12293379](https://tatoeba.org/en/sentences/show/12293379); курс: if-why",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "აი გასაღები, რომელსაც მე ვეძებდი.",
+   "ru": "Вот ключ, который я искал.",
+   "status": "✔",
+   "source": "[Tatoeba #8979374](https://tatoeba.org/en/sentences/show/8979374); курс: if-why",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "წიგნი, რომელიც გუშინ ვიყიდე, საინტერესოა.",
+   "ru": "Книга, которую я вчера купил, интересная.",
+   "status": "✔п",
+   "source": "К2, К34; «გუშინ ვიყიდე»: [4love.ge](https://4love.ge/istoria/152658-shurisdziebis-msxverpli-3-tavi.html); «რომელიც გუშინ»: [4love.ge](https://4love.ge/istoria/148005-problema-iwyeba-shenitnawili-3.html)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ქოლგა, რომელიც დავკარგე, წითელი იყო.",
+   "ru": "Зонт, который я потерял, был красный.",
+   "status": "✔п",
+   "source": "К2; «რომელიც დავკარგე»: [worldsport.ge](http://worldsport.ge/ge/blog/33); «ქოლგა რომელიც»: [4love.ge](https://4love.ge/istoria/138318-stumroba-saiqios-tavi-iv-sivrceshi-dakarguli.html)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "მეგობარი, რომელსაც ველოდები, იგვიანებს.",
+   "ru": "Друг, которого я жду, опаздывает.",
+   "status": "✔п",
+   "source": "К3; «რომელსაც ველოდები»: [calcio.ge](https://calcio.ge/%E1%83%9A%E1%83%90%E1%83%A3%E1%83%A2%E1%83%90%E1%83%A0%E1%83%9D-%E1%83%A1%E1%83%90%E1%83%9D%E1%83%AA%E1%83%9C%E1%83%94%E1%83%91%E1%83%9D-%E1%83%A6%E1%83%90%E1%83%9B%E1%83%94-%E1%83%92/); «მეგობარი რომელსაც»: [gza.kvirispalitra.ge](http://gza.kvirispalitra.ge/kveqana/10645-mizanze-gadamsxvreuli-uimedoba/)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "სახლი, რომელშიც ვცხოვრობ, ძველია.",
+   "ru": "Дом, в котором я живу, старый.",
+   "status": "✔п",
+   "source": "К6, К18, К34; «რომელშიც ვცხოვრობ»: [movie.ge](https://movie.ge/movie/NjMzMTE); «სახლი რომელშიც»: [mdevari.ge](https://mdevari.ge/articles/3904/)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "სკამი, რომელზეც კატა ზის, ჩემია.",
+   "ru": "Стул, на котором сидит кот, мой.",
+   "status": "✔п",
+   "source": "К7, К32; «კატა ზის»: [lvl.ge](http://lvl.ge/%E1%83%A4%E1%83%9D%E1%83%A2%E1%83%9D%E1%83%A1-%E1%83%90%E1%83%9B%E1%83%9D%E1%83%AD%E1%83%A0%E1%83%90.html); «რომელზეც კატა»: [tabula.ge](https://tabula.ge/ge/news/712055-tailandeli-permeri-brinjis-nargavebit-katebis)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "კაფე, სადაც ნინო მუშაობს, ზღვასთან არის.",
+   "ru": "Кафе, где работает Нино, у моря.",
+   "status": "✔п",
+   "source": "К9; «ნინო მუშაობს»: [knews.ge](https://knews.ge/?p=58426); «ზღვასთან არის»: [flatfy.ge](https://flatfy.ge/%E1%83%A3%E1%83%AB%E1%83%A0%E1%83%90%E1%83%95%E1%83%98-%E1%83%A5%E1%83%9D%E1%83%9C%E1%83%94%E1%83%91%E1%83%98%E1%83%A1-%E1%83%A5%E1%83%9D%E1%83%91%E1%83%A3%E1%83%9A%E1%83%94%E1%83%97%E1%83%98)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ბავშვები, რომლებიც ეზოში თამაშობენ, იცინიან.",
+   "ru": "Дети, которые играют во дворе, смеются.",
+   "status": "✔п",
+   "source": "К8; «თამაშობენ იცინიან»: [gza.kvirispalitra.ge](http://gza.kvirispalitra.ge/kveqana/9386-qvela-vinc-dges-ibrzvis-darcmunebulia-rom-es-ikneba-ukanaskneli-omi-rusettan/); «ეზოში თამაშობენ»: [dailyinfo.ge](https://dailyinfo.ge/me-ver-davitsavi-leqso-bodishs-vukhdi-mis-ojakhs-vato-tseretheli-leqso-lashqaravaze/)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ძაღლი, რომელიც ბიჭს ეძებს",
+   "ru": "собака, которая ищет мальчика",
+   "status": "✔п",
+   "source": "К2; «ბიჭს ეძებს»: [4love.ge](https://4love.ge/istoria/143043-chemi-profesia-tavi-31-shexvedra-rva-wlis-shemdeg.html); «რომელიც ბიჭს»: [leadersport.ge](https://leadersport.ge/ge/news/details/17051)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ძაღლი, რომელსაც ბიჭი ეძებს",
+   "ru": "собака, которую ищет мальчик",
+   "status": "✔п",
+   "source": "К3; «ბიჭი ეძებს»: [gacnoba.gancxadebebi.ge](https://gacnoba.gancxadebebi.ge/ka/%E1%83%92%E1%83%90%E1%83%9C%E1%83%AA%E1%83%AE%E1%83%90%E1%83%93%E1%83%94%E1%83%91%E1%83%94%E1%83%91%E1%83%98/%E1%83%92%E1%83%90%E1%83%AA%E1%83%9C%E1%83%9D%E1%83%91%E1%83%90-17/%E1%83%9B%E1%83%90%E1%83%9B%E1%83%90%E1%83%99%E1%83%90%E1%83%AA%E1%83%98-%E1%83%94%E1%83%AB%E1%83%94%E1%83%91%E1%83%A1-%E1%83%A5%E1%83%90%E1%83%9A%E1%83%A1-164); «რომელსაც ბიჭი»: [cartveli.blogspot.com](http://cartveli.blogspot.com/2010/11/)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ტორტი, რომელიც მაგიდაზე დევს, ჩემია.",
+   "ru": "Торт, который лежит на столе, мой.",
+   "status": "✔п",
+   "source": "К2, К32; «ტორტი რომელიც»: [radiotavisupleba.ge](https://www.radiotavisupleba.ge/a/24318228.html); «რომელიც მაგიდაზე»: [4love.ge](https://4love.ge/istoria/152724-elferis-sasaxlis-qurdi-srulad.html)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ყავა, რომელიც დავლიე, ცივი იყო.",
+   "ru": "Кофе, который я выпил, был холодный.",
+   "status": "✔п",
+   "source": "К2; «დავლიე ცივი»: [4love.ge](https://4love.ge/istoria/134209-ici-rogor-magizheb-srulad.html); «ყავა რომელიც»: [4love.ge](https://4love.ge/istoria/142170-wings-srulad.html)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ავტობუსი, რომელსაც ველოდები, არ მოდის.",
+   "ru": "Автобус, которого я жду, не идёт.",
+   "status": "✔п",
+   "source": "К3; «რომელსაც ველოდები»: [calcio.ge](https://calcio.ge/%E1%83%9A%E1%83%90%E1%83%A3%E1%83%A2%E1%83%90%E1%83%A0%E1%83%9D-%E1%83%A1%E1%83%90%E1%83%9D%E1%83%AA%E1%83%9C%E1%83%94%E1%83%91%E1%83%9D-%E1%83%A6%E1%83%90%E1%83%9B%E1%83%94-%E1%83%92/); «ველოდები არ»: [netgazeti.ge](https://netgazeti.ge/news/586220/)",
+   "section": "«Гармошка»"
+  },
+  {
+   "ka": "ვისია ეს საჩუქარი?",
+   "ru": "Чей это подарок?",
+   "status": "✔п",
+   "source": "«ვისია ეს»: [dictionary.ge](https://dictionary.ge/en/word/whose/); «ეს საჩუქარი»: [mbti.ge](http://mbti.ge/news/%E1%83%93%E1%83%90%E1%83%9E%E1%83%90%E1%83%A2%E1%83%98%E1%83%9F%E1%83%94-%E1%83%A8%E1%83%94%E1%83%9C%E1%83%98-%E1%83%91%E1%83%9C%E1%83%94%E1%83%9A%E1%83%98-%E1%83%9B%E1%83%AE%E1%83%90%E1%83%A0/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "არ ვიცი.",
+   "ru": "Не знаю.",
+   "status": "✔",
+   "source": "[Tatoeba #348199](https://tatoeba.org/en/sentences/show/348199); [Tatoeba #487393](https://tatoeba.org/en/sentences/show/487393); [Tatoeba #7195250](https://tatoeba.org/en/sentences/show/7195250)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ხედავ იმ კაცს, რომელიც იცინის?",
+   "ru": "Видишь того мужчину, который смеётся?",
+   "status": "✔п",
+   "source": "К2, К11; «რომელიც იცინის»: [old.tbiliselebi.ge](http://old.tbiliselebi.ge/index.php?newsid=268437414); «ხედავ იმ»: [4love.ge](https://4love.ge/istoria/138376-sashinlad-mshvenieri-tavi-meore.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "კი, ვხედავ.",
+   "ru": "Да, вижу.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/142107-chemi-dzmis-megobari-6.html), примеров 91",
+   "section": "Истории"
+  },
+  {
+   "ka": "ეს ლუკაა.",
+   "ru": "Это Лука.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/153346-xvalamde-3.html), примеров 14",
+   "section": "Истории"
+  },
+  {
+   "ka": "საჩუქარი მისია?",
+   "ru": "Подарок его?",
+   "status": "✔п",
+   "source": "К32; «საჩუქარი»: [ambebi.ge](https://www.ambebi.ge/article/272667-sheizine-sauketeso-sachukari-martis-dgesascaulebistv/); «მისია»: [skola-gimnazia.edu.ge](https://skola-gimnazia.edu.ge/%E1%83%9B%E1%83%98%E1%83%A1%E1%83%98%E1%83%90/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "არა. ის ქალი, რომელიც მღერის, ჩემი მეზობელია.",
+   "ru": "Нет. Та женщина, которая поёт, — моя соседка.",
+   "status": "✔п",
+   "source": "К2, К18; «მღერის ჩემი»: [primetime.ge](https://www.primetime.ge/news/1547054052-%E1%83%98-%E1%83%99%E1%83%94%E1%83%9A%E1%83%90%E1%83%9E%E1%83%A2%E1%83%A0%E1%83%98%E1%83%A8%E1%83%95%E1%83%98%E1%83%9A%E1%83%A1); «რომელიც მღერის»: [4u.ge](https://4u.ge/ka/irma-sokhadze-titoeul-chvengans-uwevs-mskhverplis-gageba-magram-dzalze-mnishvnelovania-am-mskhverplis-khariskhi)",
+   "section": "Истории"
+  },
+  {
+   "ka": "მე ვიცი!",
+   "ru": "Я знаю!",
+   "status": "✔",
+   "source": "[Tatoeba #8408348](https://tatoeba.org/en/sentences/show/8408348); [Tatoeba #8450382](https://tatoeba.org/en/sentences/show/8450382); [Tatoeba #8453180](https://tatoeba.org/en/sentences/show/8453180)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ეს საჩუქარი ჩემია!",
+   "ru": "Это мой подарок!",
+   "status": "✔п",
+   "source": "К32; «ეს საჩუქარი»: [mbti.ge](http://mbti.ge/news/%E1%83%93%E1%83%90%E1%83%9E%E1%83%90%E1%83%A2%E1%83%98%E1%83%9F%E1%83%94-%E1%83%A8%E1%83%94%E1%83%9C%E1%83%98-%E1%83%91%E1%83%9C%E1%83%94%E1%83%9A%E1%83%98-%E1%83%9B%E1%83%AE%E1%83%90%E1%83%A0/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ეს ჩვენი ეზოა.",
+   "ru": "Это наш двор.",
+   "status": "✔п",
+   "source": "К32; «ეს ჩვენი»: [tinp.ge](https://tinp.ge/ge-new/vip-1/3710--.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ბიჭი, რომელიც ხატავს, ლუკაა.",
+   "ru": "Мальчик, который рисует, — Лука.",
+   "status": "✔п",
+   "source": "К2; «რომელიც ხატავს»: [genius.ge](https://genius.ge/61951-ras-nishnavs-ushinaarso-naxatebi/); «ბიჭი რომელიც»: [4love.ge](https://4love.ge/istoria/144146-ar-damiviwyo-ii.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "გოგო, რომელიც მღერის, ანაა.",
+   "ru": "Девочка, которая поёт, — Ана.",
+   "status": "✔п",
+   "source": "К2; «რომელიც მღერის»: [4u.ge](https://4u.ge/ka/irma-sokhadze-titoeul-chvengans-uwevs-mskhverplis-gageba-magram-dzalze-mnishvnelovania-am-mskhverplis-khariskhi); «გოგო რომელიც»: [4love.ge](https://4love.ge/istoria/142564-ghalato-srulad.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ვინ არის ის კაცი, რომელიც აივანზე დგას?",
+   "ru": "Кто тот мужчина, который стоит на балконе?",
+   "status": "✔п",
+   "source": "К2, К29; «აივანზე დგას»: [4love.ge](https://4love.ge/istoria/144703-futkari-tavi-7.html); «რომელიც აივანზე»: [metra.ge](https://metra.ge/ka/blog/buneba-chvens-satskhovrebel-garemoshi-anu-rogor-gavamtsvanot-aivani-da-terasa-martivad)",
+   "section": "Истории"
+  },
+  {
+   "ka": "კატა სად არის?",
+   "ru": "А где кот?",
+   "status": "✔¹",
+   "source": "[svetnov.wordpress.com](https://svetnov.wordpress.com/category/%E1%83%A0%E1%83%9D%E1%83%9B%E1%83%90%E1%83%9C%E1%83%94%E1%83%91%E1%83%98/), примеров 1",
+   "section": "Истории"
+  },
+  {
+   "ka": "კატა იმ სკამზე ზის, რომელიც ხესთან დგას.",
+   "ru": "Кот сидит на том стуле, который стоит у дерева.",
+   "status": "✔п",
+   "source": "К2; «ხესთან დგას»: [gmtv.ge](http://www.gmtv.ge/%E1%83%AA%E1%83%AE%E1%83%9D%E1%83%95%E1%83%A0%E1%83%94%E1%83%91%E1%83%90-%E1%83%94%E1%83%A0%E1%83%97%E1%83%98-%E1%83%93%E1%83%98%E1%83%93%E1%83%98-%E1%83%96%E1%83%A6%E1%83%90%E1%83%9E/); «რომელიც ხესთან»: [arilimag.ge](http://arilimag.ge/%E1%83%9B%E1%83%98%E1%83%A8%E1%83%90-%E1%83%91%E1%83%90%E1%83%AE%E1%83%A1%E1%83%9D%E1%83%9A%E1%83%98%E1%83%90%E1%83%9C%E1%83%98%E1%83%A1-%E1%83%A4%E1%83%90%E1%83%9C%E1%83%AF%E1%83%A0%E1%83%98%E1%83%93/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ეს სურათი ძალიან მომწონს.",
+   "ru": "Мне очень нравится эта фотография.",
+   "status": "✔¹",
+   "source": "[4love.ge](https://4love.ge/istoria/151466-chemi-svani-qalbatoni-xar-srulad.html), примеров 1",
+   "section": "Истории"
+  },
+  {
+   "ka": "მე ყველაზე ლამაზი ვარ!",
+   "ru": "Я красивее всех!",
+   "status": "✔п",
+   "source": "«ლამაზი ვარ»: [4love.ge](https://4love.ge/istoria/130880-aisheveni-ix-da-x-tavebi.html); «მე ყველაზე»: [demo.ge](http://demo.ge/index.php?do=full&id=1411)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ეზოში ძაღლია, რომელსაც ქუდი ახურავს!",
+   "ru": "Во дворе собака, на которой шапка!",
+   "status": "✔п",
+   "source": "К3, К18; «ეზოში ძაღლია»: [1tv.ge](https://1tv.ge/eleqtroliti/); «რომელსაც ქუდი»: [mastsavlebeli.ge](http://mastsavlebeli.ge/?p=35375)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ვისია ეს ძაღლი?",
+   "ru": "Чья это собака?",
+   "status": "✔",
+   "source": "[Tatoeba #13486745](https://tatoeba.org/en/sentences/show/13486745); [4love.ge](https://4love.ge/istoria/124700-qurdi-grdznobebit.html), примеров 1",
+   "section": "Истории"
+  },
+  {
+   "ka": "ვეძებ კაცს, რომელსაც შავი ძაღლი ჰყავს.",
+   "ru": "Ищу человека, у которого чёрная собака.",
+   "status": "✔п",
+   "source": "К3, К10; «ვეძებ კაცს»: [old.tbiliselebi.ge](http://old.tbiliselebi.ge/index.php?newsid=268436526); «შავი ძაღლი»: [mix.metronome.ge](https://mix.metronome.ge/news/96712)",
+   "section": "Истории"
+  },
+  {
+   "ka": "მე შავი კატა მყავს.",
+   "ru": "У меня чёрный кот.",
+   "status": "✔п",
+   "source": "«კატა მყავს»: [ambebi.ge](https://www.ambebi.ge/article/270647-meugle-lekciaze-gavicani-cnobili-psikiatris-shvil/); «მე შავი»: [regarder.ge](https://regarder.ge/urtiertobebi/jorj-floidis-saqme-rasizmi-pandemiaa/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "აი კაცი, რომელსაც ქუდი არ ახურავს!",
+   "ru": "Вот мужчина, на котором нет шапки!",
+   "status": "✔п",
+   "source": "К3; «რომელსაც ქუდი»: [mastsavlebeli.ge](http://mastsavlebeli.ge/?p=35375); «არ ახურავს»: [uketesi.ge](http://uketesi.ge/?p=684)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ეს ჩემი ძაღლია!",
+   "ru": "Это моя собака!",
+   "status": "✔",
+   "source": "[Tatoeba #2626693](https://tatoeba.org/en/sentences/show/2626693); [4love.ge](https://4love.ge/istoria/137746-djashushidasasruli.html), примеров 1",
+   "section": "Истории"
+  },
+  {
+   "ka": "ქუდიც ჩემია!",
+   "ru": "И шапка моя!",
+   "status": "✔п",
+   "source": "К32; «ქუდიც»: [scroll.ge](https://scroll.ge/34475/thamaz-bibiluri-zamthari/); «ჩემია»: [4love.ge](https://4love.ge/istoria/139576-tvali-ar-momashoro-tavi-4.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ძაღლს თქვენი ქუდი მოსწონს.",
+   "ru": "Собаке нравится ваша шапка.",
+   "status": "✔п",
+   "source": "«ძაღლს თქვენი»: [legion.ge](https://legion.ge/topic/1495-%E1%83%94%E1%83%A5%E1%83%A1%E1%83%9E%E1%83%94%E1%83%A0%E1%83%A2-%E1%83%99%E1%83%98%E1%83%9C%E1%83%9D%E1%83%9A%E1%83%9D%E1%83%92%E1%83%98%E1%83%A1-%E1%83%A0%E1%83%A9%E1%83%94%E1%83%95%E1%83%94%E1%83%91%E1%83%98-%E1%83%AB%E1%83%90%E1%83%A6%E1%83%9A/); «თქვენი ქუდი»: [on.ge](https://on.ge/story/59647-%E1%83%A0%E1%83%9D%E1%83%92%E1%83%9D%E1%83%A0-%E1%83%A3%E1%83%9C%E1%83%93%E1%83%90-%E1%83%90%E1%83%A6%E1%83%9C%E1%83%98%E1%83%A8%E1%83%9C%E1%83%9D%E1%83%97-%E1%83%97%E1%83%A5%E1%83%95%E1%83%94%E1%83%9C%E1%83%98-%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%A1%E1%83%90%E1%83%A8%E1%83%95%E1%83%94%E1%83%91%E1%83%98-%E1%83%A1%E1%83%90%E1%83%A6%E1%83%90%E1%83%9B%E1%83%9D-%E1%83%9D%E1%83%9C%E1%83%9A%E1%83%90%E1%83%98%E1%83%9C)",
+   "section": "Истории"
+  },
+  {
+   "ka": "გასაღები დავკარგე!",
+   "ru": "Я потеряла ключ!",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/130998-shavi-mtvare-1-tavi.html), примеров 7",
+   "section": "Истории"
+  },
+  {
+   "ka": "ჩანთაში არ არის.",
+   "ru": "В сумке нет.",
+   "status": "✔",
+   "source": "[bu.org.ge](http://www.bu.org.ge/x2546?lang=geo), примеров 3",
+   "section": "Истории"
+  },
+  {
+   "ka": "მაგიდაზე, რომელზეც ყვავილები დგას, არ არის.",
+   "ru": "На столе, на котором стоят цветы, нет.",
+   "status": "✔п",
+   "source": "К7; «ყვავილები დგას»: [city.kvira.ge](http://www.city.kvira.ge/2020/02/03/%E1%83%AA%E1%83%9D%E1%83%AA%E1%83%AE%E1%83%90%E1%83%9A%E1%83%98-%E1%83%90%E1%83%93%E1%83%90%E1%83%9B%E1%83%98%E1%83%90%E1%83%9C%E1%83%98-%E1%83%95%E1%83%90%E1%83%A0-%E1%83%93%E1%83%90-%E1%83%9B/); «რომელზეც ყვავილები»: [geomoda.wordpress.com](https://geomoda.wordpress.com/2010/06/21/%E1%83%A0%E1%83%90%E1%83%A2%E1%83%9D%E1%83%9B-%E1%83%92%E1%83%90%E1%83%9B%E1%83%9D%E1%83%98%E1%83%A7%E1%83%94%E1%83%9C%E1%83%90-%E1%83%95%E1%83%98%E1%83%95%E1%83%98%E1%83%94%E1%83%9C-%E1%83%95/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "მერე კატა ვნახე, რომელიც სახურავზე იჯდა.",
+   "ru": "Потом я увидела кота, который сидел на крыше.",
+   "status": "✔п",
+   "source": "К2; «მერე კატა»: [4love.ge](https://4love.ge/istoria/141101-sheshlili-fsiqologi-2.html); «კატა ვნახე»: [gza.kvirispalitra.ge](http://gza.kvirispalitra.ge/saxe/9613-xorcian-kerzs-sakvebad-ver-agvikvam/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ქალმა, რომელმაც კარი გააღო, გაიცინა.",
+   "ru": "Женщина, которая открыла дверь, засмеялась.",
+   "status": "✔п",
+   "source": "К4; «რომელმაც კარი»: [4love.ge](https://4love.ge/istoria/110157-sxvisi-grdznobebi-srulad.html); «ქალმა რომელმაც»: [4love.ge](https://4love.ge/istoria/131890-uighblo-qorwineba-srulad.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ახლა სახლში ვარ.",
+   "ru": "Теперь я дома.",
+   "status": "✔",
+   "source": "[primetime.ge](https://primetime.ge/news/kultura/or-bats-ver-miabarebs-katsio-vazha-zazaevichis-am-frazaze-sul-mashayirebdnen-tsisferi-mtebis-tinas-gardatsvalebidan-erti-tseli-gavida), примеров 11",
+   "section": "Истории"
+  },
+  {
+   "ka": "გუშინ ავტობუსში ერთი ქალი ვნახე.",
+   "ru": "Вчера в автобусе я увидел одну женщину.",
+   "status": "✔п",
+   "source": "«გუშინ ავტობუსში»: [batumelebi.netgazeti.ge](https://batumelebi.netgazeti.ge/news/494233/); «ავტობუსში ერთი»: [kvirispalitra.ge](https://kvirispalitra.ge/article/110837-qvelaperi-mouchant-da-sasircxo-adgilebze-lamis-potoli-akvt-aparebuli-zalian-bevri-sasaxelo-kargi-axalgazrdac-gvqavs-ras-natrobs-qvelaze-metad-medea-lortkipanize/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ქალს, რომელსაც წითელი კაბა ეცვა, ჩემი ქოლგა ჰქონდა.",
+   "ru": "У женщины, на которой было красное платье, был мой зонт.",
+   "status": "✔п",
+   "source": "К3; «ჩემი ქოლგა»: [4love.ge](https://4love.ge/istoria/150513-hari-poteri-da-filosofiuri-qva-tavi-v.html); «ქოლგა ჰქონდა»: [for.ge](http://www.for.ge/view.php?for_id=53443&cat=9)",
+   "section": "Истории"
+  },
+  {
+   "ka": "შენი ქოლგა?",
+   "ru": "Твой зонт?",
+   "status": "✔¹",
+   "source": "[Tatoeba #8457529](https://tatoeba.org/en/sentences/show/8457529)",
+   "section": "Истории"
+  },
+  {
+   "ka": "კი, ის ქოლგა, რომელიც დავკარგე.",
+   "ru": "Да, тот зонт, который я потерял.",
+   "status": "✔п",
+   "source": "К2; «ის ქოლგა»: [amerikiskhma.com](https://www.amerikiskhma.com/a/americans-increasingly-willing-to-get-covid-19-vaccine-poll/5694533.html); «რომელიც დავკარგე»: [worldsport.ge](http://worldsport.ge/ge/blog/33)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ის ქალი ჩემი მეზობელია!",
+   "ru": "Та женщина — моя соседка!",
+   "status": "✔п",
+   "source": "К18; «ჩემი მეზობელია»: [bu.org.ge](http://www.bu.org.ge/x2588?lang=geo); «ქალი ჩემი»: [bu.org.ge](http://www.bu.org.ge/x2365?lang=geo)",
+   "section": "Истории"
+  },
+  {
+   "ka": "სახლი, რომელშიც ის ცხოვრობს, პარკთან არის.",
+   "ru": "Дом, в котором она живёт, у парка.",
+   "status": "✔п",
+   "source": "К6; «პარკთან არის»: [tsageri.gov.ge](https://tsageri.gov.ge/page/gasartobi-adgilebi-parkebi-da-rekriaciuli-zonebi); «სახლი რომელშიც»: [mdevari.ge](https://mdevari.ge/articles/3904/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "კარი ბიჭმა გააღო.",
+   "ru": "Дверь открыл мальчик.",
+   "status": "✔п",
+   "source": "«ბიჭმა გააღო»: [4love.ge](https://4love.ge/istoria/153500-gansakutrebuli-shecdoma-nawili-3.html); «კარი ბიჭმა»: [4love.ge](https://4love.ge/istoria/136977-marioneti-tavi-ormoci.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ეს ქოლგა, რომელიც ავტობუსში ვიპოვე, თქვენია?",
+   "ru": "Этот зонт, который я нашла в автобусе, ваш?",
+   "status": "✔п",
+   "source": "К2, К32; «ეს ქოლგა»: [mkurnali.ge](https://mkurnali.ge/medicinis-siakhleniii/21996-2-aprili-msoplio-autizmis-cnobadobis-gazrdis-saertashoriso-dge.html); «რომელიც ავტობუსში»: [marao.ge](https://marao.ge/article/27296-siqvaruli-erti-naxvit-da-gogo-romelic-avtobusshi-danaxul-bichs-ori-clis-ganmavlobashi-ezebda/)",
+   "section": "Истории"
+  },
+  {
+   "ka": "დიახ, ჩემია! დიდი მადლობა!",
+   "ru": "Да, мой! Большое спасибо!",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/139576-tvali-ar-momashoro-tavi-4.html); [forum.ge](https://forum.ge/?s=7430c173638df25a42ad4a2cc1985856&act=Print&client=printer&f=5&t=35075185)",
+   "section": "Истории"
+  },
+  {
+   "ka": "ეს ჩემი ბაბუაა.",
+   "ru": "Это мой дедушка.",
+   "status": "✔",
+   "source": "[musicbox.ge](http://musicbox.ge/qeta-tofuria-milionerta-kundzulze-isvenebs/), примеров 3",
+   "section": "Истории"
+  },
+  {
+   "ka": "ის გასაღები, რომელიც შენ მომეცი.",
+   "ru": "Тот ключ, который ты мне дал.",
+   "status": "✔п",
+   "source": "К2; «ის გასაღები»: [4love.ge](https://4love.ge/istoria/145966-eva-5.html); «შენ მომეცი»: [4love.ge](https://4love.ge/istoria/149400-fulisiyvarulis-sanacvlod-nawili14.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "გასაღები კატამ იპოვა!",
+   "ru": "Ключ нашёл кот!",
+   "status": "✔п",
+   "source": "К29; «გასაღები»: [mygreensun.wordpress.com](https://mygreensun.wordpress.com/tag/%E1%83%A1%E1%83%90%E1%83%9B%E1%83%A1%E1%83%90%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%98/); «კატამ»: [4love.ge](https://4love.ge/istoria/146045-eva-7.html); «იპოვა»: [4love.ge](https://4love.ge/istoria/128347-gulwrfelobis-saghamo-1234-tavebi.html)",
+   "section": "Истории"
+  },
+  {
+   "ka": "სახლი, რომელშიც ვცხოვრობ, ძალიან ძველია.",
+   "ru": "Дом, в котором я живу, очень старый.",
+   "status": "✔п",
+   "source": "К6, К18, К34; «ვცხოვრობ ძალიან»: [4love.ge](https://4love.ge/istoria/142240-izabela-srulad.html); «რომელშიც ვცხოვრობ»: [movie.ge](https://movie.ge/movie/NjMzMTE)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "პირველ სართულზე ცხოვრობს კაცი, რომელსაც სამი ძაღლი ჰყავს.",
+   "ru": "На первом этаже живёт мужчина, у которого три собаки.",
+   "status": "✔п",
+   "source": "К3; «ცხოვრობს კაცი»: [kvirispalitra.ge](https://kvirispalitra.ge/article/26231-qthbiliss-avtokolafsi-emuqrebaq/); «სამი ძაღლი»: [okmagazine.ge](https://okmagazine.ge/ok-adriana-lima/)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "მეორე სართულზე ცხოვრობს ქალი, რომელიც ყოველდღე მღერის.",
+   "ru": "На втором этаже живёт женщина, которая каждый день поёт.",
+   "status": "✔п",
+   "source": "К2; «ყოველდღე მღერის»: [poetry.ge](http://poetry.ge/poets/zurab-gorgiladze/poems/8175.ertkhel.htm); «ცხოვრობს ქალი»: [versia.ge](http://versia.ge)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "მის კატას, რომელსაც თევზი უყვარს, ჩვენი სამზარეულო მოსწონს.",
+   "ru": "Её коту, который любит рыбу, нравится наша кухня.",
+   "status": "✔п",
+   "source": "К3; «რომელსაც თევზი»: [notepad.ge](https://notepad.ge/article/4891); «თევზი უყვარს»: [tbiliselebi.ge](http://tbiliselebi.ge/index.php?newsid=268436900)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "მესამე სართულზე მე ვცხოვრობ.",
+   "ru": "На третьем этаже живу я.",
+   "status": "✔п",
+   "source": "«სართულზე მე»: [place.ge](http://place.ge/ge/ads/view/642719); «მესამე სართულზე»: [marao.ge](https://marao.ge/article/36713-ana-tavi-2/)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "მეზობლები, რომლებიც ეზოში სხედან, ყველაფერს ხედავენ.",
+   "ru": "Соседи, которые сидят во дворе, всё видят.",
+   "status": "✔п",
+   "source": "К8; «ეზოში სხედან»: [4love.ge](https://4love.ge/istoria/127398-simshvidemde-sheshlilidasasruli.html); «რომლებიც ეზოში»: [timer.ge](https://www.timer.ge/ukrainashi-dakavebulis-gardacvalebis-gamo-policielebs-masobrivad-anthavisupleben/)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "ბიჭი, რომლის სახელიც არ ვიცი, ყვავილებს ხატავს.",
+   "ru": "Мальчик, имени которого я не знаю, рисует цветы.",
+   "status": "✔п",
+   "source": "К5; «ყვავილებს ხატავს»: [mozaikanews.ge](https://mozaikanews.ge/2023/05/30/%E1%83%AE%E1%83%90%E1%83%A2%E1%83%95%E1%83%90-%E1%83%A7%E1%83%95%E1%83%94%E1%83%9A%E1%83%90%E1%83%A1-%E1%83%A8%E1%83%94%E1%83%A3%E1%83%AB%E1%83%9A%E1%83%98%E1%83%90-%E1%83%92%E1%83%95%E1%83%90/); «ბიჭი რომლის»: [timer.ge](https://www.timer.ge/iap-de-hoop-skheperi-putins-surs-bevrad-meti-vidre-ukraina-da-saqarthvelo-belarusi-moldova-somkhethi-mas-unda-thavisi-imperiis-dabruneba/)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "ეს ის სახლია, რომელიც მიყვარს.",
+   "ru": "Это дом, который я люблю.",
+   "status": "✔п",
+   "source": "К1, К2, К18; «ის სახლია»: [4love.ge](https://4love.ge/istoria/138609-mec-shemiyvardadasasruli.html); «სახლია რომელიც»: [batumelebi.netgazeti.ge](https://batumelebi.netgazeti.ge/news/236307/)",
+   "section": "Чтение"
+  },
+  {
+   "ka": "ვის ეძებ?",
+   "ru": "Кого ищешь?",
+   "status": "✔",
+   "source": "[iverioni.wordpress.com](https://iverioni.wordpress.com/2012/01/19/%E1%83%99%E1%83%A3%E1%83%9A%E1%83%98%E1%83%A1%E1%83%94%E1%83%91%E1%83%98%E1%83%93%E1%83%90%E1%83%9C-%E1%83%93%E1%83%90%E1%83%9C%E1%83%90%E1%83%AE%E1%83%A3%E1%83%9A%E1%83%98-%E1%83%A0%E1%83%94/), примеров 25",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "ვეძებ კაცს, რომელსაც ქუდი ახურავს.",
+   "ru": "Ищу мужчину, на котором шапка.",
+   "status": "✔п",
+   "source": "К3, К10; «ვეძებ კაცს»: [old.tbiliselebi.ge](http://old.tbiliselebi.ge/index.php?newsid=268436526); «რომელსაც ქუდი»: [mastsavlebeli.ge](http://mastsavlebeli.ge/?p=35375)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "ვინ არის ეს ბიჭი?",
+   "ru": "Кто этот мальчик?",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/147159-elena-srulad.html), примеров 14",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "ვინ იპოვა გასაღები?",
+   "ru": "Кто нашёл ключ?",
+   "status": "✔п",
+   "source": "К29; «იპოვა გასაღები»: [Tatoeba #8464384](https://tatoeba.org/en/sentences/show/8464384); «ვინ იპოვა»: [marao.ge](https://marao.ge/article/34170-propesoris-mkvleloba-tavi-7/)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "ქალმა, რომელმაც კარი გააღო.",
+   "ru": "Женщина, которая открыла дверь.",
+   "status": "✔п",
+   "source": "К4; «რომელმაც კარი»: [4love.ge](https://4love.ge/istoria/110157-sxvisi-grdznobebi-srulad.html); «ქალმა რომელმაც»: [4love.ge](https://4love.ge/istoria/131890-uighblo-qorwineba-srulad.html)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "ის, რომელიც მაგიდაზე დევს.",
+   "ru": "Тот, который лежит на столе.",
+   "status": "✔",
+   "source": "[4love.ge](https://4love.ge/istoria/112529-sasurveli-xizani-17-18.html), примеров 3",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "სად ცხოვრობ?",
+   "ru": "Где ты живёшь?",
+   "status": "✔",
+   "source": "[Tatoeba #2750881](https://tatoeba.org/en/sentences/show/2750881); [Tatoeba #8086477](https://tatoeba.org/en/sentences/show/8086477); [Tatoeba #8466755](https://tatoeba.org/en/sentences/show/8466755)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "სახლში, რომელიც პარკთან არის.",
+   "ru": "В доме, который у парка.",
+   "status": "✔п",
+   "source": "К2; «რომელიც პარკთან»: [4love.ge](https://4love.ge/istoria/142170-wings-srulad.html); «პარკთან არის»: [tsageri.gov.ge](https://tsageri.gov.ge/page/gasartobi-adgilebi-parkebi-da-rekriaciuli-zonebi)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "რა იყიდე?",
+   "ru": "Что ты купил?",
+   "status": "✔",
+   "source": "курс: exam; курс: past-who; курс: past-yesterday",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "ის წიგნი, რომელსაც ვეძებდი.",
+   "ru": "Ту книгу, которую искал.",
+   "status": "✔п",
+   "source": "К3; «რომელსაც ვეძებდი»: [4love.ge](https://4love.ge/istoria/134482-araferiubralod-yvelaferi-srulad.html); «ის წიგნი»: [4love.ge](https://4love.ge/istoria/146202-erti-ghamis-shemdeg-srulad.html)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "რომელია შენი ქოლგა?",
+   "ru": "Который зонт твой?",
+   "status": "✔п",
+   "source": "К18; «შენი ქოლგა»: [Tatoeba #8457529](https://tatoeba.org/en/sentences/show/8457529); «რომელია შენი»: [4love.ge](https://4love.ge/istoria/148176-gergetisken-mimavalni-tavi-13.html)",
+   "section": "Финальный разговор"
+  },
+  {
+   "ka": "მყავს მეგობარი, რომელსაც კატა ჰყავს.",
+   "ru": "У меня есть друг, у которого есть кот.",
+   "status": "✔п",
+   "source": "К3; «რომელსაც კატა»: [marketer.ge](https://www.marketer.ge/temptations-treat-them-too-cats/); «კატა ჰყავს»: [tabula.ge](http://www.tabula.ge/ge/story/158009-varskvlavebi-da-mati-shinauri-cxovelebi-photos)",
+   "section": "Образцы «Пишу сам»"
+  },
+  {
+   "ka": "მყავს მეზობელი, რომელიც კარგად მღერის.",
+   "ru": "У меня есть сосед, который хорошо поёт.",
+   "status": "✔п",
+   "source": "К2; «მყავს მეზობელი»: [oxotv.ge](https://oxotv.ge/?p=32919); «კარგად მღერის»: [npg.ge](https://npg.ge/ka-GE/Home/Details/583)",
+   "section": "Образцы «Пишу сам»"
+  },
+  {
+   "ka": "მიყვარს ქალაქი, რომელშიც ვცხოვრობ.",
+   "ru": "Я люблю город, в котором живу.",
+   "status": "✔п",
+   "source": "К6; «მიყვარს ქალაქი»: [4love.ge](https://4love.ge/istoria/133276-sheshlili-fsiqologi-svanetshisrulad.html); «რომელშიც ვცხოვრობ»: [movie.ge](https://movie.ge/movie/NjMzMTE)",
+   "section": "Образцы «Пишу сам»"
+  },
+  {
+   "ka": "ის ფილმი, რომელიც გუშინ ვნახე, მომეწონა.",
+   "ru": "Фильм, который я вчера посмотрел, мне понравился.",
+   "status": "✔п",
+   "source": "К2; «ვნახე მომეწონა»: [bpn.ge](https://www.bpn.ge/article/27329-cnobili-kartvelebi-romlebic-meoradebshi-imosebian/); «გუშინ ვნახე»: [4love.ge](https://4love.ge/istoria/144511-7-wlis-shemdeg-srulad.html)",
+   "section": "Образцы «Пишу сам»"
+  }
+ ]
+}
