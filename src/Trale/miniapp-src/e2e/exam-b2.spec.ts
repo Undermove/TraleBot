@@ -256,13 +256,16 @@ async function expectNoScroll(page: Page, what: string) {
     const foot = document.querySelector('.xa-foot')?.getBoundingClientRect()
     const kids = body ? [...body.children].filter((c) => (c as HTMLElement).offsetParent !== null && !(c.classList.contains('xa-grow') || c.classList.contains('xc-ghost'))) : []
     const lastBottom = kids.length ? Math.max(...kids.map((c) => c.getBoundingClientRect().bottom)) : 0
+    // слово не вылезает из своего поля, строка заметки переносится, а не обрезается
+    const cut = [...document.querySelectorAll('.xa-field, .xb-letter-shown p')].filter((x) => x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 3).map((x) => x.textContent)
     return {
-      doc: Math.max(doc.scrollHeight, document.body.scrollHeight) - window.innerHeight, wide: doc.scrollWidth - window.innerWidth,
+      cut, doc: Math.max(doc.scrollHeight, document.body.scrollHeight) - window.innerHeight, wide: doc.scrollWidth - window.innerWidth,
       inner: body ? body.scrollHeight - body.clientHeight : 0,
       over: body && foot ? lastBottom - foot.top : 0,
       right: kids.length ? Math.max(...kids.map((c) => c.getBoundingClientRect().right)) - window.innerWidth : 0,
     }
   })
+  expect.soft(m.cut, `${what}: текст обрезан`).toEqual([])
   expect.soft(m.doc, `${what}: страница выше окна`).toBeLessThanOrEqual(0)
   expect.soft(m.wide, `${what}: страница шире окна`).toBeLessThanOrEqual(0)
   expect.soft(m.inner, `${what}: середина не помещается`).toBeLessThanOrEqual(1)
@@ -308,6 +311,7 @@ test('сдача: карточка → один день → дверь была
   await page.mouse.move(leaf.x + 40, leaf.y + 160); await page.mouse.down(); await page.mouse.move(leaf.x + 90, leaf.y + 160); await page.mouse.move(leaf.x + 230, leaf.y + 160, { steps: 6 }); await page.mouse.up()
   for (const line of ['თურმე კარი ღია ყოფილა!', 'აი გასაღები, რომელსაც მე ვეძებდი.', 'უნდა გეთქვა!', 'მე მეძინა!', 'კარი ღიაა! მობრძანდით!']) {
     await expect(page.getByTestId('exam-door-line')).toHaveText(line)
+    await expect(page.getByTestId('exam-door-line')).toHaveCSS('color', 'rgb(251, 246, 236)')
     await page.getByTestId('exam-door-next').click()
   }
   await expect(page.getByTestId('exam-passed-title')).toHaveText('У тебя B2')
@@ -436,6 +440,7 @@ for (const [w, h, seed] of [[390, 844, 777], [390, 700, 11], [390, 600, 222], [3
           if (!right) await expect(page.getByTestId('exam-why')).not.toBeEmpty()
           await expect.poll(async () => { const b = (await fb.boundingBox())!; return Math.round(b.y + b.height) }).toBeLessThanOrEqual(h)
           await expect(page.getByTestId('exam-next')).toBeInViewport()
+          if (t.type === 'note') await expectNoScroll(page, 'разбор заметки')
           await shot(page, `${name}-d`)
           seen.add(t.kind)
           const last = await page.getByTestId('exam-next').textContent()

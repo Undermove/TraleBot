@@ -129,7 +129,7 @@ export function LetterShown({ result, compact = false }: { result: LetterResult;
   return (
     <div className={`xb-letter-shown ${compact ? 'compact' : ''}`} data-testid="exam-letter-result">
       {result.sentences.map((s, i) => (
-        <p key={i} lang="ka">{s.map((w, j) => <span key={j} className={`w ${w.state}`} title={w.hint}>{w.w}</span>)}</p>
+        <p key={i} lang="ka">{s.map((w, j) => <React.Fragment key={j}>{j > 0 && ' '}<span className={`w ${w.state}`} title={w.hint}>{w.w}</span></React.Fragment>)}</p>
       ))}
       {!compact && result.sentences.some((s) => s.some((w) => w.state === 'bad')) && (
         <ul className="xb-hints">{result.sentences.flat().filter((w) => w.state === 'bad').map((w, i) => <li key={i}><b lang="ka">{w.w}</b> — {w.hint}</li>)}</ul>

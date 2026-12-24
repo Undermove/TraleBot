@@ -2,7 +2,7 @@
    Экран задания не прокручивается; внутри своей карточки прокручиваются только статья кота, письмо и заметка.
    Реакции — до 0,9 с; при «меньше движения» остаётся последний кадр. */
 
-.xc-body { gap: 9px; }
+.xa .xc-body { gap: 9px; }
 .xc-body svg { display: block; }
 .xa .right { --ring: #2E8B57; } .xa .wrong { --ring: var(--ruby); }
 .xc-ear { margin-left: auto; width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--gold); display: flex; align-items: center; justify-content: center; }
@@ -103,7 +103,7 @@
 .xc-door.enter i > span { animation: xc-enter .85s ease-in-out both; } .xc-door.bonk i > span { animation: xc-bonk .5s ease-out both; } @keyframes xc-enter { 45% { transform: scale(.4); opacity: 0; } 60% { transform: scale(.4); opacity: 0; } } @keyframes xc-bonk { 30% { transform: translateY(14px) rotate(-14deg); } 60% { transform: rotate(8deg); } }
 
 /* «Кто кого», улики */
-.xc-foldline { font-size: 18px; } .xc-scene { min-height: 0; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: #FBEFD3; } .xc-scene > span { display: block; height: 100%; } .xc-scene svg { width: 100%; height: 100%; } .xc-scenes { max-height: 390px; }
+.xa .xc-foldline { font-size: 18px; } .xc-scene { min-height: 0; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: #FBEFD3; } .xc-scene > span { display: block; height: 100%; } .xc-scene svg { width: 100%; height: 100%; } .xc-scenes { max-height: 390px; }
 .xc-scene.right.live { animation: xc-flip .5s ease-out both; } @keyframes xc-flip { from { transform: rotateY(90deg); } }
 .xc-scene.live .rwa-munch, .xc-scene.live .rwa-in, .xc-scene.live .rwa-sway { animation: xc-hop .5s ease-in-out infinite; }
 
@@ -115,7 +115,7 @@
 
 /* «Надо было…», «Со слов», «Диктант» */
 .xc-film { position: relative; align-self: center; flex: 0 1 auto; min-height: 90px; width: auto; max-width: 100%; aspect-ratio: 300 / 190; max-height: 30dvh; padding: 0 0; border: 2px solid var(--ink); border-width: 9px 2px; border-image: repeating-linear-gradient(90deg, #15100A 0 8px, #FFFDF6 8px 14px) 9; background: var(--ink); } .xc-film canvas { width: 100%; height: 100%; display: block; } .xc-film.bad { filter: saturate(.6); }
-.xc-proof .w { font-weight: 700; } .xc-proof.printed { animation: xc-print .7s ease-in-out both; } .xc-proof.again { position: relative; } .xc-proof.again::after { content: 'в набор снова'; position: absolute; right: 6px; top: -17px; padding: 1px 9px; border: 2.5px solid var(--ruby); border-radius: 6px; color: var(--ruby); background: #FFFDF6; font: 800 13px 'Manrope', sans-serif; rotate: -6deg; animation: xc-stamp .28s ease-in both; }
+.xa .xc-proof { flex: none; } .xc-proof .w { font-weight: 700; } .xc-proof.printed { animation: xc-print .7s ease-in-out both; } .xc-proof.again { position: relative; } .xc-proof.again::after { content: 'в набор снова'; position: absolute; right: 6px; top: -17px; padding: 1px 9px; border: 2.5px solid var(--ruby); border-radius: 6px; color: var(--ruby); background: #FFFDF6; font: 800 13px 'Manrope', sans-serif; rotate: -6deg; animation: xc-stamp .28s ease-in both; }
 @keyframes xc-print { 40% { transform: translateY(6px) scale(.97); } } @keyframes xc-stamp { from { transform: scale(2.4); opacity: 0; } }
 .xc-you { flex-direction: row-reverse; } .xc-phone { display: flex; align-items: center; justify-content: center; gap: 16px; } .xc-phone > span svg { width: 84px; } .xc-phone.ring .h { animation: xc-shake .16s linear infinite; }
  .xc-editor svg { width: 100%; height: 100%; } .xc-editor.under { transform: translateY(26px); transition: transform .5s; } .xc-editor.yawn { animation: xc-sway .6s ease-in-out 1; }
@@ -131,7 +131,7 @@
 .xc-pass .want { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; background: #FDDDE4; font-size: 13.5px; font-weight: 800; color: #A61026; } .xc-pass .want svg { width: 18px; fill: var(--ruby); }
 .xc-pass .marks i { width: 28px; height: 28px; border-radius: 50%; border: 3px double #1B5FB0; background: rgba(27, 95, 176, .16); } .xc-pass .marks i.m-card { border-radius: 4px; width: 32px; height: 22px; border: 2px solid var(--ink); background: linear-gradient(#BFE6F7 50%, #3C96CF 50%); }
 .xc-pass .yes { position: absolute; right: 12px; top: 8px; padding: 4px 13px; border: 3px solid #2E8B57; border-radius: 8px; color: #2E8B57; background: #F4EBD2; font-size: 18px; rotate: 9deg; animation: xc-stamp .3s ease-in both; }
-.xc-goal { line-height: 1.3; font-size: 15px; }
+.xa .xc-goal { line-height: 1.3; font-size: 15px; }
 
 /* «Башня» */
 .xc-towertask { align-self: center; padding: 3px 14px; border: 1.5px solid var(--ink); border-radius: 999px; background: #FFF6B8; font-size: 15px; font-weight: 800; }
@@ -148,11 +148,11 @@
 .xc-body.k-s-court .xa-listen { flex-direction: row; justify-content: center; gap: 12px; padding: 0; } .xc-body.k-s-court .xa-listen .xa-ear { width: 48px; height: 48px; } .xc-body.k-s-court .xa-listen svg { transform: none; }
 
 /* разбор */
-.xc-fb { max-height: 78dvh; display: flex; flex-direction: column; } .xc-why { min-height: 0; overflow-y: auto; margin-top: 2px; } .xc-why p { margin-top: 4px; } .xc-why p > b { display: block; font-size: 17.5px; font-weight: 700; line-height: 1.3; } .xc-why > p > span { display: block; font-size: 13.5px; font-weight: 600; color: var(--mid); } .xc-why small { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--hint); } .xc-why .row b { font-size: 15px; } .xc-why .row span { font-size: 12.5px; }
+.xa .xc-fb { max-height: 78dvh; display: flex; flex-direction: column; } .xc-why { min-height: 0; overflow-y: auto; margin-top: 2px; } .xc-why p { margin-top: 4px; } .xc-why p > b { display: block; font-size: 17.5px; font-weight: 700; line-height: 1.3; } .xc-why > p > span { display: block; font-size: 13.5px; font-weight: 600; color: var(--mid); } .xc-why small { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--hint); } .xc-why .row b { font-size: 15px; } .xc-why .row span { font-size: 12.5px; }
 .xc-why .why { margin-top: 7px; padding-top: 6px; border-top: 1px dashed rgba(21, 16, 10, .3); font-size: 14.5px; font-weight: 700; line-height: 1.38; } .xc-why .why div + div { margin-top: 5px; } .xc-fb .xa-btn { flex: none; }
 
 /* развязка */
-.xc-finale { background: #16204A; color: var(--cream); transition: background .9s; } .xc-finale.open { background: #4A3A5E; }
+.xa.xc-finale { background: #16204A; color: var(--cream); transition: background .9s; } .xa.xc-finale.open { background: #4A3A5E; }
 .xc-skip { position: absolute; right: 12px; top: calc(var(--safe-t) + 10px); z-index: 5; min-height: 40px; padding: 0 10px; font-size: 14px; font-weight: 700; color: rgba(251, 246, 236, .8); text-decoration: underline; }
 .xc-doorway { position: relative; flex: 1; min-height: 0; aspect-ratio: 200 / 320; max-width: 78%; margin: calc(var(--safe-t) + 54px) auto 0; border: 6px solid var(--ink); border-bottom: 0; background: #FFE9A8; } .xc-doorway .in { position: absolute; inset: 0; overflow: hidden; } .xc-doorway .in svg { width: 100%; height: 100%; } .xc-finale.open .xc-doorway { box-shadow: 0 0 90px 24px rgba(255, 224, 138, .55); transition: box-shadow .9s; }
 .xc-doorway .leaf { position: absolute; inset: 0; transform-origin: 0 50%; touch-action: none; cursor: grab; transition: transform .85s cubic-bezier(.3, .1, .3, 1); } .xc-doorway .leaf.held { transition: none; } .xc-doorway .leaf svg { width: 100%; height: 100%; } .xc-finale.open .leaf { pointer-events: none; }
@@ -165,7 +165,7 @@
   .xa-body.xc-body > .xc-tabs { margin-bottom: -16px !important; }
   .xa-body.xc-body > .xc-street { margin-top: auto !important; margin-bottom: auto !important; }
   .xc-body .xa-ear:not(.sm) { width: 76px; height: 76px; } .xc-shelf { height: 100px; } .xc-block { min-height: 46px; font-size: 16px; } .xc-scrap { font-size: 17px; min-height: 44px; }
-  .xc-lines button { min-height: 40px; } .xc-lines span, .xc-lines p { font-size: 16.5px; } .xc-foldline { font-size: 21px; } .xc-clues li { font-size: 17.5px; line-height: 1.45; } .xc-need .ka { font-size: 21px; } .xc-goal { font-size: 17px; }
+  .xc-lines button { min-height: 40px; } .xc-lines span, .xc-lines p { font-size: 16.5px; } .xa .xc-foldline { font-size: 21px; } .xc-clues li { font-size: 17.5px; line-height: 1.45; } .xc-need .ka { font-size: 21px; } .xa .xc-goal { font-size: 17px; }
 }
 /* Фраза из плиток: сколько места занять, решает SayView — по шагу, пока всё не поместится без прокрутки. */
 .xc-body .xa-answer { flex: none; }
@@ -173,13 +173,13 @@
 [data-fit]:not([data-fit='1']) .xa-tile.used { display: none; } [data-fit]:not([data-fit='1']) .xb-switch { min-height: 26px; }
 [data-fit='3'] .xa-tile, [data-fit='4'] .xa-tile { min-height: 34px; font-size: 15px; } [data-fit='3'] .xa-tile.put, [data-fit='4'] .xa-tile.put { min-height: 28px; font-size: 14.5px; padding: 1px 8px; } [data-fit='3'] .xa-bubble .ka, [data-fit='4'] .xa-bubble .ka { font-size: 16px; } [data-fit='3'] .xa-answer, [data-fit='4'] .xa-answer { min-height: 40px; }
 .xc-body.k-w-refute .xb-checks { flex-wrap: nowrap; padding-right: 0; } .xc-body.k-w-refute .xb-checks span { flex: none; font-size: 11px; padding: 2px 7px; } .xc-notebar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; position: relative; } .xc-notebar .xb-count { margin: 0; } .xc-notebar .xc-editor { position: static; width: 26px; height: 32px; }
-[data-fit='4'] .xc-rope { display: none; } [data-fit='4'] { gap: 4px; }
+[data-fit='4'] .xc-rope { display: none; } .xa .xc-body[data-fit='4'] { gap: 4px; }
 @media (max-height: 720px) { .xc-cover .xa-scene { max-height: 25dvh; } .xc-plate { min-height: 76px; } .xc-shelf { height: 72px; } .xc-block { font-size: 13.5px; } .xc-scrap { font-size: 14.5px; min-height: 32px; padding: 5px 12px; } .xc-pile { gap: 4px; } }
 @media (max-height: 610px) {
-  .xc-body { gap: 6px; } .xc-cover .xa-scene { max-height: 20dvh; } .xc-clues { padding: 3px 10px; } .xc-clues li { font-size: 14px; line-height: 1.3; } .xc-facade { gap: 5px; padding: 5px; } .xc-plate { min-height: 62px; padding: 4px 8px; } .xc-plate b { font-size: 18px; } .xc-plate span { font-size: 15px; }
+  .xa .xc-body { gap: 6px; } .xc-cover .xa-scene { max-height: 20dvh; } .xc-clues { padding: 3px 10px; } .xc-clues li { font-size: 14px; line-height: 1.3; } .xc-facade { gap: 5px; padding: 5px; } .xc-plate { min-height: 62px; padding: 4px 8px; } .xc-plate b { font-size: 18px; } .xc-plate span { font-size: 15px; }
   .xc-shelf { height: 60px; } .xc-tabs button { min-height: 30px; font-size: 12.5px; } .xc-lines span, .xc-lines p { font-size: 13.5px; } .xc-paper { padding: 4px 9px; } .xc-block { min-height: 34px; font-size: 12.5px; padding: 2px 8px; } .xc-blocks { gap: 3px; } .xc-slot { min-height: 14px; font-size: 10px; line-height: 12px; } .xc-towertask { font-size: 13px; padding: 1px 12px; }
-  .xc-scrap { font-size: 13px; min-height: 28px; padding: 4px 10px; } .xc-letter { padding: 5px 8px; min-height: 44px; } .xc-foldline { font-size: 16px; } .xc-film { max-height: 24dvh; min-height: 70px; } .xc-pass { min-height: 56px; padding: 4px 10px; } .xc-pass .what { width: 46px; height: 46px; } .xc-pass .marks i { width: 22px; height: 22px; }
-  .xc-court { min-height: 76px; padding: 20px 8px 3px; } .xc-court .goose { width: 54px; } .xc-court .txt > b { font-size: 13px; } .xc-court .txt > span { font-size: 14px; } .xc-kettle { width: 70px; } .xc-heat small { font-size: 12.5px; } .xc-hot { font-size: 15px; margin-top: 2px; } .xc-goal { font-size: 14px; } .xc-rope { height: 54px; }
+  .xc-scrap { font-size: 13px; min-height: 28px; padding: 4px 10px; } .xc-letter { padding: 5px 8px; min-height: 44px; } .xa .xc-foldline { font-size: 16px; } .xc-film { max-height: 24dvh; min-height: 48px; } .xc-pass { min-height: 56px; padding: 4px 10px; } .xc-pass .what { width: 46px; height: 46px; } .xc-pass .marks i { width: 22px; height: 22px; }
+  .xc-court { min-height: 76px; padding: 20px 8px 3px; } .xc-court .goose { width: 54px; } .xc-court .txt > b { font-size: 13px; } .xc-court .txt > span { font-size: 14px; } .xc-kettle { width: 70px; } .xc-heat small { font-size: 12.5px; } .xc-hot { font-size: 15px; margin-top: 2px; } .xa .xc-goal { font-size: 14px; } .xc-rope { height: 54px; }
   .xc-first { padding: 3px 10px; } .xc-guard .xa-ear { width: 48px; height: 48px; } .xc-body .xa-tile { min-height: 36px; font-size: 15.5px; } .xc-body .xa-tray { gap: 6px; } .xc-set { padding: 10px 12px; } .xc-scale { height: 54px; } .xc-body.k-w-refute { gap: 4px; } .xc-body.k-w-refute .xb-checks span { font-size: 10px; padding: 1px 6px; } .xc-body.k-w-refute .xa-prompt { font-size: 14px; line-height: 1.2; } .xc-body.k-w-refute .xb-line .xa-field { min-height: 36px; } .xc-body .xa-word { min-height: 38px; font-size: 16px; } .xc-said b { font-size: 18px; } .xc-said { min-height: 86px; padding-top: 6px; }
 }
 @media (max-width: 340px) { .xc-door em { font-size: 9px; } .xc-photo em { font-size: 10.5px; } .xc-set { padding: 10px; } }
