@@ -5,7 +5,7 @@
 // когда приду, где встретимся. В конце — встреча в субботу.
 // Грузинский — только из таблицы материала плана (раздел 16.4, снимок material.json); ⚑ — фразы, которые покажут
 // носителю (пометки стоят в data.ts у каждой фразы, полный список — в отчёте строителя и в описании PR).
-import { createKit } from '../../lessonkit'
+import { createKit, talkQs, talkRules } from '../../lessonkit'
 import type { EpisodeDef, LessonFactory, Level, NinoStepDef, Part, SortCard, Step, TalkQ, TruthCard } from '../../lessonkit'
 import { META } from './meta'
 import { DATA } from './data'
@@ -252,9 +252,11 @@ const N_PLACE: NinoStepDef = { cue: 'В кафе', pics: ['pt_cafe'], slots: ['w
   bad: { 'კაფე': 'Это просто «кафе». «В кафе» — с <b lang="ka">ში</b>', 'კაფედან': 'Это «из кафе»' }, ru: 'В кафе.', audio: 'a_kafeshi', reply: [`${ka('kargi')} ${ka('khvalamde')}!`, 'хорошо! до завтра!'] }
 
 /* ───────── Финал: вопросы Нино и разбор ───────── */
-const QS: TalkQ[] = DATA.QUESTIONS.map(q => ({ q: q.ru, ...(q.ka ? { ka: q.ka, audio: q.audio } : { ru: q.ru }), words: [...q.answer, ...(q.traps ?? [])] }))
+// «нет, не смогу прийти» — тоже ответ на «встретимся завтра?»
+export const TALK_QS = talkQs(DATA.QUESTIONS, { 'სამწუხაროდ ვერ მოვალ': ['არა ვერ მოვალ'] })
+const QS: TalkQ[] = TALK_QS
 const RU: Record<string, string> = Object.fromEntries(Object.values(DATA.WORDS).filter(w => !w.ka.includes(' ')).map(w => [w.ka.replace(/[?!]/g, ''), w.ru.replace(/^я /, '')]))
-Object.assign(RU, { 'სახლში': 'дома', 'ბაზარში': 'на рынок', 'ზღვაზე': 'на море', 'საღამოს': 'вечером', 'მერე': 'потом', 'ვერ': 'не (могу)', 'არა': 'нет', 'არ': 'не', 'კარგი': 'хорошо', 'შვიდ': 'семь', 'შვიდი': 'семь', 'საათზე': 'часов (в)', 'საათი': 'час', 'ხვალ': 'завтра', 'გუშინ': 'вчера' })
+Object.assign(RU, { 'ვარ': 'я есть', 'სახლში': 'дома', 'ბაზარში': 'на рынок', 'ზღვაზე': 'на море', 'საღამოს': 'вечером', 'მერე': 'потом', 'ვერ': 'не (могу)', 'არა': 'нет', 'არ': 'не', 'კარგი': 'хорошо', 'შვიდ': 'семь', 'შვიდი': 'семь', 'საათზე': 'часов (в)', 'საათი': 'час', 'ხვალ': 'завтра', 'გუშინ': 'вчера' })
 // «сделал» → «сделаю» и обратно; «ты» → «я»
 const PAST_FUT: [string, string][] = [['ვიყავი', 'ვიქნები'], ['წავედი', 'წავალ'], ['მოვედი', 'მოვალ'], ['დავისვენე', 'დავისვენებ']]
 const YOU_ME: Record<string, string> = { 'იქნები': 'ვიქნები', 'მოხვალ': 'მოვალ' }
@@ -283,6 +285,7 @@ const RULES = {
     })
   }],
 }
+export const TALK_RULES = talkRules(RULES, TALK_QS)
 const CAN = ['скажу, где буду и куда пойду', 'скажу, что сделаю завтра', 'назову день и час', 'договорюсь о встрече и вежливо откажу']
 
 /* ───────── Уроки (план, раздел 8.4) ───────── */
@@ -376,7 +379,7 @@ const PLAN: LessonFactory[] = [
 
   // 10. Вчера, сейчас, завтра — финал части II: разминка, сортировка, смесь и мини-разговор
   ctx => { const chat = kit.chatEl(); kit.talkGame({
-    title: 'Вчера, сейчас, завтра', sub: `Урок 10 · ${META.parts[1]}`, who: 'спрашивает про завтра', ka: true, again: ctx.again, bank: ctx.bank, rules: RULES,
+    title: 'Вчера, сейчас, завтра', sub: `Урок 10 · ${META.parts[1]}`, who: 'спрашивает про завтра', ka: true, again: ctx.again, bank: ctx.bank, rules: TALK_RULES,
     pre: [
       { review: true, name: 'Лента времени', run: tlStep(['akhla_vsvam', 'gushin_davlie', 'khval_davlev', 'dghes_saghamos']) },
       { name: 'С ს или без', run: S.sortRounds({ cards: sCards(), zones: Z_S, intro: 'Делаю и сделаю — вещь с ს. Сделал — без' }) },
@@ -445,7 +448,7 @@ const PLAN: LessonFactory[] = [
       { review: true, name: 'Вперемешку', run: mixed([recall.random({ n: 1 }), P.sort(() => canCards(1), Z_CAN), recall.random({ n: 2 })]) },
     ],
     qs: kit.shuffle(QS),
-    review: text => [...kit.review(text, RULES), finale()],
+    review: (text, qs) => [...kit.review(text, TALK_RULES, qs), finale()],
   }),
 ]
 

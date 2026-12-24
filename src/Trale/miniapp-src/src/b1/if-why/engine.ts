@@ -4,7 +4,7 @@
 // у кого доводов больше (catArgueLevel). Правила без терминов: «потому что» — сначала дело, потом причина; «поэтому» —
 // наоборот; после «чтобы» (რომ) — форма «чтобы пошёл» (წავიდე), а не «пойду» (წავალ). Финал — мост к B2: длинные цепочки.
 // Грузинский — копией из таблицы 17.9 плана и репозитория (material.json рядом).
-import { createKit } from '../../lessonkit'
+import { createKit, talkQs, talkRules } from '../../lessonkit'
 import type { EpisodeDef, Level, LessonFactory, Part, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
 import { META } from './meta'
 import { DATA, CHAINS, TO_FORM } from './data'
@@ -253,7 +253,7 @@ const PLAN: LessonFactory[] = [
   // урок 10 — финал части II: длинные цепочки, потом мини-разговор из трёх вопросов
   (ctx) => {
     kit.talkGame({
-      title: 'Почему и зачем', sub: ctx.sub, who: 'спрашивает «почему?»', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, kbd: 'ka',
+      title: 'Почему и зачем', sub: ctx.sub, who: 'спрашивает «почему?»', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: TALK_RULES, kbd: 'ka',
       pre: [
         { review: true, name: 'Длинная цепочка на слух', run: chain({ links: 5, glue: ['so'], ear: true, rounds: 2 }) },
         { name: 'Всё вместе', run: kit.mix([
@@ -263,11 +263,7 @@ const PLAN: LessonFactory[] = [
           recall.random(),
         ]) },
       ],
-      qs: kit.shuffle([
-        { ka: W('ratom').ka, q: 'почему (ты закрыл окно)?', audio: 'ratom', words: ['იმიტომ,', 'რომ', 'მცივა', 'ამიტომ', 'მცხელა'] },
-        { ka: W('ratom').ka, q: 'зачем (ты рано лёг)?', audio: 'ratom', words: ['რომ', 'ადრე', 'ავდგე', 'ამიტომ', 'ვისწავლო'] },
-        { ka: W('tsiva_amitom').ka, q: 'холодно, поэтому… (надень куртку)', audio: 'tsiva_amitom', words: ['ქურთუკი', 'ჩაიცვი', 'ფანჯარა', 'გავაღე'] },
-      ]),
+      qs: kit.shuffle([...MID_QS]),
     })
   },
 
@@ -304,7 +300,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'Потому что и чтобы', sub: ctx.sub, who: 'спрашивает «почему?» и «зачем?»', qs: kit.shuffle(finalQs()), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: RULES,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: TALK_RULES,
     })
   },
 ]
@@ -316,12 +312,27 @@ const FINAL_PRE: Level[] = [
   { name: 'Спор с котом на слух', run: argue({ rounds: 4, kinds: ['stance', 'why'], part: 3, ear: true }) },
 ]
 const CAN = ['объясню, почему: იმიტომ, რომ…', 'скажу «поэтому» и «чтобы»', 'соглашусь или поспорю: მართალი ხარ, არ ვეთანხმები', 'скажу «я думаю, что…» и «который»']
-function finalQs(): TalkQ[] {
-  return [
-    ...DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] })),
-    { ru: 'Скажи: «сегодня холодно, поэтому мы дома»', q: 'сегодня холодно, поэтому мы дома', words: ['დღეს', 'ცივა,', 'ამიტომ', 'სახლში', 'ვართ', 'იმიტომ,', 'რომ'] },
-  ]
+/* Вопросы разговоров: урок 10 и финал. Поправка за ловушку — trapCheck (lessonkit/traps.ts). */
+// верный ответ → что ещё можно ответить этими же плитками: за это не поправляем.
+// Про окно и про сон сказано только под «перевести», а сам вопрос — просто «почему?»: подходит и «мне жарко», и «мне холодно»
+const ALSO: Record<string, string[]> = {
+  'იმიტომ, რომ მცხელა': ['ამიტომ რომ მცხელა', 'იმიტომ რომ მცივა', 'ამიტომ რომ მცივა'],
+  'იმიტომ, რომ მცივა': ['ამიტომ რომ მცივა', 'იმიტომ რომ მცხელა', 'ამიტომ რომ მცხელა'],
+  'რომ ადრე ავდგე': ['რომ ადრე ვისწავლო'],
+  'დღეს ცივა, ამიტომ სახლში ვართ': ['დღეს ცივა იმიტომ სახლში ვართ'],
 }
+const MID_QS = talkQs([
+  { ka: 'რატომ?', ru: 'почему (ты закрыл окно)?', audio: 'ratom', answer: ['იმიტომ,', 'რომ', 'მცივა'], traps: ['ამიტომ', 'მცხელა'] },
+  { ka: 'რატომ?', ru: 'зачем (ты рано лёг)?', audio: 'ratom', answer: ['რომ', 'ადრე', 'ავდგე'], traps: ['ამიტომ', 'ვისწავლო'] },
+  { ka: 'ცივა, ამიტომ', ru: 'холодно, поэтому… (надень куртку)', audio: 'tsiva_amitom', answer: ['ქურთუკი', 'ჩაიცვი'], traps: ['ფანჯარა', 'გავაღე'] },
+], ALSO)
+const OWN_QS = talkQs([
+  ...DATA.QUESTIONS,
+  { ka: '', ru: 'Скажи: «сегодня холодно, поэтому мы дома»', answer: ['დღეს', 'ცივა,', 'ამიტომ', 'სახლში', 'ვართ'], traps: ['იმიტომ,', 'რომ'] },
+], ALSO)
+export const TALK_QS = [...MID_QS, ...OWN_QS]
+export const TALK_RULES = talkRules({ ...RULES, ru: { ...RULES.ru, 'ეს': 'это', 'კარი': 'дверь', 'დაკეტილია': 'заперта' } }, TALK_QS)
+const finalQs = (): TalkQ[] => [...OWN_QS]
 
 /** Сколько слов и фраз добавляет каждый урок в копилку (план, раздел 13). */
 export const ADDS: number[] = [2, 2, 2, 3, 2, 1, 1, 1, 2, 0, 3, 2, 3, 0, 0]

@@ -239,8 +239,9 @@ export interface TalkOpts {
   pre?: Level[]
   /** Что написать в «Теперь умею». */
   can?: string[]
-  /** Разбор ответов: текст всех ответов → карточки. По умолчанию — review(text, rules). */
-  review?: (text: string) => HTMLElement[]
+  /** Разбор ответов: текст всех ответов → карточки. По умолчанию — review(text, rules).
+   *  qs — вопросы в том порядке, в каком их задали: передай их в review, чтобы поправка была про свой вопрос. */
+  review?: (text: string, qs: TalkQ[]) => HTMLElement[]
   rules?: ReviewRules
   placeholder?: string
   /** 'ka' — «Написать самому» открывает грузинскую клавиатуру набора, а не системную (B1). */
@@ -256,7 +257,9 @@ export interface ReviewRules {
   /** Тема → название урока, где её повторить. */
   topics?: Record<string, string>
   /** Свои проверки фразы: получают слова, могут дописать исправления. */
-  checks?: ((words: string[], out: string[], fixes: string[], topics: Set<string>) => void)[]
+  checks?: ((words: string[], out: string[], fixes: string[], topics: Set<string>, ask?: Pick<TalkQ, 'ka' | 'words'>) => void)[]
+  /** Фраза — полный верный ответ на вопрос: сразу «Всё верно», даже одно слово и без слова-действия (talkRules). */
+  whole?: (words: string[], ask?: Pick<TalkQ, 'ka' | 'words'>) => boolean
   /** Фраза в конце разбора, когда ошибок нет. */
   praise?: string
   verbsHint?: string
@@ -412,7 +415,7 @@ export interface Kit {
   readLevel(stage: HTMLElement, o: ReadOpts, done: Done): void
   episode(stage: HTMLElement, ep: EpisodeDef, done: Done): void
   talkGame(o: TalkOpts): void
-  review(text: string, rules: ReviewRules): HTMLElement[]
+  review(text: string, rules: ReviewRules, qs?: Pick<TalkQ, 'ka' | 'words'>[]): HTMLElement[]
   /** B1: история на слух — пять ступеней поддержки (story.ts). */
   storyListen(stage: HTMLElement, o: StoryOpts, done: Done): void
   /** B1: «Пишу сам» — свои предложения на грузинской клавиатуре, разбор правилами (write.ts). */

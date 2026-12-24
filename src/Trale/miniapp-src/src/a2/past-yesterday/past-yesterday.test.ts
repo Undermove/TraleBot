@@ -8,7 +8,7 @@ import { DATA } from './data'
 import { META } from './meta'
 import { MECHANICS, RECALL, TOWN } from './mechanics'
 import { PAINT_ORDER, paintedAt, route } from './scene'
-import { checkModule, lessonsOf } from '../../lessonkit/testkit'
+import { checkModule, lessonsOf, checkTalk } from '../../lessonkit/testkit'
 import material from './material.json'
 
 const KA = /[ა-ჿ]+/g
@@ -86,5 +86,11 @@ describe('past-yesterday «Вчера»', () => {
     const src = ['data.ts', 'engine.ts', 'mechanics.ts'].map((f) => readFileSync(`src/a2/past-yesterday/${f}`, 'utf8')).join('\n')
     const text = src.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n')
     for (const w of ['аорист', 'эргатив', 'преверб', 'номинатив', 'датив', 'Oswald', 'мини-аб']) expect(text.toLowerCase().includes(w.toLowerCase()), w).toBe(false)
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
   })
 })

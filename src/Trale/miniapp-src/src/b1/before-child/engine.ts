@@ -2,7 +2,7 @@
 // Сюжет: Нино нашла у бабушки в деревне старый фотоальбом и привезла его Бомборе. Каждый вечер они листают страницы:
 // «Где ты жил, когда был маленьким? Что ты любил?» Кот путает карточки — ученик раскладывает: тогда — в альбом, сейчас — на стол.
 // Грузинский — копией из таблицы 17.1 плана и репозитория (material.json рядом); ⚑ — составные фразы (список в data.ts).
-import { createKit } from '../../lessonkit'
+import { createKit, talkQs, talkRules } from '../../lessonkit'
 import type { EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
 import { META } from './meta'
 import { DATA } from './data'
@@ -377,7 +377,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     const chat = nino()
     kit.talkGame({
-      title: 'Что я любил', sub: ctx.sub, who: 'спрашивает про детство', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, kbd: 'ka',
+      title: 'Что я любил', sub: ctx.sub, who: 'спрашивает про детство', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: TALK_RULES, kbd: 'ka',
       pre: [
         { review: true, name: 'Фотоальбом на слух', run: album({ rounds: 2, mode: 'ear', who: 'mix', pool: POOL_HAD }) },
         { name: 'Шторка на слух', run: shutter({ rounds: 2, side: 'both', ear: true, sets: ['love', 'pet', 'live'] }) },
@@ -388,11 +388,7 @@ const PLAN: LessonFactory[] = [
           recall.random(),
         ]) },
       ],
-      qs: kit.shuffle([
-        { ka: 'რა გიყვარდა?', q: 'что ты любил?', audio: 'ra_giqvarda', words: ['ზღვა', 'მიყვარდა', 'მიყვარს', 'უყვარდა'] },
-        { ka: 'ძაღლი გყავდა?', q: 'у тебя была собака?', audio: 'q_dog', words: ['კი', 'ძაღლი', 'მყავდა', 'მქონდა', 'მყავს'] },
-        { ka: 'სად ცხოვრობდი?', q: 'где ты жил?', audio: 'sad_tskhovrobdi', words: ['სოფელში', 'სოფელი', 'ვცხოვრობდი', 'ვცხოვრობ'] },
-      ]),
+      qs: kit.shuffle([...MID_QS]),
     })
   },
 
@@ -433,7 +429,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'Каким ты был?', sub: ctx.sub, who: 'листает альбом и спрашивает вразнобой', qs: kit.shuffle(finalQs()), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: RULES,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: TALK_RULES,
     })
   },
 ]
@@ -445,18 +441,31 @@ const FINAL_PRE: Level[] = [
   { name: 'Пишу сам: расскажи Нино', run: S.writeLevel(WRITES.final) },
 ]
 const CAN = ['скажу, где жил', 'расскажу, во что играл и что любил', 'расскажу, какой был обычный день тогда', 'отличу «тогда, подолгу» от «один раз»']
-const OWN_QS: TalkQ[] = [
-  ...DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] })),
-  { ru: 'Скажи: «раньше я жил в деревне, теперь живу в городе»', q: 'раньше я жил в деревне, теперь живу в городе', words: ['ადრე', 'სოფელში', 'ვცხოვრობდი', 'ახლა', 'ქალაქში', 'ვცხოვრობ', 'ვიცხოვრე'] },
-]
+/* Вопросы разговоров: урок 10 и финал. Поправка за ловушку — trapCheck (lessonkit/traps.ts). */
+// верный ответ → что ещё можно ответить этими же плитками: за это не поправляем
+const ALSO: Record<string, string[]> = {
+  'ადრე სოფელში ვცხოვრობდი ახლა ქალაქში ვცხოვრობ': ['ადრე სოფელში ვიცხოვრე ახლა ქალაქში ვცხოვრობ'],
+}
+const MID_QS = talkQs([
+  { ka: 'რა გიყვარდა?', ru: 'что ты любил?', audio: 'ra_giqvarda', answer: ['ზღვა', 'მიყვარდა'], traps: ['მიყვარს', 'უყვარდა'] },
+  { ka: 'ძაღლი გყავდა?', ru: 'у тебя была собака?', audio: 'q_dog', answer: ['კი', 'ძაღლი', 'მყავდა'], traps: ['მქონდა', 'მყავს'] },
+  { ka: 'სად ცხოვრობდი?', ru: 'где ты жил?', audio: 'sad_tskhovrobdi', answer: ['სოფელში', 'ვცხოვრობდი'], traps: ['სოფელი', 'ვცხოვრობ'] },
+], ALSO)
+const OWN_QS = talkQs([
+  ...DATA.QUESTIONS,
+  { ka: '', ru: 'Скажи: «раньше я жил в деревне, теперь живу в городе»', answer: ['ადრე', 'სოფელში', 'ვცხოვრობდი', 'ახლა', 'ქალაქში', 'ვცხოვრობ'], traps: ['ვიცხოვრე'] },
+], ALSO)
 // два случайных вопроса из финалов «Вчера» и «Дома и адреса» (их записи)
-const PAST_QS: TalkQ[] = [
-  { ka: 'გუშინ სად იყავი?', q: 'где ты был вчера?', audio: 'past-yesterday:gushin_sad_iqavi', words: ['სახლში', 'ვიყავი', 'სახლი', 'ვარ'] },
-  { ka: 'რა იყიდე?', q: 'что ты купил?', audio: 'past-yesterday:ra_iqide', words: ['პური', 'ვიყიდე', 'პურს', 'ვყიდულობ'] },
-]
-const HOME_QS: TalkQ[] = [
-  { ka: 'სად ცხოვრობ?', q: 'где ты живёшь?', audio: 'city-home:sadTskhovrob', words: ['ბათუმში', 'ვცხოვრობ', 'ბათუმი', 'ცხოვრობ'] },
-]
+const PAST_QS = talkQs([
+  { ka: 'გუშინ სად იყავი?', ru: 'где ты был вчера?', audio: 'past-yesterday:gushin_sad_iqavi', answer: ['სახლში', 'ვიყავი'], traps: ['სახლი', 'ვარ'] },
+  { ka: 'რა იყიდე?', ru: 'что ты купил?', audio: 'past-yesterday:ra_iqide', answer: ['პური', 'ვიყიდე'], traps: ['პურს', 'ვყიდულობ'] },
+])
+const HOME_QS = talkQs([
+  { ka: 'სად ცხოვრობ?', ru: 'где ты живёшь?', audio: 'city-home:sadTskhovrob', answer: ['ბათუმში', 'ვცხოვრობ'], traps: ['ბათუმი', 'ცხოვრობ'] },
+])
+export const TALK_QS = [...MID_QS, ...OWN_QS, ...PAST_QS, ...HOME_QS]
+export const TALK_RULES = talkRules({ ...RULES, ru: { ...RULES.ru, 'სახლში': 'дома', 'სახლი': 'дом', 'ვარ': 'я есть', 'პური': 'хлеб', 'პურს': 'хлеб', 'ვიყიდე': 'я купил', 'ვყიდულობ': 'я покупаю', 'ბათუმში': 'в Батуми', 'ბათუმი': 'Батуми', 'ცხოვრობ': 'ты живёшь',
+  'მყავს': 'у меня есть (живое)', 'სოფელი': 'деревня', 'ცხოვრობდი': 'ты жил', 'გიყვარდა': 'ты любил', 'ფეხბურთი': 'футбол', 'ვითამაშე': 'я поиграл (один раз)', 'თამაშობდი': 'ты играл', 'წავედი': 'я пошёл (один раз)', 'დადიოდი': 'ты ходил', 'ვიცხოვრე': 'я прожил' } }, TALK_QS)
 function finalQs(): TalkQ[] {
   let day = 0
   try { const d = String((window as any).__lkDate ?? new Date().toISOString().slice(0, 10)); day = [...d].reduce((s, c) => s + c.charCodeAt(0), 0) } catch { /* нет окна */ }

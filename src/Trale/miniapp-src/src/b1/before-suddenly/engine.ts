@@ -2,7 +2,7 @@
 // Сюжет: Бомбора рисует комикс про вчерашний вечер. Кадр «шло подолгу» — в волнистой рамке, «случилось разом» — со вспышкой.
 // На ленте времени то, что шло, тянется полосой, а то, что случилось, втыкается булавкой. Кот путает рамки — ученик правит.
 // Грузинский — копией из таблицы 17.2 плана и репозитория (material.json рядом); ⚑ — составные фразы (список в material.json).
-import { createKit } from '../../lessonkit'
+import { createKit, talkQs, talkRules } from '../../lessonkit'
 import type { EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
 import { META } from './meta'
 import { DATA } from './data'
@@ -321,7 +321,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     const chat = nino()
     kit.talkGame({
-      title: 'И тут…', sub: ctx.sub, who: 'спрашивает, что было вчера', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, kbd: 'ka',
+      title: 'И тут…', sub: ctx.sub, who: 'спрашивает, что было вчера', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: TALK_RULES, kbd: 'ka',
       pre: [
         { review: true, name: 'Лента на слух: булавка и склейка', run: stretch({ rounds: 2, pin: true, join: true, mode: 'ear', pool: ['p_read_rang', 'p_slept_rang'] }) },
         { name: 'Всё вместе', run: kit.mix([
@@ -331,11 +331,7 @@ const PLAN: LessonFactory[] = [
           recall.random(),
         ]) },
       ],
-      qs: kit.shuffle([
-        { ka: 'რას აკეთებდი, როცა დავრეკე?', q: 'что ты делал, когда я позвонила?', audio: 'q_when_rang', words: ['წიგნს', 'ვკითხულობდი', 'წავიკითხე', 'ვკითხულობ'] },
-        { ka: 'რა მოხდა?', q: 'что случилось?', audio: 'ra_mokhda', words: ['უცებ', 'წვიმა', 'დაიწყო', 'წვიმდა'] },
-        { ka: 'რა მოხდა?', q: 'что случилось? (звонок)', audio: 'ra_mokhda', words: ['ნინომ', 'დარეკა', 'ნინო', 'დავრეკე'] },
-      ]),
+      qs: kit.shuffle([...MID_QS]),
     })
   },
 
@@ -374,7 +370,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'Расскажи, что было', sub: ctx.sub, who: 'спрашивает вразнобой', qs: kit.shuffle(finalQs()), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: RULES,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: TALK_RULES,
     })
   },
 ]
@@ -386,17 +382,23 @@ const FINAL_PRE: Level[] = [
   { name: 'Пишу сам: расскажи Нино', run: S.writeLevel(WRITES.final) },
 ]
 const CAN = ['расскажу, что шло подолгу вчера вечером', 'скажу, что вдруг случилось', 'склею «шло» и «случилось» словом როცა', 'отвечу на «что случилось?» и «что ты делал?»']
-const OWN_QS: TalkQ[] = [
-  ...DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] })),
-  { ru: 'Скажи: «я шёл по улице, когда начался дождь»', q: 'я шёл по улице, когда начался дождь', words: ['ქუჩაში', 'მივდიოდი', 'როცა', 'წვიმა', 'დაიწყო', 'წავედი', 'წვიმდა'] },
-]
+/* Вопросы разговоров: урок 10 и финал. Поправка за ловушку — trapCheck (lessonkit/traps.ts). */
+const MID_QS = talkQs([
+  { ka: 'რას აკეთებდი, როცა დავრეკე?', ru: 'что ты делал, когда я позвонила?', audio: 'q_when_rang', answer: ['წიგნს', 'ვკითხულობდი'], traps: ['წავიკითხე', 'ვკითხულობ'] },
+  { ka: 'რა მოხდა?', ru: 'что случилось?', audio: 'ra_mokhda', answer: ['უცებ', 'წვიმა', 'დაიწყო'], traps: ['წვიმდა'] },
+  { ka: 'რა მოხდა?', ru: 'что случилось? (звонок)', audio: 'ra_mokhda', answer: ['ნინომ', 'დარეკა'], traps: ['ნინო', 'დავრეკე'] },
+])
+const OWN_QS = talkQs([
+  ...DATA.QUESTIONS,
+  { ka: '', ru: 'Скажи: «я шёл по улице, когда начался дождь»', answer: ['ქუჩაში', 'მივდიოდი', 'როცა', 'წვიმა', 'დაიწყო'], traps: ['წავედი', 'წვიმდა'] },
+])
 // вопрос из финала «Вчера» (его запись)
-const PAST_QS: TalkQ[] = [
-  { ka: 'გუშინ სად იყავი?', q: 'где ты был вчера?', audio: 'past-yesterday:gushin_sad_iqavi', words: ['სახლში', 'ვიყავი', 'იყავი'] },
-]
-function finalQs(): TalkQ[] {
-  return [...OWN_QS, ...PAST_QS]
-}
+const PAST_QS = talkQs([
+  { ka: 'გუშინ სად იყავი?', ru: 'где ты был вчера?', audio: 'past-yesterday:gushin_sad_iqavi', answer: ['სახლში', 'ვიყავი'], traps: ['იყავი'] },
+])
+export const TALK_QS = [...MID_QS, ...OWN_QS, ...PAST_QS]
+export const TALK_RULES = talkRules({ ...RULES, ru: { ...RULES.ru, 'ვკითხულობ': 'я читаю', 'დავრეკე': 'я позвонил', 'ვახშამი': 'ужин', 'წვიმს': 'идёт дождь', 'იყავი': 'ты был' } }, TALK_QS)
+const finalQs = (): TalkQ[] => [...OWN_QS, ...PAST_QS]
 
 /** Сколько слов и фраз добавляет каждый урок в копилку (план, раздел 6.4: 30). */
 export const ADDS: number[] = [2, 3, 3, 3, 0, 3, 3, 3, 3, 0, 2, 3, 2, 0, 0]

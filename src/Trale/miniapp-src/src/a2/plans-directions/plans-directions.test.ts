@@ -100,4 +100,17 @@ describe('plans-directions: дом', () => {
       }
     })
   })
+
+  it('разговор: верный ответ принят, каждая ловушка на любом месте ответа поправлена', async () => {
+    const { reviewFinal } = await import('./engine')
+    const right = DATA.QUESTIONS.map((q) => q.answer.join(' '))
+    // карточка вопроса i, если на него ответили w, а на остальные — верно
+    const cls = (i: number, w: string[]) => reviewFinal(right.map((r, j) => (j === i ? w.join(' ') : r)).join('. '))[i + 1].className
+    const bad: string[] = []
+    DATA.QUESTIONS.forEach((q, i) => {
+      if (!cls(i, q.answer).includes('ok')) bad.push(`верный ответ не принят: ${right[i]}`)
+      for (const t of q.traps ?? []) q.answer.forEach((_, n) => { const w = q.answer.map((x, j) => (j === n ? t : x)); if (!cls(i, w).includes('fix')) bad.push(`ловушка засчитана: ${w.join(' ')}`) })
+    })
+    expect(bad).toEqual([])
+  })
 })

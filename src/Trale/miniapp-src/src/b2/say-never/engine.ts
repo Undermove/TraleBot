@@ -202,8 +202,9 @@ const OLD_RU: Record<string, string[]> = {
   q_rodis: ['вчера', 'я вернулся', 'ты вернулся', 'я возвращался', 'назад'],
 }
 const OLD_QS = [...TURNS_OUT.QUESTIONS, ...ROAD.QUESTIONS]
-// «много раз увидел» тоже говорят — за это не поправляем
-export const FINE = ['ვნახე']
+// «много раз увидел», «оказывается, я спал», «уехал на поезде» тоже говорят — за это не поправляем
+const trapOf = (d: typeof ROAD, audio: string, i: number) => d.QUESTIONS.find((q) => q.audio === audio)!.traps![i]!
+export const FINE = ['ვნახე', trapOf(TURNS_OUT, 'q_what', 2), trapOf(ROAD, 'q_rogor', 2)]
 export const TALK_QS = [...DATA.QUESTIONS, ...OLD_QS]
 export const TALK_RULES: ReviewRules = {
   ...RULES,

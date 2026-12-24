@@ -3,8 +3,8 @@
 // Грузинский здесь не набирается: слова и фразы берутся из data.ts по ключу (ka('tavi')), а data.ts сверяется
 // со снимком таблицы плана (material.json). Исключение — отдельные буквы в мультиках (მ, გ, თ, ვ, ე, ი): они тоже
 // есть в таблице. ⚑ — фразу покажут носителю (пометки стоят в data.ts).
-import { createKit } from '../../lessonkit'
-import type { EpisodeDef, LessonFactory, Level, NinoStepDef, SortCard, Step, TalkQ, TruthCard } from '../../lessonkit'
+import { createKit, talkQs, talkRules } from '../../lessonkit'
+import type { EpisodeDef, LessonFactory, Level, NinoStepDef, SortCard, Step, TalkQ, TruthCard, ReviewRules } from '../../lessonkit'
 import { META } from './meta'
 import { DATA, PARTS } from './data'
 import { ART } from './art'
@@ -357,40 +357,44 @@ const PLAN: LessonFactory[] = [
 
   // ───── Финал: что случилось? ─────
   (ctx) => {
-    const RU: Record<string, string> = {}
-    for (const w of Object.values(DATA.WORDS)) if (!w.ka.includes(' ')) RU[w.ka] = w.ru
-    Object.assign(RU, { 'არ': 'не', 'მესმის': 'понимаю' })
-    const qs: TalkQ[] = DATA.QUESTIONS.map((q) => q.ka
-      ? { q: q.ru, ka: q.ka, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] }
-      : { q: q.ru, ru: q.ru, words: [...q.answer, ...(q.traps ?? [])] })
-    const has = (w: string[], k: string) => w.includes(ka(k))
     kit.talkGame({
-      title: 'Что случилось?', sub: ctx.sub, who: 'спрашивает за врача и прохожего', qs, ka: true, again: ctx.again, bank: ctx.bank, final: true,
+      title: 'Что случилось?', sub: ctx.sub, who: 'спрашивает за врача и прохожего', qs: TALK_QS, ka: true, again: ctx.again, bank: ctx.bank, final: true,
       pre: [
         { name: 'Что болит — на слух', run: careStep({ rounds: 4, parts: 9, who: 'mix', ear: true, turn: true }) },
         { name: 'Рецепт на слух', run: pillStep({ ear: true, recipes: [{ pill: 'white', times: 3, n: 1 }, [{ pill: 'pink', when: ['m', 'e'], n: 1 }, { pill: 'blue', when: ['e'], n: 2 }]] }) },
       ],
       can: ['Скажу, что болит', 'Пойму врача и рецепт', 'Попрошу о помощи', 'Скажу, что потерял, и переспрошу, если не расслышал'],
-      rules: {
-        ru: RU, praise: 'Бомбора здоров и гуляет по набережной.',
-        topics: { hurt: '«Что у тебя болит?»', lost: '«Потерял»', slow: '«Ещё раз, пожалуйста»', help: '«Помогите!»', fever: '«Температура»' },
-        fix: {
-          [ka('gtkiva')]: [ka('mtkiva'), `${B('gtkiva')} — «у тебя болит». Про себя — ${B('mtkiva')}`, 'hurt'],
-          [ka('dakarga')]: [ka('davkarge'), `${B('dakarga')} — «он потерял». Про себя — ${B('davkarge')}`, 'lost'],
-          [ka('chkara')]: [ka('nela'), `${B('chkara')} — «быстро». Просишь медленнее — ${B('nela')}`, 'slow'],
-          [ka('gakvs')]: [ka('makvs'), `${B('gakvs')} — «у тебя есть». Про себя — ${B('makvs')}`, 'fever'],
-        },
-        checks: [(words, _out, fixes, topics) => {
-          if (has(words, 'gamoidzakhet') && has(words, 'politsia') && !has(words, 'sastsrapo')) { fixes.push(`Тебе нехорошо — нужна скорая: ${B('gamoidzakhet_sastsrapo')}`); topics.add('help') }
-          if (has(words, 'sastsrapo') && has(words, 'momecit')) { fixes.push(`${B('momecit')} — «дайте». Скорую вызывают: ${B('gamoidzakhet')}`); topics.add('help') }
-          if (has(words, 'pasporti') && (has(words, 'davkarge') || has(words, 'dakarga'))) { fixes.push(`Просили про телефон: ${B('teleponi_davkarge')}`); topics.add('lost') }
-          if (has(words, 'minda') && (has(words, 'qeli') || has(words, 'tavi'))) { fixes.push(`${B('minda')} — «хочу». Болит — ${B('mtkiva')}`); topics.add('hurt') }
-          if (has(words, 'sitskhe') && has(words, 'mtkiva')) { fixes.push(`Температура не «болит», она «есть»: ${B('sitskhe_makvs')}`); topics.add('fever') }
-        }],
-      },
+      rules: TALK_RULES,
     })
   },
 ]
+/* ───────── разбор финала ───────── */
+const RU: Record<string, string> = {}
+for (const w of Object.values(DATA.WORDS)) if (!w.ka.includes(' ')) RU[w.ka] = w.ru
+Object.assign(RU, { 'არ': 'не', 'მესმის': 'понимаю' })
+const has = (w: string[], k: string) => w.includes(ka(k))
+const RULES: ReviewRules = {
+  ru: RU, praise: 'Бомбора здоров и гуляет по набережной.',
+  topics: { hurt: '«Что у тебя болит?»', lost: '«Потерял»', slow: '«Ещё раз, пожалуйста»', help: '«Помогите!»', fever: '«Температура»' },
+  fix: {
+    [ka('gtkiva')]: [ka('mtkiva'), `${B('gtkiva')} — «у тебя болит». Про себя — ${B('mtkiva')}`, 'hurt'],
+    [ka('dakarga')]: [ka('davkarge'), `${B('dakarga')} — «он потерял». Про себя — ${B('davkarge')}`, 'lost'],
+    [ka('chkara')]: [ka('nela'), `${B('chkara')} — «быстро». Просишь медленнее — ${B('nela')}`, 'slow'],
+    [ka('gakvs')]: [ka('makvs'), `${B('gakvs')} — «у тебя есть». Про себя — ${B('makvs')}`, 'fever'],
+  },
+  checks: [(words, out, fixes, topics) => {
+    const swap = (bad: string, good: string) => { const i = words.indexOf(ka(bad)); if (i >= 0) out[i] = `<s>${ka(bad)}</s> <ins>${ka(good)}</ins>` }
+    if (has(words, 'gamoidzakhet') && has(words, 'politsia') && !has(words, 'sastsrapo')) { swap('politsia', 'sastsrapo'); fixes.push(`Тебе нехорошо — нужна скорая: ${B('gamoidzakhet_sastsrapo')}`); topics.add('help') }
+    if (has(words, 'sastsrapo') && has(words, 'momecit')) { swap('momecit', 'gamoidzakhet'); fixes.push(`${B('momecit')} — «дайте». Скорую вызывают: ${B('gamoidzakhet')}`); topics.add('help') }
+    if (has(words, 'pasporti') && (has(words, 'davkarge') || has(words, 'dakarga'))) { swap('pasporti', 'teleponi'); fixes.push(`Просили про телефон: ${B('teleponi_davkarge')}`); topics.add('lost') }
+    if (has(words, 'minda') && (has(words, 'qeli') || has(words, 'tavi'))) { swap('minda', 'mtkiva'); fixes.push(`${B('minda')} — «хочу». Болит — ${B('mtkiva')}`); topics.add('hurt') }
+    if (has(words, 'sitskhe') && has(words, 'mtkiva')) { swap('mtkiva', 'makvs'); fixes.push(`Температура не «болит», она «есть»: ${B('sitskhe_makvs')}`); topics.add('fever') }
+  }],
+}
+// верный ответ → что ещё можно ответить этими же плитками: за это не поправляем
+export const TALK_QS = talkQs(DATA.QUESTIONS, { 'ყელი მტკივა': ['თავი მტკივა'], 'არ მესმის ნელა გთხოვთ': ['კარგი ნელა გთხოვთ'] })
+export const TALK_RULES = talkRules(RULES, TALK_QS)
+
 /** Сколько слов и фраз добавляет каждый урок в копилку (раздел 11.4 плана): всего 48. */
 export const ADDS: number[] = [4, 4, 3, 4, 2, 4, 3, 4, 4, 2, 4, 4, 4, 2, 0]
 

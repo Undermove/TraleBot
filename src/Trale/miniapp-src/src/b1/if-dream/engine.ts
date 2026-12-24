@@ -3,7 +3,7 @@
 // если бы у меня были деньги… Главное правило модуля без терминов: мечта — «вот бы» (ნეტავ + მქონდეს),
 // «я бы» — хвост დი на конце слова, «если бы» — რომ + მქონდეს. Мультики показывают это на глазах.
 // Грузинский — копией из таблицы 17.8 плана и репозитория (material.json рядом); ⚑ — составные фразы (список в data.ts).
-import { createKit } from '../../lessonkit'
+import { createKit, talkQs, talkRules } from '../../lessonkit'
 import type { EpisodeDef, Level, LessonFactory, Part, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
 import { META } from './meta'
 import { DATA } from './data'
@@ -149,7 +149,7 @@ const fixWish: NonNullable<ReviewRules['checks']>[number] = (words, out, fixes, 
 }
 const fixWould = (always: boolean): NonNullable<ReviewRules['checks']>[number] => (words, out, fixes, topics) => {
   if (!always && !words.includes('რომ')) return
-  words.forEach((w, i) => { const t = WOULD_FORM[w]; if (t) { out[i] = `<s>${w}</s> <ins>${t}</ins>`; fixes.push(`«Бы» — с ${ka('დი')} на конце: ${ka(t)}`); topics.add('would') } })
+  words.forEach((w, i) => { const t = WOULD_FORM[w]; if (t) { out[i] = `<s>${w}</s> <ins>${t}</ins>`; fixes.push(w.endsWith('დი') ? `${ka(w)} — так было. «Бы» — ${ka(t)}` : `«Бы» — с ${ka('დი')} на конце: ${ka(t)}`); topics.add('would') } })
 }
 const BASE: ReviewRules = {
   verbs: ['მქონდეს', 'მყავდეს', 'მინდა', 'წავიდოდი', 'წახვიდოდი', 'წავიდოდა', 'ვიცხოვრებდი', 'იცხოვრებდი', 'ვიყიდდი', 'იყიდდი', 'ვნახავდი', 'ვისწავლიდი', 'ვიმოგზაურებდი',
@@ -278,7 +278,7 @@ const PLAN: LessonFactory[] = [
   // урок 10 — финал части II: игры, потом мини-разговор
   (ctx) => {
     kit.talkGame({
-      title: 'Что бы ты сделал?', sub: ctx.sub, who: 'спрашивает в корзине шара', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES_WOULD, kbd: 'ka',
+      title: 'Что бы ты сделал?', sub: ctx.sub, who: 'спрашивает в корзине шара', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: TALK_RULES, kbd: 'ka',
       pre: [
         { review: true, name: 'Воздушный шар на слух', run: balloon({ rounds: 5, set: 'would', mode: 'ear' }) },
         { name: 'Всё вместе', run: kit.mix([
@@ -288,11 +288,7 @@ const PLAN: LessonFactory[] = [
           recall.random(),
         ]) },
       ],
-      qs: kit.shuffle([
-        { ka: W('ras_izamdi').ka, q: 'что бы ты сделал?', audio: 'ras_izamdi', words: ['ვიმოგზაურებდი', 'დავისვენებდი', 'დავისვენე'] },
-        { ka: W('sad_itskhovrebdi').ka, q: 'где бы ты жил?', audio: 'sad_itskhovrebdi', words: ['ზღვის', 'პირას', 'ვიცხოვრებდი', 'ვიცხოვრებ'] },
-        { ka: W('ras_ikiddi').ka, q: 'что бы ты купил?', audio: 'ras_ikiddi', words: ['ძაღლს', 'ვიყიდდი', 'ვიყიდი', 'ვიყიდე'] },
-      ]),
+      qs: kit.shuffle([...MID_QS]),
     })
   },
 
@@ -333,7 +329,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'А ты о чём мечтаешь?', sub: ctx.sub, who: 'спрашивает вразнобой', qs: kit.shuffle(finalQs()), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: RULES_WOULD,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: TALK_RULES,
     })
   },
 ]
@@ -345,10 +341,16 @@ const FINAL_PRE: Level[] = [
   { name: 'Пишу сам: расскажи Нино', run: S.writeLevel(WRITES.final) },
 ]
 const CAN = ['скажу «вот бы…» о вещах и о живых', 'скажу, что бы я сделал, — и спрошу тебя', 'скажу «если бы у меня были деньги, время…»', 'прочитаю письмо-мечту и напишу своё']
-const OWN_QS: TalkQ[] = DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] }))
-function finalQs(): TalkQ[] {
-  return [...OWN_QS]
-}
+/* Вопросы разговоров: урок 10 и финал. Поправка за ловушку — trapCheck (lessonkit/traps.ts). */
+const MID_QS = talkQs([
+  { ka: 'რას იზამდი?', ru: 'что бы ты сделал?', audio: 'ras_izamdi', answer: ['ვიმოგზაურებდი', 'დავისვენებდი'], traps: ['დავისვენე'] },
+  { ka: 'სად იცხოვრებდი?', ru: 'где бы ты жил?', audio: 'sad_itskhovrebdi', answer: ['ზღვის', 'პირას', 'ვიცხოვრებდი'], traps: ['ვიცხოვრებ'] },
+  { ka: 'რას იყიდდი?', ru: 'что бы ты купил?', audio: 'ras_ikiddi', answer: ['ძაღლს', 'ვიყიდდი'], traps: ['ვიყიდი', 'ვიყიდე'] },
+])
+const OWN_QS = talkQs(DATA.QUESTIONS)
+export const TALK_QS = [...MID_QS, ...OWN_QS]
+export const TALK_RULES = talkRules({ ...RULES_WOULD, ru: { ...RULES_WOULD.ru, 'დავისვენე': 'я отдохнул', 'ვიცხოვრებ': 'буду жить', 'ვიყიდი': 'куплю', 'ვიყიდე': 'купил', 'ვცხოვრობდი': 'я жил', 'წავალ': 'пойду', 'წავედი': 'я пошёл', 'წავიკითხავ': 'прочитаю', 'წავიკითხე': 'прочитал' } }, TALK_QS)
+const finalQs = (): TalkQ[] => [...OWN_QS]
 
 /** Сколько слов и фраз добавляет каждый урок в копилку (план, раздел 12.4). */
 export const ADDS: number[] = [3, 2, 3, 3, 2, 4, 4, 4, 4, 0, 3, 3, 3, 0, 0]

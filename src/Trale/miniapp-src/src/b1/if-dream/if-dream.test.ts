@@ -1,7 +1,7 @@
 // Проверки модуля «Если бы я…»: план уроков, копилка, записи, истории, «Пишу сам», картинки и главное — весь грузинский
 // взят из материала (таблица 17.8 плана B1 с «Проверкой 20.12», material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkWriteOpts, checkTalk } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./if-dream.css', () => ({}))
@@ -117,5 +117,11 @@ describe('if-dream', () => {
     expect(text('მთაში წავალ')).toContain('წავიდოდი')
     expect(text('ნეტავ დიდი სახლი მაქვს', 'wish')).toContain('მქონდეს')
     expect(text('ფული რომ მქონდეს, დიდ სახლს ვიყიდე', 'if')).toContain('ვიყიდდი')
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
   })
 })

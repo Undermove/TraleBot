@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest'
 // @ts-ignore — тесты идут в Node, а типов Node в мини-аппе нет
 import { existsSync, readFileSync } from 'node:fs'
-import { checkModule, lessonsOf } from '../../lessonkit/testkit'
+import { checkModule, lessonsOf, checkTalk } from '../../lessonkit/testkit'
 import engine from './engine'
 import { DATA } from './data'
 import { ART } from './art'
@@ -69,3 +69,11 @@ describe('plans-tomorrow: данные', () => {
 // кусочки слов, которые мультики прилепляют и подсвечивают (приставки, окончания, основы)
 const PIECES = new Set(['და', 'გა', 'შე', 'წა', 'ვწერ', 'ე', 'ი', 'ვ', 'ს', 'ში', 'ზე', 'შაბათი'])
 const ADDS = [3, 3, 4, 4, 3, 2, 3, 3, 4, 0, 5, 4, 4, 2, 0]
+
+describe('plans-tomorrow: разговоры', () => {
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
+  })
+})

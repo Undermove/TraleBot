@@ -1,7 +1,7 @@
 // Проверки модуля «Что лучше?»: план уроков, копилка, записи, истории, весы и башня — и главное: весь грузинский
 // взят из таблицы материала (material.json — снимок раздела 8 плана).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkTalk } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./city-compare.css', () => ({}))
@@ -72,5 +72,11 @@ describe('city-compare', () => {
   it('склеенные по образцу фразы помечены в материале', () => {
     const glued = M.plan.filter((r) => r.status === '⚑п').map((r) => r.ka)
     expect(glued).toEqual(expect.arrayContaining(['ყავა უფრო ძვირია ჩაიზე', 'მე შენზე მაღალი ვარ', 'ჩაი უფრო მომწონს', 'ბათუმი უფრო პატარაა თბილისზე']))
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
   })
 })

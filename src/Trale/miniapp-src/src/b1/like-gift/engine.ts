@@ -2,7 +2,7 @@
 // Сюжет: канун Нового года и день рождения Нино. Бомбора пакует подарки, вешает бирки «кому», встречает гостей.
 // Главное правило без терминов: ი — себе (ვიყიდე), უ — ему, ей (ვუყიდე); «маме» — с უ (დედას ვუყიდე), «для мамы» — დედისთვის … ვიყიდე.
 // Грузинский — копией из таблицы 17.6 плана и репозитория (material.json рядом); ⚑ — составные фразы (список в material.json).
-import { createKit } from '../../lessonkit'
+import { createKit, talkQs, talkRules } from '../../lessonkit'
 import type { EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
 import { META } from './meta'
 import { DATA } from './data'
@@ -301,7 +301,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     const chat = nino()
     kit.talkGame({
-      title: 'Подарки', sub: ctx.sub, who: 'спрашивает, кому что', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, kbd: 'ka',
+      title: 'Подарки', sub: ctx.sub, who: 'спрашивает, кому что', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: TALK_RULES, kbd: 'ka',
       pre: [
         { review: true, name: 'Упаковка на слух', run: wrap({ rounds: 3, mode: 'ear', when: 'past', pool: PAST_8, tags: ['self', 'me', 'you', 'mom', 'nino'] }) },
         { name: 'Всё вместе', run: kit.mix([
@@ -311,11 +311,7 @@ const PLAN: LessonFactory[] = [
           recall.random(),
         ]) },
       ],
-      qs: kit.shuffle([
-        { ka: 'ვის?', q: 'кому (купил цветы)?', audio: 'q_vis', words: ['დედას', 'ყვავილები', 'ვუყიდე', 'ვიყიდე'] },
-        { ka: 'ეს ვისთვის?', q: 'это для кого?', audio: 'q_es_vistvis', words: ['ეს', 'ნინოსთვის', 'ნინოს', 'ჩემთვის'] },
-        { ru: 'Скажи: «я купил тебе подарок»', q: 'я купил тебе подарок', words: ['შენ', 'საჩუქარი', 'გიყიდე', 'ვიყიდე'] },
-      ]),
+      qs: kit.shuffle([...MID_QS]),
     })
   },
 
@@ -352,7 +348,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'Праздник', sub: ctx.sub, who: 'спрашивает вразнобой', qs: kit.shuffle(finalQs()), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: RULES,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: TALK_RULES,
     })
   },
 ]
@@ -364,13 +360,23 @@ const FINAL_PRE: Level[] = [
   { name: 'Пишу сам: расскажи Нино', run: S.writeLevel(WRITES.final) },
 ]
 const CAN = ['скажу, для кого подарок: ჩემთვის, შენთვის, დედისთვის', 'отличу «себе» и «ему»: ვიყიდე и ვუყიდე', 'скажу «купил тебе» и «купил мне»', 'встречу гостей и поздравлю с днём рождения']
-const OWN_QS: TalkQ[] = [
-  ...DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] })),
-  { ru: 'Скажи: «я приготовил маме ужин»', q: 'я приготовил маме ужин', words: ['დედას', 'ვახშამი', 'მოვუმზადე', 'მოვამზადე', 'დედისთვის'] },
-]
-function finalQs(): TalkQ[] {
-  return OWN_QS
+/* Вопросы разговоров: урок 10 и финал. Поправка за ловушку — trapCheck (lessonkit/traps.ts). */
+// верный ответ → что ещё можно ответить этими же плитками: за это не поправляем
+const ALSO: Record<string, string[]> = {
+  'ეს ნინოსთვის': ['ეს ჩემთვის'],
 }
+const MID_QS = talkQs([
+  { ka: 'ვის?', ru: 'кому (купил цветы)?', audio: 'q_vis', answer: ['დედას', 'ყვავილები', 'ვუყიდე'], traps: ['ვიყიდე'] },
+  { ka: 'ეს ვისთვის?', ru: 'это для кого?', audio: 'q_es_vistvis', answer: ['ეს', 'ნინოსთვის'], traps: ['ნინოს', 'ჩემთვის'] },
+  { ka: '', ru: 'Скажи: «я купил тебе подарок»', answer: ['შენ', 'საჩუქარი', 'გიყიდე'], traps: ['ვიყიდე'] },
+], ALSO)
+const OWN_QS = talkQs([
+  ...DATA.QUESTIONS,
+  { ka: '', ru: 'Скажи: «я приготовил маме ужин»', answer: ['დედას', 'ვახშამი', 'მოვუმზადე'], traps: ['მოვამზადე', 'დედისთვის'] },
+], ALSO)
+export const TALK_QS = [...MID_QS, ...OWN_QS]
+export const TALK_RULES = talkRules(RULES, TALK_QS)
+const finalQs = (): TalkQ[] => [...OWN_QS]
 
 /** Сколько слов и фраз добавляет каждый урок в копилку (план, раздел 10.3: 34). */
 export const ADDS: number[] = [3, 3, 2, 3, 2, 2, 2, 3, 3, 0, 3, 3, 2, 0, 3]

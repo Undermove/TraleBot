@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 // @ts-ignore — тесты идут в Node, а типов Node в мини-аппе нет
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { checkModule, georgianOf } from '../../lessonkit/testkit'
+import { checkModule, georgianOf, checkTalk } from '../../lessonkit/testkit'
 import engine, { ADDS } from './engine'
 import { COMPOSED, DATA, PARTS } from './data'
 import { MECHANICS, RECALL } from './mechanics'
@@ -64,5 +64,11 @@ describe('plans-doctor', () => {
     expect(front).not.toContain('zurgi'); expect(back).toContain('zurgi')
     for (const p of ['tvali', 'kbili', 'qeli', 'mutseli']) { expect(front).toContain(p); expect(back).not.toContain(p) }
     for (const p of PARTS) expect([...front, ...back]).toContain(p)
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
   })
 })

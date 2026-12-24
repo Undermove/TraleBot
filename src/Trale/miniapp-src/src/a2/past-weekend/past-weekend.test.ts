@@ -1,6 +1,6 @@
 // Проверки модуля «Выходные»: план уроков, копилка, записи и главное — весь грузинский взят из таблицы материала.
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule } from '../../lessonkit/testkit'
+import { checkModule, checkTalk } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./past-weekend.css', () => ({}))
@@ -44,5 +44,11 @@ describe('past-weekend', () => {
   it('слова прошлых модулей в мультиках есть в их данных', () => {
     const city = Object.values(CITY).join('')
     for (const w of KNOWN) expect(city.includes(w), w).toBe(true)
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
   })
 })

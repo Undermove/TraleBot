@@ -2,7 +2,7 @@
 // Сюжет: Нино (она) и Бомбора (он) планируют выходные, а погода в Батуми капризная: «если пойдёт дождь — останемся дома».
 // Потом — что надо сделать (უნდა + форма «чтобы») и что можно (შეიძლება). Урок = день в календаре Нино.
 // Грузинский — копией из таблицы 17.7 плана и репозитория (material.json рядом); список и пометки — в data.ts.
-import { createKit } from '../../lessonkit'
+import { createKit, talkQs, talkRules } from '../../lessonkit'
 import type { EpisodeDef, Level, LessonFactory, Part, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
 import { META } from './meta'
 import { DATA } from './data'
@@ -252,7 +252,7 @@ const PLAN: LessonFactory[] = [
   // урок 10 — финал части II: игры, потом мини-разговор из трёх вопросов
   (ctx) => {
     kit.talkGame({
-      title: 'Надо', sub: ctx.sub, who: 'спрашивает, что тебе надо сделать', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, kbd: 'ka',
+      title: 'Надо', sub: ctx.sub, who: 'спрашивает, что тебе надо сделать', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: TALK_RULES, kbd: 'ka',
       pre: [
         { review: true, name: 'План дня: собери на слух', run: must({ rounds: 4, ask: 'must', build: true, ear: true }) },
         { name: 'Всё вместе', run: kit.mix([
@@ -262,11 +262,7 @@ const PLAN: LessonFactory[] = [
           recall.random(),
         ]) },
       ],
-      qs: kit.shuffle([
-        { ka: 'ხვალ?', q: 'завтра? что тебе надо?', audio: 'q_free', words: ['უნდა', 'ვიყიდო', 'ვიყიდე', 'ვიყიდი'] },
-        { ru: 'Скажи: «мне надо идти»', q: 'мне надо идти', words: ['უნდა', 'წავიდე', 'წავედი', 'წავალ'] },
-        { ru: 'Скажи: «мне надо отдохнуть»', q: 'мне надо отдохнуть', words: ['უნდა', 'დავისვენო', 'დავისვენე', 'დავისვენებ'] },
-      ] as TalkQ[]),
+      qs: kit.shuffle([...MID_QS]),
     })
   },
 
@@ -303,7 +299,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'Договоримся', sub: ctx.sub, who: 'договаривается про выходные и спрашивает вразнобой', qs: kit.shuffle(finalQs()), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: RULES,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: TALK_RULES,
     })
   },
 ]
@@ -315,15 +311,26 @@ const FINAL_PRE: Level[] = [
   { name: 'Пишу сам: договорись с Нино', run: S.writeLevel(WRITES.final) },
 ]
 const CAN = ['договорюсь «если…, то…»', 'скажу, что мне надо сделать', 'спрошу, можно ли', 'спрошу «можешь?» и отвечу «могу»']
-const OWN_QS: TalkQ[] = [
-  ...DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] })),
-  { ka: 'შეგიძლია მოხვიდე?', q: 'ты можешь прийти?', audio: 'p_can_come', words: ['შემიძლია', 'შეგიძლია', 'შეიძლება'] },
-  { ru: 'Скажи: «мне надо купить»', q: 'мне надо купить', words: ['უნდა', 'ვიყიდო', 'ვიყიდე', 'შეიძლება'] },
-  { ru: 'Спроси: «можно мне пойти?»', q: 'можно мне пойти?', words: ['შეიძლება', 'წავიდე', 'წავედი', 'უნდა'] },
-]
-function finalQs(): TalkQ[] {
-  return OWN_QS
+/* Вопросы разговоров: урок 10 и финал. Поправка за ловушку — trapCheck (lessonkit/traps.ts). */
+// верный ответ → что ещё можно ответить этими же плитками: за это не поправляем
+const ALSO: Record<string, string[]> = {
+  'ქოლგა წაიღე': ['ქოლგა იყიდე'],
+  'შემიძლია': ['შეიძლება'],
 }
+const MID_QS = talkQs([
+  { ka: 'ხვალ?', ru: 'завтра? что тебе надо?', audio: 'q_free', answer: ['უნდა', 'ვიყიდო'], traps: ['ვიყიდე', 'ვიყიდი'] },
+  { ka: '', ru: 'Скажи: «мне надо идти»', answer: ['უნდა', 'წავიდე'], traps: ['წავედი', 'წავალ'] },
+  { ka: '', ru: 'Скажи: «мне надо отдохнуть»', answer: ['უნდა', 'დავისვენო'], traps: ['დავისვენე', 'დავისვენებ'] },
+], ALSO)
+const OWN_QS = talkQs([
+  ...DATA.QUESTIONS,
+  { ka: 'შეგიძლია მოხვიდე?', ru: 'ты можешь прийти?', audio: 'p_can_come', answer: ['შემიძლია'], traps: ['შეგიძლია', 'შეიძლება'] },
+  { ka: '', ru: 'Скажи: «мне надо купить»', answer: ['უნდა', 'ვიყიდო'], traps: ['ვიყიდე', 'შეიძლება'] },
+  { ka: '', ru: 'Спроси: «можно мне пойти?»', answer: ['შეიძლება', 'წავიდე'], traps: ['წავედი', 'უნდა'] },
+], ALSO)
+export const TALK_QS = [...MID_QS, ...OWN_QS]
+export const TALK_RULES = talkRules({ ...RULES, ru: { ...RULES.ru, 'ვიყიდე': 'я купил', 'ვიყიდი': 'я куплю', 'წავედი': 'я пошёл', 'დავისვენე': 'я отдохнул', 'დავისვენებ': 'я отдохну' } }, TALK_QS)
+const finalQs = (): TalkQ[] => [...OWN_QS]
 
 /** Сколько слов и фраз добавляет каждый урок в копилку (план, раздел 11.3). */
 export const ADDS: number[] = [2, 1, 2, 2, 1, 3, 3, 3, 1, 0, 3, 2, 1, 0, 0]

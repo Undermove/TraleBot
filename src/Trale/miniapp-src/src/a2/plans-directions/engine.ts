@@ -347,7 +347,7 @@ const PLAN: LessonFactory[] = [
 interface MoveWord { ka: string; dir: keyof typeof DIRS; t: string; here?: boolean }
 const BY_KA = Object.fromEntries(Object.values(DATA.WORDS).filter((w) => w.dir).map((w) => [w.ka, w as unknown as MoveWord])) as Record<string, MoveWord | undefined>
 const T_RU: Record<string, string> = { now: 'сейчас', past: 'вчера', future: 'завтра', ask: 'просьба' }
-function reviewFinal(text: string): HTMLElement[] {
+export function reviewFinal(text: string): HTMLElement[] {
   const got = text.split('. ').map((s) => s.replace(/\.$/, '').split(/\s+/).filter(Boolean))
   let good = 0
   const cards = DATA.QUESTIONS.map((q, i) => {

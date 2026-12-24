@@ -1,7 +1,7 @@
 // Проверки модуля «Нравится»: план уроков, копилка, записи, истории, «Пишу сам», картинки и главное — весь грузинский
 // взят из таблицы материала (17.4 плана B1, material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkWriteOpts, checkTalk } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./like-taste.css', () => ({}))
@@ -94,5 +94,11 @@ describe('like-taste', () => {
     expect(text('ნინოს მომწონს')).toContain('მოსწონს')
     expect(text('ნინო მოსწონს')).toContain('ნინოს')
     expect(text('კატას თევზს მოსწონს')).toContain('თევზი')
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
   })
 })

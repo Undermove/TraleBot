@@ -1,7 +1,7 @@
 // Проверки модуля «Дорога»: план уроков, копилка, записи, истории, маршруты, «Пишу сам» и главное — весь грузинский
 // взят из таблицы материала (17.3 плана B1 с «Проверкой 20.12», material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkWriteOpts, checkTalk } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./before-road.css', () => ({}))
@@ -102,5 +102,11 @@ describe('before-road', () => {
       const cards = kit.review(o.rules.sample!.join('\n'), o.rules)
       expect(cards.map((c) => c.textContent).join(' ')).not.toMatch(/→|исправ/)
     }
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
   })
 })

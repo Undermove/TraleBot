@@ -1,7 +1,7 @@
 // Проверки модуля «Потому что и чтобы»: план уроков, копилка, записи, истории, «Пишу сам», цепочки и главное — весь
 // грузинский взят из таблицы материала (17.9 плана B1 с «Проверкой 20.12», material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkWriteOpts, checkTalk } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./if-why.css', () => ({}))
@@ -114,5 +114,11 @@ describe('if-why', () => {
     expect(txt('ხვალ ქალაქში წავალ რომ ქურთუკი ვიყიდი')).toContain('<ins>ვიყიდო</ins>')
     expect(txt('ხვალ ქალაქში წავალ')).not.toContain('<ins>')
     expect(txt('ფანჯარა გავაღე იმიტომ მცხელა')).toContain('<ins>რომ</ins>')
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
   })
 })
