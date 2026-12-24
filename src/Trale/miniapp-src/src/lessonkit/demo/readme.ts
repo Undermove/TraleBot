@@ -1,7 +1,8 @@
 // Примеры из README.md одним файлом: их компилирует tsc, а lessonkit.test.tsx сверяет, что каждый блок кода
 // памятки слово в слово стоит здесь. Правишь пример в README — правь и тут.
-import { createKit } from '..'
-import type { EpisodeDef, Kit, LessonFactory, Mechanic, Part, SortCard } from '..'
+import { createKit, questionRu, trapCheck } from '..'
+import type { EpisodeDef, Kit, LessonFactory, Mechanic, Part, ReviewRules, SortCard } from '..'
+import { DATA as PAST } from '../../a2/past-yesterday/data'
 import { DATA } from './data'
 
 const kit = createKit({ module: 'lk-demo', name: 'Демо', words: DATA.WORDS })
@@ -63,3 +64,17 @@ const PLAN: LessonFactory[] = [
 ]
 export default kit.module({ acts: ['Демо'], plan: PLAN, adds: [2] })
 // [/урок]
+
+// вопрос прошлого модуля, который Нино вспоминает в финале, и перевод его слов
+const OLD_QS = PAST.QUESTIONS.filter((q) => q.audio === 'ra_iqide')
+const OLD_RU: Record<string, string[]> = { ra_iqide: ['хлеб', 'я купил', 'хлеб', 'я покупаю', 'он купил'] }
+const RULES: ReviewRules = { ru: {}, verbs: OLD_QS.flatMap((q) => q.answer.slice(-1)) }
+// [разговор]
+const TALK_QS = [...DATA.QUESTIONS, ...OLD_QS] // все вопросы разговора, вместе с чужими
+const FINE: string[] = [] // ловушки, с которыми ответ тоже верный
+export const TALK_RULES: ReviewRules = {
+  ...RULES, // правила «Пишу сам»: туда проверку не ставь, там свободная тема
+  ru: { ...questionRu(OLD_QS, OLD_RU), ...RULES.ru },
+  checks: [...(RULES.checks ?? []), trapCheck(TALK_QS, { fine: FINE })],
+}
+// [/разговор]

@@ -240,7 +240,7 @@ describe('памятка строителю', () => {
     const readme: string = readFileSync('src/lessonkit/README.md', 'utf8')
     const code: string = readFileSync('src/lessonkit/demo/readme.ts', 'utf8')
     const blocks = [...readme.matchAll(/```ts\n([\s\S]*?)```/g)].map((m) => m[1].trim())
-    expect(blocks.length).toBe(3)
+    expect(blocks.length).toBe(4)
     for (const b of blocks) expect(code.includes(b), b.slice(0, 60)).toBe(true)
   })
 })
