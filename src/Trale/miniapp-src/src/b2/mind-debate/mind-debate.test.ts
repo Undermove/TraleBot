@@ -24,15 +24,8 @@ describe('mind-debate', () => {
     const { default: engine, ADDS } = await import('./engine')
     const { DATA } = await import('./data')
     const r = checkModule(engine, DATA, { adds: ADDS, material: rows, hasClip: (d, id) => FILES.includes(`/public/audio/${d}/${id}.m4a`) })
-    // соседние модули B2 строятся параллельно: пока механики соседа нет в сборке, в разминке — запасной шаг
-    const need: Record<number, [() => Promise<{ MECHANICS: Record<string, unknown> }>, string][]> = {
-      1: [[() => import('../mind-agree/mechanics'), 'ropeLevel']], 8: [[() => import('../mind-agree/mechanics'), 'coolLevel']],
-      3: [[() => import('../mind-should/mechanics'), 'platformLevel']], 9: [[() => import('../mind-should/mechanics'), 'rewindLevel']],
-      12: [[() => import('../real-which/mechanics'), 'lineupLevel']], 13: [[() => import('../say-told/mechanics'), 'gossipLevel'], [() => import('../mind-should/mechanics'), 'rewindLevel']],
-    }
-    const waiting = new Set<number>()
-    for (const [n, list] of Object.entries(need)) for (const [load, name] of list) if (!(await load()).MECHANICS[name]) waiting.add(+n)
-    expect(r.problems.filter((p) => { const m = /^урок (\d+): запасные шаги/.exec(p); return !(m && waiting.has(+m[1])) })).toEqual([])
+    // разминки соседей — настоящие: ни одного запасного шага
+    expect(r.problems).toEqual([])
     expect(r.lessons).toHaveLength(15)
   })
 
@@ -196,19 +189,13 @@ describe('mind-debate', () => {
     expect(txt('თურმე თევზი მაცივარში ყოფილა')).not.toMatch(/<ins>/)
   })
 
-  it('разговоры: верный ответ — «Всё верно», каждая ловушка поправляется, у каждого слова есть перевод', async () => {
-    const { TALK_RULES, TALKS } = await import('./engine')
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод; условие вопроса видно сразу', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { DATA } = await import('./data')
     const { createKit } = await import('../../lessonkit')
-    const kit = createKit({ module: 'it-test', words: {} })
-    expect(TALKS).toHaveLength(8)
-    expect(checkTalk(kit.review, TALK_RULES, TALKS)).toEqual([])
-    // ловушка не вместо слова, а в придачу — и две сразу: «Всё верно» тоже нельзя
-    const card = (w: string[]) => kit.review(w.join(' '), TALK_RULES)[1]!
-    const bad: string[] = []
-    for (const q of TALKS) {
-      for (const t of q.traps) if (card([...q.answer, t]).classList.contains('ok')) bad.push(`${t} лишнее: ${q.answer.join(' ')}`)
-      if (q.traps.length > 1 && q.answer.length > 3 && card([...q.answer.slice(2), ...q.traps]).classList.contains('ok')) bad.push(`две ловушки: ${q.answer.join(' ')}`)
-    }
-    expect(bad).toEqual([])
+    const { review } = createKit({ module: 'talk-test', words: {} })
+    expect(TALK_QS).toHaveLength(8)
+    expect(checkTalk(review, TALK_RULES, TALK_QS)).toEqual([])
+    for (const q of DATA.QUESTIONS) { const t = TALK_QS.find((x) => x.audio === q.audio)!; expect(t.q, q.ru).not.toMatch(/[()]/); expect(t.note, q.ru).toBeTruthy() }
   })
 })
