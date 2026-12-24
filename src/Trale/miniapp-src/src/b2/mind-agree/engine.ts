@@ -4,8 +4,9 @@
 // завалили добавкой (coolLevel). Гирлянда над двором разгорается от урока к уроку. Правила без терминов: «сначала
 // согласись, потом скажи своё», «одно слово впереди — и чайник не свистит», «что предпочитаю + მირჩევნია».
 // Грузинский — копией из таблицы 1.11 плана (material.json рядом).
-import { createKit } from '../../lessonkit'
-import type { EpisodeDef, Level, LessonFactory, Part, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
+import { createKit, questionRu, trapCheck } from '../../lessonkit'
+import type { EpisodeDef, Level, LessonFactory, Part, ReviewRules, SortCard, Step, TalkQ, TrapQuestion, WriteOpts } from '../../lessonkit'
+import type { QuestionData } from '../../lessonkit/data'
 import { META } from './meta'
 import { DATA } from './data'
 import { ART } from './art'
@@ -122,6 +123,29 @@ const RULES: ReviewRules = {
   ],
 }
 const rules = (sample: string[]): ReviewRules => ({ ...RULES, sample })
+/* ═════════ Разговоры: вопросы урока 5 и финала ═════════ */
+const MID_QS: QuestionData[] = [
+  { ka: 'ზღვა თუ მთა?', ru: 'море или горы?', audio: 'q_sea', answer: ['ჩემი', 'აზრით,', 'ზღვა', 'უკეთესია'], traps: ['მთაში', 'მაგრამ'] },
+  { ka: 'კატა თუ ძაღლი?', ru: 'кошка или собака?', audio: 'q_cat', answer: ['ჩემი', 'აზრით,', 'ძაღლი', 'უფრო', 'ერთგულია'], traps: ['კატა', 'ჭკვიანია'] },
+  { ka: 'აქ ძალიან ცხელა', ru: 'здесь очень жарко (ты тоже так думаешь)', audio: 'l_hot', answer: ['სრულიად', 'გეთანხმები'], traps: ['არ', 'მაგრამ'] },
+]
+/** Разбор видит слова без запятых — и вопросы проверяем в таком же виде. */
+const cut = (a: string[] = []) => a.map((w) => w.replace(/,/g, ''))
+export const TALK_QS: (TrapQuestion & QuestionData)[] = [...MID_QS, ...DATA.QUESTIONS].map((q) => ({ ...q, answer: cut(q.answer), traps: cut(q.traps) }))
+// это спор о вкусах: «в горах лучше», «кошка вернее», «собака умнее», «предпочитаю кофе» — такие же верные ответы
+export const FINE = ['მთაში', 'კატა', 'ჭკვიანია', 'ყავა']
+/** Переводы слов, которых нет в «Пишу сам», по порядку: слова ответа, потом ловушки. */
+const TALK_RU: Record<string, string[]> = {
+  q_tea: ['чай', 'предпочитаю', 'кофе', 'наоборот'],
+  l_idea: ['не', 'я (есть)', 'уверен', 'думаю', 'прав'],
+  q_where: ['в ресторан', 'пойдём', 'ресторан', 'прав'],
+}
+export const TALK_RULES: ReviewRules = { ...RULES, ru: { ...questionRu(TALK_QS, TALK_RU), ...RULES.ru }, verbs: [...VERBS, ...TALK_QS.map((q) => q.answer[q.answer.length - 1])], checks: [...RULES.checks!, trapCheck(TALK_QS, { fine: FINE })] }
+/** Условие вопроса (в скобках перевода) видно сразу: по нему и поправляем. */
+export const askQ = (q: QuestionData): TalkQ => {
+  const [, ask, note] = /^(.*?)\s*\((.+)\)$/.exec(q.ru) ?? [, q.ru, '']
+  return { ka: q.ka, q: ask!, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])], ...(note ? { note: note[0].toUpperCase() + note.slice(1) } : {}) }
+}
 const YES = ['მართალია', 'მართალი', 'მესმის', 'გეთანხმები']
 // образцы — без запятых: на клавиатуре набора их нет, разбор их и не требует
 const said = (k: string) => ({ ka: DATA.PHRASES[k].ka, ru: ruOf(k), a: k })
@@ -157,8 +181,6 @@ const write = (o: WriteOpts): Step => styled('ma-wr', 'writeLevel', S.writeLevel
 /* ═════════ Уроки: три части по пять ═════════ */
 const EARLY = ['sea', 'cat', 'khink', 'bus']
 const COOL6 = ['fish_no', 'fish_yes', 'hot', 'soup_ok'], COOL7 = [...COOL6, 'sleep', 'bus'], COOL8 = [...COOL7, 'ice', 'talk', 'rest']
-const QA = Object.fromEntries(DATA.QUESTIONS.map((q) => [q.audio, q])) as Record<string, (typeof DATA.QUESTIONS)[number]>
-const talkQ = (k: string): TalkQ => { const q = QA[k]; return { ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] } }
 
 const PLAN: LessonFactory[] = [
   // ── Часть I. Согласен, но… ──
@@ -196,18 +218,14 @@ const PLAN: LessonFactory[] = [
 
   (ctx) => {
     kit.talkGame({
-      title: 'Большой канат', sub: ctx.sub, who: 'судит спор', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, kbd: 'ka',
+      title: 'Большой канат', sub: ctx.sub, who: 'судит спор', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: TALK_RULES, kbd: 'ka',
       pre: [
         { review: true, name: 'Вспомни', run: recall.random() },
         { name: 'Канат на слух', run: rope({ rounds: 4, mode: 'ear', twist: true, hint: true }) },
         { name: 'История «Море или горы»', run: S.storyListen(STORY.seamount, 2, STORY_QS.seamount[2]!) },
         { name: 'Канат: у кота помощники', run: rope({ rounds: 4, mode: 'double' }) },
       ],
-      qs: [
-        { ka: 'ზღვა თუ მთა?', q: 'море или горы?', audio: 'q_sea', words: ['ჩემი აზრით,', 'მთაში', 'ზღვა', 'უკეთესია', 'მაგრამ'] },
-        { ka: 'კატა თუ ძაღლი?', q: 'кошка или собака?', audio: 'q_cat', words: ['ჩემი აზრით,', 'ძაღლი', 'კატა', 'უფრო', 'ერთგულია', 'ჭკვიანია'] },
-        { ka: 'აქ ძალიან ცხელა', q: 'здесь очень жарко (ты тоже так думаешь)', audio: 'l_hot', words: ['სრულიად', 'გეთანხმები', 'არ', 'მაგრამ'] },
-      ],
+      qs: MID_QS.map(askQ),
     })
   },
 
@@ -286,8 +304,8 @@ const PLAN: LessonFactory[] = [
   // ── Урок 15. Финал: канат на слух и с помощниками, гости подряд, история, своё мнение, потом кот спрашивает вразнобой ──
   (ctx) => {
     kit.talkGame({
-      title: 'Большой стол', sub: ctx.sub, who: 'спрашивает, что ты думаешь', qs: kit.shuffle(DATA.QUESTIONS.map((q) => talkQ(q.audio!))), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE(), can: CAN, rules: RULES,
+      title: 'Большой стол', sub: ctx.sub, who: 'спрашивает, что ты думаешь', qs: kit.shuffle(DATA.QUESTIONS.map(askQ)), ka: true, kbd: 'ka',
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE(), can: CAN, rules: TALK_RULES,
     })
   },
 ]

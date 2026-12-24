@@ -15,6 +15,7 @@ for (const size of VIEWPORTS) {
       await mockGameApi(page, ID, TITLE, 15)
       const r = await playLessonFit(page, ID, n, { size, timeoutMs: 360_000 })
       expect(r.steps).toBeGreaterThanOrEqual(4)
+      expect(r.fallbacks).toBe(0)
       await expect(page.locator('#level-next')).toBeInViewport()
       const said: string[] = await page.evaluate(() => (window as any).__lkSaid)
       expect(said.some((u) => u.startsWith('/audio/mind-agree/'))).toBe(true)

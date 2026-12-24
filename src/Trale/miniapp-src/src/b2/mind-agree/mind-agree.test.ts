@@ -1,7 +1,7 @@
 // Проверки модуля «Согласен, но…»: план уроков, копилка, записи, истории, «Пишу сам», раунды двух игр и главное — весь
 // грузинский взят из таблицы материала (step-3, раздел 1.11; снимок — material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkTalk, checkWriteOpts } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./mind-agree.css', () => ({}))
@@ -113,5 +113,16 @@ describe('mind-agree', () => {
     expect(html('კატა უფრო ჭკვიანია')).toContain('ვიდრე')
     expect(html('შენ ცდები')).toContain('Можно мягче')
     expect(html('შენ ცდები')).not.toContain('<ins>')
+  })
+
+  it('разговоры: верный ответ принят, ловушки поправлены, другой вкус — не ошибка; условие вопроса видно сразу', async () => {
+    const { FINE, TALK_QS, TALK_RULES, askQ } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    const review = createKit({ module: 'ma-talk', words: {} }).review
+    expect(TALK_QS).toHaveLength(9)
+    expect(checkTalk(review, TALK_RULES, TALK_QS, { fine: FINE })).toEqual([])
+    // свой вкус — «Всё верно», а не только «не поправлено»
+    for (const s of ['ჩემი აზრით მთაში უკეთესია', 'ჩემი აზრით კატა უფრო ერთგულია', 'ჩემი აზრით ძაღლი უფრო ჭკვიანია', 'ჩემი აზრით კატა უფრო ჭკვიანია', 'ყავა მირჩევნია']) expect(review(s, TALK_RULES)[1].className, s).toContain('ok')
+    for (const q of TALK_QS) { const t = askQ(q); expect(t.q, q.ru).not.toMatch(/[()]/); expect(!!t.note, q.ru).toBe(q.ru.includes('(')) }
   })
 })
