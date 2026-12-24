@@ -221,7 +221,7 @@ const spare = (keys: string[]) => S.bubbleRounds({ pool: keys, n: 3, rounds: 3, 
 const WARM = {
   scratch: () => recall.use('say-never.scratchLevel', { places: 3, treasures: 1, mode: 'geo' }, recall.random({ n: 1 })),
   never: () => recall.use('say-never.neverLevel', { rounds: 1, seats: 4, mode: 'pour' }, recall.random({ n: 1 })),
-  torch: () => recall.use('say-turns-out.torchLevel', { rounds: 1, mode: 'find', traps: 3 }, spare(['mshiao', 'mindao', 'mcivao', 'movalo', 'iqideo'])),
+  torch: () => recall.use('say-turns-out.torchLevel', { rounds: 1, mode: 'find', traps: 3, cases: ['cheese_cat', 'milk_cat', 'fish_cat', 'cake_gran'] }, spare(['mshiao', 'mindao', 'mcivao', 'movalo', 'iqideo'])),
   camera: () => recall.use('say-turns-out.cameraLevel', { rounds: 2, mode: 'stick' }, spare(['mitkhra', 'mkitkha', 'ambobs', 'ambobent', 'mova'])),
 }
 

@@ -16,7 +16,7 @@ export const MODULE_ICONS: Record<string, string> = {
   'before-child': 'ბ', 'before-suddenly': 'უ', 'before-road': 'გ', 'like-taste': 'მ', 'like-feel': 'რ', 'like-gift': 'ვ',
   'if-then': 'თ', 'if-dream': 'ნ', 'if-why': 'რ',
   // модули B2 — так же
-  'say-turns-out': 'თ', 'say-never': 'ა', 'say-told': 'მ', 'real-which': 'რ', 'real-signs': 'დ', 'real-news': 'ა', 'mind-agree': 'გ', 'mind-should': 'უ', 'mind-debate': 'კ',
+  'say-turns-out': 'თ', 'say-never': 'ა', 'say-told': 'რ', 'real-which': 'რ', 'real-signs': 'დ', 'real-news': 'ა', 'mind-agree': 'გ', 'mind-should': 'უ', 'mind-debate': 'კ',
 }
 
 export const MODULE_GEO: Record<string, string> = {
