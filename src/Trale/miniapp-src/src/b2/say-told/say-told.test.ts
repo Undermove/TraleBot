@@ -1,7 +1,7 @@
 // Проверки модуля «Он сказал, что…»: план уроков, копилка, записи, истории, «Пишу сам», раунды двух игр, главное правило модуля
 // (с хвостиком слова не меняются, после რომ «я» становится «он») и весь грузинский — из таблицы материала (material.json).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkTalk, checkWriteOpts } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./say-told.css', () => ({}))
@@ -23,8 +23,7 @@ describe('say-told', () => {
   it('план уроков, копилка, записи, материал', async () => {
     const { default: engine, ADDS } = await import('./engine')
     const { DATA } = await import('./data')
-    // запасные разминки — пока say-never и say-turns-out не в main
-    const r = checkModule(engine, DATA, { adds: ADDS, allowFallback: true, hasClip: (d, id) => CLIPS.includes(`/public/audio/${d}/${id}.m4a`) })
+    const r = checkModule(engine, DATA, { adds: ADDS, hasClip: (d, id) => CLIPS.includes(`/public/audio/${d}/${id}.m4a`) })
     expect(r.problems).toEqual([])
     expect(r.lessons).toHaveLength(15)
   }, 30_000)
@@ -41,7 +40,7 @@ describe('say-told', () => {
   it('весь грузинский в файлах модуля — из material.json', () => {
     // куски разборов и чек-листов: конец слова, слитное написание хвостика (на клавиатуре нет чёрточки), буквы для мультиков, ловушка финала
     const glued = new Set([...words].flatMap((w) => [`${w}თქო`, `${w}მეთქი`, `${w}ო`]))
-    const parts = new Set(['აო', 'ლო', 'ეო', 'იო', 'რო', 'მ', 'ლ', 'კ', 'ვთქვი', 'არის', 'შიაო', 'ვარო', 'ბებიას', 'ბებიამ', 'იყიდა', 'ა', 'ჿ'])
+    const parts = new Set(['აო', 'ლო', 'ეო', 'იო', 'რო', 'მ', 'ლ', 'კ', 'ვთქვი', 'არის', 'შიაო', 'ვარო', 'ბებიას', 'ბებიამ', 'იყიდა', 'ვნახე', 'ა', 'ჿ'])
     const bad: string[] = []
     for (const [f, src] of Object.entries(SRC)) for (const w of src.match(KA) ?? []) if (!words.has(w) && !glued.has(w) && !parts.has(w) && ![...words].some((x) => x === w + 'ო')) bad.push(`${f}: ${w}`)
     expect([...new Set(bad)]).toEqual([])
@@ -187,5 +186,29 @@ describe('say-told', () => {
     expect(html('ნინომ თქვა რომ მოვალო')).toContain('вместе не бывают')
     expect(html('კატამ თქვა მშია')).toContain('<ins>ო</ins>')
     expect(html('კატამ თქვა მშიაო')).not.toContain('<ins>')
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена — и в своих вопросах, и в чужих', async () => {
+    const { FINE, TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    const k = createKit({ module: 'sd-talk', words: {} })
+    expect(TALK_QS).toHaveLength(15)
+    expect(checkTalk(k.review, TALK_RULES, TALK_QS, { fine: FINE })).toEqual([])
+    const html = (s: string) => k.review(s, TALK_RULES)[1]!.innerHTML
+    expect(html('ნინომ თქვა, რომ ხვალ მოვალო')).toMatch(/<ins>მოვა<[^]*вместе не бывают/)
+    expect(html('ბებიამ მითხრა, პური იყიდა')).toMatch(/<ins>იყიდეო<[^]*как есть/)
+    expect(html('ბებიამ მითხრა, პური იყიდა')).not.toContain('<ins>ო</ins>')
+    // «потому что мне холодно» — не пересказ: нужно «жарко», а не «он»
+    expect(html('იმიტომ, რომ მცივა')).toMatch(/<ins>მცხელა/)
+    expect(html('იმიტომ, რომ მცივა')).not.toContain('სცივა')
+    // слово в слово без რომ — тоже грамотный ответ
+    expect(html('ნინომ თქვა, ხვალ მოვალო')).toContain('Всё верно')
+  })
+
+  it('разговоры: условие вопроса видно сразу, а не только в переводе', async () => {
+    const { DATA } = await import('./data')
+    const { askQ } = await import('./engine')
+    const { DATA: WHY } = await import('../../b1/if-why/data')
+    for (const q of [...DATA.QUESTIONS, ...WHY.QUESTIONS]) { const t = askQ(q); expect(t.note, q.ru).toBeTruthy(); expect(t.q, q.ru).not.toMatch(/[()]/) }
   })
 })

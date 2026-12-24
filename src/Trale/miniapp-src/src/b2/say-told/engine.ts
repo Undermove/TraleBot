@@ -4,10 +4,11 @@
 // дворе прибавляются от урока к уроку. Правила без терминов: «-ო — это не я, это он сказал, слова не трогаем»,
 // «после რომ „я“ становится „он“», «мои слова понесёшь ты — -თქო», «повторяю свои слова сам — -მეთქი».
 // Грузинский — копией из таблицы 3.11 плана (material.json рядом).
-import { createKit } from '../../lessonkit'
-import type { EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
+import { createKit, questionRu, trapCheck } from '../../lessonkit'
+import type { EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, TrapQuestion, WriteOpts } from '../../lessonkit'
 import { DATA as WHY } from '../../b1/if-why/data'
 import { DATA as NEVER } from '../say-never/data'
+import type { QuestionData } from '../../lessonkit/data'
 import { META } from './meta'
 import { DATA } from './data'
 import { ART } from './art'
@@ -148,8 +149,8 @@ const LETTER_QS: [string, boolean][] = [['Бабушка зовёт вечеро
 
 /* ═════════ «Пишу сам» и разбор ═════════ */
 const RU: Record<string, string> = {
-  'კატამ': 'кот', 'ნინომ': 'Нино', 'ბებიამ': 'бабушка', 'ბომბორამ': 'Бомбора', 'თქვა': 'сказал', 'მითხრა': 'сказал мне', 'მკითხა': 'спросил меня', 'ამბობს': 'говорит', 'ამბობენ': 'говорят', 'რომ': 'что',
-  'მშიაო': '«я голоден», мол', 'მცივაო': '«мне холодно», мол', 'მოვალო': '«приду», мол', 'მინდაო': '«хочу», мол', 'იყიდეო': '«купи», мол', 'მოდიო': '«приходи», мол', 'ხარო': '«ты…», мол', 'ვარო': '«я…», мол', 'ვიციო': '«знаю», мол', 'გელოდებიო': '«жду тебя», мол', 'მაგვიანდებაო': '«опаздываю», мол', 'დამირეკეო': '«позвони», мол', 'დამეხმარეო': '«помоги», мол', 'დახურეო': '«закрой», мол', 'გააღეო': '«открой», мол',
+  'კატამ': 'кот', 'ნინომ': 'Нино', 'ბებიამ': 'бабушка', 'ბომბორამ': 'Бомбора', 'თქვა': 'сказал(а)', 'მითხრა': 'сказал(а) мне', 'მკითხა': 'спросил(а) меня', 'ამბობს': 'говорит', 'ამბობენ': 'говорят', 'რომ': 'что',
+  'მშიაო': '«я голоден», мол', 'მცივაო': '«мне холодно», мол', 'მოვალო': '«приду», мол', 'მინდაო': '«хочу», мол', 'იყიდეო': '«купи», мол', 'მოდიო': '«приходи», мол', 'ხარო': '«ты», мол', 'ვარო': '«я», мол', 'ვიციო': '«знаю», мол', 'გელოდებიო': '«жду тебя», мол', 'მაგვიანდებაო': '«опаздываю», мол', 'დამირეკეო': '«позвони», мол', 'დამეხმარეო': '«помоги», мол', 'დახურეო': '«закрой», мол', 'გააღეო': '«открой», мол',
   'შია': 'он голоден', 'სცივა': 'ему холодно', 'უნდა': 'он хочет', 'მოვა': 'он придёт', 'სახლშია': 'он дома', 'იცის': 'он знает', 'მიდის': 'он едет', 'იქნება': 'будет', 'არ': 'не', 'თევზი': 'рыба', 'ხაჭაპური': 'хачапури', 'პური': 'хлеб', 'კარი': 'дверь', 'ხვალ': 'завтра', 'მალე': 'скоро', 'ახლა': 'сейчас', 'საღამოს': 'вечером', 'სახლში': 'дома', 'სად': 'где', 'როგორ': 'как', 'წვიმა': 'дождь', 'ბათუმში': 'в Батуми', 'ნინო': 'Нино',
   'ნინოს': 'Нино (кому)', 'ბებიას': 'бабушке', 'უთხარი': 'скажи ему', 'ვუთხარი': 'я сказал ему', 'გითხარი': 'я сказал тебе', 'ხომ': 'ведь', 'მაგვიანდება-თქო': '«опаздываю», мол', 'მოვალ-თქო': '«приду», мол', 'გელოდები-თქო': '«жду тебя», мол', 'მიყვარხარ-თქო': '«люблю тебя», мол', 'მინდა-მეთქი': '«хочу», мол', 'მოვალ-მეთქი': '«приду», мол', 'არა-მეთქი': '«нет», мол',
   'მაგვიანდებათქო': '«опаздываю», мол', 'მოვალთქო': '«приду», мол', 'გელოდებითქო': '«жду тебя», мол', 'მიყვარხართქო': '«люблю тебя», мол', 'მინდამეთქი': '«хочу», мол', 'მოვალმეთქი': '«приду», мол', 'არამეთქი': '«нет», мол',
@@ -159,6 +160,8 @@ const VERBS = ['თქვა', 'მითხრა', 'მკითხა', 'ა�
 /** «Я» после რომ → «он»: самая частая ошибка пересказа. */
 const TO_HE: Record<string, string> = { 'მშია': 'შია', 'მცივა': 'სცივა', 'მინდა': 'უნდა', 'მოვალ': 'მოვა', 'ვიცი': 'იცის', 'ვარ': 'არის' }
 const TAILED = /(თქო|მეთქი|ო)$/, isTailed = (w: string) => TAILED.test(w) && !['რომ'].includes(w)
+/** Где в пересказе რომ: «сказал, что…». В «потому что» и «чтобы» до него нет «сказал» — там правила пересказа молчат. */
+const saidThat = (words: string[]) => { const i = words.indexOf('რომ'); return words.slice(0, i < 0 ? 0 : i).some((w) => VERBS.includes(w)) ? i : -1 }
 const RULES: ReviewRules = {
   verbs: VERBS, ru: RU, soft: true,
   verbsHint: `Не хватает «сказал»: ${ka('თქვა')}, ${ka('მითხრა')}, ${ka('უთხარი')}…`,
@@ -168,25 +171,64 @@ const RULES: ReviewRules = {
     // хвостик клеится к словам говорящего, а не к «он голоден»
     (words, out, fixes, topics) => {
       const j = words.indexOf('შიაო'); if (j < 0) return
-      out[j] = '<del>შიაო</del> <ins>მშიაო</ins>'; fixes.push(`Хвостик — к его словам как есть: ${ka('მშია')} + ${ka('ო')}`); topics.add('tail')
+      out[j] = '<s>შიაო</s> <ins>მშიაო</ins>'; fixes.push(`Хвостик — к его словам как есть: ${ka('მშია')} + ${ka('ო')}`); topics.add('tail')
     },
     // რომ и хвостик вместе не бывают
     (words, out, fixes, topics) => {
-      const i = words.indexOf('რომ'); if (i < 0) return
+      const i = saidThat(words); if (i < 0) return
       const j = words.findIndex((w, n) => n > i && isTailed(w)); if (j < 0) return
-      out[j] = `<del>${words[j]}</del>`; fixes.push(`${ka('რომ')} и хвостик вместе не бывают: выбери одно`); topics.add('rom')
+      const he = TO_HE[words[j].replace(/ო$/, '')]
+      out[j] = `<s>${words[j]}</s>${he ? ` <ins>${he}</ins>` : ''}`; fixes.push(`${ka('რომ')} и хвостик вместе не бывают: выбери одно`); topics.add('rom')
     },
     // после რომ «я» становится «он»
     (words, out, fixes, topics) => {
-      const i = words.indexOf('რომ'); if (i < 0) return
-      words.forEach((w, n) => { if (n > i && TO_HE[w]) { out[n] = `<del>${w}</del> <ins>${TO_HE[w]}</ins>`; fixes.push(`После ${ka('რომ')} — «он», а не «я»: ${ka(TO_HE[w])}`); topics.add('rom') } })
+      const i = saidThat(words); if (i < 0) return
+      words.forEach((w, n) => { if (n > i && TO_HE[w]) { out[n] = `<s>${w}</s> <ins>${TO_HE[w]}</ins>`; fixes.push(`После ${ka('რომ')} — «он», а не «я»: ${ka(TO_HE[w])}`); topics.add('rom') } })
     },
     // чужие слова без хвостика и без რომ
     (words, out, fixes, topics) => {
+      if (fixes.length) return
       const i = words.findIndex((w) => ['თქვა', 'მითხრა', 'მკითხა'].includes(w))
       if (i < 0 || words.includes('რომ') || i === words.length - 1 || words.slice(i + 1).some(isTailed)) return
       out[words.length - 1] += '<ins>ო</ins>'; fixes.push(`Чужие слова — с хвостиком ${ka('-ო')}, иначе решат, что это ты`); topics.add('tail')
     },
+  ],
+}
+/* ═════════ Разговоры (10, 15): свои вопросы и по одному из «Ни разу не был» и «Потому что» ═════════ */
+/** Переводы слов чужих вопросов по порядку: слова ответа, потом ловушки. */
+const NEVER_RU: Record<string, string[]> = {
+  q_ever: ['в Сванети', 'никогда', 'я бывал', 'ты бывал', 'он, оказывается, был', 'я был'],
+  q_khink: ['хинкали', 'никогда', 'я ел', 'ты ел', 'он ел', 'я съел'],
+  q_sea: ['много раз', 'я видел', 'ты видел', 'он видел', 'я увидел'],
+  q_kub: ['ещё', 'не', 'я пробовал', 'ты пробовал', 'я бывал'],
+  q_where: ['в Тбилиси', 'много раз', 'я бывал', 'ты бывал', 'ни разу'],
+}
+// у двух вопросов «Почему?» одна запись, поэтому здесь порядок вопросов, а не ключ
+const WHY_RU = [
+  ['потому', 'что', 'мне жарко', 'поэтому', 'мне холодно'],
+  ['чтобы', 'с грузинами', 'поговорить', 'поэтому', 'выучить'],
+  ['эта', 'дверь', 'заперта', 'умный', 'ты (есть)'],
+  ['куртку', 'надень', 'окно', 'я открыл'],
+]
+const OLD_QS = [...NEVER.QUESTIONS, ...WHY.QUESTIONS]
+/** Разбор видит слова без запятых — и вопросы проверяем в таком же виде. */
+const bareQ = (q: TrapQuestion): TrapQuestion => { const cut = (a: string[] = []) => a.flatMap((w) => w.split(/[\s,]+/).filter(Boolean)); return { ka: q.ka, answer: cut(q.answer), traps: cut(q.traps) } }
+export const TALK_QS = [...DATA.QUESTIONS, ...OLD_QS].map(bareQ)
+// «много раз увидел» тоже говорят (так же решено в «Ни разу не был»)
+export const FINE = ['ვნახე']
+const bareRu = (ru: Record<string, string>) => Object.fromEntries(Object.entries(ru).map(([w, t]) => [w.replace(/,/g, ''), t]))
+export const TALK_RULES: ReviewRules = {
+  ...RULES,
+  ru: { ...bareRu(Object.assign({}, questionRu(NEVER.QUESTIONS, NEVER_RU), ...WHY.QUESTIONS.map((q, i) => questionRu([q], { [q.audio!]: WHY_RU[i] })))), 'ვთქვი': 'я сказал', 'შიაო': '«он голоден», мол', 'გითხრა': 'сказал тебе', 'იყიდა': 'он купил', 'არაო': '«нет», мол', ...RU },
+  verbs: [...VERBS, ...OLD_QS.flatMap((q) => q.answer.slice(-1))],
+  verbsHint: 'Не хватает главного слова — посмотри ещё раз на вопрос.',
+  checks: [
+    // «купил» вместо «купи»: один хвостик тут не поможет
+    (words, out, fixes, topics) => {
+      const j = words.indexOf('იყიდა'); if (j < 1 || words.includes('იყიდეო')) return
+      out[j] = '<s>იყიდა</s> <ins>იყიდეო</ins>'; fixes.push(`Бабушка просила «купи» — её слова как есть: ${ka('იყიდეო')}`); topics.add('tail')
+    },
+    ...RULES.checks!, trapCheck(TALK_QS, { fine: FINE }),
   ],
 }
 const rules = (sample: string[]): ReviewRules => ({ ...RULES, sample })
@@ -216,7 +258,7 @@ export const WRITES: Record<string, WriteOpts> = {
   },
 }
 
-/* ═════════ Разминки на механиках соседей: пока их нет в сборке — запасной шаг на знакомом материале ═════════ */
+/* ═════════ Разминки на механиках соседей; запасной шаг — если чужая механика не загрузилась ═════════ */
 const spare = (keys: string[]) => S.bubbleRounds({ pool: keys, n: 3, rounds: 3, listen: true, hint: false })
 const WARM = {
   scratch: () => recall.use('say-never.scratchLevel', { places: 3, treasures: 1, mode: 'geo' }, recall.random({ n: 1 })),
@@ -226,7 +268,12 @@ const WARM = {
 }
 
 /* ═════════ Уроки: три части по пять ═════════ */
-const talkQ = (k: string): TalkQ => { const q = DATA.QUESTIONS.find((x) => x.audio === k)!; return { ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] } }
+/** Условие вопроса (в скобках перевода) видно сразу: на голое «Почему?» и «мне холодно» — честный ответ, а поправим мы его по условию. */
+export const askQ = (q: QuestionData, audio = q.audio): TalkQ => {
+  const [, ask, why] = /^(.*?)\s*\((.+)\)\??$/.exec(q.ru) ?? [, q.ru, q.audio === 'martla' ? 'кот опять у торта: ты же говорил — нет' : '']
+  return { ka: q.ka, q: ask!, audio, words: [...q.answer, ...(q.traps ?? [])], ...(why ? { note: why[0].toUpperCase() + why.slice(1) } : {}) }
+}
+const talkQ = (k: string): TalkQ => askQ(DATA.QUESTIONS.find((x) => x.audio === k)!)
 const gossipPart = (o: Omit<GossipOpts, 'lbl'>): Part => P.of('gossipLevel', gossipLevel, o as GossipOpts)
 const phonePart = (o: Omit<PhoneOpts, 'lbl'>): Part => P.of('phoneLevel', phoneLevel, o as PhoneOpts)
 const T7 = ['hungry', 'cold', 'tomorrow', 'fish', 'nofish', 'home', 'dontknow']
@@ -308,7 +355,7 @@ const PLAN: LessonFactory[] = [
 
   (ctx) => {
     kit.talkGame({
-      title: 'Весь двор на проводе', sub: ctx.sub, who: 'не верит ни слову', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, kbd: 'ka',
+      title: 'Весь двор на проводе', sub: ctx.sub, who: 'не верит ни слову', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: TALK_RULES, kbd: 'ka',
       pre: [
         { review: true, name: 'Рассказчик: разминка', run: gossip({ rounds: 2, to: 'teller', pool: T7 }) },
         { name: 'Телефон: пять соседей', run: phone({ rounds: 4, chain: 5, listens: 3, retell: true }) },
@@ -355,15 +402,14 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'Слухи во дворе', sub: ctx.sub, who: 'собирает слухи', ka: true, kbd: 'ka', qs: kit.shuffle([...DATA.QUESTIONS.map((q) => talkQ(q.audio!)), ...pastQs()]),
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE(), can: CAN, rules: RULES,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE(), can: CAN, rules: TALK_RULES,
     })
   },
 ]
-/** Два вопроса из прошлого: из финалов «Ни разу не был» и «Потому что» (пока первого нет в сборке — оба из второго). */
+/** Два вопроса из прошлого: по одному из финалов «Ни разу не был» и «Потому что». */
 function pastQs(): TalkQ[] {
-  const of = (d: typeof WHY) => kit.shuffle([...d.QUESTIONS]).map((q): TalkQ => ({ ka: q.ka, q: q.ru, audio: q.audio ? `${d.id}:${q.audio}` : undefined, words: [...q.answer, ...(q.traps ?? [])] }))
-  const a = of(NEVER), b = of(WHY)
-  return [...a.slice(0, 1), ...b].slice(0, 2)
+  const of = (d: typeof WHY) => kit.shuffle([...d.QUESTIONS]).map((q) => askQ(q, q.audio && `${d.id}:${q.audio}`))
+  return [...of(NEVER).slice(0, 1), ...of(WHY).slice(0, 1)]
 }
 const FINAL_PRE = (): Level[] => [
   { review: true, name: 'Телефон: два шутника', run: kit.mix([phonePart({ rounds: 1, chain: 5, listens: 2, retell: true }), phonePart({ rounds: 1, chain: 5, listens: 3, double: true }), phonePart({ rounds: 1, chain: 5, listens: 2, retell: true })]) },
