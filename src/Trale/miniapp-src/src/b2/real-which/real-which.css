@@ -239,3 +239,5 @@
   .md .tword:has(> .rw-line) { min-height: 0; padding: 4px 10px; }
   .md .sub:has(.rw-line) .tru { font-size: 12.5px; line-height: 1.25; margin: 2px 0 0; }
 }
+
+.md .tword.rw-join > i.lk-glue { margin: 0 .28em; }

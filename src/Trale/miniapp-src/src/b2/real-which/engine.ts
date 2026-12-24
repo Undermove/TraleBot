@@ -43,6 +43,11 @@ const line = (a: Parameters<EpisodeDef['run']>[0], text: string, ru: string, aud
   const el = document.querySelector('.md .tword')
   if (el) el.innerHTML = `<span class="rw-line">${text.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</span>`
 }
+// Сцепка двух фраз отдельным словом: вокруг него остаются пробелы
+const joinWords = (a: Parameters<EpisodeDef['run']>[0], o: Parameters<Parameters<EpisodeDef['run']>[0]['join']>[0]) => {
+  document.querySelector('.md .tword')?.classList.add('rw-join')
+  return a.join(o)
+}
 const EP_TWO_IN_ONE: EpisodeDef = {
   title: 'Две фразы в одну', cat: { x: 84 }, props: [{ id: 'man', ic: 'm_laugh', x: 62, y: 10, w: 96 }, { id: 'lady', ic: 'w_sing', x: 62, y: 10, w: 96, off: true }],
   async run(a) {
@@ -50,11 +55,11 @@ const EP_TWO_IN_ONE: EpisodeDef = {
     await a.tap('man', 'Кто там хохочет на весь двор? Нажми на окно')
     a.word('იცინის', 'смеётся', 'laugh'); a.mood('happy'); await a.wait(1500)
     a.note(`Две коротких фразы: ${ka('ეს ის კაცია')} — «это тот мужчина», ${ka('იცინის')} — «смеётся». Сами не держатся.`); a.cat('surprised'); await a.wait(3000); a.unnote()
-    await a.join({ left: 'ეს ის კაცია,', right: 'იცინის', glue: 'რომელიც', to: Ph('m_laugh').ka, toRu: 'это тот мужчина, который смеётся', toA: 'm_laugh', hint: `Сцепи их крючком ${ka('რომელიც')} — «который»` })
+    await joinWords(a, { left: 'ეს ის კაცია,', right: 'იცინის', glue: 'რომელიც', to: Ph('m_laugh').ka, toRu: 'это тот мужчина, который смеётся', toA: 'm_laugh', hint: `Сцепи их крючком ${ka('რომელიც')} — «который»` })
     line(a, Ph('m_laugh').ka, 'это тот мужчина, который смеётся')
     a.mood('cheer'); a.pose('jump'); a.note(`${ka('რომელიც')} — «который». Одно слово держит две фразы.`); await a.wait(2800); a.unnote()
     a.gone('man'); a.show('lady'); a.word('მღერის', 'поёт', 'sing'); await a.wait(1400)
-    await a.join({ left: 'ეს ის ქალია,', right: 'მღერის', glue: 'რომელიც', to: Ph('w_sing').ka, toRu: 'это та женщина, которая поёт', toA: 'w_sing', hint: 'А теперь прицепи крючок к соседке' })
+    await joinWords(a, { left: 'ეს ის ქალია,', right: 'მღერის', glue: 'რომელიც', to: Ph('w_sing').ka, toRu: 'это та женщина, которая поёт', toA: 'w_sing', hint: 'А теперь прицепи крючок к соседке' })
     line(a, Ph('w_sing').ka, 'это та женщина, которая поёт')
     a.note('«Который» и «которая» по-грузински — одно и то же слово.'); a.cat('cheer'); await a.wait(3000); a.unnote()
   },
@@ -67,7 +72,7 @@ const EP_THING: EpisodeDef = {
     a.cat('think'); a.mood('happy')
     await a.rewind('Откуда она у Бомборы? Тяни солнце назад — во «вчера»', { dir: -1 })
     a.gone('love'); a.show('shop'); await a.wait(700)
-    await a.join({ left: 'წიგნი,', right: 'გუშინ ვიყიდე, საინტერესოა.', glue: 'რომელიც', to: Ph('book_bought').ka, toRu: 'книга, которую я вчера купил, интересная', toA: 'book_bought', hint: `Книга — та, «которую вчера купил». Вставь ${ka('რომელიც')}` })
+    await joinWords(a, { left: 'წიგნი,', right: 'გუშინ ვიყიდე, საინტერესოა.', glue: 'რომელიც', to: Ph('book_bought').ka, toRu: 'книга, которую я вчера купил, интересная', toA: 'book_bought', hint: `Книга — та, «которую вчера купил». Вставь ${ka('რომელიც')}` })
     line(a, Ph('book_bought').ka, 'книга, которую я вчера купил, интересная')
     a.note(`Вещь, которую купил, нашёл или любишь, — тоже ${ka('რომელიც')}.`); a.mood('cheer'); a.pose('wave'); a.cat('cheer'); await a.wait(3200); a.unnote()
   },
