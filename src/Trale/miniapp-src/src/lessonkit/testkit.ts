@@ -1,6 +1,7 @@
 // Проверки данных модуля для vitest (раздел 4.4 плана, пункт 1). Вызывать из a2/<id>/<id>.test.ts:
 //   const r = checkModule(engine, DATA, { material })   →   expect(r.problems).toEqual([])
-import type { GameEngine, LessonCtx, LessonDef, ModuleData, StoryDef, StoryQ, WriteOpts } from './types'
+import type { GameEngine, LessonCtx, LessonDef, ModuleData, ReviewRules, StoryDef, StoryQ, WriteOpts } from './types'
+import type { TrapQuestion } from './traps'
 import { checkWrite, wordsOf } from './write'
 
 export interface CheckOpts {
@@ -110,4 +111,21 @@ export function checkWriteOpts(o: WriteOpts, where = 'writeLevel'): string[] {
   sample.forEach((s) => { if (wordsOf(s).length < 2) problems.push(`${where}: образец «${s}» — меньше двух слов`) })
   checkWrite(sample, o.need).forEach((ok, i) => { if (!ok) problems.push(`${where}: образцы не закрывают «${o.need[i].label}»`) })
   return problems
+}
+
+/** Разговор с Нино: верный ответ — «Всё верно» без «не знаю», каждая ловушка на любом месте ответа — поправка (кроме fine),
+ *  у каждого слова ответа и ловушки есть перевод. questions — все вопросы разговора, вместе с чужими. Ожидается []. */
+export function checkTalk(review: (text: string, rules: ReviewRules) => HTMLElement[], rules: ReviewRules, questions: TrapQuestion[], { fine = [] }: { fine?: string[] } = {}): string[] {
+  const problems: string[] = []
+  const see = (w: string[]) => { const c = review(w.join(' '), rules)[1]; return { text: w.join(' '), kind: ['ok', 'fix', 'unk'].find((x) => c?.classList.contains(x)), html: c?.innerHTML ?? '' } }
+  for (const q of questions) {
+    for (const w of [...q.answer, ...(q.traps ?? [])]) if (!rules.ru?.[w]) problems.push(`нет перевода: ${w}`)
+    const right = see(q.answer)
+    if (right.kind !== 'ok' || /не знаю|…/.test(right.html)) problems.push(`верный ответ не принят: ${right.text}`)
+    for (const t of q.traps ?? []) q.answer.forEach((_, i) => {
+      const r = see(q.answer.map((w, j) => (j === i ? t : w)))
+      if (fine.includes(t) ? r.kind === 'fix' : r.kind !== 'fix' || !r.html.includes('<ins>')) problems.push(`${fine.includes(t) ? 'исключение поправлено' : 'ловушка засчитана'}: ${r.text}`)
+    })
+  }
+  return [...new Set(problems)]
 }

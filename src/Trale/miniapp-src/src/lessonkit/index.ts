@@ -12,3 +12,6 @@ export { shelfOf, VOICE_NAME, whoIcon, puppet, estimateTiming } from './story'
 export { checkWrite, matchCount, wordsOf, writtenOf } from './write'
 export { kbd, KA_LETTERS } from './keyboard'
 export { voiceMsg } from './voice'
+// финал-разговор: ловушка вместо верного слова, переводы слов чужих вопросов
+export { questionRu, trapCheck } from './traps'
+export type { TrapQuestion } from './traps'
