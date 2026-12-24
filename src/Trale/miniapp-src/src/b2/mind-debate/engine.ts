@@ -2,7 +2,7 @@
 // Сюжет: пропала рыба, весь двор показывает на кота. Часть I — учимся строить довод, II — взвешивать две стороны,
 // III — идём в суд адвокатом. Разгадка всё время на виду: холодильник стоит в углу с первого урока и иногда гудит.
 // Грузинский — копией из таблицы 3.11 плана (material.json рядом); кто с хвостиком -ს, а кто без — раздел 0.4 плана.
-import { createKit } from '../../lessonkit'
+import { createKit, trapCheck } from '../../lessonkit'
 import type { EpisodeDef, Level, LessonFactory, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
 import { META } from './meta'
 import { DATA } from './data'
@@ -120,24 +120,18 @@ export const TALKS: { answer: string[]; traps: string[] }[] = [
   ...DATA.QUESTIONS.map((q) => ({ answer: q.answer, traps: q.traps ?? [] })),
   ...SAY_QS.map((q) => ({ answer: q.words.slice(0, 4), traps: q.words.slice(4) })),
 ]
-/** Разбор разговора: плитка-ловушка всегда поправляется — на слово, которое сюда просится, или вычёркивается. */
+/** Разбор разговора: ловушку вместо верного слова поправляет общая trapCheck, лишние и две сразу она не видит — их вычёркиваем здесь. */
 export const TALK_RULES: ReviewRules = {
   ...RULES,
   checks: [
+    ...RULES.checks!,
+    trapCheck(TALKS),
     (words, out, fixes) => {
+      if (fixes.length) return
       const hit = (q: (typeof TALKS)[number]) => q.answer.filter((w) => words.includes(w)).length
       const q = TALKS.filter((x) => x.traps.some((w) => words.includes(w)) && hit(x) * 2 >= x.answer.length && words.every((w) => x.answer.includes(w) || x.traps.includes(w))).sort((a, b) => hit(b) - hit(a))[0]
-      if (!q) return
-      const lost = q.answer.filter((w) => !words.includes(w))
-      words.forEach((w, i) => {
-        if (!q.traps.includes(w)) return
-        // сначала слово с тем же началом (კატა → კატას), потом — с того же места, потом любое недостающее
-        const at = Math.max(lost.findIndex((x) => x.slice(0, 3) === w.slice(0, 3)), lost.indexOf(q.answer[i] ?? '')), to = lost.length ? lost.splice(Math.max(0, at), 1)[0] : ''
-        out[i] = to ? `<s>${w}</s> <ins>${to}</ins>` : `<s>${w}</s>`
-        fixes.push(to ? `${ka(w)} — «${RULES.ru![w]}». Сюда просится ${ka(to)} — «${RULES.ru![to]}»` : `${ka(w)} — «${RULES.ru![w]}», здесь лишнее`)
-      })
+      if (q) words.forEach((w, i) => { if (q.traps.includes(w)) { out[i] = `<s>${w}</s>`; fixes.push(`${ka(w)} — «${RULES.ru![w]}», здесь лишнее`) } })
     },
-    ...RULES.checks!.map((f): typeof f => (words, out, fixes, topics) => { if (!out.some((x) => x.includes('<s>'))) f(words, out, fixes, topics) }),
   ],
 }
 // образцы — без запятых и точек: на грузинской клавиатуре набора их нет, разбор их не требует

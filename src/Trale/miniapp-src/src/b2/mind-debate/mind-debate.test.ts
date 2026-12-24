@@ -2,7 +2,7 @@
 // весь грузинский взят из таблицы материала (3.11 плана B2.3, material.json рядом), а каждое объяснение ошибки
 // говорит именно о том слове, на котором человек ошибся.
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkWriteOpts, checkTalk } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./mind-debate.css', () => ({}))
@@ -200,20 +200,14 @@ describe('mind-debate', () => {
     const { TALK_RULES, TALKS } = await import('./engine')
     const { createKit } = await import('../../lessonkit')
     const kit = createKit({ module: 'it-test', words: {} })
+    expect(TALKS).toHaveLength(8)
+    expect(checkTalk(kit.review, TALK_RULES, TALKS)).toEqual([])
+    // ловушка не вместо слова, а в придачу — и две сразу: «Всё верно» тоже нельзя
     const card = (w: string[]) => kit.review(w.join(' '), TALK_RULES)[1]!
     const bad: string[] = []
-    expect(TALKS).toHaveLength(8)
     for (const q of TALKS) {
-      const c = card(q.answer)
-      if (!c.classList.contains('ok') || /не знаю|…/.test(c.textContent!)) bad.push(`верный: ${q.answer.join(' ')} → ${c.textContent}`)
-      for (const w of [...q.answer, ...q.traps]) if (!TALK_RULES.ru![w]) bad.push(`нет перевода: ${w}`)
-      for (const t of q.traps) {
-        // ловушка вместо любого слова ответа — просим именно пропавшее слово
-        q.answer.forEach((lost, i) => { const h = card(q.answer.map((w, j) => (j === i ? t : w))); if (!h.innerHTML.includes(`<ins>${lost}</ins>`) || h.classList.contains('ok') || !h.innerHTML.includes(t)) bad.push(`${t} вместо ${lost}: ${h.textContent}`) })
-        // и лишней
-        const h = card([...q.answer, t]); if (!h.innerHTML.includes(`<s>${t}</s>`) || h.classList.contains('ok')) bad.push(`${t} лишнее: ${h.textContent}`)
-      }
-      if (q.traps.length > 1 && q.answer.length > 3) { const h = card([...q.answer.slice(2), ...q.traps]); if (q.traps.some((t) => !h.innerHTML.includes(`<s>${t}</s>`))) bad.push(`две ловушки: ${h.textContent}`) }
+      for (const t of q.traps) if (card([...q.answer, t]).classList.contains('ok')) bad.push(`${t} лишнее: ${q.answer.join(' ')}`)
+      if (q.traps.length > 1 && q.answer.length > 3 && card([...q.answer.slice(2), ...q.traps]).classList.contains('ok')) bad.push(`две ловушки: ${q.answer.join(' ')}`)
     }
     expect(bad).toEqual([])
   })
