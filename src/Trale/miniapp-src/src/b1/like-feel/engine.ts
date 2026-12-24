@@ -179,7 +179,7 @@ export function feelReview(text: string, qs?: TalkQ[]): HTMLElement[] {
     c.classList.replace('unk', 'ok'); const n = c.querySelector('.note'); if (n) n.textContent = 'Всё верно.'; fixed++
   }
   const sum = cards[0]?.querySelector('span')
-  if (fixed && sum) sum.textContent = (sum.textContent ?? '').replace(/^(\d+)/, (m) => String(+m + fixed))
+  if (fixed && sum) sum.textContent = (sum.textContent ?? '').replace(/^[^.]*\./, `${cards.filter((c) => c.classList.contains('ok')).length} из ${cards.length - 1} без ошибок.`)
   return cards
 }
 // образцы — без запятых: на клавиатуре набора их нет, разбор их и не требует

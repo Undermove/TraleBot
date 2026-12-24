@@ -370,7 +370,7 @@ export function reviewFinal(text: string): HTMLElement[] {
     const ok = !notes.length; if (ok) good++
     return kit.$(`<div class="rv ${ok ? 'ok' : 'fix'}"><div class="src" lang="ka">${out.join(' ')}.</div><div class="ru">${q.ru}</div><div class="note">${ok ? 'Всё верно.' : notes.join('<br>')}</div></div>`)
   })
-  cards.unshift(kit.$(`<div class="coach"><b>Разбор</b><span>${good} из ${cards.length} без ошибок.${good === cards.length ? ' Дом твой: ходи куда хочешь.' : ' Приставка говорит куда, серединка — когда.'}</span></div>`))
+  cards.unshift(kit.$(`<div class="coach"><b>Разбор</b><span>${good ? `${good} из ${cards.length} без ошибок.` : 'Посмотри, как ответить, и попробуй ещё раз.'}${good === cards.length ? ' Дом твой: ходи куда хочешь.' : ' Приставка говорит куда, серединка — когда.'}</span></div>`))
   return cards
 }
 
