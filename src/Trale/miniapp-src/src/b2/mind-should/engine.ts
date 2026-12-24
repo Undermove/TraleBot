@@ -2,8 +2,9 @@
 // Сюжет: Бомбора (он) нашёл на чердаке кинопроектор, плёнка показывает его вчерашний день — сплошные неприятности —
 // и её можно крутить назад. Часть I — «мне надо было», II — «тебе, ему, ей», III — «ещё надо» против «уже надо было».
 // Грузинский — копией из таблицы 2.11 плана (material.json рядом); кто с хвостиком -ს, а кто без — раздел 0.4 плана.
-import { createKit } from '../../lessonkit'
-import type { EpisodeDef, Level, LessonFactory, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
+import { createKit, trapCheck } from '../../lessonkit'
+import type { EpisodeDef, Level, LessonFactory, ReviewRules, SortCard, Step, TalkQ, TrapQuestion, WriteOpts } from '../../lessonkit'
+import type { QuestionData } from '../../lessonkit/data'
 import { META } from './meta'
 import { DATA } from './data'
 import { ART } from './art'
@@ -149,6 +150,17 @@ const RULES: ReviewRules = {
 }
 // образцы — без запятых и точек: на грузинской клавиатуре набора их нет, разбор их не требует
 const rules = (sample: string[]): ReviewRules => ({ ...RULES, sample })
+/* ═════════ Разговоры: вопросы урока 5 и финала ═════════ */
+/** Без вопроса по-грузински — просьба по-русски. */
+const SAY_IT: QuestionData = { ka: '', ru: 'Скажи: «не надо было этого говорить»', answer: ['ეს', 'არ', 'უნდა', 'მეთქვა'], traps: ['ვთქვა'] }
+export const TALK_QS: (TrapQuestion & QuestionData)[] = [...DATA.QUESTIONS, SAY_IT]
+export const TALK_RULES: ReviewRules = { ...RULES, ru: { ...RULES.ru, 'მართალი': 'прав', 'ხარ': 'ты (есть)' }, checks: [...RULES.checks!, trapCheck(TALK_QS)] }
+/** Условие вопроса (в скобках перевода) видно сразу: по нему и поправляем. */
+export const askQ = (q: QuestionData): TalkQ => {
+  const [, ask, note] = /^(.*?)\s*\((.+)\)$/.exec(q.ru) ?? [, q.ru, '']
+  return { q: ask!, words: [...q.answer, ...(q.traps ?? [])], ...(q.ka ? { ka: q.ka, audio: q.audio } : { ru: q.ru }), ...(note ? { note: note[0].toUpperCase() + note.slice(1) } : {}) }
+}
+const talk = (keys: string[]): TalkQ[] => DATA.QUESTIONS.filter((q) => keys.includes(q.audio!)).map(askQ)
 const ask = (k: string) => ({ ka: DATA.PHRASES[k].ka, ru: DATA.PHRASES[k].ru, a: k })
 export const WRITES: Record<string, WriteOpts> = {
   late: {
@@ -181,7 +193,6 @@ const DIARY = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8'].map((k) => [DATA.
 const DIARY_QS: [string, boolean][] = [['Утром кот съел много рыбы', true], ['Дождь застал его в парке', false], ['Дверь закрыл Бомбора', true], ['Коту надо было взять зонт', false]]
 
 /* ═════════ Уроки (раздел 2.5): три части по пять ═════════ */
-const talk = (keys: string[]): TalkQ[] => DATA.QUESTIONS.filter((q) => keys.includes(q.audio!)).map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] }))
 const PLAN: LessonFactory[] = [
   // ── Часть I. Мне надо было ──
   () => ({ act: 0, title: 'Надо было взять', sub: 'უნდა ამეღო', levels: [
@@ -218,14 +229,14 @@ const PLAN: LessonFactory[] = [
   // урок 5 — финал части I: игры и история, потом три вопроса
   (ctx) => {
     kit.talkGame({
-      title: 'Ужасный день', sub: ctx.sub, who: 'хочет знать, что вчера пошло не так', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, kbd: 'ka',
+      title: 'Ужасный день', sub: ctx.sub, who: 'хочет знать, что вчера пошло не так', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: TALK_RULES, kbd: 'ka',
       pre: [
         { review: true, name: 'Из прошлых тем', run: recall.random() },
         { name: 'Две беды на одной плёнке', run: rewind({ rounds: 3, mode: 'double', reels: ['umb', 'wake', 'key', 'coat', 'tick', 'call'], hint: false }) },
         { name: 'История «Автобус ушёл»', run: S.storyListen(STORY.bus, 2, STORY_QS.bus[2]!) },
         { name: 'Машина времени на слух', run: rewind({ rounds: 4, mode: 'find', ear: true, reels: ['sleep', 'win', 'blab', 'burnt'], hint: false }) },
       ],
-      qs: kit.shuffle([...talk(['q_umb', 'q_late']), { ru: 'Скажи: «не надо было этого говорить»', q: 'не надо было этого говорить', words: ['ეს', 'არ', 'უნდა', 'მეთქვა', 'ვთქვა'] }] as TalkQ[]),
+      qs: kit.shuffle([...talk(['q_umb', 'q_late']), askQ(SAY_IT)]),
     })
   },
 
@@ -305,7 +316,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'Лучший день Бомборы', sub: ctx.sub, who: 'спрашивает, что вчера пошло не так', qs: kit.shuffle(talk(['q_umb', 'q_late', 'q_do', 'q_who', 'q_told'])), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE(), can: CAN, rules: RULES,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE(), can: CAN, rules: TALK_RULES,
     })
   },
 ]

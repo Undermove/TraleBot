@@ -1,7 +1,7 @@
 // Проверки модуля «Надо было…»: план уроков, копилка, записи, истории, катушки, вещи на перроне, «Пишу сам»
 // и главное — весь грузинский взят из таблицы материала (2.11 плана B2.3, material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkTalk, checkWriteOpts } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./mind-should.css', () => ({}))
@@ -21,10 +21,7 @@ describe('mind-should', () => {
     const { default: engine, ADDS } = await import('./engine')
     const { DATA } = await import('./data')
     const r = checkModule(engine, DATA, { adds: ADDS, material: rows, hasClip: (d, id) => CLIPS.includes(`/public/audio/${d}/${id}.m4a`) })
-    // «Согласен, но…» строится параллельно: пока его механик нет в сборке, вместо каната и чайника — запасной шаг
-    const { MECHANICS: agree } = await import('../mind-agree/mechanics')
-    const waiting = !agree.ropeLevel || !agree.coolLevel
-    expect(r.problems.filter((p) => !(waiting && /^урок (3|7|9): запасные шаги/.test(p)))).toEqual([])
+    expect(r.problems).toEqual([])
     expect(r.lessons).toHaveLength(15)
   })
 
@@ -124,5 +121,14 @@ describe('mind-should', () => {
     expect(txt('ნინო უნდა დაერეკა')).toMatch(/<ins>ნინოს/)
     expect(txt('ნინოს ადრე უნდა მოსულიყო')).toMatch(/<ins>ნინო</)
     expect(txt('ნინო ადრე უნდა მოსულიყო')).not.toMatch(/<ins>/)
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена; условие вопроса видно сразу', async () => {
+    const { TALK_QS, TALK_RULES, askQ } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    const review = createKit({ module: 'ms-talk', words: {} }).review
+    expect(TALK_QS).toHaveLength(6)
+    expect(checkTalk(review, TALK_RULES, TALK_QS)).toEqual([])
+    for (const q of TALK_QS) { const t = askQ(q); expect(t.q, q.ru).not.toMatch(/[()]/); expect(!!t.note, q.ru).toBe(q.ru.includes('(')) }
   })
 })
