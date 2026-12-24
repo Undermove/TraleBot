@@ -355,7 +355,7 @@ export const BLUFF: readonly BluffDef[] = [
     says: [
       { who: 'bomb', ka: 'სვანეთში არასდროს ვყოფილვარ.', ru: 'В Сванети я ни разу не был.', honest: { art: 'beach', cap: 'Батуми, пляж' }, caught: { art: 'svan', cap: 'Сванети, башни' } },
       { who: 'cat', ka: 'თევზი არასდროს მომიპარავს!', ru: 'Я ни разу не крал рыбу!', honest: { art: 'fishPass', cap: 'Рыба на столе, кот мимо' }, caught: { art: 'fishRun', cap: 'Кот и рыба, бегом' } },
-      { who: 'nino', ka: 'ფეხბურთი არასდროს მითამაშია.', ru: 'Я ни разу не играл в футбол.', honest: { art: 'chess', cap: 'Шахматный клуб' }, caught: { art: 'football', cap: 'Матч во дворе' } },
+      { who: 'nino', ka: 'ფეხბურთი არასდროს მითამაშია.', ru: 'Я ни разу не играла в футбол.', honest: { art: 'chess', cap: 'Шахматный клуб' }, caught: { art: 'football', cap: 'Матч во дворе' } },
     ],
   },
   {
@@ -363,13 +363,13 @@ export const BLUFF: readonly BluffDef[] = [
     says: [
       { who: 'cat', ka: 'ზღვა ბევრჯერ მინახავს.', ru: 'Море я видел много раз.', honest: { art: 'seaMany', cap: 'Море, 5 фото' } },
       { who: 'bomb', ka: 'ცხენზე არასდროს ვმჯდარვარ.', ru: 'Я ни разу не сидел на лошади.', honest: { art: 'train', cap: 'Поездка на поезде' }, caught: { art: 'horse', cap: 'Прогулка верхом' } },
-      { who: 'gran', ka: 'თოვლი არასდროს მინახავს.', ru: 'Я ни разу не видел снега.', honest: { art: 'palm', cap: 'Под пальмой' }, caught: { art: 'snowGran', cap: 'Снегопад' } },
+      { who: 'gran', ka: 'თოვლი არასდროს მინახავს.', ru: 'Я ни разу не видела снега.', honest: { art: 'palm', cap: 'Под пальмой' }, caught: { art: 'snowGran', cap: 'Снегопад' } },
     ],
   },
   {
     id: 'b3',
     says: [
-      { who: 'nino', ka: 'კუბდარი არასდროს გამისინჯავს.', ru: 'Я ни разу не пробовал кубдари.', honest: { art: 'eatChurch', cap: 'Чурчхела' }, caught: { art: 'eatKubdari', cap: 'Кубдари' } },
+      { who: 'nino', ka: 'კუბდარი არასდროს გამისინჯავს.', ru: 'Я ни разу не пробовала кубдари.', honest: { art: 'eatChurch', cap: 'Чурчхела' }, caught: { art: 'eatKubdari', cap: 'Кубдари' } },
       { who: 'bomb', ka: 'თბილისში ბევრჯერ ვყოფილვარ.', ru: 'В Тбилиси я бывал много раз.', honest: { art: 'tbilMany', cap: 'Тбилиси, 6 фото' } },
       { who: 'cat', ka: 'არასდროს მიმღერია.', ru: 'Я ни разу не пел.', honest: { art: 'piano', cap: 'Кот на рояле, спит' }, caught: { art: 'sing', cap: 'Кот у микрофона' } },
     ],
@@ -378,22 +378,22 @@ export const BLUFF: readonly BluffDef[] = [
     id: 'b4',
     says: [
       { who: 'cat', ka: 'ბათუმში არასდროს ვყოფილვარ.', ru: 'В Батуми я ни разу не был.', honest: { art: 'mta', cap: 'Горы' }, caught: { art: 'batumi', cap: 'Батуми, набережная' } },
-      { who: 'gran', ka: 'არასდროს მიცეკვია.', ru: 'Я ни разу не танцевал.', honest: { art: 'armchair', cap: 'Вечер с книгой' }, caught: { art: 'whirl', cap: 'Вечер танцев' } },
-      { who: 'nino', ka: 'ხინკალი არასდროს მიჭამია.', ru: 'Я ни разу не ел хинкали.', honest: { art: 'eatChurch', cap: 'Чурчхела' }, caught: { art: 'eatKhinkali', cap: 'Хинкали' } },
+      { who: 'gran', ka: 'არასდროს მიცეკვია.', ru: 'Я ни разу не танцевала.', honest: { art: 'armchair', cap: 'Вечер с книгой' }, caught: { art: 'whirl', cap: 'Вечер танцев' } },
+      { who: 'nino', ka: 'ხინკალი არასდროს მიჭამია.', ru: 'Я ни разу не ела хинкали.', honest: { art: 'eatChurch', cap: 'Чурчхела' }, caught: { art: 'eatKhinkali', cap: 'Хинкали' } },
     ],
   },
   {
     id: 'b5',
     says: [
       { who: 'bomb', ka: 'ტარხუნის ლიმონათი არასდროს დამილევია.', ru: 'Я ни разу не пил лимонад «Тархун».', honest: { art: 'milk', cap: 'Стакан молока' }, caught: { art: 'tarkhun', cap: '«Тархун»' } },
-      { who: 'nino', ka: 'კახეთში არასდროს ვყოფილვარ.', ru: 'В Кахети я ни разу не был.', honest: { art: 'seaside', cap: 'У моря' }, caught: { art: 'kakheti', cap: 'Кахети, виноград' } },
+      { who: 'nino', ka: 'კახეთში არასდროს ვყოფილვარ.', ru: 'В Кахети я ни разу не была.', honest: { art: 'seaside', cap: 'У моря' }, caught: { art: 'kakheti', cap: 'Кахети, виноград' } },
       { who: 'cat', ka: 'თბილისში ბევრჯერ ვყოფილვარ.', ru: 'В Тбилиси я бывал много раз.', honest: { art: 'tbilMany', cap: 'Тбилиси, 5 фото' } },
     ],
   },
   {
     id: 'b6',
     says: [
-      { who: 'gran', ka: 'მთაში არასდროს ვყოფილვარ.', ru: 'В горах я ни разу не был.', honest: { art: 'beach', cap: 'Пляж' }, caught: { art: 'mta', cap: 'Горы' } },
+      { who: 'gran', ka: 'მთაში არასდროს ვყოფილვარ.', ru: 'В горах я ни разу не была.', honest: { art: 'beach', cap: 'Пляж' }, caught: { art: 'mta', cap: 'Горы' } },
       { who: 'nino', ka: 'ბათუმში ბევრჯერ ვყოფილვარ.', ru: 'В Батуми я была много раз.', honest: { art: 'batMany', cap: 'Батуми, 5 фото' } },
       { who: 'cat', ka: 'თოვლი არასდროს მინახავს.', ru: 'Я ни разу не видел снега.', honest: { art: 'palm', cap: 'Под пальмой' }, caught: { art: 'snowcat', cap: 'Снежный кот' } },
     ],

@@ -13,8 +13,11 @@ import {
 import { B2_DATA, has, norm } from './b2.modules'
 import { DATA } from './b2.audio'
 import { STORIES } from './b2.stories'
+import { evidenceSvg, foldSvg, photoSvg } from './b2.art'
 import { DOORS, REAL_SIGNS_DATA } from '../b2/real-signs/data'
 import { isOpen } from '../b2/real-signs/street'
+
+declare const process: any
 
 declare const __dirname: string
 const KINDS = Object.keys(B2_KIND_TITLES) as B2Kind[]
@@ -64,7 +67,7 @@ describe('билет', () => {
       for (let i = 0; i < tasks.length; i += groupLen(tasks, i)) expect(groupLen(tasks, i), tasks[i].kind).toBe(tasks[i].kind === 's-court' ? 1 : MARKS[tasks[i].kind] ?? 1)
     }
     expect(buildB2Part('speak', 3, 0).slice(-4).map((t) => [t.kind, t.type])).toEqual([['s-court', 'build'], ['s-court', 'pick'], ['s-court', 'build'], ['s-court', 'build']])
-    expect(buildB2Part('write', 3, 0).at(-1)!.kind).toBe('w-refute')
+    expect(buildB2Part('write', 3, 0).slice(-1)[0].kind).toBe('w-refute')
     expect(B2_POOL_SIZES).toMatchObject({ 'l-map': 4, 'l-chain': 9, 'l-radio': 9, 'l-saw': 10, 'l-bluff': 6, 'r-pencil': 3, 'r-lineup': 9, 'r-street': 9, 'r-fold': 10, 'r-torn': 4, 'w-rewind': 12, 'w-quote': 10, 'w-dict': 8, 'w-edit': 10, 'w-refute': 3, 's-rope': 8, 's-cool': 6, 's-tower': 3, 's-court': 3, 's-ask': 8 })
   })
 })
@@ -280,6 +283,25 @@ describe('«Пишу»', () => {
     expect(checkNote(same).marks).toEqual([false, false, false])
     expect(checkNote(['აბგ დევ', 'ზზზ თთთ', 'კკკ ლლლ', 'მმმ ნნნ', 'ოოო პპპ']).marks).toEqual([false, false, false])
     expect(checkNote(['თურმე ტორტი ბომბორას შეუჭამია', 'ნინომ თქვა, რომ კატას ეძინა', 'ბომბორას უნდა ეთქვა', 'ეს სიმართლეა']).marks.filter(Boolean)).toHaveLength(2)
+  })
+})
+
+describe('ответ не выдают ни место, ни картинка', () => {
+  it('верный вариант за много сидов встаёт на каждое место примерно поровну', () => {
+    const at: Record<string, number[]> = {}
+    for (let s = 1; s <= 600; s++) for (const t of buildB2Exam(s * 7919, 0)) if (t.type === 'pick') { const n = 'says' in t ? t.says.length : 'stations' in t ? t.stations.length : 'cells' in t ? t.cells.length : 'people' in t ? t.people.length : 'doors' in t ? t.doors.length : t.pics.length; (at[t.kind] ??= Array(n).fill(0))[t.answer]++ }
+    expect(Object.keys(at)).toHaveLength(8)
+    for (const [k, xs] of Object.entries(at)) { const mean = xs.reduce((a, b) => a + b) / xs.length; for (const x of xs) { expect(x, k).toBeGreaterThan(mean * 0.65); expect(x, k).toBeLessThan(mean * 1.35) } }
+  })
+  it('все картинки одного задания разные: двух верных ответов нет', () => {
+    for (let s = 1; s <= 20; s++) {
+      const diff = (xs: string[], id: string) => expect(new Set(xs).size, id).toBe(xs.length)
+      for (const t of allB2TasksOf('r-fold', s) as Extract<B2Task, { kind: 'r-fold' }>[]) diff(t.pics.map((p) => foldSvg(p.scene, p.sub)), t.id)
+      for (const t of allB2TasksOf('s-court', s)) if (t.type === 'pick' && 'pics' in t && t.kind === 's-court') diff(t.pics.map((p) => evidenceSvg(p.art)), t.id)
+      for (const t of allB2TasksOf('r-lineup', s) as Extract<B2Task, { kind: 'r-lineup' }>[]) diff(t.people.map((p) => JSON.stringify(p)), t.id)
+      for (const t of allB2TasksOf('l-saw', s) as Extract<B2Task, { kind: 'l-saw' }>[]) diff(t.cells.map((c) => `${c.who}${c.seen}`), t.id)
+    }
+    for (const b of C.BLUFF) for (const x of b.says) if ('caught' in x && x.caught) expect(photoSvg(x.caught.art, x.who), `${b.id} ${x.who}`).not.toBe(photoSvg(x.honest.art, x.who))
   })
 })
 

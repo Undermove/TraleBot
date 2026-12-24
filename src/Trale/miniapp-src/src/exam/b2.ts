@@ -250,7 +250,7 @@ export function noteOpen(note: string, t: number): boolean {
   if (n === 'ღიაა დილის ცხრა საათიდან საღამოს შვიდ საათამდე') return t >= 9 && t < 19
   return false
 }
-const clock = (h: number, m: number) => `${h}:${String(m).padStart(2, '0')}`
+export const clockRu = (h: number, m: number) => `${h}:${String(m).padStart(2, '0')}`
 function rStreet(d: StreetDef, rng: Rng): StreetTask[] {
   const t = d.h + d.m / 60, need = NEED[plain(d.need.ka)]
   const doors = shuffle(d.doors.map((x) => ({ ...x, open: noteOpen(x.note, t) && KIND_BY_SIGN[x.sign] === need.kind })), rng)
@@ -260,7 +260,7 @@ function rStreet(d: StreetDef, rng: Rng): StreetTask[] {
     whys: doors.map((x) => {
       if (x.open) return ''
       if (KIND_BY_SIGN[x.sign] !== need.kind) return `${x.sign} — ${x.signRu}: тут ${need.ru}.`
-      return `${x.note} «${x.ru.replace(/\.$/, '')}»${/\d|საათზე|აქვს/.test(x.note) ? `, а сейчас ${clock(d.h, d.m)}` : ''}.`
+      return `${x.note} «${x.ru.replace(/\.$/, '')}»${/\d|საათზე|აქვს/.test(x.note) ? `, а сейчас ${clockRu(d.h, d.m)}` : ''}.`
     }),
   }]
 }
@@ -332,7 +332,7 @@ const wEdit = (d: EditDef): EditTask[] => [{
   why: `${d.why[0].toUpperCase()}${d.why.slice(1)}.`, right: [d.right],
 }]
 const NOTE_MODS = ['say-turns-out', 'say-told', 'mind-should']
-export const NOTE_CHECKS = ['что оказалось: თურმე…', 'что сказал другой', 'кому что надо было'] as const
+export const NOTE_CHECKS = ['оказалось: თურმე…', 'кто что сказал', 'кому надо было'] as const
 const wRefute = (d: NoteDef): NoteTask[] => NOTE_MODS.map((mod, n) => ({ id: `w-refute:${d.id}:${n}`, group: `w-refute:${d.id}`, n, part: 'write', kind: 'w-refute', type: 'note', mod, prompt: d.task, def: d, right: d.sample }))
 
 // ───────────────────────── «Говорю» ─────────────────────────

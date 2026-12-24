@@ -44,7 +44,10 @@ export interface ExamFinishDto { passed: boolean; xpEarned: number; progress: Pr
 export interface ExamSaveDto extends ExamFinishDto { finished: boolean }
 /** pass-part — только у экзамена по частям: сдать текущую часть (или первую несданную). */
 export type ExamDevAction = 'reset-attempts' | 'pass' | 'reset-pass' | 'pass-part'
-export type ExamCode = 'A1' | 'A2' | 'B1'
+export const EXAM_CODES = ['A1', 'A2', 'B1', 'B2'] as const
+export type ExamCode = (typeof EXAM_CODES)[number]
+/** Какой рубеж открыть по коду с карты, списка или праздника; незнакомый код — «Рубеж A1». */
+export const examCodeOf = (code: string | undefined): ExamCode => EXAM_CODES.find((c) => c === code) ?? 'A1'
 
 async function json<T>(resp: Response): Promise<T> {
   if (!resp.ok) throw new ApiError(resp.status, await resp.text().catch(() => ''))

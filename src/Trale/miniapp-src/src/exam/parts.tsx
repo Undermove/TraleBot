@@ -101,7 +101,7 @@ export const recPlays = new Map<string, number>()
 // ───────────────────────── Набор ─────────────────────────
 
 /** Одно слово неверное: нажать на него и набрать верное. */
-export function FixView({ task, answer, setAnswer, checked }: { task: FixTask; answer: Answer; setAnswer: (a: Answer) => void; checked: boolean }) {
+export function FixView({ task, answer, setAnswer, checked }: { task: Pick<FixTask, 'words' | 'ru'>; answer: Answer; setAnswer: (a: Answer) => void; checked: boolean }) {
   const picked = answer && typeof answer === 'object' && !Array.isArray(answer) ? answer : null
   return (
     <>
@@ -189,6 +189,8 @@ export interface PartsConfig<T extends { id: string; part: string }, D extends {
   /** Секунд на ответ; null — без часов. */
   seconds: (t: T) => number | null
   ready: (t: T, a: Answer) => boolean
+  /** Запись можно включить только два раза; по умолчанию — вся часть «Слушаю». */
+  limited?: (t: T) => boolean
   /** Отметки за ответ: столько, сколько отметок закрывает задание. ready=false — время вышло, а ответ не собран. */
   grade: (t: T, a: Answer, ready: boolean, len: number) => boolean[]
   setProgress: (p: ProgressState) => void
@@ -224,7 +226,7 @@ export function usePartsExam<T extends { id: string; part: string; audio?: strin
   const allowed = state?.mistakesAllowed ?? 4
   const mistakes = run ? run.marks.filter((m) => !m).length : 0
   const inAttempt = phase === 'part' || phase === 'task' || phase === 'between'
-  const sound = useSound(task, task?.part === 'listen', checked !== null)
+  const sound = useSound(task, !!task && (cfg.limited ? cfg.limited(task) : task.part === 'listen'), checked !== null)
 
   const sessionOf = (open: ExamOpenDto, withTasks = true): Session<T, D> => ({
     attemptId: open.attemptId,
@@ -411,7 +413,7 @@ export function Unsaved({ busy, onResend }: { busy: boolean; onResend: () => voi
 }
 
 /** Шапка задания: выход, подпись части, счётчик, полоска ответов. */
-export function RunHead({ label, title, index, len, marks, total, allowed, mistakes, onExit }: { label: string; title: string; index: number; len: number; marks: boolean[]; total: number; allowed: number; mistakes: number; onExit: () => void }) {
+export function RunHead({ label, title, index, len, marks, total, allowed, mistakes, onExit, calm = false }: { label: string; title: string; index: number; len: number; marks: boolean[]; total: number; allowed: number; mistakes: number; onExit: () => void; /** Не считать ошибки вслух. */ calm?: boolean }) {
   const left = Math.max(0, allowed - mistakes)
   return (
     <div className="xa-head">
@@ -427,7 +429,7 @@ export function RunHead({ label, title, index, len, marks, total, allowed, mista
           </div>
           <div className="xa-count" data-testid="exam-counter">
             <b>{len > 1 ? `${index + 1}–${index + len}` : index + 1} из {total}</b>
-            <span data-testid="exam-mistakes" data-left={left}>{mistakes > allowed ? 'часть не сдана' : left > 0 ? `можно ещё ${left} ${plural(left, 'ошибку', 'ошибки', 'ошибок')}` : 'больше без ошибок'}</span>
+            {!calm && <span data-testid="exam-mistakes" data-left={left}>{mistakes > allowed ? 'часть не сдана' : left > 0 ? `можно ещё ${left} ${plural(left, 'ошибку', 'ошибки', 'ошибок')}` : 'больше без ошибок'}</span>}
           </div>
         </div>
         <div className="xa-segs" aria-hidden="true">

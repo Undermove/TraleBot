@@ -197,13 +197,13 @@ test('карта: станция показывает настоящий про�
   await expect(board).toContainText('Рубеж B1')
   await expect(board).toContainText('Дальше горы')
   await expect(page.getByTestId('course-map-go')).toContainText('Сдать рубеж')
-  // У арки B2 экзамена нет: название и что за аркой, без кнопки и без обещаний.
+  // Арка рубежа B2: экзамен открыт, когда влиты все модули B2 (сам экзамен — в exam-b2.spec.ts).
   await page.evaluate(() => (window as any).__courseMap.hooks.go('exam-B2'))
   await idle(page)
   await expect(board).toContainText('Рубеж B2')
-  await expect(board).toContainText('конец уровня')
+  await expect(board).toContainText('конец линии')
   await expect(board).not.toContainText(/скоро/i)
-  await expect(page.getByTestId('course-map-go')).toBeHidden()
+  await expect(page.getByTestId('course-map-go')).toContainText('Сдать рубеж')
 
   // Запретов нет: на станцию любого уровня можно зайти.
   await page.evaluate(() => (window as any).__courseMap.hooks.go('before'))
@@ -215,6 +215,18 @@ test('карта: станция показывает настоящий про�
   
 
   await expect.poll(() => taps).toEqual(expect.arrayContaining(['cmap-open', 'cmap-station-day', 'cmap-street-before']))
+})
+
+// Раньше кнопка любой неизвестной карте арки открывала «Рубеж A1»: у каждой арки должен открываться свой рубеж.
+for (const code of ['A1', 'A2', 'B1', 'B2']) test(`карта: «Сдать рубеж» у арки ${code} открывает рубеж ${code}`, async ({ page }) => {
+  await setup(page)
+  const asked: string[] = []
+  await page.route('**/api/miniapp/exam/**', r => { asked.push(new URL(r.request().url()).pathname.split('/exam/')[1]); return r.fulfill({ status: 500, json: {} }) })
+  await openMap(page)
+  await page.evaluate((c) => (window as any).__courseMap.hooks.go(`exam-${c}`), code)
+  await idle(page)
+  await page.getByTestId('course-map-go').click()
+  await expect.poll(() => asked[0]).toBe(code.toLowerCase())
 })
 
 // Тап по станции, у которой уже стоит транспорт, ведёт внутрь — как кнопка карточки; раньше станция только подпрыгивала.

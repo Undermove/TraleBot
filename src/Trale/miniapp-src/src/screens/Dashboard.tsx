@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
+import { examCodeOf } from '../exam/api'
 import { cachedStash, loadStash, onStash } from '../today/stashStore'
 import Mascot from '../components/Mascot'
 import CourseLevels from '../course/CourseLevels'
@@ -138,7 +139,7 @@ export default function Dashboard({ catalog, progress, todayLessons, userLevel, 
     <div className={view === 'today' ? 'flex flex-col bg-cream overflow-hidden' : 'flex flex-col min-h-full bg-cream'}
       style={view === 'today' ? { height: '100dvh', paddingBottom: 'var(--safe-b)' } : undefined}>
       {view === 'course' && <Header progress={progress} eyebrow="კურსი" title="Курс" />}
-      <RankUp course={course} onNext={() => navigate({ kind: 'course' })} onExam={(code) => navigate({ kind: 'exam', code: code === 'A2' || code === 'B1' ? code : 'A1' })} />
+      <RankUp course={course} onNext={() => navigate({ kind: 'course' })} onExam={(code) => navigate({ kind: 'exam', code: examCodeOf(code) })} />
       {view === 'today' && (<>
       {/* ══ Kilim + stats bar ══ */}
       <DashboardTopBar

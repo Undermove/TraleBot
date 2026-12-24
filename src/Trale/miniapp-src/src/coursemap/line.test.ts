@@ -3,9 +3,10 @@ import type { CatalogDto } from '../types'
 // @ts-ignore — тесты идут в Node, а типов Node в мини-аппе нет
 import { readFileSync } from 'node:fs'
 import { PART_SKILLS } from '../course/skills'
-import { buildLine, COURSE_LINE, FALLBACK_STATION, PART_TITLES, modulesBeforeExam, ownStationOf, reachableModules, STOP_MAX, stationOfModule, stationsOf, stopSizes, withPassedExams } from './line'
+import { B2_EXAM_BUILT, B2_EXAM_READY, OPEN_EXAMS, buildLine, COURSE_LINE, FALLBACK_STATION, PART_TITLES, modulesBeforeExam, ownStationOf, reachableModules, STOP_MAX, stationOfModule, stationsOf, stopSizes, withPassedExams } from './line'
 import { hasPartArt, hasStationArt, partArtSvg } from './stationArt'
-import { B1_MODULE_IDS as B1_IDS, B2_MODULE_IDS as B2_IDS } from '../lessonkit/modules'
+import { B1_MODULE_IDS as B1_IDS, B2_MODULES, B2_MODULE_IDS as B2_IDS } from '../lessonkit/modules'
+import { examCodeOf } from '../exam/api'
 
 // Список модулей берём из настоящего реестра бэкенда: появится новый модуль — тест проверит, что он виден с карты.
 const registry: string = readFileSync(`${(globalThis as any).process.cwd()}/../MiniApp/ModuleRegistry.cs`, 'utf8')
@@ -243,6 +244,15 @@ describe('линия курса из каталога', () => {
     expect(day.done).toBe(14)
     expect(day.lessons.filter((l) => !l.passed).map((l) => l.key)).toEqual(['my-day:30'])
     expect(stationsOf(forced).find((s) => s.id === 'day')!.done).toBe(0)
+  })
+
+  it('«Рубеж B2» открывается сам: экзамен собран и готовы все девять модулей B2', () => {
+    const ready = B2_MODULES.every((m) => !m.soon && m.lessons > 0)
+    expect(B2_EXAM_READY).toBe(B2_EXAM_BUILT && ready)
+    expect(OPEN_EXAMS.includes('B2')).toBe(B2_EXAM_READY)
+    // кнопка открывает свой рубеж, а не «Рубеж A1»
+    for (const code of ['A1', 'A2', 'B1', 'B2']) expect(examCodeOf(code)).toBe(code)
+    expect(examCodeOf(undefined)).toBe('A1')
   })
 
   it('настоящий рубеж A1: до арки — алфавит, знакомство, числа и «Мой день»; сдача закрывает станции, уроки не трогает', () => {
