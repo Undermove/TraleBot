@@ -4,12 +4,12 @@
 // (lineupLevel), а гармошка Бомборы растягивает короткую фразу и вставляет в неё «который…» (accordionLevel).
 // Правила без терминов: сам делает — რომელიც; на нём, у него, его ждут — რომელსაც; сделал — რომელმაც; чей — რომლის…ც;
 // в котором, на котором, где — რომელშიც, რომელზეც, სადაც. Грузинский — копией из таблицы плана (material.json рядом).
-import { createKit } from '../../lessonkit'
-import type { EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, TruthCard, WriteOpts } from '../../lessonkit'
+import { createKit, questionRu, trapCheck } from '../../lessonkit'
+import type { EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, TrapQuestion, TruthCard, WriteOpts } from '../../lessonkit'
+import type { QuestionData } from '../../lessonkit/data'
 import { META } from './meta'
-import { DATA } from './data'
+import { ANSWER_RU, DATA } from './data'
 import { DATA as LIKE_FEEL } from '../../b1/like-feel/data'
-import { DATA as LIKE_TASTE } from '../../b1/like-taste/data'
 import { DATA as SAY_TOLD } from '../say-told/data'
 import { ART } from './art'
 import { SCENES } from './folds'
@@ -256,6 +256,30 @@ const RULES: ReviewRules = {
   ],
 }
 const rules = (sample: string[]): ReviewRules => ({ ...RULES, sample })
+/* ═════════ Разговор финала: свои вопросы и по одному из «Как ты?» и «Он сказал, что…» ═════════ */
+const COLD = LIKE_FEEL.QUESTIONS.find((q) => q.audio === 'gtsiva')!, CAT_SAID = SAY_TOLD.QUESTIONS.find((q) => q.audio === 'q_cat')!
+const TALK: [string, QuestionData][] = [...DATA.QUESTIONS.map((q) => [DATA.id, q] as [string, QuestionData]), [LIKE_FEEL.id, COLD], [SAY_TOLD.id, CAT_SAID]]
+const TALK_RU: Record<string, string[]> = {
+  ...ANSWER_RU,
+  gtsiva: ['немного', 'мне холодно', 'тебе холодно', 'холодно (на улице)'],
+  q_cat: ['кот', 'сказал', '«я голоден», мол', '«он голоден», мол', 'я сказал'],
+}
+/** Разбор видит слова без запятых — и вопросы проверяем в таком же виде. */
+const cut = (a: string[] = []) => a.map((w) => w.replace(/,/g, ''))
+export const TALK_QS: (TrapQuestion & QuestionData)[] = TALK.map(([, q]) => ({ ...q, answer: cut(q.answer), traps: cut(q.traps) }))
+// «немного холодно» про погоду — тоже ответ на «тебе холодно?»
+export const FINE = [COLD.traps![1]]
+export const TALK_RULES: ReviewRules = {
+  ...RULES,
+  ru: { ...questionRu(TALK_QS, TALK_RU), ...RULES.ru },
+  verbs: [...RULES.verbs!, ...TALK_QS.map((q) => q.answer[q.answer.length - 1]), ...FINE],
+  checks: [...RULES.checks!, trapCheck(TALK_QS, { fine: FINE })],
+}
+/** Условие вопроса (в скобках перевода) видно сразу: по нему и поправляем. */
+export const askQ = (q: QuestionData, id: string): TalkQ => {
+  const [, ask, note] = /^(.*?)\s*\((.+)\)$/.exec(q.ru) ?? [, q.ru, '']
+  return { ka: q.ka, q: ask!, audio: id === DATA.id ? q.audio : `${id}:${q.audio}`, words: [...q.answer, ...(q.traps ?? [])], ...(note ? { note: note[0].toUpperCase() + note.slice(1) } : {}) }
+}
 // образцы — без запятых: разбор их не требует
 export const WRITES: Record<string, WriteOpts> = {
   neighbour: {
@@ -413,8 +437,8 @@ const PLAN: LessonFactory[] = [
   // ── Урок 15. Вечеринка ──
   (ctx) => {
     kit.talkGame({
-      title: 'Вечеринка', sub: ctx.sub, who: 'ищет соседей во дворе', qs: finalQs(), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN_DO, rules: RULES,
+      title: 'Вечеринка', sub: ctx.sub, who: 'ищет соседей во дворе', qs: kit.shuffle(TALK.map(([id, q]) => askQ(q, id))), ka: true, kbd: 'ka',
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN_DO, rules: TALK_RULES,
     })
   },
 ]
@@ -426,14 +450,6 @@ const FINAL_PRE: Level[] = [
   { name: 'Пишу сам: кто был на вечеринке', run: S.writeLevel(WRITES.party) },
 ]
 const CAN_DO = ['пойму длинную фразу: Бомбора растянет, а я не запутаюсь', 'опишу человека так, что его узнают: რომელიც, რომელსაც', 'отличу «который сделал» от «у которого»: რომელმაც', 'скажу, где это: რომელშიც, რომელზეც, სადაც']
-function finalQs(): TalkQ[] {
-  const own = DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] }))
-  // два вопроса из прошлого: «Как ты?» и «Он сказал, что…» (пока его финала нет в сборке — «Нравится»)
-  const from = (d: typeof DATA, i: number) => { const q = d.QUESTIONS[i]; return q ? [{ ka: q.ka, q: q.ru, audio: q.audio?.includes(':') ? q.audio : `${d.id}:${q.audio}`, words: [...q.answer, ...(q.traps ?? [])] }] : [] }
-  const told = from(SAY_TOLD, 0)
-  return kit.shuffle([...own, ...from(LIKE_FEEL, 1), ...(told.length ? told : from(LIKE_TASTE, 0))])
-}
-
 /** Сколько слов и фраз добавляет каждый урок в копилку (план, раздел 1.5). */
 export const ADDS: number[] = [3, 3, 4, 2, 0, 3, 3, 2, 2, 0, 4, 2, 3, 1, 0]
 

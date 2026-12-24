@@ -1,7 +1,7 @@
 // Проверки модуля «Который»: план уроков, копилка, записи, истории, «Пишу сам», раунды обеих игр и главное — весь
 // грузинский взят из таблицы материала (раздел 1.10 плана B2, шаг 2; снимок — material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkTalk, checkWriteOpts } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./real-which.css', () => ({}))
@@ -23,9 +23,7 @@ describe('real-which', () => {
   it('план уроков, копилка, записи, материал', async () => {
     const { default: engine, ADDS } = await import('./engine')
     const { DATA } = await import('./data')
-    // разминки из модулей шага 1 (say-*) идут запасным шагом, пока их механик нет в main
-    const mods = await Promise.all([import('../say-told/mechanics'), import('../say-turns-out/mechanics'), import('../say-never/mechanics')])
-    const r = checkModule(engine, DATA, { adds: ADDS, material: rows.map((x) => x.ka), allowFallback: mods.some((m) => !Object.keys(m.MECHANICS).length), hasClip: (d, id) => CLIPS.includes(`/public/audio/${d}/${id}.m4a`) })
+    const r = checkModule(engine, DATA, { adds: ADDS, material: rows.map((x) => x.ka), hasClip: (d, id) => CLIPS.includes(`/public/audio/${d}/${id}.m4a`) })
     expect(r.problems).toEqual([])
     expect(r.lessons).toHaveLength(15)
     expect(ADDS.every((a) => a <= 4)).toBe(true)
@@ -139,5 +137,14 @@ describe('real-which', () => {
     expect(txt('ეს ის ქალია რომელიც ყვავილები იყიდა')).toContain('<ins>რომელმაც</ins>')
     expect(txt('ეს ის ბიჭია რომელსაც ქოლგა იპოვა')).toContain('<ins>რომელმაც</ins>')
     for (const good of ['ეს ის ბიჭია რომლის სახელი არ ვიცი', 'ეს ის ბიჭია რომლის სახელიც არ ვიცი', 'ეს ის კაცია ვინც იცინის', 'წიგნი რომელიც გუშინ ვიყიდე საინტერესოა', 'მეგობარი რომელსაც ველოდები იგვიანებს']) expect(txt(good), good).not.toContain('<ins>')
+  })
+
+  it('разговор: верный ответ принят, каждая ловушка поправлена — и в своих вопросах, и в чужих; условие вопроса видно сразу', async () => {
+    const { FINE, TALK_QS, TALK_RULES, askQ } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    const review = createKit({ module: 'rw-talk', words: {} }).review
+    expect(TALK_QS).toHaveLength(8)
+    expect(checkTalk(review, TALK_RULES, TALK_QS, { fine: FINE })).toEqual([])
+    for (const q of TALK_QS) { const t = askQ(q, 'real-which'); expect(t.q, q.ru).not.toMatch(/[()]/); expect(!!t.note, q.ru).toBe(q.ru.includes('(')) }
   })
 })
