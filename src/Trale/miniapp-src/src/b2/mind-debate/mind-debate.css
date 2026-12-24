@@ -1,0 +1,80 @@
+/* Модуль «Спор до конца»: «Башня против лапы» (reasonTowerLevel) и «Кошачий суд» (courtLevel).
+   Всё остальное — общие стили уроков-игр (myday.css, city.css, lessonkit.css). */
+.md .db-tw, .md .db-ct { display: flex; flex-direction: column; gap: 7px; height: 100%; min-height: 0; }
+.md .db-head { margin: 0; }
+.md .db-head b { font-family: var(--f-num); font-size: 1.15em; }
+.md .db-scene { position: relative; flex: 1 1 auto; min-height: 190px; max-height: 470px; border-radius: 22px; overflow: hidden; border: 2px solid #2A1F18; background: #BFE3FF; }
+.md .db-scene canvas { position: absolute; inset: 0; display: block; }
+.md .db-ask { flex: none; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 40px; text-align: center; }
+.md .db-ask > b, .md .db-ph > b { font: 800 16px/1.25 var(--f-ui); }
+.md .db-ask b[lang="ka"] { font: 800 clamp(15px, 4.5vw, 18px)/1.25 var(--f-ka); }
+.md .db-ask small { display: block; font: 600 12.5px/1.25 var(--f-ui); color: var(--ink-soft); }
+.md .db-ask i { font-style: normal; display: inline-block; min-width: 40px; color: #A8780A; border-bottom: 3px dashed #A8780A; line-height: 1; }
+.md .db-pic { flex: none; width: 34px; height: 34px; } .md .db-pic svg { display: block; width: 100%; height: 100%; }
+.md .db-fin { font-size: 19px !important; }
+.md .db-tray { flex: none; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 7px; min-height: 154px; }
+.md .m-arms .db-tray { min-height: 108px; }
+.md .db-tile { width: 100%; min-height: 46px; padding: 4px 12px; border-radius: 13px; background: var(--surface); border: 2px solid #2A1F18; box-shadow: 0 3px 0 #2A1F18; touch-action: none; animation: db-in .28s ease both; }
+.md .db-tile b { display: block; font: 800 clamp(13.5px, 4.1vw, 17px)/1.18 var(--f-ka); }
+.md .db-tile small { display: block; font: 600 12px/1.2 var(--f-ui); color: var(--ink-soft); }
+.md .db-tile.half { width: calc(50% - 4px); }
+.md .db-tile.word { width: auto; min-width: 58px; }
+.md .db-tile.gone, .md .db-fig.gone, .md .db-photo.gone { visibility: hidden; }
+/* форма плитки = роль в доводе (первые уроки) */
+.md .db-tile.r-o { border-radius: 4px; border-bottom-width: 7px; border-bottom-color: #1B5FB0; box-shadow: none; }
+.md .db-tile.r-ex { border-left: 9px solid #F5B820; }
+.md .db-tile.r-so { border-radius: 26px 26px 5px 5px; border-top: 6px solid #E01A3C; }
+@keyframes db-in { from { opacity: 0; transform: translateY(9px); } }
+.md .db-tr { width: 100%; padding-top: 6px; text-align: center; }
+.md .db-tr b { display: block; font: 800 17px/1.25 var(--f-ui); }
+.md .db-tr small { font: 600 13px/1.3 var(--f-ui); color: var(--ink-soft); }
+.md .db-flip { position: absolute; left: 49%; bottom: 16px; transform: translateX(-50%) rotate(-3deg); min-height: 48px; padding: 8px 20px; border-radius: 14px; border: 2px solid #2A1F18; background: #E01A3C; color: #fff; font: 800 18px/1 var(--f-ui); box-shadow: 0 4px 0 #2A1F18; animation: db-nudge .7s ease-in-out infinite alternate; }
+.md .db-flip[hidden] { display: none; }
+@keyframes db-nudge { to { box-shadow: 0 4px 0 #2A1F18, 0 0 0 9px rgb(224 26 60 / .3); } }
+
+.md .db-ct .db-ask { justify-content: flex-start; min-height: 80px; padding: 4px 8px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--edge); text-align: left; }
+.md .db-ct .db-ask:has(.db-fin) { justify-content: center; text-align: center; }
+.md .db-ph { flex: 1; min-width: 0; } .md .db-ph > b { display: block; } .md .db-ph > b[hidden] { display: none; }
+.md .db-ph .ru { color: var(--ink); }
+.md .db-face { flex: none; width: 46px; height: 46px; } .md .db-face svg { display: block; width: 100%; height: 100%; }
+.md .db-ear { flex: none; width: 46px; height: 46px; }
+.md .db-line { display: flex; flex-wrap: wrap; gap: 4px 7px; align-items: flex-end; min-height: 26px; margin-top: 3px; }
+.md .db-line i { height: 22px; min-width: 0; }
+.md .db-line .in { animation: db-in .2s ease both; }
+.md .db-ct .db-tray { min-height: 104px; align-content: center; align-items: center; }
+.md .db-screen { position: absolute; display: grid; place-items: center; pointer-events: none; animation: db-in .2s ease both; }
+.md .db-screen svg { display: block; height: 92%; max-width: 92%; border-radius: 8px; border: 2px solid #2A1F18; }
+.md .db-screen.ask svg { height: 62%; border: 0; animation: db-look 1.6s ease-in-out infinite alternate; }
+@keyframes db-look { from { transform: translateX(-26%) rotate(-7deg); } to { transform: translateX(26%) rotate(7deg); } }
+.md .db-spot { position: absolute; border: 0; padding: 0; background: transparent; border-radius: 12px; }
+.md .db-spot::after { content: ''; position: absolute; inset: 8px 5px 4px; border-radius: 12px; border: 2.5px dashed rgb(224 26 60 / .55); }
+.md .db-spot.over::after { background: rgb(245 184 32 / .35); border-style: solid; }
+.md .db-fig { width: 84px; height: 96px; padding: 4px; border: 2px solid #2A1F18; border-radius: 16px; background: #FFF0BE; box-shadow: 0 3px 0 #2A1F18; touch-action: none; }
+.md .db-fig svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.md .db-paw { flex: 1 1 0; min-width: 0; min-height: 98px; padding: 4px 6px 8px; border-radius: 18px; border: 2px solid #2A1F18; background: var(--surface); box-shadow: 0 4px 0 #2A1F18; touch-action: manipulation; user-select: none; }
+.md .db-paw i { display: block; width: 50px; height: 50px; margin: 0 auto 2px; transition: transform .35s cubic-bezier(.2, .8, .3, 1); pointer-events: none; } .md .db-paw i svg { display: block; width: 100%; height: 100%; }
+.md .db-paw b { display: block; font: 800 clamp(13px, 3.9vw, 16px)/1.15 var(--f-ka); }
+.md .db-paw small { font: 600 12px/1.2 var(--f-ui); color: var(--ink-soft); }
+.md .db-paw.up i { transform: translateY(-20px) scale(1.18) rotate(-9deg); }
+.md .db-paw.slam i { transform: translateY(5px) scale(1.25, .82); transition-duration: .06s; }
+.md .db-photos { display: flex; gap: 7px; width: 100%; }
+.md .db-photo { --mx: -99px; --my: 0px; position: relative; flex: 1 1 0; min-width: 0; aspect-ratio: 1 / 1.12; max-height: 100px; padding: 0; border: 4px solid #FFFDF6; border-bottom-width: 11px; border-radius: 5px; background: #2A1F18; box-shadow: 0 0 0 2px #2A1F18; overflow: hidden; touch-action: none; }
+.md .db-photo svg { display: block; width: 100%; height: 100%; }
+.md .db-photo span { position: absolute; inset: 0; } .md .db-photo .dim { filter: brightness(.22) saturate(.4); }
+.md .db-photo .lit { clip-path: circle(24px at var(--mx) var(--my)); }
+.md .db-photo.open .lit { clip-path: none; } .md .db-photo.open { box-shadow: 0 0 0 4px #E01A3C; transform: translateY(-5px) scale(1.04); }
+@media (max-height: 640px) {
+  .md .db-tw, .md .db-ct { gap: 5px; }
+  .md .db-scene { min-height: 170px; }
+  .md .db-tray { min-height: 146px; gap: 4px; } .md .m-arms .db-tray { min-height: 98px; } .md .db-ct .db-tray { min-height: 98px; }
+  .md .db-tile { min-height: 45px; }
+  .md .db-ask { min-height: 34px; } .md .db-ct .db-ask { min-height: 76px; }
+  .md .db-fig { height: 84px; width: 76px; } .md .db-paw { min-height: 88px; } .md .db-paw i { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) { .md .db-tile, .md .db-flip, .md .db-line .in, .md .db-screen, .md .db-screen.ask svg { animation: none; } }
+/* длинная фраза в рамке мультика: помещается и на 320 */
+.md .sub .tword:has(> b:nth-child(16)) { font-size: min(5vw, 24px) !important; padding-inline: 10px; }
+.md .sub .tword:has(> b:nth-child(22)) { font-size: min(4.4vw, 22px) !important; }
+/* «Пишу сам» с одной картинкой: вторая колонка не нужна (320 px) */
+.md .lk-w-pics:not(:has(> :nth-child(2))) { grid-template-columns: 1fr; }
+.md .db-hum { animation: db-hum .12s linear infinite alternate; } @keyframes db-hum { from { translate: -1px 0; } to { translate: 1px 0; } }
