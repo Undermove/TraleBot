@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { examCodeOf } from '../exam/api'
 import { skillsLine } from './skills'
 import type { Screen } from '../types'
 import { PRO_MODULE_IDS } from '../types'
@@ -111,9 +112,9 @@ export default function CourseLevels({ course, hasAccess, navigate, onPaywall }:
                 onOpen={openModule} onStep={() => { appEvents.tap(`step-${s.def.code}`); setSheet({ kind: 'step', step: s }) }} />
             ))}
             {/* Рубеж стоит на границе уровней: после последней ступени своего уровня. Открыт всегда, без условий. */}
-            {(l.def.code === 'A1' || l.def.code === 'A2' || l.def.code === 'B1') && l.examOpen && (
+            {l.examOpen && (
               <ExamCard code={l.def.code} passedAt={course.passedExams[l.def.code] ?? null}
-                onOpen={() => { const code = l.def.code as 'A1' | 'A2' | 'B1'; appEvents.tap(`exam-${code.toLowerCase()}`); navigate({ kind: 'exam', code }) }} />
+                onOpen={() => { const code = examCodeOf(l.def.code); appEvents.tap(`exam-${code.toLowerCase()}`); navigate({ kind: 'exam', code }) }} />
             )}
           </div>
         </section>
@@ -191,6 +192,7 @@ const EXAM_LINE: Record<string, string> = {
   A1: 'экзамен по всему, что выше · 30 заданий',
   A2: 'слушаю, читаю, пишу, говорю · 56 заданий',
   B1: 'неделя у Нино в деревне · 60 заданий',
+  B2: 'ключ от пекарни · 60 заданий',
 }
 
 /** Карточка экзамена-рубежа — та же, что стояла в прежнем списке курса после «Моего дня». */

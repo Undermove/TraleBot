@@ -3,7 +3,7 @@ import LoaderLetter from '../components/LoaderLetter'
 import { appEvents } from '../analytics/appEvents'
 import type { CatalogDto, ProgressState, Screen } from '../types'
 import { OPEN_EXAMS, buildLine, lessonKey, stationsOf, withPassedExams, type LineItem, type LineOverrides } from './line'
-import { clearParty, examApiFor, leaveParty, pendingParty, type ExamCode, type ExamDevAction } from '../exam/api'
+import { clearParty, examApiFor, examCodeOf, leaveParty, pendingParty, type ExamCode, type ExamDevAction } from '../exam/api'
 import { progressFromDto } from '../progress'
 import { courseSession } from './session'
 import { COURSE_MAP_TEST, courseMapSound, setCourseMapSound } from './flag'
@@ -110,7 +110,7 @@ export default function CourseMapScreen({ catalog, progress, navigate, setProgre
         startAt: station ?? gained ?? courseSession.lastStation(),
         street: station && trip ? { moduleId: trip.moduleId, lessonId: trip.lessonId } : null,
         exams: [...OPEN_EXAMS],
-        onExam: (code?: string) => live.current.navigate({ kind: 'exam', code: code === 'A2' || code === 'B1' ? code : 'A1' }),
+        onExam: (code?: string) => live.current.navigate({ kind: 'exam', code: examCodeOf(code) }),
         onOpen: open,
         onEvent: event,
         onSound: setCourseMapSound,
