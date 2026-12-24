@@ -1,0 +1,791 @@
+{
+ "note": "Снимок таблицы 2.11 плана B2.3 (_plans/b2/step-3.md); вердикты по каждой строке — ka-check/step-3.tsv. Собрано скриптом, не перепечатано.",
+ "rows": [
+  {
+   "ka": "უნდა ამეღო",
+   "ru": "надо было взять (мне)",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8483055 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ქოლგა უნდა ამეღო",
+   "ru": "надо было взять зонт",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ადრე უნდა გამეკეთებინა",
+   "ru": "надо было сделать это раньше",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ამით უნდა დამეწყო",
+   "ru": "с этого и надо было начать",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 217201 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ადრე უნდა დამეწყო",
+   "ru": "надо было начать раньше",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "უნდა მეთქვა",
+   "ru": "надо было сказать (мне)",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 59977 ; OPUS TED ka, строка 21153 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ეს არ უნდა მეთქვა",
+   "ru": "не надо было этого говорить (мне)",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 59977 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "უნდა დამერეკა",
+   "ru": "надо было позвонить (мне)",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "უნდა მეყიდა",
+   "ru": "надо было купить (мне)",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ბილეთი უნდა მეყიდა",
+   "ru": "надо было купить билет",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ფანჯარა უნდა დამეხურა",
+   "ru": "надо было закрыть окно",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ქურთუკი უნდა ჩამეცვა",
+   "ru": "надо было надеть куртку",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ადრე უნდა გამეღვიძა",
+   "ru": "надо было проснуться раньше",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ადრე უნდა დამეძინა",
+   "ru": "надо было раньше лечь спать",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ტორტი არ უნდა შემეჭამა",
+   "ru": "не надо было есть торт",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ამდენი არ უნდა შემეჭამა",
+   "ru": "не надо было столько есть",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "უნდა გეთქვა",
+   "ru": "надо было сказать (тебе)",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 43275 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ეს არ უნდა გეთქვა",
+   "ru": "не надо было этого говорить (тебе)",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ქოლგა უნდა აგეღო",
+   "ru": "надо было взять зонт (тебе)",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "უნდა დაგერეკა",
+   "ru": "надо было позвонить (тебе)",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "კარი უნდა დაგეხურა",
+   "ru": "надо было закрыть дверь (тебе)",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ადრე უნდა გეფიქრა",
+   "ru": "раньше надо было думать (тебе)",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ჯერ მაცივარი უნდა გაგეღო",
+   "ru": "сначала надо было открыть холодильник (тебе)",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ნინოს უნდა დაერეკა",
+   "ru": "Нино надо было позвонить",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ბომბორას ქოლგა უნდა აეღო",
+   "ru": "Бомборе надо было взять зонт",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "კატას ტორტი არ უნდა შეეჭამა",
+   "ru": "коту не надо было есть торт",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "კატას უნდა ეთქვა",
+   "ru": "коту надо было сказать",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ადრე უნდა წავსულიყავი",
+   "ru": "надо было уйти раньше (мне)",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + движение/быть, кто без хвостика: https://ka.wikisource.org/wiki/ჯაყოს_ხიზნები"
+  },
+  {
+   "ka": "ადრე უნდა მოვსულიყავი",
+   "ru": "надо было прийти раньше (мне)",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "სახლში უნდა წასულიყავი",
+   "ru": "тебе надо было идти домой",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + движение/быть, кто без хвостика: https://ka.wikisource.org/wiki/ჯაყოს_ხიზნები"
+  },
+  {
+   "ka": "ნინო ადრე უნდა მოსულიყო",
+   "ru": "Нино надо было прийти раньше",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + движение/быть, кто без хвостика: https://ka.wikisource.org/wiki/ჯაყოს_ხიზნები"
+  },
+  {
+   "ka": "ბომბორა ადრე უნდა წასულიყო",
+   "ru": "Бомборе надо было уйти раньше",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + движение/быть, кто без хвостика: https://ka.wikisource.org/wiki/ჯაყოს_ხიზნები"
+  },
+  {
+   "ka": "სახლში უნდა ვყოფილიყავი",
+   "ru": "мне надо было быть дома",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ტაქსით უნდა წავსულიყავით",
+   "ru": "нам надо было ехать на такси",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + движение/быть, кто без хвостика: https://ka.wikisource.org/wiki/ჯაყოს_ხიზნები"
+  },
+  {
+   "ka": "ვნანობ",
+   "ru": "жалею",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8468556 ; OPUS OpenSubtitles v2024 ka, строка 236980 ; OPUS TED ka, строка 17019"
+  },
+  {
+   "ka": "უკვე გვიანია",
+   "ru": "уже поздно",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 227744 ; OPUS TED ka, строка 5575 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "არა უშავს",
+   "ru": "ничего страшного",
+   "status": "✔",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 1726) ; OPUS OpenSubtitles v2024 ka, строка 44149 ; OPUS TED ka, строка 19566"
+  },
+  {
+   "ka": "შემდეგ ჯერზე",
+   "ru": "в следующий раз",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 234968 ; OPUS TED ka, строка 26291 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "რა სამწუხაროა!",
+   "ru": "как жаль!",
+   "status": "✔",
+   "source": "geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 4746) ; OPUS OpenSubtitles v2024 ka, строка 163881 ; OPUS TED ka, строка 27637"
+  },
+  {
+   "ka": "ჩემი ბრალია",
+   "ru": "это моя вина",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8482851 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 4726) ; OPUS OpenSubtitles v2024 ka, строка 40275"
+  },
+  {
+   "ka": "დამავიწყდა",
+   "ru": "я забыл",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8492371 ; origin/main:src/Trale/Lessons/GeorgianLikeTaste/questions12.json ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 5151)"
+  },
+  {
+   "ka": "საჩუქარი უნდა მეყიდა",
+   "ru": "надо было купить подарок",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "გუშინ უნდა დამერეკა",
+   "ru": "надо было позвонить вчера",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ქოლგა უნდა ავიღო",
+   "ru": "надо взять зонт",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «надо сделать»: https://en.wiktionary.org/wiki/უნდა ; if-then (origin/main)"
+  },
+  {
+   "ka": "ბილეთი უნდა ვიყიდო",
+   "ru": "надо купить билет",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "უნდა დავრეკო",
+   "ru": "надо позвонить",
+   "status": "✔",
+   "source": "origin/main:src/Trale/Lessons/GeorgianIfThen/questions10.json ; OPUS TED ka, строка 24123 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "უნდა წავიდე",
+   "ru": "надо идти",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/4831047 ; origin/main:src/Trale/Lessons/GeorgianIfThen/questions10.json ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 6933)"
+  },
+  {
+   "ka": "უნდა ვთქვა",
+   "ru": "надо сказать",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8450193 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 13396) ; OPUS OpenSubtitles v2024 ka, строка 2876"
+  },
+  {
+   "ka": "ფანჯარა უნდა დავხურო",
+   "ru": "надо закрыть окно",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «надо сделать»: https://en.wiktionary.org/wiki/უნდა ; if-then (origin/main)"
+  },
+  {
+   "ka": "ქურთუკი უნდა ჩავიცვა",
+   "ru": "надо надеть куртку",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «надо сделать»: https://en.wiktionary.org/wiki/უნდა ; if-then (origin/main)"
+  },
+  {
+   "ka": "უნდა დავიწყო",
+   "ru": "надо начать",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8486315 ; geofl.ge, «Описания уровней» http://geofl.ge/resource/doneebi/ (строка текста 6209) ; OPUS OpenSubtitles v2024 ka, строка 228253"
+  },
+  {
+   "ka": "უნდა გავაკეთო",
+   "ru": "надо сделать",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/13939213 ; OPUS OpenSubtitles v2024 ka, строка 2621 ; OPUS TED ka, строка 15021"
+  },
+  {
+   "ka": "ადრე უნდა დავიძინო",
+   "ru": "надо пораньше лечь спать",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "წვიმა დაიწყო!",
+   "ru": "начался дождь!",
+   "status": "✔¹",
+   "source": "origin/main:src/Trale/Lessons/GeorgianBeforeSuddenly/questions10.json"
+  },
+  {
+   "ka": "ავტობუსი უკვე წავიდა",
+   "ru": "автобус уже ушёл",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "მატარებელი უკვე წავიდა",
+   "ru": "поезд уже ушёл",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "მატარებელი ჯერ აქ არის",
+   "ru": "поезд ещё здесь",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); geofl.ge «ჯერ აქ ვარ»"
+  },
+  {
+   "ka": "ტორტი დაიწვა!",
+   "ru": "торт сгорел!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "კატამ ტორტი შეჭამა",
+   "ru": "кот съел торт",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "გარეთ ცივა",
+   "ru": "на улице холодно",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ბილეთი არ მაქვს",
+   "ru": "у меня нет билета",
+   "status": "✔¹",
+   "source": "https://tatoeba.org/ka/sentences/show/14088627"
+  },
+  {
+   "ka": "რა მოხდა?",
+   "ru": "Что случилось?",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/14051314 ; origin/main:src/Trale/Lessons/GeorgianBeforeSuddenly/questions11.json ; OPUS OpenSubtitles v2024 ka, строка 40358"
+  },
+  {
+   "ka": "წვიმა დაიწყო, მე კი ქოლგა არ მქონდა.",
+   "ru": "Начался дождь, а у меня не было зонта.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X …, Y კი …: https://tatoeba.org/ka/sentences/show/8475548 ; https://tatoeba.org/ka/sentences/show/8953653"
+  },
+  {
+   "ka": "ქოლგა უნდა აგეღო.",
+   "ru": "Надо было взять зонт.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ვიცი. ქოლგა უნდა ამეღო.",
+   "ru": "Знаю. Надо было взять зонт.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ქურთუკი სად არის?",
+   "ru": "А куртка где?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379"
+  },
+  {
+   "ka": "სახლში. ქურთუკიც უნდა ჩამეცვა.",
+   "ru": "Дома. Куртку тоже надо было надеть.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "მე კი სახლში ვიყავი!",
+   "ru": "А я был дома!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X …, Y კი …: https://tatoeba.org/ka/sentences/show/8475548 ; https://tatoeba.org/ka/sentences/show/8953653"
+  },
+  {
+   "ka": "არა უშავს. ჩაი დალიე.",
+   "ru": "Ничего страшного. Выпей чаю.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); geofl.ge «დალიეთ» ; курс (просьбы)"
+  },
+  {
+   "ka": "სად არის ავტობუსი?",
+   "ru": "Где автобус?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379"
+  },
+  {
+   "ka": "ავტობუსი უკვე წავიდა.",
+   "ru": "Автобус уже ушёл.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "ადრე უნდა გამეღვიძა.",
+   "ru": "Надо было раньше проснуться.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ადრე უნდა დაგეძინა!",
+   "ru": "Надо было раньше лечь спать!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "გუშინ ფილმს ვუყურებდი.",
+   "ru": "Вчера я смотрел фильм.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "ტაქსით წავიდეთ.",
+   "ru": "Поехали на такси.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8482799 (давай сделаем) ; OS «სად წავიდეთ»"
+  },
+  {
+   "ka": "ფული სახლში დავტოვე.",
+   "ru": "Я оставил деньги дома.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "ფულიც უნდა აგეღო!",
+   "ru": "И деньги надо было взять!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ფეხით წავიდეთ.",
+   "ru": "Пойдём пешком.",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "დღეს კატის დაბადების დღეა.",
+   "ru": "Сегодня у кота день рождения.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8483955 ; 8543951"
+  },
+  {
+   "ka": "ტორტი გამოვაცხვე!",
+   "ru": "Я испёк торт!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "ტორტი სად არის?",
+   "ru": "А где торт?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379"
+  },
+  {
+   "ka": "ღუმელში. დამავიწყდა!",
+   "ru": "В духовке. Я забыл!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "ბომბორა, ტორტი დაიწვა!",
+   "ru": "Бомбора, торт сгорел!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "წიგნს ვკითხულობდი. ჩემი ბრალია.",
+   "ru": "Я читал книгу. Это моя вина.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); таблица глагола в verbs.json, порядок слов как T8478616"
+  },
+  {
+   "ka": "უნდა გეთქვა! დაგეხმარებოდი.",
+   "ru": "Надо было сказать! Я бы тебе помогла.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "მართალი ხარ. უნდა მეთქვა.",
+   "ru": "Ты права. Надо было сказать.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "მაღაზიაში წავიდეთ და ტორტი ვიყიდოთ.",
+   "ru": "Пойдём в магазин и купим торт.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/13592907"
+  },
+  {
+   "ka": "თევზის ტორტი!",
+   "ru": "Рыбный торт!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "მატარებელი ცხრა საათზე წავა.",
+   "ru": "Поезд уйдёт в девять.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); geofl.ge «ცხრა საათზე მოვალთ»"
+  },
+  {
+   "ka": "ჯერ რვა საათია. დრო გვაქვს.",
+   "ru": "Ещё только восемь. Время есть.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); OS 220370"
+  },
+  {
+   "ka": "ბილეთები სად არის?",
+   "ru": "А билеты где?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379"
+  },
+  {
+   "ka": "ბილეთები? ბილეთები უნდა ვიყიდო!",
+   "ru": "Билеты? Билеты надо купить!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «надо сделать»: https://en.wiktionary.org/wiki/უნდა ; if-then (origin/main)"
+  },
+  {
+   "ka": "ბომბორა! გუშინ უნდა გეყიდა!",
+   "ru": "Бомбора! Надо было вчера купить!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "მართალი ხარ. გუშინ უნდა მეყიდა.",
+   "ru": "Ты права. Надо было вчера купить.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "მატარებელი უკვე წავიდა.",
+   "ru": "Поезд уже ушёл.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "მე კი ბილეთი მაქვს!",
+   "ru": "А у меня есть билет!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X …, Y კი …: https://tatoeba.org/ka/sentences/show/8475548 ; https://tatoeba.org/ka/sentences/show/8953653"
+  },
+  {
+   "ka": "კატა უკვე მატარებელში არის!",
+   "ru": "Кот уже в поезде!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379"
+  },
+  {
+   "ka": "კატას უნდა ეთქვა!",
+   "ru": "Коту надо было сказать!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ბომბორა, გუშინ დედას დაურეკე?",
+   "ru": "Бомбора, ты вчера маме позвонил?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/9053263"
+  },
+  {
+   "ka": "არა, დამავიწყდა.",
+   "ru": "Нет, забыл.",
+   "status": "✔¹",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 191549"
+  },
+  {
+   "ka": "გუშინ დედას დაბადების დღე ჰქონდა!",
+   "ru": "Вчера у мамы был день рождения!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/8483955 ; 8543951"
+  },
+  {
+   "ka": "ვიცი. გუშინ უნდა დამერეკა.",
+   "ru": "Знаю. Надо было вчера позвонить.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "საჩუქარი იყიდე?",
+   "ru": "А подарок купил?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "არა. საჩუქარიც უნდა მეყიდა.",
+   "ru": "Нет. И подарок надо было купить.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "არა უშავს. დღეს დაურეკე.",
+   "ru": "Ничего страшного. Позвони сегодня.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/9053263"
+  },
+  {
+   "ka": "რა ვუთხრა?",
+   "ru": "Что ей сказать?",
+   "status": "✔",
+   "source": "https://tatoeba.org/ka/sentences/show/8465690 ; OPUS OpenSubtitles v2024 ka, строка 236416 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "სიმართლე უნდა უთხრა.",
+   "ru": "Надо сказать правду.",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "მე კი გუშინ დავურეკე!",
+   "ru": "А я вчера ей позвонил!",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X …, Y კი …: https://tatoeba.org/ka/sentences/show/8475548 ; https://tatoeba.org/ka/sentences/show/8953653"
+  },
+  {
+   "ka": "გუშინ ცუდი დღე იყო.",
+   "ru": "Вчера был плохой день.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X არის / იყო Y: https://tatoeba.org/ka/sentences/show/8493716 , https://tatoeba.org/ka/sentences/show/12293379"
+  },
+  {
+   "ka": "დილით ბევრი თევზი შევჭამე.",
+   "ru": "Утром я съел много рыбы.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); https://tatoeba.org/ka/sentences/show/6923252"
+  },
+  {
+   "ka": "ამდენი არ უნდა შემეჭამა.",
+   "ru": "Не надо было столько есть.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "მერე ეზოში ვსეირნობდი და წვიმა დაიწყო.",
+   "ru": "Потом я гулял во дворе, и начался дождь.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); «წვიმა დაიწყო» — before-suddenly (origin/main)"
+  },
+  {
+   "ka": "სახლში უნდა ვყოფილიყავი!",
+   "ru": "Надо было быть дома!",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "საღამოს ბომბორამ კარი დახურა, მე კი ეზოში ვიყავი.",
+   "ru": "Вечером Бомбора закрыл дверь, а я был во дворе.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X …, Y კი …: https://tatoeba.org/ka/sentences/show/8475548 ; https://tatoeba.org/ka/sentences/show/8953653"
+  },
+  {
+   "ka": "ბომბორას კარი არ უნდა დაეხურა.",
+   "ru": "Бомборе не надо было закрывать дверь.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "მე კი ადრე უნდა მოვსულიყავი.",
+   "ru": "А мне надо было прийти раньше.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + движение/быть, кто без хвостика: https://ka.wikisource.org/wiki/ჯაყოს_ხიზნები"
+  },
+  {
+   "ka": "რატომ არ აიღე ქოლგა?",
+   "ru": "почему ты не взял зонт?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); таблица глагола в verbs.json, порядок слов как T8478616"
+  },
+  {
+   "ka": "რატომ დაიგვიანე?",
+   "ru": "почему ты опоздал?",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "რა უნდა გაგეკეთებინა?",
+   "ru": "что тебе надо было сделать?",
+   "status": "✔",
+   "source": "OPUS TED ka, строка 24861 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "ვის უნდა დაერეკა?",
+   "ru": "кому надо было позвонить?",
+   "status": "✔¹",
+   "source": "OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "რატომ არ მითხარი?",
+   "ru": "почему ты мне не сказал?",
+   "status": "✔",
+   "source": "OPUS OpenSubtitles v2024 ka, строка 238050 ; OPUS NLLB ka (веб-текст)"
+  },
+  {
+   "ka": "დღეს დავიგვიანე.",
+   "ru": "Сегодня я опоздал.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  },
+  {
+   "ka": "ტაქსით უნდა წავსულიყავი.",
+   "ru": "Надо было ехать на такси.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + движение/быть, кто без хвостика: https://ka.wikisource.org/wiki/ჯაყოს_ხიზნები"
+  },
+  {
+   "ka": "ქურთუკი უნდა ჩაგეცვა.",
+   "ru": "Надо было надеть куртку (тебе).",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "ქოლგა სახლში დავტოვე, წვიმა კი დაიწყო.",
+   "ru": "Зонт я оставил дома, а дождь начался.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X …, Y კი …: https://tatoeba.org/ka/sentences/show/8475548 ; https://tatoeba.org/ka/sentences/show/8953653"
+  },
+  {
+   "ka": "შემდეგ ჯერზე ქოლგას ავიღებ.",
+   "ru": "В следующий раз возьму зонт.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); таблица глагола в verbs.json, порядок слов как T8478616"
+  },
+  {
+   "ka": "გუშინ მატარებელი წავიდა, მე კი სახლში ვიყავი.",
+   "ru": "Вчера поезд ушёл, а я был дома.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); X …, Y კი …: https://tatoeba.org/ka/sentences/show/8475548 ; https://tatoeba.org/ka/sentences/show/8953653"
+  },
+  {
+   "ka": "ბილეთი გუშინ უნდა მეყიდა.",
+   "ru": "Билет надо было купить вчера.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "დღეს ბილეთი უნდა ვიყიდო.",
+   "ru": "Сегодня надо купить билет.",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «надо сделать»: https://en.wiktionary.org/wiki/უნდა ; if-then (origin/main)"
+  },
+  {
+   "ka": "გასაღები უნდა ამეღო",
+   "ru": "надо было взять ключ",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`); უნდა + форма «было»: https://en.wiktionary.org/wiki/უნდა ; https://tatoeba.org/ka/sentences/show/8457263"
+  },
+  {
+   "ka": "გასაღები სახლში დავტოვე",
+   "ru": "я оставил ключ дома",
+   "status": "✔п",
+   "source": "по словам (разбор — `ka-check/step-3.tsv`)"
+  }
+ ]
+}

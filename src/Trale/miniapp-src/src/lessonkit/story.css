@@ -177,7 +177,7 @@
 .md .lk-vm-rate { padding: 0 7px; border: 0; border-radius: 7px; background: #DCE8F6; color: #1B5FB0 !important; font-size: 11.5px; font-weight: 800; }
 
 /* ───── «вот что было»: все кадры с текстом ───── */
-.md .lk-st-grid { margin-top: 8px; flex: 1 1 0; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; perspective: 800px; padding: 2px 4px 6px 2px; }
+.md .lk-st-grid { margin-top: 8px; flex: 1 1 0; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; grid-auto-rows: max-content; perspective: 800px; padding: 2px 4px 6px 2px; }
 .md .lk-st-rcard { border: 2px solid #15100A; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 3px 3px 0 #15100A; transition: transform .25s, box-shadow .25s; animation: lk-st-flip .6s cubic-bezier(.3, 1.3, .5, 1) var(--d) both; }
 @keyframes lk-st-flip { from { transform: rotateY(90deg); opacity: 0 } }
 .md .lk-st-rcard.on { transform: translateY(-3px) scale(1.03); box-shadow: 4px 5px 0 #15100A, 0 0 0 3px #F5B820; }
