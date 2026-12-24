@@ -9,22 +9,24 @@ export function installTalk(k) {
 
   /** Каркас разбора: исправления по словарю FIX модуля + его тематические проверки. */
   // soft (B1): незнакомое слово (нет ни в ru, ни в fix) не ругаем — пишем «это слово я не знаю — проверь сам», балл не снимаем
-  function review(text, { fix = {}, ru: RU = {}, verbs = [], topics: TOPIC = {}, checks = [], praise = 'Всё получилось.', verbsHint, soft = false } = {}) {
+  function review(text, { fix = {}, ru: RU = {}, verbs = [], topics: TOPIC = {}, checks = [], praise = 'Всё получилось.', verbsHint, soft = false, whole } = {}, qs = []) {
     const sentences = text.split(/[.!?\n]+/).map(s => s.trim()).filter(Boolean)
     if (!sentences.length) return [$(`<div class="coach">Ответов нет — вернись и собери хотя бы одну фразу.</div>`)]
     const cards = [], topics = new Set(); let good = 0
-    for (const s of sentences) {
+    for (const [n, s] of sentences.entries()) {
       const words = s.split(/[\s,]+/).filter(Boolean), fixes = [], out = [], ru = []
+      // на какой вопрос отвечали: знаем, если фраз столько же, сколько вопросов
+      const ask = qs.length === sentences.length ? qs[n] : undefined, full = !!whole?.(words, ask)
       const verb = words.find(w => verbs.includes(w))
       for (const w of words) {
-        if (fix[w]) { const [to, why, t] = fix[w]; out.push(`<s>${w}</s> <ins>${to}</ins>`); fixes.push(why); topics.add(t); ru.push(RU[to] ?? '…'); continue }
+        if (fix[w] && !full) { const [to, why, t] = fix[w]; out.push(`<s>${w}</s> <ins>${to}</ins>`); fixes.push(why); topics.add(t); ru.push(RU[to] ?? '…'); continue }
         out.push(w); ru.push(RU[w] ?? '…')
       }
       // проверки модуля видят слова фразы и могут заменить слово в out и дописать объяснение
-      checks.forEach(c => c(words, out, fixes, topics))
+      if (!full) checks.forEach(c => c(words, out, fixes, topics, ask))
       // одно слово — ещё не ответ: нужна целая фраза
       const unknown = soft ? words.filter(w => !(w in RU) && !fix[w]) : []
-      const kind = fixes.length ? 'fix' : words.length > 1 && (verb || !verbs.length || unknown.length) ? 'ok' : 'unk'
+      const kind = fixes.length ? 'fix' : full || words.length > 1 && (verb || !verbs.length || unknown.length) ? 'ok' : 'unk'
       if (kind === 'ok') good++
       const unkNote = unknown.length ? `<span class="unk">${unknown.length > 1 ? 'Эти слова я не знаю' : 'Это слово я не знаю'} — проверь сам: <b lang="ka">${unknown.join(', ')}</b></span>` : ''
       cards.push($(`<div class="rv ${kind}"><div class="src" lang="ka">${out.join(' ')}.</div><div class="ru">${ru.join(' ')}</div>
@@ -39,7 +41,7 @@ export function installTalk(k) {
   function talkGame({ title, sub, who, qs, ka, again, bank, final, pre = [], can = [], review: own, rules, placeholder = '', kbd = null }) {
     const chat = $(`<div class="chat"><div class="chat-top"><div class="ava" lang="ka">ნ</div><div class="who">Нино<small>${who}</small></div></div></div>`)
     const answers = []
-    const reviewOf = own ?? (text => review(text, rules))
+    const reviewOf = own ?? ((text, asked) => review(text, rules, asked))
     runGame({
       title, sub,
       levels: [...pre, ...qs.map((q, i) => ({ name: ka ? `Вопрос ${i + 1} из ${qs.length}` : q.q, mech: 'talk', run: (stage, done) => {
@@ -89,11 +91,11 @@ export function installTalk(k) {
         row.querySelector('.send').onclick = () => send(ta.hidden ? words.join(' ') : ta.value.trim().replace(/[.!?]+$/, ''))
         if (i === 0) later(() => { ghost(tray.firstElementChild, ans); tip(ka ? m : ans, ka ? 'Слова перемешаны, есть ловушки. Не понял вопрос — нажми «перевести»' : 'Тапни или перетащи слова сюда. Ошибок не бойся — разбор будет в конце', ka ? 'below' : 'above') }, ka ? 1400 : 500)
       } }))],
-      end: stage => talkReview(stage, answers, chat, { again, bank, final, can, reviewOf }),
+      end: stage => talkReview(stage, answers, chat, { again, bank, final, can, reviewOf, qs }),
     })
   }
 
-  function talkReview(stage, answers, chat, { again, bank, final, can, reviewOf }) {
+  function talkReview(stage, answers, chat, { again, bank, final, can, reviewOf, qs }) {
     untip(); unghost(); k._setFit(null); chat._ro?.disconnect(); chat._obs?.disconnect()
     // переписка остаётся окошком сверху, под ней — разбор по одной фразе
     // разбор листается внутри своего окошка, кнопки всегда внизу экрана
@@ -101,7 +103,7 @@ export function installTalk(k) {
     stage.replaceChildren(chat, list); fill(stage)
     chat.classList.add('live'); chat.style.maxHeight = '22dvh'; chat.scrollTop = chat.scrollHeight
     const typing = $(`<div class="msg her typing"><i></i><i></i><i></i></div>`); chat.append(typing)
-    const cards = reviewOf(answers.join('. '))
+    const cards = reviewOf(answers.join('. '), qs)
     later(() => { typing.remove(); list.append(cards[0]); haptic('pop') }, 1200)
     // Разбор приходит по одному предложению — не стеной текста
     cards.slice(1).forEach((c, i) => later(() => { list.append(c); fx.pick(); if (c.classList.contains('fix')) haptic('soft'); list.scrollTo?.({ top: list.scrollHeight, behavior: 'smooth' }) }, 1900 + i * 900))

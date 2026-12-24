@@ -2,7 +2,7 @@
 // Проверки данных модуля «Кто это сделал»: план уроков, записи, материал плана.
 import { describe, expect, it, vi } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
-import { checkModule, lessonsOf } from '../../lessonkit/testkit'
+import { checkModule, lessonsOf, checkTalk } from '../../lessonkit/testkit'
 import engine from './engine'
 import { DATA, WHO, DID, caseKey, SAW_PAIRS } from './data'
 import { META } from './meta'
@@ -77,5 +77,11 @@ describe('past-who: грузинский только из материала п
       const src = readFileSync(`src/a2/past-who/${f}`, 'utf8')
       expect(src).not.toMatch(/падеж|эргатив|аорист|Oswald/i)
     }
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
   })
 })

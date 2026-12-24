@@ -1,7 +1,7 @@
 // @ts-nocheck — план уроков: подписи шагов и механик — в lessonkit/types.ts и mechanics.ts.
 // Модуль «Кто это сделал» (past-who) — раздел 6 плана A2. Грузится лениво, когда ученик открывает урок.
 // Памятка строителю — lessonkit/README.md. Грузинский — только из data.ts (а туда — из таблиц плана, material.json).
-import { createKit, BASE_ICONS } from '../../lessonkit'
+import { createKit, BASE_ICONS, talkQs, talkRules } from '../../lessonkit'
 import type { EpisodeDef, LessonFactory, SortCard, TruthCard } from '../../lessonkit'
 import { META } from './meta'
 import { DATA, DID, WHO, CAT_DAY, MOM_NOTE, caseKey } from './data'
@@ -345,18 +345,14 @@ const PLAN: LessonFactory[] = [
   ], end: end(PH.saw_cat_boy.ka, 'Ты читаешь, кто кого: смотри на значок.', ['dainakha', 'girlM', 'c_cat_shechama']) }),
 
   (ctx) => { kit.talkGame({
-    title: 'Что случилось?', sub: 'Урок 10 · итог части', who: 'только что из Тбилиси', ka: true, again: ctx.again, bank: ctx.bank, rules: RULES,
+    title: 'Что случилось?', sub: 'Урок 10 · итог части', who: 'только что из Тбилиси', ka: true, again: ctx.again, bank: ctx.bank, rules: TALK_RULES,
     pre: [
       { review: true, name: 'Кто кого — на слух', run: S.of('arrowLevel', arrowLevel, { pairs: pairsN(3), ear: true }) },
       { name: 'Две фразы', run: S.learnRow(['ramokhda', 'arvitsi']) },
       { name: 'Три дела на слух', run: S.of('caseLevel', caseLevel, { cases: [C('cat', 'shechama', 'khach', ['cheese', 'cup']), C('mom', 'iqida', 'bread', ['cheese']), C('nino', 'dalia', 'cup', ['khach'])], suspects: 4, ear: true }) },
       { name: 'Смесь', run: kit.mix([P.sort(() => CARDS_MA(1), MA_M), P.nino(NINO.whoAte, ninoChat()), P.of('arrowLevel', arrowLevel, { pairs: pairsN(1), swap: true }), recall.random()]) },
     ],
-    qs: [
-      { q: 'кто пришёл?', ka: PH.q_vin_movida.ka, audio: 'q_vin_movida', words: [WHO.mom.ka, WHO.mom.m, ka('movida'), ka('movedi'), ka('tsavida')], note: pics('mom', 'came') },
-      { q: 'кто съел?', ka: PH.q_vin_shechama.ka, audio: 'q_vin_shechama', words: [WHO.cat.m, WHO.cat.ka, ka('shechama'), 'შევჭამე', ka('dalia')], note: pics('cat', 'ate') },
-      { q: 'что случилось?', ka: ka('ramokhda'), audio: 'ramokhda', words: [WHO.boy.m, WHO.boy.ka, ka('shechama'), ka('khach'), 'შევჭამე'], note: pics('boy', 'ate', 'khach') },
-    ],
+    qs: MID_QS,
   }) },
 
   /* ─── Часть III. Что случилось? ─── */
@@ -401,12 +397,9 @@ const PLAN: LessonFactory[] = [
       { review: true, name: 'Четыре дела на слух', run: S.of('caseLevel', caseLevel, { cases: kit.shuffle([C('nino', 'tsavida', 'out', ['cup']), C('cat', 'shechama', 'cheese', ['khach']), C('boy', 'gaagho', 'door', ['window']), C('mom', 'iqida', 'bread', ['cheese'])]), suspects: 4, ear: true }) },
       { name: 'Кто кого — на слух', run: S.of('arrowLevel', arrowLevel, { pairs: pairsN(3), swap: true, ear: true }) },
     ],
-    qs: kit.shuffle(DATA.QUESTIONS.slice(0, 5)).concat(DATA.QUESTIONS.slice(5)).map(q => ({
-      q: q.ru, ka: q.ka || undefined, ru: q.ka ? undefined : q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])],
-      note: q.audio === 'q_vin_shechama' ? pics('cat', 'ate') : q.audio === 'ramokhda' ? pics('boy', 'window_open') : q.audio === 'q_vin_movida' ? pics('mom', 'came') : q.audio === 'q_vin_iqida' ? pics('mom', 'bought') : q.audio === 'q_nino_sad' ? pics('nino', 'bazaar') : undefined,
-    })),
+    qs: [...kit.shuffle(OWN_QS.slice(0, 5)), ...OWN_QS.slice(5)],
     can: ['скажу про другого: пришёл, ушёл, был', 'скажу, кто что сделал', 'пойму, кто кого', 'расскажу, что случилось'],
-    review: text => [...kit.review(text, RULES), feastCard()],
+    review: (text, qs) => [...kit.review(text, TALK_RULES, qs), feastCard()],
   }) },
 ]
 
@@ -425,6 +418,7 @@ const RULES = {
   ru: {
     ...Object.fromEntries(PEOPLE.flatMap(p => [[p.ka, p.ru], [p.m, p.ru]])), ...Object.fromEntries(Object.values(DID).map(d => [d[0], d[1]])),
     [ka('iqo')]: 'был', [ka('dabrunda')]: 'вернулся', 'ბაზარში': 'на рынке', [ka('khach')]: 'хачапури', [ka('cheese')]: 'сыр', [ka('bread')]: 'хлеб', [ka('window')]: 'окно', [ka('door')]: 'дверь', 'არ': 'не', 'ვიცი': 'знаю',
+    [ka('movedi')]: 'я пришёл', [ka('tsavedi')]: 'я ушёл', [ka('viqavi')]: 'я был', 'შევჭამე': 'я съел', 'ვიყიდე': 'я купил', 'პურს': 'хлеб',
   },
   verbs: [...MOVE, ...TRANS],
   topics: { he: '«Проснулся, заснул»', mark: '«Кот съел»', nomark: '«Ушла без значка»', m: '«Мама купила»', s: '«Вчера»: выпил и съел' },
@@ -446,6 +440,18 @@ const RULES = {
     })
   }],
 }
+
+/* Вопросы разговоров: урок 10 и финал. Картинка у вопроса подсказывает, о ком и о чём речь. */
+const PICS: Record<string, string[]> = { q_vin_shechama: ['cat', 'ate'], q_vin_movida: ['mom', 'came'], q_vin_iqida: ['mom', 'bought'], q_nino_sad: ['nino', 'bazaar'] }
+const noted = <T extends { audio?: string }>(qs: T[], what: string[]) => qs.map(q => ({ ...q, note: q.audio === 'ramokhda' ? pics(...what) : PICS[q.audio ?? ''] ? pics(...PICS[q.audio ?? '']) : undefined }))
+const MID_QS = noted(talkQs([
+  { ka: PH.q_vin_movida.ka, ru: 'кто пришёл?', audio: 'q_vin_movida', answer: [WHO.mom.ka, ka('movida')], traps: [WHO.mom.m, ka('movedi'), ka('tsavida')] },
+  { ka: PH.q_vin_shechama.ka, ru: 'кто съел?', audio: 'q_vin_shechama', answer: [WHO.cat.m, ka('shechama')], traps: [WHO.cat.ka, 'შევჭამე', ka('dalia')] },
+  { ka: ka('ramokhda'), ru: 'что случилось?', audio: 'ramokhda', answer: [WHO.boy.m, ka('shechama'), ka('khach')], traps: [WHO.boy.ka, 'შევჭამე'] },
+]), ['boy', 'ate', 'khach'])
+const OWN_QS = noted(talkQs(DATA.QUESTIONS), ['boy', 'window_open'])
+export const TALK_QS = [...MID_QS, ...OWN_QS]
+export const TALK_RULES = talkRules(RULES, TALK_QS)
 
 // Финал модуля: под разбором — квартира, где вся компания собралась за столом
 function feastCard() {

@@ -13,5 +13,5 @@ export { checkWrite, matchCount, wordsOf, writtenOf } from './write'
 export { kbd, KA_LETTERS } from './keyboard'
 export { voiceMsg } from './voice'
 // финал-разговор: ловушка вместо верного слова, переводы слов чужих вопросов
-export { questionRu, trapCheck } from './traps'
+export { questionRu, talkQs, talkRules, trapCheck, wholePhrase } from './traps'
 export type { TrapQuestion } from './traps'

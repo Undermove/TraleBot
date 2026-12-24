@@ -3,7 +3,7 @@
 // кто что забыл. Главное правило модуля — «главный тот, кому»: «мне» спрятано в самом слове (მომწონს, მჭირდება, მახსოვს),
 // и одна буква меняет «мне» на «тебе» и «ему». Мультики показывают это без терминов.
 // Грузинский — копией из таблицы 17.4 плана и репозитория (material.json рядом); ⚑ — составные фразы (список в data.ts).
-import { createKit } from '../../lessonkit'
+import { createKit, talkQs, talkRules } from '../../lessonkit'
 import type { EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
 import { META } from './meta'
 import { DATA } from './data'
@@ -341,7 +341,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     const chat = nino()
     kit.talkGame({
-      title: 'Что тебе нужно?', sub: ctx.sub, who: 'спрашивает за прилавком', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, kbd: 'ka',
+      title: 'Что тебе нужно?', sub: ctx.sub, who: 'спрашивает за прилавком', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: TALK_RULES, kbd: 'ka',
       pre: [
         { review: true, name: 'Витрина на слух', run: showcase({ buyers: 3, who: ['me', 'you', 'he'], verb: 'mix', ear: true, rounds: 5 }) },
         { name: 'Всё вместе', run: kit.mix([
@@ -351,11 +351,7 @@ const PLAN: LessonFactory[] = [
           recall.random(),
         ]) },
       ],
-      qs: kit.shuffle([
-        { ka: 'რა მოგწონს?', q: 'что тебе нравится?', audio: 'ra_mogtsons', words: ['ეს', 'მომწონს', 'მოგწონს', 'მოსწონს'] },
-        { ka: 'რა გჭირდება?', q: 'что тебе нужно?', audio: 'ra_gchirdeba', words: ['ფული', 'მჭირდება', 'გჭირდება', 'სჭირდება'] },
-        { ka: 'მოგეწონა?', q: 'тебе понравилось?', audio: 'mogewona', words: ['არ', 'მომეწონა', 'მოგეწონა', 'მომწონს'] },
-      ]),
+      qs: kit.shuffle([...MID_QS]),
     })
   },
 
@@ -396,7 +392,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'Что тебе нравится?', sub: ctx.sub, who: 'спрашивает вразнобой', qs: kit.shuffle(finalQs()), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: RULES,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: TALK_RULES,
     })
   },
 ]
@@ -408,14 +404,24 @@ const FINAL_PRE: Level[] = [
   { name: 'Пишу сам: расскажи Нино', run: S.writeLevel(WRITES.final) },
 ]
 const CAN = ['скажу, что мне нравится и что нет', 'спрошу, что нравится тебе, и скажу про Нино и кота', 'скажу, что мне нужно', 'скажу, что помню и что забыл']
-const OWN_QS: TalkQ[] = DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] }))
-// вопрос из «В детстве» (его запись): мостик «любил — люблю»
-const CHILD_QS: TalkQ[] = [
-  { ka: 'რა გიყვარდა?', q: 'что ты любил?', audio: 'before-child:ra_giqvarda', words: ['ზღვა', 'მიყვარდა', 'მიყვარს', 'უყვარდა'] },
-]
-function finalQs(): TalkQ[] {
-  return [...OWN_QS, ...CHILD_QS]
+/* Вопросы разговоров: урок 10 и финал. Поправка за ловушку — trapCheck (lessonkit/traps.ts). */
+// верный ответ → что ещё можно ответить этими же плитками: за это не поправляем
+const ALSO: Record<string, string[]> = {
+  'არ მომეწონა': ['არ მომწონს'],
 }
+const MID_QS = talkQs([
+  { ka: 'რა მოგწონს?', ru: 'что тебе нравится?', audio: 'ra_mogtsons', answer: ['ეს', 'მომწონს'], traps: ['მოგწონს', 'მოსწონს'] },
+  { ka: 'რა გჭირდება?', ru: 'что тебе нужно?', audio: 'ra_gchirdeba', answer: ['ფული', 'მჭირდება'], traps: ['გჭირდება', 'სჭირდება'] },
+  { ka: 'მოგეწონა?', ru: 'тебе понравилось?', audio: 'mogewona', answer: ['არ', 'მომეწონა'], traps: ['მოგეწონა', 'მომწონს'] },
+], ALSO)
+const OWN_QS = talkQs(DATA.QUESTIONS, ALSO)
+// вопрос из «В детстве» (его запись): мостик «любил — люблю»
+const CHILD_QS = talkQs([
+  { ka: 'რა გიყვარდა?', ru: 'что ты любил?', audio: 'before-child:ra_giqvarda', answer: ['ზღვა', 'მიყვარდა'], traps: ['მიყვარს', 'უყვარდა'] },
+])
+export const TALK_QS = [...MID_QS, ...OWN_QS, ...CHILD_QS]
+export const TALK_RULES = talkRules({ ...RULES, ru: { ...RULES.ru, 'მოგეწონა': 'тебе понравилось', 'გახსოვს': 'ты помнишь', 'დაგავიწყდა': 'ты забыл', 'დაავიწყდა': 'он забыл', 'ზღვა': 'море', 'მიყვარდა': 'я любил', 'უყვარდა': 'он любил' } }, TALK_QS)
+const finalQs = (): TalkQ[] => [...OWN_QS, ...CHILD_QS]
 
 /** Сколько слов и фраз добавляет каждый урок в копилку (план, раздел 8.4: 28). */
 export const ADDS: number[] = [3, 2, 2, 2, 2, 2, 3, 3, 1, 0, 3, 3, 2, 0, 0]

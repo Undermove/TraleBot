@@ -2,7 +2,7 @@
 // Сюжет: Бомбора (он) едет поездом из Тбилиси в Батуми к Нино (она): ехал, поднимался в горы, переезжал мосты,
 // доехал, приехал к нам — и вернулся домой. Поезд проезжает одну станцию за урок; к уроку 15 он в Батуми, над морем закат.
 // Грузинский — копией из таблицы 17.3 плана и репозитория (material.json рядом); ⚑ — составные фразы (список в data.ts).
-import { createKit } from '../../lessonkit'
+import { createKit, talkQs, talkRules } from '../../lessonkit'
 import type { EpisodeDef, Level, LessonFactory, NinoStepDef, Part, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
 import { META } from './meta'
 import { DATA } from './data'
@@ -312,7 +312,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     const chat = nino()
     kit.talkGame({
-      title: 'Туда и обратно', sub: ctx.sub, who: 'спрашивает про дорогу', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, kbd: 'ka',
+      title: 'Туда и обратно', sub: ctx.sub, who: 'спрашивает про дорогу', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: TALK_RULES, kbd: 'ka',
       pre: [
         { review: true, name: 'Маршрут: туда и обратно', run: route({ stops: 5, mode: 'ear', back: true, route: 'r4' }) },
         { name: 'Всё вместе', run: kit.mix([
@@ -322,11 +322,7 @@ const PLAN: LessonFactory[] = [
           recall.random(),
         ]) },
       ],
-      qs: kit.shuffle([
-        { ka: 'სად ჩახვედი?', q: 'куда ты доехал?', audio: 'q_sad_chakhvedi', words: ['ბათუმში', 'ჩავედი', 'ბათუმი', 'ჩავდიოდი'] },
-        { ka: 'მთაზე ახვედი?', q: 'ты поднялся на гору?', audio: 'q_mtaze_akhvedi', words: ['კი', 'მთაზე', 'ავედი', 'ახვედი', 'ჩავედი'] },
-        { ka: 'როგორ მიდიოდი?', q: 'как ты ехал?', audio: 'q_rogor', words: ['მატარებლით', 'მივდიოდი', 'მატარებელი', 'მიდიოდი'] },
-      ]),
+      qs: kit.shuffle([...MID_QS]),
     })
   },
 
@@ -366,7 +362,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'Путешествие', sub: ctx.sub, who: 'встречает Бомбору в Батуми и спрашивает вразнобой', qs: kit.shuffle(finalQs()), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: RULES,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: TALK_RULES,
     })
   },
 ]
@@ -378,17 +374,28 @@ const FINAL_PRE: Level[] = [
   { name: 'Пишу сам: расскажи Нино', run: S.writeLevel(WRITES.final) },
 ]
 const CAN = ['расскажу, куда и как ехал', 'скажу «доехал», «поднялся», «перешёл мост»', 'отличу «туда» от «к нам»', 'расскажу, как вернулся домой']
-const OWN_QS: TalkQ[] = [
-  ...DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] })),
-  { ru: 'Скажи: «я приехал в Батуми, к вам»', q: 'я приехал в Батуми, к вам', words: ['ბათუმში', 'ჩამოვედი', 'ჩავედი', 'ბათუმი'] },
-]
-// один вопрос из финала «Туда и обратно» (его запись) — по дате
-const PD_QS: TalkQ[] = [
-  { ka: 'სად იყავი?', q: 'где ты был?', audio: 'plans-directions:q_sad_iqavi', words: ['მაღაზიაში', 'შევედი', 'გავედი', 'სახლში'] },
-]
-function finalQs(): TalkQ[] {
-  return [...OWN_QS, ...PD_QS]
+/* Вопросы разговоров: урок 10 и финал. Поправка за ловушку — trapCheck (lessonkit/traps.ts). */
+// верный ответ → что ещё можно ответить этими же плитками: за это не поправляем
+const ALSO: Record<string, string[]> = {
+  'მატარებლით მივდიოდი': ['მატარებლით წავედი'],
+  'მაღაზიაში შევედი': ['მაღაზიაში გავედი', 'სახლში შევედი'],
 }
+const MID_QS = talkQs([
+  { ka: 'სად ჩახვედი?', ru: 'куда ты доехал?', audio: 'q_sad_chakhvedi', answer: ['ბათუმში', 'ჩავედი'], traps: ['ბათუმი', 'ჩავდიოდი'] },
+  { ka: 'მთაზე ახვედი?', ru: 'ты поднялся на гору?', audio: 'q_mtaze_akhvedi', answer: ['კი', 'მთაზე', 'ავედი'], traps: ['ახვედი', 'ჩავედი'] },
+  { ka: 'როგორ მიდიოდი?', ru: 'как ты ехал?', audio: 'q_rogor', answer: ['მატარებლით', 'მივდიოდი'], traps: ['მატარებელი', 'მიდიოდი'] },
+], ALSO)
+const OWN_QS = talkQs([
+  ...DATA.QUESTIONS,
+  { ka: '', ru: 'Скажи: «я приехал в Батуми, к вам»', answer: ['ბათუმში', 'ჩამოვედი'], traps: ['ჩავედი', 'ბათუმი'] },
+], ALSO)
+// вопрос из финала «Туда и обратно» (его запись)
+const PD_QS = talkQs([
+  { ka: 'სად იყავი?', ru: 'где ты был?', audio: 'plans-directions:q_sad_iqavi', answer: ['მაღაზიაში', 'შევედი'], traps: ['გავედი', 'სახლში'] },
+], ALSO)
+export const TALK_QS = [...MID_QS, ...OWN_QS, ...PD_QS]
+export const TALK_RULES = talkRules({ ...RULES, ru: { ...RULES.ru, 'ბათუმი': 'Батуми', 'ახვედი': 'ты поднялся', 'მიდიოდი': 'ты ехал', 'ჩახვედი': 'ты доехал', 'დაბრუნდი': 'ты вернулся' } }, TALK_QS)
+const finalQs = (): TalkQ[] => [...OWN_QS, ...PD_QS]
 
 /** Сколько слов и фраз добавляет каждый урок в копилку (план, раздел 7.4). */
 export const ADDS: number[] = [3, 3, 3, 3, 0, 2, 2, 3, 2, 0, 3, 3, 3, 0, 0]

@@ -3,7 +3,7 @@
 // укрывает пледом, открывает окно, даёт воды (cozyLevel), отвечает по-доброму (kindLevel). Комната обрастает уютом.
 // Главное правило без терминов: «мне» — с მ (მცივა), «тебе» — с გ (გცივა?), «ему» — сам по себе или с ს (სცივა).
 // Грузинский — копией из таблицы 17.5 плана и репозитория (material.json рядом).
-import { createKit } from '../../lessonkit'
+import { createKit, talkQs, talkRules } from '../../lessonkit'
 import type { EpisodeDef, Level, LessonFactory, Part, ReviewRules, SortCard, Step, TalkQ, WriteOpts } from '../../lessonkit'
 import { META } from './meta'
 import { DATA } from './data'
@@ -169,8 +169,8 @@ const RULES: ReviewRules = {
 }
 const rules = (sample: string[]): ReviewRules => ({ ...RULES, sample })
 /** Разбор финалов: «მწყურია.» — уже полный ответ на «გწყურია?», одно слово-состояние не считаем недоговорённым. */
-function feelReview(text: string): HTMLElement[] {
-  const cards = kit.review(text, RULES)
+export function feelReview(text: string, qs?: TalkQ[]): HTMLElement[] {
+  const cards = kit.review(text, TALK_RULES, qs)
   let fixed = 0
   for (const c of cards) {
     if (!c.classList.contains('unk')) continue
@@ -286,7 +286,7 @@ const PLAN: LessonFactory[] = [
   // урок 10 — финал части II: игры, потом мини-разговор из трёх вопросов
   (ctx) => {
     kit.talkGame({
-      title: 'Как ты?', sub: ctx.sub, who: 'спрашивает, как ты', ka: true, again: ctx.again, bank: ctx.bank, final: false, rules: RULES, review: feelReview, kbd: 'ka',
+      title: 'Как ты?', sub: ctx.sub, who: 'спрашивает, как ты', ka: true, again: ctx.again, bank: ctx.bank, final: false, review: feelReview, kbd: 'ka',
       pre: [
         { review: true, name: 'Позаботься на скорость', run: cozy({ needs: 4, who: 'mix', ear: true, fuse: true, pool: FEEL_ALL }) },
         { name: 'Всё вместе', run: kit.mix([
@@ -296,11 +296,7 @@ const PLAN: LessonFactory[] = [
           recall.random(),
         ]) },
       ],
-      qs: kit.shuffle([
-        { ka: W('gtsquria').ka, q: W('gtsquria').ru, audio: 'gtsquria', words: ['მწყურია', 'გწყურია', 'სწყურია'] },
-        { ka: W('gedzineba').ka, q: W('gedzineba').ru, audio: 'gedzineba', words: ['ძალიან', 'მეძინება', 'გეძინება', 'ეძინება'] },
-        { ka: W('gshia').ka, q: W('gshia').ru, audio: 'gshia', words: ['ძალიან', 'მშია', 'გშია', 'შია'] },
-      ]),
+      qs: kit.shuffle([...MID_QS]),
     })
   },
 
@@ -338,7 +334,7 @@ const PLAN: LessonFactory[] = [
   (ctx) => {
     kit.talkGame({
       title: 'Как ты?', sub: ctx.sub, who: 'спрашивает вразнобой', qs: kit.shuffle(finalQs()), ka: true, kbd: 'ka',
-      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, rules: RULES, review: feelReview,
+      again: ctx.again, bank: ctx.bank, final: true, pre: FINAL_PRE, can: CAN, review: feelReview,
     })
   },
 ]
@@ -350,12 +346,24 @@ const FINAL_PRE: Level[] = [
   { name: 'Ответь по-доброму', run: kind({ rounds: 3, mode: 'build', pool: ['davighale', 'tsudad_var', 'mtsiva', 'mtsquria'] }) },
 ]
 const CAN = ['скажу, холодно мне или жарко', 'скажу, что хочу есть, пить и спать', 'спрошу «как ты?» и «тебе холодно?»', 'отвечу по-доброму, когда другу плохо']
-function finalQs(): TalkQ[] {
-  return [
-    ...DATA.QUESTIONS.map((q) => ({ ka: q.ka, q: q.ru, audio: q.audio, words: [...q.answer, ...(q.traps ?? [])] })),
-    { ru: 'Скажи: «здесь очень жарко, открой окно»', q: 'здесь очень жарко, открой окно', words: ['აქ', 'ძალიან', 'ცხელა', 'ფანჯარა', 'გააღე', 'დახურე', 'მცხელა'] },
-  ]
+/* Вопросы разговоров: урок 10 и финал. Поправка за ловушку — trapCheck (lessonkit/traps.ts). */
+// верный ответ → что ещё можно ответить этими же плитками: за это не поправляем
+const ALSO: Record<string, string[]> = {
+  'კარგად ვარ': ['ცუდად ვარ'],
+  'ცოტა მცივა': ['ცოტა ცივა'],
 }
+const MID_QS = talkQs([
+  { ka: 'გწყურია?', ru: 'ты хочешь пить?', audio: 'gtsquria', answer: ['მწყურია'], traps: ['გწყურია', 'სწყურია'] },
+  { ka: 'გეძინება?', ru: 'тебе хочется спать?', audio: 'gedzineba', answer: ['ძალიან', 'მეძინება'], traps: ['გეძინება', 'ეძინება'] },
+  { ka: 'გშია?', ru: 'ты голоден?', audio: 'gshia', answer: ['ძალიან', 'მშია'], traps: ['გშია', 'შია'] },
+], ALSO)
+const OWN_QS = talkQs([
+  ...DATA.QUESTIONS,
+  { ka: '', ru: 'Скажи: «здесь очень жарко, открой окно»', answer: ['აქ', 'ძალიან', 'ცხელა', 'ფანჯარა', 'გააღე'], traps: ['დახურე', 'მცხელა'] },
+], ALSO)
+export const TALK_QS = [...MID_QS, ...OWN_QS]
+export const TALK_RULES = talkRules({ ...RULES, ru: { ...RULES.ru, 'გააღე': 'открой', 'დახურე': 'закрой' } }, TALK_QS)
+const finalQs = (): TalkQ[] => [...OWN_QS]
 
 /** Сколько слов и фраз добавляет каждый урок в копилку (план, раздел 9). */
 export const ADDS: number[] = [4, 4, 4, 4, 2, 4, 4, 4, 4, 0, 4, 4, 4, 4, 0]

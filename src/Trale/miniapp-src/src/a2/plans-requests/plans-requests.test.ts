@@ -1,6 +1,6 @@
 // Проверки модуля «Сделай, пожалуйста»: план уроков, копилка, записи и главное — весь грузинский взят из таблицы материала.
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule } from '../../lessonkit/testkit'
+import { checkModule, checkTalk } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./plans-requests.css', () => ({}))
@@ -48,5 +48,11 @@ describe('plans-requests', () => {
     expect(Object.keys(SRC).length).toBeGreaterThanOrEqual(6)
     for (const [f, src] of Object.entries(SRC)) for (const w of src.match(KA) ?? []) if (!ok.has(w)) bad.push(`${f}: ${w}`)
     expect([...new Set(bad)]).toEqual([])
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
   })
 })

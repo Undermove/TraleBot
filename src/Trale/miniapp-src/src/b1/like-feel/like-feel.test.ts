@@ -1,7 +1,7 @@
 // Проверки модуля «Как ты?»: план уроков, копилка, записи, истории, «Пишу сам» и главное — весь грузинский
 // взят из таблицы материала (17.5 плана B1 с «Проверкой 20.12», material.json рядом).
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkWriteOpts, checkTalk } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./like-feel.css', () => ({}))
@@ -102,5 +102,10 @@ describe('like-feel', () => {
     expect(txt('მე ცივა')).toContain('<ins>მცივა</ins>')
     expect(txt('მას მშია')).toContain('<ins>შია</ins>')
     expect(txt('მას მცივა')).toContain('<ins>სცივა</ins>')
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES, feelReview } = await import('./engine')
+    expect(checkTalk((t, _r, qs) => feelReview(t, qs as Parameters<typeof feelReview>[1]), TALK_RULES, TALK_QS)).toEqual([])
   })
 })

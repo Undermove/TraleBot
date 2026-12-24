@@ -1,6 +1,7 @@
 // Проверки данных модуля для vitest (раздел 4.4 плана, пункт 1). Вызывать из a2/<id>/<id>.test.ts:
 //   const r = checkModule(engine, DATA, { material })   →   expect(r.problems).toEqual([])
-import type { GameEngine, LessonCtx, LessonDef, ModuleData, ReviewRules, StoryDef, StoryQ, WriteOpts } from './types'
+import type { GameEngine, LessonCtx, LessonDef, ModuleData, ReviewRules, StoryDef, StoryQ, TalkQ, WriteOpts } from './types'
+import { plain } from './traps'
 import type { TrapQuestion } from './traps'
 import { checkWrite, wordsOf } from './write'
 
@@ -113,17 +114,19 @@ export function checkWriteOpts(o: WriteOpts, where = 'writeLevel'): string[] {
   return problems
 }
 
-/** Разговор с Нино: верный ответ — «Всё верно» без «не знаю», каждая ловушка на любом месте ответа — поправка (кроме fine),
- *  у каждого слова ответа и ловушки есть перевод. questions — все вопросы разговора, вместе с чужими. Ожидается []. */
-export function checkTalk(review: (text: string, rules: ReviewRules) => HTMLElement[], rules: ReviewRules, questions: TrapQuestion[], { fine = [] }: { fine?: string[] } = {}): string[] {
-  const problems: string[] = []
-  const see = (w: string[]) => { const c = review(w.join(' '), rules)[1]; return { text: w.join(' '), kind: ['ok', 'fix', 'unk'].find((x) => c?.classList.contains(x)), html: c?.innerHTML ?? '' } }
+/** Разговор с Нино: верный ответ (и каждый из also) — «Всё верно» без «не знаю», каждая ловушка на любом месте ответа — поправка
+ *  (кроме fine), у каждого слова ответа и ловушки есть перевод. questions — все вопросы разговора, вместе с чужими. Ожидается []. */
+export function checkTalk(review: (text: string, rules: ReviewRules, qs?: Pick<TalkQ, 'ka' | 'words'>[]) => HTMLElement[], rules: ReviewRules, questions: TrapQuestion[], { fine = [] }: { fine?: string[] } = {}): string[] {
+  const problems: string[] = [], key = (w: string[]) => [...w].sort().join(' ')
   for (const q of questions) {
-    for (const w of [...q.answer, ...(q.traps ?? [])]) if (!rules.ru?.[w]) problems.push(`нет перевода: ${w}`)
-    const right = see(q.answer)
-    if (right.kind !== 'ok' || /не знаю|…/.test(right.html)) problems.push(`верный ответ не принят: ${right.text}`)
+    const ask = { ka: q.ka, words: [...q.answer, ...(q.traps ?? [])] }, right = [plain(...q.answer), ...(q.also ?? []).map((a) => plain(a))]
+    const see = (w: string[]) => { const c = review(w.join(' '), rules, [ask])[1]; return { text: w.join(' '), kind: ['ok', 'fix', 'unk'].find((x) => c?.classList.contains(x)), html: c?.innerHTML ?? '' } }
+    for (const w of plain(...ask.words)) if (!rules.ru?.[w]) problems.push(`нет перевода: ${w}`)
+    for (const r of right.map(see)) if (r.kind !== 'ok' || /не знаю|…/.test(r.html)) problems.push(`верный ответ не принят: ${r.text}`)
     for (const t of q.traps ?? []) q.answer.forEach((_, i) => {
-      const r = see(q.answer.map((w, j) => (j === i ? t : w)))
+      const w = plain(...q.answer.map((x, j) => (j === i ? t : x)))
+      if (right.some((x) => key(x) === key(w))) return
+      const r = see(w)
       if (fine.includes(t) ? r.kind === 'fix' : r.kind !== 'fix' || !r.html.includes('<ins>')) problems.push(`${fine.includes(t) ? 'исключение поправлено' : 'ловушка засчитана'}: ${r.text}`)
     })
   }

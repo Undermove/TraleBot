@@ -1,7 +1,7 @@
 // Проверки модуля «Для кого»: план уроков, копилка, записи, истории, «Пишу сам» и главное — весь грузинский
 // взят из таблицы материала (17.6 плана B1 с «Проверкой 20.12», material.json рядом), а правило «себе / ему» соблюдено.
 import { describe, expect, it, vi } from 'vitest'
-import { checkModule, checkStories, checkWriteOpts } from '../../lessonkit/testkit'
+import { checkModule, checkStories, checkWriteOpts, checkTalk } from '../../lessonkit/testkit'
 import material from './material.json'
 
 vi.mock('./like-gift.css', () => ({}))
@@ -109,5 +109,11 @@ describe('like-gift', () => {
     expect(txt('დედასთვის ვიყიდე')).toContain('დედისთვის')
     // «для мамы» + ვიყიდე — верно, не трогаем
     expect(txt('დედისთვის საჩუქარი ვიყიდე')).not.toContain('<ins>')
+  })
+
+  it('разговоры: верный ответ принят, каждая ловушка поправлена, у каждого слова есть перевод', async () => {
+    const { TALK_QS, TALK_RULES } = await import('./engine')
+    const { createKit } = await import('../../lessonkit')
+    expect(checkTalk(createKit({ module: 'talk-test', words: {} }).review, TALK_RULES, TALK_QS)).toEqual([])
   })
 })
