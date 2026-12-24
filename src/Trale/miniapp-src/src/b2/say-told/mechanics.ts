@@ -180,11 +180,10 @@ const phoneLevel = (kit: Kit) => (stage: HTMLElement, o: PhoneOpts, done: () => 
     busy = true; untip(); unghost(); marks()
     const o1 = cur.outs[n]
     if (!o1.liar) {
-      clean = false; streak = 0; count(); kit.fx.bad(); kit.haptic('bad'); if (left !== Infinity) left++
+      clean = false; streak = 0; count(); kit.fx.bad(); kit.haptic('bad'); const had = left; if (left !== Infinity) left = Math.min(left + 1, o.listens ?? left)
       heard.set(n, true); huntTray(); hotspots(); heardStrip(`${Cap(NAME_BY[cur.chain[n]])} показывает банку:`, o1.k); kit.say('so_told'); later(() => { if (alive) kit.say(o1.k) }, 1150)
       await sc!.innocent(n + 1); await kit.wait(500); if (!alive) return
-      const early = cur.liars.some((l) => l < n && !caught.has(l))
-      tip(strip, early ? 'Что услышал, то и передал! Испортили раньше' : 'Не он: тут новость ещё целая. Прослушивание вернулось', 'above'); fade(3000)
+      tip(strip, honestTip(cur, n, caught, left > had), 'above'); fade(3000)
       busy = false; marks(); return
     }
     caught.add(n); kit.fx.ok(); kit.haptic('good'); hotspots(); heardStrip(`${FEM.includes(cur.chain[n]) ? 'Попалась' : 'Попался'}! ${passed(cur.chain[n])}`, o1.k); kit.say(o1.k)
@@ -276,16 +275,54 @@ export function gossipRounds(kit: Pick<Kit, 'deck' | 'shuffle'>, o: GossipOpts):
 export interface Draft { quote: string | null; face: number; rom: boolean; tail: Tail | null; dest?: 'nino' | 'granny' }
 /** Чем кончится: ok или то, что покажет двор. */
 export function judge(r: GossipRound, d: Draft): 'ok' | Oops | 'shoutno' {
-  if (r.to === 'tail') return !d.tail ? 'bare' : d.tail === r.tail!.tail ? 'ok' : 'whose'
+  if (r.to === 'tail') return d.tail === r.tail!.tail ? 'ok' : 'whose'
   if (!d.quote) return 'empty'
   if (r.to === 'cat') return d.quote !== r.errand!.quote ? 'wrong' : d.dest !== r.errand!.to ? 'wrong' : d.tail === 'tko' ? 'ok' : 'whose'
   if (d.quote !== r.news!.dir) return 'wrong'
   if (d.rom && d.tail) return 'knot'
-  if (d.tail && d.tail !== 'o') return 'whose'
+  if (r.to === 'parrot' && d.tail && d.tail !== 'o') return 'whose'
   if (r.to === 'parrot') return d.rom ? 'cough' : d.face !== 0 ? 'offended' : d.tail ? 'ok' : 'bare'
   if (d.tail) return 'offended' // рассказчик не повторяет за попугаем
-  if (!d.rom) return 'bare'
+  // без რომ всё решает лицо: «я» — соседи поймут про тебя, «ты» — рассказчик про себя, «он» — верно, не хватает только «что»
+  if (!d.rom) return d.face === 2 ? 'norom' : d.face === 1 ? 'you' : 'bare'
   return d.face === 2 ? 'ok' : d.face === 1 ? 'you' : 'glasses'
+}
+
+/** Подсказка ровно про ту ошибку, которую сделал ученик (та же развилка, что в judge). */
+export function explain(r: GossipRound, d: Draft): string {
+  const res = judge(r, d), n = r.news, o = kaB('-ო'), rom = kaB('რომ')
+  if (res === 'empty') return 'Корзинка приехала пустой! Положи слова'
+  if (r.to === 'tail') {
+    const f = kaB(r.tail!.frame.replace(',', ''))
+    if (!d.tail) return 'Без хвостика не понять, чьи это слова'
+    return r.tail!.tail === 'o' ? `${f}: это чужие слова. Чужим — ${o}` : r.tail!.tail === 'tko' ? `${f} — «скажи ей»: мои слова понесёт другой. Это ${kaB('-თქო')}` : `${f}: свои слова повторяю я сам. Это ${kaB('-მეთქი')}`
+  }
+  if (r.to === 'cat') {
+    if (d.quote !== r.errand!.quote) return 'Кот передал не то. Посмотри на картинку'
+    if (res === 'wrong') return `Кот приехал не к той! ${kaB('ნინოს')} — Нино, ${kaB('ბებიას')} — бабушке`
+    return d.tail ? `С ${o} это чужие слова. Свои отправляй с ${kaB('-თქო')}` : `Без хвостика решили, что это слова кота. Прищепка — ${kaB('-თქო')}`
+  }
+  const me = kaB(n!.faces ? (n!.fix ? `${n!.fix} ` : '') + n!.faces[d.face] : bare(kaOf(n!.dir))), asks = n!.who.includes('მკითხა')
+  switch (res) {
+    case 'wrong': return `«Я этого не ${n!.src === 'cat' ? 'говорил' : 'говорила'}!» Послушай ещё раз`
+    case 'knot': return `Верёвка завязалась узлом: ${rom} и ${kaB(TAIL[d.tail!].ka)} вместе не бывают`
+    case 'cough': return `Попугай подавился ${rom}. Ему — слово в слово и ${o}`
+    case 'offended': return r.to === 'teller' ? `Рассказчик не попугай: ему ${rom}, без прищепки` : `Попугай обиделся: слова не трогай! Было ${kaB(bare(kaOf(n!.dir)))}`
+    case 'whose': return `${kaB(TAIL[d.tail!].ka)} — это про мои слова. Чужим — ${o}`
+    case 'you': return `${me} — это «ты». Рассказчик решил, что речь о нём`
+    case 'glasses': return `${me} — это «я». Рассказчик глядит на тебя! После ${rom} — «он»`
+    case 'norom': return `${me} — верно, уже «он»! Но рассказчику нужен ${rom} — «что»`
+    default: return r.to === 'teller' ? `${me} без ${rom} — это «я». Решили, что это про тебя!`
+      : n!.ask ? `Соседи решили, что ${asks ? 'спрашиваешь' : 'просишь'} ты. Нужна прищепка ${o}` : `Крикнул просто так — и решили, что это про тебя! Нужна прищепка ${o}`
+  }
+}
+/** Телефон: прищепку повесили на честного соседа. back — вернулось ли прослушивание. */
+export function honestTip(r: PhoneRound, n: number, caught: ReadonlySet<number>, back: boolean): string {
+  const w = r.chain[n], she = FEM.includes(w), more = back ? ' Прослушивание вернулось' : ''
+  if (r.liars.some((l) => l < n && !caught.has(l))) return `${she ? 'Что услышала, то и передала' : 'Что услышал, то и передал'}! Испортили раньше`
+  if (r.liars.some((l) => l < n)) return `${she ? 'Она только повторила' : 'Он только повторил'} за первым шутником. Второй — дальше`
+  if (r.outs[n].k === r.c.truth.t) return `${she ? 'Она пересказала' : 'Он пересказал'} через ${kaB('რომ')}, а смысл тот же.${more}`
+  return `Не ${she ? 'она' : 'он'}: тут новость ещё целая.${more}`
 }
 
 const gossipLevel = (kit: Kit) => (stage: HTMLElement, o: GossipOpts, done: () => void) => {
@@ -388,7 +425,7 @@ const gossipLevel = (kit: Kit) => (stage: HTMLElement, o: GossipOpts, done: () =
       const g = stage.querySelector<HTMLElement>('[data-go]'); if (!g) return
       const t = g.dataset.t
       if (t === 'o') tip(g, `Прищепка ${kaB('-ო')}: это не я, это он сказал`, 'above'); else if (t === 'tko') tip(g, `${kaB('-თქო')}: мои слова понесёт кот`, 'above'); else if (t === 'metki') tip(g, `${kaB('-მეთქი')}: мои слова, я их уже говорил`, 'above')
-      else if (t === 'rom') tip(g, `Рассказчику нужно ${kaB('რომ')} — «что»`, 'above'); else if (t === 'flip') tip(g, 'Своими словами: «я» становится «он». Нажимай — слово переворачивается', 'above'); else if (t === 'dest') tip(g, 'Кому? Нажми — имя сменится', 'above'); else if (t === 'push') tip(g, 'Готово — отправляй!', 'above')
+      else if (t === 'rom') tip(g, `Рассказчику нужно ${kaB('რომ')} — «что»`, 'above'); else if (t === 'flip') tip(g, cur.to === 'parrot' ? 'Попугаю — слова как были, «я». Нажимай — слово переворачивается' : 'Своими словами: «я» становится «он». Нажимай — слово переворачивается', 'above'); else if (t === 'dest') tip(g, 'Кому? Нажми — имя сменится', 'above'); else if (t === 'push') tip(g, 'Готово — отправляй!', 'above')
       ghost(g)
     }, 260)
   }
@@ -415,7 +452,7 @@ const gossipLevel = (kit: Kit) => (stage: HTMLElement, o: GossipOpts, done: () =
       later(next, streak && streak % 3 === 0 ? 1700 : 900); return
     }
     clean = false; streak = 0; count(); kit.fx.bad(); kit.haptic('bad')
-    const why = reason(res as Oops)
+    const why = explain(cur, d)
     if (res === 'wrong' && cur.news) kit.say(cur.news.src === 'cat' ? 'notme' : cur.news.src === 'granny' ? 'notme_g' : 'notme_n')
     else if (res === 'bare' && cur.news) kit.say(cur.news.dir)
     tip(strip, why, 'above')
@@ -426,27 +463,6 @@ const gossipLevel = (kit: Kit) => (stage: HTMLElement, o: GossipOpts, done: () =
     if (res === 'knot') { d.rom = false; d.tail = null }
     if (res === 'cough') d.rom = false
     prog = 0; slow = 1.6; busy = false; quotes.classList.remove('off'); tools.classList.remove('off'); draw(); fade(1800)
-  }
-  function reason(r: Oops): string {
-    const n = cur.news, me = n?.faces ? (n.fix ? `${n.fix} ` : '') + n.faces[d.face] : ''
-    const askDo = n?.ask ? 'Соседи решили, что просишь ты' : ''
-    if (cur.to === 'tail') {
-      const f = kaB(cur.tail!.frame.replace(',', ''))
-      if (!d.tail) return `Без хвостика не понять, чьи это слова`
-      return cur.tail!.tail === 'o' ? `${f}: это чужие слова. Чужим — ${kaB('-ო')}` : cur.tail!.tail === 'tko' ? `${f} — «скажи ей»: мои слова понесёт другой. Это ${kaB('-თქო')}` : `${f}: свои слова повторяю я сам. Это ${kaB('-მეთქი')}`
-    }
-    if (cur.to === 'cat') return r === 'wrong' ? (d.quote === cur.errand!.quote ? `Кот приехал не к той! ${kaB('ნინოს')} — Нино, ${kaB('ბებიას')} — бабушке` : 'Кот передал не то. Посмотри на картинку') : d.tail === 'o' ? `С ${kaB('-ო')} это чужие слова. Свои отправляй с ${kaB('-თქო')}` : `Без хвостика решили, что это слова кота. Прищепка — ${kaB('-თქო')}`
-    switch (r) {
-      case 'empty': return 'Корзинка приехала пустой! Положи слова'
-      case 'wrong': return `«Я этого не ${n!.src === 'cat' ? 'говорил' : 'говорила'}!» Послушай ещё раз`
-      case 'knot': return `Верёвка завязалась узлом: ${kaB('რომ')} и ${kaB('-ო')} вместе не бывают`
-      case 'cough': return `Попугай подавился ${kaB('რომ')}. Ему — слово в слово и ${kaB('-ო')}`
-      case 'offended': return cur.to === 'teller' ? `Рассказчик не попугай: ему ${kaB('რომ')}, без прищепки` : `Попугай обиделся: слова не трогай! Было ${kaB(bare(kaOf(n!.dir)))}`
-      case 'whose': return `Чьи это слова? Чужим — ${kaB('-ო')}`
-      case 'you': return `${kaB(me)} — это «ты». Рассказчик решил, что речь о нём`
-      case 'glasses': return `${kaB(me)} — это «я». Рассказчик глядит на тебя! После ${kaB('რომ')} — «он»`
-      default: return cur.to === 'teller' ? `Без ${kaB('რომ')} решили, что это про тебя` : askDo || `Крикнул просто так — и решили, что это про тебя! Нужна прищепка ${kaB('-ო')}`
-    }
   }
   function next() {
     if (!alive) return

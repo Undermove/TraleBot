@@ -254,7 +254,7 @@ const preloadAct = (n) => preload(ACT_PRE[n] ?? [])
 export const ACT_NAMES = Object.keys(ACTS)
 
 /* ═════════ «Передай дальше» ═════════ */
-export type Oops = 'bare' | 'offended' | 'cough' | 'knot' | 'wrong' | 'glasses' | 'you' | 'whose' | 'empty'
+export type Oops = 'bare' | 'offended' | 'cough' | 'knot' | 'wrong' | 'glasses' | 'you' | 'norom' | 'whose' | 'empty'
 export interface GossipScene {
   round(o: { src: Who; right: [Who, Who?]; to: number; cat?: boolean; cake?: boolean }): void
   /** Что лежит в корзинке: прищепка (o, tko, metki), რომ. */
@@ -364,7 +364,7 @@ export function makeGossipScene(host: HTMLElement, ctx: Ctx): GossipScene {
     },
     async oops(kind, gift = 'khinkali') {
       const i = R.to, B = mid(box(i)), M = { x: bomX(), y: H * 0.62 }, bh = H * 0.5
-      preload(['t_' + gift, 't_button', 't_glasses', 't_blanket'])
+      preload(['t_' + gift, 't_button', 't_glasses', 't_blanket', 't_book'])
       load.quote = false; load.tail = null; load.rom = false
       const food = ['khinkali', 'fish', 'khach', 'milk', 'cake', 'bread', 'tea'].includes(gift)
       if (kind === 'bare' || kind === 'glasses') {
@@ -376,6 +376,10 @@ export function makeGossipScene(host: HTMLElement, ctx: Ctx): GossipScene {
           mood.src = 'sad'
           if (food) { tone(180, 0.15, 'square'); P.add('conf', M.x, M.y, 8); await play(0.8, { draw: (g, k) => D(g, 't_button', M.x + k * W * 0.6, M.y - Math.sin(k * 2.4) * H * 0.5, 20, { mid: true, rot: k * 14 }) }) }
         }
+      } else if (kind === 'norom') {
+        // рассказчик листает книгу, а в строчке дыра: слова верные, не хватает одного
+        mood[i] = 'wow'; tone(520, 0.12, 'triangle')
+        await play(1.6, { at: i, tilt: true, draw: (g, k, t) => { const y = B.y + 20 - hop(k, 3) * 4; D(g, 't_book', B.x, y, H * 0.17, { mid: true, rot: Math.sin(t * 9) * 0.06 }); g.save(); g.setLineDash([5, 4]); rr(g, B.x - 23, y - H * 0.15, 46, 22, 7); fillS(g, '#DCE8F7', 0); stroke(g, 2.2, NAVY); g.restore(); text(g, '?', B.x, y - H * 0.15 + 12, 15, NAVY) } })
       } else if (kind === 'you') { mood[i] = 'cheer'; mood.src = 'sad'; await play(1.3, { at: i, draw: (g, k, t) => D(g, 't_' + gift, B.x, B.y + 16 - hop(k, 4) * 5, H * 0.2 * (1 - seg(k, 0.75, 1) * 0.7), { mid: true }) }) } else if (kind === 'offended') { mood[i] = 'sad'; tone(240, 0.2, 'square'); await play(1.2, { at: i, shake: true, flip: true, draw: (g, k) => { for (let n = 0; n < 3; n++) { const r = 8 + ((k * 3 + n / 3) % 1) * 20; g.beginPath(); g.arc(B.x - 30, B.y - 20, r, 0, PI2); stroke(g, 2, `rgba(224,26,60,${1 - r / 30})`) } } }) } else if (kind === 'cough') {
         mood[i] = 'wow'; await play(0.7, { at: i, shake: true }); tone(140, 0.25, 'square')
         await play(0.9, { at: i, draw: (g, k) => { g.save(); g.translate(lerp(B.x, W * 0.42, k), B.y - Math.sin(k * Math.PI) * H * 0.25 + k * H * 0.3); g.rotate(-k * 9); rr(g, -22, -11, 44, 22, 5); fillS(g, '#FFFDF4', 1.8); text(g, 'რომ', 0, 1, 14, NAVY); g.restore() } }); P.add('conf', B.x - 24, B.y, 5)

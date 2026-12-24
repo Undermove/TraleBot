@@ -40,7 +40,7 @@ test('say-told: телефон — обвинил честного, прослу
   await expect.poll(async () => (await st()).busy, { timeout: 8000 }).toBe(false)
   const honest = [0, 1, 2].find((n) => !liar.includes(n))!
   await page.locator(`.sd-win[data-win="${honest + 1}"]`).click()
-  await expect(page.locator('.tip')).toContainText(/Не |Испортили раньше/, { timeout: 6000 })
+  await expect(page.locator('.tip')).toContainText(/Не он|Не она|Испортили раньше|смысл тот же/, { timeout: 6000 })
   await expect.poll(async () => (await st()).left, { timeout: 6000 }).toBe(left)
   await expect.poll(async () => (await st()).busy, { timeout: 8000 }).toBe(false)
   await page.locator(`.sd-win[data-win="${liar[0] + 1}"]`).click()
@@ -60,6 +60,13 @@ test('say-told: корзинка — «я» после რომ, рассказ
   const face = async (f: number) => { for (let i = 0; i < 4 && (await g()).draft.face !== f; i++) { await page.locator('.sd-flip').click(); await page.waitForTimeout(300) } expect((await g()).draft.face).toBe(f) }
   await idle()
   await page.locator('.sd-quotes [data-go]').click()
+  // «он», но без რომ — рассказчику не хватает слова; «я» без რომ — решили, что это про тебя
+  await face(2); expect(await judge()).toBe('norom')
+  await page.locator('.sd-push').click()
+  await expect(page.locator('.tip')).toContainText('рассказчику нужен რომ', { timeout: 8000 }); await idle()
+  await face(0); expect(await judge()).toBe('bare')
+  await page.locator('.sd-push').click()
+  await expect(page.locator('.tip')).toContainText('про тебя', { timeout: 8000 }); await idle()
   await page.locator('[data-t="rom"]').click(); await face(0)
   expect(await judge()).toBe('glasses')
   await page.locator('.sd-push').click()

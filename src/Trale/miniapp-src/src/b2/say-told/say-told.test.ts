@@ -116,6 +116,46 @@ describe('say-told', () => {
     expect(both[0].news!.id).toBe(both[1].news!.id); expect(both[0].to).not.toBe(both[1].to)
   })
 
+  it('подсказки корзинки — про ту самую ошибку: «я», «ты» и «он» без რომ различаются', async () => {
+    const { explain, gossipRounds, judge } = await import('./mechanics')
+    const { NEWS, ERRANDS, TAILS } = await import('./data')
+    const round = (id: string, to: 'parrot' | 'teller') => gossipRounds(kit, { rounds: 1, to, pool: [id] })[0]
+    for (const n of NEWS.filter((x) => x.faces)) {
+      const T = round(n.id, 'teller'), P = round(n.id, 'parrot'), d = { quote: n.dir, face: 0, rom: false, tail: null }
+      // «я» без რომ — решили, что это про тебя
+      expect(judge(T, d)).toBe('bare'); expect(explain(T, d)).toContain('про тебя'); expect(explain(T, d)).toContain(n.faces![0])
+      // «он» без რომ — лицо верное, не хватает только რომ
+      const he = { ...d, face: 2 }
+      expect(judge(T, he)).toBe('norom'); expect(explain(T, he)).toContain('нужен <b lang="ka">რომ</b>'); expect(explain(T, he)).toContain('верно'); expect(explain(T, he)).not.toContain('про тебя'); expect(explain(T, he)).toContain(n.faces![2])
+      // «ты» — рассказчик думает, что речь о нём, и с რომ, и без
+      for (const rom of [false, true]) { expect(judge(T, { ...d, face: 1, rom })).toBe('you'); expect(explain(T, { ...d, face: 1, rom })).toContain('«ты»') }
+      expect(explain(T, { ...d, rom: true })).toContain('— это «я»')
+      // лишняя прищепка у рассказчика: любая, а не «чужим — -ო»
+      for (const tail of ['o', 'tko', 'metki'] as const) { expect(judge(T, { ...he, tail })).toBe('offended'); expect(explain(T, { ...he, tail })).toContain('без прищепки') }
+      expect(explain(T, { ...he, rom: true, tail: 'tko' })).toContain('-თქო')
+      // попугай: чужое лицо — «слова не трогай», забытая прищепка — «про тебя», чужая прищепка — «чужим -ო»
+      for (const face of [1, 2]) for (const tail of [null, 'o'] as const) expect(explain(P, { ...d, face, tail })).toContain('слова не трогай')
+      expect(explain(P, d)).toContain('про тебя'); expect(explain(P, { ...d, tail: 'metki' })).toContain('Чужим')
+    }
+    const ask = (id: string) => explain(round(id, 'parrot'), { quote: NEWS.find((x) => x.id === id)!.dir, face: 0, rom: false, tail: null })
+    expect(ask('where')).toContain('спрашиваешь ты'); expect(ask('bread')).toContain('просишь ты')
+    // забытый хвостик в поручениях и «трёх хвостиках» — вопрос «чьи слова?», а не кормёжка Бомборы
+    for (const t of TAILS) expect(judge({ to: 'tail', tail: t, full: t.full }, { quote: t.quote, face: 0, rom: false, tail: null })).toBe('whose')
+    for (const e of ERRANDS) expect(explain({ to: 'cat', errand: e, full: e.full }, { quote: e.quote, face: 0, rom: false, tail: 'tko', dest: e.to === 'nino' ? 'granny' : 'nino' })).toContain('не к той')
+  })
+
+  it('подсказки телефона: честный до шутника, после него, между двумя и пересказчик', async () => {
+    const { honestTip } = await import('./mechanics')
+    const { CASES } = await import('./data')
+    const c = CASES.find((x) => x.id === 'tomorrow')!, ok = { k: c.truth.p, tag: '', liar: false }, lie = { k: c.lies[0].p, tag: '', liar: true }
+    const r = (outs: { k: string; tag: string; liar: boolean }[]) => ({ c, chain: ['par', 'curl', 'dog', 'boy'] as const, outs, liars: outs.flatMap((o, i) => (o.liar ? [i] : [])), act: '' }) as unknown as Parameters<typeof honestTip>[0]
+    expect(honestTip(r([ok, ok, lie, lie]), 0, new Set(), true)).toBe('Не он: тут новость ещё целая. Прослушивание вернулось')
+    expect(honestTip(r([ok, ok, lie, lie]), 1, new Set(), false)).toBe('Не она: тут новость ещё целая.')
+    expect(honestTip(r([lie, { ...lie, liar: false }, lie, lie]), 1, new Set(), true)).toContain('Испортили раньше')
+    expect(honestTip(r([lie, { ...lie, liar: false }, lie, lie]), 1, new Set([0]), true)).toContain('Второй — дальше')
+    expect(honestTip(r([{ ...ok, k: c.truth.t! }, lie, lie, lie]), 0, new Set(), false)).toContain('смысл тот же')
+  })
+
   it('картинки: есть у каждого слова; в одном наборе выбора все разные', async () => {
     const { DATA, CASES, NEWS, ERRANDS, TAILS } = await import('./data')
     const { ART, THINGS } = await import('./art')
