@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { computeCourse, LEVELS, lessonsWord, levelHasExam } from './levels'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import CourseLevels from './CourseLevels'
+import { RankCard } from './RankParts'
+import { computeCourse, LEVELS, lessonsWord, levelHasExam, type CourseState } from './levels'
 import type { ModuleDto } from '../types'
-import { COURSE_LINE, modulesBeforeExam, OPEN_EXAMS } from '../coursemap/line'
+import { COURSE_LINE, modulesBeforeExam } from '../coursemap/line'
 
 const mod = (id: string, n: number): ModuleDto => ({ id, title: id, emoji: '', description: '', lessons: Array.from({ length: n }, (_, i) => ({ id: i + 1, title: '', short: '', theory: { title: '', goal: '', blocks: [] } })) } as unknown as ModuleDto)
 const all = LEVELS.flatMap((l) => l.steps.flatMap((s) => [...s.ids, ...(s.old ?? [])])).map((id) => mod(id, 3))
@@ -146,9 +150,8 @@ describe('граница A1 — как у экзамена и карты', () =>
       expect(c.rank?.code).toBe('A1')
     })
 
-    it('условие одно — открыт ли экзамен уровня: у A1, A2 и B1 он есть (B1 — когда влиты все модули B1), B2 без экзамена даётся ступенями', () => {
-      expect(LEVELS.map((l) => levelHasExam(l.code))).toEqual(LEVELS.map((l) => OPEN_EXAMS.includes(l.code)))
-      expect(LEVELS.map((l) => levelHasExam(l.code))).toEqual([true, true, true, false])
+    it('каждый уровень даёт только рубеж — открыт он уже или нет', () => {
+      expect(LEVELS.map((l) => levelHasExam(l.code))).toEqual([true, true, true, true])
       const b1 = LEVELS[2].steps.flatMap((s) => (s.ids.length ? s.ids : s.old ?? []))
       const passed = { A1: '2026-12-09T10:00:00Z', A2: '2026-12-11T10:00:00Z' }
       // все уроки B1 пройдены — уровень ждёт рубежа B1
@@ -173,6 +176,49 @@ describe('граница A1 — как у экзамена и карты', () =>
       expect(passed.levels[1].steps.flatMap((s) => s.modules.filter((m) => m.byExam).map((m) => m.module.id))).toEqual(a2)
       expect(passed.levels[0].steps.every((s) => s.status === 'done')).toBe(true)
       expect(modulesBeforeExam('A2')).toEqual([...EXAM_A1, ...a2])
+    })
+
+    describe('B2: уроки уровень не дают, открыт рубеж или нет', () => {
+      const b2 = LEVELS[3].steps.flatMap((s) => s.ids)
+      const passed = { A1: '2026-12-09T10:00:00Z', A2: '2026-12-11T10:00:00Z', B1: '2026-12-21T10:00:00Z' }
+      const CLOSED = ['A1', 'A2', 'B1'], OPEN = [...CLOSED, 'B2']
+      const noop = () => {}
+      const list = (c: CourseState) => renderToStaticMarkup(createElement(CourseLevels, { course: c, hasAccess: true, navigate: noop, onPaywall: noop }))
+      const card = (c: CourseState) => renderToStaticMarkup(createElement(RankCard, { course: c, onOpen: noop }))
+
+      it('все девять модулей пройдены, рубеж закрыт: уровня нет, ранг B2.3, приглашений и обещаний нет', () => {
+        expect(b2).toHaveLength(9)
+        const c = computeCourse(all, full(b2), passed, CLOSED)
+        expect(c.levels[3]).toMatchObject({ achieved: false, hasExam: true, examOpen: false, awaitsExam: true })
+        expect(c.rank?.code).toBe('B2.3')
+        expect(list(c)).toContain('ступени пройдены')
+        for (const html of [list(c), card(c)]) {
+          expect(html).not.toMatch(/сдай рубеж/i)
+          expect(html).not.toMatch(/готовится|скоро/i)
+          expect(html).not.toContain('exam-card-B2')
+        }
+      })
+
+      it('рубеж открыт: уровень ждёт его, приглашение есть', () => {
+        const c = computeCourse(all, full(b2), passed, OPEN)
+        expect(c.levels[3]).toMatchObject({ achieved: false, examOpen: true, awaitsExam: true })
+        expect(c.rank?.code).toBe('B2.3')
+        expect(list(c)).toMatch(/сдай рубеж/)
+        expect(card(c)).toContain('сдай рубеж B2')
+      })
+
+      it('в B2.3 в каталоге два модуля из трёх, все пройдены: уровня всё равно нет', () => {
+        const c = computeCourse(all.filter((m) => m.id !== 'mind-debate'), full(b2), passed, CLOSED)
+        expect(c.levels[3].steps.every((s) => s.status === 'done')).toBe(true)
+        expect(c.levels[3].achieved).toBe(false)
+        expect(c.rank?.code).toBe('B2.3')
+      })
+
+      it('рубеж B2 сдан — уровень B2', () => {
+        const c = computeCourse(all, {}, { B2: '2027-01-10T10:00:00Z' }, OPEN)
+        expect(c.levels[3]).toMatchObject({ achieved: true, awaitsExam: false })
+        expect(c.rank?.code).toBe('B2')
+      })
     })
   })
 })
