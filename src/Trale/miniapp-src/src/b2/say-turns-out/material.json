@@ -1,0 +1,731 @@
+{
+ "note": "Снимок таблицы 1.11 плана B2.1 (_plans/b2/step-1.md); вердикты по каждой строке — ka-check/step-1.tsv. Собрано скриптом, не перепечатано.",
+ "rows": [
+  {
+   "ka": "თურმე",
+   "ru": "оказывается",
+   "status": "✔",
+   "source": "Викисловарь: https://en.wiktionary.org/wiki/თურმე; корпус: http://chemistry.ge/"
+  },
+  {
+   "ka": "შეუჭამია",
+   "ru": "(оказывается,) съел",
+   "status": "✔",
+   "source": "verbs.json (ჭამს, перфект); корпус: https://gaizmore.wordpress.com/"
+  },
+  {
+   "ka": "დაულევია",
+   "ru": "(оказывается,) выпил",
+   "status": "✔",
+   "source": "Викисловарь, დალევს (таблица форм): https://en.wiktionary.org/wiki/დალევს; корпус: http://geworld.ge/ge/1865/"
+  },
+  {
+   "ka": "გაუღია",
+   "ru": "(оказывается,) открыл",
+   "status": "✔",
+   "source": "verbs.json (აღებს, перфект); корпус: http://kvira.ge/570767"
+  },
+  {
+   "ka": "დაუხურავს",
+   "ru": "(оказывается,) закрыл",
+   "status": "✔",
+   "source": "verbs.json (ხურავს, перфект); корпус: https://gmnews.com.ge/geo/5894"
+  },
+  {
+   "ka": "გაუტეხია",
+   "ru": "(оказывается,) разбил",
+   "status": "✔",
+   "source": "verbs.json (ტეხს, перфект); корпус: http://qronikaplus.ge/?p=805"
+  },
+  {
+   "ka": "დაუმალავს",
+   "ru": "(оказывается,) спрятал",
+   "status": "✔",
+   "source": "verbs.json (მალავს, перфект); корпус: https://mcm.ge/2760/"
+  },
+  {
+   "ka": "დაუკარგავს",
+   "ru": "(оказывается,) потерял",
+   "status": "✔",
+   "source": "verbs.json (კარგავს, перфект); корпус: http://kvira.ge/494784"
+  },
+  {
+   "ka": "უპოვია",
+   "ru": "(оказывается,) нашёл",
+   "status": "✔",
+   "source": "verbs.json (პოულობს, перфект); корпус: https://mcm.ge/200760/"
+  },
+  {
+   "ka": "უყიდია",
+   "ru": "(оказывается,) купил",
+   "status": "✔",
+   "source": "Викисловарь, იყიდის (таблица форм): https://en.wiktionary.org/wiki/იყიდის; корпус: https://droa.ge/?p=125056"
+  },
+  {
+   "ka": "მოუტანია",
+   "ru": "(оказывается,) принёс",
+   "status": "✔",
+   "source": "geofl.ge «წიგნი მოუტანია»: http://geofl.ge/resource/grammar/ფუნქციური%20გრამატიკა.pdf; корпус: http://gabo.ge/"
+  },
+  {
+   "ka": "გამოუცხვია",
+   "ru": "(оказывается,) испёк",
+   "status": "✔",
+   "source": "verbs.json (აცხობს, перфект); корпус: https://aninaland.wordpress.com/2010/09/19/myex/"
+  },
+  {
+   "ka": "დაუტოვებია",
+   "ru": "(оказывается,) оставил",
+   "status": "✔",
+   "source": "verbs.json (ტოვებს, перфект); корпус: https://face.ge/548268"
+  },
+  {
+   "ka": "დაუწერია",
+   "ru": "(оказывается,) написал",
+   "status": "✔",
+   "source": "verbs.json (წერს, перфект); корпус: https://tvm.ge/page/4"
+  },
+  {
+   "ka": "წასულა",
+   "ru": "(оказывается,) ушёл",
+   "status": "✔",
+   "source": "verbs.json (მიდის, перфект); корпус: https://mcm.ge/93921/"
+  },
+  {
+   "ka": "მოსულა",
+   "ru": "(оказывается,) пришёл",
+   "status": "✔",
+   "source": "verbs.json (მოდის, перфект); Tatoeba #2797491: https://tatoeba.org/en/sentences/show/2797491"
+  },
+  {
+   "ka": "ყოფილა",
+   "ru": "(оказывается,) был",
+   "status": "✔",
+   "source": "verbs.json (არის, перфект); Tatoeba #8465874: https://tatoeba.org/en/sentences/show/8465874"
+  },
+  {
+   "ka": "ჩასძინებია",
+   "ru": "(оказывается,) уснул",
+   "status": "✔",
+   "source": "корпус: https://1tv.ge/eleqtroliti/; корпус: http://vangogen.blogspot.com/"
+  },
+  {
+   "ka": "ჩამძინებია",
+   "ru": "(оказывается,) я уснул",
+   "status": "✔",
+   "source": "корпус: http://geworld.ge/ge/8594/; корпус: https://pankisi.ge/?p=1804"
+  },
+  {
+   "ka": "ჩაგძინებია",
+   "ru": "(оказывается,) ты уснул",
+   "status": "✔",
+   "source": "пресса «…ჩაგძინებიათ?»: https://on.ge/story/126764; корпус: https://4love.ge/istoria/151022-satauris-gareshe-7.html"
+  },
+  {
+   "ka": "დარჩენია",
+   "ru": "(оказывается,) забыл, оставил у кого-то",
+   "status": "✔",
+   "source": "корпус: https://versia.ge/; корпус: http://kvira.ge/691147"
+  },
+  {
+   "ka": "დავიწყებია",
+   "ru": "(оказывается,) забыл, не помнит",
+   "status": "✔",
+   "source": "Викисловарь, დაავიწყდება: https://en.wiktionary.org/wiki/დაავიწყდება; корпус: http://kvira.ge/700524"
+  },
+  {
+   "ka": "დამვიწყებია",
+   "ru": "(оказывается,) я забыл",
+   "status": "✔",
+   "source": "корпус: http://gsf.ge/ge/node/246; корпус: http://www.alia.ge/news/36590"
+  },
+  {
+   "ka": "შემიჭამია",
+   "ru": "(оказывается,) я съел",
+   "status": "✔",
+   "source": "verbs.json (ჭამს, перфект); корпус: https://paparazzi.ge/article/28464"
+  },
+  {
+   "ka": "შეგიჭამია",
+   "ru": "(оказывается,) ты съел",
+   "status": "✔¹",
+   "source": "verbs.json (ჭამს, перфект)"
+  },
+  {
+   "ka": "ჰქონია",
+   "ru": "(оказывается,) у него было",
+   "status": "✔",
+   "source": "Викисловарь, აქვს (таблица форм): https://en.wiktionary.org/wiki/აქვს; корпус: http://srff.ge/"
+  },
+  {
+   "ka": "სცოდნია",
+   "ru": "(оказывается,) он знал",
+   "status": "✔",
+   "source": "verbs.json (იცის, перфект); корпус: http://zurriuss.ge/"
+  },
+  {
+   "ka": "ვიღაც",
+   "ru": "кто-то",
+   "status": "✔",
+   "source": "курс city-home; Tatoeba #2926301: https://tatoeba.org/en/sentences/show/2926301"
+  },
+  {
+   "ka": "ფინჯანი",
+   "ru": "чашка",
+   "status": "✔",
+   "source": "Tatoeba #8722886: https://tatoeba.org/en/sentences/show/8722886; корпус: http://dd.ge/ge/25"
+  },
+  {
+   "ka": "ქოლგა",
+   "ru": "зонт",
+   "status": "✔",
+   "source": "курс if-then; Tatoeba #348235: https://tatoeba.org/en/sentences/show/348235"
+  },
+  {
+   "ka": "ჩანგალი",
+   "ru": "вилка",
+   "status": "✔",
+   "source": "курс plans-requests; Tatoeba #11652230: https://tatoeba.org/en/sentences/show/11652230"
+  },
+  {
+   "ka": "კატამ ყველი შეჭამა.",
+   "ru": "Кот съел сыр (я видел).",
+   "status": "✔",
+   "source": "курс before-suddenly"
+  },
+  {
+   "ka": "თურმე კატას ყველი შეუჭამია.",
+   "ru": "Оказывается, кот съел сыр.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "კატას ყველი შეუჭამია.",
+   "ru": "Кот, оказывается, съел сыр.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ნინოს ყველი შეუჭამია.",
+   "ru": "Нино, оказывается, съела сыр.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ბომბორას ხაჭაპური შეუჭამია.",
+   "ru": "Бомбора, оказывается, съел хачапури.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "კატას ხაჭაპური შეუჭამია.",
+   "ru": "Кот, оказывается, съел хачапури.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ბებიას ხაჭაპური შეუჭამია.",
+   "ru": "Бабушка, оказывается, съела хачапури.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "კატამ რძე დალია.",
+   "ru": "Кот выпил молоко (я видел).",
+   "status": "✔п",
+   "source": "«რძე დალია» ×5: http://auf.ge/news/2020-08-23-17865"
+  },
+  {
+   "ka": "კატას რძე დაულევია.",
+   "ru": "Кот, оказывается, выпил молоко.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "თურმე კატას რძე დაულევია.",
+   "ru": "Оказывается, кот выпил молоко.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "კატამ ფანჯარა გააღო.",
+   "ru": "Кот открыл окно (я видел).",
+   "status": "✔п",
+   "source": "«ფანჯარა გააღო» ×27: http://www.bu.org.ge/x2575?lang=geo"
+  },
+  {
+   "ka": "კატას ფანჯარა გაუღია.",
+   "ru": "Кот, оказывается, открыл окно.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ნინოს ფანჯარა გაუღია.",
+   "ru": "Нино, оказывается, открыла окно.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ნინოს კარი დაუხურავს.",
+   "ru": "Нино, оказывается, закрыла дверь.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "კატამ ფინჯანი გატეხა.",
+   "ru": "Кот разбил чашку (я видел).",
+   "status": "✔п",
+   "source": "«ფინჯანი გატეხა» ×1: https://4love.ge/istoria/152800--7.html"
+  },
+  {
+   "ka": "კატას ფინჯანი გაუტეხია.",
+   "ru": "Кот, оказывается, разбил чашку.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "თურმე ბომბორას ფინჯანი გაუტეხია.",
+   "ru": "Оказывается, чашку разбил Бомбора.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "კატამ თევზი დამალა.",
+   "ru": "Кот спрятал рыбу (я видел).",
+   "status": "✔п",
+   "source": "образец «მზარეულმა თევზი მოიპარა»: http://pia.ge/region?p%5Bpages%5D=3"
+  },
+  {
+   "ka": "კატას თევზი დაუმალავს.",
+   "ru": "Кот, оказывается, спрятал рыбу.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ბომბორას გასაღები დაუკარგავს.",
+   "ru": "Бомбора, оказывается, потерял ключ.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ნინოს გასაღები უპოვია.",
+   "ru": "Нино, оказывается, нашла ключ.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf; «ნინოს გასაღები» ×1: https://4love.ge/istoria/154665-vardisferi-qalbatoni-pink-lady-1.html"
+  },
+  {
+   "ka": "ნინოს საჩუქარი უყიდია.",
+   "ru": "Нино, оказывается, купила подарок.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ბებიას ტორტი მოუტანია.",
+   "ru": "Бабушка, оказывается, принесла торт.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ბებიას ხაჭაპური მოუტანია.",
+   "ru": "Бабушка, оказывается, принесла хачапури.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ბებიას ტორტი გამოუცხვია.",
+   "ru": "Бабушка, оказывается, испекла торт.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ნინოს წერილი დაუტოვებია.",
+   "ru": "Нино, оказывается, оставила письмо.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf; «წერილი დაუტოვებია» ×9: https://www.etaloni.ge/geo/main/index/45359"
+  },
+  {
+   "ka": "ნინოს წერილი დაუწერია.",
+   "ru": "Нино, оказывается, написала письмо.",
+   "status": "✔п",
+   "source": "образец «ნუგზარს თურმე ყველაფერი გაუკეთებია», «ნანას დავალება დაუწერია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf; «წერილი დაუწერია» ×2: http://plus.kvira.ge/13-%E1%83%A0%E1%83%98%E1%83%AA%E1%83%AE%E1%83%95%E1%83%98-%E1%83%93%E1%83%94%E1%83%93%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1-%E1%83%93%E1%83%90-%E1%83%A8%E1%83%95%E1%83%98%E1%83%9A/"
+  },
+  {
+   "ka": "ნინო წავიდა.",
+   "ru": "Нино ушла (я видел).",
+   "status": "✔",
+   "source": "курс past-who"
+  },
+  {
+   "ka": "თურმე ნინო წასულა.",
+   "ru": "Оказывается, Нино ушла.",
+   "status": "✔п",
+   "source": "образец «თურმე გურამი მასწავლებელთან მისულა», «დედა უკვე წასულა»: http://geofl.ge/resource/doneebi/დეტალური%20აღწერილობა.pdf; «თურმე ნინო» ×1: http://tbiliselebi.ge/index.php?newsid=268446447"
+  },
+  {
+   "ka": "კატაც წასულა.",
+   "ru": "И кот, оказывается, ушёл.",
+   "status": "✔п",
+   "source": "образец «თურმე გურამი მასწავლებელთან მისულა», «დედა უკვე წასულა»: http://geofl.ge/resource/doneebi/დეტალური%20აღწერილობა.pdf"
+  },
+  {
+   "ka": "ბებია მოვიდა.",
+   "ru": "Бабушка пришла (я видел).",
+   "status": "✔",
+   "source": "дословно: http://mastsavlebeli.ge/?p=12158; дословно: http://old.tbiliselebi.ge/index.php?newsid=2630"
+  },
+  {
+   "ka": "თურმე ბებია მოსულა.",
+   "ru": "Оказывается, бабушка пришла.",
+   "status": "✔п",
+   "source": "образец «თურმე გურამი მასწავლებელთან მისულა», «დედა უკვე წასულა»: http://geofl.ge/resource/doneebi/დეტალური%20აღწერილობა.pdf; «თურმე ბებია» ×1: https://primetime.ge/shalva-natelashvili-iko-mosuli-es-mtavroba-davamkhoto-tamar-bachaliashvilis-bebia/"
+  },
+  {
+   "ka": "ბებია მოსულა.",
+   "ru": "Бабушка, оказывается, пришла.",
+   "status": "✔п",
+   "source": "образец «თურმე გურამი მასწავლებელთან მისულა», «დედა უკვე წასულა»: http://geofl.ge/resource/doneebi/დეტალური%20აღწერილობა.pdf"
+  },
+  {
+   "ka": "ვიღაც მოსულა!",
+   "ru": "Кто-то, оказывается, приходил!",
+   "status": "✔¹",
+   "source": "дословно: https://news.ge/2020/12/25/%E1%83%A6%E1%83%98%E1%83%90%E1%83%93-%E1%83%92%E1%83%94%E1%83%A3%E1%83%91%E1%83%9C%E1%83%94%E1%83%91%E1%83%90-%E1%83%9E%E1%83%9D%E1%83%9A%E1%83%98%E1%83%A2%E1%83%98%E1%83%99%E1%83%9D%E1%83%A1/; образец «თურმე გურამი მასწავლებელთან მისულა», «დედა უკვე წასულა»: http://geofl.ge/resource/doneebi/დეტალური%20აღწერილობა.pdf"
+  },
+  {
+   "ka": "ბებია აქ ყოფილა!",
+   "ru": "Бабушка, оказывается, была здесь!",
+   "status": "✔п",
+   "source": "образец «თურმე», «მართალი ყოფილა!»: https://kvirispalitra.ge/article/32396; «ბებია აქ» ×4: http://mastsavlebeli.ge/?p=33960; «აქ ყოფილა» ×63: https://www.turebi.ge/ka/tours/60510"
+  },
+  {
+   "ka": "აქ კატა ყოფილა.",
+   "ru": "Здесь, оказывается, был кот.",
+   "status": "✔п",
+   "source": "образец «თურმე», «მართალი ყოფილა!»: https://kvirispalitra.ge/article/32396; «აქ კატა» ×1: https://magma.ge/library/books/%E1%83%9D%E1%83%97%E1%83%AE%E1%83%98-%E1%83%99%E1%83%90%E1%83%A1%E1%83%A2%E1%83%90-%E1%83%95%E1%83%98%E1%83%9C-%E1%83%AE%E1%83%90%E1%83%A0%E1%83%97-%E1%83%97%E1%83%A5%E1%83%95%E1%83%94%E1%83%9C/?chapter=12; «კატა ყოფილა» ×1: https://news.ge/%E1%83%9B%E1%83%90%E1%83%9C%E1%83%90%E1%83%9C%E1%83%90-%E1%83%92%E1%83%94%E1%83%9A%E1%83%90%E1%83%A8%E1%83%95%E1%83%98%E1%83%9A%E1%83%98-%E1%83%AC%E1%83%95%E1%83%98%E1%83%9C%E1%83%A2%E1%83%9A/"
+  },
+  {
+   "ka": "ნინო სახლში ყოფილა.",
+   "ru": "Нино, оказывается, была дома.",
+   "status": "✔п",
+   "source": "образец «თურმე», «მართალი ყოფილა!»: https://kvirispalitra.ge/article/32396; «ნინო სახლში» ×8: http://radiomosaic.ge/index.php/rubrics/content/36-2018-01-12-10-15-35; «სახლში ყოფილა» ×8: https://digest.pia.ge/post/228641--zalit-yvirilit-xelis-afarebit-waiyvanes-"
+  },
+  {
+   "ka": "ყველა აქ ყოფილა!",
+   "ru": "Все, оказывается, здесь!",
+   "status": "✔п",
+   "source": "дословно, любительская проза (слабый): https://4love.ge/istoria/148687-yvelas-tavisi-central-perk-aqvs-srulad.html; образец «თურმე», «მართალი ყოფილა!»: https://kvirispalitra.ge/article/32396; «ყველა აქ ყოფილა» ×1: https://4love.ge/istoria/148687-yvelas-tavisi-central-perk-aqvs-srulad.html"
+  },
+  {
+   "ka": "გემრიელი ყოფილა!",
+   "ru": "Ух, вкусно, оказывается!",
+   "status": "✔",
+   "source": "дословно: https://www.droni.ge/?m=6&AID=37078; дословно: https://forum.ge/?s=779fee6e728e23d0a1c88fc6b4c97383&act=Print&client=printer&f=43&t=34551961; образец «თურმე», «მართალი ყოფილა!»: https://kvirispalitra.ge/article/32396"
+  },
+  {
+   "ka": "კარგი ყოფილა!",
+   "ru": "Ух, хорошо, оказывается!",
+   "status": "✔",
+   "source": "дословно: http://molisan.ge/; дословно: https://kids.ge/story?id=418; образец «თურმე», «მართალი ყოფილა!»: https://kvirispalitra.ge/article/32396"
+  },
+  {
+   "ka": "რა გემრიელი ყოფილა!",
+   "ru": "Как, оказывается, вкусно!",
+   "status": "✔¹",
+   "source": "дословно: https://forum.ge/?s=779fee6e728e23d0a1c88fc6b4c97383&act=Print&client=printer&f=43&t=34551961; образец «თურმე», «მართალი ყოფილა!»: https://kvirispalitra.ge/article/32396"
+  },
+  {
+   "ka": "რა ლამაზი ყოფილა!",
+   "ru": "Как, оказывается, красиво!",
+   "status": "✔",
+   "source": "дословно: https://place69.ge/archives/129; дословно: http://www.karavi.ge/viewtopic.php?t=2430; образец «თურმე», «მართალი ყოფილა!»: https://kvirispalitra.ge/article/32396"
+  },
+  {
+   "ka": "კატას ჩასძინებია.",
+   "ru": "Кот, оказывается, уснул.",
+   "status": "✔п",
+   "source": "образец «ჩემს ძმას თურმე, საწოლის ქვეშ ჩასძინებია»; დარჩენია: «ტელეფონი დარჩენია»: http://gza.kvirispalitra.ge/saxe/9277"
+  },
+  {
+   "ka": "ბომბორას ჩასძინებია.",
+   "ru": "Бомбора, оказывается, уснул.",
+   "status": "✔п",
+   "source": "образец «ჩემს ძმას თურმე, საწოლის ქვეშ ჩასძინებია»; დარჩენია: «ტელეფონი დარჩენია»: http://gza.kvirispalitra.ge/saxe/9277"
+  },
+  {
+   "ka": "თურმე ჩამძინებია.",
+   "ru": "Оказывается, я уснул.",
+   "status": "✔п",
+   "source": "дословно, любительская проза (слабый): https://4love.ge/istoria/94919-qurdi-var-3.html; образец первое и второе лицо: Шабашвили — «оказывается» про себя бывает при неосознанном действии; «თურმე დამვიწყებია», «თურმე ჩამძინებია» — корпус: https://tam-e2016.sciencesconf.org/110954/110954.pdf; «თურმე ჩამძინებია» ×2: https://4love.ge/istoria/94919-qurdi-var-3.html"
+  },
+  {
+   "ka": "თურმე ჩაგძინებია!",
+   "ru": "Оказывается, ты уснул!",
+   "status": "✔п",
+   "source": "образец первое и второе лицо: Шабашвили — «оказывается» про себя бывает при неосознанном действии; «თურმე დამვიწყებია», «თურმე ჩამძინებია» — корпус: https://tam-e2016.sciencesconf.org/110954/110954.pdf"
+  },
+  {
+   "ka": "ბებიას ქოლგა დარჩენია.",
+   "ru": "Бабушка, оказывается, забыла (здесь) зонт.",
+   "status": "✔п",
+   "source": "образец «ჩემს ძმას თურმე, საწოლის ქვეშ ჩასძინებია»; დარჩენია: «ტელეფონი დარჩენია»: http://gza.kvirispalitra.ge/saxe/9277"
+  },
+  {
+   "ka": "თურმე დამვიწყებია!",
+   "ru": "Оказывается, я забыл!",
+   "status": "✔¹",
+   "source": "дословно: https://meloholica.wordpress.com/2010/08/05/summer-2010-%E1%83%97%E1%83%91%E1%83%98%E1%83%9A%E1%83%98%E1%83%A1%E1%83%98-%E1%83%A7%E1%83%90%E1%83%96%E1%83%91%E1%83%94%E1%83%92%E1%83%98-%E1%83%90%E1%83%9C%E1%83%90%E1%83%9C%E1%83%A3%E1%83%A0/; образец первое и второе лицо: Шабашвили — «оказывается» про себя бывает при неосознанном действии; «თურმე დამვიწყებია», «თურმე ჩამძინებია» — корпус: https://tam-e2016.sciencesconf.org/110954/110954.pdf"
+  },
+  {
+   "ka": "ბომბორას დაბადების დღე დავიწყებია.",
+   "ru": "Бомбора, оказывается, забыл про день рождения.",
+   "status": "✔п",
+   "source": "образец «ჩემს ძმას თურმე, საწოლის ქვეშ ჩასძინებია»; დარჩენია: «ტელეფონი დარჩენია»: http://gza.kvirispalitra.ge/saxe/9277; «ბომბორას დაბადების» ×2: http://www.newsline.ge/?p=30805; «დაბადების დღე» ×2401: http://srff.ge/"
+  },
+  {
+   "ka": "მე არ დამვიწყებია.",
+   "ru": "Я не забыл.",
+   "status": "✔",
+   "source": "дословно: https://netgazeti.ge/news/383033/; дословно: http://bestbee.ge/news/mogesalmebit/2011-02-03-5; образец «არასდროს ვყოფილვარ…», არ + та же форма = «не доводилось»: «მე ეს წიგნი არ წამიკითხავს»: https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "ბომბორას დაბადების დღე ჰქონია.",
+   "ru": "У Бомборы, оказывается, день рождения.",
+   "status": "✔п",
+   "source": "образец «ლანას წიგნი თურმე სახლში ჰქონია და არ სცოდნია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf; «დაბადების დღე ჰქონია» ×5: https://www.ttimes.ge/archives/107258"
+  },
+  {
+   "ka": "ნინოს სცოდნია!",
+   "ru": "Нино, оказывается, знала!",
+   "status": "✔п",
+   "source": "образец «ლანას წიგნი თურმე სახლში ჰქონია და არ სცოდნია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "ყველას სცოდნია!",
+   "ru": "Все, оказывается, знали!",
+   "status": "✔¹",
+   "source": "дословно: http://face.exclusivenews.ge/26415; образец «ლანას წიგნი თურმე სახლში ჰქონია და არ სცოდნია»: http://geofl.ge/resource/researchText/rusudan_zekalashvili.pdf"
+  },
+  {
+   "ka": "თურმე ხაჭაპური მე შემიჭამია!",
+   "ru": "Оказывается, хачапури съел я!",
+   "status": "✔п",
+   "source": "образец первое и второе лицо: Шабашвили — «оказывается» про себя бывает при неосознанном действии; «თურმე დამვიწყებია», «თურმე ჩამძინებია» — корпус: https://tam-e2016.sciencesconf.org/110954/110954.pdf"
+  },
+  {
+   "ka": "თურმე შენ შეგიჭამია!",
+   "ru": "Оказывается, это ты съел!",
+   "status": "✔п",
+   "source": "образец первое и второе лицо: Шабашвили — «оказывается» про себя бывает при неосознанном действии; «თურმე დამვიწყებია», «თურმე ჩამძინებია» — корпус: https://tam-e2016.sciencesconf.org/110954/110954.pdf; «თურმე შენ» ×29: https://apinazhi.ge/journal/486--.html"
+  },
+  {
+   "ka": "მე არ შემიჭამია.",
+   "ru": "Я не ел (это не я съел).",
+   "status": "✔¹",
+   "source": "дословно: https://saba.com.ge/books/details/3470/%E1%83%A1%E1%83%9E%E1%83%90%E1%83%A0%E1%83%A1%E1%83%A3%E1%83%9A%E1%83%98-%E1%83%AE%E1%83%90%E1%83%9A%E1%83%AE%E1%83%A3%E1%83%A0%E1%83%98-%E1%83%96%E1%83%A6%E1%83%90%E1%83%9E%E1%83%A0%E1%83%94%E1%83%91%E1%83%98; образец «არასდროს ვყოფილვარ…», არ + та же форма = «не доводилось»: «მე ეს წიგნი არ წამიკითხავს»: https://tatoeba.org/en/sentences/show/8190489"
+  },
+  {
+   "ka": "ვინ შეჭამა ყველი?",
+   "ru": "Кто съел сыр?",
+   "status": "✔п",
+   "source": "«ვინ შეჭამა» ×19: https://metronome.ge/story/272717"
+  },
+  {
+   "ka": "ვინ გატეხა ფინჯანი?",
+   "ru": "Кто разбил чашку?",
+   "status": "✔п",
+   "source": "«ვინ გატეხა» ×7: https://concurs.mziuri.ge/current.php"
+  },
+  {
+   "ka": "ვინ გააღო ფანჯარა?",
+   "ru": "Кто открыл окно?",
+   "status": "✔",
+   "source": "курс past-who"
+  },
+  {
+   "ka": "ვინ მოსულა?",
+   "ru": "Кто же приходил?",
+   "status": "✔",
+   "source": "дословно: https://svetnov.wordpress.com/category/%E1%83%A0%E1%83%9D%E1%83%9B%E1%83%90%E1%83%9C%E1%83%94%E1%83%91%E1%83%98/; дословно: https://saba.com.ge/books/details/15540/%E1%83%90%E1%83%95%E1%83%98-%E1%83%9B%E1%83%9D%E1%83%AE%E1%83%A3%E1%83%AA%E1%83%98; образец «თურმე გურამი მასწავლებელთან მისულა», «დედა უკვე წასულა»: http://geofl.ge/resource/doneebi/დეტალური%20აღწერილობა.pdf"
+  },
+  {
+   "ka": "ნინომ რა იყიდა?",
+   "ru": "Что купила Нино?",
+   "status": "✔п",
+   "source": "«ნინომ რა» ×4: https://4love.ge/istoria/136428-eshmaktan-motamashe-4.html; «რა იყიდა» ×13: https://www.newpress.ge/staties_id/339"
+  },
+  {
+   "ka": "რა მოხდა?",
+   "ru": "Что случилось?",
+   "status": "✔",
+   "source": "Tatoeba #14051314: https://tatoeba.org/en/sentences/show/14051314"
+  },
+  {
+   "ka": "თურმე დღეს ჩემი დაბადების დღეა!",
+   "ru": "Оказывается, сегодня мой день рождения!",
+   "status": "✔п",
+   "source": "образец თურმე + простое предложение: Викисловарь «თურმე»; «დღეს ჩემი დაბადების დღეა»: https://en.wiktionary.org/wiki/თურმე; «დღეს ჩემი დაბადების» ×38: https://fortuna.ge/fortuna; «ჩემი დაბადების დღეა» ×93: http://fefe.ge/2013/05/"
+  },
+  {
+   "ka": "ყველი სად არის?",
+   "ru": "Где сыр?",
+   "status": "✔п",
+   "source": "«ყველი სად» ×1: https://tbiliselebi.ge/ka/news/society/tbilisshi-pirveli-prophesori-kalis-lamara-kokiauris-urtulesi-tskhovrebis-gza-did-tsarmatebamde; «სად არის» ×4000: https://csdc.ge/"
+  },
+  {
+   "ka": "არ ვიცი.",
+   "ru": "Не знаю.",
+   "status": "✔",
+   "source": "Tatoeba #7751114: https://tatoeba.org/en/sentences/show/7751114"
+  },
+  {
+   "ka": "ფანჯარა ღიაა.",
+   "ru": "Окно открыто.",
+   "status": "✔",
+   "source": "дословно: http://kvira.ge/449775; дословно: http://kvira.ge/449778"
+  },
+  {
+   "ka": "მე არა!",
+   "ru": "Это не я!",
+   "status": "✔",
+   "source": "курс past-who"
+  },
+  {
+   "ka": "გემრიელი იყო.",
+   "ru": "Было вкусно.",
+   "status": "✔",
+   "source": "курс before-road"
+  },
+  {
+   "ka": "ეს რა არის?",
+   "ru": "Что это?",
+   "status": "✔",
+   "source": "курс before-child"
+  },
+  {
+   "ka": "ეს ბურთია.",
+   "ru": "Это мяч.",
+   "status": "✔п",
+   "source": "образец «ეს …ა»: ბურთია — корпус"
+  },
+  {
+   "ka": "ეს ვისი ბურთია?",
+   "ru": "Чей это мяч?",
+   "status": "✔п",
+   "source": "«ეს ვისი» ×52: https://mcm.ge/15579/"
+  },
+  {
+   "ka": "ბოდიში!",
+   "ru": "Простите!",
+   "status": "✔",
+   "source": "Tatoeba #8457805: https://tatoeba.org/en/sentences/show/8457805"
+  },
+  {
+   "ka": "ბომბორა, გაიღვიძე!",
+   "ru": "Бомбора, проснись!",
+   "status": "✔п",
+   "source": "«გაიღვიძე!» дословно — корпус, имя добавлено"
+  },
+  {
+   "ka": "კარი ღიაა.",
+   "ru": "Дверь открыта.",
+   "status": "✔",
+   "source": "дословно: https://tvm.ge/; дословно: https://tvm.ge/page/5"
+  },
+  {
+   "ka": "ეს ვისი ქოლგაა?",
+   "ru": "Чей это зонт?",
+   "status": "✔п",
+   "source": "«ეს ვისი» ×52: https://mcm.ge/15579/"
+  },
+  {
+   "ka": "გუშინ ფილმს ვუყურებდი.",
+   "ru": "Вчера я смотрел фильм.",
+   "status": "✔п",
+   "source": "«ფილმს ვუყურებდი» ×30: https://kinogo.ge/blog/hbo-8-season.html"
+  },
+  {
+   "ka": "დილით გავიღვიძე.",
+   "ru": "Утром я проснулся.",
+   "status": "✔",
+   "source": "дословно: https://versia.ge/; дословно: https://mcm.ge/78864/"
+  },
+  {
+   "ka": "ხაჭაპური აღარ იყო!",
+   "ru": "Хачапури уже не было!",
+   "status": "✔п",
+   "source": "«აღარ იყო» ×1894: https://primetime.ge"
+  },
+  {
+   "ka": "ხელში ჩანგალი მეჭირა!",
+   "ru": "А в руке я держал вилку!",
+   "status": "✔п",
+   "source": "образец «ერთ ხელში დანა ეჭირა»: https://face.exclusivenews.ge/36319; «ხელში ჩანგალი» ×1: https://4love.ge/istoria/143295-chemi-profesia-33_e-34_e-da-35_e-tavi-ertad.html"
+  },
+  {
+   "ka": "გემრიელი იყო?",
+   "ru": "Вкусно было?",
+   "status": "✔",
+   "source": "курс before-road"
+  },
+  {
+   "ka": "არ ვიცი. მეძინა!",
+   "ru": "Не знаю. Я спал!",
+   "status": "✔п",
+   "source": "дословно, любительская проза (слабый): https://4love.ge/istoria/137284-ighbliani-shecdoma-tavi-metormete.html; «არ ვიცი მეძინა» ×2: https://4love.ge/istoria/137284-ighbliani-shecdoma-tavi-metormete.html"
+  },
+  {
+   "ka": "ნინო სახლში არ არის.",
+   "ru": "Нино нет дома.",
+   "status": "✔п",
+   "source": "дословно, любительская проза (слабый): https://4love.ge/istoria/136262-i-realuri-gogona-nagavsayrelidan-11tavi.html; «ნინო სახლში არ» ×1: https://4love.ge/istoria/136262-i-realuri-gogona-nagavsayrelidan-11tavi.html; «სახლში არ არის» ×91: https://droa.ge/?p=109215"
+  },
+  {
+   "ka": "ეზოში გამოდი!",
+   "ru": "Выходи во двор!",
+   "status": "✔",
+   "source": "дословно: https://www.timer.ge/mdinaradze-namakhvanze-sastsoris-erth-pinaze-energodamoukideblobaa-meore-mkhares-mithebi/; дословно: https://kvirispalitra.ge/article/24015-q21-tslis-bitci-sadisturad-momiklesq-shvilmkvdari-deda-samarthals-edzebs/"
+  },
+  {
+   "ka": "ბომბორა, გილოცავ!",
+   "ru": "Бомбора, поздравляю!",
+   "status": "✔п",
+   "source": "«გილოცავ» дословно — курс, имя добавлено"
+  },
+  {
+   "ka": "რას მილოცავ?",
+   "ru": "С чем ты меня поздравляешь?",
+   "status": "✔",
+   "source": "дословно: http://memento.ge/1839-14.html; дословно: https://mpress.ge/albath-esaa-bedistsera-me/"
+  },
+  {
+   "ka": "დღეს შენი დაბადების დღეა!",
+   "ru": "Сегодня твой день рождения!",
+   "status": "✔",
+   "source": "дословно: http://www.hexe.ge/2009/02/12-yars.html; дословно: http://dineba.blogspot.com/2009/05/blog-post.html"
+  },
+  {
+   "ka": "ეს თევზი შენია.",
+   "ru": "Эта рыба — твоя.",
+   "status": "✔п",
+   "source": "«ეს თევზი» ×45: http://icej.ge/?p=11089"
+  },
+  {
+   "ka": "გუშინ სახლში არ ვიყავი.",
+   "ru": "Вчера меня не было дома.",
+   "status": "✔¹",
+   "source": "дословно: https://poetry.ge/pages/salome-tabatadze/prose/7-profesoris-mkvleloba-nawili-1"
+  },
+  {
+   "ka": "დილით სახლში მოვედი.",
+   "ru": "Утром я пришла домой.",
+   "status": "✔п",
+   "source": "«დილით სახლში» ×28: http://kvira.ge/782065; «სახლში მოვედი» ×52: https://g2gi.wordpress.com/"
+  },
+  {
+   "ka": "ყველაფერი ვიცი!",
+   "ru": "Я всё знаю!",
+   "status": "✔",
+   "source": "Tatoeba #8466403: https://tatoeba.org/en/sentences/show/8466403"
+  }
+ ]
+}
