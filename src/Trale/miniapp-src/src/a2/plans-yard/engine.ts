@@ -7,7 +7,7 @@ import { createKit, talkQs, talkRules, wholePhrase } from '../../lessonkit'
 import type { EpisodeDef, LessonFactory, NinoStepDef, ReviewRules, SortCard, Step, TruthCard, WriteOpts } from '../../lessonkit'
 import { META } from './meta'
 import { DATA } from './data'
-import { ART } from './art'
+import { ART, catUnderCar } from './art'
 import { MECHANICS, mountYard } from './mechanics'
 import type { CallOpts, CaseOpts, CaseRound, Did, HideOpts, HideRound } from './mechanics'
 import { bust } from './people'
@@ -242,7 +242,7 @@ export const WRITES: Record<string, WriteOpts> = {
 }
 
 // Вечер во дворе: окна зажигаются одно за другим, соседи выходят — награда в конце каждой части
-const evening = (title: string, key: string, who: Who[]): Step => Object.assign((stage: HTMLElement, done: () => void) => {
+const evening = (title: string, key: string, who: Who[], ground = ''): Step => Object.assign((stage: HTMLElement, done: () => void) => {
   stage.replaceChildren(); kit.fill(stage)
   const root = kit.$(`<div class="yd-party"><div class="round">${title}</div><div class="yd-host"></div><p class="yd-congrats">${b(key)}<small>${kit.cyr(ka(key))} — ${E(key).ru}</small></p></div>`)
   stage.append(root)
@@ -252,6 +252,7 @@ const evening = (title: string, key: string, who: Who[]): Step => Object.assign(
     if (!Y) return
     await kit.wait(60); if (M.dead()) return
     const box = kit.$('<div class="yd-balc"></div>'); host.append(box)
+    if (ground) host.append(kit.$(`<span class="yd-found">${ground}</span>`))
     kit.say(key)
     for (const [i, c] of Y.cells().entries()) {
       const el = kit.$(`<span class="yd-cell" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px"><span class="yd-in">${bust(who[i], 'happy')}</span></span>`); box.append(el)
@@ -346,7 +347,7 @@ const PLAN: LessonFactory[] = [
     { name: 'Теперь прячешь ты', run: hide({ rounds: [run(H.window, 'toStairs', ['toStairs', 'toHouse', 'toCar']), { say: 'tableUnder', among: ['tableUnder', 'tableOver', 'treeUnder'] }, { say: 'chairs', among: ['chairs', 'carUnder', 'windowOver', 'treeUnder'] }] }) },
     { name: 'Пишу сам: где кот', run: S.writeLevel(WRITES.cat) },
     { name: 'Нино ищет кота', run: S.ninoStep(N_RAN, chat()) },
-    { name: 'Кот дома', run: evening('Кот нашёлся!', 'catCar', ['girl', 'neighbor', 'elene', 'giorgi', 'boy', 'grandma']) },
+    { name: 'Кот дома', run: evening('Кот нашёлся!', 'catCar', ['girl', 'neighbor', 'elene', 'giorgi', 'boy', 'grandma'], catUnderCar()) },
   ], end: { big: ka('catCar'), text: 'Ты скажешь, где кот и куда он побежал.', items: kit.items(['windowOver', 'toStairs', 'catCar']) } }),
 
   // ── Часть III. Кто это сделал? ──
@@ -391,7 +392,7 @@ const PLAN: LessonFactory[] = [
         { review: true, name: 'Все к столу: чайник закипает', run: call({ rounds: ['elene', 'kids', 'grandma', 'neighbor', 'giorgi'], pool: ['elene', 'kids', 'grandma', 'neighbor', 'giorgi', 'boy'], fuse: true }) },
         { name: 'Кто и что: на слух', run: cases({ rounds: [C('girl', 'man', 'ate', 'took', 'took'), C('boy', 'elene', 'broke', 'drank', 'broke'), C('friend', 'doctor', 'drank', 'ate', 'ate')], ear: true }) },
         { name: 'Последние прятки', run: hide({ rounds: [run(H.treeHouse, 'toTable', ['toTable', 'toDoor', 'toCar']), { say: 'trees', among: ['trees', 'treeUnder', 'chairs', 'doorOver'] }] }) },
-        { name: 'Гирлянды', run: evening('Весь двор за столом', 'megobrebo', ['friend', 'giorgi', 'elene', 'kids', 'grandma', 'doctor']) },
+        { name: 'Гирлянды', run: evening('Весь двор в сборе', 'megobrebo', ['friend', 'giorgi', 'elene', 'kids', 'grandma', 'doctor']) },
       ],
       ka: true, qs: TALK_QS.map(q => ({ ...q, words: kit.shuffle([...q.words]) })),
       rules: TALK_RULES,

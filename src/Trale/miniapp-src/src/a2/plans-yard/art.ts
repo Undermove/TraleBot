@@ -49,6 +49,9 @@ export const THINGS = {
 const bubble = (inner: string) => S(`<path d="M6 8Q6 3 12 3H52Q60 3 60 10V38Q60 45 52 45H30L16 60L18 45H12Q4 45 4 38Z" fill="#fff" ${L}/>${inner}`)
 const wolf = `<path d="M10 22L8 4L24 14H40L56 4L54 22Q58 40 32 60Q6 40 10 22Z" fill="#7B8793" ${L}/><path d="M18 34Q32 28 46 34Q42 52 32 58Q22 52 18 34Z" fill="#E9EDF0"/><path d="M17 26l9 4M47 26l-9 4" ${LW(3)}/><circle cx="23" cy="31" r="2.5" fill="#F5B820" ${LW(1)}/><circle cx="41" cy="31" r="2.5" fill="#F5B820" ${LW(1)}/><path d="M28 42h8l-4 5z" fill="${INK}"/><path d="M24 48l4 4 4-3 4 3 4-4" stroke="${INK}" stroke-width="2" fill="none"/><path d="M8 26Q2 30 1 38M56 26Q62 30 63 38" stroke="#E01A3C" stroke-width="3" stroke-linecap="round"/>`
 
+/** Кот под машиной без карточки: стоит прямо на земле двора (праздник урока 10). */
+export const catUnderCar = () => `<svg viewBox="0 9 64 53" fill="none" aria-hidden="true"><ellipse cx="32" cy="56" rx="30" ry="4" fill="${INK}" opacity=".2"/>${at(0, -6, 1, T.car)}${kitty(32, 60, 0.45)}</svg>`
+
 export const ART: Record<string, string> = {
   n_neighbor: plain('neighbor', '#DDEBD0'), n_cook: plain('cook', '#FBE3CF'), n_driver: plain('driver', '#DCE7F5'),
   n_doctor: plain('doctor', '#CFE6F2'), come: S(`${disc('#FFF0C8')}<path d="M14 40Q14 24 22 20L40 14Q46 13 46 18L34 24L52 24Q57 25 55 30L52 44Q48 56 34 56Q18 56 14 40Z" fill="#E6AE78" ${L}/><path d="M50 12Q60 18 60 30M44 6Q50 5 55 7" stroke="#E01A3C" stroke-width="3.5" stroke-linecap="round"/>`),

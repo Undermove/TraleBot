@@ -120,6 +120,7 @@
 
 /* праздник двора */
 .md .yd-party .yd-cell { pointer-events: none; }
+.md .yd-found { position: absolute; right: 5%; bottom: 2%; height: 23%; aspect-ratio: 64 / 53; z-index: 5; animation: yd-come .5s cubic-bezier(.3, 1.5, .5, 1) both; } .md .yd-found svg { width: 100%; height: 100%; }
 .md .yd-congrats { margin: 0; text-align: center; } .md .yd-congrats b { font-family: var(--f-ka); font-size: 19px; }
 
 @media (max-width: 380px), (max-height: 640px) {
