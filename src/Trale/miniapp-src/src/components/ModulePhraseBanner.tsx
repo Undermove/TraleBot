@@ -92,6 +92,10 @@ const PHRASE_MAP: Record<string, ModulePhrase> = {
     georgian: 'რა გტკივათ?',
     translation: 'Что у вас болит?',
   },
+  'plans-yard': {
+    georgian: 'ეს ვინ გააკეთა?',
+    translation: 'Кто это сделал?',
+  },
 
   // Фаза 3: Грамматика
   'pronouns': {

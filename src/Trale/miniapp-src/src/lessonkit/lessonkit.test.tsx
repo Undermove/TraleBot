@@ -29,7 +29,7 @@ vi.mock('../api', () => ({
 }))
 const api = vi.mocked(mocked)
 
-const SEVEN = ['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor']
+const SEVEN = ['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor', 'plans-yard']
 // модули на общем наборе: «Дом и адрес» и «Что лучше?» (A2.1, третий и четвёртый «Города») и семь модулей A2.2–A2.3
 const KIT = ['city-home', 'city-compare', ...SEVEN]
 const lessons = (n: number) => Array.from({ length: n }, (_, i) => ({ id: i + 1, title: `Урок ${i + 1}`, short: '', theory: { title: '', goal: '', blocks: [] } }))

@@ -55,8 +55,8 @@ export const LEVELS: LevelDef[] = [
       // показывается и в счёт не идёт — ступень считается по прежним модулям.
       { code: 'A2.2', title: 'Что было', ids: ['past-yesterday', 'past-who', 'past-weekend'], old: ['aorist', 'verb-classes'],
         learn: ['рассказать, что сделал вчера', 'понять рассказ про прошлое'] },
-      { code: 'A2.3', title: 'Планы и просьбы', ids: ['plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'], old: ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency'],
-        learn: ['сказать, что сделаешь завтра', 'попросить и предложить', 'объяснить врачу, что болит'] },
+      { code: 'A2.3', title: 'Планы и просьбы', ids: ['plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor', 'plans-yard'], old: ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency'],
+        learn: ['сказать, что сделаешь завтра', 'попросить и предложить', 'объяснить врачу, что болит', 'позвать соседа и сказать, где кот'] },
     ],
   },
   {
@@ -104,6 +104,7 @@ export const MODULE_PROMISES: Record<string, string> = {
   'plans-requests': 'Попросишь, предложишь и вежливо скажешь «не надо»',
   'plans-directions': 'Войти, выйти, подняться, спуститься, перейти',
   'plans-doctor': 'Объяснишь, что болит, и купишь лекарство',
+  'plans-yard': 'Позовёшь соседа, найдёшь кота и скажешь, кто что натворил',
   'before-child': 'Расскажешь, где жил, во что играл и что любил в детстве',
   'before-suddenly': 'Расскажешь историю: что происходило и что вдруг случилось',
   'before-road': 'Расскажешь про поездку: ехал, приехал, поднялся, вернулся',

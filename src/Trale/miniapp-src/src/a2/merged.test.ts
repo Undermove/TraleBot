@@ -12,13 +12,14 @@ import plansTomorrow from './plans-tomorrow/engine'
 import plansRequests from './plans-requests/engine'
 import plansDirections from './plans-directions/engine'
 import plansDoctor from './plans-doctor/engine'
+import plansYard from './plans-yard/engine'
 
 // Проверки после слияния модулей A2 (план, раздел 14.5): чужие механики в разминках играют по-настоящему,
 // имена механик не повторяются.
 
 const ENGINES: Record<string, GameEngine> = {
   'past-yesterday': pastYesterday, 'past-who': pastWho, 'past-weekend': pastWeekend, 'plans-tomorrow': plansTomorrow,
-  'plans-requests': plansRequests, 'plans-directions': plansDirections, 'plans-doctor': plansDoctor,
+  'plans-requests': plansRequests, 'plans-directions': plansDirections, 'plans-doctor': plansDoctor, 'plans-yard': plansYard,
 }
 /** Модули, которые уже в сборке: у них есть уроки. */
 const MERGED = Object.keys(ENGINES).filter((id) => (ENGINES[id].plan ?? []).length > 0)
@@ -35,8 +36,8 @@ function stepsOf(engine: GameEngine): { n: number; step: Step }[] {
 }
 
 describe('A2 после слияния', () => {
-  it('влиты все семь модулей', () => {
-    expect(MERGED).toEqual(['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'])
+  it('влиты все восемь модулей', () => {
+    expect(MERGED).toEqual(['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor', 'plans-yard'])
   })
 
   it('ни один recall.use не уходит в запасной шаг, если модуль механики уже влит', () => {

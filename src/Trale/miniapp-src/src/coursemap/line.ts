@@ -61,7 +61,7 @@ export const COURSE_LINE: Def[] = [
   st('city', 4, 'Город', 'ქალაქი', 'доеду на такси и закажу в кафе', ['city', 'city-food', 'city-home', 'city-compare'], ['cafe', 'taxi', 'shopping', 'adjectives']),
   // Модули A2.2 и A2.3 вписаны заранее: станция откроется сама, когда модуль появится в каталоге с уроками.
   st('past', 5, 'Что было', 'გუშინ', 'расскажу, что делал вчера', ['past-yesterday', 'past-who', 'past-weekend'], ['aorist', 'verb-classes']),
-  st('plans', 6, 'Планы и просьбы', 'ხვალ', 'договорюсь о встрече', ['plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'], ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency']),
+  st('plans', 6, 'Планы и просьбы', 'ხვალ', 'договорюсь о встрече', ['plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor', 'plans-yard'], ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency']),
   { exam: 'A2' },
   // Модули B1 вписаны заранее (план B1, раздел 4.5): пока модуля нет в каталоге, станция стоит со старыми темами на улице.
   // Подпись новой станции «Нравится и нужно» — მომწონს (✔ Tatoeba #10852433, описание уровней geofl.ge).

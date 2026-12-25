@@ -1,0 +1,126 @@
+{
+ "lesson_id": "plans-yard-7",
+ "title": "Под деревом — ხის ქვეშ",
+ "lexicon": [
+  {
+   "lemma": "ხე",
+   "ru": "дерево"
+  },
+  {
+   "lemma": "ხის ქვეშ",
+   "ru": "под деревом"
+  },
+  {
+   "lemma": "მანქანის ქვეშ",
+   "ru": "под машиной"
+  },
+  {
+   "lemma": "კიბის ქვეშ",
+   "ru": "под лестницей"
+  }
+ ],
+ "questions": [
+  {
+   "id": "plansyard7_q01",
+   "lemma": "ხე",
+   "question": "Что значит «ხე»?",
+   "options": [
+    "дом",
+    "дерево",
+    "дверь",
+    "лестница"
+   ],
+   "answer_index": 1,
+   "explanation": "«ხე» — дерево.",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "plansyard7_q02",
+   "lemma": "მანქანის ქვეშ",
+   "question": "Что значит «მანქანის ქვეშ»?",
+   "options": [
+    "под лестницей",
+    "под машиной",
+    "над машиной",
+    "к машине"
+   ],
+   "answer_index": 1,
+   "explanation": "«მანქანის ქვეშ» — под машиной.",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "plansyard7_q03",
+   "lemma": "კიბის ქვეშ",
+   "question": "Что значит «კიბის ქვეშ»?",
+   "options": [
+    "под лестницей",
+    "под деревом",
+    "под столом",
+    "к лестнице"
+   ],
+   "answer_index": 0,
+   "explanation": "«კიბის ქვეშ» — под лестницей.",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "plansyard7_q04",
+   "lemma": "ხის ქვეშ",
+   "question": "Как сказать «под деревом»?",
+   "options": [
+    "ხის ქვეშ",
+    "ხე ქვეშ",
+    "ხის თავზე",
+    "კიბის ქვეშ"
+   ],
+   "answer_index": 0,
+   "explanation": "«ხის ქვეშ» — под деревом.",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "plansyard7_q05",
+   "lemma": "მანქანის ქვეშ",
+   "question": "მანქანა → … ქვეშ. Что вставить?",
+   "options": [
+    "მანქანა",
+    "მანქანას",
+    "მანქანით",
+    "მანქანის"
+   ],
+   "answer_index": 3,
+   "explanation": "Перед ქვეშ — მანქანის.",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "plansyard7_q06",
+   "lemma": "ხის ქვეშ",
+   "question": "Какое слово значит «под»?",
+   "options": [
+    "თავზე",
+    "შორის",
+    "აქ",
+    "ქვეშ"
+   ],
+   "answer_index": 3,
+   "explanation": "ქვეშ — «под», თავზე — «над».",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  }
+ ]
+}

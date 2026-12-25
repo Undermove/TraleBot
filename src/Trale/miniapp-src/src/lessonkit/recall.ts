@@ -46,6 +46,9 @@ import * as plansDirectionsMech from '../a2/plans-directions/mechanics'
 import { DATA as plansDoctor } from '../a2/plans-doctor/data'
 import { ART as plansDoctorArt } from '../a2/plans-doctor/art'
 import * as plansDoctorMech from '../a2/plans-doctor/mechanics'
+import { DATA as plansYard } from '../a2/plans-yard/data'
+import { ART as plansYardArt } from '../a2/plans-yard/art'
+import * as plansYardMech from '../a2/plans-yard/mechanics'
 
 // Модули B1 (план B1, раздел 4.4): пока модуль строится, у него пустые слова и механики — в повторение он не попадает
 import { DATA as beforeChild } from '../b1/before-child/data'
@@ -115,6 +118,7 @@ const A2 = [
   [plansRequests, plansRequestsArt, plansRequestsMech],
   [plansDirections, plansDirectionsArt, plansDirectionsMech],
   [plansDoctor, plansDoctorArt, plansDoctorMech],
+  [plansYard, plansYardArt, plansYardMech],
 ]
 const B1 = [
   [beforeChild, beforeChildArt, beforeChildMech],

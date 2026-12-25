@@ -1,0 +1,625 @@
+{
+ "note": "Снимок таблицы проверки ~/repos/tralebot-wt/_plans/ka-check-yard.tsv. Грузинский модуля берётся только отсюда. ⚑п — склеено по образцу с источником.",
+ "plan": [
+  {
+   "ka": "მეგობარო",
+   "ru": "друг!",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მეგობარი ; https://tatoeba.org/sentences/show/8470706"
+  },
+  {
+   "ka": "მეზობელი",
+   "ru": "сосед",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მეზობელი"
+  },
+  {
+   "ka": "მეზობელო",
+   "ru": "сосед! (зовём)",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მეზობელი ; https://ka.wikiquote.org/ «მეზობელო კარისაო…» ; фильм «გაგიმარჯოს, მეზობელო!» (ka.wikipedia)"
+  },
+  {
+   "ka": "გამარჯობა, მეგობარო!",
+   "ru": "привет, друг!",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/8470706"
+  },
+  {
+   "ka": "ექიმო",
+   "ru": "доктор!",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ექიმი ; https://tatoeba.org/sentences/show/8457444 ; https://tatoeba.org/sentences/show/8979373"
+  },
+  {
+   "ka": "მასწავლებელო",
+   "ru": "учитель!",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მასწავლებელი ; https://tatoeba.org/sentences/show/8467103 ; https://tatoeba.org/sentences/show/8491328"
+  },
+  {
+   "ka": "ბავშვებო",
+   "ru": "дети!",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ბავშვი ; https://tatoeba.org/sentences/show/8470750 ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 50603"
+  },
+  {
+   "ka": "ბიჭო",
+   "ru": "мальчик!",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ბიჭი ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 22062"
+  },
+  {
+   "ka": "ბებია, გთხოვ",
+   "ru": "бабушка, пожалуйста",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ბებია ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 229576"
+  },
+  {
+   "ka": "ბებია!",
+   "ru": "бабушка!",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ბებია ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 229576"
+  },
+  {
+   "ka": "გოგო, გაჩერდი!",
+   "ru": "девочка, стой!",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/გოგო ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 10214"
+  },
+  {
+   "ka": "გოგო!",
+   "ru": "девочка!",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/გოგო ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 10214"
+  },
+  {
+   "ka": "მოდი, კაცო!",
+   "ru": "иди сюда, дружище!",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/კაცი ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 58523"
+  },
+  {
+   "ka": "კაცო!",
+   "ru": "дружище!",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/კაცი ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 58523"
+  },
+  {
+   "ka": "კაცი",
+   "ru": "мужчина",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/კაცი"
+  },
+  {
+   "ka": "ბატონო",
+   "ru": "уважаемый (мужчине)",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ბატონი ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 238532"
+  },
+  {
+   "ka": "ბატონი",
+   "ru": "господин",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ბატონი"
+  },
+  {
+   "ka": "ქალბატონო",
+   "ru": "уважаемая (женщине)",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ქალბატონი ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 15099"
+  },
+  {
+   "ka": "ბატონო გიორგი",
+   "ru": "уважаемый Гиорги",
+   "status": "✔",
+   "src": "https://ka.wikisource.org/ — კალმასობა ; მართა"
+  },
+  {
+   "ka": "ქალბატონო ელენე",
+   "ru": "уважаемая Элене",
+   "status": "✔",
+   "src": "https://ka.wikipedia.org/wiki/ — статья: ელენე აფხაზი"
+  },
+  {
+   "ka": "გიორგი",
+   "ru": "Гиорги",
+   "status": "✔",
+   "src": "https://ka.wikisource.org/ — კალმასობა ; მართა"
+  },
+  {
+   "ka": "ელენე",
+   "ru": "Элене",
+   "status": "✔",
+   "src": "https://ka.wikipedia.org/wiki/ — статья: ელენე აფხაზი"
+  },
+  {
+   "ka": "მზარეული",
+   "ru": "повар",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მზარეული"
+  },
+  {
+   "ka": "ექიმად მუშაობს",
+   "ru": "работает врачом",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ექიმი ; https://ka.wikipedia.org/wiki/ — статья: ფრიდა მაკფადენი ; ფრანსუა რაბლე"
+  },
+  {
+   "ka": "მასწავლებლად მუშაობს",
+   "ru": "работает учителем",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მასწავლებელი ; https://ka.wikipedia.org/wiki/ — статья: ერიხ მარია რემარკი ; გოტლიბი"
+  },
+  {
+   "ka": "მზარეულად მუშაობს",
+   "ru": "работает поваром",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მზარეული ; https://ka.wikipedia.org/wiki/ — статья: მეგობრები (телесериал)"
+  },
+  {
+   "ka": "ვინ არის ის?",
+   "ru": "кто он?",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/8979376"
+  },
+  {
+   "ka": "მაგიდა",
+   "ru": "стол",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მაგიდა"
+  },
+  {
+   "ka": "მაგიდის",
+   "ru": "стола",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მაგიდა"
+  },
+  {
+   "ka": "მაგიდის ქვეშ",
+   "ru": "под столом",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ქვეშ ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 57905, 234154"
+  },
+  {
+   "ka": "მაგიდის თავზე",
+   "ru": "над столом",
+   "status": "✔",
+   "src": "https://ka.wikipedia.org/wiki/ — статья: ნარიმან ნარიმანოვის სახლ-მუზეუმი"
+  },
+  {
+   "ka": "კარის თავზე",
+   "ru": "над дверью",
+   "status": "✔",
+   "src": "https://ka.wikipedia.org/wiki/ — статья: სვეტიცხოველი"
+  },
+  {
+   "ka": "ხე",
+   "ru": "дерево",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ხე"
+  },
+  {
+   "ka": "ხის ქვეშ",
+   "ru": "под деревом",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/13939003 ; https://tatoeba.org/sentences/show/2750921"
+  },
+  {
+   "ka": "მანქანის ქვეშ",
+   "ru": "под машиной",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/11330903 ; https://tatoeba.org/sentences/show/8470584"
+  },
+  {
+   "ka": "სკამის ქვეშ",
+   "ru": "под стулом",
+   "status": "✔",
+   "src": "OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 37968"
+  },
+  {
+   "ka": "კიბის ქვეშ",
+   "ru": "под лестницей",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/კიბე ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 121241"
+  },
+  {
+   "ka": "ხეს",
+   "ru": "дереву (перед «между»)",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ხე"
+  },
+  {
+   "ka": "ორ ხეს შორის",
+   "ru": "между двумя деревьями",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/შორის ; https://ka.wikisource.org/ — ბასკერვილების ძაღლი ; https://ka.wikipedia.org/wiki/ — статья: კონიცე"
+  },
+  {
+   "ka": "ორ სკამს შორის",
+   "ru": "между двумя стульями",
+   "status": "✔",
+   "src": "https://ka.wikipedia.org/wiki/ — статья: პეტსარატ რათანავონგსა"
+  },
+  {
+   "ka": "ხესა და სახლს შორის",
+   "ru": "между деревом и домом",
+   "status": "✔",
+   "src": "https://ka.wikisource.org/ — ლამბერტი, «ხესა და სახლს შორის იდგა»"
+  },
+  {
+   "ka": "სახლის",
+   "ru": "дома",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/სახლი"
+  },
+  {
+   "ka": "კარის",
+   "ru": "двери",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/კარი"
+  },
+  {
+   "ka": "სახლისკენ",
+   "ru": "к дому",
+   "status": "✔",
+   "src": "https://ka.wikisource.org/ — ჯაყოს ხიზნები ; მსხვერპლი ; ეთერი"
+  },
+  {
+   "ka": "ხისკენ",
+   "ru": "к дереву",
+   "status": "✔",
+   "src": "https://ka.wikisource.org/ — ჯანყი გურიაში"
+  },
+  {
+   "ka": "კარისკენ",
+   "ru": "к двери",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/8483199"
+  },
+  {
+   "ka": "ის გაიქცა კარისკენ",
+   "ru": "он побежал к двери",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/8483199"
+  },
+  {
+   "ka": "კარი",
+   "ru": "дверь",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/კარი"
+  },
+  {
+   "ka": "ფანჯრის თავზე",
+   "ru": "над окном",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ფანჯარა ; https://ka.wikipedia.org/wiki/ — статья: კურლინას სახლი"
+  },
+  {
+   "ka": "კიბისკენ",
+   "ru": "к лестнице",
+   "status": "✔",
+   "src": "https://ka.wikisource.org/ — ჯაყოს ხიზნები"
+  },
+  {
+   "ka": "კატა მანქანის ქვეშაა",
+   "ru": "кот под машиной",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/11330903"
+  },
+  {
+   "ka": "მაგიდისკენ",
+   "ru": "к столу",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/487391"
+  },
+  {
+   "ka": "მანქანისკენ",
+   "ru": "к машине",
+   "status": "✔",
+   "src": "OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 30227"
+  },
+  {
+   "ka": "კატა სად წავიდა?",
+   "ru": "куда ушёл кот?",
+   "status": "⚑п",
+   "src": "OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 22920"
+  },
+  {
+   "ka": "ეს ვინ გააკეთა?",
+   "ru": "кто это сделал?",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/8496700 ; https://en.wiktionary.org/wiki/გააკეთა"
+  },
+  {
+   "ka": "ამან",
+   "ru": "этот (сделал)",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ეს ; https://ka.wikisource.org/ — სიბრძნე სიცრუისა"
+  },
+  {
+   "ka": "იმან",
+   "ru": "тот (сделал)",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ის ; https://ka.wikisource.org/ — გლახის ნაამბობი"
+  },
+  {
+   "ka": "ამან შეჭამა",
+   "ru": "этот съел",
+   "status": "✔",
+   "src": "https://ka.wikisource.org/ — სიბრძნე სიცრუისა"
+  },
+  {
+   "ka": "ამან აიღო",
+   "ru": "этот взял",
+   "status": "✔",
+   "src": "https://ka.wikisource.org/ — მართა ; ქიტესა"
+  },
+  {
+   "ka": "გატეხა",
+   "ru": "разбил",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/12617152"
+  },
+  {
+   "ka": "იმან დალია",
+   "ru": "тот выпил",
+   "status": "⚑п",
+   "src": "https://tatoeba.org/sentences/show/13301132 ; https://ka.wikisource.org/ — გლახის ნაამბობი, «იმან დაწერა»"
+  },
+  {
+   "ka": "იმან შეჭამა",
+   "ru": "тот съел",
+   "status": "⚑п",
+   "src": "https://ka.wikisource.org/ — სიბრძნე სიცრუისა, «ამან შეჭამა» ; გლახის ნაამბობი, «იმან დაწერა»"
+  },
+  {
+   "ka": "ამან დალია",
+   "ru": "этот выпил",
+   "status": "⚑п",
+   "src": "https://tatoeba.org/sentences/show/13301132 ; https://ka.wikisource.org/ — სიბრძნე სიცრუისა, «ამან შეჭამა»"
+  },
+  {
+   "ka": "იმან აიღო",
+   "ru": "тот взял",
+   "status": "⚑п",
+   "src": "https://ka.wikisource.org/ — მართა, «ამან აიღო» ; გლახის ნაამბობი, «იმან დაწერა»"
+  },
+  {
+   "ka": "ამან გატეხა",
+   "ru": "этот разбил",
+   "status": "⚑п",
+   "src": "https://tatoeba.org/sentences/show/12617152 ; https://ka.wikisource.org/ — სიბრძნე სიცრუისა, «ამან შეჭამა»"
+  },
+  {
+   "ka": "იმან გატეხა",
+   "ru": "тот разбил",
+   "status": "⚑п",
+   "src": "https://tatoeba.org/sentences/show/12617152 ; https://ka.wikisource.org/ — გლახის ნაამბობი, «იმან დაწერა»"
+  },
+  {
+   "ka": "ვინ დალია ჩემი ყავა?",
+   "ru": "кто выпил мой кофе?",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/13301132"
+  },
+  {
+   "ka": "ვინ გატეხა მინა?",
+   "ru": "кто разбил стекло?",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/12617152"
+  },
+  {
+   "ka": "კატა",
+   "ru": "кот, кошка",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/კატა"
+  },
+  {
+   "ka": "კატის",
+   "ru": "кота",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/კატა"
+  },
+  {
+   "ka": "კატის შესახებ",
+   "ru": "о коте",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/შესახებ ; https://ka.wikipedia.org/wiki/ — статья: The Piper at the Gates of Dawn, «სიმღერა კატის შესახებ»"
+  },
+  {
+   "ka": "რის შესახებ საუბრობს ის?",
+   "ru": "о чём он говорит?",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/8459712"
+  },
+  {
+   "ka": "ეს არის წიგნი საქართველოს შესახებ",
+   "ru": "это книга о Грузии",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/2764031"
+  },
+  {
+   "ka": "საქართველოს შესახებ",
+   "ru": "о Грузии",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/2764031"
+  },
+  {
+   "ka": "მის შესახებ",
+   "ru": "о нём",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/11652279"
+  },
+  {
+   "ka": "მე ყველაფერი ვიცი მის შესახებ",
+   "ru": "я знаю о нём всё",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/11652279"
+  },
+  {
+   "ka": "მძღოლად მუშაობს",
+   "ru": "работает водителем",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მძღოლი ; https://ka.wikipedia.org/wiki/ — статья: ტაქსის მძღოლი ; ჩემი ქალაქის ვარსკვლავი"
+  },
+  {
+   "ka": "მძღოლი",
+   "ru": "водитель",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მძღოლი"
+  },
+  {
+   "ka": "მგელი",
+   "ru": "волк",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მგელი"
+  },
+  {
+   "ka": "მგლად გადაიქცა",
+   "ru": "превратился в волка",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მგელი ; https://ka.wikipedia.org/wiki/ — статья: ბინდი (персонажи)"
+  },
+  {
+   "ka": "გამარჯობა, მეგობრებო!",
+   "ru": "привет, друзья!",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/8465523 ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 15914"
+  },
+  {
+   "ka": "მომიყევი კატის შესახებ",
+   "ru": "расскажи мне о коте",
+   "status": "⚑п",
+   "src": "https://tatoeba.org/sentences/show/8511190 ; OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 57126"
+  },
+  {
+   "ka": "მასწავლებელი",
+   "ru": "учитель",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მასწავლებელი"
+  },
+  {
+   "ka": "მანქანა",
+   "ru": "машина",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/მანქანა"
+  },
+  {
+   "ka": "ეზო",
+   "ru": "двор",
+   "status": "✔",
+   "src": "https://en.wiktionary.org/wiki/ეზო"
+  },
+  {
+   "ka": "იმან დაწერა",
+   "ru": "тот написал",
+   "status": "✔",
+   "src": "https://ka.wikisource.org/ — გლახის ნაამბობი"
+  },
+  {
+   "ka": "თქვენ ახალი მეზობელი ხართ?",
+   "ru": "вы новый сосед?",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/8480815"
+  },
+  {
+   "ka": "დიახ, ბატონო.",
+   "ru": "да, уважаемый",
+   "status": "✔",
+   "src": "OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 232449"
+  },
+  {
+   "ka": "რა გქვია?",
+   "ru": "как тебя зовут?",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/1418066"
+  },
+  {
+   "ka": "მე მქვია ბომბორა.",
+   "ru": "меня зовут Бомбора",
+   "status": "⚑п",
+   "src": "https://tatoeba.org/sentences/show/11652423"
+  },
+  {
+   "ka": "დაჯექი, მეგობარო.",
+   "ru": "садись, друг",
+   "status": "✔",
+   "src": "OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 19111"
+  },
+  {
+   "ka": "დიდი მადლობა, მასწავლებელო!",
+   "ru": "большое спасибо, учитель!",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/8491328"
+  },
+  {
+   "ka": "მადლობა, ბავშვებო.",
+   "ru": "спасибо, дети",
+   "status": "✔",
+   "src": "OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 50603"
+  },
+  {
+   "ka": "ეს ჩვენი კატა არ არის.",
+   "ru": "это не наш кот",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/8486143"
+  },
+  {
+   "ka": "მოდი აქ.",
+   "ru": "иди сюда",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/8477661"
+  },
+  {
+   "ka": "კატა მოვიდა.",
+   "ru": "кот пришёл",
+   "status": "✔",
+   "src": "OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 209977"
+  },
+  {
+   "ka": "სკამზე კატა არის.",
+   "ru": "на стуле кот",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/11248425"
+  },
+  {
+   "ka": "ბოდიში, მეგობარო.",
+   "ru": "прости, друг",
+   "status": "✔",
+   "src": "OpenSubtitles v2024 ka (https://opus.nlpl.eu/OpenSubtitles), строка 240349, 241287"
+  },
+  {
+   "ka": "ის მასწავლებელია",
+   "ru": "он учитель",
+   "status": "✔",
+   "src": "https://tatoeba.org/sentences/show/3099458"
+  }
+ ],
+ "repo": [
+  {
+   "ka": "ექიმი",
+   "ru": "врач",
+   "status": "✔",
+   "src": "a2/plans-doctor/data.ts ; https://en.wiktionary.org/wiki/ექიმი"
+  },
+  {
+   "ka": "შეჭამა",
+   "ru": "съел",
+   "status": "✔",
+   "src": "a2/past-who/data.ts"
+  },
+  {
+   "ka": "დალია",
+   "ru": "выпил",
+   "status": "✔",
+   "src": "a2/past-who/data.ts"
+  },
+  {
+   "ka": "ვინ შეჭამა?",
+   "ru": "кто съел?",
+   "status": "✔",
+   "src": "a2/past-who/data.ts"
+  }
+ ]
+}

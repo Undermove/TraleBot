@@ -1,0 +1,126 @@
+{
+ "lesson_id": "plans-yard-2",
+ "title": "Доктор! Дети! — ექიმო",
+ "lexicon": [
+  {
+   "lemma": "ექიმო",
+   "ru": "доктор!"
+  },
+  {
+   "lemma": "მასწავლებელო",
+   "ru": "учитель!"
+  },
+  {
+   "lemma": "ბავშვებო",
+   "ru": "дети!"
+  },
+  {
+   "lemma": "ბიჭო",
+   "ru": "мальчик!"
+  }
+ ],
+ "questions": [
+  {
+   "id": "plansyard2_q01",
+   "lemma": "ექიმო",
+   "question": "Что значит «ექიმო»?",
+   "options": [
+    "учитель!",
+    "дети!",
+    "мальчик!",
+    "доктор!"
+   ],
+   "answer_index": 3,
+   "explanation": "«ექიმო» — доктор!.",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "plansyard2_q02",
+   "lemma": "ბავშვებო",
+   "question": "Что значит «ბავშვებო»?",
+   "options": [
+    "мальчик!",
+    "друг!",
+    "доктор!",
+    "дети!"
+   ],
+   "answer_index": 3,
+   "explanation": "«ბავშვებო» — дети!.",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "plansyard2_q03",
+   "lemma": "მასწავლებელო",
+   "question": "Как сказать «учитель!»?",
+   "options": [
+    "მასწავლებელი",
+    "მეზობელო",
+    "მასწავლებელო",
+    "ექიმო"
+   ],
+   "answer_index": 2,
+   "explanation": "«მასწავლებელო» — учитель!.",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "plansyard2_q04",
+   "lemma": "ბიჭო",
+   "question": "Как сказать «мальчик!»?",
+   "options": [
+    "ბავშვებო",
+    "მეგობარო",
+    "ბიჭო",
+    "ექიმო"
+   ],
+   "answer_index": 2,
+   "explanation": "«ბიჭო» — мальчик!.",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "plansyard2_q05",
+   "lemma": "ექიმო",
+   "question": "ექიმი — врач. Как его позвать?",
+   "options": [
+    "ექიმი",
+    "ექიმო",
+    "ექიმს",
+    "ექიმად"
+   ],
+   "answer_index": 1,
+   "explanation": "Чтобы позвать, ი меняем на ო: ექიმო.",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  },
+  {
+   "id": "plansyard2_q06",
+   "lemma": "ექიმო",
+   "question": "Нужно, чтобы врач подошёл. Что скажешь?",
+   "options": [
+    "ექიმი აქ",
+    "ექიმო, მოდი აქ",
+    "ბიჭო, მოდი აქ",
+    "ექიმი, მოდი აქ"
+   ],
+   "answer_index": 1,
+   "explanation": "Зовём — ექიმო, «иди сюда» — მოდი აქ.",
+   "tags": [
+    "plans-yard"
+   ],
+   "difficulty": 2
+  }
+ ]
+}
