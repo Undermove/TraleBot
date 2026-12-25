@@ -3,13 +3,13 @@ import { A2_MODULES, B1_MODULES, B2_MODULES } from '../lessonkit/modules'
 
 export const MODULE_ICONS: Record<string, string> = {
   'alphabet-progressive': 'ა', 'alphabet': 'ა', 'numbers': '①', 'my-day': 'დ', 'city': 'ქ', 'city-food': 'ყ', 'city-home': 'ბ', 'city-compare': 'უ',
-  'postpositions': 'შ', 'adjectives': 'ლ',
+  'adjectives': 'ლ',
   'past-yesterday': 'გ', 'past-who': 'ვ', 'past-weekend': 'შ',
   'plans-tomorrow': 'ხ', 'plans-requests': 'გ', 'plans-directions': 'შ', 'plans-doctor': 'ე',
   'verb-classes': 'ზ', 'version-vowels': 'უ', 'preverbs': 'და', 'imperfect': 'დ',
-  'aorist': 'მ', 'pronoun-declension': 'ი', 'conditionals': 'თ',
+  'aorist': 'მ', 'conditionals': 'თ',
   'imperative': 'ბ', 'future-tense': 'მ',
-  'verbs-of-movement': 'ზ', 'cases': 'ბ', 'pronouns': 'მ',
+  'verbs-of-movement': 'ზ', 'pronouns': 'მ',
   'present-tense': 'დ', 'cafe': 'ყ', 'taxi': 'ტ', 'doctor': 'ე',
   'shopping': 'ხ', 'intro': 'გ', 'emergency': 'ს', 'my-vocabulary': 'ლ',
   // модули B1: первая буква грузинской подписи модуля
@@ -21,11 +21,11 @@ export const MODULE_ICONS: Record<string, string> = {
 
 export const MODULE_GEO: Record<string, string> = {
   'alphabet-progressive': 'ანბანი', 'alphabet': 'ანბანი',
-  'numbers': 'რიცხვები', 'my-day': 'ჩემი დღე', 'city': 'ქალაქი', 'city-food': 'კაფე და ბაზარი', 'postpositions': 'თანდებულები', 'adjectives': 'ზედსართავები',
+  'numbers': 'რიცხვები', 'my-day': 'ჩემი დღე', 'city': 'ქალაქი', 'city-food': 'კაფე და ბაზარი', 'adjectives': 'ზედსართავები',
   'verb-classes': 'ზმნის კლასები', 'version-vowels': 'ვერსია', 'preverbs': 'პრევერბები',
-  'imperfect': 'უწყვეტელი', 'aorist': 'წყვეტილი', 'pronoun-declension': 'ბრუნვა',
+  'imperfect': 'უწყვეტელი', 'aorist': 'წყვეტილი',
   'conditionals': 'პირობითი', 'imperative': 'ბრძანება', 'future-tense': 'მომავალი',
-  'verbs-of-movement': 'ზმნები', 'cases': 'ბრუნვები',
+  'verbs-of-movement': 'ზმნები',
   'pronouns': 'ნაცვალსახელები', 'present-tense': 'აწმყო', 'cafe': 'კაფე',
   'taxi': 'ტაქსი', 'doctor': 'ექიმი', 'shopping': 'მაღაზია',
   'intro': 'გაცნობა', 'emergency': 'დახმარება', 'my-vocabulary': 'ლექსიკონი',
@@ -38,7 +38,7 @@ export const MODULE_GEO: Record<string, string> = {
 }
 
 export const MODULE_ACCENTS: Record<string, 'navy' | 'ruby' | 'gold'> = {
-  'alphabet': 'navy', 'my-day': 'ruby', 'city': 'gold', 'city-food': 'ruby', 'city-home': 'navy', 'city-compare': 'gold', 'verbs-of-movement': 'ruby', 'cases': 'navy',
+  'alphabet': 'navy', 'my-day': 'ruby', 'city': 'gold', 'city-food': 'ruby', 'city-home': 'navy', 'city-compare': 'gold', 'verbs-of-movement': 'ruby',
   'pronouns': 'ruby', 'present-tense': 'navy', 'cafe': 'gold',
   'taxi': 'ruby', 'doctor': 'ruby', 'shopping': 'gold',
   'intro': 'navy', 'emergency': 'ruby', 'my-vocabulary': 'gold',

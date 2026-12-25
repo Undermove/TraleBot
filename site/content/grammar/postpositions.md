@@ -5,7 +5,7 @@ description: Как сказать «в», «на», «у», «из», «до»,
 order: 30
 related: [cases, alphabet]
 updated: 2026-10-05
-source: теория — src/Trale/MiniApp/MiniAppContentProvider.cs → BuildPostpositionsModule; примеры, формы и объяснения — src/Trale/Lessons/GeorgianPostpositions/questions.json … questions7.json; родительный падеж с послелогами, სამსახურში, ავტობუსით, падеж при -ში — src/Trale/Lessons/GeorgianCases/questions4.json, questions5.json, questions9.json; какой падеж требует послелог и что происходит с падежным окончанием — открытые источники (Wikipedia, Wiktionary, georgian.se), ссылки в описании PR. Все примеры и переводы взяты из репозитория.
+source: теория — src/Trale/MiniApp/MiniAppContentProvider.cs → BuildPostpositionsModule (модуль убран из курса 25.12.2026, исходники — в истории git до этой даты); примеры, формы и объяснения — src/Trale/Lessons/GeorgianPostpositions/questions.json … questions7.json; родительный падеж с послелогами, სამსახურში, ავტობუსით, падеж при -ში — src/Trale/Lessons/GeorgianCases/questions4.json, questions5.json, questions9.json; какой падеж требует послелог и что происходит с падежным окончанием — открытые источники (Wikipedia, Wiktionary, georgian.se), ссылки в описании PR. Все примеры и переводы взяты из репозитория.
 ---
 
 В грузинском нет предлогов. Их работу выполняют послелоги (то же, что предлог, только стоит после слова): по-русски «в доме», по-грузински სახლში, где -ში и есть «в». Часть послелогов приклеивается к слову и пишется с ним слитно, часть стоит отдельным словом после существительного. Если грузинские буквы пока не читаются, начни с [алфавита](/grammar/alphabet/).

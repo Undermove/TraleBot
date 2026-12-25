@@ -32,8 +32,7 @@ public class SeoLandingTests
         landing.Query.ShouldBe($"?screen=verbs&src={tag}");
     }
 
-    [TestCase("seo_grammar_cases", "cases")]
-    [TestCase("seo_grammar_postpositions", "postpositions")]
+    [TestCase("seo_grammar_postpositions", "city")]
     [TestCase("seo_grammar_verbs-of-motion", "verbs-of-movement")]
     [TestCase("seo_grammar_past-tense", "aorist")]
     [TestCase("seo_grammar_future-tense", "future-tense")]
@@ -49,10 +48,11 @@ public class SeoLandingTests
         landing.Query.ShouldBe($"?moduleId={moduleId}&src={tag}");
     }
 
-    [Test]
-    public void The_grammar_hub_leads_to_the_course()
+    [TestCase("seo_grammar_index")]
+    [TestCase("seo_grammar_cases")]
+    public void The_grammar_hub_and_the_cases_lead_to_the_course(string tag)
     {
-        SeoLandings.Resolve("seo_grammar_index")!.Query.ShouldBe("?screen=course&src=seo_grammar_index");
+        SeoLandings.Resolve(tag)!.Query.ShouldBe($"?screen=course&src={tag}");
     }
 
     [TestCase("SEO_Verbs_Videt-Khedavs")]

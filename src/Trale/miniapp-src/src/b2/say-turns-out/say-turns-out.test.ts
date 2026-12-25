@@ -148,31 +148,29 @@ describe('say-turns-out', () => {
   })
 })
 
-// Первый модуль B2 включился: «Местоимения в падежах» остаются на месте, но в счёт ступени B2.1 больше не идут.
+// Включился только первый модуль B2: ступень B2.1 считается по нему.
 describe('say-turns-out в каталоге: «Курс» и карта', () => {
   const lessons = (n: number) => Array.from({ length: n }, (_, i) => ({ id: i + 1 }))
   const setup = async (done: Record<string, number[]>) => {
     const { computeCourse, LEVELS } = await import('../../course/levels')
     const { buildLine, stationsOf } = await import('../../coursemap/line')
     const before = LEVELS.slice(0, 3).flatMap((l) => l.steps.flatMap((s) => s.ids))
-    const catalog = [...before.map((id) => ({ id, title: id, lessons: lessons(15) })), { id: 'pronoun-declension', title: 'Местоимения', lessons: lessons(6) }, { id: 'say-turns-out', title: 'Оказывается…', lessons: lessons(15) }] as never[]
+    const catalog = [...before.map((id) => ({ id, title: id, lessons: lessons(15) })), { id: 'say-turns-out', title: 'Оказывается…', lessons: lessons(15) }] as never[]
     const c = computeCourse(catalog, done, { A1: '2026-12-09T10:00:00Z', A2: '2026-12-11T10:00:00Z', B1: '2026-12-21T10:00:00Z' })
     const { line, unplaced } = buildLine({ botUsername: '', miniAppEnabled: true, modules: catalog } as never, done, { passedExams: ['A1', 'A2', 'B1'] })
     return { c, step: c.levels[3].steps[0], say: stationsOf(line).filter((s) => s.program === 'say'), unplaced }
   }
-  const six = [1, 2, 3, 4, 5, 6]
   it('новичок B2: ступень из 15 уроков, продолжаем «Оказывается…»', async () => {
     const { c, step, say, unplaced } = await setup({})
     expect([step.done, step.total, step.status, c.nextModuleId, c.rank?.code]).toEqual([0, 15, 'now', 'say-turns-out', 'B1'])
-    expect(step.modules.map((m) => [m.module.id, m.counted])).toEqual([['say-turns-out', true], ['pronoun-declension', false]])
+    expect(step.modules.map((m) => [m.module.id, m.counted])).toEqual([['say-turns-out', true]])
     expect(say.map((s) => [s.state, s.total, s.done])).toEqual([['open', 15, 0]])
     expect(unplaced).toEqual([])
   })
-  it('прежний модуль пройден: уроки остались пройденными, но ступень ждёт новых', async () => {
-    const { c, step, say } = await setup({ 'pronoun-declension': six })
+  it('уроки убранного модуля в прогрессе остались: ничего не ломают и в счёт не идут', async () => {
+    const { c, step, say } = await setup({ 'pronoun-declension': [1, 2, 3, 4, 5, 6] })
     expect([step.done, step.total, step.status, c.nextModuleId]).toEqual([0, 15, 'now', 'say-turns-out'])
-    expect(step.modules[1]).toMatchObject({ done: 6, total: 6, counted: false })
-    // на карте у станции со своими уроками старых тем нет — решение владельца 11.12
+    expect(step.modules).toHaveLength(1)
     expect(say.flatMap((s) => s.exits)).toEqual([])
     expect(say.map((s) => s.done)).toEqual([0])
   })

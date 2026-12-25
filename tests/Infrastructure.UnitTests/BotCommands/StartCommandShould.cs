@@ -224,7 +224,7 @@ public class StartCommandShould
     }
 
     private static readonly Application.MiniApp.SeoLanding Verb = Application.MiniApp.SeoLandings.Resolve("seo_verbs_videt-khedavs")!;
-    private static readonly Application.MiniApp.SeoLanding Module = Application.MiniApp.SeoLandings.Resolve("seo_grammar_cases")!;
+    private static readonly Application.MiniApp.SeoLanding Module = Application.MiniApp.SeoLandings.Resolve("seo_grammar_postpositions")!;
     private static readonly Application.MiniApp.SeoLanding Section = Application.MiniApp.SeoLandings.Resolve("seo_verbs_index")!;
     private static readonly Application.MiniApp.SeoLanding Course = Application.MiniApp.SeoLandings.Resolve("seo_grammar_index")!;
 
@@ -245,8 +245,8 @@ public class StartCommandShould
     public void NameTheTopic_ForAVisitorFromAGrammarPage()
     {
         Infrastructure.Telegram.CommonComponents.FirstStepMessage.LandingWelcomeText("Нино", false, Module, null)
-            .ShouldContain("тема «Падежи»");
-        Infrastructure.Telegram.CommonComponents.FirstStepMessage.LandingButtonLabel(Module, null).ShouldBe("Открыть «Падежи»");
+            .ShouldContain("тема «По городу»");
+        Infrastructure.Telegram.CommonComponents.FirstStepMessage.LandingButtonLabel(Module, null).ShouldBe("Открыть «По городу»");
         Infrastructure.Telegram.CommonComponents.FirstStepMessage.LandingButtonLabel(Section, null).ShouldBe("Открыть «Глаголы»");
         Infrastructure.Telegram.CommonComponents.FirstStepMessage.LandingButtonLabel(Course, null).ShouldBe("Открыть курс");
     }

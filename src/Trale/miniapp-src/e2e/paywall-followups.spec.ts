@@ -29,7 +29,7 @@ const catalog = {
   botUsername: 'TraleBot', miniAppEnabled: true,
   modules: [
     { id: 'alphabet-progressive', title: 'Алфавит', emoji: '', description: 'Грузинский алфавит', lessons: [lesson] },
-    { id: 'cases', title: 'Падежи', emoji: '', description: 'Падежи грузинского', lessons: [lesson] },
+    { id: 'adjectives', title: 'Падежи', emoji: '', description: 'Падежи грузинского', lessons: [lesson] },
   ],
 }
 
@@ -101,7 +101,7 @@ async function setup(page: Page, followUp: object | null): Promise<Calls> {
 async function answer(page: Page, option: string) {
   await page.goto('/?playwright=1')
   await page.getByTestId('home-tab-course').click()
-  await page.getByTestId('module-tile-cases').click()
+  await page.getByTestId('module-tile-adjectives').click()
   await expect(page.getByRole('dialog', { name: 'Про-доступ' }).getByText('1 месяц')).toBeVisible()
   await page.getByRole('button', { name: 'Нет, пока нет' }).click()
   await expect(page.getByTestId('paywall-question')).toBeVisible()
@@ -158,7 +158,7 @@ for (const viewport of [{ width: 390, height: 700 }, { width: 320, height: 600 }
       await expect(page.getByRole('dialog')).toBeHidden()
 
       // Открыли снова в окне скидки — она на месте, с отсчётом.
-      await page.getByTestId('module-tile-cases').click()
+      await page.getByTestId('module-tile-adjectives').click()
       await expect(page.getByTestId('paywall-discount')).toBeVisible()
       await expect(page.getByTestId('paywall-full-price').first()).toHaveText('149 ⭐')
     })

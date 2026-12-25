@@ -64,7 +64,7 @@ const catalog = {
       ],
     },
     {
-      id: 'cases',
+      id: 'adjectives',
       title: 'Падежи',
       emoji: '🧩',
       description: 'Падежи грузинского',
@@ -106,7 +106,7 @@ test('expired-Pro user sees Pro module locked and paywall opens on tap', async (
   await page.getByTestId('home-tab-course').click()
 
   // Pro tile must be rendered.
-  const proTile = page.getByTestId('module-tile-cases')
+  const proTile = page.getByTestId('module-tile-adjectives')
   await expect(proTile).toBeVisible()
 
   // Locked tile carries a ★ Про badge; that's the visual hint the user has lost access.
@@ -143,7 +143,7 @@ test('active-Pro user can tap a Pro module without paywall', async ({ page }) =>
   await page.goto('/?playwright=1')
   await page.getByTestId('home-tab-course').click()
 
-  const proTile = page.getByTestId('module-tile-cases')
+  const proTile = page.getByTestId('module-tile-adjectives')
   await expect(proTile).toBeVisible()
   await proTile.click()
 

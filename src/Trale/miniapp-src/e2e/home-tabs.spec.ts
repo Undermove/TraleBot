@@ -24,7 +24,7 @@ const catalog = {
     { id: 'alphabet-progressive', title: 'Алфавит', emoji: '', description: '', lessons: [lesson(1), lesson(2)] },
     { id: 'intro', title: 'Знакомство', emoji: '', description: '', lessons: [lesson(1), lesson(2), lesson(3)] },
     { id: 'numbers', title: 'Числа', emoji: '', description: '', lessons: [lesson(1)] },
-    { id: 'cases', title: 'Падежи', emoji: '', description: '', lessons: [lesson(1)] },
+    { id: 'adjectives', title: 'Падежи', emoji: '', description: '', lessons: [lesson(1)] },
     { id: 'my-vocabulary', title: 'Мой словарь', emoji: '', description: '', lessons: [] }
   ]
 }

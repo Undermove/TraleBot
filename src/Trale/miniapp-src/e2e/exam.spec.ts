@@ -16,7 +16,7 @@ const catalog = {
     { id: 'intro', title: 'Знакомство', emoji: '', description: '', lessons: [lesson(1, 'Привет'), lesson(2, 'Как тебя зовут')] },
     { id: 'numbers', title: 'Числа', emoji: '', description: '', lessons: [lesson(91, 'Сколько стоит')] },
     { id: 'my-day', title: 'Мой день', emoji: '', description: '', lessons: [lesson(1, 'Утро'), lesson(2, 'Вечер')] },
-    { id: 'cases', title: 'Падежи', emoji: '', description: '', lessons: [lesson(1, 'Куда'), lesson(2, 'Где')] },
+    { id: 'adjectives', title: 'Падежи', emoji: '', description: '', lessons: [lesson(1, 'Куда'), lesson(2, 'Где')] },
     { id: 'my-vocabulary', title: 'Мой словарь', emoji: '', description: '', lessons: [] }
   ]
 }
@@ -228,7 +228,7 @@ test('сдача: 30 заданий, две ошибки — «У тебя A1»,
   await expect(page.getByTestId('exam-card-A1-status')).toContainText('2026')
   await expect(page.getByTestId('level-by-exam-A1')).toContainText('по рубежу A1')
   for (const id of ['alphabet-progressive', 'intro', 'numbers', 'my-day']) await expect(page.getByTestId(`module-by-exam-${id}`)).toBeVisible()
-  await expect(page.getByTestId('module-by-exam-cases')).toHaveCount(0)
+  await expect(page.getByTestId('module-by-exam-adjectives')).toHaveCount(0)
   await shot(page, '11-old-course-passed')
 
   // сданный рубеж заново не сдают: карточка показывает дату и «Что я умею»

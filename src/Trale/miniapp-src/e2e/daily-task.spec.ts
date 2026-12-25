@@ -57,11 +57,11 @@ async function setup(page: Page, task: any, patch: Partial<Mock> = {}): Promise<
     botUsername: 'TraleBot', miniAppEnabled: true,
     modules: [
       { id: 'alphabet-progressive', title: 'Алфавит', emoji: '', description: '', lessons: [{ id: 1, title: 'Первые буквы', short: '' }] },
-      { id: 'cases', title: 'Падежи', emoji: '', description: '', lessons: Array.from({ length: 10 }, (_, i) => ({ id: i + 1, title: `Урок ${i + 1}`, short: '' })) },
+      { id: 'adjectives', title: 'Падежи', emoji: '', description: '', lessons: Array.from({ length: 10 }, (_, i) => ({ id: i + 1, title: `Урок ${i + 1}`, short: '' })) },
       { id: 'intro', title: 'Знакомство', emoji: '', description: '', lessons: Array.from({ length: 33 }, (_, i) => ({ id: i + 1, title: `Урок ${i + 1}`, short: '' })) }
     ]
   }
-  const progress = { xp: 2173, streak: 2, lastPlayedAtUtc: '2026-11-16T09:31:43Z', completedLessons: { 'alphabet-progressive': [1], cases: [1, 2, 3, 4, 5, 6, 7] }, xpSpent: 0, totalTreatsGiven: 0, lastFedAtUtc: null, lastTreatIndex: null }
+  const progress = { xp: 2173, streak: 2, lastPlayedAtUtc: '2026-11-16T09:31:43Z', completedLessons: { 'alphabet-progressive': [1], adjectives: [1, 2, 3, 4, 5, 6, 7] }, xpSpent: 0, totalTreatsGiven: 0, lastFedAtUtc: null, lastTreatIndex: null }
   await page.route('**/api/miniapp/**', (route: any) => {
     const request = route.request()
     const path = decodeURIComponent(new URL(request.url()).pathname).replace('/api/miniapp/', '')

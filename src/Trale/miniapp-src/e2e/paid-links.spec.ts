@@ -41,7 +41,7 @@ const catalog = {
   miniAppEnabled: true,
   modules: [
     { id: 'alphabet-progressive', title: 'Алфавит', emoji: '🔤', description: 'Грузинский алфавит', lessons: [lesson(1)] },
-    { id: 'cases', title: 'Падежи', emoji: '🧩', description: 'Падежи грузинского', lessons: [lesson(1), lesson(2)] },
+    { id: 'adjectives', title: 'Падежи', emoji: '🧩', description: 'Падежи грузинского', lessons: [lesson(1), lesson(2)] },
   ],
 }
 
@@ -62,7 +62,7 @@ const moduleLessons = (page: Page) => page.getByTestId('lesson-btn-1')
 
 test('no access: a link to a paid module opens the purchase screen, not the module', async ({ page }) => {
   await setupApi(page, noAccess)
-  await page.goto('/?playwright=1&moduleId=cases')
+  await page.goto('/?playwright=1&moduleId=adjectives')
 
   await expect(purchaseScreen(page)).toBeVisible()
   await expect(purchaseScreen(page).getByRole('button', { name: /Купить за 100/ })).toBeVisible()
@@ -79,7 +79,7 @@ test('no access: a link to a paid module opens the purchase screen, not the modu
 
 test('no access: a push link straight into a paid lesson opens the purchase screen', async ({ page }) => {
   await setupApi(page, noAccess)
-  await page.goto('/?playwright=1&screen=practice&moduleId=cases&lessonId=1&src=push_return_a')
+  await page.goto('/?playwright=1&screen=practice&moduleId=adjectives&lessonId=1&src=push_return_a')
 
   await expect(purchaseScreen(page)).toBeVisible()
   await expect(page.getByTestId('dashboard-today')).toBeAttached()
@@ -87,7 +87,7 @@ test('no access: a push link straight into a paid lesson opens the purchase scre
 
 test('free period: the same link opens the module', async ({ page }) => {
   await setupApi(page, onTrial)
-  await page.goto('/?playwright=1&moduleId=cases')
+  await page.goto('/?playwright=1&moduleId=adjectives')
 
   await expect(moduleLessons(page)).toBeVisible()
   await expect(purchaseScreen(page)).toBeHidden()
@@ -95,7 +95,7 @@ test('free period: the same link opens the module', async ({ page }) => {
 
 test('subscription: the same link opens the module', async ({ page }) => {
   await setupApi(page, paid)
-  await page.goto('/?playwright=1&moduleId=cases')
+  await page.goto('/?playwright=1&moduleId=adjectives')
 
   await expect(moduleLessons(page)).toBeVisible()
   await expect(purchaseScreen(page)).toBeHidden()
@@ -123,7 +123,7 @@ test('no access: the «next lesson» card on the main screen opens the purchase 
 
 test('no access: «favourite module» in the profile opens the purchase screen', async ({ page }) => {
   // Уроки платного модуля человек проходил, пока доступ был.
-  await setupApi(page, { ...noAccess, progress: { ...noAccess.progress, completedLessons: { cases: [1] } } })
+  await setupApi(page, { ...noAccess, progress: { ...noAccess.progress, completedLessons: { adjectives: [1] } } })
   await page.route('**/api/miniapp/referral*', (route) => route.fulfill({ json: {} }))
   await page.goto('/?playwright=1')
 
@@ -137,20 +137,20 @@ test('no access: «favourite module» in the profile opens the purchase screen',
 test('closing the purchase screen leaves the person on the main screen with the module locked', async ({ page }) => {
   await setupApi(page, noAccess)
   await page.route('**/api/miniapp/feedback/**', (route) => route.fulfill({ json: { due: false, show: false } }))
-  await page.goto('/?playwright=1&moduleId=cases')
+  await page.goto('/?playwright=1&moduleId=adjectives')
 
   await expect(purchaseScreen(page)).toBeVisible()
   await page.mouse.click(195, 40) // тап мимо шторки
   await expect(purchaseScreen(page)).toBeHidden()
   await page.getByTestId('home-tab-course').click()
-  await expect(page.getByTestId('module-tile-cases').locator('span[aria-label="Про-доступ"]')).toBeVisible()
+  await expect(page.getByTestId('module-tile-adjectives').locator('span[aria-label="Про-доступ"]')).toBeVisible()
 })
 
 test('after the purchase the person lands where the link was heading and can go on to a lesson', async ({ page }) => {
   let bought = false
   await setupApi(page, () => (bought ? paid : noAccess))
   await page.route('**/api/miniapp/purchase', (route) => { bought = true; return route.fulfill({ json: { ok: true, alreadyPro: true } }) })
-  await page.goto('/?playwright=1&moduleId=cases')
+  await page.goto('/?playwright=1&moduleId=adjectives')
 
   await purchaseScreen(page).getByRole('button', { name: /Купить за 100/ }).click()
 
@@ -164,7 +164,7 @@ test('after the purchase the person lands where the link was heading and can go 
 
 test.describe('gift from a broadcast', () => {
   // Кнопка рассылки открывает ?moduleId=…&c=<кампания>: сервер в ответ на отметку об открытии дарит дни доступа.
-  const giftLink = '/?playwright=1&moduleId=cases&c=myday-back'
+  const giftLink = '/?playwright=1&moduleId=adjectives&c=myday-back'
   const gift = { ok: true, gift: { days: 7, accessUntilUtc: '2026-11-17T12:00:00Z' } }
 
   test('the gifted person lands in the module, not on the purchase screen', async ({ page }) => {

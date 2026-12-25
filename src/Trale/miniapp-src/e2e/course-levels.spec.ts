@@ -13,12 +13,12 @@ const catalog = {
     mod('alphabet-progressive', 'Алфавит', 31), mod('numbers', 'Числа', 3), mod('intro', 'Знакомство', 33),
     mod('my-day', 'Мой день', 30), mod('pronouns', 'Местоимения', 6), mod('present-tense', 'Настоящее время', 7),
     mod('city', 'По городу', 15), mod('city-food', 'Кафе и рынок', 15),
-    mod('cases', 'Падежи', 10), mod('postpositions', 'Послелоги', 7), mod('adjectives', 'Прилагательные', 6),
+    mod('adjectives', 'Прилагательные', 6),
     mod('cafe', 'В кафе', 7), mod('shopping', 'Магазин', 7), mod('taxi', 'Такси и город', 7),
     mod('doctor', 'У врача', 6), mod('emergency', 'SOS', 6),
     mod('verb-classes', 'Классы глаголов', 7), mod('version-vowels', 'Версионные гласные', 6), mod('preverbs', 'Приставки направления', 6),
     mod('imperfect', 'Имперфект', 6), mod('aorist', 'Аорист', 6), mod('future-tense', 'Будущее время', 5),
-    mod('pronoun-declension', 'Склонение местоимений', 6), mod('conditionals', 'Условные предложения', 6),
+    mod('conditionals', 'Условные предложения', 6),
     mod('imperative', 'Повелительное наклонение', 3), mod('verbs-of-movement', 'Глаголы движения', 12),
     mod('my-vocabulary', 'Мой словарь', 0),
   ]
@@ -244,7 +244,7 @@ test('«Город»: «По городу» и «Кафе и рынок» пер
   await openCourse(page)
   const order = await page.locator('[data-testid^="module-tile-"]').evaluateAll(els => els.map(e => e.getAttribute('data-testid')!.replace('module-tile-', '')))
   const from = order.indexOf('city')
-  expect(order.slice(from, from + 8)).toEqual(['city', 'city-food', 'taxi', 'cafe', 'shopping', 'postpositions', 'cases', 'adjectives'])
+  expect(order.slice(from, from + 6)).toEqual(['city', 'city-food', 'taxi', 'cafe', 'shopping', 'adjectives'])
   expect(order[from - 1]).toBe('present-tense')
   await expect(page.getByTestId('step-Город')).toContainText('0/30')
   await expect(page.getByTestId('module-tile-city')).toContainText('Научишься спросить дорогу до банка')
@@ -285,9 +285,7 @@ test('на экране уровней и в шторках нет «скоро�
   await expect(empty).toContainText('спорить и соглашаться')
   await expect(empty).not.toContainText('/')
   await expect(page.getByTestId('course-levels').getByText('Моё мнение', { exact: true })).toHaveCount(1)
-  // ступень без своих модулей показывает прежние как обычные
-  await expect(page.getByTestId('step-Говорят, что…')).toContainText('0/6')
-  await expect(page.getByTestId('module-tile-pronoun-declension')).toContainText('0/6')
+  await expect(page.getByTestId('step-Говорят, что…')).not.toContainText('/')
   await expect(page.getByTestId('course-levels').getByText('Говорят, что…', { exact: true })).toHaveCount(1)
   for (const id of ['level-b2', 'step-Читаю настоящее', 'step-Моё мнение', 'step-Говорят, что…', 'step-Что было']) {
     await tap(page, id)
@@ -308,7 +306,7 @@ test('шторка ступени: свои модули отдельно от �
   await expect(own.getByTestId('sheet-module-city')).toBeVisible()
   await expect(own.getByTestId('sheet-module-city-food')).toBeVisible()
   await expect(more).toContainText('Ещё по теме')
-  await expect(more.locator('button')).toHaveCount(6)
+  await expect(more.locator('button')).toHaveCount(4)
   await expect(more.getByTestId('sheet-module-taxi')).toBeVisible()
   expect(await page.locator('[data-testid^="sheet-module-"]:not(:has(svg))').count()).toBe(0)
   for (const b of await page.locator('[data-testid^="sheet-module-"]').all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44)

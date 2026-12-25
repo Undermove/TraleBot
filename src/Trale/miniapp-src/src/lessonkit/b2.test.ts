@@ -65,22 +65,17 @@ describe('заготовки модулей B2', () => {
   })
 })
 
-describe('уровень B2 до появления модулей: ранги и счёт учеников не меняются', () => {
+describe('уровень B2 до появления модулей: ступени пустые, без счёта', () => {
   const mod = (id: string, n: number) => ({ id, title: id, emoji: '', description: '', lessons: Array.from({ length: n }, (_, i) => ({ id: i + 1 })) }) as unknown as ModuleDto
   const before = LEVELS.slice(0, 3).flatMap((l) => l.steps.flatMap((s) => s.ids))
-  const catalog = [...before.map((id) => mod(id, 15)), mod('pronoun-declension', 6)]
+  const catalog = before.map((id) => mod(id, 15))
   const exams = { A1: '2026-12-09T10:00:00Z', A2: '2026-12-11T10:00:00Z', B1: '2026-12-21T10:00:00Z' }
 
-  it('B2.1 считается по «Местоимениям в падежах», B2.2 и B2.3 — пустые, без счёта', () => {
+  it('все три ступени пустые, ранг остаётся B1, уровень B2 пустыми ступенями не даётся', () => {
     const c = computeCourse(catalog, {}, exams)
     expect(c.levels[3].steps.map((s) => [s.def.code, s.def.title, s.status, s.total])).toEqual([
-      ['B2.1', 'Говорят, что…', 'now', 6], ['B2.2', 'Читаю настоящее', 'empty', 0], ['B2.3', 'Моё мнение', 'empty', 0]])
+      ['B2.1', 'Говорят, что…', 'empty', 0], ['B2.2', 'Читаю настоящее', 'empty', 0], ['B2.3', 'Моё мнение', 'empty', 0]])
     expect(c.rank?.code).toBe('B1')
-    expect(c.nextModuleId).toBe('pronoun-declension')
-  })
-  it('прежний модуль пройден — ранг B2.1, как и раньше; уровень B2 пустыми ступенями не даётся', () => {
-    const c = computeCourse(catalog, { 'pronoun-declension': [1, 2, 3, 4, 5, 6] }, exams)
-    expect(c.rank?.code).toBe('B2.1')
     expect(c.levels[3]).toMatchObject({ achieved: false, awaitsExam: false })
   })
 })

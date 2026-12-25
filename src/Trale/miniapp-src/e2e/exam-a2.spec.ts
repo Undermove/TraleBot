@@ -15,7 +15,7 @@ const catalog = {
     mod('alphabet-progressive', 'Алфавит'), mod('intro', 'Знакомство'), mod('numbers', 'Числа'), mod('my-day', 'Мой день'),
     mod('city', 'По городу'), mod('city-food', 'Кафе и рынок'), mod('past-yesterday', 'Вчера'), mod('past-who', 'Кто это сделал'), mod('past-weekend', 'Выходные'), mod('plans-tomorrow', 'Завтра'),
     mod('plans-requests', 'Сделай, пожалуйста'), mod('plans-directions', 'Туда и обратно'), mod('plans-doctor', 'Врач и срочное'),
-    mod('cases', 'Падежи'), { id: 'my-vocabulary', title: 'Мой словарь', emoji: '', description: '', lessons: [] },
+    mod('adjectives', 'Падежи'), { id: 'my-vocabulary', title: 'Мой словарь', emoji: '', description: '', lessons: [] },
   ],
 }
 

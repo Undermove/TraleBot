@@ -11,7 +11,7 @@ test.use({ viewport: { width: 390, height: 844 } })
 const catalog = {
   botUsername: 'TraleBot', miniAppEnabled: true,
   modules: [{
-    id: 'postpositions', title: 'Постпозиции', emoji: '', description: 'Послелоги',
+    id: 'preverbs', title: 'Постпозиции', emoji: '', description: 'Послелоги',
     lessons: [{ id: 1, title: 'Урок 1', short: 'L1', theory: { title: 'Постпозиции', goal: 'g', blocks: [{ type: 'paragraph', text: '-ში = в' }] } }]
   }]
 }
@@ -21,7 +21,7 @@ const question = [{
   answerIndex: 0, explanation: '-ში — внутри', lemma: 'სახლი'
 }]
 
-const progress = { xp: 120, streak: 2, lastPlayedAtUtc: null, xpSpent: 0, totalTreatsGiven: 0, lastFedAtUtc: null, lastTreatIndex: null, completedLessons: { postpositions: [1] } }
+const progress = { xp: 120, streak: 2, lastPlayedAtUtc: null, xpSpent: 0, totalTreatsGiven: 0, lastFedAtUtc: null, lastTreatIndex: null, completedLessons: { preverbs: [1] } }
 
 interface Server { eligible: boolean; shown: boolean; offers: number; answers: { id: string; option: string; text: string | null }[] }
 
@@ -39,7 +39,7 @@ async function setup(page: Page, eligible = true): Promise<Server> {
   await page.route('**/api/miniapp/daily-task', r => r.fulfill({ status: 404, json: {} }))
   await page.route('**/api/miniapp/vocabulary', r => r.fulfill({ json: { items: [], verbs: [], starterItems: [] } }))
   await page.route('**/api/miniapp/plans', r => r.fulfill({ json: { plans: [] } }))
-  await page.route('**/api/miniapp/modules/postpositions/lessons/1/questions', r => r.fulfill({ json: question }))
+  await page.route('**/api/miniapp/modules/preverbs/lessons/1/questions', r => r.fulfill({ json: question }))
   await page.route('**/api/miniapp/progress/answer', r => r.fulfill({ json: { xpEarned: 1, progress } }))
   await page.route('**/api/miniapp/progress/lesson-complete', r => r.fulfill({ json: { xpEarned: 20, progress } }))
   await page.route('**/api/miniapp/feedback/study-question', r => {
@@ -57,7 +57,7 @@ async function setup(page: Page, eligible = true): Promise<Server> {
 
 /** Урок из одного вопроса, отвеченного верно, — до экрана итога. */
 async function passLesson(page: Page) {
-  await page.goto('/?moduleId=postpositions&lessonId=1&playwright=1')
+  await page.goto('/?moduleId=preverbs&lessonId=1&playwright=1')
   await page.getByRole('button', { name: 'სახლში' }).click()
   await page.getByRole('button', { name: /проверить/i }).click()
   await page.getByRole('button', { name: /итог/i }).click()

@@ -58,7 +58,7 @@ export const COURSE_LINE: Def[] = [
   st('day', 3, 'Мой день', 'ჩემი დღე', 'рассказываю про своё утро', ['my-day'], ['present-tense']),
   { exam: 'A1' },
   // Собственные уроки «Города» — модули «По городу» (city), «Кафе и рынок» (city-food), «Дом и адрес» (city-home) и «Что лучше?» (city-compare); прежние темы стоят на улице рядом.
-  st('city', 4, 'Город', 'ქალაქი', 'доеду на такси и закажу в кафе', ['city', 'city-food', 'city-home', 'city-compare'], ['cases', 'postpositions', 'cafe', 'taxi', 'shopping', 'adjectives']),
+  st('city', 4, 'Город', 'ქალაქი', 'доеду на такси и закажу в кафе', ['city', 'city-food', 'city-home', 'city-compare'], ['cafe', 'taxi', 'shopping', 'adjectives']),
   // Модули A2.2 и A2.3 вписаны заранее: станция откроется сама, когда модуль появится в каталоге с уроками.
   st('past', 5, 'Что было', 'გუშინ', 'расскажу, что делал вчера', ['past-yesterday', 'past-who', 'past-weekend'], ['aorist', 'verb-classes']),
   st('plans', 6, 'Планы и просьбы', 'ხვალ', 'договорюсь о встрече', ['plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'], ['future-tense', 'imperative', 'preverbs', 'doctor', 'emergency']),
@@ -71,7 +71,7 @@ export const COURSE_LINE: Def[] = [
   { exam: 'B1' },
   // Модули B2 вписаны заранее (_plans/b2/00-concept.md), по тем же правилам. Подпись новой станции «Читаю настоящее» —
   // გაზეთი, «газета»: https://en.wiktionary.org/wiki/გაზეთი, Tatoeba #6681593 (https://tatoeba.org/sentences/show/6681593).
-  st('say', 10, 'Говорят, что…', 'ამბობენ', 'перескажу новости и слухи', ['say-turns-out', 'say-never', 'say-told'], ['pronoun-declension']),
+  st('say', 10, 'Говорят, что…', 'ამბობენ', 'перескажу новости и слухи', ['say-turns-out', 'say-never', 'say-told'], []),
   st('real', 11, 'Читаю настоящее', 'გაზეთი', 'прочитаю объявления и новости', ['real-which', 'real-signs', 'real-news'], []),
   st('mind', 12, 'Моё мнение', 'ჩემი აზრი', 'поспорю и докажу своё', ['mind-agree', 'mind-should', 'mind-debate'], []),
   { exam: 'B2' },
@@ -118,9 +118,9 @@ const NOT_COURSE: ReadonlySet<string> = new Set(['my-vocabulary', 'vocabulary', 
 
 /** Грузинские подписи модулей — как в шапке ModuleMap.tsx. */
 const GEO_LABELS: Record<string, string> = {
-  'postpositions': 'თანდებულები', 'adjectives': 'ზედსართავები', 'verb-classes': 'ზმნის კლასები', 'version-vowels': 'ვერსია',
-  'preverbs': 'პრევერბები', 'imperfect': 'უწყვეტელი', 'aorist': 'წყვეტილი', 'pronoun-declension': 'ბრუნვა',
-  'conditionals': 'პირობითი', 'imperative': 'ბრძანება', 'verbs-of-movement': 'ზმნები', 'cases': 'ბრუნვები',
+  'adjectives': 'ზედსართავები', 'verb-classes': 'ზმნის კლასები', 'version-vowels': 'ვერსია',
+  'preverbs': 'პრევერბები', 'imperfect': 'უწყვეტელი', 'aorist': 'წყვეტილი',
+  'conditionals': 'პირობითი', 'imperative': 'ბრძანება', 'verbs-of-movement': 'ზმნები',
   'pronouns': 'ნაცვალსახელები', 'present-tense': 'აწმყო', 'cafe': 'კაფე', 'taxi': 'ტაქსი', 'doctor': 'ექიმი',
   'shopping': 'მაღაზია', 'emergency': 'დახმარება',
 }

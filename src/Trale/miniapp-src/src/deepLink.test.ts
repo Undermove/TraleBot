@@ -12,6 +12,15 @@ describe('parseDeepLink', () => {
     expect(parseDeepLink(catalog, '?screen=exam')).toEqual({ kind: 'exam', code: 'A1' })
   })
 
+  it('links to a removed module open the module that teaches the topic now', () => {
+    const lessons = [{ id: 1, title: 'Урок' }]
+    const now = { ...catalog, modules: ['city', 'past-who'].map((id) => ({ id, title: id, emoji: '', description: '', lessons })) } as unknown as CatalogDto
+    expect(parseDeepLink(now, '?screen=practice&moduleId=cases&lessonId=1')).toEqual({ kind: 'module', moduleId: 'city' })
+    expect(parseDeepLink(now, '?moduleId=postpositions')).toEqual({ kind: 'module', moduleId: 'city' })
+    expect(parseDeepLink(now, '?moduleId=pronoun-declension')).toEqual({ kind: 'module', moduleId: 'past-who' })
+    expect(parseDeepLink(catalog, '?moduleId=cases')).toBeNull()
+  })
+
   it('keeps the other targets as they were', () => {
     expect(parseDeepLink(catalog, '?screen=course')).toEqual({ kind: 'course' })
     expect(parseDeepLink(catalog, '?screen=daily')).toEqual({ kind: 'daily' })
