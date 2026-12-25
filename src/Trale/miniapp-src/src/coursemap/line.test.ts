@@ -238,7 +238,7 @@ describe('линия курса из каталога', () => {
     const cat = catalogOf(REGISTRY_IDS)
     const a2 = buildLine(cat, {}, { passedExams: ['A2'] }).line
     expect(a2.filter((x) => x.kind === 'exam').map((x) => (x as any).passed)).toEqual([true, true, false, false])
-    expect(stationsOf(a2).map((s) => s.done === s.total)).toEqual([...Array(20).fill(true), ...Array(18).fill(false)])
+    expect(stationsOf(a2).map((s) => s.done === s.total)).toEqual([...Array(21).fill(true), ...Array(18).fill(false)])
     const forced = buildLine(cat, {}, { forced: { 'day-2': { except: 'my-day:30' } } }).line
     const day = stationsOf(forced).find((s) => s.id === 'day-2')!
     expect(day.done).toBe(14)
