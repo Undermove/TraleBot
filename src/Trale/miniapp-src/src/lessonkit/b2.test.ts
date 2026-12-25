@@ -93,6 +93,7 @@ describe('повторение B2', () => {
     expect(groups[2][1]).toEqual(B1_MODULE_IDS.slice(0, -1))
     expect(pastOf('if-why').groups.map(([w]) => w)).toEqual([0.4, 0.3, 0.2, 0.1])
     expect(pastOf('plans-doctor').groups.map(([w]) => w)).toEqual([0.4, 0.35, 0.25])
+    expect(pastOf('plans-yard').groups.map(([w]) => w)).toEqual([0.4, 0.35, 0.25])
   })
   it('готовые разминки из B1: механика есть, метка своя, запасных шагов нет', () => {
     const { recall } = createKit({ module: 'say-turns-out', words: {} })

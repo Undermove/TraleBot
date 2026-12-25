@@ -12,6 +12,7 @@ import { META as plansTomorrow } from '../a2/plans-tomorrow/meta'
 import { META as plansRequests } from '../a2/plans-requests/meta'
 import { META as plansDirections } from '../a2/plans-directions/meta'
 import { META as plansDoctor } from '../a2/plans-doctor/meta'
+import { META as plansYard } from '../a2/plans-yard/meta'
 import { META as beforeChild } from '../b1/before-child/meta'
 import { META as beforeSuddenly } from '../b1/before-suddenly/meta'
 import { META as beforeRoad } from '../b1/before-road/meta'
@@ -68,6 +69,7 @@ export const GAME_MODULES: Record<string, GameModuleEntry> = {
   'plans-requests': { lessons: plansRequests.lessons, load: () => import('../a2/plans-requests/engine') },
   'plans-directions': { lessons: plansDirections.lessons, load: () => import('../a2/plans-directions/engine') },
   'plans-doctor': { lessons: plansDoctor.lessons, load: () => import('../a2/plans-doctor/engine') },
+  'plans-yard': { lessons: plansYard.lessons, load: () => import('../a2/plans-yard/engine') },
   // модули B1 (план B1): заготовки, пока lessons: 0 — не игра
   'before-child': { lessons: beforeChild.lessons, load: () => import('../b1/before-child/engine') },
   'before-suddenly': { lessons: beforeSuddenly.lessons, load: () => import('../b1/before-suddenly/engine') },

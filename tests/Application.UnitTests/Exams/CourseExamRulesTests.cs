@@ -181,6 +181,7 @@ public class CourseExamRulesTests
         var closed = CourseExamRules.ClosedModules(progress);
         closed.ShouldContain("past-yesterday");
         closed.ShouldContain("plans-doctor");
+        closed.ShouldContain("plans-yard");
         closed.ShouldContain("city");
         closed.ShouldContain("my-day");
         closed.Count.ShouldBe(CourseExamRules.A1Modules.Count + CourseExamRules.A2Modules.Count);
@@ -258,6 +259,7 @@ public class CourseExamRulesTests
         closed.ShouldContain("before-child");
         closed.ShouldContain("if-why");
         closed.ShouldContain("plans-doctor");
+        closed.ShouldContain("plans-yard");
         closed.ShouldContain("my-day");
         closed.Count.ShouldBe(CourseExamRules.A1Modules.Count + CourseExamRules.A2Modules.Count + CourseExamRules.B1Modules.Count);
         progress.CompletedLessonsJson.ShouldBe("{}");

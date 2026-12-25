@@ -62,6 +62,7 @@ public static class ModuleRegistry
         new("plans-requests", "Lessons/GeorgianPlansRequests", 15),
         new("plans-directions", "Lessons/GeorgianPlansDirections", 15),
         new("plans-doctor", "Lessons/GeorgianPlansDoctor", 15),
+        new("plans-yard", "Lessons/GeorgianPlansYard", 15),
         // Модули B1, вписанные заранее (план B1, раздел 15). Живут по тем же правилам, что и A2 выше.
         new("before-child", "Lessons/GeorgianBeforeChild", 15),
         new("before-suddenly", "Lessons/GeorgianBeforeSuddenly", 15),

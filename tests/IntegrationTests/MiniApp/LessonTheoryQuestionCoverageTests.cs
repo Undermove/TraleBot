@@ -49,6 +49,7 @@ public class LessonTheoryQuestionCoverageTests : TestBase
         "present-tense",
         "pronouns",
         "plans-doctor",
+        "plans-yard",
         "plans-requests",
         "before-child",
         "before-suddenly",

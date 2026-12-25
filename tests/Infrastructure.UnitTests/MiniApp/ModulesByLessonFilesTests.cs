@@ -11,7 +11,7 @@ public class ModulesByLessonFilesTests
 {
     private static readonly string[] A2 =
     [
-        "city-home", "city-compare", "past-yesterday", "past-who", "past-weekend", "plans-tomorrow", "plans-requests", "plans-directions", "plans-doctor"
+        "city-home", "city-compare", "past-yesterday", "past-who", "past-weekend", "plans-tomorrow", "plans-requests", "plans-directions", "plans-doctor", "plans-yard"
     ];
 
     private static readonly string[] B1 =

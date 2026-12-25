@@ -158,6 +158,7 @@ public partial class MiniAppContentProvider : IMiniAppContentProvider, ITraleMin
                 BuildPlansRequestsModule(),
                 BuildPlansDirectionsModule(),
                 BuildPlansDoctorModule(),
+                BuildPlansYardModule(),
                 // B1 «Раньше», «Нравится», «Если»: каждый модуль тоже в своём файле MiniAppContentProvider.<Module>.cs
                 // и попадает в каталог, только когда у него есть уроки и файлы вопросов (см. OnlyBuilt).
                 BuildBeforeChildModule(),

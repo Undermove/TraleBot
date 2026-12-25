@@ -121,7 +121,7 @@ describe('граница A1 — как у экзамена и карты', () =>
   const today = all.filter((m) => !A2_NEW.includes(m.id))
 
   it('ступень без собственных модулей считается по прежним', () => {
-    expect(A2_NEW).toEqual(['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor'])
+    expect(A2_NEW).toEqual(['past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor', 'plans-yard'])
     const c = computeCourse(today, full(['aorist', 'verb-classes']))
     expect(c.levels[1].steps[1].status).toBe('done')
     expect(c.levels[1].steps[1].modules.map((m) => m.module.id)).toEqual(['aorist', 'verb-classes'])

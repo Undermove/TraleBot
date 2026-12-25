@@ -67,16 +67,16 @@ describe('линия курса из каталога', () => {
     expect(line.filter((x) => x.kind === 'exam').map((x) => (x as any).code)).toEqual(['A1', 'A2', 'B1', 'B2'])
     expect(line.map((x) => x.kind === 'exam' ? x.code : x.id)).toEqual(['start',
       'read', 'read-2', 'read-3', 'meet', 'meet-2', 'meet-3', 'meet-4', 'day', 'day-2', 'A1',
-      'city', 'city-2', 'city-3', 'city-4', 'past', 'past-2', 'past-3', 'plans', 'plans-2', 'plans-3', 'plans-4', 'A2',
+      'city', 'city-2', 'city-3', 'city-4', 'past', 'past-2', 'past-3', 'plans', 'plans-2', 'plans-3', 'plans-4', 'plans-5', 'A2',
       'before', 'before-2', 'before-3', 'like', 'like-2', 'like-3', 'if', 'if-2', 'if-3', 'B1',
       'say', 'say-2', 'say-3', 'real', 'real-2', 'real-3', 'mind', 'mind-2', 'mind-3', 'B2'])
     expect(stationsOf(line).map((s) => s.title)).toEqual([
       'Все 33 буквы', 'Первые слова', 'Кафе и улица', 'Привет и имя', 'Страна и работа', 'Семья и о себе', 'numbers', 'Утро и часы', 'Еда и выходные',
-      'city', 'city-food', 'city-home', 'city-compare', 'past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor',
+      'city', 'city-food', 'city-home', 'city-compare', 'past-yesterday', 'past-who', 'past-weekend', 'plans-tomorrow', 'plans-requests', 'plans-directions', 'plans-doctor', 'plans-yard',
       'before-child', 'before-suddenly', 'before-road', 'like-taste', 'like-feel', 'like-gift', 'if-then', 'if-dream', 'if-why',
       ...B2_IDS])
     // номер на кружке идёт по всей линии; грузинская подпись и «что я смогу» — от станции
-    expect(stationsOf(line).map((s) => s.n)).toEqual(Array.from({ length: 38 }, (_, i) => i + 1))
+    expect(stationsOf(line).map((s) => s.n)).toEqual(Array.from({ length: 39 }, (_, i) => i + 1))
     expect(stationsOf(line).filter((s) => s.program === 'city').map((s) => s.ka)).toEqual(['ქალაქი', 'ქალაქი', 'ქალაქი', 'ქალაქი'])
     expect(COURSE_LINE.length).toBe(16)
   })

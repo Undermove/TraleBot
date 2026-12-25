@@ -9,8 +9,9 @@ import { META as plansTomorrow } from '../a2/plans-tomorrow/meta'
 import { META as plansRequests } from '../a2/plans-requests/meta'
 import { META as plansDirections } from '../a2/plans-directions/meta'
 import { META as plansDoctor } from '../a2/plans-doctor/meta'
+import { META as plansYard } from '../a2/plans-yard/meta'
 
-export const A2_MODULES: ModuleMeta[] = [cityHome, cityCompare, pastYesterday, pastWho, pastWeekend, plansTomorrow, plansRequests, plansDirections, plansDoctor]
+export const A2_MODULES: ModuleMeta[] = [cityHome, cityCompare, pastYesterday, pastWho, pastWeekend, plansTomorrow, plansRequests, plansDirections, plansDoctor, plansYard]
 export const A2_MODULE_IDS = A2_MODULES.map((m) => m.id)
 
 // Модули B1 по порядку курса (план B1, раздел 0). Заготовки с soon: true — строитель правит свой b1/<id>/meta.ts.

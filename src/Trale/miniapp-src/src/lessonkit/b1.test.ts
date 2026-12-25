@@ -36,7 +36,7 @@ describe('заготовки модулей B1', () => {
 
   it('модули B1 стоят в порядке курса после A2; пустой модуль в повторение не попадает', () => {
     const at = COURSE_ORDER.indexOf('before-child')
-    expect(at).toBeGreaterThan(COURSE_ORDER.indexOf('plans-doctor'))
+    expect(at).toBeGreaterThan(COURSE_ORDER.indexOf('plans-yard'))
     expect(COURSE_ORDER.slice(at, at + B1_MODULE_IDS.length)).toEqual(B1_MODULE_IDS)
     for (const m of B1_MODULES.filter((x) => x.soon)) expect(Object.keys(vocOf(m.id)!.words), m.id).toEqual([])
   })
@@ -54,6 +54,7 @@ describe('повторение B1 (раздел 4.4): прошлый модул�
   })
   it('у модуля A2 — как было: 40 / 35 / 25', () => {
     expect(pastOf('plans-doctor').groups.map(([w]) => w)).toEqual([0.4, 0.35, 0.25])
+    expect(pastOf('plans-yard').groups.map(([w]) => w)).toEqual([0.4, 0.35, 0.25])
   })
   it('готовые шаги разминок B1 — механики A2 по имени, с меткой механики', () => {
     for (const n of ['past-yesterday.stampLevel', 'past-yesterday.trailLevel', 'plans-tomorrow.timelineLevel', 'plans-requests.doLevel', 'plans-directions.houseLevel']) expect(mechanicOf(n), n).toBeTypeOf('function')
