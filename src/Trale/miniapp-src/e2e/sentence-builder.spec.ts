@@ -29,7 +29,7 @@ const mockCasesCatalog = {
   miniAppEnabled: true,
   modules: [
     {
-      id: 'cases',
+      id: 'adjectives',
       title: 'Падежи',
       emoji: '🧩',
       description: 'Падежи грузинского языка',
@@ -64,7 +64,7 @@ async function setupCasesL10Mocks(page: any, lessonQuestions: object[]) {
   await page.route('**/api/miniapp/me', (route: any) =>
     route.fulfill({ json: proMeResponse })
   )
-  await page.route('**/api/miniapp/modules/cases/lessons/10/questions', (route: any) =>
+  await page.route('**/api/miniapp/modules/adjectives/lessons/10/questions', (route: any) =>
     route.fulfill({ json: lessonQuestions })
   )
   await page.route('**/api/miniapp/progress/lesson-complete', (route: any) =>
@@ -81,7 +81,7 @@ async function setupCasesL10Mocks(page: any, lessonQuestions: object[]) {
 
 async function navigateToCasesL10(page: any) {
   await page.getByTestId('home-tab-course').click()
-  const moduleTile = page.locator('[data-testid="module-tile-cases"]')
+  const moduleTile = page.locator('[data-testid="module-tile-adjectives"]')
   await expect(moduleTile).toBeVisible({ timeout: 15_000 })
   await moduleTile.click()
   const lessonBtn = page.locator('[data-testid="lesson-btn-10"]')
@@ -99,7 +99,7 @@ const mockCatalog = {
   miniAppEnabled: true,
   modules: [
     {
-      id: 'postpositions',
+      id: 'preverbs',
       title: 'Постпозиции',
       emoji: '🏠',
       description: 'Грузинские послелоги',
@@ -379,10 +379,10 @@ async function setupApiMocks(page: any, meResponse: object, lessonQuestions: obj
   await page.route('**/api/miniapp/me', (route: any) =>
     route.fulfill({ json: meResponse })
   )
-  await page.route('**/api/miniapp/modules/postpositions/lessons/1/questions', (route: any) =>
+  await page.route('**/api/miniapp/modules/preverbs/lessons/1/questions', (route: any) =>
     route.fulfill({ json: lessonQuestions })
   )
-  await page.route('**/api/miniapp/modules/postpositions/lessons/2/questions', (route: any) =>
+  await page.route('**/api/miniapp/modules/preverbs/lessons/2/questions', (route: any) =>
     route.fulfill({ json: mockL2Question })
   )
   await page.route('**/api/miniapp/progress/lesson-complete', (route: any) =>
@@ -397,7 +397,7 @@ async function setupApiMocks(page: any, meResponse: object, lessonQuestions: obj
 async function navigateToPractice(page: any, lessonId: number = 1) {
   // Wait for the specific module tile (not the suggestion card which also contains 'Постпозиции')
   await page.getByTestId('home-tab-course').click()
-  const moduleTile = page.locator('[data-testid="module-tile-postpositions"]')
+  const moduleTile = page.locator('[data-testid="module-tile-preverbs"]')
   await expect(moduleTile).toBeVisible({ timeout: 15_000 })
   await moduleTile.click()
   // Click the lesson circle button by testId (each lesson circle has data-testid="lesson-btn-{id}")
@@ -574,7 +574,7 @@ test('Free user — Postpositions L1 shows paywall component; tap-target ≥ 44p
 
   // Click the specific module tile (not the suggestion card which also contains 'Постпозиции')
   await page.getByTestId('home-tab-course').click()
-  const moduleTile = page.locator('[data-testid="module-tile-postpositions"]')
+  const moduleTile = page.locator('[data-testid="module-tile-preverbs"]')
   await expect(moduleTile).toBeVisible({ timeout: 15_000 })
   await moduleTile.click()
 

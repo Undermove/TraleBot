@@ -50,14 +50,16 @@ public static class SeoLandings
     /// </summary>
     private static readonly Dictionary<string, (string ModuleId, string Title)> Modules = new()
     {
-        ["grammar_cases"] = ("cases", "Падежи"),
-        ["grammar_postpositions"] = ("postpositions", "Послелоги"),
+        ["grammar_postpositions"] = ("city", "По городу"),
         ["grammar_verbs-of-motion"] = ("verbs-of-movement", "Глаголы движения"),
         ["grammar_past-tense"] = ("aorist", "Прошедшее время"),
         ["grammar_future-tense"] = ("future-tense", "Будущее время"),
         ["words_numbers"] = ("numbers", "Числа"),
         ["words_pronouns"] = ("pronouns", "Местоимения"),
     };
+
+    /// <summary>Pages the whole course answers, not one module: the hub, and the cases — they are taught across the modules.</summary>
+    private static readonly HashSet<string> CoursePages = ["grammar_index", "grammar_cases"];
 
     /// <summary>Pages built from the verb tables: their call to action promises the verb games.</summary>
     private static readonly HashSet<string> VerbPages = ["grammar_verb-tenses", "grammar_have", "verbs_index"];
@@ -75,7 +77,7 @@ public static class SeoLandings
         if (Modules.TryGetValue(page, out var module))
             return new SeoLanding(SeoLandingKind.Module, source, ModuleId: module.ModuleId, ModuleTitle: module.Title);
         if (VerbPages.Contains(page)) return new SeoLanding(SeoLandingKind.Verbs, source);
-        if (page == "grammar_index") return new SeoLanding(SeoLandingKind.Course, source);
+        if (CoursePages.Contains(page)) return new SeoLanding(SeoLandingKind.Course, source);
         if (page.StartsWith("verbs_", StringComparison.Ordinal))
         {
             return VerbBySlug.Value.TryGetValue(page["verbs_".Length..], out var lemma)

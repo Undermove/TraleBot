@@ -48,7 +48,7 @@ const catalog = {
   miniAppEnabled: true,
   modules: [
     { id: 'alphabet-progressive', title: 'Алфавит', emoji: '', description: 'Грузинский алфавит', lessons: [lesson] },
-    { id: 'cases', title: 'Падежи', emoji: '', description: 'Падежи грузинского', lessons: [lesson] },
+    { id: 'adjectives', title: 'Падежи', emoji: '', description: 'Падежи грузинского', lessons: [lesson] },
   ],
 }
 
@@ -334,7 +334,7 @@ const question = (page: Page) => page.getByTestId('paywall-question')
 async function openPaywall(page: Page) {
   await page.goto('/?playwright=1')
   await page.getByTestId('home-tab-course').click()
-  await page.getByTestId('module-tile-cases').click()
+  await page.getByTestId('module-tile-adjectives').click()
   await expect(paywall(page).getByText('1 месяц')).toBeVisible()
 }
 

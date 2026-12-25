@@ -11,7 +11,7 @@ const entryScreens = (moduleId: string): Screen[] => [
 
 describe('needsPurchase', () => {
   it('closes every way into a paid module for a person without access', () => {
-    for (const screen of entryScreens('cases')) {
+    for (const screen of entryScreens('adjectives')) {
       expect(needsPurchase(screen, false), screen.kind).toBe(true)
     }
   })

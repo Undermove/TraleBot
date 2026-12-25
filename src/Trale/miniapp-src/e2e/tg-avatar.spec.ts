@@ -18,8 +18,8 @@ async function setup(page: Page, { photoUrl, server }: { photoUrl?: string; serv
   await page.route('https://t.me/i/userpic/**', r => { calls.push('tg'); return r.fulfill({ body: PNG, contentType: 'image/png' }) })
   await page.route('**/api/miniapp/**', r => {
     const p = new URL(r.request().url()).pathname.replace('/api/miniapp/', '')
-    if (p === 'content') return r.fulfill({ json: { botUsername: 'T', miniAppEnabled: true, modules: [{ id: 'cases', title: 'Падежи', emoji: '', description: '', lessons: [{ id: 1, title: 'У1', short: '' }, { id: 2, title: 'У2', short: '' }] }] } })
-    if (p === 'me') return r.fulfill({ json: { authenticated: true, isPro: true, hasAccess: true, level: 'beginner', vocabularyCount: 1, uiHintsSeen: [], progress: { xp: 100, streak: 2, lastPlayedAtUtc: null, completedLessons: { cases: [1] }, xpSpent: 0, totalTreatsGiven: 0 } } })
+    if (p === 'content') return r.fulfill({ json: { botUsername: 'T', miniAppEnabled: true, modules: [{ id: 'adjectives', title: 'Падежи', emoji: '', description: '', lessons: [{ id: 1, title: 'У1', short: '' }, { id: 2, title: 'У2', short: '' }] }] } })
+    if (p === 'me') return r.fulfill({ json: { authenticated: true, isPro: true, hasAccess: true, level: 'beginner', vocabularyCount: 1, uiHintsSeen: [], progress: { xp: 100, streak: 2, lastPlayedAtUtc: null, completedLessons: { adjectives: [1] }, xpSpent: 0, totalTreatsGiven: 0 } } })
     if (p === 'me/photo') {
       calls.push('server:' + (r.request().headers()['x-telegram-init-data'] ? 'auth' : 'noauth'))
       return server === 'photo' ? r.fulfill({ body: PNG, contentType: 'image/jpeg' }) : r.fulfill({ status: 404, body: '' })

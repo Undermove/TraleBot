@@ -570,8 +570,8 @@ public class AdminController : Controller
 
         var allowed = new[] { "miss", "module", "feed", "earn" };
         var variant = allowed.Contains(req?.Variant) ? req!.Variant! : "feed";
-        var moduleName = string.IsNullOrWhiteSpace(req?.ModuleName) ? "Падежи" : req!.ModuleName!.Trim();
-        var moduleId = string.IsNullOrWhiteSpace(req?.ModuleId) ? "cases" : req!.ModuleId!.Trim();
+        var moduleName = string.IsNullOrWhiteSpace(req?.ModuleName) ? "По городу" : req!.ModuleName!.Trim();
+        var moduleId = string.IsNullOrWhiteSpace(req?.ModuleId) ? "city" : req!.ModuleId!.Trim();
         var lessonId = req?.LessonId is int l && l > 0 ? l : 1;
 
         await _notifications.SendDailyReturnPushAsync(owner, moduleName, moduleId, lessonId, variant, availableXp, ct);

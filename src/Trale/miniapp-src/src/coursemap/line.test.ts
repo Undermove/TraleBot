@@ -215,12 +215,12 @@ describe('линия курса из каталога', () => {
 
   it('пока модулей B2 нет в каталоге: три станции по одной остановке, прогресс, рубежи и прежние станции — как были', () => {
     const noB2 = REGISTRY_IDS.filter((m) => !B2_IDS.includes(m.id))
-    const done = { 'alphabet-progressive': [1, 2], 'if-why': [1, 2, 3], 'pronoun-declension': [1, 2] }
+    const done = { 'alphabet-progressive': [1, 2], 'if-why': [1, 2, 3] }
     const { line, unplaced } = buildLine(catalogOf(noB2), done, { passedExams: ['B1'] })
     expect(unplaced).toEqual([])
     const b2 = stationsOf(line).filter((s) => ['say', 'real', 'mind'].includes(s.program))
     expect(b2.map((s) => [s.id, s.title, s.state, s.lessons.length, s.exits.map((x) => [x.id, x.done])])).toEqual([
-      ['say', 'Говорят, что…', 'building', 0, [['pronoun-declension', 2]]],
+      ['say', 'Говорят, что…', 'building', 0, []],
       ['real', 'Читаю настоящее', 'building', 0, []],
       ['mind', 'Моё мнение', 'building', 0, []],
     ])

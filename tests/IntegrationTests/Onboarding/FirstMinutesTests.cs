@@ -116,21 +116,21 @@ public class FirstMinutesTests : TestBase
     {
         var telegramId = NewTelegramId();
 
-        await Send(telegramId, "/start seo_grammar_cases");
+        await Send(telegramId, "/start seo_grammar_postpositions");
 
         var message = MessagesTo(telegramId).Should().ContainSingle().Subject;
         message.Text.Should().Be(
             """
             გამარჯობა, Test! Это «гамарджоба» — «привет» по-грузински.
 
-            Я Бомбора, помогу тебе с грузинским. Учёба идёт в мини-аппе. По кнопке ниже — тема «Падежи»: короткие уроки с упражнениями.
+            Я Бомбора, помогу тебе с грузинским. Учёба идёт в мини-аппе. По кнопке ниже — тема «По городу»: короткие уроки с упражнениями.
 
             Первые 30 дней — всё бесплатно.
             """);
         var button = Buttons(message).Should().ContainSingle().Subject;
-        button.Text.Should().Be("Открыть «Падежи»");
-        button.WebApp!.Url.Should().Be($"{SignedMiniApp.Host}/?moduleId=cases&src=seo_grammar_cases");
-        (await UserBy(telegramId))!.AcquisitionSource.Should().Be("seo_grammar_cases");
+        button.Text.Should().Be("Открыть «По городу»");
+        button.WebApp!.Url.Should().Be($"{SignedMiniApp.Host}/?moduleId=city&src=seo_grammar_postpositions");
+        (await UserBy(telegramId))!.AcquisitionSource.Should().Be("seo_grammar_postpositions");
     }
 
     [Test]

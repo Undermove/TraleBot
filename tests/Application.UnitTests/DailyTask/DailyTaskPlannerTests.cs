@@ -240,7 +240,7 @@ public class CoursePlannerTests
 
     private static readonly List<CourseModule> Catalog =
     [
-        Module("alphabet-progressive", 31), Module("numbers", 11), Module("my-day", 30), Module("cases", 10),
+        Module("alphabet-progressive", 31), Module("numbers", 11), Module("my-day", 30), Module("adjectives", 10),
         Module("pronouns", 6), Module("intro", 33)
     ];
 
@@ -251,7 +251,7 @@ public class CoursePlannerTests
         ("alphabet-progressive", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14]),
         ("numbers", Enumerable.Range(1, 11).ToArray()),
         ("pronouns", Enumerable.Range(1, 6).ToArray()),
-        ("cases", Enumerable.Range(1, 7).ToArray()),
+        ("adjectives", Enumerable.Range(1, 7).ToArray()),
         ("intro", [1, 2, 3, 4, 5, 6, 7, 8, 17, 18, 33]));
 
     [Test]
@@ -260,7 +260,7 @@ public class CoursePlannerTests
         var next = CoursePlanner.Next(Catalog, Owner, new Dictionary<string, string>())!;
 
         next.Kind.ShouldBe(DailyNew.Lesson);
-        next.ModuleId.ShouldBe("cases");
+        next.ModuleId.ShouldBe("adjectives");
         next.LessonId.ShouldBe(8);
         next.Say.ShouldContain("пройдено 7 из 10");
     }
@@ -268,7 +268,7 @@ public class CoursePlannerTests
     [Test]
     public void A_module_with_its_last_lesson_passed_gets_a_one_minute_check()
     {
-        var done = new Dictionary<string, IReadOnlyCollection<int>>(Owner) { ["cases"] = Enumerable.Range(1, 10).ToArray() };
+        var done = new Dictionary<string, IReadOnlyCollection<int>>(Owner) { ["adjectives"] = Enumerable.Range(1, 10).ToArray() };
 
         var next = CoursePlanner.Next(Catalog, done, new Dictionary<string, string>())!;
 
@@ -281,7 +281,7 @@ public class CoursePlannerTests
     [Test]
     public void A_passed_check_closes_the_module_and_the_alphabet_reading_lessons_are_not_offered_to_a_reader()
     {
-        var done = new Dictionary<string, IReadOnlyCollection<int>>(Owner) { ["cases"] = Enumerable.Range(1, 10).ToArray() };
+        var done = new Dictionary<string, IReadOnlyCollection<int>>(Owner) { ["adjectives"] = Enumerable.Range(1, 10).ToArray() };
 
         var next = CoursePlanner.Next(Catalog, done, new Dictionary<string, string> { ["intro"] = CoursePlanner.Known })!;
 
@@ -292,7 +292,7 @@ public class CoursePlannerTests
     [Test]
     public void A_failed_check_brings_the_skipped_lessons_back_one_by_one()
     {
-        var done = new Dictionary<string, IReadOnlyCollection<int>>(Owner) { ["cases"] = Enumerable.Range(1, 10).ToArray() };
+        var done = new Dictionary<string, IReadOnlyCollection<int>>(Owner) { ["adjectives"] = Enumerable.Range(1, 10).ToArray() };
 
         var next = CoursePlanner.Next(Catalog, done, new Dictionary<string, string> { ["intro"] = CoursePlanner.Lessons })!;
 

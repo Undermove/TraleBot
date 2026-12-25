@@ -349,7 +349,7 @@ export default function AdminBroadcastScreen({ campaignKey, useDraft: withDraft,
                 </div>
                 {destination === 'custom' && (
                   <>
-                    <input className={`${field} min-h-[48px]`} value={customQuery} aria-label="Свой адрес" placeholder="moduleId=cases&lessonId=1" onChange={e => setCustomQuery(e.target.value)} />
+                    <input className={`${field} min-h-[48px]`} value={customQuery} aria-label="Свой адрес" placeholder="moduleId=city&lessonId=1" onChange={e => setCustomQuery(e.target.value)} />
                     <div className={small}>Параметры, с которыми откроется мини-апп, — как в ссылках на уроки.</div>
                   </>
                 )}

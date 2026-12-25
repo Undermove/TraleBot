@@ -89,7 +89,7 @@ describe('граница A1 — как у экзамена и карты', () =>
     expect(city.ids).toEqual(['city', 'city-food', 'city-home', 'city-compare'])
     const st = computeCourse(all, {}).levels[1].steps[0]
     expect(st.total).toBe(4 * 3)
-    expect(st.modules.filter((m) => !m.counted).map((m) => m.module.id)).toEqual(['taxi', 'cafe', 'shopping', 'postpositions', 'cases', 'adjectives'])
+    expect(st.modules.filter((m) => !m.counted).map((m) => m.module.id)).toEqual(['taxi', 'cafe', 'shopping', 'adjectives'])
   })
 
   it('четыре модуля пройдены, прежние «Местоимения» и «Настоящее время» нет — ступени A1 всё равно пройдены', () => {

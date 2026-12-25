@@ -166,8 +166,8 @@ export const PRO_MODULE_IDS: ReadonlySet<string> = new Set([
   'before-child', 'before-suddenly', 'before-road', 'like-taste', 'like-feel', 'like-gift', 'if-then', 'if-dream', 'if-why',
   // модули B2: тоже вписаны заранее
   'say-turns-out', 'say-never', 'say-told', 'real-which', 'real-signs', 'real-news', 'mind-agree', 'mind-should', 'mind-debate',
-  'pronouns', 'present-tense', 'cases', 'postpositions', 'adjectives',
+  'pronouns', 'present-tense', 'adjectives',
   'cafe', 'shopping', 'taxi', 'doctor', 'emergency',
   'verb-classes', 'version-vowels', 'preverbs', 'imperfect', 'aorist',
-  'pronoun-declension', 'conditionals', 'imperative',
+  'conditionals', 'imperative',
 ])

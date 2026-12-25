@@ -102,14 +102,6 @@ const PHRASE_MAP: Record<string, ModulePhrase> = {
     georgian: 'ახლა ვლაპარაკობ ქართულად!',
     translation: 'Сейчас я говорю по-грузински!',
   },
-  'cases': {
-    georgian: 'ვინ? ვის? ვისთვის? ვისგან?',
-    translation: 'Кто? Кому? Для кого? От кого?',
-  },
-  'postpositions': {
-    georgian: 'სად? საით? საიდან?',
-    translation: 'Где? Куда? Откуда?',
-  },
   'adjectives': {
     georgian: 'ლამაზი, კარგი, ძლიერი',
     translation: 'Красивый, хороший, сильный',
@@ -139,10 +131,6 @@ const PHRASE_MAP: Record<string, ModulePhrase> = {
   'aorist': {
     georgian: 'ვთქვი, ვნახე, ვიყიდე',
     translation: 'Я сказал, увидел, купил',
-  },
-  'pronoun-declension': {
-    georgian: 'მე → მე, მე-ს, ჩე-მ-ი',
-    translation: 'Я → мне, меня, мой',
   },
   'conditionals': {
     georgian: 'თუ მოხვალ — ვიქნები!',

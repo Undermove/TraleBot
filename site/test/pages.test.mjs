@@ -112,7 +112,7 @@ test('verb pages: every Georgian form is a form of that verb in verbs.json', () 
 
 test('generated pages: every Georgian word exists in the repo data (catalog, lesson theory, lessons)', () => {
   const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]))
-  const sources = [join(repo, DATA_FILES.verbs), join(repo, DATA_FILES.theory), join(repo, DICTIONARY_FILES.story), ...walk(join(repo, DATA_FILES.lessons)).filter((f) => f.endsWith('.json'))]
+  const sources = [join(repo, DATA_FILES.verbs), join(repo, DATA_FILES.theory), join(repo, DICTIONARY_FILES.story), join(repo, DICTIONARY_FILES.kept), ...walk(join(repo, DATA_FILES.lessons)).filter((f) => f.endsWith('.json'))]
   const known = new Set()
   for (const f of sources) for (const w of readFileSync(f, 'utf8').match(GEORGIAN) || []) known.add(w)
   for (const p of generated()) {

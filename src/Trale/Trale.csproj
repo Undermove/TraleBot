@@ -77,30 +77,6 @@
       <Content Update="Lessons\GeorgianVerbsOfMovement\questions10.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
-      <Content Update="Lessons\GeorgianCases\questions.json">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </Content>
-      <Content Update="Lessons\GeorgianCases\questions2.json">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </Content>
-      <Content Update="Lessons\GeorgianCases\questions3.json">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </Content>
-      <Content Update="Lessons\GeorgianCases\questions4.json">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </Content>
-      <Content Update="Lessons\GeorgianCases\questions5.json">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </Content>
-      <Content Update="Lessons\GeorgianCases\questions6.json">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </Content>
-      <Content Update="Lessons\GeorgianCases\questions7.json">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </Content>
-      <Content Update="Lessons\GeorgianCases\questions8.json">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </Content>
       <Content Update="Lessons\GeorgianAlphabetProgressive\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
@@ -151,9 +127,6 @@
       <Content Update="Lessons\GeorgianMind*\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
-      <Content Update="Lessons\GeorgianPostpositions\**\*.json">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </Content>
       <Content Update="Lessons\GeorgianAdjectives\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
@@ -173,9 +146,6 @@
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
       <Content Update="Lessons\GeorgianFutureTense\**\*.json">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </Content>
-      <Content Update="Lessons\GeorgianPronounDeclension\**\*.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
       <Content Update="Lessons\GeorgianConditionals\**\*.json">
