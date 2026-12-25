@@ -56,7 +56,7 @@ const C = (near: Who, far: Who, n: Did, f: Did, ask: Did): CaseRound => ({ near,
 /* ───────── Мультики ───────── */
 // Урок 1: говорим о соседе — მეზობელი, зовём — მეზობელო: ი меняется на ო.
 const EP_CALL: EpisodeDef = {
-  title: 'Новый двор', props: [{ id: 'n', ic: 'n_neighbor', x: 66, y: 4, w: 62 }, { id: 'c', ic: 'c_neighbor', x: 66, y: 4, w: 62, off: true }],
+  title: 'Новый двор', scene: 'yd-reel', props: [{ id: 'n', ic: 'n_neighbor', x: 64, y: 5, w: 124 }, { id: 'c', ic: 'c_neighbor', x: 64, y: 5, w: 124, off: true }],
   async run(a) {
     a.at(18); a.word(ka('mezobeli'), 'сосед', 'mezobeli'); await a.wait(1300)
     a.note('Так говорят о соседе. Он не оборачивается: его никто не звал.'); await a.wait(2400); a.unnote()
@@ -70,7 +70,7 @@ const EP_CALL: EpisodeDef = {
 }
 // Урок 3: слово на гласную не меняется.
 const EP_ASIS: EpisodeDef = {
-  title: 'Бабушка на балконе', props: [{ id: 'g', ic: 'c_grandma', x: 66, y: 4, w: 62 }, { id: 'm', ic: 'c_man', x: 66, y: 4, w: 62, off: true }],
+  title: 'Бабушка на балконе', scene: 'yd-reel', props: [{ id: 'g', ic: 'c_grandma', x: 64, y: 5, w: 124 }, { id: 'm', ic: 'c_man', x: 64, y: 5, w: 124, off: true }],
   async run(a) {
     a.at(18); a.word('ბებია', 'бабушка'); await a.wait(1200)
     a.note(`Слово кончается на ${g('ა')} — рот и так открыт. Хвостик не нужен.`); await a.wait(2600); a.unnote()
@@ -83,7 +83,7 @@ const EP_ASIS: EpisodeDef = {
 }
 // Урок 4: вежливо — ბატონო / ქალბატონო перед именем.
 const EP_POLITE: EpisodeDef = {
-  title: 'Шляпа и цветок', props: [{ id: 'g', ic: 'c_giorgi', x: 66, y: 4, w: 62 }, { id: 'e', ic: 'c_elene', x: 66, y: 4, w: 62, off: true }],
+  title: 'Шляпа и цветок', scene: 'yd-reel', props: [{ id: 'g', ic: 'c_giorgi', x: 64, y: 5, w: 124 }, { id: 'e', ic: 'c_elene', x: 64, y: 5, w: 124, off: true }],
   async run(a) {
     a.at(18); a.word('გიორგი', 'Гиорги'); await a.wait(1100)
     await a.prefix({ add: 'ბატონო', to: ka('batonoGiorgi'), toRu: 'уважаемый Гиорги', toA: 'batonoGiorgi', space: true, drag: 'Старшего зовут вежливо. Поставь перед именем' })
@@ -95,7 +95,7 @@ const EP_POLITE: EpisodeDef = {
 }
 // Урок 5: переодевание. Кто — მზარეული, кем работает — მზარეულად.
 const EP_JOB: EpisodeDef = {
-  title: 'Шкаф с колпаками', props: [{ id: 'c0', ic: 'n_cook', x: 66, y: 4, w: 62 }, { id: 'c', ic: 'j_cook', x: 66, y: 4, w: 62, off: true }, { id: 'd0', ic: 'n_doctor', x: 66, y: 4, w: 62, off: true }, { id: 'd', ic: 'j_doctor', x: 66, y: 4, w: 62, off: true }],
+  title: 'Шкаф с колпаками', scene: 'yd-reel', props: [{ id: 'c0', ic: 'n_cook', x: 64, y: 5, w: 124 }, { id: 'c', ic: 'j_cook', x: 64, y: 5, w: 124, off: true }, { id: 'd0', ic: 'n_doctor', x: 64, y: 5, w: 124, off: true }, { id: 'd', ic: 'j_doctor', x: 64, y: 5, w: 124, off: true }],
   async run(a) {
     a.at(18); a.word(ka('mzareuli'), 'повар', 'mzareuli', true); await a.wait(1300)
     await a.morph({ add: 'ად', to: 'მზარეულად', toRu: 'поваром', drag: `Кем он работает? ${g('ი')} отвалится, прилепи ${g('ად')}` })
@@ -109,7 +109,7 @@ const EP_JOB: EpisodeDef = {
 }
 // Урок 6: под столом — მაგიდის ქვეშ, над столом — მაგიდის თავზე.
 const EP_UNDER: EpisodeDef = {
-  title: 'Кот и стол', props: [{ id: 'u', ic: 'p_table_under', x: 66, y: 4, w: 64 }, { id: 'o', ic: 'p_table_over', x: 66, y: 4, w: 64, off: true }],
+  title: 'Кот и стол', scene: 'yd-reel', props: [{ id: 'u', ic: 'p_table_under', x: 64, y: 5, w: 124 }, { id: 'o', ic: 'p_table_over', x: 64, y: 5, w: 124, off: true }],
   async run(a) {
     a.at(18); a.word('მაგიდა', 'стол'); await a.wait(1100)
     await a.swapAt(5, 'ის', { choice: ['ის', 'ზე'], why: { 'ზე': `${g('ზე')} — «на столе». А кот не на нём` }, to: 'მაგიდის', toRu: 'стола', hint: `Под чем? Поменяй ${g('ა')} на ${g('ის')}` })
@@ -122,7 +122,7 @@ const EP_UNDER: EpisodeDef = {
 }
 // Урок 8: между — ორ ხეს შორის.
 const EP_BETWEEN: EpisodeDef = {
-  title: 'Между деревьями', props: [{ id: 't', ic: 'tree', x: 66, y: 4, w: 62 }, { id: 'tt', ic: 'p_trees', x: 66, y: 4, w: 62, off: true }, { id: 'h', ic: 'p_tree_house', x: 66, y: 4, w: 62, off: true }],
+  title: 'Между деревьями', scene: 'yd-reel', props: [{ id: 't', ic: 'tree', x: 64, y: 5, w: 124 }, { id: 'tt', ic: 'p_trees', x: 64, y: 5, w: 124, off: true }, { id: 'h', ic: 'p_tree_house', x: 64, y: 5, w: 124, off: true }],
   async run(a) {
     a.at(18); a.word(ka('tree'), 'дерево', 'tree'); await a.wait(1200)
     await a.morph({ add: 'ს', to: 'ხეს', toRu: 'дереву', drag: `Кот сел между двумя. Прилепи ${g('ს')}` })
@@ -134,7 +134,7 @@ const EP_BETWEEN: EpisodeDef = {
 }
 // Урок 9: в сторону — კენ.
 const EP_TO: EpisodeDef = {
-  title: 'Следы', props: [{ id: 'h', ic: 'g_house', x: 66, y: 4, w: 62 }, { id: 'd', ic: 'g_door', x: 66, y: 4, w: 62, off: true }],
+  title: 'Следы', scene: 'yd-reel', props: [{ id: 'h', ic: 'g_house', x: 64, y: 5, w: 124 }, { id: 'd', ic: 'g_door', x: 64, y: 5, w: 124, off: true }],
   async run(a) {
     a.at(18); a.word('სახლის', 'дома (чей?)'); await a.wait(1200)
     await a.morph({ add: 'კენ', to: ka('toHouse'), toRu: 'к дому', toA: 'toHouse', drag: `Следы ведут в сторону дома: прилепи ${g('კენ')}` })
@@ -147,7 +147,7 @@ const EP_TO: EpisodeDef = {
 }
 // Урок 11: этот сделал — ამან, тот — იმან.
 const EP_THIS: EpisodeDef = {
-  title: 'Кто съел хачапури?', props: [{ id: 'n', ic: 'a_khach', x: 66, y: 4, w: 64 }, { id: 'f', ic: 'i_cup', x: 66, y: 4, w: 64, off: true }],
+  title: 'Кто съел хачапури?', scene: 'yd-reel', props: [{ id: 'n', ic: 'a_khach', x: 64, y: 5, w: 124 }, { id: 'f', ic: 'i_cup', x: 64, y: 5, w: 124, off: true }],
   async run(a) {
     a.at(18); a.say(ka('whoDid'), 'whoDid'); a.word(ka('whoDid'), 'кто это сделал?'); await a.wait(1700); a.hush(); a.pose('point')
     a.word(ka('aman'), 'этот (сделал)', 'aman'); a.note('Он рядом — рукой достать.'); await a.wait(2100); a.unnote()
@@ -160,19 +160,19 @@ const EP_THIS: EpisodeDef = {
 }
 // Урок 13: о коте — კატის შესახებ.
 const EP_ABOUT: EpisodeDef = {
-  title: 'Книга на лавке', props: [{ id: 'c', ic: 'about_cat', x: 66, y: 4, w: 64 }, { id: 'g', ic: 'about_ge', x: 66, y: 4, w: 64, off: true }],
+  title: 'Книга на лавке', scene: 'yd-reel', props: [{ id: 'c', ic: 'about_cat', x: 64, y: 5, w: 124 }, { id: 'g', ic: 'about_ge', x: 64, y: 5, w: 124, off: true }],
   async run(a) {
     a.at(18); a.word('კატა', 'кот'); await a.wait(1100)
     await a.swapAt(3, 'ის', { choice: ['ის', 'ს'], why: { 'ს': `Как в «под столом»: ${g('ის')}` }, to: 'კატის', toRu: 'кота', hint: `О ком книга? Поменяй ${g('ა')} на ${g('ის')}` })
     a.word(ka('aboutCat'), 'о коте', 'aboutCat'); a.mood('cheer'); await a.wait(1400)
     a.split([{ t: 'კატის ', kind: 'mid', ru: 'кота' }, { t: 'შესახებ', kind: 'end', ru: 'о' }], 'о коте'); await a.wait(2200)
-    a.gone('c'); a.show('g'); a.word(ka('aboutGeorgia'), 'это книга о Грузии', 'aboutGeorgia'); await a.wait(1900)
+    a.gone('c'); a.show('g'); a.word(ka('aboutGe'), 'о Грузии', 'aboutGe'); await a.wait(1900)
     a.note(`${g('შესახებ')} — «о», «про». Стоит после слова.`); await a.wait(2800)
   },
 }
 // Урок 14: превратился — тот же хвостик ად.
 const EP_WOLF: EpisodeDef = {
-  title: 'Вечерняя сказка', props: [{ id: 'd', ic: 'j_driver', x: 66, y: 4, w: 62 }, { id: 'w', ic: 'wolf', x: 66, y: 4, w: 62, off: true }],
+  title: 'Вечерняя сказка', scene: 'yd-reel', props: [{ id: 'd', ic: 'j_driver', x: 64, y: 5, w: 124 }, { id: 'w', ic: 'wolf', x: 64, y: 5, w: 124, off: true }],
   async run(a) {
     a.at(18); a.word(ka('mdzgholad'), 'работает водителем', 'mdzgholad'); await a.wait(1500)
     a.split([{ t: 'მძღოლ', kind: 'mid', ru: 'водитель' }, { t: 'ად ', kind: 'end', ru: 'кем' }, { t: 'მუშაობს', kind: 'dim', ru: 'работает' }], 'работает водителем'); await a.wait(2000)
@@ -231,11 +231,11 @@ const JOB_RULES: ReviewRules = { ...SOFT, ru: { ...SOFT.ru, 'ექიმი': '
   words.forEach((w, i) => { const t = JOBS[w]; if (t) { out[i] = `<s>${w}</s> <ins>${t}</ins>`; fixes.push(`Кем работает — ${g(t)}`); topics.add('job') } })
 }] }
 export const WRITES: Record<string, WriteOpts> = {
-  cat: { topic: 'Где кот?', ask: 'catWhere', pics: ['p_car_under', 'ran_door'], min: 2,
-    need: [{ label: 'где: ქვეშ, თავზე или შორის', hasAny: ['ქვეშ', 'ქვეშაა', 'თავზე', 'შორის'] }, { label: 'куда побежал: с კენ', endsWith: ['კენ'] }],
+  cat: { topic: 'Где кот?', ask: { ka: ka('catWhere'), ru: 'куда ушёл кот?', a: 'catWhere' }, pics: ['p_car_under', 'ran_door'], min: 2,
+    need: [{ label: 'где: ქვეშ, თავზე', hasAny: ['ქვეშ', 'ქვეშაა', 'თავზე', 'შორის'] }, { label: 'куда: კენ', endsWith: ['კენ'] }],
     rules: { ...SOFT, sample: ['კატა მანქანის ქვეშაა', 'ის გაიქცა კარისკენ'] },
-    bank: ['კატა', 'მანქანის', 'მაგიდის', 'ქვეშაა', 'ის', 'გაიქცა', 'კარისკენ', 'სახლისკენ'] },
-  who: { topic: 'Кто твой сосед?', ask: 'whoIsHe', pics: ['j_teacher', 'j_driver'], min: 2,
+    bank: ['კატა', 'მანქანის', 'მაგიდის', 'ქვეშაა', 'ის', 'გაიქცა', 'კარისკენ', 'სახლისკენ'], fold: true },
+  who: { topic: 'Кто твой сосед?', ask: { ka: ka('whoIsHe'), ru: 'кто он?', a: 'whoIsHe' }, pics: ['j_teacher', 'j_driver'], min: 2,
     need: [{ label: 'есть მუშაობს', hasAny: ['მუშაობს'] }, { label: 'кем: с ად', endsWith: ['ად'] }],
     rules: { ...JOB_RULES, sample: ['ის მასწავლებელია', 'მასწავლებლად მუშაობს'] },
     bank: ['ის', 'მასწავლებელია', 'მასწავლებლად', 'ექიმად', 'მზარეულად', 'მძღოლად', 'მუშაობს'] },
@@ -244,7 +244,7 @@ export const WRITES: Record<string, WriteOpts> = {
 // Вечер во дворе: окна зажигаются одно за другим, соседи выходят — награда в конце каждой части
 const evening = (title: string, key: string, who: Who[]): Step => Object.assign((stage: HTMLElement, done: () => void) => {
   stage.replaceChildren(); kit.fill(stage)
-  const root = kit.$(`<div class="yd-party"><div class="round">${title}</div><div class="yd-host"></div><p class="yd-congrats">${b(key)} <small>${kit.cyr(ka(key))} — ${E(key).ru}</small></p></div>`)
+  const root = kit.$(`<div class="yd-party"><div class="round">${title}</div><div class="yd-host"></div><p class="yd-congrats">${b(key)}<small>${kit.cyr(ka(key))} — ${E(key).ru}</small></p></div>`)
   stage.append(root)
   const host = root.querySelector('.yd-host') as HTMLElement
   const M = mountYard(kit, host, { rows: 2, cols: 3, bare: true })
@@ -259,7 +259,7 @@ const evening = (title: string, key: string, who: Who[]): Step => Object.assign(
       el.classList.add('on', 'hi'); Y.light(i); Y.bloom(i); kit.tone(420 + i * 70, 0.12, 'triangle', 0.05)
     }
     kit.fx.win(); kit.confetti(); await Y.party(); await kit.wait(1500)
-    M.kill(); kit.unfill(stage); done()
+    M.kill(); host.style.height = `${host.offsetHeight}px`; kit.unfill(stage); done()
   })
 }, { mech: 'party' })
 
@@ -369,10 +369,10 @@ const PLAN: LessonFactory[] = [
   () => ({ act: 2, title: 'О ком говорят', sub: 'შესახებ', levels: [
     { review: true, name: 'Из «Вчера»: штампы', run: recall.pastYesterday.stamp() },
     { name: 'Мультик: книга на лавке', run: S.episode(EP_ABOUT) },
-    { name: 'Четыре фразы', run: S.learnRow(['aboutCat', 'aboutWhat', 'aboutGeorgia', 'aboutHer']) },
+    { name: 'Четыре фразы', run: S.learnRow(['aboutCat', 'aboutWhat', 'aboutGe', 'aboutHim']) },
     { name: 'Нино не расслышала', run: S.ninoStep(N_ABOUT, chat()) },
     { name: 'История «Кто разбил стекло?»', run: S.storyListen(STORY.glass, 4, STORY_QS.glass[4]!) },
-  ], end: { big: ka('aboutCat'), text: 'О ком, о чём — შესახებ после слова.', items: kit.items(['aboutCat', 'aboutWhat', 'aboutGeorgia', 'aboutHer']) } }),
+  ], end: { big: ka('aboutCat'), text: 'О ком, о чём — შესახებ после слова.', items: kit.items(['aboutCat', 'aboutWhat', 'aboutGe', 'aboutHim']) } }),
 
   () => ({ act: 2, title: 'Сказка про волка', sub: 'მგლად გადაიქცა', levels: [
     { review: true, name: 'Повторение', run: recall.random() },
@@ -393,7 +393,7 @@ const PLAN: LessonFactory[] = [
         { name: 'Последние прятки', run: hide({ rounds: [run(H.treeHouse, 'toTable', ['toTable', 'toDoor', 'toCar']), { say: 'trees', among: ['trees', 'treeUnder', 'chairs', 'doorOver'] }] }) },
         { name: 'Гирлянды', run: evening('Весь двор за столом', 'megobrebo', ['friend', 'giorgi', 'elene', 'kids', 'grandma', 'doctor']) },
       ],
-      qs: TALK_QS.map(q => ({ ...q, q: q.ru!, words: kit.shuffle([...q.words]) })),
+      ka: true, qs: TALK_QS.map(q => ({ ...q, words: kit.shuffle([...q.words]) })),
       rules: TALK_RULES,
       can: ['позову соседа, врача, бабушку — и вежливо, и по-свойски', 'скажу, кем человек работает', 'объясню, где кот и куда он побежал', 'скажу, кто это сделал: этот или тот', 'спрошу и расскажу, о ком речь'],
       again: ctx.again, bank: ctx.bank, final: true,
@@ -409,7 +409,11 @@ const ALSO: Record<string, string[]> = {
   'ის გაიქცა კარისკენ': ['ის კარისკენ გაიქცა', 'კარისკენ გაიქცა ის', 'გაიქცა კარისკენ'],
   'კატა მანქანის ქვეშაა': ['მანქანის ქვეშაა კატა'],
 }
-export const TALK_QS = talkQs(DATA.QUESTIONS, ALSO).map((q, i) => ({ ...q, ru: DATA.QUESTIONS[i]?.ru ?? q.ru }))
+// вопрос Нино звучит по-грузински, перевод — по нажатию; что отвечать, подсказывает строка в скобках. Просьбы без вопроса — по-русски
+export const TALK_QS = talkQs(DATA.QUESTIONS, ALSO).map((q, i) => {
+  const d = DATA.QUESTIONS[i], [, ask, note] = /^(.*?)(?: \((.*)\))?$/.exec(d.ru) ?? []
+  return d.ka ? { ...q, ru: undefined, q: ask, note: note ? note[0].toUpperCase() + note.slice(1) : undefined } : { ...q, ru: d.ru, q: d.ru }
+})
 const RULES: ReviewRules = {
   fix: {
     'ექიმი': ['ექიმო', `${g('ექიმი')} — о враче. Чтобы позвать — ${b('ekimo')}`, 'call'],

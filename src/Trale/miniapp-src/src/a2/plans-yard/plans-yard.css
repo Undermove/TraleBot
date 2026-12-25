@@ -46,7 +46,7 @@
 .md .yd-face { width: 46px; height: 48px; flex: none; border-radius: 12px; overflow: hidden; background: var(--gold-wash); }
 .md .yd-face svg { width: 100%; height: 100%; display: block; }
 .md .yd-order small { display: block; font-size: 12px; opacity: .72; } .md .yd-order > span > b { font-size: 16px; line-height: 1.15; }
-.md .yd-line { margin-left: auto; min-width: 40%; text-align: center; padding: 5px 6px; border-radius: 12px; border: 2px dashed var(--edge); min-height: 40px; display: flex; align-items: center; justify-content: center; font: 800 clamp(14px, 4.4vw, 18px)/1.1 var(--f-ka); white-space: pre-wrap; }
+.md .yd-line { margin-left: auto; min-width: 40%; flex: 0 1 auto; flex-wrap: wrap; text-align: center; padding: 5px 6px; border-radius: 12px; border: 2px dashed var(--edge); min-height: 40px; display: flex; align-items: center; justify-content: center; font: 800 clamp(14px, 4.4vw, 18px)/1.1 var(--f-ka); white-space: pre-wrap; }
 .md .yd-line i, .md .yd-say i { font-style: normal; } .md .yd-line .s2, .md .yd-say .s2 { color: var(--ruby); }
 .md .yd-pad { display: flex; flex-direction: column; gap: 9px; padding-bottom: 4px; }
 .md .yd-row { display: flex; justify-content: center; align-items: stretch; gap: 7px; }
@@ -128,3 +128,11 @@
   .md .yd-go { padding-inline: 10px; font-size: 14px; min-height: 44px; } .md .yd-thing { flex-basis: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { .md [class*="yd-"], .md .yd-cell .yd-in svg { animation: none !important; transition: none !important; } .md .yd-paw { opacity: 1; } .md .yd-ring { display: none; } }
+
+/* мультики идут во дворе, а не в комнате */
+.md .reel.yd-reel { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 360 210%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cpath fill=%22%23BFE3F5%22 d=%22M0 0h360v210H0z%22/%3E%3Cpath fill=%22%23F3D09A%22 d=%22M0 34h206v120H0z%22/%3E%3Cpath fill=%22%23C8402F%22 d=%22M0 14h198l18 24H0z%22/%3E%3Cg stroke=%22%232A1F18%22 stroke-width=%223%22 stroke-linejoin=%22round%22%3E%3Cpath fill=%22%232C7F8C%22 d=%22M24 82h38v72H24z%22/%3E%3Cpath fill=%22%23CDEBF7%22 d=%22M130 62h48v44h-48z%22/%3E%3Cpath fill=%22none%22 d=%22M154 62v44M130 84h48%22/%3E%3C/g%3E%3Cg opacity=%22.75%22%3E%3Cpath fill=%22%238A5A34%22 d=%22M250 100h10v54h-10zM326 104h10v50h-10z%22/%3E%3Ccircle cx=%22255%22 cy=%2282%22 r=%2232%22 fill=%22%235DA84A%22/%3E%3Ccircle cx=%22331%22 cy=%2286%22 r=%2230%22 fill=%22%234E9A3E%22/%3E%3C/g%3E%3Cpath fill=%22%23D9C79C%22 d=%22M0 152h360v58H0z%22/%3E%3Cpath stroke=%22%23BDA878%22 stroke-width=%223%22 stroke-linecap=%22round%22 d=%22M30 178h16M150 192h18M300 174h14M96 166h10%22/%3E%3C/svg%3E") 50% 100% / cover; }
+.md .reel.yd-reel .win { display: none; }
+.md .reel.yd-reel .prop svg { filter: drop-shadow(0 3px 0 rgb(42 31 24 / .22)); }
+.md .yd-congrats { line-height: 1.25; } .md .yd-congrats small { display: block; }
+/* узкий телефон: картинки к письму — столбиком, чтобы вопрос Нино встал в одну строку */
+@media (max-width: 340px) { .md.plans-yard .lk-w-pics { grid-template-columns: 1fr; } }

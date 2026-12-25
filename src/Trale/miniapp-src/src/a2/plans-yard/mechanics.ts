@@ -33,7 +33,7 @@ const clearGo = root => root.querySelectorAll('[data-go]').forEach(e => e.remove
 const go = el => el?.setAttribute('data-go', '1')
 // плитка с транскрипцией: нажатие или перетаскивание в строку
 const tile = (kit, w, small) => kit.$(`<button class="chip yd-tile" data-w="${w}"><b${/[ა-ჰ]/.test(w) ? ' lang="ka"' : ''}>${w || 'как есть'}</b><span class="tr">${small ?? (w ? kit.cyr(w) : 'без хвостика')}</span></button>`)
-const expose = (name, state) => { try { window.__scene = Object.assign(window.__scene ?? {}, { [name]: state, pose: () => JSON.stringify(state()), state }) } catch {} }
+const expose = (name, state) => { try { window.__scene = Object.assign(window.__scene ?? {}, { [name]: { state }, pose: () => JSON.stringify(state()), state }) } catch {} }
 
 /** Двор с балконами: холст грузится отдельным куском. */
 export function mountYard(kit, host, o = {}) {
@@ -197,7 +197,7 @@ export const callLevel: Mechanic<CallOpts> = (kit: Kit) => (stage, o, done) => {
       const card = $(`<div class="yd-reward"><b>Чай готов, все в сборе</b><small>Соседей: ${called.length} · серия ×${best}</small></div>`)
       host.append(row, card); kit.fx.win(); kit.confetti(); await Y.party(); await kit.wait(1300)
     } else await kit.wait(200)
-    MY.kill(); kit.unfill(stage); done()
+    MY.kill(); host.style.height = `${host.offsetHeight}px`; kit.unfill(stage); done()
   }
   MY.ready.then(m => {
     if (!m) return
@@ -375,7 +375,7 @@ export const hideLevel: Mechanic<HideOpts> = (kit: Kit) => (stage, o, done) => {
       host.append($(`<div class="yd-reward"><b>Кот сдаётся</b><small>Найдено: ${step} · серия ×${best}</small></div>`)); kit.fx.win(); kit.confetti(); await kit.wait(1700)
     } else await kit.wait(200)
     if (dead) return
-    kit.unfill(stage); done()
+    host.style.height = `${host.offsetHeight}px`; kit.unfill(stage); done()
   }
   scene().then(m => { if (dead || !host.isConnected) return; M = m; kit.later(() => { if (dead) return; draw(); ro.w = host.clientWidth; ro.h = host.clientHeight; ro.observe(host); round() }, 40); expose('hide', () => ({ i, step, phase, streak })) })
 }
@@ -490,7 +490,7 @@ export const thisThatLevel: Mechanic<CaseOpts> = (kit: Kit) => (stage, o, done) 
     if (i < total) return round()
     if (!lbl) { host.append($(`<div class="yd-reward"><b>Все дела раскрыты</b><small>Дел: ${total} · серия ×${best}</small></div>`)); kit.fx.win(); kit.confetti(); await kit.wait(1600) } else await kit.wait(200)
     if (dead) return
-    kit.unfill(stage); done()
+    host.style.height = `${host.offsetHeight}px`; kit.unfill(stage); done()
   }
   scene().then(m => { if (dead || !host.isConnected) return; M = m; kit.later(() => { if (dead) return; draw(); ro.observe(host); round() }, 40); expose('case', () => ({ i, streak })) })
 }
