@@ -332,7 +332,7 @@ const paywall = (page: Page) => page.getByRole('dialog', { name: 'Про-дос�
 const question = (page: Page) => page.getByTestId('paywall-question')
 
 async function openPaywall(page: Page) {
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('home-tab-course').click()
   await page.getByTestId('module-tile-adjectives').click()
   await expect(paywall(page).getByText('1 месяц')).toBeVisible()
@@ -387,7 +387,7 @@ test('when no question is due the paywall just closes', async ({ page }) => {
 
 test('«Написать автору» opens from the profile, sends the text and comes back to the profile', async ({ page }) => {
   const calls = await setup(page)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByRole('button', { name: 'Профиль' }).first().click()
   const entry = page.getByTestId('feedback-entry')
   await entry.scrollIntoViewIfNeeded()
@@ -725,7 +725,7 @@ test.describe('владелец', () => {
   const owner = { isOwner: true, isPro: true, hasAccess: true }
   const NEW = 'survey-2026-10-users-2'
   async function openAdmin(page: Page) {
-    await page.goto('/?playwright=1')
+    await page.goto('/?playwright=1&coursemap=0')
     await page.getByRole('button', { name: 'Профиль' }).first().click()
     await page.getByRole('button', { name: /Админка/ }).click()
     await expect(page.getByTestId('admin-tabs')).toBeVisible()
