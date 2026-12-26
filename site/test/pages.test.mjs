@@ -189,7 +189,7 @@ test('sitemap lists every indexable page exactly once, with lastmod', () => {
   const xml = readFileSync(join(out, 'sitemap.xml'), 'utf8')
   const urls = urlsFromSitemap(xml)
   assert.equal(new Set(urls).size, urls.length, 'duplicate URL in sitemap')
-  const pages = [...result.pages, ...result.learn].filter((p) => !p.draft)
+  const pages = [...result.pages, ...result.learn, ...result.en].filter((p) => !p.draft)
   for (const p of pages) {
     assert.ok(urls.includes(config.baseUrl + p.path), `${p.path} is missing from sitemap`)
     assert.match(p.updated, /^\d{4}-\d{2}-\d{2}$/, `${p.path} has no lastmod`)
@@ -199,7 +199,7 @@ test('sitemap lists every indexable page exactly once, with lastmod', () => {
 })
 
 test('internal links: none is broken; every page is one click from its hub and links to 3+ other pages; hubs are on every page', () => {
-  const paths = new Set(result.pages.map((p) => p.path))
+  const paths = new Set([...result.pages, ...result.en].map((p) => p.path))
   const hubs = result.pages.filter((p) => p.hub)
   assert.deepEqual(hubs.map((h) => h.path).sort(), ['/grammar/', '/kak-skazat/', '/perevodchik/', '/phrases/', '/verbs/', '/words/'])
   const hubLinks = new Map(hubs.map((hub) => [hub.section, new Set([...mainOf(html(hub.path)).matchAll(/href="(\/[^"#]*)"/g)].map((m) => m[1]))]))
