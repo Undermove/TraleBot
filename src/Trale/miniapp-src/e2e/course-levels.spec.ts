@@ -77,7 +77,7 @@ async function tap(page: Page, id: string) {
 
 async function openCourse(page: Page) {
   await setup(page)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('home-tab-course').click()
   await expect(page.getByTestId('course-levels')).toBeVisible()
 }
@@ -139,7 +139,7 @@ test('ранг виден в профиле и на «Сегодня»; новы
   me.progress.completedLessons = { 'alphabet-progressive': Array.from({ length: 31 }, (_, i) => i + 1) }
   await page.addInitScript(() => { try { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('course_rank_seen', 'nothing-yet'); sessionStorage.setItem('seeded', '1') } } catch { /* */ } })
   await setup(page)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await expect(page.getByTestId('rank-up')).toContainText('A1.1')
   if (process.env.COURSE_SHOTS) { await page.waitForTimeout(1700); await page.screenshot({ path: resolve(process.env.COURSE_SHOTS, 'rank-up.png') }) }
   await page.getByTestId('rank-up-next').click()
@@ -200,7 +200,7 @@ test('карточка «Рубеж A1» стоит на границе A1 → A
   me.progress.completedLessons = {}
   await setup(page)
   await page.route('**/api/miniapp/exam/a1', r => r.fulfill({ json: { dev: false, state: { code: 'A1', passedAtUtc: null, attemptsLeft: 2, attemptsPerDay: 2, nextAttemptAtUtc: '2026-12-11T00:00:00Z', mistakesAllowed: 4, tasks: 30, passXp: 200, last: null } } }))
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('home-tab-course').click()
   const card = page.getByTestId('exam-card-A1')
   await expect(card).toContainText('Рубеж A1')
@@ -233,7 +233,7 @@ test('рубеж сдан: «по рубежу» один раз на урове
   await tap(page, 'module-tile-my-day')
   await expect(page.getByTestId('lesson-btn-1')).toBeVisible()
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('dashboard-profile').click()
   await expect(page.getByTestId('profile-rank')).toContainText('A1 · Первые шаги')
   await expect(page.getByTestId('profile-rank')).toContainText('Следующий ранг A2.1 · Город')
@@ -256,7 +256,7 @@ test('«Город»: «По городу» и «Кафе и рынок» пер
   await expect(page.getByTestId('module-skills')).toContainText('Ты научишься')
   await shot(page, 'z-city-food-header')
   await expect(page.getByTestId('module-part-1')).toContainText('Кафе')
-  await page.goto('/?playwright=1&moduleId=conditionals')
+  await page.goto('/?playwright=1&coursemap=0&moduleId=conditionals')
   await expect(page.getByTestId('lesson-btn-1')).toBeVisible()
 })
 
@@ -323,7 +323,7 @@ test('все ступени A1 пройдены уроками: праздник
   await seedSeen(page, 'A1.2')
   await setup(page)
   await page.route('**/api/miniapp/exam/a1', r => r.fulfill({ json: { dev: false, state: { code: 'A1', passedAtUtc: null, attemptsLeft: 2, attemptsPerDay: 2, nextAttemptAtUtc: '2026-12-11T00:00:00Z', mistakesAllowed: 4, tasks: 30, passXp: 200, last: null } } }))
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   const party = page.getByTestId('rank-up')
   await expect(party).toContainText('Ты на A1.3 · Мой день')
   await expect(party).toContainText('Сдай рубеж A1, и уровень твой')
@@ -334,7 +334,7 @@ test('все ступени A1 пройдены уроками: праздник
   await page.getByTestId('rank-up-exam').click()
   await expect(page.getByTestId('exam-start')).toBeVisible()
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await expect(page.getByTestId('rank-up')).toHaveCount(0)
   await page.getByTestId('dashboard-profile').click()
   await expect(page.getByTestId('profile-rank')).toContainText('A1.3 · Мой день')
@@ -348,7 +348,7 @@ test('уровень получен рубежом: второго праздн�
   me.progress.passedExams = { A1: '2026-12-10T10:00:00Z' }
   await seedSeen(page, 'A1.1')
   await setup(page)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('home-tab-course').click()
   await expect(page.getByTestId('course-levels')).toBeVisible()
   await expect(page.getByTestId('level-a1')).toContainText('уровень пройден')

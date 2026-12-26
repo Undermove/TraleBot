@@ -70,8 +70,6 @@ export interface MeResponse {
   trialDaysLeft?: number
   shouldShowReferralExtensionCta?: boolean
   isOwner?: boolean
-  /** Владелец включил этому человеку новую карту на вкладке «Курс» (карточка человека в админке). */
-  courseMap?: boolean
   telegramId?: number
   hasAccess?: boolean
   subscriptionPlan?: string | null
@@ -342,11 +340,6 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ plan })
     }),
-  adminSetCourseMap: (telegramId: number, on: boolean) =>
-    request<{ ok: boolean; on: boolean }>(`/api/admin/users/${telegramId}/course-map`, {
-      method: 'PUT',
-      body: JSON.stringify({ on })
-    }),
   adminRevokePro: (telegramId: number) =>
     request<{ ok: boolean }>(`/api/admin/users/${telegramId}/revoke-pro`, {
       method: 'POST'
@@ -486,8 +479,6 @@ export interface AdminUserDetail {
   access?: string
   accessUntilUtc?: string | null
   notificationsEnabled?: boolean
-  /** Владелец включил человеку новую карту курса. */
-  courseMapEnabled?: boolean
   lastStudiedAtUtc?: string | null
   lessonsCompleted?: number
   quizzesStarted?: number

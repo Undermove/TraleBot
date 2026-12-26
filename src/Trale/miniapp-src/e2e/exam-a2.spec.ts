@@ -227,7 +227,7 @@ async function playPart(page: Page, part: string, wrong: number, each?: (t: any,
 }
 
 async function openExam(page: Page, query = '') {
-  await page.goto(`/?playwright=1${query}`)
+  await page.goto(`/?playwright=1&coursemap=0${query}`)
   await page.getByTestId('home-tab-course').click()
   await page.getByTestId('exam-card-A2').click()
   await expect(page.getByTestId('exam-intro')).toBeVisible()
@@ -262,7 +262,7 @@ test('сдача: карточка в «Курсе» → четыре части
   test.setTimeout(240_000)
   test.skip(process.env.VITE_COURSE_LAB === '1', 'в сборке стенда карта включена владельцу сразу')
   const srv = await setup(page)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('home-tab-course').click()
   const card = page.getByTestId('exam-card-A2')
   await expect(card).toContainText('Рубеж A2')

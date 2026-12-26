@@ -3,8 +3,6 @@ import AdminPage, { phaseOf, type AdminPhase } from '../components/admin/AdminPa
 import { api, adminSections, type AdminJobsDto } from '../api'
 import { adminBack } from '../admin/adminNav'
 import type { Screen } from '../types'
-import { courseMapToggle, setCourseMapToggle } from '../coursemap/flag'
-import Switch from '../components/admin/Switch'
 
 // «Система» — служебное: фоновые задачи, тестовые пуши самому себе и старая разовая рассылка по сегменту. Ничего здесь не уходит людям без отдельного подтверждения.
 
@@ -19,7 +17,6 @@ export default function AdminSystemScreen({ navigate }: Props) {
   const [jobs, setJobs] = useState<AdminJobsDto | null>(null)
   const [pushBusy, setPushBusy] = useState(false)
   const [pushMsg, setPushMsg] = useState<string | null>(null)
-  const [courseMap, setCourseMap] = useState(() => courseMapToggle())
 
   const load = () => {
     setPhase('loading')
@@ -46,20 +43,6 @@ export default function AdminSystemScreen({ navigate }: Props) {
     <AdminPage title="Система" section="админка · ещё" onBack={() => navigate(adminBack())} phase={phase} onRetry={load} testId="admin-system">
       {jobs && (
         <>
-          <div className="mn-eyebrow mb-2">Новое — тебе</div>
-          <div className="jewel-tile px-4 py-3 mb-5" data-testid="system-course-map">
-            <div className="relative z-[1] flex items-center gap-3">
-              <div className="flex-1 min-w-0">
-                <div className="font-sans text-[15px] font-extrabold text-jewelInk leading-tight">Карта на вкладке «Курс»</div>
-                <div className="font-sans text-[12px] text-jewelInk-mid mt-0.5">
-                  Путешествие по Грузии вместо списка модулей. Тебе — по этому тумблеру и только в этом браузере. Другим людям карту включают в их карточке (Люди → человек).
-                </div>
-              </div>
-              <Switch on={courseMap} label="Карта на вкладке «Курс»" testId="system-course-map-toggle"
-                onChange={on => { setCourseMapToggle(on); setCourseMap(on) }} />
-            </div>
-          </div>
-
           <div className="mn-eyebrow mb-2">Фоновые задачи</div>
           <div className="jewel-tile px-4 py-3 mb-5" data-testid="system-jobs">
             <div className="relative z-[1] font-sans text-[13px] text-jewelInk tabular-nums leading-relaxed">

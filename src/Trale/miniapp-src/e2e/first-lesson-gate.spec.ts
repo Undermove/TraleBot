@@ -98,7 +98,7 @@ async function setupApi(page: any, me: typeof freshMe) {
 
 test('fresh user (0 XP) lands on the welcome lesson, not the hub', async ({ page }) => {
   await setupApi(page, freshMe)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
 
   // The game-form intro is shown...
   await expect(page.getByTestId('welcome-screen')).toBeVisible()
@@ -120,7 +120,7 @@ async function finishWelcome(page: any) {
     recorded.push(route.request().postDataJSON())
     return route.fulfill({ json: { xpEarned: 15, progress: afterWelcome } })
   })
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await playWelcome(page)
   return recorded
 }
@@ -178,7 +178,7 @@ test('the hub with all lessons stays one tap away from the win screen', async ({
 
 test('returning user with XP lands on the dashboard hub', async ({ page }) => {
   await setupApi(page, returningMe)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
 
   // The hub is shown, the module grid is one tab away...
   await expect(page.getByTestId('dashboard-today')).toBeVisible()
@@ -199,7 +199,7 @@ test('the whole first minute plays on a 320px phone and every step is tracked', 
   await page.route('**/api/miniapp/progress/lesson-complete', (route: any) =>
     route.fulfill({ json: { xpEarned: 15, progress: afterWelcome } }))
   await page.addInitScript(() => { (window as any).__lessonEventsOn = true })
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   const dir = process.env.SHOTS_DIR
   let n = 50
   await playWelcome(page, async (name) => {

@@ -99,7 +99,7 @@ async function setup(page: Page, followUp: object | null): Promise<Calls> {
 }
 
 async function answer(page: Page, option: string) {
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('home-tab-course').click()
   await page.getByTestId('module-tile-adjectives').click()
   await expect(page.getByRole('dialog', { name: 'Про-доступ' }).getByText('1 месяц')).toBeVisible()
@@ -229,7 +229,7 @@ for (const viewport of [{ width: 390, height: 700 }, { width: 320, height: 600 }
 
 test('the reminder button opens the paywall and is counted as opened', async ({ page }) => {
   const calls = await setup(page, null)
-  await page.goto('/?paywall=1&src=push_paywall_reminder&playwright=1')
+  await page.goto('/?paywall=1&src=push_paywall_reminder&playwright=1&coursemap=0')
   await expect(page.getByRole('dialog', { name: 'Про-доступ' }).getByText('1 месяц')).toBeVisible()
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide')))
   await expect.poll(() => calls.events.some((e) => e.event === 'paywall_followup' && e.target === 'reminder_opened')).toBe(true)
@@ -237,7 +237,7 @@ test('the reminder button opens the paywall and is counted as opened', async ({ 
 
 test('the button of the «даю скидку» message turns the discount on and opens the plans with it', async ({ page }) => {
   const calls = await setup(page, null)
-  await page.goto('/?paywall=1&src=push_paywall_discount&offer=discount&playwright=1')
+  await page.goto('/?paywall=1&src=push_paywall_discount&offer=discount&playwright=1&coursemap=0')
   const paywall = page.getByRole('dialog', { name: 'Про-доступ' })
   await expect(paywall.getByTestId('paywall-discount')).toContainText(/Скидка 30% для тебя — ещё 47:59:\d\d/)
   await expect(paywall.getByRole('button', { name: /Купить за 839 ⭐/ })).toBeVisible()
@@ -247,7 +247,7 @@ test('the button of the «даю скидку» message turns the discount on an
 
 test('the last-call button opens the plans without asking for a second discount', async ({ page }) => {
   const calls = await setup(page, null)
-  await page.goto('/?paywall=1&src=push_paywall_discount_last&playwright=1')
+  await page.goto('/?paywall=1&src=push_paywall_discount_last&playwright=1&coursemap=0')
   await expect(page.getByRole('dialog', { name: 'Про-доступ' }).getByText('1 месяц')).toBeVisible()
   expect(calls.claims).toBe(0)
 })
