@@ -11,7 +11,9 @@ import { layout, form } from '../en-layout.mjs'
 import { loadAlphabet, LETTERS, LATIN, latin, asomtavruli, nuskhuri } from '../data/alphabet.mjs'
 import { SOUNDS, MEANING, READING, CONFUSED } from '../../data/en/alphabet.mjs'
 import { LANGUAGES } from '../../data/learn.mjs'
+import './georgian-layout.js'
 
+const G = globalThis.GeoLayout
 const here = dirname(fileURLToPath(import.meta.url))
 const GEORGIAN = LANGUAGES.find((l) => l.key === 'georgian')
 const WAITLIST_TEXT = 'TraleBot takes you from the first letter to B2 in short daily games. The course is in Russian for now. Leave your email, and we will write to you once, when the English version opens.'
@@ -67,6 +69,21 @@ table.old{min-width:0}
 .conv .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .conv .chips button{min-height:44px;padding:6px 14px;border:1.5px solid var(--edge);border-radius:999px;background:var(--tile);font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
 .start-link{margin:4px 0 24px}
+.kb textarea{display:block;width:100%;min-height:120px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:24px;line-height:1.4;resize:vertical}
+.kb label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.kb .now{display:flex;align-items:center;gap:14px;min-height:64px;margin:8px 0;font-size:15px;line-height:1.35;color:var(--ink-mid)}
+.kb .now b{min-width:44px;font-size:42px;line-height:1;text-align:center;color:var(--ink)}
+.kb .r{display:flex;justify-content:center;gap:4px;margin-bottom:5px}
+.kb .r button{position:relative;flex:1 1 0;min-width:0;max-width:56px;height:50px;padding:0;border:1.5px solid var(--ink);border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:21px;font-weight:700;line-height:1;cursor:pointer}
+.kb .r button.wide{flex-grow:1.7;max-width:96px;font-size:14px}
+.kb .r button.space{flex-grow:6;max-width:300px;font-size:14px}
+.kb .r button.hit{background:var(--gold)}
+.kb .r button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.kb .r small,.kb .r i{position:absolute;top:3px;font-size:10px;font-style:normal;font-weight:600;color:var(--ink-hint)}
+.kb .r small{left:4px}
+.kb .r i{right:3px;font-size:12px;color:var(--navy)}
+.kb #kb-copy{width:100%;margin-top:8px;font-family:inherit;cursor:pointer}
+@media (max-width:640px){.kb{padding:14px 10px}.kb .r{gap:3px}.kb .r small{display:none}.kb .r i{top:3px;right:0;left:0;font-size:11px}.kb .r button{font-size:19px}.kb .r button.wide,.kb .r button.space{font-size:12px}.kb .r button[data-k] span{position:relative;top:6px}}
 @media (max-width:640px){.abc td:nth-child(2){width:36%}.top-nav{gap:16px}}
 `
 
@@ -96,6 +113,22 @@ const TRAINER = `<section class="game" id="trainer" aria-label="Alphabet trainer
 
 const CONVERTER = `<div class="game conv js-only"><label for="conv-in">Georgian text</label><textarea id="conv-in" lang="ka" maxlength="2000" spellcheck="false">საქართველო</textarea><output id="conv-out" for="conv-in" aria-live="polite">sakartvelo</output><div class="chips">${['გამარჯობა', 'მადლობა', 'ხაჭაპური', 'ღვინო'].map((w) => `<button type="button" lang="ka">${w}</button>`).join('')}</div></div>
 <noscript><p>The converter needs JavaScript. Use the table of letters above instead.</p></noscript>`
+
+const key = (k) => `<button type="button" data-k="${k}"><span lang="ka">${G.KEYS[k]}</span><small aria-hidden="true">${k}</small>${G.KEYS[k.toUpperCase()] ? `<i aria-hidden="true" lang="ka">${G.KEYS[k.toUpperCase()]}</i>` : ''}</button>`
+const KEYBOARD = `<section class="game kb js-only" aria-label="Georgian keyboard"><label for="kb-pad">Type here</label><textarea id="kb-pad" lang="ka" maxlength="5000" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="gamarjoba"></textarea>
+<div class="now"><b id="kb-big" lang="ka">ა</b><span id="kb-about">Type gamarjoba and get გამარჯობა, “hello”.</span></div>
+<div id="kb-keys">${G.ROWS.map((r, i) => `<div class="r">${i === 2 ? '<button type="button" class="wide" id="kb-shift" aria-pressed="false">Shift</button>' : ''}${[...r].map(key).join('')}${i === 2 ? '<button type="button" class="wide" data-act="back" aria-label="Delete">Del</button>' : ''}</div>`).join('')}<div class="r"><button type="button" class="space" data-act="space">Space</button></div></div>
+<button type="button" class="tg-btn" id="kb-copy">Copy text</button></section>
+<noscript><p>The keyboard needs JavaScript. The table below works without it.</p></noscript>`
+
+function keysTable() {
+  const rows = LETTERS.map((l) => `<tr><td>${ka(l)}</td><td>${esc(LATIN[l])}</td><td>${G.waysTo(l).map((w) => `<b>${esc(w)}</b>`).join(' or ')}</td></tr>`).join('')
+  return `<details><summary>See the key for each of the 33 letters</summary><div class="in"><div class="table-wrap"><table class="old"><thead><tr><th>Letter</th><th>Sound</th><th>Keys</th></tr></thead><tbody>${rows}</tbody></table></div></div></details>`
+}
+
+const inline = (file) => readFileSync(join(here, file), 'utf8')
+/** The extension's links carry ?src=ext_…: the waitlist should know the person came from there. */
+const FROM_EXTENSION = `;(function () { if (typeof location === 'undefined') return; var m = /[?&]src=(ext_[a-z]+)(&|$)/.exec(location.search), f = document.querySelector('#join [name=src]'); if (m && f) f.value = m[1] })()`
 
 /** What the trainer's script needs, and the outlines with strokes in a file of their own: 45 KB that load after the page. */
 function trainerAssets(alphabet) {
@@ -131,6 +164,8 @@ export function englishPages(config, { contentDir, repoRoot, renderMarkdown }) {
     letters: () => `<div id="letters">${letterTable(alphabet)}</div>`,
     scripts: scriptsTable,
     converter: () => CONVERTER,
+    keyboard: () => KEYBOARD,
+    'keys-table': keysTable,
     'alphabet-button': () => '<p><a class="tg-btn" href="/en/georgian-alphabet/">Learn the 33 letters</a></p>'
   }
   const card = (p) => ({ path: p.path, title: p.card || p.h1 || p.title, description: p.description })
@@ -141,7 +176,8 @@ export function englishPages(config, { contentDir, repoRoot, renderMarkdown }) {
       used.add(name)
       return widgets[name]()
     })
-    const assets = used.has('trainer') ? trainerAssets(alphabet) : {}
+    const assets = used.has('trainer') ? trainerAssets(alphabet) : used.has('keyboard') ? { script: inline('georgian-layout.js') + inline('keyboard.client.js') } : {}
+    if (assets.script) assets.script += '\n' + FROM_EXTENSION
     const alternates = p.translates ? [{ lang: 'ru', path: p.translates }, { lang: 'en', path: p.path }] : undefined
     const others = all.filter((o) => o !== p && !o.hub).sort((a, b) => (a.order ?? 1000) - (b.order ?? 1000)).map(card)
     const cards = [...others, ...(p.hub ? [{ path: '/learn/georgian/', title: 'The TraleBot course', description: 'Short daily games, from the first letter to B2. In Russian today; join the waitlist for English.' }] : [])]

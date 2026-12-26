@@ -71,7 +71,7 @@ export function layout({ config, title, description, path, robots, body, jsonLd,
 ${body}
       </main>
       <footer class="bottom">
-        <nav><a href="/en/">Learn Georgian</a><a href="/en/georgian-alphabet/">Georgian alphabet</a><a href="/en/duolingo-georgian/">Duolingo and Georgian</a><a href="/learn/">All languages</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+        <nav><a href="/en/">Learn Georgian</a><a href="/en/georgian-alphabet/">Georgian alphabet</a><a href="/en/georgian-keyboard/">Georgian keyboard</a><a href="/en/duolingo-georgian/">Duolingo and Georgian</a><a href="/learn/">All languages</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
         <div>© ${new Date().getUTCFullYear()} TraleBot · language courses in short daily sessions</div>
       </footer>
     </div>${script ? `\n    <script>${script}</script>` : ''}
