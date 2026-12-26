@@ -8,8 +8,8 @@
 | `/verbs/`, `/verbs/<slug>/` | `src/Trale/Verbs/verbs.json` — по странице на глагол + список | 178 + 1 |
 | `/grammar/` | `content/grammar/*.md` (тексты) + пять таблиц из каталога глаголов (`lib/pages/grammar.mjs`) | 8 + 1 |
 | `/phrases/` | теория уроков (`MiniAppContentProvider.cs`) и словари уроков (`Lessons/**/questions*.json`) | 7 + 1 |
-| `/words/` | то же | 5 + 1 |
-| `/kak-skazat/`, `/kak-skazat/<slug>/` | `data/say.mjs` — фраза по-русски; грузинское находится в теории и словарях уроков (`lib/pages/say.mjs`). Нет фразы в уроках — нет страницы | 16 + 1 |
+| `/words/` | то же; `/words/chto-znachit/` — обратная таблица «как слышится → перевод» и истории слов из `treasures.json` | 6 + 1 |
+| `/kak-skazat/`, `/kak-skazat/<slug>/` | `data/say.mjs` — фраза по-русски; грузинское находится в теории и словарях уроков (`lib/pages/say.mjs`). Нет фразы в уроках — нет страницы. Чего нет в уроках, берём из `Lessons/Treasures/treasures.json` и `data/open-phrases.json` (там у каждой фразы адрес открытого источника). Запись звука — обычный `<audio>`, без скрипта | 28 + 1 |
 | `/perevodchik/` | «Русско-грузинский переводчик русскими буквами»: поиск по разговорнику из данных продукта (`lib/data/dictionary.mjs` → `slovar.json` рядом со страницей), грузинский текст → русскими буквами по таблице мини-аппа, кнопка в бота. Тексты и выбор фраз — `data/translator.mjs`, вёрстка — `lib/pages/translator.mjs`, скрипт — `lib/pages/translator.client.js` | 1 |
 | `/learn/`, `/learn/<язык>/` | `data/learn.mjs` — английские страницы с формой вейт-листа (`lib/pages/learn.mjs`, свой каркас без русской навигации); форма уходит обычным POST на `/waitlist` | 5 + 1 + «спасибо» |
 | `/en/`, `/en/<путь>/` | `content-en/**/*.md` — английские страницы (`lib/pages/en.mjs`, каркас и форма вейт-листа в `lib/en-layout.mjs`). На `/en/georgian-keyboard/` — онлайн-клавиатура (`lib/pages/keyboard.client.js`, раскладка `georgian-layout.js` общая с расширением Chrome) и политика расширения `#privacy`, на неё ссылается Chrome Web Store: адрес не менять. На `/en/georgian-alphabet/` есть тренажёр 33 букв и перевод букв в латиницу (`lib/pages/alphabet.client.js`) | 2 + 1 |

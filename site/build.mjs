@@ -38,12 +38,12 @@ import { SECTIONS, referenceDefs } from './data/reference.mjs'
 import { learnPages } from './lib/pages/learn.mjs'
 import { sayPage } from './lib/pages/say.mjs'
 import { SAY_SECTION, SAY } from './data/say.mjs'
-import { loadDictionary } from './lib/data/dictionary.mjs'
+import { loadDictionary, bareKa } from './lib/data/dictionary.mjs'
 import { translatorPage } from './lib/pages/translator.mjs'
 import { englishPages } from './lib/pages/en.mjs'
 
 /** Every Georgian–Russian pair of the lessons, in source order: theory lists, theory examples, lexicons. */
-function phrasePool(theory, lexicons) {
+function phrasePool(theory, lexicons, extra = []) {
   const pool = []
   for (const m of Object.values(theory))
     for (const l of m.lessons)
@@ -52,6 +52,8 @@ function phrasePool(theory, lexicons) {
         else if (b.type === 'example') pool.push({ kind: 'example', ka: b.ka.replace(/^—\s*/, ''), ru: b.ru.replace(/^—\s*/, '') })
       }
   for (const items of lexicons.values()) for (const i of items) pool.push({ kind: 'lexicon', ka: i.ka, ru: i.ru })
+  // greeting cards and word stories of the mini-app, then phrases from open sources: last, so the lessons win
+  for (const i of extra) pool.push({ kind: 'list', ka: i.ka, ru: i.ru })
   return pool
 }
 
@@ -311,27 +313,30 @@ function generatedPages(config, repoRoot, grammarSection) {
   const verbPages = verbs.map((v) => verbPage(v, { verbs, byLemma, config, updated }))
   const verbsHub = verbsIndex({ verbs, config, updated, extraLinks: grammar.map((p) => ({ path: p.path, label: p.card.toLowerCase() })) })
 
-  const defs = referenceDefs(makeSelectors({ theory, lexicons }), link)
+  const treasures = JSON.parse(readFileSync(join(repoRoot, DATA_FILES.lessons, 'Treasures/treasures.json'), 'utf8'))
+  const open = JSON.parse(readFileSync(join(here, 'data/open-phrases.json'), 'utf8'))
+  const pool = phrasePool(theory, lexicons, [...treasures.cards, ...treasures.words, ...open.phrases])
+  const dictionary = loadDictionary(repoRoot, DATA_FILES, { theory, verbs })
+  const audioByKa = new Map(dictionary.entries.filter((e) => e.audio).map((e) => [bareKa(e.ka), e.audio]))
+  const defs = referenceDefs(makeSelectors({ theory, lexicons, pool, stories: treasures.words }), link)
   const refPages = defs.map((d) => referencePage(d, { sectionTitle: SECTIONS[d.section].label, updated }))
   const refHubs = Object.entries(SECTIONS).map(([name, s]) =>
     hubPage({ name, path: `/${name}/`, updated, ...s }, refPages.filter((p) => p.section === name))
   )
 
   // «Как сказать …»: one phrase per page, found in the same lesson data by its Russian.
-  const pool = phrasePool(theory, lexicons)
   const sayPath = (slug) => `/${SAY_SECTION.name}/${slug}/`
   const bySlug = new Map(SAY.map((d) => [d.slug, { path: sayPath(d.slug), phrase: d.phrase }]))
   const sayPages = SAY.map((d) => {
     const topic = refPages.find((p) => p.path === d.topic)
     if (!topic) throw new Error(`say: ${d.slug} points to ${d.topic}, which is not a phrasebook page`)
-    return sayPage({ ...d, topicTitle: topic.card }, { pool, section: SAY_SECTION, bySlug, updated })
+    return sayPage({ ...d, topicTitle: topic.card }, { pool, section: SAY_SECTION, bySlug, updated: SAY_SECTION.updated, audioOf: (s) => audioByKa.get(bareKa(s)) || '' })
   })
-  const sayHub = hubPage({ ...SAY_SECTION, path: `/${SAY_SECTION.name}/`, updated }, sayPages)
+  const sayHub = hubPage({ ...SAY_SECTION, path: `/${SAY_SECTION.name}/` }, sayPages)
   refPages.push(...sayPages)
   refHubs.push(sayHub)
 
   // The phrasebook search and the transcriber: one page over every pair the product has.
-  const dictionary = loadDictionary(repoRoot, DATA_FILES, { theory, verbs })
   const translator = translatorPage(dictionary, { config, verbs })
 
   return { verbs, grammar, verbPages, verbsHub, refPages, refHubs, translator, dictionary }

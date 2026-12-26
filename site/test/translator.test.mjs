@@ -159,6 +159,11 @@ test('script: transcribes by the mini-app table and finds phrases; calls no API'
   // one row per Georgian string, and nothing for nonsense
   const many = t.search(entries, 'хочу', 0)
   assert.equal(new Set(many.map((e) => e.bka)).size, many.length)
+  // Georgian words typed in Russian letters, the way they are heard
+  for (const [heard, ru] of [['мадлоба', 'спасибо'], ['диди мадлоба', 'большое спасибо'], ['гамарджоба', 'здравствуй'], ['бодиши', 'извините'], ['карги', 'хорош'], ['рогор хар', 'как дела'], ['миквархар', 'люб']])
+    assert.ok(t.search(entries, heard, 5).some((e) => normRu(e.ru).includes(ru)), `${heard}: ${t.search(entries, heard, 5).map((e) => e.ru)}`)
+  // a Russian word still wins over a Georgian one that sounds the same
+  assert.equal(normRu(t.search(entries, 'мама', 5)[0].ru), 'мама')
   assert.equal(t.search(entries, 'синхрофазотрон', 0).length, 0)
   assert.equal(t.search(entries, '   ', 0).length, 0)
 })
