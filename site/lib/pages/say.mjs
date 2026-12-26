@@ -10,6 +10,7 @@ const norm = (s) => s.toLowerCase().replace(/\s*\([^()]+ — .*$/, '').replace(/
 const plainRu = (s) => s.replace(/\s*\([^()]+ — .*$/, '').replace(/^[—\s]+/, '').trim()
 const bare = (s) => s.replace(/[—.!?,…«»"]/g, ' ').replace(/\s+/g, ' ').trim()
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
+const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1)
 
 /** Pairs that name a phrase: list items and lexicon entries (not example sentences). */
 function findPair(pool, ru) {
@@ -24,7 +25,10 @@ function letters(text) {
   return out
 }
 
-export function sayPage(def, { pool, section, bySlug, updated }) {
+/** The reading the way people type it into a search box: «к’арги» → «карги», «микъварс» → «микварс». */
+export const typed = (s) => cyr(s).replace(/[’'ъ]/g, '').replace(/э/g, 'е').replace(/гх/g, 'г').replace(/[«»"„“.!?…]/g, '').trim()
+
+export function sayPage(def, { pool, section, bySlug, updated, audioOf = () => '' }) {
   const main = findPair(pool, def.main[0])
   if (!main) throw new Error(`say: «${def.main[0]}» (${def.slug}) is not in the lessons`)
   const extra = (def.extra || []).map((ru) => findPair(pool, ru) || (() => { throw new Error(`say: «${ru}» (${def.slug}) is not in the lessons`) })())
@@ -50,9 +54,10 @@ export function sayPage(def, { pool, section, bySlug, updated }) {
   const phrase = cap(def.phrase)
   const both = def.alt ? `${phrase} и ${def.alt}` : phrase
   const reading = head.map((x) => `${x.ka} (${cyr(x.ka)})`).join(', ')
+  const heroRu = (x) => x.ru.replace(/\s*\([^()]*\)\s*$/, '')
 
   const hero = head
-    .map((x) => `<div class="say-hero"><p class="say-ru">${esc(cap(plainRu(x.ru)))}</p><p class="say-ka">${ka(x.ka, 'f')}</p><p class="say-tr">${esc(cyr(x.ka))}</p></div>`)
+    .map((x) => `<div class="say-hero"><p class="say-ru">${esc(cap(plainRu(x.ru)))}</p><p class="say-ka">${ka(x.ka, 'f')}</p><p class="say-tr">${esc(cyr(x.ka))}</p>${audioOf(x.ka) ? `<audio controls preload="none" src="${esc(audioOf(x.ka))}" aria-label="${esc(`Послушать: ${heroRu(x)}`)}"></audio>` : ''}</div>`)
     .join('')
   const letterRows = letters(head.map((x) => x.ka).join(' '))
     .map((c) => `<li>${ka(c)} <span class="tr">${esc(cyr(c))}</span></li>`)
@@ -66,10 +71,12 @@ export function sayPage(def, { pool, section, bySlug, updated }) {
   const relatedLinks = def.related.map((s) => bySlug.get(s)).filter(Boolean)
   const parts = [
     hero,
+    def.note ? `<p>${def.note}</p>` : '',
     `<h2 id="letters">Как читать по буквам</h2><p>Грузинское письмо читается так, как пишется: каждая буква — один звук.</p><ul class="letters">${letterRows}</ul>`,
     also.length ? `<h2 id="more">Ещё варианты</h2>${table(also)}` : '',
     reply.length ? `<h2 id="reply">Что ответят</h2>${table(reply)}` : '',
     examples.length ? `<h2 id="examples">Как это звучит в разговоре</h2>${dialogue(examples)}` : '',
+    `<h2 id="meaning">Перевод с грузинского на русский</h2><ul>${[...head, ...also.filter((x) => bare(x.ka).split(' ').length < 4)].map((x) => `<li>«${esc(typed(x.ka))}» (${ka(x.ka)}) — ${esc(lower(plainRu(heroRu(x))))}</li>`).join('')}</ul>`,
     `<h2 id="next">Похожие фразы</h2><p>${relatedLinks.map((r) => `<a href="${r.path}">${esc(cap(r.phrase))}</a>`).join(' · ')}. Все фразы этой темы — в разговорнике: <a href="${def.topic}">${esc(def.topicTitle)}</a>.</p>`
   ]
 
@@ -78,16 +85,16 @@ export function sayPage(def, { pool, section, bySlug, updated }) {
     section: section.name,
     slug: def.slug,
     path,
-    title: `${both} по-грузински: ${reading} — как сказать и прочитать`,
+    title: `${both} по-грузински: ${head.map((x) => `${typed(x.ka)} (${x.ka})`).join(', ')} — перевод и произношение`,
     h1: `Как сказать «${def.phrase}» по-грузински`,
     card: phrase,
-    description: `Как по-грузински «${def.phrase}»: ${reading}. Чтение русскими буквами, разбор по буквам${also.length ? ', другие варианты' : ''}${examples.length ? ' и примеры из разговора' : ''}.`,
+    description: `Как по-грузински «${def.phrase}»: ${reading}. ${head.some((x) => audioOf(x.ka)) ? 'Озвучка, чтение' : 'Чтение'} русскими буквами, разбор по буквам${also.length ? ', другие варианты' : ''}${examples.length ? ' и примеры из разговора' : ''}.`,
     body: `<article>
 <div class="eyebrow">${esc(section.label)}</div>
 <h1>Как сказать «${esc(def.phrase)}» по-грузински</h1>
-<p class="lead">${esc(cap(def.phrase))} по-грузински — ${ka(main.ka)}, читается «${esc(cyr(main.ka))}».</p>
+<p class="lead">${esc(cap(def.phrase))} по-грузински — ${head.map((x) => `${ka(x.ka)}, читается «${esc(cyr(x.ka))}»`).join('; ')}.</p>
 ${parts.filter(Boolean).join('\n')}
-<p class="sources">Фразы — из уроков TraleBot. Вторая строка — как читать русскими буквами; знак ’ после буквы — резкий звук без выдоха, подробнее в <a href="/grammar/alphabet/">алфавите</a>.</p>
+<p class="sources">${def.source ? `Источник фразы — <a href="${def.source}" rel="nofollow noopener">Викисловарь</a>, остальное — из уроков TraleBot.` : 'Фразы — из уроков TraleBot.'} Вторая строка — как читать русскими буквами; знак ’ после буквы — резкий звук без выдоха, подробнее в <a href="/grammar/alphabet/">алфавите</a>.</p>
 </article>`,
     count: head.length + also.length + reply.length + examples.length,
     crumbs: [{ title: 'Главная', path: '/' }, { title: section.label, path: `/${section.name}/` }, { title: phrase, path }],

@@ -7,7 +7,8 @@
 //   2. lesson theory — MiniAppContentProvider.cs: List("ka — ru") items and Example("ka", "ru") sentences
 //   3. lesson lexicons — Lessons/**/questions*.json: {lemma, ru} objects and "ka — ru" strings
 //   4. site/data/phrasebook-kept.json — pairs and recordings of the modules taken out of the course
-//   5. verb catalog — Verbs/verbs.json: present forms that carry a plain-Russian meaning («я иду»)
+//   5. greeting cards of the mini-app — Lessons/Treasures/treasures.json — and site/data/open-phrases.json
+//   6. verb catalog — Verbs/verbs.json: present forms that carry a plain-Russian meaning («я иду»)
 // Recordings: intro/audio.ts (phrase id → file), audio questions of the lessons (transcript → audio_url),
 // numbers 1–99 (public/audio/numbers/n/<n>.m4a). A recording is attached only when the file is in the repo.
 
@@ -20,7 +21,8 @@ export const DICTIONARY_FILES = {
   story: 'src/Trale/miniapp-src/src/intro/story.json',
   introAudio: 'src/Trale/miniapp-src/src/intro/audio.ts',
   audioDir: 'src/Trale/miniapp-src/public',
-  kept: 'site/data/phrasebook-kept.json'
+  kept: 'site/data/phrasebook-kept.json',
+  open: 'site/data/open-phrases.json'
 }
 
 const GEORGIAN = /[ა-ჿ]/
@@ -153,7 +155,12 @@ export function loadDictionary(repoRoot, dataFiles, { theory, verbs }) {
   // 4. what the removed modules brought
   for (const p of kept.phrases) add('kept', DICTIONARY_FILES.kept, p.ka, p.ru)
 
-  // 5. verb forms with a plain-Russian meaning — the present, all six persons. Other times are on the
+  // 5. greetings for holidays and what the lessons do not have
+  const cards = `${dataFiles.lessons}/Treasures/treasures.json`
+  for (const c of JSON.parse(readFileSync(join(repoRoot, cards), 'utf8')).cards) add('cards', cards, c.ka, c.ru)
+  for (const o of JSON.parse(readFileSync(join(repoRoot, DICTIONARY_FILES.open), 'utf8')).phrases) add('open', DICTIONARY_FILES.open, o.ka, o.ru)
+
+  // 6. verb forms with a plain-Russian meaning — the present, all six persons. Other times are on the
   //    verb pages: their stored meanings are schematic («я делал(а)» for a completed action), not for a phrasebook.
   const PICK = { present: [0, 1, 2, 3, 4, 5] }
   for (const v of verbs) {

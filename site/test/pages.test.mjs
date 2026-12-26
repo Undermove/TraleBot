@@ -112,7 +112,7 @@ test('verb pages: every Georgian form is a form of that verb in verbs.json', () 
 
 test('generated pages: every Georgian word exists in the repo data (catalog, lesson theory, lessons)', () => {
   const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]))
-  const sources = [join(repo, DATA_FILES.verbs), join(repo, DATA_FILES.theory), join(repo, DICTIONARY_FILES.story), join(repo, DICTIONARY_FILES.kept), ...walk(join(repo, DATA_FILES.lessons)).filter((f) => f.endsWith('.json'))]
+  const sources = [join(repo, DATA_FILES.verbs), join(repo, DATA_FILES.theory), join(repo, DICTIONARY_FILES.story), join(repo, DICTIONARY_FILES.kept), join(repo, 'site/data/open-phrases.json'), ...walk(join(repo, DATA_FILES.lessons)).filter((f) => f.endsWith('.json'))]
   const known = new Set()
   for (const f of sources) for (const w of readFileSync(f, 'utf8').match(GEORGIAN) || []) known.add(w)
   for (const p of generated()) {
@@ -225,7 +225,7 @@ test('internal links: none is broken; every page is one click from its hub and l
 })
 
 test('phrase and word pages: every row has Georgian, a translation and a transcription', () => {
-  const pages = result.pages.filter((p) => ['phrases', 'words'].includes(p.section) && !p.hub)
+  const pages = result.pages.filter((p) => ['phrases', 'words'].includes(p.section) && !p.hub && p.slug !== 'chto-znachit')
   assert.equal(pages.length, 12)
   for (const p of pages) {
     const h = mainOf(html(p.path))

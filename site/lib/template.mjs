@@ -22,8 +22,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .brand .paw{display:inline-grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--ink);border-radius:8px;background:var(--gold);font-size:15px;font-weight:800;box-shadow:2px 2px 0 var(--ink)}
 .top-nav{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
-.top-nav a{color:var(--ink-mid);text-decoration:none}
-.top-nav a:hover{color:var(--ink)}
+.top-nav a:not(.tg-btn){color:var(--ink-mid);text-decoration:none}
+.top-nav a:not(.tg-btn):hover{color:var(--ink)}
 .tg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;min-height:48px;border:1.5px solid var(--ink);border-radius:12px;background:var(--navy);color:var(--cream);font-weight:800;font-size:15px;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .08s ease,box-shadow .08s ease;white-space:nowrap}
 .tg-btn:hover{color:var(--cream);transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
 .tg-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
@@ -111,6 +111,7 @@ details .tenses{margin-top:4px}
 .say-hero p{margin:0}
 .say-ru{font-size:14px;font-weight:700;color:var(--ink-mid);text-transform:uppercase;letter-spacing:.06em}
 .say-ka{font-size:32px;font-weight:800;line-height:1.25;margin-top:6px!important}
+.say-hero audio{display:block;width:100%;max-width:340px;height:40px;margin-top:12px}
 .say-tr{font-size:19px;color:var(--ink-soft);margin-top:4px!important}
 .letters{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px}
 .letters li{padding:6px 10px;border:1.5px solid var(--edge);border-radius:12px;background:var(--tile);font-size:15px}
@@ -124,6 +125,7 @@ details .tenses{margin-top:4px}
 .az b{display:inline-block;min-width:1.4em}
 @media (min-width:720px){.tenses{grid-template-columns:1fr 1fr}}
 @media (min-width:720px){body{padding-bottom:0}.sticky-cta{display:none}h1{font-size:40px}.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:360px){.tg-btn.compact{padding:8px 10px;font-size:13px;gap:6px}header.top{gap:8px}}
 @media (max-width:640px){.top-nav .hide-sm{display:none}h1{font-size:26px}.sub,.lead{font-size:16px}}
 `
 

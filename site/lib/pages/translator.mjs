@@ -162,8 +162,8 @@ export function translatorPage(dictionary, { config, verbs }) {
   <h2 id="search-h">Как сказать по-грузински</h2>
   <p class="hint">Поиск по разговорнику: ${total} слов и фраз из уроков TraleBot, у ${withAudio} есть озвучка.</p>
   <form id="tl-form" class="js-only" role="search" action="#search">
-    <label for="tl-q">Слово или фраза по-русски</label>
-    <input type="search" id="tl-q" name="q" autocomplete="off" autocapitalize="off" enterkeyhint="search" placeholder="Например: спасибо" />
+    <label for="tl-q">Слово по-русски, по-грузински или грузинское русскими буквами</label>
+    <input type="search" id="tl-q" name="q" autocomplete="off" autocapitalize="off" enterkeyhint="search" placeholder="Например: спасибо или мадлоба" />
   </form>
   <ul class="chips js-only" aria-label="Примеры запросов">${chips}</ul>
   <p class="tl-status js-only" id="tl-status" role="status" aria-live="polite"></p>
@@ -227,7 +227,7 @@ ${FAQ.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(fill(f.a))}</dd>`).join('\n')}
     title: T.title,
     h1: T.h1,
     card: T.card,
-    description: T.description,
+    description: fill(T.description),
     hub: true,
     tool: true,
     hubParts: [],
@@ -245,7 +245,7 @@ ${FAQ.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(fill(f.a))}</dd>`).join('\n')}
     mainLd: {
       '@type': 'WebApplication',
       name: T.h1,
-      description: T.description,
+      description: fill(T.description),
       url,
       inLanguage: config.language,
       applicationCategory: 'EducationalApplication',

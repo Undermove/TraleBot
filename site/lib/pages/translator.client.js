@@ -13,6 +13,10 @@
   function norm(s) {
     return String(s).toLowerCase().replace(/ё/g, 'е').replace(/[—–.!?,…«»"':;()\/]/g, ' ').replace(/\s+/g, ' ').trim()
   }
+  /** One spelling for «мадлоба», «к’арги», «микъварс»: what a person types for a word they have heard. */
+  function sound(s) {
+    return norm(String(s).replace(/[’'`ъь]/g, '')).replace(/э/g, 'е').replace(/й/g, 'и').replace(/гх/g, 'г')
+  }
   function bareKa(s) {
     return String(s).replace(/[—–.!?,…«»„“"':;()]/g, ' ').replace(/\s+/g, ' ').trim()
   }
@@ -21,7 +25,7 @@
   /** items: [ru, ka, audio|0, keys|0, verbIndex|-1]. Adds the normalised fields the search reads. */
   function prepare(items) {
     return items.map(function (it, i) {
-      return { i: i, ru: it[0], ka: it[1], audio: it[2] || '', keys: it[3] || '', verb: typeof it[4] === 'number' ? it[4] : -1, nru: norm(it[0]), nkeys: norm(it[3] || ''), bka: bareKa(it[1]) }
+      return { i: i, ru: it[0], ka: it[1], audio: it[2] || '', keys: it[3] || '', verb: typeof it[4] === 'number' ? it[4] : -1, nru: norm(it[0]), nkeys: norm(it[3] || ''), bka: bareKa(it[1]), snd: sound(cyr(it[1])) }
     })
   }
 
@@ -34,6 +38,7 @@
    * Entries for a query, best first. Russian query: exact phrase, then phrases that start with it, then
    * phrases whose words start with every word of the query, then a looser match by word stems («воды»
    * finds «вода»), then verbs by their dictionary gloss («идти» finds «я иду»). Georgian query: by text.
+   * A Georgian word in Russian letters («мадлоба») is found by its reading.
    * One entry per Georgian string.
    */
   function search(entries, query, limit) {
@@ -49,6 +54,7 @@
       })
     } else {
       var tokens = q.split(' ')
+      var sq = sound(query)
       var stems = tokens.map(function (t) { return t.length >= 4 ? t.slice(0, Math.max(3, t.length - 2)) : t })
       entries.forEach(function (e) {
         var s = 0
@@ -60,6 +66,9 @@
         else if (e.nkeys && tokens.every(function (t) { return wordsStart(e.nkeys.split(' '), t) })) s = 45
         else if (stems.every(function (t) { return wordsStart(words, t) })) s = 30
         else if (e.nkeys && stems.every(function (t) { return wordsStart(e.nkeys.split(' '), t) })) s = 20
+        if (s < 70 && sq && e.snd === sq) s = 70
+        else if (s < 58 && sq.length >= 4 && e.snd.indexOf(sq) === 0) s = 58
+        else if (s < 40 && sq.length >= 4 && (' ' + e.snd + ' ').indexOf(' ' + sq + ' ') !== -1) s = 40
         if (s) scored.push({ e: e, s: s })
       })
     }
@@ -79,7 +88,7 @@
   }
 
   if (typeof document === 'undefined') {
-    root.TraleTranslit = { cyr: cyr, norm: norm, prepare: prepare, search: search }
+    root.TraleTranslit = { cyr: cyr, norm: norm, sound: sound, prepare: prepare, search: search }
     return
   }
 

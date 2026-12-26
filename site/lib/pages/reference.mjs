@@ -4,19 +4,33 @@
 
 import { esc, ka } from '../template.mjs'
 import { cyr } from '../data/verbs.mjs'
+import { typed } from './say.mjs'
 
 /** Lesson authors sometimes add a Latin reading in brackets — «არ მესმის (ar mes-mis)». The site shows Cyrillic only. */
 const cleanKa = (s) => s.replace(/\s*\([^)Ⴀ-ჿ]*[A-Za-z][^)Ⴀ-ჿ]*\)/g, '').trim()
 const cleanDialogue = (s) => s.replace(/^—\s*/, '').trim()
 
 /** Selectors used by data/reference.mjs. Each returns [{ ka, ru }] straight from a source. */
-export function makeSelectors({ theory, lexicons }) {
+export function makeSelectors({ theory, lexicons, pool = [], stories = [] }) {
   const lesson = (mod, n) => {
     const l = theory[mod]?.lessons.find((x) => x.n === n)
     if (!l) throw new Error(`reference: no lesson ${mod}/${n} in the theory`)
     return l
   }
   return {
+    /** Single words and phrases, each found by its Russian anywhere in the product data. */
+    find(...rus) {
+      const norm = (s) => s.toLowerCase().replace(/[\s.!?…]+$/, '')
+      return rus.map((ru) => {
+        const p = pool.find((x) => x.kind !== 'example' && norm(x.ru) === norm(ru))
+        if (!p) throw new Error(`reference: «${ru}» is not in the product data`)
+        return { ka: cleanKa(p.ka), ru: p.ru }
+      })
+    },
+    /** Word stories of the mini-app (Lessons/Treasures/treasures.json) by id. */
+    stories(...ids) {
+      return ids.map((id) => stories.find((s) => s.id === id) || (() => { throw new Error(`reference: no word story "${id}"`) })())
+    },
     /** Pairs from the lists of a theory lesson (`listIndex` picks one list). */
     list(mod, n, listIndex) {
       const lists = lesson(mod, n).blocks.filter((b) => b.type === 'list')
@@ -42,6 +56,17 @@ function pairTable(items, { head = ['По-русски', 'По-грузинск�
   return `<div class="table-wrap"><table class="ref"><thead><tr><th>${head[0]}</th><th>${head[1]}</th></tr></thead><tbody>${items
     .map((i) => `<tr><td>${esc(cap(i.ru))}</td><td>${ka(i.ka, 'f')} <span class="tr">${esc(cyr(i.ka))}</span></td></tr>`)
     .join('')}</tbody></table></div>`
+}
+
+/** The other way round: the word as it is heard, then what it means. */
+function heardTable(items) {
+  return `<div class="table-wrap"><table class="ref"><thead><tr><th>Как слышится</th><th>Перевод</th></tr></thead><tbody>${items
+    .map((i) => `<tr><td><b>${esc(cap(typed(i.ka)))}</b> ${ka(i.ka)}</td><td>${esc(cap(i.ru.replace(/\s*\([^()]*\)\s*$/, '')))}</td></tr>`)
+    .join('')}</tbody></table></div>`
+}
+
+function storyList(items) {
+  return items.map((s) => `<h3>${esc(cap(typed(s.ka)))} — ${esc(s.ru)}</h3><p>${ka(s.ka)}. ${esc(s.story)} <a href="${esc(s.source)}" rel="nofollow noopener">Источник</a></p>`).join('')
 }
 
 function dialogue(items) {
@@ -72,10 +97,11 @@ export function referencePage(def, { sectionTitle, updated }) {
   let count = 0
   for (const block of def.blocks) {
     if (block.html) { parts.push(block.html); continue }
+    if (block.stories) { count += block.stories.length; parts.push(`<h2 id="${block.id}">${esc(block.h2)}</h2>${storyList(block.stories)}`); continue }
     const items = prepare(block, block.dialogue ? seenDialogue : seen)
     if (!items.length) throw new Error(`reference: block "${block.h2}" on ${def.section}/${def.slug} is empty`)
     count += items.length
-    parts.push(`${block.h2 ? `<h2 id="${block.id}">${esc(block.h2)}</h2>` : ''}${block.note ? `<p>${block.note}</p>` : ''}${block.dialogue ? dialogue(items) : pairTable(items, { head: block.head })}`)
+    parts.push(`${block.h2 ? `<h2 id="${block.id}">${esc(block.h2)}</h2>` : ''}${block.note ? `<p>${block.note}</p>` : ''}${block.dialogue ? dialogue(items) : block.heard ? heardTable(items) : pairTable(items, { head: block.head })}`)
   }
   const jumps = def.blocks.filter((b) => b.h2 && b.id)
   const body = `<article>
@@ -84,7 +110,7 @@ export function referencePage(def, { sectionTitle, updated }) {
 <p class="lead">${esc(def.lead)}</p>
 ${jumps.length > 2 ? `<ul class="jump">${jumps.map((b) => `<li><a href="#${b.id}">${esc(b.short || b.h2)}</a></li>`).join('')}</ul>` : ''}
 ${parts.join('\n')}
-<p class="sources">Слова и фразы — из уроков TraleBot. Вторая строка в каждой ячейке — как читать русскими буквами; знак ’ после буквы — резкий звук без выдоха, подробнее в <a href="/grammar/alphabet/">алфавите</a>.</p>
+<p class="sources">${def.sources || `Слова и фразы — из уроков TraleBot. Вторая строка в каждой ячейке — как читать русскими буквами; знак ’ после буквы — резкий звук без выдоха, подробнее в <a href="/grammar/alphabet/">алфавите</a>.`}</p>
 </article>`
   return {
     section: def.section,
@@ -101,7 +127,7 @@ ${parts.join('\n')}
     cta: def.cta,
     relatedPaths: def.related || [],
     backLink: { path: `/${def.section}/`, label: sectionTitle },
-    updated,
+    updated: def.updated || updated,
     ld: [],
     sitemap: { changefreq: 'monthly', priority: '0.7' }
   }
