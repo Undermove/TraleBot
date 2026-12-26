@@ -22,7 +22,7 @@ before(() => { out = mkdtempSync(join(tmpdir(), 'tralebot-site-en-')); result = 
 after(() => rmSync(out, { recursive: true, force: true }))
 
 test('every page: English, unique meta, canonical, waitlist form with its source, bot link with its tag, no Russian, no API', () => {
-  assert.deepEqual(result.en.map((p) => p.path).sort(), ['/en/', '/en/duolingo-georgian/', '/en/georgian-alphabet/'])
+  assert.deepEqual(result.en.map((p) => p.path).sort(), ['/en/', '/en/duolingo-georgian/', '/en/georgian-alphabet/', '/en/georgian-keyboard/'])
   const seen = new Set()
   for (const p of result.en) {
     const h = html(p.path)
@@ -37,7 +37,7 @@ test('every page: English, unique meta, canonical, waitlist form with its source
     assert.ok(!h.includes('/api/miniapp'), 'no API coupling')
     assert.ok(!/\{\{/.test(visible(h)), `${p.path}: a widget was not filled in`)
     assert.ok(!/<script[^>]+src=/.test(h))
-    assert.equal((h.match(/<script(?! type="application\/ld\+json")/g) || []).length, p.path === '/en/georgian-alphabet/' ? 1 : 0)
+    assert.equal((h.match(/<script(?! type="application\/ld\+json")/g) || []).length, ['/en/georgian-alphabet/', '/en/georgian-keyboard/'].includes(p.path) ? 1 : 0)
     for (const m of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1])
     for (const x of [p.title, p.description]) { assert.ok(!seen.has(x)); seen.add(x) }
     assert.ok(p.description.length <= 170, `${p.path}: description ${p.description.length}`)
@@ -131,4 +131,12 @@ test('converter: Georgian to Latin by the national system, the rest untouched', 
   const c = client()
   assert.equal(c.latin(c.D, 'საქართველო, 2026!'), 'sakartvelo, 2026!')
   assert.equal(c.latin(c.D, 'ხაჭაპური'), 'khach’ap’uri')
+})
+
+test('keyboard: a key for every letter, the policy the store links to, the same layout everywhere', () => {
+  const h = html('/en/georgian-keyboard/')
+  assert.equal((h.match(/data-k="/g) || []).length, 26)
+  for (const l of LETTERS) assert.ok(globalThis.GeoLayout.waysTo(l).length, l)
+  assert.ok(h.includes('<h2 id="privacy">'))
+  assert.ok(h.includes("'#join [name=src]'"))
 })
