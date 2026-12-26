@@ -167,7 +167,7 @@ async function shot(page: Page, file: string) {
 }
 
 async function openExam(page: Page, query = '') {
-  await page.goto(`/?playwright=1${query}`)
+  await page.goto(`/?playwright=1&coursemap=0${query}`)
   await page.getByTestId('home-tab-course').click()
   await page.getByTestId('exam-card-B2').click()
   await expect(page.getByTestId('exam-intro')).toBeVisible()
@@ -206,7 +206,7 @@ test('сдача: карточка → один день → дверь была
   test.setTimeout(400_000)
   test.skip(LAB, 'в сборке стенда карта включена владельцу сразу')
   const srv = await setup(page)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('home-tab-course').click()
   await expect(page.getByTestId('exam-card-B2')).toContainText('60 заданий')
   await page.getByTestId('exam-card-B2').click()

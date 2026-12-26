@@ -66,7 +66,7 @@ test('со страницы глагола «видеть»: кнопка бот
 
   // Следующее открытие (уже без параметров) — «Курс» со всеми модулями: алфавит там первым, знакомство не навязано.
   await page.goto('/?playwright=1')
-  await expect(page.getByTestId('module-tile-alphabet-progressive')).toBeVisible()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
   await expect(page.getByTestId('welcome-screen')).toHaveCount(0)
   await expect(page.getByTestId('verb-sheet')).toHaveCount(0)
 })
@@ -107,7 +107,7 @@ test('с индекса глаголов и с оглавления грамма
 test('оглавление грамматики ведёт в «Курс»', async ({ page }) => {
   await newcomer(page)
   await page.goto('/?playwright=1&screen=course&src=seo_grammar_index')
-  await expect(page.getByTestId('module-tile-alphabet-progressive')).toBeVisible()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
   await expect(page.getByTestId('welcome-screen')).toHaveCount(0)
 })
 

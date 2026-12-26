@@ -80,7 +80,7 @@ async function shot(page: Page, name: string) {
 
 test('«Сегодня» — одна кнопка к следующему уроку, модулей на главной нет', async ({ page }) => {
   await setup(page)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
 
   await expect(page.getByTestId('dashboard-today')).toBeVisible()
   await expect(page.getByTestId('home-tab-today')).toHaveAttribute('aria-selected', 'true')
@@ -101,7 +101,7 @@ test('«Сегодня» — одна кнопка к следующему ур�
 
 test('вкладки: курс → модуль → «Назад» в курс; глаголы и словарь в один тап; нажатия записаны', async ({ page }) => {
   const { taps } = await setup(page)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
 
   await page.getByTestId('home-tab-course').click()
   await expect(page.getByTestId('home-tab-course')).toHaveAttribute('aria-selected', 'true')
@@ -141,7 +141,7 @@ test('вкладки: курс → модуль → «Назад» в курс; 
 
 test('без доступа вкладка «Словарь» открывает покупку, как раньше плитка', async ({ page }) => {
   await setup(page, { ...me, isPro: false, hasAccess: false })
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
 
   await page.getByTestId('home-tab-vocab').click()
   await expect(page.getByRole('dialog', { name: 'Про-доступ' })).toBeVisible()
@@ -150,7 +150,7 @@ test('без доступа вкладка «Словарь» открывает
 
 test('отступ телефона пришёл после показа — кнопки квиза всё равно над панелью вкладок', async ({ page }) => {
   await setup(page)
-  await page.goto('/?playwright=1&screen=vocabulary')
+  await page.goto('/?playwright=1&coursemap=0&screen=vocabulary')
   const quiz = page.getByRole('button', { name: 'все', exact: true }).last()
   await expect(quiz).toBeVisible()
   // Так делает main.tsx, когда Telegram сообщает отступ под полоску «домой».
@@ -166,7 +166,7 @@ test('отступ телефона пришёл после показа — к�
 
 test('пока набирают текст в словаре, панель вкладок прячется', async ({ page }) => {
   await setup(page)
-  await page.goto('/?playwright=1&screen=vocabulary')
+  await page.goto('/?playwright=1&coursemap=0&screen=vocabulary')
 
   await expect(page.getByTestId('home-tabs')).toBeVisible()
   await page.getByRole('textbox').first().focus()
@@ -181,7 +181,7 @@ test('пока набирают текст в словаре, панель вк�
 
 test('профиль — кружок справа вверху, кнопка «Сегодня» видна без прокрутки', async ({ page }) => {
   await setup(page)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
 
   const profile = page.getByTestId('dashboard-profile')
   await expect(profile).toBeVisible()
@@ -203,13 +203,13 @@ test('профиль — кружок справа вверху, кнопка «
 
 test('ещё не занимался сегодня — Бомбора говорит, что серия прервётся', async ({ page }) => {
   await setup(page)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await expect(page.getByTestId('today-say')).toHaveText('3 дня подряд! Пройди урок и получи подарок')
 })
 
 test('сегодня уже занимался — подарок дня готов', async ({ page }) => {
   await setup(page, { ...me, progress: { ...me.progress, lastPlayedAtUtc: new Date().toISOString() } })
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await expect(page.getByTestId('gift-button')).toHaveAttribute('data-gift', 'ready')
   await expect(page.getByTestId('dashboard-gift-cta')).toBeVisible()
   await expect(page.getByTestId('today-say')).toHaveText('Готово! Открывай подарок')
@@ -217,7 +217,7 @@ test('сегодня уже занимался — подарок дня гот�
 
 test('новичок после знакомства: «Начать первый урок» и вкладки на месте', async ({ page }) => {
   await setup(page, { ...me, progress: { ...me.progress, xp: 0, streak: 0, completedLessons: {} } })
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   // Совсем новый попадает на знакомство с Бомборой, как и раньше.
   await leaveWelcome(page)
   await page.getByText('посмотреть все уроки').click()

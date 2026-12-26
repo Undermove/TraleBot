@@ -96,44 +96,14 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: resolve(dir, `${name}.png`) })
 }
 
-test('без тумблера и не владельцу вкладка «Курс» — прежний список модулей', async ({ page }) => {
-  test.skip(process.env.VITE_COURSE_LAB === '1', 'в сборке стенда карта включена владельцу сразу')
-  await setup(page)
-  await page.goto('/?playwright=1')
-  await page.getByTestId('home-tab-course').click()
-  await expect(page.getByTestId('module-tile-intro')).toBeVisible()
-  await expect(page.getByTestId('course-map')).toHaveCount(0)
-
-  // Служебный параметр карту не владельцу не открывает.
-  const other = await page.context().newPage()
-  await setup(other, { ...owner, isOwner: false })
-  await other.goto('/?playwright=1&coursemap=1')
-  await other.getByTestId('home-tab-course').click()
-  await expect(other.getByTestId('module-tile-intro')).toBeVisible()
-  await expect(other.getByTestId('course-map')).toHaveCount(0)
-})
-
-test('тумблер в админке включает карту владельцу — и выключает обратно', async ({ page }) => {
-  await setup(page)
-  await page.route('**/api/admin/**', r => r.fulfill(new URL(r.request().url()).pathname.endsWith('/jobs')
-    ? { json: { queue: { enqueued: 0, scheduled: 0, processing: 0, succeeded: 1, failed: 0, servers: 1 }, translationsLast24h: { pending: 0, done: 0, failed: 0 } } }
-    : { status: 404, body: '' }))
-  test.skip(process.env.VITE_COURSE_LAB === '1', 'в сборке стенда карта включена владельцу сразу')
-  await page.goto('/?playwright=1&screen=admin-system')
-  const toggle = page.getByTestId('system-course-map-toggle')
-  await expect(toggle).toHaveAttribute('aria-checked', 'false')
-  await toggle.click()
-  await expect(toggle).toHaveAttribute('aria-checked', 'true')
-
+test('вкладка «Курс» — карта у любого человека, без параметров и тумблеров; ?coursemap=0 — прежний список', async ({ page }) => {
+  await setup(page, { ...owner, isOwner: false })
   await page.goto('/?playwright=1')
   await page.getByTestId('home-tab-course').click()
   await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
   await expect(page.locator('[data-testid^="module-tile-"]')).toHaveCount(0)
 
-  await page.goto('/?playwright=1&screen=admin-system')
-  await expect(toggle).toHaveAttribute('aria-checked', 'true')
-  await toggle.click()
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('home-tab-course').click()
   await expect(page.getByTestId('module-tile-intro')).toBeVisible()
   await expect(page.getByTestId('course-map')).toHaveCount(0)
@@ -568,16 +538,6 @@ test('«что нового» про карту: один раз, с одной 
   await page.goto('/?playwright=1&coursemap=1&mapnews=1')
   await expect(page.getByTestId('dashboard-today')).toBeVisible()
   await expect(news).toHaveCount(0)
-
-  // Тому, у кого карта не включена, окошко не показывается вовсе.
-  const other = await page.context().newPage()
-  await setup(other, { ...owner, isOwner: false })
-  await other.goto('/?playwright=1&coursemap=1&mapnews=1')
-  await expect(other.getByTestId('dashboard-today')).toBeVisible()
-  await other.evaluate(() => localStorage.removeItem('course-map-news-v1'))
-  await other.reload()
-  await expect(other.getByTestId('dashboard-today')).toBeVisible()
-  await expect(other.getByTestId('course-map-news')).toHaveCount(0)
 })
 
 test('экран снят — карта не работает: кадры остановлены, холст освобождён', async ({ page }) => {

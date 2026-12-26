@@ -436,7 +436,7 @@ test('L1 happy path — chip tap auto-fills slot → Проверить → Feed
     await route.fulfill({ json: { xpEarned: 20, progress: proMeResponse.progress } })
   })
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
 
   await navigateToPractice(page, 1)
@@ -476,7 +476,7 @@ test('L1 happy path — chip tap auto-fills slot → Проверить → Feed
 test('L2 incomplete answer — Проверить aria-disabled; tap is no-op', async ({ page }) => {
   await setupApiMocks(page, proMeResponse, mockL2Question)
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
 
   await navigateToPractice(page, 1)
@@ -508,7 +508,7 @@ test('disabled Проверить — no network request on tap', async ({ page 
     route.fulfill({ json: { xpEarned: 0, progress: proMeResponse.progress } })
   })
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
 
   await navigateToPractice(page, 1)
@@ -532,7 +532,7 @@ test('Chip return — tap filled slot returns chip to pool; slot reverts to dash
 }) => {
   await setupApiMocks(page, proMeResponse, mockL1Question)
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
 
   await navigateToPractice(page, 1)
@@ -569,7 +569,7 @@ test('Free user — Postpositions L1 shows paywall component; tap-target ≥ 44p
   await page.setViewportSize({ width: 375, height: 812 })
   await setupApiMocks(page, freeMeResponse, mockL1Question)
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
 
   // Click the specific module tile (not the suggestion card which also contains 'Постпозиции')
@@ -598,7 +598,7 @@ test('Practice screen — sentence-builder questionType routes to SentenceBuilde
   page,
 }) => {
   await setupApiMocks(page, proMeResponse, mockL1Question)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -612,7 +612,7 @@ test('WordChip — default state classes; tap-target ≥ 44px in 375px viewport;
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await setupApiMocks(page, proMeResponse, mockL1Question)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -646,7 +646,7 @@ test('SentenceSlot — incorrect state shows hint text below slot with ruby styl
   page,
 }) => {
   await setupApiMocks(page, proMeResponse, mockL1Question)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -672,7 +672,7 @@ test('SentenceSlot — incorrect state shows hint text below slot with ruby styl
 
 test('incorrect answer shows ruby slot fill and hint', async ({ page }) => {
   await setupApiMocks(page, proMeResponse, mockL1Question)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -698,7 +698,7 @@ test('SentenceSlotRow — flex-wrap layout at 375px; no overflow-x scroll (no-sc
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await setupApiMocks(page, proMeResponse, mock6SlotQuestion)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -728,7 +728,7 @@ test('SentenceSlotRow — flex-wrap layout at 375px; no overflow-x scroll (no-sc
 test('ChipPool — 10+ chips wrap without x-scroll at 375px viewport', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await setupApiMocks(page, proMeResponse, mock10ChipQuestion)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -751,7 +751,7 @@ test('SentenceBuilderCard — error fallback renders for question with missing c
   page,
 }) => {
   await setupApiMocks(page, proMeResponse, mockBrokenQuestion)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -785,7 +785,7 @@ test('Cases L10 — wrong chip order → ruby slot and incorrect FeedbackBanner'
     await route.fulfill({ json: { xpEarned: 0, progress: proMeResponse.progress } })
   })
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
 
   await navigateToCasesL10(page)
@@ -925,7 +925,7 @@ test('Shopping L7 — price distractor chip in slot → ruby slot + incorrect Fe
     await route.fulfill({ json: { xpEarned: 0, progress: proMeResponse.progress } })
   })
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
 
   await navigateToShoppingL7(page)
@@ -1159,7 +1159,7 @@ test('Cafe L7 — distractor chip (tea) in wrong slot → ruby slot + incorrect 
     await route.fulfill({ json: { xpEarned: 0, progress: proMeResponse.progress } })
   })
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
 
   await navigateToCafeL7(page)
@@ -1204,7 +1204,7 @@ test('PresentTense L7 — wrong order → ruby slot + incorrect FeedbackBanner',
     await route.fulfill({ json: { xpEarned: 0, progress: proMeResponse.progress } })
   })
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
 
   await navigateToPresentTenseL7(page)
@@ -1346,7 +1346,7 @@ test('Taxi L7 — destination chip placed in wrong position → ruby slot + inco
     await route.fulfill({ json: { xpEarned: 0, progress: proMeResponse.progress } })
   })
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
 
   await navigateToTaxiL7(page)
@@ -1384,7 +1384,7 @@ test('Taxi L7 — wrong postposition distractor (-ზე vs -ში) in destinat
     await route.fulfill({ json: { xpEarned: 0, progress: proMeResponse.progress } })
   })
 
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
 
   await navigateToTaxiL7(page)
@@ -1417,7 +1417,7 @@ test('tap-only: chip tap auto-fills first empty slot without two-step selection'
   page,
 }) => {
   await setupApiMocks(page, proMeResponse, mockL1Question)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -1445,7 +1445,7 @@ test('tap-only: chip tap auto-fills first empty slot without two-step selection'
 
 test('tap-only: second chip fills second empty slot in sequential order', async ({ page }) => {
   await setupApiMocks(page, proMeResponse, mockL2Question)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -1468,7 +1468,7 @@ test('tap-only: tap filled slot returns chip to pool; slot becomes next empty ta
   page,
 }) => {
   await setupApiMocks(page, proMeResponse, mockL1Question)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -1500,7 +1500,7 @@ test('tap-only: distractor tap when all slots full triggers shake; slots unchang
   page,
 }) => {
   await setupApiMocks(page, proMeResponse, mockL1Question)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -1537,7 +1537,7 @@ test('tap-only: shake on distractor tap with full slots — no slot mutation, no
   })
 
   await setupApiMocks(page, proMeResponse, mockL1Question)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -1566,7 +1566,7 @@ test('no-scroll layout: 7-slot exercise — slot row wraps at 375px; no overflow
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await setupApiMocks(page, proMeResponse, mock7SlotQuestion)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -1594,7 +1594,7 @@ test('no-scroll layout: 8-slot exercise — document.documentElement.scrollWidth
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await setupApiMocks(page, proMeResponse, mock8SlotQuestion)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -1612,7 +1612,7 @@ test('no-scroll layout: ChipPool has CSS grid-template-columns with 3 columns at
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await setupApiMocks(page, proMeResponse, mock7SlotQuestion)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -1632,7 +1632,7 @@ test('no-scroll layout: question text uses T7 size (18px) for 7-slot exercise', 
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await setupApiMocks(page, proMeResponse, mock7SlotQuestion)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -1649,7 +1649,7 @@ test('no-scroll layout: question text uses T6 size (22px) for 3-slot exercise', 
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await setupApiMocks(page, proMeResponse, mock3SlotQuestion)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -1666,7 +1666,7 @@ test('no-scroll layout: no child of sentence-builder-card has overflowX auto or 
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await setupApiMocks(page, proMeResponse, mock7SlotQuestion)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 
@@ -1692,7 +1692,7 @@ test('no-scroll layout: ChipPool with 15 chips does not produce horizontal scrol
 }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await setupApiMocks(page, proMeResponse, mock15ChipQuestion)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.waitForLoadState('networkidle')
   await navigateToPractice(page, 1)
 

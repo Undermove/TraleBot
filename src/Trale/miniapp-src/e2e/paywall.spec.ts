@@ -102,7 +102,7 @@ async function setupApi(page: any, me: typeof expiredProMeResponse) {
 test('expired-Pro user sees Pro module locked and paywall opens on tap', async ({ page }) => {
   await setupApi(page, expiredProMeResponse)
   // ?playwright=1 bypasses the Telegram-WebApp check (App.tsx isInsideTelegram).
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('home-tab-course').click()
 
   // Pro tile must be rendered.
@@ -119,7 +119,7 @@ test('expired-Pro user sees Pro module locked and paywall opens on tap', async (
 
 test('expired-Pro user: the «Словарь» tab opens the paywall', async ({ page }) => {
   await setupApi(page, expiredProMeResponse)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
 
   await page.getByTestId('home-tab-vocab').click()
   await expect(page.getByRole('dialog', { name: 'Про-доступ' })).toBeVisible()
@@ -129,7 +129,7 @@ test('expired-Pro user: the «Словарь» tab opens the paywall', async ({ 
 test('trial user has full access to my-vocabulary', async ({ page }) => {
   const trialMe = { ...expiredProMeResponse, isPro: false, isTrialActive: true, trialDaysLeft: 20, hasAccess: true }
   await setupApi(page, trialMe)
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
 
   // The «Словарь» tab opens the dictionary straight away — no paywall.
   await page.getByTestId('home-tab-vocab').click()
@@ -140,7 +140,7 @@ test('trial user has full access to my-vocabulary', async ({ page }) => {
 test('active-Pro user can tap a Pro module without paywall', async ({ page }) => {
   await setupApi(page, proMeResponse)
   // ?playwright=1 bypasses the Telegram-WebApp check (App.tsx isInsideTelegram).
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('home-tab-course').click()
 
   const proTile = page.getByTestId('module-tile-adjectives')

@@ -132,14 +132,14 @@ async function answer(page: Page, right: boolean) {
 const next = (page: Page) => page.getByTestId('exam-next').click()
 
 async function openOldCourse(page: Page) {
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   await page.getByTestId('home-tab-course').click()
   await expect(page.getByTestId('module-tile-intro')).toBeVisible()
 }
 
 test('ссылка ?screen=exam (кнопка рассылки «Сдать „Рубеж A1“») открывает экзамен сразу, без оплаты и без уроков', async ({ page }) => {
   await setup(page)
-  await page.goto('/?screen=exam&playwright=1')
+  await page.goto('/?screen=exam&playwright=1&coursemap=0')
 
   await expect(page.getByTestId('exam-intro')).toBeVisible()
   await expect(page.getByTestId('exam-rules')).toContainText('30 заданий')

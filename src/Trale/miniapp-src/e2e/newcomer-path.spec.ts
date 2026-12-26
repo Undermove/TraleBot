@@ -122,15 +122,16 @@ test('новичок ушёл с праздника на главную: до п
   // Про призы новичок узнаёт после первого урока — когда вернётся на главную.
   await page.getByTestId('finale-result').click()
   await page.getByRole('button', { name: 'к карте уроков →' }).click()
-  await page.getByRole('button', { name: 'Назад' }).first().click().catch(() => {})
-  await page.getByTestId('home-tab-today').click().catch(() => {})
+  // Итог ведёт на карту: она стоит на вкладке «Курс», «Сегодня» — в один тап.
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
+  await page.getByTestId('home-tab-today').click()
   await expect(page.getByTestId('today-intro')).toBeVisible()
 })
 
 test('вернувшийся: начало урока, праздник и итог — как раньше', async ({ page }) => {
   test.setTimeout(120_000)
   const server = await setupServer(page, { level: 'beginner', done: { welcome: [1], 'alphabet-progressive': [2] } })
-  await page.goto('/?playwright=1')
+  await page.goto('/?playwright=1&coursemap=0')
   // Сразу главная, без знакомства.
   await expect(page.getByTestId('dashboard-today')).toBeVisible()
   await expect(page.getByTestId('welcome-screen')).toHaveCount(0)
@@ -162,7 +163,7 @@ test('«Уже что-то знаю» на первом экране: сразу
   await page.goto('/?playwright=1')
   await page.getByText('Уже что-то знаю').click()
 
-  await expect(page.getByTestId('module-tile-alphabet-progressive')).toBeVisible()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
   await expect(page.getByTestId('welcome-screen')).toHaveCount(0)
   await expect(page.getByTestId('home-tabs')).toBeVisible()
   await shot(page, '20-knows-letters-course')
@@ -170,7 +171,7 @@ test('«Уже что-то знаю» на первом экране: сразу
   expect(server.done).toEqual({})
 
   await page.reload()
-  await expect(page.getByTestId('module-tile-alphabet-progressive')).toBeVisible()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
   await expect(page.getByTestId('welcome-screen')).toHaveCount(0)
 })
 
@@ -183,12 +184,12 @@ test('«я уже знаю буквы» на экране знакомства: 
   expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44)
   await link.click()
 
-  await expect(page.getByTestId('module-tile-alphabet-progressive')).toBeVisible()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
   await expect(page.getByTestId('welcome-screen')).toHaveCount(0)
   // Знакомство не засчитано как пройденное, а уровень запомнен: в следующий раз — снова «Курс».
   expect(server.done).toEqual({})
   await page.reload()
-  await expect(page.getByTestId('module-tile-alphabet-progressive')).toBeVisible()
+  await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
   await flushEvents(page)
   expect(trail(server, 'onboarding', 1)).toEqual(expect.arrayContaining(['0:greeting:step_skip']))
 })
