@@ -138,6 +138,11 @@ export function esc(s) {
     .replace(/"/g, '&quot;')
 }
 
+/** <link rel="alternate"> for a page that exists in several languages: [{ lang, path }], itself included. */
+export function hreflang(config, alternates) {
+  return (alternates || []).map((a) => `\n    <link rel="alternate" hreflang="${a.lang}" href="${config.baseUrl}${a.path}" />`).join('')
+}
+
 export function botLink(config, tag) {
   const safe = String(tag || 'site').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 64)
   return `https://t.me/${config.botUsername}?start=${safe}`
@@ -174,7 +179,7 @@ export function ka(text, cls = '') {
  * `extraCss` and `script` are for the one page that is a tool (/perevodchik/): its styles and its inline
  * script. Every other page stays pure HTML + CSS.
  */
-export function renderLayout({ config, title, description, path, robots, ogType, jsonLd, body, ctaTag, breadcrumbs, updated, extraCss = '', script = '' }) {
+export function renderLayout({ config, title, description, path, robots, ogType, jsonLd, body, ctaTag, breadcrumbs, updated, extraCss = '', script = '', alternates = [] }) {
   const url = config.baseUrl + path
   const verification = [
     config.verification?.google ? `<meta name="google-site-verification" content="${esc(config.verification.google)}" />` : '',
@@ -198,7 +203,7 @@ export function renderLayout({ config, title, description, path, robots, ogType,
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <meta name="robots" content="${robots}" />
-    <link rel="canonical" href="${url}" />
+    <link rel="canonical" href="${url}" />${hreflang(config, alternates)}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-120.png" type="image/png" sizes="120x120" />
@@ -233,7 +238,7 @@ export function renderLayout({ config, title, description, path, robots, ogType,
 ${body}
       </main>
       <footer class="bottom">
-        <nav><a href="/">Главная</a>${navLinks(config)}<a href="/privacy.html">Конфиденциальность</a><a href="/terms.html">Условия</a><a href="https://t.me/${config.botUsername}" rel="noopener">@${config.botUsername}</a></nav>
+        <nav><a href="/">Главная</a>${navLinks(config)}<a href="/privacy.html">Конфиденциальность</a><a href="/terms.html">Условия</a><a href="/en/" lang="en" hreflang="en">In English</a><a href="https://t.me/${config.botUsername}" rel="noopener">@${config.botUsername}</a></nav>
         <div>© ${new Date().getUTCFullYear()} TraleBot · бот и мини-апп для изучения грузинского языка${updated ? ` · обновлено ${esc(updated)}` : ''}</div>
       </footer>
     </div>

@@ -11,7 +11,8 @@
 //                    lesson theory and lexicons, cross-verb tables in /grammar/ (lib/pages/*)
 //   * /learn/*:      English pages with a waitlist form, one per language (lib/pages/learn.mjs)
 //   * /perevodchik/: the phrasebook search and the Cyrillic transcriber (lib/pages/translator.mjs) — the one
-//                    page with a script; its dictionary is written next to it as slovar.json
+//                    Russian page with a script; its dictionary is written next to it as slovar.json
+//   * /en/*:         English pages: content-en/*.md + the alphabet trainer (lib/pages/en.mjs)
 // Output: <out>/<section>/index.html, <out>/<section>/<slug>/index.html, <out>/sitemap.xml,
 //         plus everything from static/ copied to <out>/ (verification files, IndexNow key, og images).
 //
@@ -39,6 +40,7 @@ import { sayPage } from './lib/pages/say.mjs'
 import { SAY_SECTION, SAY } from './data/say.mjs'
 import { loadDictionary } from './lib/data/dictionary.mjs'
 import { translatorPage } from './lib/pages/translator.mjs'
+import { englishPages } from './lib/pages/en.mjs'
 
 /** Every Georgian–Russian pair of the lessons, in source order: theory lists, theory examples, lexicons. */
 function phrasePool(theory, lexicons) {
@@ -248,7 +250,8 @@ ${page.backLink ? `<p style="margin-top:24px;font-size:14px"><a href="${page.bac
     breadcrumbs: page.crumbs,
     updated: page.updated,
     extraCss: page.extraCss,
-    script: page.script
+    script: page.script,
+    alternates: page.alternates
   })
 }
 
@@ -337,6 +340,7 @@ function generatedPages(config, repoRoot, grammarSection) {
 export function build({
   outDir,
   contentDir = join(here, 'content'),
+  enContentDir = join(here, 'content-en'),
   staticDir = join(here, 'static'),
   config = loadConfig(),
   repoRoot = join(here, '..'),
@@ -375,10 +379,20 @@ export function build({
   // The English waitlist pages have their own layout and are written as they are.
   const learn = learnPages(config, config.generatedUpdated || '')
 
-  const sectionNames = [...new Set([...pages, ...learn].map((p) => p.section))]
+  // The English pages: same layout as the waitlist, texts from content-en/. A page that translates a Russian
+  // one names it in front matter (`translates`), and both sides get hreflang.
+  const en = generated ? englishPages(config, { contentDir: enContentDir, repoRoot, renderMarkdown }) : []
+  for (const p of en.filter((x) => x.translates)) {
+    const ru = pages.find((x) => x.path === p.translates)
+    if (!ru) throw new Error(`${p.path} translates ${p.translates}, which is not a page`)
+    ru.alternates = p.alternates
+  }
+  const english = [...learn, ...en]
+
+  const sectionNames = [...new Set([...pages, ...english].map((p) => p.section))]
   for (const name of sectionNames) if (RESERVED_SECTIONS.has(name)) throw new Error(`Section "${name}" collides with an app route`)
   const byPath = new Map()
-  for (const p of [...pages, ...learn]) {
+  for (const p of [...pages, ...english]) {
     if (byPath.has(p.path)) throw new Error(`Two pages claim ${p.path}`)
     byPath.set(p.path, p)
   }
@@ -404,19 +418,20 @@ export function build({
     written.push(p.path)
   }
 
-  for (const p of learn) {
+  for (const p of english) {
     const file = join(outDir, p.path, 'index.html')
     mkdirSync(dirname(file), { recursive: true })
     writeFileSync(file, p.html)
+    for (const f of p.files || []) writeFileSync(join(dirname(file), f.name), f.content)
     bytes += Buffer.byteLength(p.html)
   }
 
   mkdirSync(outDir, { recursive: true })
-  writeFileSync(join(outDir, 'sitemap.xml'), renderSitemap(config, [...pages, ...learn]))
+  writeFileSync(join(outDir, 'sitemap.xml'), renderSitemap(config, [...pages, ...english]))
   const staticCount = copyStatic(staticDir, outDir)
 
   const drafts = pages.filter((p) => p.draft).length
-  return { outDir, written, drafts, staticCount, sections, pages, learn, bytes, verbs: gen?.verbs || [], dictionary: gen?.dictionary || null }
+  return { outDir, written, drafts, staticCount, sections, pages, learn, en, bytes, verbs: gen?.verbs || [], dictionary: gen?.dictionary || null }
 }
 
 /** Freezes the slugs of verbs that are not in the lock yet. Existing entries are never rewritten. */
