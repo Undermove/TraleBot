@@ -162,14 +162,14 @@ export default function Result({
               на главную
             </Button>
           </>
-        ) : slipped && nextLesson ? (
+        ) : slipped && (nextLesson || onNext) ? (
           // Засчитан с ошибкой: дальше — главное, повторить ошибку — по желанию.
           <>
             <Button
               variant="green"
-              onClick={() => (onNext ? onNext() : navigate({ kind: 'lesson-theory', moduleId, lessonId: nextLesson.id }))}
+              onClick={() => (onNext ? onNext() : navigate({ kind: 'lesson-theory', moduleId, lessonId: nextLesson!.id }))}
             >
-              следующий урок →
+              {nextLesson ? 'следующий урок →' : 'дальше →'}
             </Button>
             <Button
               variant="ghost"
@@ -202,15 +202,15 @@ export default function Result({
           </>
         ) : (
           <>
-            {isGreat && nextLesson ? (
+            {isGreat && (nextLesson || onNext) ? (
               <>
                 <Button
                   variant="green"
                   onClick={() =>
-                    onNext ? onNext() : navigate({ kind: 'lesson-theory', moduleId, lessonId: nextLesson.id })
+                    onNext ? onNext() : navigate({ kind: 'lesson-theory', moduleId, lessonId: nextLesson!.id })
                   }
                 >
-                  следующий урок →
+                  {nextLesson ? 'следующий урок →' : 'дальше →'}
                 </Button>
                 <Button
                   variant="ghost"

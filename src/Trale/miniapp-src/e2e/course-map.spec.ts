@@ -454,22 +454,93 @@ async function toResult(page: Page, query: string) {
   await page.getByRole('button', { name: /Далее/i }).click()
 }
 
-test('«следующий урок» с итога: улица станции показывает прирост и встаёт на следующем доме', async ({ page }) => {
+test('«следующий урок» с итога: дом загорается, улица едет к следующему, и урок открывается сам', async ({ page }) => {
   await toResult(page, 'coursemap=1')
   await page.getByRole('button', { name: /следующий урок/i }).click()
   await expect(page.getByTestId('course-map')).toHaveAttribute('data-ready', '1', { timeout: 15_000 })
-  const street = page.getByTestId('course-street')
-  await expect(street).toBeVisible()
-  // Дом только что пройденного урока загорается уже на улице, а она переезжает к следующему.
+  await expect(page.getByTestId('course-street')).toBeVisible()
   await expect(page.getByTestId('course-house-1')).toHaveAttribute('data-state', 'done', { timeout: 10_000 })
   await expect(page.getByTestId('course-street-title')).toContainText('Счёт, пожалуйста', { timeout: 10_000 })
   expect(await map(page, 'gains')).toEqual([{ id: 'city', from: 1, to: 2 }])
-  await shot(page, '9-next-via-street')
-  await idle(page)
-  // Кнопка на улице открывает этот следующий урок.
-  await page.getByTestId('course-street-go').click()
+  // Дальше человек ничего не нажимает.
   await expect(page.getByRole('button', { name: /к практике/i })).toBeVisible({ timeout: 10_000 })
   await expect(page.getByText('Счёт, пожалуйста').first()).toBeVisible()
+})
+
+test('«следующий урок»: касание посреди переезда останавливает — человек остаётся на улице', async ({ page }) => {
+  await toResult(page, 'coursemap=1')
+  await page.getByRole('button', { name: /следующий урок/i }).click()
+  await expect(page.getByTestId('course-house-1')).toHaveAttribute('data-state', 'done', { timeout: 15_000 })
+  await page.mouse.click(195, 150)
+  await idle(page)
+  await page.waitForTimeout(1500)
+  await expect(page.getByTestId('course-street')).toBeVisible()
+  await page.getByTestId('course-street-go').click()
+  await expect(page.getByRole('button', { name: /к практике/i })).toBeVisible({ timeout: 10_000 })
+})
+
+const many = (from: number, n: number) => Array.from({ length: n }, (_, i) => lesson(from + i, `Урок ${from + i}`))
+const withModules = (m: Record<string, ReturnType<typeof many>>): typeof catalog => ({ ...catalog, modules: catalog.modules.map((x) => (m[x.id] ? { ...x, lessons: m[x.id] } : x)) })
+/** Последний вопрос урока отвечен верно: экран итога. completed — что пройдено до урока. */
+async function finish(page: Page, content: typeof catalog, completed: Record<string, number[]>, moduleId: string, lessonId: number, who = owner) {
+  await setup(page, { ...who, progress: { ...progress, completedLessons: completed } }, content)
+  const after = { ...progress, xp: 140, completedLessons: { ...completed, [moduleId]: [...(completed[moduleId] ?? []), lessonId] } }
+  await page.route('**/api/miniapp/progress/lesson-complete', r => r.fulfill({ json: { xpEarned: 20, progress: after } }))
+  await page.goto(`/?playwright=1&coursemap=1&moduleId=${moduleId}&lessonId=${lessonId}`)
+  await page.getByRole('button', { name: 'სახლში' }).click()
+  await page.getByRole('button', { name: /Проверить/i }).click()
+  await page.getByRole('button', { name: /Далее/i }).click()
+}
+const ids = (from: number, n: number) => many(from, n).map((l) => l.id)
+
+const beforeDay = { 'alphabet-progressive': [1, 2], intro: [1, 2], numbers: [91] }
+
+test('«следующий урок» у длинного модуля: урок второй части загорается на своей улице, а не на первой', async ({ page }) => {
+  await finish(page, withModules({ 'my-day': many(901, 30) }), { ...beforeDay, 'my-day': ids(901, 20) }, 'my-day', 921)
+  await page.getByRole('button', { name: /следующий урок/i }).click()
+  await expect(page.getByTestId('course-house-5')).toHaveAttribute('data-state', 'done', { timeout: 15_000 })
+  expect(await map(page, 'gains')).toEqual([{ id: 'day-2', from: 5, to: 6 }])
+  await expect(page.getByRole('button', { name: /к практике/i })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText('Урок 922').first()).toBeVisible()
+})
+
+test('последний урок улицы: праздник на карте, транспорт едет к следующей станции, и там открывается урок', async ({ page }) => {
+  test.setTimeout(60_000)
+  await finish(page, withModules({ 'my-day': many(901, 30) }), { ...beforeDay, 'my-day': ids(901, 14) }, 'my-day', 915)
+  await page.getByRole('button', { name: /следующий урок/i }).click()
+  await expect(page.locator('.cm-fete')).toBeVisible({ timeout: 15_000 })
+  await expect(page.locator('.cm-fete')).toContainText('Станция пройдена')
+  await shot(page, '10-onward-fete')
+  await expect.poll(() => map(page, 'at'), { timeout: 15_000 }).toBe('day-2')
+  await expect(page.getByTestId('course-street')).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByRole('button', { name: /к практике/i })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText('Урок 916').first()).toBeVisible()
+})
+
+test('последний урок уровня: кнопка «дальше», праздник — и карта встаёт у арки рубежа, ничего не открывая', async ({ page }) => {
+  test.setTimeout(60_000)
+  await finish(page, withModules({ 'my-day': many(901, 2) }), { 'alphabet-progressive': [1, 2], intro: [1, 2], numbers: [91], 'my-day': [901] }, 'my-day', 902)
+  await page.getByRole('button', { name: /дальше/i }).click()
+  await expect(page.locator('.cm-fete')).toBeVisible({ timeout: 15_000 })
+  await expect.poll(() => map(page, 'at'), { timeout: 15_000 }).toBe('exam-A1')
+  await idle(page)
+  await page.waitForTimeout(1500)
+  expect(await map(page, 'where')).toBe('map')
+  await expect(page.getByTestId('course-map-go')).toContainText(/рубеж/i)
+  await shot(page, '12-onward-exam')
+})
+
+test('«следующий урок» платный, а доступа нет: поверх улицы — экран покупки, урок не открывается', async ({ page }) => {
+  await setup(page, { ...owner, isPro: false, hasAccess: false })
+  await openMap(page)
+  await page.evaluate(() => (window as any).__courseMap.hooks.go('city'))
+  await idle(page)
+  await page.getByTestId('course-map-go').click()
+  await idle(page)
+  await page.evaluate(() => (window as any).__courseMap.onward({ moduleId: 'city', lessonId: 91 }))
+  await expect(page.getByRole('dialog', { name: 'Про-доступ' })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByTestId('course-street')).toBeVisible()
+  await expect(page.getByRole('button', { name: /к практике/i })).toHaveCount(0)
 })
 
 test('карта выключена: «следующий урок» с итога сразу открывает урок', async ({ page }) => {

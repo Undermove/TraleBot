@@ -61,7 +61,7 @@ const ExamB2Screen = React.lazy(() => import('./exam/ExamB2Screen'))
 import CourseMapNews, { forgetCourseMapNews, noteNewcomer, shouldShowCourseMapNews } from './coursemap/CourseMapNews'
 import { COURSE_LAB, courseMapOn } from './coursemap/flag'
 import { courseSession } from './coursemap/session'
-import { buildLine, ownStationOf, withPassedExams } from './coursemap/line'
+import { buildLine, ownStationOf, stopOfLesson, withPassedExams } from './coursemap/line'
 import { loadLab } from './coursemap/lab/labState'
 import { shouldShowTodayIntro } from './today/TodayIntro'
 import GiftBuyScreen from './gift/GiftBuyScreen'
@@ -161,9 +161,9 @@ export default function App() {
     return { kind: 'course' }
   }
 
-  /** «Следующий урок» с итога: с картой — через улицу станции (прирост на глазах), без неё — сразу в урок. */
+  /** «Следующий урок» с итога: с картой — через улицу станции (дом загорается, и карта сама открывает следующий урок), без неё — сразу в урок. */
   const nextViaMap = (moduleId: string, lessonId: number): (() => void) | undefined => {
-    const stationId = mapOn ? ownStationOf(moduleId) : null
+    const stationId = mapOn && catalog ? stopOfLesson(buildLine(catalog, progress.completedLessons).line, moduleId, lessonId) : null
     if (!stationId) return undefined
     return () => { courseSession.backToStreet({ stationId, moduleId, lessonId }); navigate({ kind: 'course' }) }
   }
