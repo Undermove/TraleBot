@@ -1,4 +1,5 @@
 ﻿using Application.Common;
+using Infrastructure.BackgroundJobs;
 using Infrastructure.Monitoring;
 using Infrastructure.Telegram;
 using IntegrationTests.Fakes;
@@ -63,6 +64,11 @@ public class TraleTestApplication : WebApplicationFactory<Program>
 			// sends itself; a test that needs it adds it back.
 			foreach (var worker in services.Where(d => d.ImplementationType == typeof(Trale.HostedServices.CampaignSendWorker)).ToList())
 				services.Remove(worker);
+
+			// Hangfire's wake-up signal is one for the whole process, and here many applications share it: a job
+			// often wakes a worker of somebody else's queue and then lies until the next look. So look often.
+			services.RemoveAll<JobQueuePolling>();
+			services.AddSingleton(new JobQueuePolling(TimeSpan.FromMilliseconds(500)));
 
 			_configure?.Invoke(services);
 		});
