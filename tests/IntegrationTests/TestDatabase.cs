@@ -1,3 +1,5 @@
+using Application.Common;
+using Application.Verbs;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Persistence;
@@ -10,6 +12,9 @@ namespace IntegrationTests;
 /// fixture gets its own copy of it (<c>CREATE DATABASE … TEMPLATE</c>, a file copy that takes a fraction
 /// of a second) — so fixtures never see each other's rows, and none of them waits for a container or
 /// for the migrations again.
+/// The verb catalog is loaded into the template the same way, once, by the application's own seeder: it takes
+/// seconds, and every application start and hundreds of tests need it. A test that wants the catalog as it
+/// was calls <see cref="RestoreCatalogAsync"/>.
 /// </summary>
 public static class TestDatabase
 {
@@ -40,6 +45,24 @@ public static class TestDatabase
         {
             Lock.Release();
         }
+    }
+
+    /// <summary>
+    /// The verb base as the seeder leaves it after loading the catalog into an empty one, optionally without some
+    /// verbs: everything learned, generated or edited since is gone. Copied inside the database from the rows
+    /// the seeder wrote into the template, so it takes a fraction of a second.
+    /// </summary>
+    public static async Task RestoreCatalogAsync(ITraleDbContext context, params string[] without)
+    {
+        await ((DbContext)context).Database.ExecuteSqlRawAsync(
+            """
+            DELETE FROM "Verbs";
+            INSERT INTO "Verbs" SELECT * FROM catalog."Verbs" WHERE "Lemma" <> ALL ({0});
+            UPDATE "Verbs" v SET "SortOrder" = o.place
+              FROM (SELECT "Id", row_number() OVER (ORDER BY "SortOrder") - 1 AS place FROM "Verbs") o
+             WHERE o."Id" = v."Id" AND v."SortOrder" <> o.place;
+            INSERT INTO "VerbForms" SELECT f.* FROM catalog."VerbForms" f JOIN "Verbs" v ON v."Id" = f."VerbId";
+            """, [without]);
     }
 
     /// <summary>Drops a fixture's database once the fixture is done with it, so the run never piles them up.</summary>
@@ -93,6 +116,15 @@ public static class TestDatabase
         await using (var db = new TraleDbContext(new DbContextOptionsBuilder<TraleDbContext>().UseNpgsql(templateConnection).Options))
         {
             await db.Database.MigrateAsync();
+
+            var catalog = await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "Verbs", "verbs.json"));
+            await new VerbCatalogSeeder(db).SeedAsync(catalog, CancellationToken.None);
+            await db.Database.ExecuteSqlRawAsync(
+                """
+                CREATE SCHEMA catalog;
+                CREATE TABLE catalog."Verbs" AS TABLE "Verbs";
+                CREATE TABLE catalog."VerbForms" AS TABLE "VerbForms";
+                """);
         }
 
         return container;

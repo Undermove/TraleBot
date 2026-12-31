@@ -163,20 +163,13 @@ public abstract class TranslationPipelineTestBase
     /// <summary>Empties the verb base and the cache and loads the catalog, optionally without some verbs.</summary>
     protected async Task SeedCatalogWithout(params string[] lemmas)
     {
-        var verbs = new JsonArray(Catalog()
-            .Where(v => !lemmas.Contains(v!["lemma"]!.GetValue<string>()))
-            .Select(v => v!.DeepClone())
-            .ToArray());
-
         await InScope(async sp =>
         {
             var db = sp.GetRequiredService<ITraleDbContext>();
-            db.Verbs.RemoveRange(await db.Verbs.ToListAsync());
             db.TranslationCache.RemoveRange(await db.TranslationCache.ToListAsync());
             db.ModelBudgetDays.RemoveRange(await db.ModelBudgetDays.ToListAsync());
             await db.SaveChangesAsync(CancellationToken.None);
-            await sp.GetRequiredService<VerbCatalogSeeder>()
-                .SeedAsync(new JsonObject { ["verbs"] = verbs }.ToJsonString(), CancellationToken.None);
+            await TestDatabase.RestoreCatalogAsync(db, lemmas);
             return 0;
         });
     }

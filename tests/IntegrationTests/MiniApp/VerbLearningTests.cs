@@ -67,9 +67,7 @@ public class VerbLearningTests : TestBase
         _userId = await InScope(async sp =>
         {
             var db = sp.GetRequiredService<ITraleDbContext>();
-            db.Verbs.RemoveRange(await db.Verbs.ToListAsync());
-            await db.SaveChangesAsync(CancellationToken.None);
-            await sp.GetRequiredService<VerbCatalogSeeder>().SeedAsync(CatalogJson(), CancellationToken.None);
+            await TestDatabase.RestoreCatalogAsync(db);
 
             var user = Create.User(Random.Shared.NextInt64(1, long.MaxValue), "Learner");
             db.Users.Add(user);
