@@ -7,6 +7,7 @@ using Domain.Entities;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 namespace IntegrationTests.MiniApp;
 
@@ -32,10 +33,23 @@ public class VerbCatalogTests : TestBase
         await InScope(async sp =>
         {
             var db = sp.GetRequiredService<ITraleDbContext>();
-            db.Verbs.RemoveRange(await db.Verbs.ToListAsync());
-            await db.SaveChangesAsync(CancellationToken.None);
-            return await sp.GetRequiredService<VerbCatalogSeeder>().SeedAsync(CatalogJson(), CancellationToken.None);
+            await TestDatabase.RestoreCatalogAsync(db);
+            return 0;
         });
+    }
+
+    /// <summary>The first start on an empty base: elsewhere the catalog is already in the template (see TestDatabase).</summary>
+    [Test]
+    public async Task Application_start_loads_the_catalog_into_an_empty_base()
+    {
+        await InScope(async sp => await sp.GetRequiredService<ITraleDbContext>().Verbs.ExecuteDeleteAsync());
+
+        await _testServer.Services.GetServices<IHostedService>().OfType<Trale.HostedServices.SeedVerbCatalog>().Single()
+            .StartAsync(CancellationToken.None);
+
+        var expected = JsonNode.Parse(CatalogJson())!["verbs"]!.AsArray().Count;
+        (await InScope(sp => sp.GetRequiredService<ITraleDbContext>().Verbs.CountAsync())).Should().Be(expected);
+        (await InScope(sp => sp.GetRequiredService<ITraleDbContext>().VerbForms.AnyAsync())).Should().BeTrue();
     }
 
     [Test]

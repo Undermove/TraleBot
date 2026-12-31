@@ -31,6 +31,9 @@ public abstract class TranslationPipelineTestBase
 
     protected const string BotToken = "1234567:test-bot-token";
 
+    /// <summary>Short for the tests in which a model never answers, long enough for a busy machine to get through a fake answer.</summary>
+    protected const int ModelTimeoutSeconds = 3;
+
     protected FakeTranslationChatClients Models { get; } = new();
     protected FakeExternalTranslator External { get; } = new();
     protected FakeWiktionaryHandler Wiktionary { get; } = new();
@@ -80,8 +83,8 @@ public abstract class TranslationPipelineTestBase
                 services.Configure<TranslationAgentOptions>(options =>
                 {
                     options.Enabled = true;
-                    options.ClassifierTimeoutSeconds = 1;
-                    options.AnalystTimeoutSeconds = 1;
+                    options.ClassifierTimeoutSeconds = ModelTimeoutSeconds;
+                    options.AnalystTimeoutSeconds = ModelTimeoutSeconds;
                     options.WiktionaryMinIntervalMs = 0;
                     options.WiktionaryRetryDelayMs = 0;
                 });
@@ -163,20 +166,13 @@ public abstract class TranslationPipelineTestBase
     /// <summary>Empties the verb base and the cache and loads the catalog, optionally without some verbs.</summary>
     protected async Task SeedCatalogWithout(params string[] lemmas)
     {
-        var verbs = new JsonArray(Catalog()
-            .Where(v => !lemmas.Contains(v!["lemma"]!.GetValue<string>()))
-            .Select(v => v!.DeepClone())
-            .ToArray());
-
         await InScope(async sp =>
         {
             var db = sp.GetRequiredService<ITraleDbContext>();
-            db.Verbs.RemoveRange(await db.Verbs.ToListAsync());
             db.TranslationCache.RemoveRange(await db.TranslationCache.ToListAsync());
             db.ModelBudgetDays.RemoveRange(await db.ModelBudgetDays.ToListAsync());
             await db.SaveChangesAsync(CancellationToken.None);
-            await sp.GetRequiredService<VerbCatalogSeeder>()
-                .SeedAsync(new JsonObject { ["verbs"] = verbs }.ToJsonString(), CancellationToken.None);
+            await TestDatabase.RestoreCatalogAsync(db, lemmas);
             return 0;
         });
     }

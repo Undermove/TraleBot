@@ -33,6 +33,10 @@ public static class JobQueueSetup
 
     public static IServiceCollection AddJobQueue(this IServiceCollection services)
     {
+        // A worker of the instance that queued a job is woken at once; this is how soon the
+        // other instances notice a job (one queued elsewhere, or given back by a dead worker).
+        services.AddSingleton(new JobQueuePolling(TimeSpan.FromSeconds(15)));
+
         // The storage is this container's own object (not Hangfire's static JobStorage.Current), on
         // the same connection string as the application's DbContext — whatever configured that.
         services.AddSingleton<JobStorage>(provider =>
@@ -46,9 +50,7 @@ public static class JobQueueSetup
                 PrepareSchemaIfNecessary = true,
                 InvisibilityTimeout = InvisibilityTimeout,
                 UseSlidingInvisibilityTimeout = true,
-                // A worker of the instance that queued a job is woken at once; this is how soon the
-                // other instances notice a job (one queued elsewhere, or given back by a dead worker).
-                QueuePollInterval = TimeSpan.FromSeconds(15),
+                QueuePollInterval = provider.GetRequiredService<JobQueuePolling>().Interval,
                 // A database that is not there yet must not keep the application from starting: two
                 // quick retries, then the queue comes up by itself when the database does.
                 StartupConnectionMaxRetries = 2,
@@ -56,6 +58,12 @@ public static class JobQueueSetup
             };
             return new PostgreSqlStorage(new NpgsqlConnectionFactory(connectionString, options), options);
         });
+
+        // The same goes for what runs the jobs. Left to itself, Hangfire hands the workers its static
+        // JobActivator.Current — with several applications starting at once in one process (the tests) that may be
+        // somebody else's, and the jobs then fail once that application is gone.
+        services.AddSingleton<JobActivator>(provider =>
+            new Hangfire.AspNetCore.AspNetCoreJobActivator(provider.GetRequiredService<IServiceScopeFactory>()));
 
         services.AddHangfire((provider, configuration) => configuration
             .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
@@ -69,6 +77,9 @@ public static class JobQueueSetup
         return services;
     }
 }
+
+/// <summary>How often the workers look into the queue on their own (tests look more often).</summary>
+public record JobQueuePolling(TimeSpan Interval);
 
 /// <summary><see cref="ITranslationJobQueue"/> on Hangfire.</summary>
 public class TranslationJobQueue(IBackgroundJobClient client) : ITranslationJobQueue

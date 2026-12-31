@@ -26,13 +26,11 @@ public class LessonVerbAnnotationTests : TestBase
     [SetUp]
     public async Task SeedCatalog()
     {
-        var catalogJson = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Verbs", "verbs.json"));
         await InScope(async sp =>
         {
             var db = sp.GetRequiredService<ITraleDbContext>();
-            db.Verbs.RemoveRange(await db.Verbs.ToListAsync());
-            await db.SaveChangesAsync(CancellationToken.None);
-            return await sp.GetRequiredService<VerbCatalogSeeder>().SeedAsync(catalogJson, CancellationToken.None);
+            await TestDatabase.RestoreCatalogAsync(db);
+            return 0;
         });
     }
 

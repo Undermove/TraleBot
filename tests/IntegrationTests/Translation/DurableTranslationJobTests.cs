@@ -132,7 +132,7 @@ public class DurableTranslationJobTests : TranslationPipelineTestBase
 
     /// <summary>
     /// How long a test waits for something that has to happen. Only a failing test waits this long:
-    /// nothing a test checks depends on it. It is well above the queue's poll interval (15 s) — the
+    /// nothing a test checks depends on it. It is well above the queue's poll interval — the
     /// longest a job can lie in the queue before a worker of some replica notices it.
     /// </summary>
     private static readonly TimeSpan Patience = TimeSpan.FromSeconds(60);
@@ -601,7 +601,7 @@ public class DurableTranslationJobTests : TranslationPipelineTestBase
         }
         finally
         {
-            Options.ClassifierTimeoutSeconds = 1;
+            Options.ClassifierTimeoutSeconds = ModelTimeoutSeconds;
         }
 
         // A job that was given up.
