@@ -601,7 +601,7 @@ public class DurableTranslationJobTests : TranslationPipelineTestBase
         }
         finally
         {
-            Options.ClassifierTimeoutSeconds = 1;
+            Options.ClassifierTimeoutSeconds = ModelTimeoutSeconds;
         }
 
         // A job that was given up.

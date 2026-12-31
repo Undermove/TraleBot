@@ -31,6 +31,9 @@ public abstract class TranslationPipelineTestBase
 
     protected const string BotToken = "1234567:test-bot-token";
 
+    /// <summary>Short for the tests in which a model never answers, long enough for a busy machine to get through a fake answer.</summary>
+    protected const int ModelTimeoutSeconds = 3;
+
     protected FakeTranslationChatClients Models { get; } = new();
     protected FakeExternalTranslator External { get; } = new();
     protected FakeWiktionaryHandler Wiktionary { get; } = new();
@@ -80,8 +83,8 @@ public abstract class TranslationPipelineTestBase
                 services.Configure<TranslationAgentOptions>(options =>
                 {
                     options.Enabled = true;
-                    options.ClassifierTimeoutSeconds = 1;
-                    options.AnalystTimeoutSeconds = 1;
+                    options.ClassifierTimeoutSeconds = ModelTimeoutSeconds;
+                    options.AnalystTimeoutSeconds = ModelTimeoutSeconds;
                     options.WiktionaryMinIntervalMs = 0;
                     options.WiktionaryRetryDelayMs = 0;
                 });

@@ -59,6 +59,12 @@ public static class JobQueueSetup
             return new PostgreSqlStorage(new NpgsqlConnectionFactory(connectionString, options), options);
         });
 
+        // The same goes for what runs the jobs. Left to itself, Hangfire hands the workers its static
+        // JobActivator.Current — with several applications starting at once in one process (the tests) that may be
+        // somebody else's, and the jobs then fail once that application is gone.
+        services.AddSingleton<JobActivator>(provider =>
+            new Hangfire.AspNetCore.AspNetCoreJobActivator(provider.GetRequiredService<IServiceScopeFactory>()));
+
         services.AddHangfire((provider, configuration) => configuration
             .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
             .UseSimpleAssemblyNameTypeSerializer()
