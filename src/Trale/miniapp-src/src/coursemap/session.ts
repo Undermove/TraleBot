@@ -9,6 +9,8 @@ export interface CourseTrip {
   moduleId: string
   /** Урок, в который ушли с улицы; у «старой темы» его нет — там открывается список уроков модуля. */
   lessonId?: number
+  /** Нажали «следующий урок»: карта покажет прирост и сама откроет следующий урок (engine/map.js, onward). */
+  onward?: boolean
 }
 
 /** Что пройдено на каждой станции: ключи уроков и счётчики старых тем. */
@@ -40,7 +42,7 @@ export const courseSession = {
     finished = null
   },
   /** С итога урока — на улицу его станции, к этому дому: карта покажет прирост и переедет к следующему уроку. */
-  backToStreet(target: CourseTrip) { trip = target; lastStation = target.stationId },
+  backToStreet(target: CourseTrip) { trip = { ...target, onward: true }; lastStation = target.stationId },
   /** Идёт ли поход с улицы в урок этого модуля: тогда после урока карта откроется на улице, а не сверху. */
   inLessonOf(moduleId: string): boolean {
     return trip !== null && trip.lessonId != null && trip.moduleId === moduleId

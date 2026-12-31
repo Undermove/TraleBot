@@ -1396,7 +1396,34 @@ function destroy() {
 // The caller keeps the state (the server for a real pass, the browser for the stand) and calls this once.
 const celebrate = (code) => { const n = N[`exam-${code}`]; if (!n || n.d.passed || playing || where !== 'map') return false; if (sel === n && !T.riding) passExam(n); else { pendingExam = n; go(n.id); } return true; };
 const passedExams = () => exams.filter((e) => e.d.passed).map((e) => e.code);
-const api = { update, setStats, pause: stop, resume: start, destroy, hooks, celebrate, passedExams };
+// «Next lesson» on the result screen: the house lights up, the street glides to the next one and its lesson opens by itself.
+// The street is over: up to the map, the party, the vehicle rides on, and the lesson opens on the next street; an exam that is not
+// passed yet stops us at its gate. A touch anywhere stops the trip: the person has decided for themselves.
+let trek = 0;
+listen(root, 'pointerdown', () => { trek++; }, { capture: true, passive: true });
+async function onward(from) {
+  const my = ++trek, n = sNode, off = () => dead || trek !== my;
+  const until = async (ok) => { do await new Promise((r) => setTimeout(r, 60)); while (!off() && !ok()); return !off(); };
+  const calm = () => !hooks.busy();
+  if (where !== 'street' || !n || !ext || !(await until(calm))) return;
+  const gained = gains.some((g) => g.id === n.id), over = gained && left(n.d) === 0, k = over ? -1 : ext.after(from, gained);
+  if (k >= 0) { ext.focus(k); if (await until(calm)) ext.enter(k); return; }
+  if (!over) up();                                         // the last house done again: no party, just on to the next street
+  if (!(await until(() => where === 'map' && !finale && !gainOnReturn && calm()))) return;
+  let to = null;
+  for (const x of nodes.slice(nodes.indexOf(n) + 1)) {
+    if (x.d.kind === 'exam' ? !x.d.passed : x.d.kind === 'station' && (isOpen(x) || x.d.exits.length) && (left(x.d) > 0 || !gained)) { to = x; break; }
+  }
+  if (!to) return;
+  go(to.id);
+  if (!(await until(() => sel === to && !T.riding && mode === 'open' && calm())) || to.d.kind === 'exam') return;
+  await wait(450); if (off()) return;
+  diveIn(to);
+  if (!(await until(() => where === 'street' && ext && calm()))) return;
+  await wait(350); if (off()) return;
+  ext.enter(Math.max(0, ext.next()));
+}
+const api = { update, onward, setStats, pause: stop, resume: start, destroy, hooks, celebrate, passedExams };
 if (LAB) {
   // the stand only: the same party by a button (nothing goes to the server)
   api.lab = { passExam: celebrate, passed: passedExams };

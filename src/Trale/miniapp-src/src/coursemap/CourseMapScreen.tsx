@@ -119,8 +119,13 @@ export default function CourseMapScreen({ catalog, progress, navigate, setProgre
       engine.current = map
       if (COURSE_MAP_TEST || LAB) (window as any).__courseMap = map
       appEvents.tap('cmap-open')
-      if (before) later = setTimeout(() => { map?.update(clone(live.current.line)); courseSession.mark(live.current.line) }, 650)
-      else courseSession.mark(now)
+      if (!before) courseSession.mark(now)
+      const onward = station && trip?.onward && trip.lessonId != null ? { moduleId: trip.moduleId, lessonId: trip.lessonId } : null
+      if (before || onward) later = setTimeout(() => {
+        if (before) { map?.update(clone(live.current.line)); courseSession.mark(live.current.line) }
+        // «Следующий урок» с итога: дом загорелся — едем дальше и открываем урок сами.
+        if (onward) map?.onward(onward)
+      }, 650)
       setReady(true)
     }
     boot().catch(() => { if (!cancelled) setFailed(true) })

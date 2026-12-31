@@ -720,6 +720,13 @@ export function createStreet(root, opts = {}) {
 
   return {
     enter: (i) => enter(i), sync,
+    // the house to go on to after this lesson: the next one not passed (then a skipped one before it); a lesson done again — simply its neighbour. -1: the street is over
+    after(from, gained) {
+      const ls = houses.filter((h) => h.kind === 'lesson'), i = ls.findIndex((h) => h.lesson.moduleId === from.moduleId && h.lesson.lessonId === from.lessonId);
+      const h = gained ? ls.slice(i + 1).find((x) => !passedSet.has(x.li)) || ls.find((x) => !passedSet.has(x.li)) : ls[i + 1];
+      return h ? h.k : -1;
+    },
+    next: () => nextK(),
     focus: (i) => focus(i),
     setLevelPassed(on, { animate = true } = {}) { levelPassed = !!on; return garlands(animate); },
     busy: () => busy || anims.size > 0 || Math.abs(cam.value - cam.target) > 1.5,

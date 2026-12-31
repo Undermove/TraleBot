@@ -158,7 +158,7 @@ function Hall({ puzzle, mode, last, onSolved, lessonId, first }: {
         await new Promise(r => setTimeout(r, 250))
       }
       if (!off && alive.current) {
-        setTip(hidden ? 'Голоса доносились с лестницы — кто говорил, узнай по лицу в списке. Раздай посылки.' : 'Раздай посылки: нажми коробку, потом соседа.')
+        setTip(hidden ? 'Узнай соседей по лицу в списке и раздай посылки.' : 'Раздай посылки: нажми коробку, потом соседа.')
         if (first && parcelWord && firstMet(lessonId, 'amanati')) setFresh('amanati')
       }
     })()
@@ -247,7 +247,7 @@ function Hall({ puzzle, mode, last, onSolved, lessonId, first }: {
 
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-2" data-testid="detective-board">
-      <div className="relative min-h-[170px] h-[262px] ab-short:h-[214px] rounded-2xl border-[1.5px] border-jewelInk overflow-hidden" style={{ boxShadow: '3px 3px 0 #15100A' }} data-testid="detective-hall">
+      <div className="relative min-h-[132px] basis-[262px] ab-short:basis-[214px] grow-0 rounded-2xl border-[1.5px] border-jewelInk overflow-hidden" style={{ boxShadow: '3px 3px 0 #15100A', flexShrink: 1000, containerType: 'size' }} data-testid="detective-hall">
         <Entrance />
         {puzzle.people.map((p, k) => {
           const isSpeaker = speaking !== null && speakerOf(puzzle.clues[speaking]) === k
@@ -257,7 +257,8 @@ function Hall({ puzzle, mode, last, onSolved, lessonId, first }: {
               style={{ left: `${SPOTS[k]}%` }} aria-label={p.ru}>
               <motion.div animate={wrong.includes(k) ? { x: [0, -6, 6, -4, 4, 0] } : done ? { y: [0, -8, 0] } : { x: 0, y: 0 }}
                 transition={{ duration: 0.5, delay: done ? k * 0.08 : 0 }}>
-                <svg width="96" height="152" viewBox="-60 -190 120 196" className="overflow-visible" aria-hidden>
+                {/* Подъезд сжался ради реплик — соседи уменьшаются вместе с ним. */}
+                <svg width="96" height="152" viewBox="-60 -190 120 196" className="overflow-visible" style={{ height: 'min(152px, calc(100cqh - 46px))' }} aria-hidden>
                   <Passerby who={whoOf(p)} phase={0} stride={0} face={faces[k]} talking={isSpeaker && !hidden} wave={false} />
                 </svg>
               </motion.div>
@@ -309,14 +310,16 @@ function Hall({ puzzle, mode, last, onSolved, lessonId, first }: {
         </AnimatePresence>
       </div>
 
-      {/* Подслушанное — остаётся перед глазами; не влезает — прокручивается, кнопка внизу всегда видна. */}
-      <div ref={cluesBox} className="flex-1 min-h-[72px] overflow-y-auto flex flex-col gap-1" data-testid="clues">
-        <div className="text-[11px] font-extrabold uppercase tracking-wider text-jewelInk-hint">{hidden ? 'Подслушано с лестницы' : 'Подслушано'} · {puzzle.clues.length} {plural(puzzle.clues.length, 'реплика', 'реплики', 'реплик')}</div>
-        {puzzle.clues.slice(0, heard).map((c, k) => (
-          <ClueLine key={k} clue={c} puzzle={puzzle} hot={hot === k} open={open.includes(k)} hidden={hidden}
-            onToggle={() => setOpen(o => (o.includes(k) ? o.filter(x => x !== k) : [...o, k]))} />
-        ))}
-        {listening && <div className="zn-dots pl-10 py-1" aria-label="кто-то говорит"><i /><i /><i /></div>}
+      {/* Подслушанное — остаётся перед глазами целиком: место под все реплики занято сразу, ради него
+          сжимается картинка подъезда. Прокрутка — только на совсем низких экранах. */}
+      <div ref={cluesBox} className="flex-auto min-h-[72px] overflow-y-auto flex flex-col gap-1.5 pr-0.5 pb-0.5" data-testid="clues">
+        <div className="shrink-0 text-[11px] font-extrabold uppercase tracking-wider text-jewelInk-hint leading-tight">{hidden ? 'Подслушано с лестницы' : 'Подслушано'} · {puzzle.clues.length} {plural(puzzle.clues.length, 'реплика', 'реплики', 'реплик')}</div>
+        {puzzle.clues.map((c, k) => k < heard
+          ? <ClueLine key={k} clue={c} puzzle={puzzle} hot={hot === k} open={open.includes(k)} hidden={hidden}
+              onToggle={() => setOpen(o => (o.includes(k) ? o.filter(x => x !== k) : [...o, k]))} />
+          : <div key={`w${k}`} className="shrink-0 h-[40px] flex items-center">
+              {k === heard && <div className="zn-dots pl-10" aria-label="кто-то говорит"><i /><i /><i /></div>}
+            </div>)}
       </div>
 
       {/* Коробки на полу. */}
@@ -365,19 +368,20 @@ function ClueLine({ clue, puzzle, hot, open, hidden, onToggle }: { clue: Clue; p
     <motion.button type="button" onClick={onToggle} data-testid="clue" data-hot={hot ? 'yes' : 'no'}
       initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: hot ? [0, -6, 6, -4, 4, 0] : 0, backgroundColor: hot ? '#F7DCDD' : '#FDFAEF' }}
       transition={{ type: 'spring', stiffness: 380, damping: 26 }}
-      className="flex items-center gap-2 rounded-xl border-[1.5px] border-jewelInk px-2 py-1 text-left" style={{ boxShadow: '2px 2px 0 #15100A' }}>
+      className="shrink-0 min-h-[40px] flex items-center gap-2 rounded-xl border-[1.5px] border-jewelInk px-2 py-0.5 text-left" style={{ boxShadow: '2px 2px 0 #15100A' }}>
       <span className="shrink-0 w-8 h-8 rounded-full border-[1.5px] border-jewelInk overflow-hidden bg-cream-deep flex items-start justify-center">
         <svg width="40" height="64" viewBox="-60 -190 120 196" style={{ marginTop: -2 }} aria-hidden>
           <g transform="translate(0 70) scale(1.6)"><Passerby who={whoOf(who)} phase={0} stride={0} face={clue.kind === 'not' ? 'huh' : 'smile'} talking={false} wave={false} /></g>
         </svg>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[10.5px] font-bold text-jewelInk-hint leading-tight">
-          {hidden ? 'кто-то с лестницы' : <span className="font-geo">{who.name}</span>}
-          {clue.kind === 'not' && <> · на вопрос «Ты {puzzle.options[clue.opt].ask}?»</>}
+        <span className="block text-[14px] leading-tight">
+          {clue.kind === 'not' && <span className="text-[12px] font-semibold text-navy">Ты {puzzle.options[clue.opt].ask}? — </span>}
+          <span className="font-geo font-bold">{geo}</span>
         </span>
-        <span className="block font-geo font-bold text-[14px] leading-tight">{geo}</span>
-        <span className="block text-[10.5px] font-semibold text-jewelInk-hint leading-tight">{open ? clueRu(clue, puzzle) : cyr(geo)}</span>
+        <span className="block text-[10.5px] font-semibold text-jewelInk-hint leading-tight">
+          {!hidden && <><span className="font-geo font-bold">{who.name}</span> · </>}{open ? clueRu(clue, puzzle) : cyr(geo)}
+        </span>
       </span>
     </motion.button>
   )

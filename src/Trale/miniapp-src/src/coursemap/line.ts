@@ -239,6 +239,10 @@ export function ownStationOf(moduleId: string): string | null {
   return null
 }
 
+/** Остановка, на чьей улице стоит этот урок: длинный модуль разложен по нескольким улицам, и урок 21 «Знакомства» — на второй. */
+export const stopOfLesson = (line: LineItem[], moduleId: string, lessonId: number): string | null =>
+  stationsOf(line).find((s) => s.lessons.some((l) => l.key === lessonKey(moduleId, lessonId)))?.id ?? null
+
 export const stationsOf = (line: LineItem[]) => line.filter((x): x is LineStation => x.kind === 'station')
 
 /** Все модули, до которых можно дойти с карты: уроками станции или домом «старая тема». */
